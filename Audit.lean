@@ -538,6 +538,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Binary.grouped_local
 #check KS.Binary.physical
 #print axioms KS.Binary.physical
+#check KS.Cube.fixed_raw
+#print axioms KS.Cube.fixed_raw
+#check KS.Cube.ref_regular
+#print axioms KS.Cube.ref_regular
+#check KS.Cube.ref_flat
+#print axioms KS.Cube.ref_flat
+#check KS.Cube.deviation_bound
+#print axioms KS.Cube.deviation_bound
+#check KS.Cube.forcing_bound
+#print axioms KS.Cube.forcing_bound
+#check KS.Cube.box_iff
+#print axioms KS.Cube.box_iff
+#check KS.Cube.domain
+#print axioms KS.Cube.domain
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -907,6 +921,13 @@ run_cmd do
       `KS.Binary.Varies.log_rate,
       `KS.Binary.grouped_local,
       `KS.Binary.physical,
+      `KS.Cube.fixed_raw,
+      `KS.Cube.ref_regular,
+      `KS.Cube.ref_flat,
+      `KS.Cube.deviation_bound,
+      `KS.Cube.forcing_bound,
+      `KS.Cube.box_iff,
+      `KS.Cube.domain,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

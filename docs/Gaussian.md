@@ -16,6 +16,14 @@ $$
 
 The [normalization error](../KSRefinement/AverageRemainder.lean) and the [one-step word estimate](../KSRefinement/BinaryRemainder.lean) are quadratic. The [iteration](../KSRefinement/GroupedRemainder.lean) is local on the covering lattice. The prefactor is uniform in the volume at fixed $k$. It grows with $k$ and is insufficient on its own for arbitrarily many successive groups. The derivative at general curved backgrounds and the nonlinear constrained integral require additional estimates.
 
+## Tree coordinates for the hard constraint
+
+Fix $s=2^k$. The [cube gauge](../KSRefinement/CubeGauge.lean) transports each vertex from the corner of its own half-open cube along the ordered coordinate path. The transporter is the identity on every anchor. Consequently the raw $k$-step endpoint stays exactly the same after gauge fixing. The reference lift of $B$ uses $B$ on outgoing faces of cubes and the identity on internal edges. Its only possibly nontrivial plaquettes cross two faces, where they agree with a coarse plaquette.
+
+[Comparison to straight transports](../KSRefinement/AnchorBlock.lean) gives a curvature bound $640^k\delta$ for the blocked field. At fixed $k$ the [defect of reblocking the reference](../KSRefinement/ReferenceBlock.lean) and the [distance of a tree-fixed field from its reference](../KSRefinement/CubeDeviation.lean) are bounded linearly in the corresponding plaquette bound, uniformly in the volume. Flat coarse fields reblock exactly.
+
+[`Cube.domain`](../KSRefinement/HardConstraint.lean) chooses a radius $r>0$ and threshold $\eta>0$ before the fields. Every fine field with plaquette distances at most $\eta$ has [coordinates](../KSRefinement/CubeChart.lean) of sup norm below $r$ relative to its own endpoint. They vanish on tree edges and reconstruct its fixed representative uniquely in this box. For every background with curvature at most $640^k\eta$, the logarithmic equation on the box is [equivalent to the group equation](../KSRefinement/ConstraintBox.lean). This is an entrance and uniqueness result for the coordinates of a given representative. Parameterizing the entire constrained fiber and computing its density still require further arguments.
+
 ## The quadratic problem on a Fourier fiber
 
 [The actual spaces and symbols](../KSRefinement/FiberMaps.lean) include all $N^3$ fine aliases, the three directions of every link and the coarse momentum $\theta\in[-\pi,\pi]^3$. The positive integer $N$ is the ratio of spacings. The aliases $m_i=0,\ldots,N-1$ give the phases at $(\theta_i+2\pi m_i)/N$. The real norm on each array is its complex Euclidean norm. Origin aliases and harmonic components are included, also for $N=1$.
@@ -82,4 +90,4 @@ For short slabs, [QuadraticCoercivity.lean](../KSRefinement/QuadraticCoercivity.
 
 ## Scope
 
-The identification of the nonlinear block's linearization with the averaged constraint and the interacting one-step integrals require more work. [Block.uniform](../KSRefinement/BlockCutoffs.lean) gives a bound under its input recursion. [SourceAssembly.lean](../KSRefinement/SourceAssembly.lean) verifies regularity for the specified finite diagrams. Showing that the actual nonlinear integration produces the required sources remains an analytic task. See [Uniformity.md](Uniformity.md) for the nonflat inverse and Morse estimates and [Status.md](Status.md) for the assumptions in the convergence theorems.
+The interacting one-step integrals require additional estimates beyond the derivative at identity and the domain of the hard constraint. [Block.uniform](../KSRefinement/BlockCutoffs.lean) gives a bound under its input recursion. [SourceAssembly.lean](../KSRefinement/SourceAssembly.lean) verifies regularity for the specified finite diagrams. Showing that the actual nonlinear integration produces the required sources remains an analytic task. See [Uniformity.md](Uniformity.md) for the nonflat inverse and Morse estimates and [Status.md](Status.md) for the assumptions in the convergence theorems.
