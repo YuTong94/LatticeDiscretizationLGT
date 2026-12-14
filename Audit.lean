@@ -642,6 +642,16 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Flat.classical_hessian
 #check KS.Flat.derivative_gaps
 #print axioms KS.Flat.derivative_gaps
+#check KS.Flat.twisted_rate
+#print axioms KS.Flat.twisted_rate
+#check KS.Flat.uniform_near_flat
+#print axioms KS.Flat.uniform_near_flat
+#check KS.Flat.variation_size
+#print axioms KS.Flat.variation_size
+#check KS.Flat.variation_change
+#print axioms KS.Flat.variation_change
+#check KS.Flat.section_error
+#print axioms KS.Flat.section_error
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1063,6 +1073,11 @@ run_cmd do
       `KS.Flat.constraint_jacobian,
       `KS.Flat.classical_hessian,
       `KS.Flat.derivative_gaps,
+      `KS.Flat.twisted_rate,
+      `KS.Flat.uniform_near_flat,
+      `KS.Flat.variation_size,
+      `KS.Flat.variation_change,
+      `KS.Flat.section_error,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

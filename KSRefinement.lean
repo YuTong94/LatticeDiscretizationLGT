@@ -85,6 +85,7 @@ import KSRefinement.CoefficientSeries
 import KSRefinement.Coercivity
 import KSRefinement.ColorMatrix
 import KSRefinement.ColorRows
+import KSRefinement.ColorTransport
 import KSRefinement.CommonEndpoint
 import KSRefinement.CommonRate
 import KSRefinement.CompactIdentity
@@ -104,7 +105,9 @@ import KSRefinement.ConnectorRate
 import KSRefinement.ConstantMode
 import KSRefinement.Constraint
 import KSRefinement.ConstraintBox
+import KSRefinement.ConstraintCovariance
 import KSRefinement.ConstraintMaps
+import KSRefinement.ConstraintVariation
 import KSRefinement.ContinuedSystem
 import KSRefinement.ContinuousQuantile
 import KSRefinement.ContourDecay
@@ -115,6 +118,7 @@ import KSRefinement.CopyIndex
 import KSRefinement.CopyPeriod
 import KSRefinement.CoverDecay
 import KSRefinement.CoverFilling
+import KSRefinement.CoverJacobian
 import KSRefinement.CriticalShift
 import KSRefinement.CubeChart
 import KSRefinement.CubeDeviation
@@ -300,12 +304,14 @@ import KSRefinement.MomentTransport
 import KSRefinement.MomentumStrip
 import KSRefinement.Morse
 import KSRefinement.Near
+import KSRefinement.NearFlat
 import KSRefinement.NearIdentity
 import KSRefinement.NormalCell
 import KSRefinement.Observe
 import KSRefinement.OmittedPower
 import KSRefinement.OscillatorForm
 import KSRefinement.OscillatorSeries
+import KSRefinement.ParameterRate
 import KSRefinement.Parseval
 import KSRefinement.PartitionFloor
 import KSRefinement.Parts
@@ -552,10 +558,13 @@ import KSRefinement.TrialTrace
 import KSRefinement.TrialTransfer
 import KSRefinement.TrialVolume
 import KSRefinement.TriangularMap
+import KSRefinement.TwistedIdentity
+import KSRefinement.TwistedSection
 import KSRefinement.UniformChart
 import KSRefinement.UniformEvaluation
 import KSRefinement.UniformHistory
 import KSRefinement.UniformSpan
+import KSRefinement.UniformVariation
 import KSRefinement.VertexPlane
 import KSRefinement.VertexSide
 import KSRefinement.WeightedTensor
@@ -565,6 +574,7 @@ import KSRefinement.WilsonODE
 import KSRefinement.WilsonVariation
 import KSRefinement.WilsonWeight
 import KSRefinement.Windows
+import KSRefinement.WordParameter
 import KSRefinement.WordRank
 import KSRefinement.WordRemainder
 import KSRefinement.Words

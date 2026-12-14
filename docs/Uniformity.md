@@ -92,6 +92,20 @@ Here $V$ is the number of fine sites. The bound holds for $t\ge 0$, $t+12\|x\|_\
 
 [The link extension](../KSRefinement/ClippedLinks.lean) agrees with the exact exponential chart for $\|x\|_\infty<1/3$. [The root estimate](../KSRefinement/SmoothPolynomial.lean) holds before summing over sites. [`Flat.local_derivatives`](../KSRefinement/TrialDerivatives.lean) gives $C_n D V$ for the scaled polynomial and all derivatives through order $n$ in that box when $|t|\le 1$ and every coefficient norm is at most $D$. It allows arbitrary reference fields. This is a bound in the operator norm for the supremum norm. Spatially weighted row bounds for the Hessian require further work.
 
+## Small curvature and the linearized constraint
+
+For a coarse connection $B$, let $L_B(X)$ be the derivative of the hard equation in the free variables at $X$. For each fine output, [the transported lift](../KSRefinement/TwistedSection.lean) $S_B$ first carries the coarse inputs to the tail cell by ordered paths and then uses the scalar section separately in each color. Its output on the cube trees vanishes. It respects translations by whole cells.
+
+[The gauge action](../KSRefinement/ConstraintCovariance.lean) intertwines the exact logarithmic equations. With zero plaquette curvature the tree frame trivializes $B$ on the cover. It may be nonperiodic. [`Flat.twisted_rate`](../KSRefinement/TwistedIdentity.lean) proves $L_B(0)S_B=I$ for every such background.
+
+[Continuity of the partial derivatives](../KSRefinement/ConstraintVariation.lean) uses the product topology on the background, base point and direction. [Compactness on the cover](../KSRefinement/NearFlat.lean) and translation to one root then give [three uniform estimates](../KSRefinement/CoverJacobian.lean). For each grouping and $\epsilon>0$, a sufficiently small common upper bound on plaquette curvature and $\|X\|_\infty$ gives
+$$
+\|L_B(X)\|_\infty\le M,\qquad
+\|L_B(X)-L_B(0)\|_\infty\le\epsilon,\qquad
+\|L_B(X)S_B-I\|_\infty\le\epsilon.
+$$
+Here the inequalities mean bounds on every direction in the unit box. The last estimate concerns a local lift. Obtaining the orthogonal splitting in (5) also requires control of the Gram inverse.
+
 ## How the proof avoids circularity
 
 **The flat gap comes from a reconstruction identity.** In [`FlatGap.lean`](../KSRefinement/FlatGap.lean), $L$ is the linearized constraint and $C$ is curl. A right inverse of $L$ gives the orthogonal splitting. The identity $FC+JL=I$ gives $v=FCv$ on $\ker L$. Summing the row and column bounds on $F$ gives $\lVert v\rVert_2^2\le AB\lVert Cv\rVert_2^2$. The auxiliary Gaussian has gap one in the complementary directions. The constructor `FlatGeometry.ofPaths` accepts weighted path fillings and support counts.
