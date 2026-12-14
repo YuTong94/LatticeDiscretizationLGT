@@ -662,6 +662,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Decay.approximate_gram
 #check KS.Flat.small_gram
 #print axioms KS.Flat.small_gram
+#check KS.Flat.jacobian_rows
+#print axioms KS.Flat.jacobian_rows
+#check KS.Flat.difference_rows
+#print axioms KS.Flat.difference_rows
+#check KS.Decay.gram_inv_rows
+#print axioms KS.Decay.gram_inv_rows
+#check KS.Decay.normal_right
+#print axioms KS.Decay.normal_right
+#check KS.Decay.normal_projection
+#print axioms KS.Decay.normal_projection
+#check KS.Flat.orthogonal_rows
+#print axioms KS.Flat.orthogonal_rows
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1093,6 +1105,12 @@ run_cmd do
       `KS.Flat.push_band,
       `KS.Decay.approximate_gram,
       `KS.Flat.small_gram,
+      `KS.Flat.jacobian_rows,
+      `KS.Flat.difference_rows,
+      `KS.Decay.gram_inv_rows,
+      `KS.Decay.normal_right,
+      `KS.Decay.normal_projection,
+      `KS.Flat.orthogonal_rows,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

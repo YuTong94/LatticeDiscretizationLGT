@@ -228,6 +228,7 @@ import KSRefinement.Hamiltonian
 import KSRefinement.HardConstraint
 import KSRefinement.HardJacobian
 import KSRefinement.HardRate
+import KSRefinement.HardRows
 import KSRefinement.HeatComposition
 import KSRefinement.HeatContraction
 import KSRefinement.HeatCoordinates
@@ -313,8 +314,10 @@ import KSRefinement.Near
 import KSRefinement.NearFlat
 import KSRefinement.NearIdentity
 import KSRefinement.NormalCell
+import KSRefinement.NormalSection
 import KSRefinement.Observe
 import KSRefinement.OmittedPower
+import KSRefinement.OrthogonalBounds
 import KSRefinement.OscillatorForm
 import KSRefinement.OscillatorSeries
 import KSRefinement.ParameterRate

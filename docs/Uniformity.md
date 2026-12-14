@@ -104,17 +104,35 @@ $$
 \|L_B(X)-L_B(0)\|_\infty\le\epsilon,\qquad
 \|L_B(X)S_B-I\|_\infty\le\epsilon.
 $$
-Here the inequalities mean bounds on every direction in the unit box. The last estimate concerns a local lift. Obtaining the orthogonal splitting in (5) also requires control of the Gram inverse.
+Here the inequalities mean bounds on every direction in the unit box. The last estimate concerns a local lift. The orthogonal splitting in (5) uses the [inverse Gram estimate](#orthogonal-right-inverse-for-the-hard-equation) below.
 
 ### Gram gap on the small-curvature box
 
 [`Flat.small_gram`](../KSRefinement/SmallPlaquetteGram.lean) proves the uniform gap on the actual periodic lattice. For each grouping $k$ there are $r,g>0$ such that, for all positive periods, all periodic $B$ with plaquette gaps at most $r$ and every free $X$ with $\|X\|_\infty\le r$,
 
 $$
-L_B(X)L_B(X)^\mathsf{T}\ \ge\ gI .
+L_B(X)L_B(X)^\top\ \ge\ gI .
 $$
 
 The proof [restores the tree zeros](../KSRefinement/PeriodicTwist.lean) and [identifies the finite derivative](../KSRefinement/HardJacobian.lean). A nonzero [constraint entry](../KSRefinement/ConstraintRange.lean) is within four coarse cells. The [transported section](../KSRefinement/SectionRange.lean) has finite range depending only on $k$. [Growth in the cell distance](../KSRefinement/CellGrowth.lean) and [exponential row bounds](../KSRefinement/RectangularDecay.lean) control both absolute row and column sums, including at wrapped bonds. For $E=L_B(X)S_B-I$ these sums can both be made at most $1/2$. [Testing on the lift](../KSRefinement/ApproximateGram.lean) gives $g=1/(4AB)$ for positive upper bounds $A,B$ on the two sums for $S_B$. This argument only gives a gap for the constraint Gram matrix. The energy Hessian on the constrained space requires its own comparison.
+
+### Orthogonal right inverse for the hard equation
+
+Write $L=L_B(X)$ and define
+
+$$
+G=LL^\top,\qquad R=L^\topG^{-1},\qquad P=RL,\qquad K=I-P .
+$$
+
+[`Flat.orthogonal_rows`](../KSRefinement/OrthogonalBounds.lean) gives $r,g,C>0$ and $0<\eta\le 1$ for each fixed grouping $k$. The constants work for every positive pair of periods and every periodic background with plaquette gaps at most $r$, throughout $\|X\|_\infty\le r$. The result includes differentiability of the actual hard equation, $G\ge gI$, $LR=I$, $LKv=0$ and $\|v\|_2^2=\|Kv\|_2^2+\|Pv\|_2^2$. For each of $G^{-1},R,R^\top,P,K$ it gives
+
+$$
+\sup_i\sum_j \exp(\eta\,d(i,j))\,|A_{ij}|\le C.
+$$
+
+Both index sets use [the coarse cell distance](../KSRefinement/CellDistance.lean). [The forward bounds](../KSRefinement/HardRows.lean) give exponent one for $L$ and $L^\top$ with common cost $M$. [The conjugation argument](../KSRefinement/NormalSection.lean) applies at zero shift with $\theta=\min(1,g/(2M^2))$ and $\eta=\theta/2$. Multiplication of the rectangular matrices preserves that exponent. At $X=0$ these are the operators $R_B,P_B,K_B$ of (5).
+
+For any prescribed tolerance, `Flat.difference_rows` gives a smaller box where $L_B(X)-L_B(0)$ and its transpose obey that tolerance at exponent one. The application to the nonlinear fixed point and the transformation of the reference measure remain open.
 
 ## How the proof avoids circularity
 
@@ -159,4 +177,4 @@ $$
 
 ## Relation to the main theorem
 
-The hypotheses on Gram matrices, nonflat lifts, interaction derivatives and local charts have to be established for the actual regular KS block integrals. The Morse identity gives the energy along the change of variables. The determinant and the transformed measure require further arguments. The [status guide](Status.md) separates this problem from the finite-lattice construction and the estimates already available for the averaged tent constraint.
+The constraint Gram matrix and orthogonal splitting are controlled at small curvature. The constrained energy Hessian away from identity, the higher spatially weighted interaction derivatives and the change of variables for the regular KS block integrals remain open. The Morse identity gives the energy along the change of variables. The determinant and the transformed measure require further arguments. The [status guide](Status.md) separates this problem from the finite-lattice construction and the estimates already available for the averaged tent constraint.
