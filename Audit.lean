@@ -500,6 +500,16 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Model.replay_limit
 #check KS.PhysicalParameters.replay_trace
 #print axioms KS.PhysicalParameters.replay_trace
+#check KS.Trial.first_omission
+#print axioms KS.Trial.first_omission
+#check KS.Axial.restore
+#print axioms KS.Axial.restore
+#check KS.Trial.Localized.action_error
+#print axioms KS.Trial.Localized.action_error
+#check KS.Microscopic.Coefficients.log_total
+#print axioms KS.Microscopic.Coefficients.log_total
+#check KS.Tile.SeedData.initial
+#print axioms KS.Tile.SeedData.initial
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -850,6 +860,11 @@ run_cmd do
       `KS.Model.blocked_limit,
       `KS.Model.replay_limit,
       `KS.PhysicalParameters.replay_trace,
+      `KS.Trial.first_omission,
+      `KS.Axial.restore,
+      `KS.Trial.Localized.action_error,
+      `KS.Microscopic.Coefficients.log_total,
+      `KS.Tile.SeedData.initial,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
