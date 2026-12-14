@@ -24,6 +24,14 @@ Fix $s=2^k$. The [cube gauge](../KSRefinement/CubeGauge.lean) transports each ve
 
 [`Cube.domain`](../KSRefinement/HardConstraint.lean) chooses a radius $r>0$ and threshold $\eta>0$ before the fields. Every fine field with plaquette distances at most $\eta$ has [coordinates](../KSRefinement/CubeChart.lean) of sup norm below $r$ relative to its own endpoint. They vanish on tree edges and reconstruct its fixed representative uniquely in this box. For every background with curvature at most $640^k\eta$, the logarithmic equation on the box is [equivalent to the group equation](../KSRefinement/ConstraintBox.lean). This is an entrance and uniqueness result for the coordinates of a given representative. Parameterizing the entire constrained fiber and computing its density still require further arguments.
 
+### Periodic fields and the Haar integral
+
+On a torus with periods divisible by $s$, [the cube gauge descends](../KSRefinement/TreeGrid.lean) to an actual spacetime gauge transformation. The [retained fields](../KSRefinement/PeriodicDomain.lean) at all sufficiently fine levels have unique [coordinates on the free bonds](../KSRefinement/FreeCoordinates.lean) in the box. The lower bound on the side depends on the grouping and the upper cutoff coefficient. This result uses the endpoint and the open plaquette support of the stopped laws.
+
+The frame [uses only the tree bonds](../KSRefinement/CubeTree.lean). Given these bonds, the change of all other links consists of left and right translations. [Haar invariance and the product law](../KSRefinement/HaarSplit.lean) give [independent normalized Haar variables](../KSRefinement/TreeHaar.lean) on the remaining bonds. [Restoration](../KSRefinement/RestoreTree.lean) keeps the original tree values and undoes those translations. For the true interacting weight, [`Model.tree_split`](../KSRefinement/PhysicalTree.lean) proves that sampling the fixed representative with its exact slab density and restoring an independent product Haar tree gives back the physical law.
+
+For *any* trial jets, [`Cube.trial_forward`](../KSRefinement/TreeIntegral.lean) expresses the stopped pushforward using the free links and the tree average of the input weight. For a gauge invariant weight the average reduces to evaluation on the representative. This computation removes the tree variables. The coarea density for fixing the endpoint inside the remaining integral has yet to be established.
+
 ## The quadratic problem on a Fourier fiber
 
 [The actual spaces and symbols](../KSRefinement/FiberMaps.lean) include all $N^3$ fine aliases, the three directions of every link and the coarse momentum $\theta\in[-\pi,\pi]^3$. The positive integer $N$ is the ratio of spacings. The aliases $m_i=0,\ldots,N-1$ give the phases at $(\theta_i+2\pi m_i)/N$. The real norm on each array is its complex Euclidean norm. Origin aliases and harmonic components are included, also for $N=1$.

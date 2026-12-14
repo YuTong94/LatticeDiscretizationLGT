@@ -110,6 +110,8 @@ import KSRefinement.CubeChart
 import KSRefinement.CubeDeviation
 import KSRefinement.CubeGauge
 import KSRefinement.CubeGeometry
+import KSRefinement.CubePeriod
+import KSRefinement.CubeTree
 import KSRefinement.CurlEstimate
 import KSRefinement.CurlExtraction
 import KSRefinement.CurlHessian
@@ -173,6 +175,7 @@ import KSRefinement.FlowGauge
 import KSRefinement.FlowTransfer
 import KSRefinement.FormPolarization
 import KSRefinement.FrameVariation
+import KSRefinement.FreeCoordinates
 import KSRefinement.Functions
 import KSRefinement.FutureHistory
 import KSRefinement.Gauge
@@ -190,6 +193,7 @@ import KSRefinement.GridEnergy
 import KSRefinement.GroupCoordinates
 import KSRefinement.GroupEquations
 import KSRefinement.GroupedRemainder
+import KSRefinement.HaarSplit
 import KSRefinement.HalfLaw
 import KSRefinement.Hamiltonian
 import KSRefinement.HardConstraint
@@ -283,6 +287,7 @@ import KSRefinement.PartitionFloor
 import KSRefinement.Parts
 import KSRefinement.PeriodicAssignment
 import KSRefinement.PeriodicCover
+import KSRefinement.PeriodicDomain
 import KSRefinement.Phase
 import KSRefinement.Physical
 import KSRefinement.PhysicalExistence
@@ -290,6 +295,7 @@ import KSRefinement.PhysicalGrid
 import KSRefinement.PhysicalReplay
 import KSRefinement.PhysicalSector
 import KSRefinement.PhysicalTrace
+import KSRefinement.PhysicalTree
 import KSRefinement.PlacedPlane
 import KSRefinement.PlaneAction
 import KSRefinement.PlaneCharacter
@@ -345,6 +351,7 @@ import KSRefinement.Resolvent
 import KSRefinement.Response
 import KSRefinement.ResponseConvergence
 import KSRefinement.ResponseTV
+import KSRefinement.RestoreTree
 import KSRefinement.RootAssignment
 import KSRefinement.RootEnergy
 import KSRefinement.RootPlaquette
@@ -482,7 +489,10 @@ import KSRefinement.Transfer
 import KSRefinement.TransitionEnergy
 import KSRefinement.Transport
 import KSRefinement.TreeCoordinates
+import KSRefinement.TreeGrid
+import KSRefinement.TreeHaar
 import KSRefinement.TreeInputs
+import KSRefinement.TreeIntegral
 import KSRefinement.TreePolynomial
 import KSRefinement.TreeRemainder
 import KSRefinement.TreeSeries
