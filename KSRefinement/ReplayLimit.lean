@@ -16,12 +16,12 @@ open MeasureTheory Real Tile Block
 variable {N T i₀ : ℕ} [NeZero N] [NeZero T] {M : Model N}
   {S : Schedule} {F : Block.System S} {ρ c b A B q K D : ℝ} {γ : List Wilson.Rectangle}
 
-theorem Model.replay_limit (h : Rules M T S.k i₀ S.μ ρ F.interaction.atRatio c b A)
-    (hw : M.Success T γ F.interaction ρ c b B q K D)
+theorem Model.regular_limit {I : Interaction S} (hi : I.Regular) (h : Rules M T S.k i₀ S.μ ρ I.atRatio c b A)
+    (hw : M.Success T γ I ρ c b B q K D)
     (hr : 0 < ρ) (hc : 0 < c) (hb : c ≤ b) (ha : 0 ≤ A) (hB : 0 ≤ B) (hq : 0 < q) :
     RefinementBound (M.correlation γ) M.L M.a₀ := by
-  obtain ⟨C,r,y,hC,hr',hlaw⟩ := Model.grid_tv h hr hc hb ha
-  obtain ⟨p,z,hp,hfail⟩ := h.failure F.regular S.steps hr hc hb ha
+  obtain ⟨C,r,y,hC,hr',hlaw⟩ := Model.grid_tv_regular hi h hr hc hb ha
+  obtain ⟨p,z,hp,hfail⟩ := h.failure hi S.steps hr hc hb ha
   let P := max 2 (max B (1+A))
   let δ := min q (min r p)
   let d := max (level N (max 5 i₀)) (max (max y z) (max D (1+A)))
@@ -48,6 +48,12 @@ theorem Model.replay_limit (h : Rules M T S.k i₀ S.μ ρ F.interaction.atRatio
     have hk' := (mul_le_mul_of_nonneg_right (le_max_right 1 K) (Trial.nonneg N j)).trans hk
     exact hW.observation h ha hP hδ hi hj hj' h₀ hD hk' hA ht
       (hf.trans (rare_smaller ((min_le_right ..).trans (min_le_right ..)) _))
+
+theorem Model.replay_limit (h : Rules M T S.k i₀ S.μ ρ F.interaction.atRatio c b A)
+    (hw : M.Success T γ F.interaction ρ c b B q K D)
+    (hr : 0 < ρ) (hc : 0 < c) (hb : c ≤ b) (ha : 0 ≤ A) (hB : 0 ≤ B) (hq : 0 < q) :
+    RefinementBound (M.correlation γ) M.L M.a₀ :=
+  Model.regular_limit F.regular h hw hr hc hb ha hB hq
 
 theorem PhysicalParameters.replay_trace (p : PhysicalParameters N)
     (h : Rules p.model T S.k i₀ S.μ ρ F.interaction.atRatio c b A)

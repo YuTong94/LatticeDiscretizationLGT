@@ -54,6 +54,15 @@ structure System (S : Schedule) where
   seed : Fin S.k → Jets
   rhs : ∀ d : Degree 5, Expansion S d
 
+theorem Interaction.uniform_ratio (F : Interaction S) (hf : F.Regular) :
+    ∃ C : ℝ, 0 < C ∧ ∀ d i m,
+      ‖F.atRatio (S.k*m) d - F.atRatio (i+S.k*m) d‖ ≤
+        C * (rate S.s)^m := by
+  obtain ⟨C,hc,h⟩ := F.comparison hf
+  refine ⟨C,hc,fun d i m => ?_⟩
+  simpa only [F.unique_path,Schedule.stage,logRatio,ite_true,ite_false,
+    Bool.false_eq_true,Nat.sub_zero,Nat.zero_add] using h d (0,i) m
+
 namespace System
 variable (P : System S)
 
@@ -69,11 +78,8 @@ theorem bounded : ∃ C : ℝ, 0 < C ∧ ∀ i d, ‖P.interaction.atRatio i d�
 theorem comparison :
     ∃ C : ℝ, 0 < C ∧ ∀ d i m,
       ‖P.interaction.atRatio (S.k*m) d - P.interaction.atRatio (i+S.k*m) d‖ ≤
-        C * (rate S.s)^m := by
-  obtain ⟨C,hc,h⟩ := P.interaction.comparison P.regular
-  refine ⟨C,hc,fun d i m => ?_⟩
-  simpa only [P.interaction.unique_path,Schedule.stage,logRatio,ite_true,ite_false,
-    Bool.false_eq_true,Nat.sub_zero,Nat.zero_add] using h d (0,i) m
+        C * (rate S.s)^m :=
+  P.interaction.uniform_ratio P.regular
 
 end System
 end KS.Block

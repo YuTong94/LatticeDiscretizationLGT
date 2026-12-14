@@ -49,6 +49,8 @@ import KSRefinement.CellEnergy
 import KSRefinement.ChannelPower
 import KSRefinement.ChannelTranslation
 import KSRefinement.Chart
+import KSRefinement.ChartRules
+import KSRefinement.ChartTrace
 import KSRefinement.Chessboard
 import KSRefinement.ChildPaths
 import KSRefinement.CircleUniqueness
@@ -343,10 +345,12 @@ import KSRefinement.SeedComparison
 import KSRefinement.SeriesLimit
 import KSRefinement.SeriesPower
 import KSRefinement.ShellBoxes
+import KSRefinement.ShellCoefficients
 import KSRefinement.ShellCoupling
 import KSRefinement.ShellDecoding
 import KSRefinement.ShellDomain
 import KSRefinement.ShellFreeEnergy
+import KSRefinement.ShellIntegral
 import KSRefinement.ShellParts
 import KSRefinement.ShellPolynomial
 import KSRefinement.ShellRecursion
@@ -407,6 +411,8 @@ import KSRefinement.Spectral
 import KSRefinement.SpectralExistence
 import KSRefinement.SpectralSum
 import KSRefinement.Stability
+import KSRefinement.StepCost
+import KSRefinement.StepIntegral
 import KSRefinement.StoppedComparison
 import KSRefinement.StoppedDensity
 import KSRefinement.StoppedRoute

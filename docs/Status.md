@@ -73,11 +73,21 @@ For a single root and loop order $\ell$, [`Trial.Segment`](../KSRefinement/RootT
 
 The construction of the transport solutions and their survival profiles, and the localization, differentiation and identification of the physical Taylor coefficients, remain open.
 
+### The grouped integral and the physical trace
+
+The [intrinsic shell coefficients](../KSRefinement/ShellCoefficients.lean) are the unique coefficients through order four in the expansion as the variance tends to zero from above. The [restricted estimate](../KSRefinement/RegularShell.lean) holds with these same coefficients, regardless of the particular derivative bound or overlap. For incoming variance $t$ and outgoing coupling $u$, [rescaling](../KSRefinement/ShellIntegral.lean) multiplies the constrained minimum by $u/t$ and the coefficient of $t^j$ by $(t/u)^j$.
+
+[`Tile.StepData`](../KSRefinement/StepIntegral.lean) requires a measurable factorization of the exact unnormalized pushforward over coarse product Haar measure. The factors are the exponential of the classical minimum with a field-independent scalar, and a restricted shell integral represented by a change of variables. The coordinate counts must be bounded by a constant times the fine volume. The data also include the local Taylor segments for the resulting coefficients on the coarse grid.
+
+[`Tile.StepData.integrate`](../KSRefinement/StepIntegral.lean) proves the comparison, including integrability. [`Tile.Charts.rules`](../KSRefinement/ChartRules.lean) obtains all three single-step tests and a common starting grid from the microscopic and grouped data with uniform constants. The coarse-grid remainder costs at most $2^{2k}$ times the incoming squared mesh for groups of at most $k$ dyadic steps.
+
+[`PhysicalParameters.chart_trace`](../KSRefinement/ChartTrace.lean) proves quantitative convergence given these charts for a regular interaction, the successful-history estimate below, and the indicated scalar inequalities. This theorem fixes the physical coupling to $GL$. It also applies when regularity is proved directly, without a diagram representation. The chart and successful-history hypotheses remain substantial open problems for the physical model.
+
 ### The single-step criterion for the physical trace
 
 [`Tile.Rules`](../KSRefinement/SingleStep.lean#L33) isolates three comparisons of measures. The first compares the microscopic law on each of two regular domains with a trial density. The second covers a shorter initial group. The third covers every full group and incoming ratio. They are explicit mathematical assumptions.
 
-For a specified diagram system satisfying those rules and the scalar parameter conditions, [`Model.grid_power`](../KSRefinement/PhysicalGrid.lean#L61) bounds the total variation of the actual blocked measures on a selected common grid. [`Model.Success.observation`](../KSRefinement/ReplayObservation.lean) makes the additional successful-history hypothesis explicit for the observable. [`Model.compare_blocked`](../KSRefinement/ReplayBalance.lean) compares each observable with its image under the same endpoint map used for the law.
+For a specified diagram system satisfying those rules and the scalar parameter conditions, [`Model.grid_power`](../KSRefinement/PhysicalGrid.lean#L72) bounds the total variation of the actual blocked measures on a selected common grid. [`Model.Success.observation`](../KSRefinement/ReplayObservation.lean) makes the additional successful-history hypothesis explicit for the observable. [`Model.compare_blocked`](../KSRefinement/ReplayBalance.lean) compares each observable with its image under the same endpoint map used for the law.
 
 [`PhysicalParameters.replay_trace`](../KSRefinement/ReplayLimit.lean) combines these results into the full quantitative conclusion under the following hypotheses.
 

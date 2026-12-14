@@ -22,7 +22,7 @@ def conditioned (M : Model N) (T : ℕ) [NeZero T] {k : ℕ} (hi : i ≤ n)
     (hi' : 5 ≤ i) (hk : 0 < k) (c b : ℝ) :=
   (cond ((M.lattice T).laws n).μ (kept N T hi hi' hk c b)).map (Binary.endpoint N T n i)
 
-theorem grid_tv (h : Rules M T S.k i₀ S.μ ρ F.interaction.atRatio c b A)
+theorem grid_tv_regular {I : Interaction S} (hi : I.Regular) (h : Rules M T S.k i₀ S.μ ρ I.atRatio c b A)
     (hr : 0 < ρ) (hc : 0 < c) (hb : c ≤ b) (ha : 0 ≤ A) :
     ∃ C q y : ℝ, 0 < C ∧ 0 < q ∧ ∀ i (hi' : 5 ≤ i), i₀ ≤ i → y ≤ level N i →
       ∀ n m (hn : Grouped S.k n i) (hm : n ≤ m),
@@ -31,8 +31,8 @@ theorem grid_tv (h : Rules M T S.k i₀ S.μ ρ F.interaction.atRatio c b A)
           4 * logCost (1+A) C (level N n) (level N i) ∧
       Comparison.tv (M.blocked T n i) (M.blocked T m i) ≤
         lawCost (1+A) C q (level N n) (level N i) := by
-  obtain ⟨C,hC,hU⟩ := Trial.uniform F N T hr
-  obtain ⟨q,y,hq,hf⟩ := h.failure F.regular S.steps hr hc hb ha
+  obtain ⟨C,hC,hU⟩ := Trial.uniform_regular I hi N T hr
+  obtain ⟨q,y,hq,hf⟩ := h.failure hi S.steps hr hc hb ha
   refine ⟨C,q,y,hC,hq,fun i hi' h₀ hy n m hn hm => ?_⟩
   letI := ((M.lattice T).laws n).prob
   letI := ((M.lattice T).laws m).prob
@@ -57,6 +57,17 @@ theorem grid_tv (h : Rules M T S.k i₀ S.μ ρ F.interaction.atRatio c b A)
   refine ⟨ht.1.trans hcost,ht.2.trans ?_⟩
   rw [lawCost]
   linarith only [hcost,hl,hr']
+
+theorem grid_tv (h : Rules M T S.k i₀ S.μ ρ F.interaction.atRatio c b A)
+    (hr : 0 < ρ) (hc : 0 < c) (hb : c ≤ b) (ha : 0 ≤ A) :
+    ∃ C q y : ℝ, 0 < C ∧ 0 < q ∧ ∀ i (hi' : 5 ≤ i), i₀ ≤ i → y ≤ level N i →
+      ∀ n m (hn : Grouped S.k n i) (hm : n ≤ m),
+      Comparison.tv (M.conditioned T hn.le hi' S.steps c b)
+        (M.conditioned T (hn.le.trans hm) hi' S.steps c b) ≤
+          4 * logCost (1+A) C (level N n) (level N i) ∧
+      Comparison.tv (M.blocked T n i) (M.blocked T m i) ≤
+        lawCost (1+A) C q (level N n) (level N i) :=
+  grid_tv_regular F.regular h hr hc hb ha
 
 theorem grid_power (h : Rules M T S.k i₀ S.μ ρ F.interaction.atRatio c b A)
     (hr : 0 < ρ) (hc : 0 < c) (hb : c ≤ b) (ha : 0 ≤ A)

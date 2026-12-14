@@ -510,6 +510,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Microscopic.Coefficients.log_total
 #check KS.Tile.SeedData.initial
 #print axioms KS.Tile.SeedData.initial
+#check KS.Shell.coefficient_eq
+#print axioms KS.Shell.coefficient_eq
+#check KS.Shell.canonical_fifth_order
+#print axioms KS.Shell.canonical_fifth_order
+#check KS.Shell.Represents.effective
+#print axioms KS.Shell.Represents.effective
+#check KS.Tile.StepData.integrate
+#print axioms KS.Tile.StepData.integrate
+#check KS.Tile.Charts.rules
+#print axioms KS.Tile.Charts.rules
+#check KS.Model.regular_limit
+#print axioms KS.Model.regular_limit
+#check KS.PhysicalParameters.chart_trace
+#print axioms KS.PhysicalParameters.chart_trace
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -865,6 +879,13 @@ run_cmd do
       `KS.Trial.Localized.action_error,
       `KS.Microscopic.Coefficients.log_total,
       `KS.Tile.SeedData.initial,
+      `KS.Shell.coefficient_eq,
+      `KS.Shell.canonical_fifth_order,
+      `KS.Shell.Represents.effective,
+      `KS.Tile.StepData.integrate,
+      `KS.Tile.Charts.rules,
+      `KS.Model.regular_limit,
+      `KS.PhysicalParameters.chart_trace,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

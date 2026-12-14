@@ -17,11 +17,11 @@ variable {N T : ℕ} [NeZero N] [NeZero T] {ρ : ℝ} {S : Block.Schedule}
 
 def exponent (N n i : ℕ) := 4*level N i - (level N n - level N i)/8
 
-theorem uniform (N T : ℕ) [NeZero N] [NeZero T] (hρ : 0 < ρ) :
+theorem uniform_regular (F : Block.Interaction S) (hf : F.Regular) (N T : ℕ) [NeZero N] [NeZero T] (hρ : 0 < ρ) :
     ∃ C : ℝ, 0 < C ∧ ∀ n m i, n ≤ m → Grouped S.k n i → ∀ U : States N T i,
-      |logDensity S.μ ρ i U (P.interaction.atRatio (n-i)) -
-        logDensity S.μ ρ i U (P.interaction.atRatio (m-i))| ≤ C * exp (exponent N n i) := by
-  obtain ⟨C,hc,h⟩ := P.comparison
+      |logDensity S.μ ρ i U (F.atRatio (n-i)) -
+        logDensity S.μ ρ i U (F.atRatio (m-i))| ≤ C * exp (exponent N n i) := by
+  obtain ⟨C,hc,h⟩ := F.uniform_ratio hf
   let A := volumeCost N T S.positive ρ
   have ha : 0 ≤ A := mul_nonneg (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
     (cost_nonneg _ hρ)
@@ -46,6 +46,12 @@ theorem uniform (N T : ℕ) [NeZero N] [NeZero T] (hρ : 0 < ρ) :
       (exp (4*level N i) * exp (-((level N n - level N i)/8))))).trans
         (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one)
           hc.le) (by positivity))
+
+theorem uniform (N T : ℕ) [NeZero N] [NeZero T] (hρ : 0 < ρ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ n m i, n ≤ m → Grouped S.k n i → ∀ U : States N T i,
+      |logDensity S.μ ρ i U (P.interaction.atRatio (n-i)) -
+        logDensity S.μ ρ i U (P.interaction.atRatio (m-i))| ≤ C * exp (exponent N n i) :=
+  uniform_regular P.interaction P.regular N T hρ
 
 theorem transfer (N T : ℕ) [NeZero N] [NeZero T] (hρ : 0 < ρ) :
     ∃ C : ℝ, 0 < C ∧ ∀ n m i, n ≤ m → Grouped S.k n i →
