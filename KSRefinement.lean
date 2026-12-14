@@ -11,6 +11,7 @@ import KSRefinement.AnchorBlock
 import KSRefinement.Assembly
 import KSRefinement.AssignedBounds
 import KSRefinement.AssignedColors
+import KSRefinement.AssignedDifference
 import KSRefinement.AssignedForm
 import KSRefinement.AssignedGauge
 import KSRefinement.AverageRemainder
@@ -60,6 +61,7 @@ import KSRefinement.ChartTrace
 import KSRefinement.Chessboard
 import KSRefinement.ChildPaths
 import KSRefinement.CircleUniqueness
+import KSRefinement.ClassicalTrial
 import KSRefinement.ClosedFamily
 import KSRefinement.ClusterBox
 import KSRefinement.ClusterComplete
@@ -195,8 +197,10 @@ import KSRefinement.FutureHistory
 import KSRefinement.Gauge
 import KSRefinement.Gaussian
 import KSRefinement.GaussianCoefficient
+import KSRefinement.GaussianCubic
 import KSRefinement.GaussianHierarchy
 import KSRefinement.GaussianLifts
+import KSRefinement.GaussianMatrix
 import KSRefinement.GaussianMoments
 import KSRefinement.GibbsTrace
 import KSRefinement.GlobalODE
@@ -272,6 +276,7 @@ import KSRefinement.LocalAction
 import KSRefinement.LocalChange
 import KSRefinement.LocalCharge
 import KSRefinement.LocalGaussian
+import KSRefinement.LocalGaussianError
 import KSRefinement.LocalRule
 import KSRefinement.Locality
 import KSRefinement.Localization
@@ -317,6 +322,7 @@ import KSRefinement.PlaneCharacter
 import KSRefinement.PlaneGauge
 import KSRefinement.PlaneHolder
 import KSRefinement.PlaquetteCost
+import KSRefinement.PolarMatrix
 import KSRefinement.PolynomialCore
 import KSRefinement.PolynomialEnergy
 import KSRefinement.PositiveWeight
@@ -504,6 +510,7 @@ import KSRefinement.TorusCongruence
 import KSRefinement.TorusCut
 import KSRefinement.TorusGrowth
 import KSRefinement.TorusPattern
+import KSRefinement.TorusPower
 import KSRefinement.TorusRow
 import KSRefinement.TorusSlices
 import KSRefinement.TorusStencil
@@ -525,6 +532,7 @@ import KSRefinement.TrialBounds
 import KSRefinement.TrialCoefficients
 import KSRefinement.TrialCoercivity
 import KSRefinement.TrialContinuity
+import KSRefinement.TrialExpansion
 import KSRefinement.TrialHamiltonian
 import KSRefinement.TrialLaw
 import KSRefinement.TrialPair

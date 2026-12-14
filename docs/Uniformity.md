@@ -72,7 +72,19 @@ The proof [splits fine sites into anchors and offsets](../KSRefinement/ResidueEn
 
 [Small curvature excludes zeros of the quaternion denominators](../KSRefinement/RegularWords.lean) by putting each dependency box in its own tree gauge. The actual group map is [smooth there](../KSRefinement/SmoothWords.lean). In particular, [`Flat.smooth_box`](../KSRefinement/ChartSmoothBox.lean) gives one radius for the coarse curvature and the sup norm of the free coordinates on which the hard map is smooth to every finite order. This yields differentiability, with quantitative estimates on the sizes of derivatives away from identity still needed.
 
-Consequently, if the quadratic form $H$ dominates $\gamma\|Cx\|_2^2$, then `Flat.uniform_hessian` gives gap $\min(1,\gamma/D)$ for the projected form plus the auxiliary Gaussian. This route takes the curl inequality for $H$ as input.
+Consequently, if the quadratic form $H$ dominates $\gamma\|Cx\|_2^2$, then `Flat.uniform_hessian` gives gap $\min(1,\gamma/D)$ for the projected form plus the auxiliary Gaussian. For the actual periodic Gaussian assignment this input is now proved. [`Flat.curl_total`](../KSRefinement/TorusPower.lean) sums the extraction inequality over the periodic roots with both orientations of every plaquette. [Polarization](../KSRefinement/PolarMatrix.lean) on pairs of basis vectors identifies the matrix $H$ with $x^THx=2Q(x)$ where $Q$ is the assigned Gaussian energy. [`Flat.gaussian_gap`](../KSRefinement/GaussianMatrix.lean) has a single positive lower bound for all positive input ratios and both periods at fixed grouping and short slab aspect.
+
+### Connection to the classical energy
+
+[The difference estimate](../KSRefinement/AssignedDifference.lean) controls the two arguments of the assigned bilinear form using exponential weights. The [ordered paths](../KSRefinement/LocalGaussianError.lean) have a quadratic coordinate error growing at most quadratically in their distance from the root. [The resulting Gaussian energy error](../KSRefinement/GaussianCubic.lean) is cubic in the supremum norm, with one volume factor.
+
+Let $F_t$ be [the scaled trial polynomial](../KSRefinement/ClassicalTrial.lean) in the free fine coordinates about identity. For positive coupling this is $t$ times the trial action. At zero it is the classical term. For a regular interaction, [`Flat.trial_bound`](../KSRefinement/TrialExpansion.lean) proves
+
+$$
+|F_t(x)-Q(x)|\le C V (t+\|x\|_\infty)\|x\|_\infty^2.
+$$
+
+Here $V$ is the number of fine sites. The bound holds for $t\ge 0$, $t+12\|x\|_\infty\le 1$ and $\|x\|_\infty$ below a fixed logarithm radius. The constant precedes the periods, grouping and microscopic ratio. The zero-coupling case identifies the quadratic term. Extending the gap to nonflat backgrounds and a full neighborhood of a constrained minimum is a separate estimate.
 
 ## How the proof avoids circularity
 
