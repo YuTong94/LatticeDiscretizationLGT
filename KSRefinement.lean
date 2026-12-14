@@ -61,6 +61,7 @@ import KSRefinement.ChartTrace
 import KSRefinement.Chessboard
 import KSRefinement.ChildPaths
 import KSRefinement.CircleUniqueness
+import KSRefinement.ClassicalHessian
 import KSRefinement.ClassicalTrial
 import KSRefinement.ClippedLinks
 import KSRefinement.ClosedFamily
@@ -265,6 +266,7 @@ import KSRefinement.LeadingDegree
 import KSRefinement.LiftBound
 import KSRefinement.LikelihoodMoment
 import KSRefinement.Limit
+import KSRefinement.LineTaylor
 import KSRefinement.LinearBlock
 import KSRefinement.LinkCasimir
 import KSRefinement.LinkChart
@@ -324,6 +326,7 @@ import KSRefinement.PlaneCharacter
 import KSRefinement.PlaneGauge
 import KSRefinement.PlaneHolder
 import KSRefinement.PlaquetteCost
+import KSRefinement.PolarHessian
 import KSRefinement.PolarMatrix
 import KSRefinement.PolynomialCore
 import KSRefinement.PolynomialEnergy

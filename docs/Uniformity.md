@@ -84,7 +84,7 @@ $$
 |F_t(x)-Q(x)|\le C V (t+\|x\|_\infty)\|x\|_\infty^2.
 $$
 
-Here $V$ is the number of fine sites. The bound holds for $t\ge 0$, $t+12\|x\|_\infty\le 1$ and $\|x\|_\infty$ below a fixed logarithm radius. The constant precedes the periods, grouping and microscopic ratio. The zero-coupling case identifies the quadratic term. Extending the gap to nonflat backgrounds and a full neighborhood of a constrained minimum is a separate estimate.
+Here $V$ is the number of fine sites. The bound holds for $t\ge 0$, $t+12\|x\|_\infty\le 1$ and $\|x\|_\infty$ below a fixed logarithm radius. The constant precedes the periods, grouping and microscopic ratio. [The one-dimensional Taylor limit](../KSRefinement/LineTaylor.lean) and [polarization](../KSRefinement/PolarHessian.lean) identify this quadratic term with half the second Fréchet derivative. [`Flat.classical_hessian`](../KSRefinement/ClassicalHessian.lean) proves that the energy and its first derivative vanish at identity, and its Hessian is the Gaussian matrix. `Flat.derivative_gaps` proves both gaps directly for the derivatives of the hard equation and the classical trial energy. The Gram constant depends on the grouping. The projected Hessian constant also uses the short aspect parameter. Extending the gap to nonflat backgrounds and a full neighborhood of a constrained minimum is a separate estimate.
 
 ### Differentiation of the infinite density
 
