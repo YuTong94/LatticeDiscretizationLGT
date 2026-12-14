@@ -32,6 +32,22 @@ The frame [uses only the tree bonds](../KSRefinement/CubeTree.lean). Given these
 
 For *any* trial jets, [`Cube.trial_forward`](../KSRefinement/TreeIntegral.lean) expresses the stopped pushforward using the free links and the tree average of the input weight. For a gauge invariant weight the average reduces to evaluation on the representative. This computation removes the tree variables. The coarea density for fixing the endpoint inside the remaining integral has yet to be established.
 
+## A finite right inverse at identity
+
+Use angular units in one real color component. The [flat raw rule](../KSRefinement/FlatRule.lean) is $L=P-\nabla W$, where $P$ sums two successive links and takes the tent average and $W$ averages the ordered path integrals from each anchor. It sends a gradient to the gradient of the restriction to anchors.
+
+The [dyadic lift](../KSRefinement/CompactLift.lean) $J$ vanishes off the lines with even transverse coordinates. On a retained line with coarse values $a_j$ its two values in cell $j$ are
+
+$$
+x_j=3a_j-a_{j-1},\qquad y_j=3a_j-a_{j+1}.
+$$
+
+Only [three offsets survive](../KSRefinement/CompactIdentity.lean), giving
+$16(PJa)_j=y_{j-1}+3x_j+3y_j+x_{j+1}=16a_j$.
+Adding the gradient of $WJa$ extended constantly within each cell now gives a right inverse for $L$. [Iterating and fixing the cube trees](../KSRefinement/FlatTrees.lean) gives a right inverse for $k$ raw steps. Each output uses a finite linear combination of input entries, with the same [translation law](../KSRefinement/FlatCovariance.lean) in each cube.
+
+For a second identity, subtract from the tree-fixed field the reference lift of its linear endpoint. The discrepancy kills every gradient. Subtracting the gradient of an ordered path potential therefore leaves the discrepancy unchanged and [expresses it through finite strips of plaquettes](../KSRefinement/FlatFilling.lean). In particular, [`Flat.zero_block`](../KSRefinement/FlatKernel.lean) recovers each tree-fixed zero-block variation from its curl by a finite linear functional of the curl translated to its anchor. [`Stencil.Form.energy`](../KSRefinement/FiniteStencil.lean) bounds a finite linear functional over a family of inputs of arbitrary size.
+
 ## The quadratic problem on a Fourier fiber
 
 [The actual spaces and symbols](../KSRefinement/FiberMaps.lean) include all $N^3$ fine aliases, the three directions of every link and the coarse momentum $\theta\in[-\pi,\pi]^3$. The positive integer $N$ is the ratio of spacings. The aliases $m_i=0,\ldots,N-1$ give the phases at $(\theta_i+2\pi m_i)/N$. The real norm on each array is its complex Euclidean norm. Origin aliases and harmonic components are included, also for $N=1$.

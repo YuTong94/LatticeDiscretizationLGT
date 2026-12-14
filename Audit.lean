@@ -568,6 +568,22 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Cube.trial_forward
 #check KS.Model.tree_split
 #print axioms KS.Model.tree_split
+#check KS.Stencil.Form.energy
+#print axioms KS.Stencil.Form.energy
+#check KS.Flat.straight_pulse
+#print axioms KS.Flat.straight_pulse
+#check KS.Flat.raw_group_grad
+#print axioms KS.Flat.raw_group_grad
+#check KS.Flat.raw_section
+#print axioms KS.Flat.raw_section
+#check KS.Flat.section_tree
+#print axioms KS.Flat.section_tree
+#check KS.Flat.section_shift
+#print axioms KS.Flat.section_shift
+#check KS.Flat.fill_curl
+#print axioms KS.Flat.fill_curl
+#check KS.Flat.zero_block
+#print axioms KS.Flat.zero_block
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -952,6 +968,14 @@ run_cmd do
       `KS.Cube.weighted_free,
       `KS.Cube.trial_forward,
       `KS.Model.tree_split,
+      `KS.Stencil.Form.energy,
+      `KS.Flat.straight_pulse,
+      `KS.Flat.raw_group_grad,
+      `KS.Flat.raw_section,
+      `KS.Flat.section_tree,
+      `KS.Flat.section_shift,
+      `KS.Flat.fill_curl,
+      `KS.Flat.zero_block,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

@@ -81,6 +81,8 @@ import KSRefinement.Coercivity
 import KSRefinement.ColorRows
 import KSRefinement.CommonEndpoint
 import KSRefinement.CommonRate
+import KSRefinement.CompactIdentity
+import KSRefinement.CompactLift
 import KSRefinement.CompactSpectrum
 import KSRefinement.Comparison
 import KSRefinement.ComplexFace
@@ -169,7 +171,13 @@ import KSRefinement.FiberQuadratic
 import KSRefinement.FieldLift
 import KSRefinement.FiniteHeat
 import KSRefinement.FiniteRayleigh
+import KSRefinement.FiniteStencil
+import KSRefinement.FlatCovariance
+import KSRefinement.FlatFilling
 import KSRefinement.FlatGap
+import KSRefinement.FlatKernel
+import KSRefinement.FlatRule
+import KSRefinement.FlatTrees
 import KSRefinement.Flow
 import KSRefinement.FlowGauge
 import KSRefinement.FlowTransfer
