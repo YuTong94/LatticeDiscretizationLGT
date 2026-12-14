@@ -4,7 +4,7 @@
 
 This repository contains a research draft and a Lean 4 formalization for the $2+1$ dimensional $SU(2)$ Kogut–Susskind Hamiltonian. The problem is to control the change in thermal Wilson loop correlations as the spatial lattice spacing is halved at fixed physical volume, temperature, coupling, rectangular contours and positive flow times.
 
-**Lean constructs the finite-lattice model. The spatial convergence claim (P) remains conditional.** Both routes to (P) require a uniform comparison of probability laws and a successful reconstruction of the flowed observables. Establishing these hypotheses for the interacting model remains open in this formalization.
+**Lean constructs the finite-lattice model. The spatial convergence claim (P) remains conditional.** Both comparison methods for (P) require a uniform comparison of probability laws and a successful reconstruction of the flowed observables. Establishing these hypotheses for the interacting model remains open in this formalization.
 
 ## Main results
 
@@ -13,6 +13,7 @@ This repository contains a research draft and a Lean 4 formalization for the $2+
 | Verified from physical parameters | [`KS.PhysicalParameters.model`](KSRefinement/PhysicalExistence.lean#L60) | Constructs the physical spectrum and positive heat kernel at each dyadic spacing. |
 | Verified from physical parameters | [`exact_trace` and `subdivision`](KSRefinement/PhysicalExistence.lean#L73) | The trace denominator is positive. The normalized trace equals a Euclidean expectation. The time-zero law is independent of the positive initial time count. |
 | Conditional on `Construction` | [`trace_refinement`](KSRefinement/PhysicalExistence.lean#L84) | Uses the coefficient comparison, regular laws and reconstructed observables. |
+| Conditional on single-step comparisons and successful histories | [`replay_trace`](KSRefinement/ReplayLimit.lean) | Specializes the coefficient argument to the actual blocking maps and constructed backward laws. |
 | Conditional on `ResponseConstruction` | [`response_trace_refinement`](KSRefinement/PhysicalExistence.lean#L89) | Uses absolute conditional response and the same kind of observable comparison. |
 
 For $a_n=a_0 2^{-n}$ let $R_n$ denote the real part of the thermal trace ratio. The exact trace identity shows the ratio is real. Under either set of hypotheses, [`KS.RefinementBound`](KSRefinement/Dyadic.lean#L62-L69) gives a limit $v$, positive constants $C,c$ and an index $n_0$ such that for every $m\ge n\ge n_0$,

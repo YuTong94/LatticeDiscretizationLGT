@@ -312,6 +312,8 @@ import KSRefinement.RegularEndpoint
 import KSRefinement.RegularPhase
 import KSRefinement.RegularShell
 import KSRefinement.RegularWindow
+import KSRefinement.ReplayBalance
+import KSRefinement.ReplayLimit
 import KSRefinement.ReplayObservation
 import KSRefinement.ReplayedLaw
 import KSRefinement.Resolvent

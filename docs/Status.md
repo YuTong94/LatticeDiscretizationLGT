@@ -13,7 +13,7 @@ Start with [`PhysicalParameters`](../KSRefinement/PhysicalExistence.lean). The p
 
 ## What the trace convergence theorems take as input
 
-The last arguments of the two [trace refinement theorems](../KSRefinement/PhysicalExistence.lean#L84-L93) are the main open obligations. The physical construction above does not supply these arguments.
+The last arguments of the two [general trace refinement theorems](../KSRefinement/PhysicalExistence.lean#L84-L93) are the main open obligations. The physical construction above does not supply these arguments.
 
 | Route | Required witness | What the witness supplies |
 | --- | --- | --- |
@@ -60,11 +60,20 @@ The proof integrates the coefficients in the tilt parameter. It does not establi
 
 [`Shell.regular_draw`](../KSRefinement/RegularDraw.lean) also constructs a jointly measurable coupling on backgrounds with a measurable inverse chart and measurable image membership. It has the exact normalized original marginal. Inside the smaller normal box the sample is the decoded tilted draw. Outside the accepted region an [independent sample](../KSRefinement/ShellDecoding.lean) corrects the law. The result still needs the geometric overlap and the identification of the resulting measure with each KS backward kernel.
 
-### What the single-step reduction buys
+### The single-step criterion for the physical trace
 
 [`Tile.Rules`](../KSRefinement/SingleStep.lean#L33) isolates three comparisons of measures. The first compares the microscopic law on each of two regular domains with a trial density. The second covers a shorter initial group. The third covers every full group and incoming ratio. They are explicit mathematical assumptions.
 
-For a specified diagram system satisfying those rules and the scalar parameter conditions, [`Model.grid_power`](../KSRefinement/PhysicalGrid.lean#L61) bounds the total variation of the actual blocked measures on a selected common grid. [`Model.Success.observation`](../KSRefinement/ReplayObservation.lean) makes the additional successful-history hypothesis explicit for the observable. These are separate intermediate results. The repository contains no construction of the required uniform single-step comparisons and successful histories from the physical data alone.
+For a specified diagram system satisfying those rules and the scalar parameter conditions, [`Model.grid_power`](../KSRefinement/PhysicalGrid.lean#L61) bounds the total variation of the actual blocked measures on a selected common grid. [`Model.Success.observation`](../KSRefinement/ReplayObservation.lean) makes the additional successful-history hypothesis explicit for the observable. [`Model.compare_blocked`](../KSRefinement/ReplayBalance.lean) compares each observable with its image under the same endpoint map used for the law.
+
+[`PhysicalParameters.replay_trace`](../KSRefinement/ReplayLimit.lean) combines these results into the full quantitative conclusion under the following hypotheses.
+
+* A [`Block.System`](../KSRefinement/SourceAssembly.lean) supplies the common interaction, including the preliminary seeds and connected formulas for the sources.
+* `Tile.Rules` holds for the three single-step comparisons above, with a fixed starting level. This implies the likelihood and tail estimates for all depths.
+* [`Model.Success`](../KSRefinement/ReplayObservation.lean) holds on the specific [replayed law](../KSRefinement/PhysicalReplay.lean) constructed from this interaction. It requires a rare exceptional set and the pointwise [`Good`](../KSRefinement/Observe.lean) bound on its complement, uniformly in the finer cutoff.
+* The coupling and regularity cutoff are positive, the preliminary cutoff is at least the ordinary cutoff, the error prefactors are nonnegative and the exceptional-set rate is positive.
+
+This criterion constructs the comparison of laws and the convergence argument without requiring a separate `Construction` or `Histories` witness. The concrete system, single-step tests and successful fields remain to be supplied from the physical data.
 
 ## What the audit means
 

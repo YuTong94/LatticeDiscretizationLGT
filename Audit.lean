@@ -492,6 +492,14 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Shell.regular_draw
 #check KS.Shell.history_inside
 #print axioms KS.Shell.history_inside
+#check KS.Model.compare_blocked
+#print axioms KS.Model.compare_blocked
+#check KS.Model.blocked_limit
+#print axioms KS.Model.blocked_limit
+#check KS.Model.replay_limit
+#print axioms KS.Model.replay_limit
+#check KS.PhysicalParameters.replay_trace
+#print axioms KS.PhysicalParameters.replay_trace
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -838,6 +846,10 @@ run_cmd do
       `KS.Shell.Overlap.sample,
       `KS.Shell.regular_draw,
       `KS.Shell.history_inside,
+      `KS.Model.compare_blocked,
+      `KS.Model.blocked_limit,
+      `KS.Model.replay_limit,
+      `KS.PhysicalParameters.replay_trace,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

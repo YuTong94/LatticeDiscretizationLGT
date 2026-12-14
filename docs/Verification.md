@@ -20,7 +20,7 @@ The first command fetches cached Mathlib artifacts. The project uses [Lean 4.19.
 
 ### Reading the result
 
-For this snapshot the audit reported **10,557 safe declarations** across **494 project modules**, including **7,217 theorem entries**. The only axioms encountered were `propext`, `Quot.sound` and `Classical.choice`. The count covers generated declarations as well as handwritten proofs. The import-only root, the audit program and the dependency libraries are outside the project count.
+For this snapshot the audit reported **10,563 safe declarations** across **496 project modules**, including **7,223 theorem entries**. The only axioms encountered were `propext`, `Quot.sound` and `Classical.choice`. The count covers generated declarations as well as handwritten proofs. The import-only root, the audit program and the dependency libraries are outside the project count.
 
 The verification script also rejected deliberately missing and duplicate imports and all four prohibited tokens in separate test files. In an isolated test of the audit, a private helper used an imported theorem that depended on an extra axiom. The audit rejected that dependency by name. These tests used temporary files outside the project.
 
@@ -32,13 +32,14 @@ import KSRefinement
 #check KS.PhysicalParameters.exact_trace
 #check KS.PhysicalParameters.trace_refinement
 #check KS.PhysicalParameters.response_trace_refinement
+#check KS.PhysicalParameters.replay_trace
 #print KS.Construction
 #print KS.ResponseConstruction
 #print KS.RefinementBound
 LEAN
 ```
 
-The last two trace theorems take [`Construction`](../KSRefinement/Assembly.lean#L50) and [`ResponseConstruction`](../KSRefinement/ResponseConvergence.lean#L77), respectively. They are ordinary Lean parameters. The audit checks the proofs given those parameters. Their construction for the physical model is [a remaining mathematical obligation](Status.md). This audit does not compare the Lean statements with the text of the manuscript or independently recheck every declaration of Mathlib.
+The theorems `trace_refinement` and `response_trace_refinement` take [`Construction`](../KSRefinement/Assembly.lean#L50) and [`ResponseConstruction`](../KSRefinement/ResponseConvergence.lean#L77), respectively. The more specialized `replay_trace` takes the single-step and successful-history estimates. These are ordinary Lean parameters. The audit checks the proofs given those parameters. Their construction for the physical model is [a remaining mathematical obligation](Status.md). This audit does not compare the Lean statements with the text of the manuscript or independently recheck every declaration of Mathlib.
 
 ### Local verification conditions
 
