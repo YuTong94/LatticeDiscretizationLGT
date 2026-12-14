@@ -1,0 +1,54 @@
+# Proof status and remaining assumptions
+
+**The manuscript proposes (P). This formalization proves (P) under explicit hypotheses.** All names below are relative to `KS`. The manuscript and the separately checked formal statements serve different purposes. The statement of each Lean theorem determines exactly which hypotheses it uses.
+
+## What follows from the physical data
+
+Start with [`PhysicalParameters`](../KSRefinement/PhysicalExistence.lean). The parameters are positive $G,L,\beta,a_0$ and a positive integer $N=L/a_0$. The formal observables use a finite list of [rectangles](../KSRefinement/Wilson.lean) on the initial grid. The time subdivision starts with any positive integer $T$.
+
+* `PhysicalParameters.model` constructs the interacting model at each mesh. The physical spectrum, regular eigenvectors and heat kernels are **proved to exist**. The [finite-lattice guide](FiniteLattice.md) describes the operator domains and heat equation.
+* [`WilsonODE.lean`](../KSRefinement/WilsonODE.lean) and [`FlowGauge.lean`](../KSRefinement/FlowGauge.lean) prove existence, uniqueness, continuous dependence and gauge equivariance for the lattice flow.
+* `PhysicalParameters.exact_trace` proves positivity of the trace denominator and the exact integral formula in any countable physical Hilbert basis. `PhysicalParameters.subdivision` proves independence of the time-zero marginal from $T$. The bounds used to construct the heat kernel may depend on the lattice.
+* [`Model.reflection_positive`](../KSRefinement/KSReflection.lean#L49) proves reflection positivity of the exact measure at levels $n\ge 2$. [`Model.R3`](../KSRefinement/ExactBoard.lean#L18) derives the mixed chessboard inequality for the specified layouts. [`Model.microscopic`](../KSRefinement/InitialMoment.lean) gives a microscopic exponential moment estimate with the volume dependence explicit and constants independent of the refinement level. [`Model.bounded_history`](../KSRefinement/InitialHistory.lean) treats histories of bounded depth.
+
+## What the trace convergence theorems take as input
+
+The last arguments of the two [trace refinement theorems](../KSRefinement/PhysicalExistence.lean#L84-L93) are the main open obligations. The physical construction above does not supply these arguments.
+
+| Route | Required witness | What the witness supplies |
+| --- | --- | --- |
+| Coefficient comparison | [`Construction`](../KSRefinement/Assembly.lean#L50) | Shared scale parameters, a coefficient system with a comparison proof and, eventually for every finer pair and every allowed pair of grouped intermediate scales, a `CoupledPair`. Its maps must serve both the law comparison and the observable comparison. |
+| Conditional response | [`ResponseConstruction`](../KSRefinement/ResponseConvergence.lean#L77) | Common scale parameters and `ResponsePair` witnesses for the selected comparisons. These include an interpolation of the actual conditioned pushforwards with bounds on the response and estimates for the reconstructed observables. |
+
+The [`Reconstructed`](../KSRefinement/Reconstructed.lean#L52) fields include a trial law, comparison with the backward law, a coupling and a stopping argument, a bound on the exceptional set, initial mismatch and estimates along the flow. The proof then bounds the discrepancy of the Wilson observables. The [comparison guide](Comparison.md) explains the common-grid argument, rounding and passage to the limit.
+
+[`PhysicalParameters.diagram_trace`](../KSRefinement/TrialTrace.lean) gives a more specialized coefficient route. It uses a short slab aspect ratio, an admissible spatial decay rate, explicit size conditions, a [`Block.System`](../KSRefinement/SourceAssembly.lean) and the `Histories` hypothesis for the resulting interaction. In particular [`Trial.History`](../KSRefinement/TrialPair.lean) still asks for the normalized densities, shell comparisons and two reconstructions. A formula for a proposed action alone cannot fill these fields.
+
+## Which estimates are available
+
+| Draft | Verified scope | Remaining application to the interacting model |
+| --- | --- | --- |
+| §2 | The [microscopic comparison](../KSRefinement/Microscopic.lean) and [bridge estimates](../KSRefinement/Slab.lean) give error bounds under their stated kernel and locality assumptions. The exact heat kernel exists at every positive time. | Derive the uniform short-slab approximation on the regular domain, including the required path, transport and exit estimates. |
+| §3 and §§4.1–4.3 | The [averaged Gaussian calculation](Gaussian.md) proves the Fourier estimates, composition and cutoff comparison. The [binary map](../KSRefinement/BinaryBlock.lean), [gauge identities](../KSRefinement/BinaryGauge.lean) and [locality](../KSRefinement/BinaryLocal.lean) are explicit. [Uniformity](Uniformity.md) gives inverse, critical-point and Morse estimates under hypotheses on the matrices and interactions. | Relate the nonlinear constrained integration to the averaged linear problem. Verify the chart, derivative and localization bounds on actual backgrounds and justify the measure transformation, including the coarea factor and Jacobian. |
+| §4.4 | [The shell calculation](#conditional-gaussian-integration) proves (9)–(11) for the specified tilt of a product Gaussian law, with clipping and moment estimates. | Identify the transformed KS law, control both domain restrictions and establish the full uniform expansion of its log weight. |
+| §§4.5–4.8 | [Rooted assignments](../KSRefinement/RootAssignment.lean), [diagonal products](../KSRefinement/DiagonalProduct.lean) and [source assembly](../KSRefinement/SourceAssembly.lean) handle the coefficient comparison for the given inputs. | Construct the microscopic seeds and nonlinear sources, verify their one-step identities and control the discarded terms uniformly. |
+| §§5–6 | [Gaussian coercivity](../KSRefinement/QuadraticCoercivity.lean), [trial coercivity](../KSRefinement/TrialCoercivity.lean) and [trial moments](../KSRefinement/TrialPartition.lean) apply on the stated regular regions. [`Model.uniform_history`](../KSRefinement/UniformHistory.lean#L59) proves an arbitrary-depth failure estimate under the matching assumption. | Show that the regular pushforwards match the trial weights with the required errors at the earlier levels. |
+| §§7–9 | A [local gauge extension](../KSRefinement/Gauge.lean) is proved under the stated chart hypotheses. The [backward kernels](../KSRefinement/BackwardKernel.lean) and [replayed laws](../KSRefinement/PhysicalReplay.lean) are constructed. [History tails](../KSRefinement/HistoryTail.lean) and [observable transfer](../KSRefinement/ReplayObservation.lean) quantify how trial-law estimates transfer. | Complete the global small gauge, the slice fluctuation and covariance bounds including the quadratic brackets, and the uniform deterministic comparison of the nonlinear Wilson flows on successful histories. |
+| §10 | [Scale selection](../KSRefinement/Scales.lean), [convergence](../KSRefinement/Convergence.lean) and [summability](../KSRefinement/Dyadic.lean) are proved from the comparison hypotheses. | Supply the witnesses above at the required scales with constants independent of refinement depth. |
+| §11 | [Interpolation](../KSRefinement/Interpolation.lean) and [response TV](../KSRefinement/ResponseTV.lean) bound the endpoint distance from an absolute response estimate. | Construct the interpolations for the actual conditional laws and prove their slope, trial-action and remainder bounds. The observable comparison is also required. |
+
+### Conditional Gaussian integration
+
+For a bounded measurable perturbation, [`Shell.thermodynamic`](../KSRefinement/ShellTilt.lean) proves (10). For positive variance, a bounded differentiable perturbation and differentiable tests with the required integrable products, [`Shell.ibp`](../KSRefinement/ShellParts.lean) proves (11). For jointly measurable, bounded perturbations with a uniform coordinate derivative bound $D$, positive variance $t$ and tilt parameter in $[0,1]$, [`Shell.coupled_family`](../KSRefinement/ShellCoupling.lean) constructs a jointly measurable draw of the tilted law and proves $|w_i-\sqrt{t}Z_i|\le Dt$ for every coordinate. [Clipping](../KSRefinement/ShellTail.lean) and [mixed moments](../KSRefinement/TiltedMoments.lean) include the dependence on the variance and the coordinate count.
+
+[`Shell.Wick.tilted_recursion`](../KSRefinement/TiltedWick.lean) proves the contraction identity including the derivative of the perturbation. [`Shell.Pure.insertion`](../KSRefinement/RadialSeries.lean#L54) transfers an order-$k$ expansion of pure coordinate moments to an insertion with $2k$ bounded [derivative rows](../KSRefinement/DerivativeRows.lean). The [expansion of the pure moments](../KSRefinement/RadialSeries.lean#L17-L19) is an input to this last theorem. A uniform error for the complete nonlinear KS shell does not follow from the contraction identity alone.
+
+### What the single-step reduction buys
+
+[`Tile.Rules`](../KSRefinement/SingleStep.lean#L33) isolates three comparisons of measures. The first compares the microscopic law on each of two regular domains with a trial density. The second covers a shorter initial group. The third covers every full group and incoming ratio. They are explicit mathematical assumptions.
+
+For a specified diagram system satisfying those rules and the scalar parameter conditions, [`Model.grid_power`](../KSRefinement/PhysicalGrid.lean#L61) bounds the total variation of the actual blocked measures on a selected common grid. [`Model.Success.observation`](../KSRefinement/ReplayObservation.lean) makes the additional successful-history hypothesis explicit for the observable. These are separate intermediate results. The repository contains no construction of the required uniform single-step comparisons and successful histories from the physical data alone.
+
+## What the audit means
+
+[`Audit.lean`](../Audit.lean) checks logical dependencies. A verified implication can still have strong analytic premises. For example, the absence of extra axioms in `trace_refinement` says that Lean checked the deduction for every supplied `Construction`. It does not imply that a `Construction` exists. See [verification notes](Verification.md).

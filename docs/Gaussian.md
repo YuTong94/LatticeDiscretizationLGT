@@ -1,0 +1,71 @@
+# Gaussian interpolation and the diagonal Taylor operator
+
+The formulas below use the output spacing as length unit, as in §§3 and 4 of the [manuscript](../manuscript/KS_spatial_refinement_revised.tex). Names are relative to the namespace `KS`. There are two separate questions. The first concerns the constrained quadratic problem. The second concerns the nonlinear Taylor recursion, assuming the remaining estimates for the local interactions and the one-step integrals.
+
+## The quadratic problem on a Fourier fiber
+
+[The actual spaces and symbols](../KSRefinement/FiberMaps.lean) include all $N^3$ fine aliases, the three directions of every link and the coarse momentum $\theta\in[-\pi,\pi]^3$. The positive integer $N$ is the ratio of spacings. The aliases $m_i=0,\ldots,N-1$ give the phases at $(\theta_i+2\pi m_i)/N$. The real norm on each array is its complex Euclidean norm. Origin aliases and harmonic components are included, also for $N=1$.
+
+* [Fiber.G1](../KSRefinement/FiberProjection.lean) proves the bound on the sum of the squared link norm and squared physical gradient norm. It uses the explicit orthogonal projection $P=I-M^*(MM^*)^{-1}M$. [Fiber.estimate](../KSRefinement/FiberCoercivity.lean) instantiates the abstract proof in [Gaussian.lean](../KSRefinement/Gaussian.lean) with the [tent symbols](../KSRefinement/Tent.lean). [Fiber.G1_sum](../KSRefinement/FiberProjection.lean) sums the result over arbitrary finite sets of fibers.
+* [Slab.hessian_action](../KSRefinement/SlabModes.lean) identifies the Hessian with twice the sum of the pulled-back endpoint energies times $N^2$. This starts with the quadratic oscillator endpoint formula of §3. The [longitudinal and transverse decomposition](../KSRefinement/SlabPlane.lean) also covers zero spatial momentum.
+* [Slab.G2](../KSRefinement/SlabHessian.lean) gives existence and uniqueness of the inverse and a uniform bound on the $H^2$ norm of the field and the Euclidean norm of the multiplier. Its only parameter restrictions are $c>0$, $N>0$, and the real momentum box. The constant depends on $c$.
+
+For a time phase $p$, spatial lattice eigenvalue $r\in[0,8]$, and aspect ratio $c$, put $u=1-\operatorname{Re}p$ and $S_j(x)=\sum_{n\ge0}x^n/(2n+j)!$. The [oscillator calculation](../KSRefinement/OscillatorForm.lean) yields electric weight $1/c$ and magnetic weight
+
+$$
+ 2c\,\frac{S_2(c^2r)-uS_3(c^2r)}{S_1(c^2r)}.
+$$
+
+[OscillatorSeries.lean](../KSRefinement/OscillatorSeries.lean) proves $S_2-2S_3\ge1/6$ on nonnegative arguments by termwise comparison. Thus the second weight is in $[c/(3S_1(8c^2)),2c]$. The zero-frequency value requires no division by the frequency.
+
+The [saddle estimate](../KSRefinement/SaddleTest.lean) uses a principal-mode right inverse $R$ of $L$. Test the first equation with $x+\delta Rz$, where $z$ is the multiplier. Positivity on this test field absorbs the cross term for a single choice of $\delta$ at all meshes. [TentMoment.lean](../KSRefinement/TentMoment.lean) and [AliasBlock.lean](../KSRefinement/AliasBlock.lean) give the [upgrade to two derivatives](../KSRefinement/SaddleRegularity.lean).
+
+For a homogeneous first equation, [Quadratic.projected_zero](../KSRefinement/SaddleInverse.lean) uses the test gradient of $P d^*x$ itself. The constraint commutes with the gradient, so the multiplier drops out. The test gives $dP d^*x=0$. Orthogonality then gives $P d^*x=0$. [FiberMinimum.lean](../KSRefinement/FiberMinimum.lean) proves constrained minimality, equality of the curl for any two minimizers, and uniqueness in this gauge.
+
+[Quadratic.effective](../KSRefinement/CoarseCurl.lean) compares the minimum with the squared coarse curl. The face average multiplies the tent by the two longitudinal box factors. This is a contraction. On the principal mode its absolute value is at least $2^{-8}$. Using the principal-mode lift as a competitor proves the upper bound with factor $256^2$, even in the harmonic sector.
+
+## Localization, composition and cutoff comparison
+
+[Slab.G3](../KSRefinement/SlabEstimate.lean) bounds the field, its physical derivatives and their half-Hölder seminorm on the whole cover. The input can be any bounded real field, including any periodic field. The estimate uses the exponentially weighted sum of its absolute values around the cell of the evaluation point.
+
+The proof first continues the [saddle operator](../KSRefinement/ContinuedSystem.lean) to complex coarse momenta, using opposite phases in the two slots of the continued curl. [StripInverse.lean](../KSRefinement/StripInverse.lean) controls the inverse on a strip independent of the mesh. The [per-alias bound](../KSRefinement/StripSummation.lean) contains a product of three squared reciprocal factors. This permits the half-derivative moment even on the strip. [ContourDecay.lean](../KSRefinement/ContourDecay.lean) moves the integral in the direction of maximal displacement. Fourier inversion on the three circles then gives the [response to plane waves](../KSRefinement/PlaneAction.lean), the [gauge identity](../KSRefinement/SlabGauge.lean) and [reproduction of constants](../KSRefinement/ConstantMode.lean).
+
+[Block.G4](../KSRefinement/InducedComposition.lean) proves exact composition of the averaged angular kernels. In [GroupEquations.lean](../KSRefinement/GroupEquations.lean) the fine equations split into the equations for the separate intermediate aliases. Each solution is uniquely determined by its own intermediate average. This gives composition on the cover by absolutely convergent sums. [BlockLocalization.lean](../KSRefinement/BlockLocalization.lean) controls derivatives by averaging along the microscopic walk.
+
+[Slab.G5](../KSRefinement/WilsonVariation.lean) compares the slab and Wilson forms directly on each Fourier fiber. It uses the [oscillator series error](../KSRefinement/WilsonWeight.lean) and moves one curl onto the test function. [Dyadic.G6](../KSRefinement/DyadicEstimate.lean) proves
+
+$$
+  \|T_{1/N,1}v - I T_{1/(2N),1}v\|_{H^1_{1/N}}
+       \le C(c)N^{-1}\|v\|.
+$$
+
+Here restriction sums the eight fine aliases of each coarse mode. The proof first uses a tent average so the difference satisfies the coarse constraint exactly. [DyadicGauge.lean](../KSRefinement/DyadicGauge.lean) controls the gauge error and the replacement of the average by restriction. For the [Euler equation](../KSRefinement/DyadicResidual.lean) the vertex factor controls the extra fine derivative even at frequencies where the coarse difference is zero.
+
+[DyadicCount.lean](../KSRefinement/DyadicCount.lean) counts at most $(4\sqrt N)^3$ modes below the cutoff $\sqrt N$. Cauchy–Schwarz gives $O(N^{-1/4})$ on this set. The half-derivative moment gives the same bound on its complement. [DyadicKernel.lean](../KSRefinement/DyadicKernel.lean) transfers the bound for fields and first differences to each pair of sites. [Block.derivative_comparison](../KSRefinement/BlockCutoffs.lean) gives the difference of the induced physical derivatives at microscopic counts $2^k s^m,2^l s^m$ bounded by $C(c,p)s^{-pm}\exp[-(1-4p)\alpha d]$ for every $0<p<1/4$. Both preliminary exponents are arbitrary. The derivative comparison uses any fixed output ratio at least two, with the same constant for all such ratios.
+
+## From a scalar lift to all diagonal products
+
+[Cover.GaussianLifts](../KSRefinement/GaussianLifts.lean) specifies untranslated scalar kernels on $\mathbb Z^3$. Its fields include the first-difference estimate in angle units, exact scalar composition, covariance under coarse translations, preservation of point-source gradients and bounded columns for one step. [Block.lifts](../KSRefinement/SlabHierarchy.lean) supplies these data for every positive preliminary factor. [Block.compared](../KSRefinement/BlockCutoffs.lean) supplies the two-cutoff comparison for the dyadic families at exponent $1/8$.
+
+1. [Cover.circulation_mass](../KSRefinement/CoverDecay.lean) proves (1). [Cover.tree_bound](../KSRefinement/CoverDecay.lean) proves the weighted and unweighted forms of (16). The [coordinate tree](../KSRefinement/TreeCoordinates.lean) needs only two signed strips and at most $2D$ plaquettes for a link based at distance $D$.
+2. [Cover.tree_compose](../KSRefinement/TreeSum.lean) cancels the intermediate gradients. Absolute convergence permits regrouping the endpoints by vertex for potentials growing linearly. [Cover.curvature](../KSRefinement/CurlEstimate.lean) gives the $n^{-2}$ curl estimate for bounded inputs including periodic lifts with flat holonomy. [ChildPaths.lean](../KSRefinement/ChildPaths.lean) and [ShiftedRows.lean](../KSRefinement/ShiftedRows.lean) keep track of the changing origins. [ColorRows.lean](../KSRefinement/ColorRows.lean) carries the three colors without a loss at each scale.
+3. Coefficients store $e^{\mu D}F$ in a real $\ell^1$ space over ordered lists of links. [TensorRows.lean](../KSRefinement/TensorRows.lean) applies the maximum-radius penalty to one leg at a time. [TensorCompose.lean](../KSRefinement/TensorCompose.lean) proves exact cancellation of the intermediate weights. [DiagonalProduct.lean](../KSRefinement/DiagonalProduct.lean) composes along each descendant path before taking a norm. The resulting bound in (17) is $C_k n^{4-\ell-2k}$ with one prefactor for the whole product.
+4. [RootedJets.lean](../KSRefinement/RootedJets.lean) derives the diagonal comparison by replacing one leg at a time. The constructors for the existing jet induction still need bounds on the Gaussian coefficient, the initial data, the triangular source and its Lipschitz dependence, as well as the one-step identity.
+
+## Why the classical assignment is triangular
+
+[Envelope.assignment](../KSRefinement/Envelope.lean) proves (14) by squeezing each difference quotient between the two perturbation values at minimizers on a common feasible set. It uses minimization of the sum only. Continuity of the perturbation values along the segment suffices.
+
+The ray parameter $t$ in the following estimates measures the size of the background field. [Envelope.critical_displacement](../KSRefinement/CriticalShift.lean) applies quadratic growth in the chart to two minima whose energies differ by a perturbation starting at degree $k$. The change of the minimizing coordinates is $O(t^{k-1})$. For each individual root, the nonlinear density has first differences bounded by $O(t^2)$ times the displacement. Thus [Envelope.root_variation](../KSRefinement/RootVariation.lean) places this contribution in $O(t^{k+1})$, including $k=3$. A degree-$k$ input evaluated on the first-order field accounts for the full degree-$k$ change.
+
+[TaylorForm.lean](../KSRefinement/TaylorForm.lean) realizes the weighted arrays as continuous multilinear forms on fields with polynomial growth. [FieldLift.lean](../KSRefinement/FieldLift.lean) proves exact substitution. [RayTaylor.lean](../KSRefinement/RayTaylor.lean), [FormPolarization.lean](../KSRefinement/FormPolarization.lean) and [SymmetricArray.lean](../KSRefinement/SymmetricArray.lean) recover the symmetric coefficient array from ray evaluations. [Rooted.Hierarchy.Assignment.step](../KSRefinement/RootAssignment.lean) then proves (15) from the specified assignments, Taylor expansions, chart bounds and minimum comparisons for the functions before truncation.
+
+## Regular fields and assigned energy
+
+[BlockConstraint.lean](../KSRefinement/BlockConstraint.lean) proves the right inverse property for the averaged tent lift. [CurlExtraction.lean](../KSRefinement/CurlExtraction.lean) controls a coarse curl by the assigned quadratic powers in nearby cells. [SignalGauge.lean](../KSRefinement/SignalGauge.lean) proves invariance under the rooted tree gauge. [AssignedColors.lean](../KSRefinement/AssignedColors.lean) identifies the sum over the three color components with the quadratic density. [RootTransition.lean](../KSRefinement/RootTransition.lean) compares the two local tree conventions.
+
+For short slabs, [QuadraticCoercivity.lean](../KSRefinement/QuadraticCoercivity.lean) proves the Gaussian lower bound on sufficiently regular periodic fields. [TrialCoercivity.lean](../KSRefinement/TrialCoercivity.lean) controls the full polynomial action for a regular interaction. The positivity and smallness hypotheses are explicit, including the admissible decay rate.
+
+## Scope
+
+The identification of the nonlinear block's linearization with the averaged constraint and the interacting one-step integrals require more work. [Block.uniform](../KSRefinement/BlockCutoffs.lean) gives a bound under its input recursion. [SourceAssembly.lean](../KSRefinement/SourceAssembly.lean) verifies regularity for the specified finite diagrams. Showing that the actual nonlinear integration produces the required sources remains an analytic task. See [Uniformity.md](Uniformity.md) for the nonflat inverse and Morse estimates and [Status.md](Status.md) for the assumptions in the convergence theorems.

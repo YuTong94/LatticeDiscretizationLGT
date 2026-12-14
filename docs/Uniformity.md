@@ -1,0 +1,101 @@
+# Uniform exponential bounds for spatial refinement
+
+**Lean derives uniform exponential inverse bounds in §§4.3–4.7 from explicit estimates on the original matrices and the local interactions.** The proof constructs the minimum and chooses one positive decay exponent before the refinement depth, cutoff and torus dimensions. No estimate for the nonflat inverse at a previous level enters the argument. The remaining model-specific problem is to construct the input data for the interacting Kogut–Susskind block at every regular background.
+
+**The main entry points answer different questions.** All names below are relative to the namespace `KS`. Each file is in the source directory `KSRefinement`.
+
+| Question | Start here |
+|---|---|
+| How is a level-independent bound obtained for the four matrices? | [`Refinement.lean`](../KSRefinement/Refinement.lean) · `Decay.all_refinements` |
+| Where is the critical point constructed, independently of that choice of paths? | [`Phase.lean`](../KSRefinement/Phase.lean) · `Decay.uniform_phase` |
+| When do regular dyadic fields satisfy the smallness conditions? | [`RegularPhase.lean`](../KSRefinement/RegularPhase.lean) · `Decay.regular_refinements` |
+| How does one get the change in energy in (8)? | [`Morse.lean`](../KSRefinement/Morse.lean) · `Decay.Phase.Solved.morse` |
+| Which analytic inputs are still needed for (P)? | [`Model.spatial_refinement`](../KSRefinement/SpatialRefinement.lean) and [`Model.response_refinement`](../KSRefinement/ResponseConvergence.lean), with hypotheses explained in the [status guide](Status.md) |
+
+## The uniform estimate
+
+**Distances count cells of the current block lattice.** An index consists of three periodic coordinates of arbitrary positive integer side counts and one of a fixed finite set of internal labels. The distance is the maximum of the three shortest cyclic coordinate distances. Distinct labels in the same cell have distance zero. For a real matrix $K$ on a nonempty index set, the weighted row norm is
+
+$$
+\lVert K\rVert_{\eta}
+=\max_i\sum_j e^{\eta d(i,j)}\lvert K_{ij}\rvert .
+$$
+
+**The flat comparison fixes a positive gap independently of the volume.** Write $\gamma>0$ for the coercivity constant of the original quadratic form relative to squared curl. Let $A,B>0$ bound the absolute row and column sums of the plaquette filling matrix in the tree gauge. Define
+
+$$
+g_0=\min\{1,\gamma/(AB)\},\qquad g=g_0/4.
+$$
+
+**The conclusion holds simultaneously for all nonnegative shifts.** For one choice of $\eta,V,W>0$, each of the four real symmetric matrices below satisfies $K\succeq gI$, $\lVert K\rVert_\eta\le W$, and
+
+$$
+\boxed{\displaystyle
+\lVert (K+uI)^{-1}\rVert_{\eta}\le \frac{V}{g/2+u}
+             =\frac{V}{g_0/8+u}\qquad (u\ge0).}
+$$
+
+**The four matrices in the phase theorem come from the same energy.** With $E$ the phase, $m$ its interior minimum on the chart and $v$ a displacement in the uniform ball, they are
+
+$$
+ E''(0),\qquad E''(m),\qquad E''(m+v),\qquad
+ \overline H(v)=2\int_0^1(1-t)E''(m+tv)\,dt .
+$$
+
+**The Lean statement establishes invertibility explicitly.** The predicate `Decay.Controlled` includes both multiplication identities at each shift. The bound implies entrywise exponential decay, and `Controlled.one_add` gives the manuscript's form with numerator $V/\min\{1,g/2\}$ and denominator $1+u$.
+
+**The quantifier order is the uniformity claim.** Fix the grouping ratio, internal labels, geometry constants, forward exponent and polynomial bounds. The theorem `uniform_phase` first chooses a localization radius, curvature tolerance, rate, row constants, chart radius and gradient tolerance. Only then does it quantify over the cutoff family member, arbitrary blocking depth, three side counts and phase. Those choices apply at every admissible level. The theorem `common_rates` combines finitely many kinds of preliminary and grouped steps by taking the minimum rates and gaps and the maximum numerator. Each kind may have infinitely many instances.
+
+**The dyadic specialization makes the smallness threshold precise.** For $h_n=a_0 2^{-n}$, the manuscript uses a regularity exponent $0<e\le 1/100$. Take fixed $G,s>0$ and fixed $K_0,D\ge0$. Under
+
+$$
+ 0\le\delta\le K_0(Gs h_n)^{1/2-e},
+ \qquad \lVert E'(0)\rVert_\infty\le D\delta ,
+$$
+
+one $n_0$ suffices for all $n\ge n_0$, even as the number of earlier blocking steps varies independently. This is the conclusion of `regular_refinements`. The theorem does not infer positivity for coarse, irregular backgrounds. Extending a bound through any exceptional initial levels requires corresponding positive gaps there.
+
+## How the proof avoids circularity
+
+**The flat gap comes from a reconstruction identity.** In [`FlatGap.lean`](../KSRefinement/FlatGap.lean), $L$ is the linearized constraint and $C$ is curl. A right inverse of $L$ gives the orthogonal splitting. The identity $FC+JL=I$ gives $v=FCv$ on $\ker L$. Summing the row and column bounds on $F$ gives $\lVert v\rVert_2^2\le AB\lVert Cv\rVert_2^2$. The auxiliary Gaussian has gap one in the complementary directions. The constructor `FlatGeometry.ofPaths` accepts weighted path fillings and support counts.
+
+**The inverse estimate uses a single exponential conjugation.** For a symmetric matrix with gap $g$ and row bound $W$ at exponent $\mu$, choose $0<q\le1$ with $qW\le g/2$. Conjugating by the diagonal weight $e^{q\mu d(i,j)}$ based at a fixed column $j$ costs at most $qW$ in the quadratic form. Testing on the weighted inverse column gives pointwise decay. Summation at $\eta=q\mu/2$ uses the geometric-series bound in [`TorusGrowth.lean`](../KSRefinement/TorusGrowth.lean). For $l$ internal labels one permissible numerator is
+
+$$
+ V=\max\left\{1,\ l\left(\frac{2}{1-e^{-\eta/3}}\right)^3\right\}.
+$$
+
+**The coefficient induction precedes the nonflat estimate.** The lemma `flat_reserve` supplies twice a working rate from flat quadratic data alone. The compression lemma absorbs fixed polynomial factors for a grouping ratio greater than four. The theorem `JetData.uniform` bounds the finite triangular system using a Gaussian bound, diagonal product bounds, bounded initial coefficients and source bounds on balls of strictly earlier degrees. The theorem `JetPair.uniform` gives the two-cutoff comparison at exponent $1/8$ under additional comparison estimates. For the nonlinear Hessians the allowed forward bound at depth $j$ is polynomial in the sum of the coefficient norms at that depth. The induction bounds this polynomial uniformly.
+
+**Localization loses a fixed fraction of the original gap once.** Normalized tent windows give a quadratic localization error controlled by a second distance moment. On each doubled box, `LocalTerms.near` splits the comparison into short interactions controlled by local Lipschitz estimates and long interactions controlled by their exponential tail. The local reference gauge may depend on the center. One fixed box size and curvature tolerance leave a gap of at least $g_0/2$ at the origin. The two moves in the chart cost at most $g_0/8$ each. The same proof covers the integral average.
+
+**The minimum is constructed without presupposing its existence.** In `Phase.solve`, constant paths first give the origin inverse. A frozen Newton iteration then contracts on a closed sup-norm ball. Derivative identities and the radial Hessian estimates imply quadratic growth, uniqueness and an interior stationary point. Only after constructing it does Lean apply the two-segment estimate at that point and all allowed displacements. The radius and initial gradient threshold are dimension independent.
+
+**Matrix functions preserve the chosen exponent.** The proof integrates the weighted row of the resolvent after diagonalization, using $u=t^2$ for the inverse square root. For the logarithm it uses the nonsingular integrand $(K-I)((1-t)I+tK)^{-1}$ on the unit interval. `Decay.all_functions` yields
+
+$$
+\begin{aligned}
+\lVert K^{-1/2}\rVert_\eta&\le V/\sqrt{g/2},\\
+\lVert K^{1/2}\rVert_\eta&\le WV/\sqrt{g/2},\\
+\lVert\log K\rVert_\eta&\le (W+1)\max\{1,V/\min(1,g/2)\}.
+\end{aligned}
+$$
+
+**The exact Morse identity follows by one-variable calculus.** For the positive square root $S(v)^2=\overline H(v)$, Lean proves
+
+$$
+ E(m+v)-E(m)=\tfrac12\lVert S(v)v\rVert_2^2.
+$$
+
+The proof of this identity does not establish the Jacobian formula or the required bounds on all derivatives of the nonlinear substitution.
+
+**Local changes can have small interior effects even when the matrices do not agree exactly.** Suppose two matrices obey the same inverse estimate and have forward row bounds $C_1,C_2$ at rate $\eta$. Let $\epsilon$ bound the unweighted rows of the difference restricted to both indices inside the radius-$M$ ball about $x$. For $Q=V/(g/2)$, `Controlled.local_change_le` proves
+
+$$
+ \sum_z\lvert (K_1^{-1})_{xz}-(K_2^{-1})_{xz}\rvert
+ \le Q^2\bigl(\epsilon+(C_1+C_2)e^{-\eta M}\bigr).
+$$
+
+## Relation to the main theorem
+
+The hypotheses on Gram matrices, nonflat lifts, interaction derivatives and local charts have to be established for the actual regular KS block integrals. The Morse identity gives the energy along the change of variables. The determinant and the transformed measure require further arguments. The [status guide](Status.md) separates this problem from the finite-lattice construction and the estimates already available for the averaged tent constraint.

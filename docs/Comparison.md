@@ -1,0 +1,55 @@
+# From thermal traces to a conditional convergence theorem
+
+The [status guide](Status.md) identifies the hypotheses at each step. The names below are relative to the Lean namespace `KS`.
+
+## From the Hamiltonian to the Euclidean law
+
+[`Hamiltonian.lean`](../KSRefinement/Hamiltonian.lean) defines the left link derivatives, their second derivatives and the pointwise Hamiltonian
+$H=(G/2)\sum_e C_e+4W/(Ga^2)$.
+The proof checks the bare coupling substitution and the spin-$1/2$ eigenvalue $3/4$ on every real-linear coordinate of one link. The plaquette energy $W$ also generates the Wilson flow.
+
+[`Wilson.lean`](../KSRefinement/Wilson.lean) represents $SU(2)$ by unit quaternions, relates the real part to the normalized trace and proves gauge covariance along paths. [`Energy.lean`](../KSRefinement/Energy.lean) proves dissipation in the Casimir metric. [`WilsonODE.lean`](../KSRefinement/WilsonODE.lean) proves global existence, preservation of the link constraints, uniqueness and continuity in the initial configuration. [`FlowGauge.lean`](../KSRefinement/FlowGauge.lean) proves equivariance by differentiating gauge invariance of the energy and applying uniqueness. These proofs construct the flow used in `Model.insertion`.
+
+At each mesh, [`Physical.lean`](../KSRefinement/Physical.lean) specifies the two analytic inputs to `Model`.
+
+* `Hamiltonian.Spectrum` supplies a Hilbert basis of the entire gauge-invariant subspace of spatial $L^2$, with continuous representatives in the differential domain solving $H\psi_i=E_i\psi_i$.
+* `Hamiltonian.Heat` supplies continuous, strictly positive, symmetric, simultaneously gauge-invariant kernels for $t>0$. It requires the generator identity $\partial_t K_t f=-K_t(Hf)$ on the stated test functions, with the identity at zero and a right derivative there.
+
+Lean constructs both objects. [The finite-lattice proof guide](FiniteLattice.md) describes the main steps. In particular, [`Identification.lean`](../KSRefinement/Identification.lean) identifies every eigenbasis allowed by `Spectrum` with a diagonalization of the physical self-adjoint operator. It proves uniqueness of the positive-time kernels, the exact slab laws and the normalized trace at fixed physical parameters. The construction permits constants depending on the lattice size and spacing.
+
+The proof of the trace identity starts from the spectral series for the Gibbs operator.
+
+1. `Heat.action` solves the scalar evolution on the eigenfunctions. [`KernelCycle.lean`](../KSRefinement/KernelCycle.lean) contracts the cyclic Haar integral, and [`Transfer.lean`](../KSRefinement/Transfer.lean) computes the action of the projected powers.
+2. [`HeatComposition.lean`](../KSRefinement/HeatComposition.lean) proves equality of the continuous projected kernel rows from their basis coefficients. In particular, the power at time step $\beta/k$ with $k$ factors equals the square at half time, including on the diagonal, for every integer $k>0$.
+3. [`Parseval.lean`](../KSRefinement/Parseval.lean) and [`Thermal.lean`](../KSRefinement/Thermal.lean) give the spectral expansion and normalization. `Model.partition` proves summability and strict positivity of the partition sum. `Model.euclidean` identifies the correlation with the exact slab expectation. `Model.subdivision` proves equality of the time-zero probability measures for all positive initial counts $T,T'$, with $T2^n,T'2^n$ slices at level $n$. The spectral correlation itself is independent of this auxiliary choice.
+4. [`GibbsTrace.lean`](../KSRefinement/GibbsTrace.lean) constructs the Gibbs operator as a norm-convergent sum of weighted rank-one projections. `Gibbs.HasTrace A z` means the diagonal of $A$ sums to $z$ in every Hilbert basis indexed by the natural numbers. `Gibbs.trace_mul` proves this for the product of the Gibbs operator with any bounded linear operator, by bounding the double series using Parseval before interchanging sums.
+5. [`PhysicalTrace.lean`](../KSRefinement/PhysicalTrace.lean) constructs the bounded multiplication operator on the gauge-invariant subspace. `Model.gibbs_eigen`, `Model.gibbs_trace_pos` and `Model.insertion_trace` verify the spectral action, positivity of the denominator and the numerator formula. These yield the basis-independent trace ratio used above.
+
+The earlier entry points `assembled_P`, `parseval_P`, `spectral_P` and `theorem_P` remain available. [`transfer_P`](../KSRefinement/Dyadic.lean) provides a separate proof from one-step spectral data. It uses the midpoint on all levels $n\ge1$, so the initial time count may be odd.
+
+## Two comparisons through a common lattice
+
+**The two comparisons use the same maps to the common lattice.** On the coefficient route, `PairData` in [`Convergence.lean`](../KSRefinement/Convergence.lean) stores measurable maps from levels $n,m$ to level $i$. Their pushforwards appear in `CoarseData`. Their compositions with the level-$i$ observable appear in the two `ObservableData` terms. [`Comparison.lean`](../KSRefinement/Comparison.lean) proves (A) by Hahn decomposition with total variation defined as the supremum over measurable events. This explains the factor two.
+
+**The coefficient route compares laws by iteration and normalization.** [`Iteration.lean`](../KSRefinement/Iteration.lean) proves the triangular induction for the degrees $k\ge2$, $2\ell+k\le12$, at the rate exponent $1/8$. [`Transport.lean`](../KSRefinement/Transport.lean) propagates multiplicative errors through positive fiber integrals, tracks field-independent constants and bounds the normalized densities. [`Chessboard.lean`](../KSRefinement/Chessboard.lean) proves a uniform tail bound from a mixed-scale recurrence. [`Coarse.lean`](../KSRefinement/Coarse.lean) combines these estimates and removes the restrictions to the regular events.
+
+**The estimate on the observables requires a successful reconstruction.** [`Observe.lean`](../KSRefinement/Observe.lean) deduces domination of a conditional history law by its trial law from the factorization and one-step errors. The proofs in [`HistoryTail.lean`](../KSRefinement/HistoryTail.lean) and [`Reconstructed.lean`](../KSRefinement/Reconstructed.lean) derive the exceptional probability and observable comparison from a trial coupling, conditional stopping estimates, the initial mismatch and bounds along flow intervals. [`Cutoffs.lean`](../KSRefinement/Cutoffs.lean) verifies the time-window condition for $\delta=b^{1/10}$, where lengths in this calculation are in units of the period. [`Stability.lean`](../KSRefinement/Stability.lean) substitutes the bound on the random size parameter into the deterministic error estimate. The proof uses the exceptional probability and the absolute bound two on the complement to obtain (L2).
+
+**The final scale choice includes integer rounding.** [`Scales.lean`](../KSRefinement/Scales.lean) chooses two levels on a common grouped dyadic hierarchy. For $x=\log(L/a_n)$, $y=\log(L/b)$ and $z=\log(L/S)$, the ranges used in the calculation are
+
+$$
+\frac{x}{64}\le y\le\frac{x}{48}, \qquad
+\frac{\log x}{10^8}\le z\le\frac{2\log x}{10^8}.
+$$
+
+The lower bound on $z$ makes the exceptional probability small enough. The upper bound gives $\exp(10^7 z)\le x^{1/5}$, so the positive stability exponent is dominated by the negative term $0.017y$. [`Rate.lean`](../KSRefinement/Rate.lean) and [`Limit.lean`](../KSRefinement/Limit.lean) carry out the comparison and pass to the limit by completeness of the real numbers.
+
+### The response argument in §11
+
+[`Tilt.lean`](../KSRefinement/Tilt.lean) proves the convexity and derivative bounds for bounded exponential tilts. [`RoundedResponse.lean`](../KSRefinement/RoundedResponse.lean) handles rounding to a grouped dyadic mesh. [`ResponseTV.lean`](../KSRefinement/ResponseTV.lean) passes from a bound on the absolute logarithmic response to the distance between endpoint laws, using a countable dense set of interpolation parameters and continuity to obtain one common full-measure set.
+
+Under the interpolation hypotheses with $C\ge0$, $0<a\le1/2$, $a^{1/64}/s\le b\le a^{1/64}$ and $s=2^k$, [`Response.Interpolation.tv`](../KSRefinement/Interpolation.lean) proves
+$$
+ d_{\rm TV}(\nu_0,\nu_1)\le 7 C s^5 a^{31/512}.
+$$
+[`ResponsePair.atScales`](../KSRefinement/ResponseConvergence.lean) applies this estimate to the conditional pushforwards, removes the restrictions to the regular events and uses the same two reconstruction maps to compare observables. Both routes then apply `convergence_of_comparison`.

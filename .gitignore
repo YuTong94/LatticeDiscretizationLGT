@@ -1,0 +1,36 @@
+# Lean and Lake
+.lake/
+*.olean
+*.olean.*
+*.ilean
+*.trace
+*.c.o
+*.profdata
+*.log
+
+# TeX intermediate files. Keep the manuscript PDF.
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+
+# Local development
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+.idea/
+.vscode/
+*~
+*.swp
+__pycache__/
+*.py[cod]
+.venv/

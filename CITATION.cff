@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+type: software
+title: "KS Spatial Refinement — Lean formalization of equal-time thermal Wilson loops"
+message: >-
+  Please cite this software and identify the commit used. The repository
+  includes a research draft and a partial Lean formalization. The quantitative
+  convergence theorem has explicit multiscale hypotheses.
+authors:
+  - name: "KS Spatial Refinement contributors"
+version: "0.1.0"
+abstract: >-
+  A Lean 4 project for the SU(2) Kogut–Susskind Hamiltonian in two spatial
+  dimensions. It constructs the finite-lattice spectrum and heat kernel,
+  relates thermal traces to Euclidean expectations, and proves a conditional
+  spatial refinement estimate for flowed Wilson loops.
+keywords:
+  - Lean 4
+  - formal verification
+  - lattice gauge theory
+  - Kogut–Susskind Hamiltonian
+  - Wilson loops

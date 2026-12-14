@@ -1,0 +1,67 @@
+# Spatial refinement of equal-time thermal Wilson loops
+
+[Manuscript PDF](manuscript/KS_spatial_refinement_revised.pdf) · [TeX source](manuscript/KS_spatial_refinement_revised.tex) · [Proof status](docs/Status.md) · [Lean entry point](KSRefinement/PhysicalExistence.lean) · [Verification](#verification)
+
+This repository contains a research draft and a Lean 4 formalization for the $2+1$ dimensional $SU(2)$ Kogut–Susskind Hamiltonian. The problem is to control the change in thermal Wilson loop correlations as the spatial lattice spacing is halved at fixed physical volume, temperature, coupling, rectangular contours and positive flow times.
+
+**Lean constructs the finite-lattice model. The spatial convergence claim (P) remains conditional.** Both routes to (P) require a uniform comparison of probability laws and a successful reconstruction of the flowed observables. Establishing these hypotheses for the interacting model remains open in this formalization.
+
+## Main results
+
+| Status | Lean declaration | Scope |
+| --- | --- | --- |
+| Verified from physical parameters | [`KS.PhysicalParameters.model`](KSRefinement/PhysicalExistence.lean#L60) | Constructs the physical spectrum and positive heat kernel at each dyadic spacing. |
+| Verified from physical parameters | [`exact_trace` and `subdivision`](KSRefinement/PhysicalExistence.lean#L73) | The trace denominator is positive. The normalized trace equals a Euclidean expectation. The time-zero law is independent of the positive initial time count. |
+| Conditional on `Construction` | [`trace_refinement`](KSRefinement/PhysicalExistence.lean#L84) | Uses the coefficient comparison, regular laws and reconstructed observables. |
+| Conditional on `ResponseConstruction` | [`response_trace_refinement`](KSRefinement/PhysicalExistence.lean#L89) | Uses absolute conditional response and the same kind of observable comparison. |
+
+For $a_n=a_0 2^{-n}$ let $R_n$ denote the real part of the thermal trace ratio. The exact trace identity shows the ratio is real. Under either set of hypotheses, [`KS.RefinementBound`](KSRefinement/Dyadic.lean#L62-L69) gives a limit $v$, positive constants $C,c$ and an index $n_0$ such that for every $m\ge n\ge n_0$,
+
+$$
+\max\{ |R_n-R_m|, |R_n-v| \}
+\le C\exp\!\left(-c\,[\log(L/a_n)]^{10^{-11}}\right).
+$$
+
+It also gives absolute summability of the errors relative to $v$ and of the consecutive differences. See [the exact remaining assumptions](docs/Status.md) before using this result.
+
+## Verification
+
+Use Git and [Elan](https://github.com/leanprover/elan). From the repository root, run
+
+```sh
+lake exe cache get
+bash verify.sh
+```
+
+The first run downloads dependencies and cached Mathlib artifacts. [`lean-toolchain`](lean-toolchain) pins Lean 4.19.0 and [`lake-manifest.json`](lake-manifest.json) pins Mathlib and its dependencies. Keep the manifest in place to reproduce this snapshot.
+
+[`verify.sh`](verify.sh) checks the root imports and scans the library for placeholders and prohibited declarations. It runs the Lake build with warnings treated as errors and executes [`Audit.lean`](Audit.lean). The audit inspects every safe declaration in the project modules, including private helpers and generated declarations. It permits only `propext`, `Classical.choice` and `Quot.sound`. An analytic hypothesis passed as an argument to a theorem remains a hypothesis after a successful audit.
+
+[Verification notes](docs/Verification.md) describe the local checks. The [GitHub Actions workflow](.github/workflows/verify.yml) repeats the Lean verification and compiles the manuscript in a separate job.
+
+## Reading guide
+
+| Topic | Guide |
+| --- | --- |
+| Model, user-facing theorems and open assumptions | [Proof status by manuscript section](docs/Status.md) |
+| Spectrum, heat kernel and operator domains | [Finite lattices](docs/FiniteLattice.md) |
+| Constrained Gaussian field and coefficient estimates | [Gaussian interpolation](docs/Gaussian.md) |
+| Inverse bounds, local changes of variables and the Morse identity | [Uniform exponential estimates](docs/Uniformity.md) |
+| Common lattice, choice of scales and response comparison | [From traces to the conditional limit](docs/Comparison.md) |
+| Adapted proofs and archive checks | [External Lean sources](docs/ExternalSources.md) |
+
+To inspect the exact types after building, open [`Audit.lean`](Audit.lean) or run `lake env lean -DwarningAsError=true Audit.lean`. [`KSRefinement.lean`](KSRefinement.lean) imports the full library.
+
+## Manuscript
+
+The [PDF](manuscript/KS_spatial_refinement_revised.pdf) is built from the included research draft. With `latexmk` and pdfLaTeX installed, run
+
+```sh
+bash manuscript/build.sh
+```
+
+The script checks for unresolved references. The mathematical status of the draft is recorded separately in [Proof status](docs/Status.md).
+
+## Citation and attribution
+
+[`CITATION.cff`](CITATION.cff) describes the software. Please identify the commit used when citing a proof. The manuscript contains no author byline. [Third-party notices](THIRD_PARTY.md) identify the adapted proofs and their licenses. No project-wide license has been specified for the original material.
