@@ -78,6 +78,7 @@ import KSRefinement.Coarse
 import KSRefinement.CoarseCurl
 import KSRefinement.CoefficientSeries
 import KSRefinement.Coercivity
+import KSRefinement.ColorMatrix
 import KSRefinement.ColorRows
 import KSRefinement.CommonEndpoint
 import KSRefinement.CommonRate
@@ -173,10 +174,12 @@ import KSRefinement.FiniteHeat
 import KSRefinement.FiniteRayleigh
 import KSRefinement.FiniteStencil
 import KSRefinement.FlatCovariance
+import KSRefinement.FlatEnergy
 import KSRefinement.FlatFilling
 import KSRefinement.FlatGap
 import KSRefinement.FlatKernel
 import KSRefinement.FlatRule
+import KSRefinement.FlatSystem
 import KSRefinement.FlatTrees
 import KSRefinement.Flow
 import KSRefinement.FlowGauge
@@ -355,6 +358,7 @@ import KSRefinement.ReplayBalance
 import KSRefinement.ReplayLimit
 import KSRefinement.ReplayObservation
 import KSRefinement.ReplayedLaw
+import KSRefinement.ResidueEnergy
 import KSRefinement.Resolvent
 import KSRefinement.Response
 import KSRefinement.ResponseConvergence
@@ -371,6 +375,8 @@ import KSRefinement.RoundedResponse
 import KSRefinement.SaddleInverse
 import KSRefinement.SaddleRegularity
 import KSRefinement.SaddleTest
+import KSRefinement.ScalarConstraint
+import KSRefinement.ScalarGrid
 import KSRefinement.Scales
 import KSRefinement.SectorMoment
 import KSRefinement.SeedComparison
@@ -493,6 +499,7 @@ import KSRefinement.TorusGrowth
 import KSRefinement.TorusPattern
 import KSRefinement.TorusRow
 import KSRefinement.TorusSlices
+import KSRefinement.TorusStencil
 import KSRefinement.Transfer
 import KSRefinement.TransitionEnergy
 import KSRefinement.Transport

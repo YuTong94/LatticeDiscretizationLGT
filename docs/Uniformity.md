@@ -55,6 +55,21 @@ $$
 
 one $n_0$ suffices for all $n\ge n_0$, even as the number of earlier blocking steps varies independently. This is the conclusion of `regular_refinements`. The theorem does not infer positivity for coarse, irregular backgrounds. Extending a bound through any exceptional initial levels requires corresponding positive gaps there.
 
+## Uniform gaps for the actual periodic flat rule
+
+For $s=2^k$ let $X$ consist of a free fine bond and a color, $Y$ of a coarse bond and a color, and $Z$ of a fine site, an ordered pair of directions and a color. [The three matrices](../KSRefinement/FlatSystem.lean) $L,R,C$ use the [finite section and curl filling](Gaussian.md#a-finite-right-inverse-at-identity). The source values extend by zero on the trees. Here $R$ denotes the explicit local section. The orthogonal projection is computed separately from $L$.
+
+For fixed $k$, there exist $g,D>0$ independent of both periods such that
+
+$$
+LR=I,\qquad LL^*\ge g I,\qquad
+Lx=0\ \Longrightarrow\ \|x\|_2^2\le D\|Cx\|_2^2.
+$$
+
+The proof [splits fine sites into anchors and offsets](../KSRefinement/ResidueEnergy.lean). For each fixed displacement the anchors stay distinct on every torus. This controls [the sum of squared stencil values](../KSRefinement/TorusStencil.lean) even when distinct displacements wrap to the same point. The [covering estimates](../KSRefinement/FlatEnergy.lean) descend to [one channel](../KSRefinement/ScalarConstraint.lean) and then to [all colors](../KSRefinement/ColorMatrix.lean). These bounds apply to all positive coarse periods, including a period of one.
+
+Consequently, if the quadratic form $H$ dominates $\gamma\|Cx\|_2^2$, then `Flat.uniform_hessian` gives gap $\min(1,\gamma/D)$ for the projected form plus the auxiliary Gaussian. This route takes the curl inequality for $H$ as input.
+
 ## How the proof avoids circularity
 
 **The flat gap comes from a reconstruction identity.** In [`FlatGap.lean`](../KSRefinement/FlatGap.lean), $L$ is the linearized constraint and $C$ is curl. A right inverse of $L$ gives the orthogonal splitting. The identity $FC+JL=I$ gives $v=FCv$ on $\ker L$. Summing the row and column bounds on $F$ gives $\lVert v\rVert_2^2\le AB\lVert Cv\rVert_2^2$. The auxiliary Gaussian has gap one in the complementary directions. The constructor `FlatGeometry.ofPaths` accepts weighted path fillings and support counts.
