@@ -86,6 +86,12 @@ $$
 
 Here $V$ is the number of fine sites. The bound holds for $t\ge 0$, $t+12\|x\|_\infty\le 1$ and $\|x\|_\infty$ below a fixed logarithm radius. The constant precedes the periods, grouping and microscopic ratio. The zero-coupling case identifies the quadratic term. Extending the gap to nonflat backgrounds and a full neighborhood of a constrained minimum is a separate estimate.
 
+### Differentiation of the infinite density
+
+[`Smooth.density_bound`](../KSRefinement/SmoothDensity.lean) controls a rooted density in any real normed parameter space. If the derivative of each link at order $j\le n$ has operator norm at most $a^j$, a tuple of length $k$ and radius $R$ costs at most a constant times $(6ka(1+R))^j$. The estimate counts repeated traversals of a periodic link. The exponential weight absorbs $(1+R)^n$, so the original coefficient norm controls the differentiated series. The bound is uniform over the root and the two periods.
+
+[The link extension](../KSRefinement/ClippedLinks.lean) agrees with the exact exponential chart for $\|x\|_\infty<1/3$. [The root estimate](../KSRefinement/SmoothPolynomial.lean) holds before summing over sites. [`Flat.local_derivatives`](../KSRefinement/TrialDerivatives.lean) gives $C_n D V$ for the scaled polynomial and all derivatives through order $n$ in that box when $|t|\le 1$ and every coefficient norm is at most $D$. It allows arbitrary reference fields. This is a bound in the operator norm for the supremum norm. Spatially weighted row bounds for the Hessian require further work.
+
 ## How the proof avoids circularity
 
 **The flat gap comes from a reconstruction identity.** In [`FlatGap.lean`](../KSRefinement/FlatGap.lean), $L$ is the linearized constraint and $C$ is curl. A right inverse of $L$ gives the orthogonal splitting. The identity $FC+JL=I$ gives $v=FCv$ on $\ker L$. Summing the row and column bounds on $F$ gives $\lVert v\rVert_2^2\le AB\lVert Cv\rVert_2^2$. The auxiliary Gaussian has gap one in the complementary directions. The constructor `FlatGeometry.ofPaths` accepts weighted path fillings and support counts.

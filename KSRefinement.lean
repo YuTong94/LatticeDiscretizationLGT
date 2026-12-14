@@ -62,6 +62,7 @@ import KSRefinement.Chessboard
 import KSRefinement.ChildPaths
 import KSRefinement.CircleUniqueness
 import KSRefinement.ClassicalTrial
+import KSRefinement.ClippedLinks
 import KSRefinement.ClosedFamily
 import KSRefinement.ClusterBox
 import KSRefinement.ClusterComplete
@@ -127,6 +128,7 @@ import KSRefinement.CurvatureBox
 import KSRefinement.CutoffRate
 import KSRefinement.Cutoffs
 import KSRefinement.DecayBasic
+import KSRefinement.DerivativeEnvelope
 import KSRefinement.DerivativeRows
 import KSRefinement.DiagonalProduct
 import KSRefinement.DifferentiatedLimit
@@ -449,6 +451,9 @@ import KSRefinement.SlabTrace
 import KSRefinement.SlabVelocity
 import KSRefinement.SliceEntropy
 import KSRefinement.SmoothConstraint
+import KSRefinement.SmoothDensity
+import KSRefinement.SmoothPathBounds
+import KSRefinement.SmoothPolynomial
 import KSRefinement.SmoothWords
 import KSRefinement.SourceAssembly
 import KSRefinement.SourceDiagram
@@ -532,6 +537,7 @@ import KSRefinement.TrialBounds
 import KSRefinement.TrialCoefficients
 import KSRefinement.TrialCoercivity
 import KSRefinement.TrialContinuity
+import KSRefinement.TrialDerivatives
 import KSRefinement.TrialExpansion
 import KSRefinement.TrialHamiltonian
 import KSRefinement.TrialLaw
