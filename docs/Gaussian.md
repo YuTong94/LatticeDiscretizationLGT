@@ -2,6 +2,20 @@
 
 The formulas below use the output spacing as length unit, as in §§3 and 4 of the [manuscript](../manuscript/KS_spatial_refinement_revised.tex). Names are relative to the namespace `KS`. There are two separate questions. The first concerns the constrained quadratic problem. The second concerns the nonlinear Taylor recursion, assuming the remaining estimates for the local interactions and the one-step integrals.
 
+## Differential of the SU(2) block map
+
+For curves of unit quaternions based at identity, [normalization](../KSRefinement/QuaternionJet.lean) leaves the weighted derivative unchanged because all tangent vectors have zero radial component. In the [raw block rule](../KSRefinement/BinaryVariation.lean) the connectors contribute the difference of two vertex terms. The adjusted frames cancel those terms in the centered rule. [The vertex variation](../KSRefinement/FrameVariation.lean) of a gauge transformation is its tent average.
+
+[The 27 weights](../KSRefinement/TentWeights.lean) agree with the law of the difference of two independent binary offsets. [`Binary.linear_group`](../KSRefinement/BinaryAverage.lean) identifies the derivative for a composition of $k$ steps. [`Binary.Varies.log_rate`](../KSRefinement/ExponentialLinks.lean) gives the derivative in the actual logarithmic coordinates, divided by $2^k$. This is exactly [`Block.block`](../KSRefinement/LinearBlock.lean) at ratio $2^k$.
+
+The estimate also holds at finite amplitude. Let $U_e=\exp(sA_e)$ with skew-adjoint quaternions $A_e$. Suppose $s>0$, $sM$ lies in the logarithm chart, and $\|A_e\|\le M$ on the input sites within distance $3(2^k-1)$ of the selected anchor. For each color component, [`Binary.physical`](../KSRefinement/ExponentialLinks.lean) bounds the discrepancy between the output logarithm divided by $2^k s$ and the linear average by
+
+$$
+\frac{8 C_{\log} 28^{2k}}{2^k} s M^2.
+$$
+
+The [normalization error](../KSRefinement/AverageRemainder.lean) and the [one-step word estimate](../KSRefinement/BinaryRemainder.lean) are quadratic. The [iteration](../KSRefinement/GroupedRemainder.lean) is local on the covering lattice. The prefactor is uniform in the volume at fixed $k$. It grows with $k$ and is insufficient on its own for arbitrarily many successive groups. The derivative at general curved backgrounds and the nonlinear constrained integral require additional estimates.
+
 ## The quadratic problem on a Fourier fiber
 
 [The actual spaces and symbols](../KSRefinement/FiberMaps.lean) include all $N^3$ fine aliases, the three directions of every link and the coarse momentum $\theta\in[-\pi,\pi]^3$. The positive integer $N$ is the ratio of spacings. The aliases $m_i=0,\ldots,N-1$ give the phases at $(\theta_i+2\pi m_i)/N$. The real norm on each array is its complex Euclidean norm. Origin aliases and harmonic components are included, also for $N=1$.

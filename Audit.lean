@@ -524,6 +524,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Model.regular_limit
 #check KS.PhysicalParameters.chart_trace
 #print axioms KS.PhysicalParameters.chart_trace
+#check KS.Block.raw_tangent
+#print axioms KS.Block.raw_tangent
+#check KS.Binary.Varies.raw_frame
+#print axioms KS.Binary.Varies.raw_frame
+#check KS.Binary.Varies.child
+#print axioms KS.Binary.Varies.child
+#check KS.Binary.commute
+#print axioms KS.Binary.commute
+#check KS.Binary.Varies.log_rate
+#print axioms KS.Binary.Varies.log_rate
+#check KS.Binary.grouped_local
+#print axioms KS.Binary.grouped_local
+#check KS.Binary.physical
+#print axioms KS.Binary.physical
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -886,6 +900,13 @@ run_cmd do
       `KS.Tile.Charts.rules,
       `KS.Model.regular_limit,
       `KS.PhysicalParameters.chart_trace,
+      `KS.Block.raw_tangent,
+      `KS.Binary.Varies.raw_frame,
+      `KS.Binary.Varies.child,
+      `KS.Binary.commute,
+      `KS.Binary.Varies.log_rate,
+      `KS.Binary.grouped_local,
+      `KS.Binary.physical,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
