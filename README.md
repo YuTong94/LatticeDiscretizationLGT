@@ -1,6 +1,6 @@
 # Spatial refinement of equal-time thermal Wilson loops
 
-[Manuscript PDF](manuscript/KS_spatial_refinement_revised.pdf) · [TeX source](manuscript/KS_spatial_refinement_revised.tex) · [Proof status](docs/Status.md) · [Lean entry point](KSRefinement/PhysicalExistence.lean) · [Verification](#verification)
+[Manuscript PDF](manuscript/KS_spatial_refinement_revised.pdf) · [TeX source](manuscript/KS_spatial_refinement_revised.tex) · [Proof status](docs/Status.md) · [Progress and next step](PROGRESS.md) · [Lean entry point](KSRefinement/PhysicalExistence.lean) · [Verification](#verification)
 
 This repository contains a research draft and a Lean 4 formalization for the $2+1$ dimensional $SU(2)$ Kogut–Susskind Hamiltonian. The problem is to control the change in thermal Wilson loop correlations as the spatial lattice spacing is halved at fixed physical volume, temperature, coupling, rectangular contours and positive flow times.
 
@@ -12,11 +12,13 @@ This repository contains a research draft and a Lean 4 formalization for the $2+
 | --- | --- | --- |
 | Verified from physical parameters | [`KS.PhysicalParameters.model`](KSRefinement/PhysicalExistence.lean#L60) | Constructs the physical spectrum and positive heat kernel at each dyadic spacing. |
 | Verified from physical parameters | [`exact_trace` and `subdivision`](KSRefinement/PhysicalExistence.lean#L73) | The trace denominator is positive. The normalized trace equals a Euclidean expectation. The time-zero law is independent of the positive initial time count. |
+| Verified for periodic backgrounds with small plaquettes | [`KS.Flat.orthogonal_rows`](KSRefinement/OrthogonalBounds.lean) | Gives the Gram gap and exponential bounds for the orthogonal right inverse and projections, uniformly in both periods. |
 | Conditional on `Construction` | [`trace_refinement`](KSRefinement/PhysicalExistence.lean#L84) | Uses the coefficient comparison, regular laws and reconstructed observables. |
 | Conditional on single-step comparisons and successful histories | [`replay_trace`](KSRefinement/ReplayLimit.lean) | Specializes the coefficient argument to the actual blocking maps and constructed backward laws. |
+| Conditional on chart data, a regular interaction and successful histories | [`chart_trace`](KSRefinement/ChartTrace.lean) | Derives the single-step comparisons from microscopic and grouped chart estimates at coupling $GL$. |
 | Conditional on `ResponseConstruction` | [`response_trace_refinement`](KSRefinement/PhysicalExistence.lean#L89) | Uses absolute conditional response and the same kind of observable comparison. |
 
-For $a_n=a_0 2^{-n}$ let $R_n$ denote the real part of the thermal trace ratio. The exact trace identity shows the ratio is real. Under either set of hypotheses, [`KS.RefinementBound`](KSRefinement/Dyadic.lean#L62-L69) gives a limit $v$, positive constants $C,c$ and an index $n_0$ such that for every $m\ge n\ge n_0$,
+For $a_n=a_0 2^{-n}$ let $R_n$ denote the real part of the thermal trace ratio. The exact trace identity shows the ratio is real. Under the stated trace comparison hypotheses, [`KS.RefinementBound`](KSRefinement/Dyadic.lean#L62-L69) gives a limit $v$, positive constants $C,c$ and an index $n_0$ such that for every $m\ge n\ge n_0$,
 
 $$
 \max\{ |R_n-R_m|, |R_n-v| \}
@@ -61,7 +63,7 @@ The [PDF](manuscript/KS_spatial_refinement_revised.pdf) is built from the includ
 bash manuscript/build.sh
 ```
 
-The script checks for unresolved references. The mathematical status of the draft is recorded separately in [Proof status](docs/Status.md).
+The script checks for unresolved references. The mathematical status of the draft is recorded separately in [Proof status](docs/Status.md) · [Progress and next step](PROGRESS.md).
 
 ## Citation and attribution
 
