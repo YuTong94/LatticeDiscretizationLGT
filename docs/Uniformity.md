@@ -68,6 +68,10 @@ $$
 
 The proof [splits fine sites into anchors and offsets](../KSRefinement/ResidueEnergy.lean). For each fixed displacement the anchors stay distinct on every torus. This controls [the sum of squared stencil values](../KSRefinement/TorusStencil.lean) even when distinct displacements wrap to the same point. The [covering estimates](../KSRefinement/FlatEnergy.lean) descend to [one channel](../KSRefinement/ScalarConstraint.lean) and then to [all colors](../KSRefinement/ColorMatrix.lean). These bounds apply to all positive coarse periods, including a period of one.
 
+[The logarithmic maps](../KSRefinement/ConstraintMaps.lean) use exactly these source and target indices. [The connector calculation](../KSRefinement/ConnectorRate.lean) identifies each color of the derivative, including the vertex terms for the raw convention. [`Flat.hard_derivative` and `Flat.plaquette_derivative`](../KSRefinement/SmoothConstraint.lean) prove that the Fréchet derivatives at identity are $L$ and $C$ respectively.
+
+[Small curvature excludes zeros of the quaternion denominators](../KSRefinement/RegularWords.lean) by putting each dependency box in its own tree gauge. The actual group map is [smooth there](../KSRefinement/SmoothWords.lean). In particular, [`Flat.smooth_box`](../KSRefinement/ChartSmoothBox.lean) gives one radius for the coarse curvature and the sup norm of the free coordinates on which the hard map is smooth to every finite order. This yields differentiability, with quantitative estimates on the sizes of derivatives away from identity still needed.
+
 Consequently, if the quadratic form $H$ dominates $\gamma\|Cx\|_2^2$, then `Flat.uniform_hessian` gives gap $\min(1,\gamma/D)$ for the projected form plus the auxiliary Gaussian. This route takes the curl inequality for $H$ as input.
 
 ## How the proof avoids circularity
