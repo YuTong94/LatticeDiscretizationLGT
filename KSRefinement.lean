@@ -280,6 +280,7 @@ import KSRefinement.PositiveWeight
 import KSRefinement.ProductQuantile
 import KSRefinement.ProjectedMass
 import KSRefinement.Projection
+import KSRefinement.PureExpansion
 import KSRefinement.QuadraticCoercivity
 import KSRefinement.QuaternionChart
 import KSRefinement.QuaternionLog
@@ -330,7 +331,10 @@ import KSRefinement.SectorMoment
 import KSRefinement.SeriesLimit
 import KSRefinement.SeriesPower
 import KSRefinement.ShellCoupling
+import KSRefinement.ShellFreeEnergy
 import KSRefinement.ShellParts
+import KSRefinement.ShellPolynomial
+import KSRefinement.ShellRecursion
 import KSRefinement.ShellSeries
 import KSRefinement.ShellTail
 import KSRefinement.ShellTilt

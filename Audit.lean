@@ -454,6 +454,24 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Shell.Pure.insertion
 #check KS.Shell.Pure.test
 #print axioms KS.Shell.Pure.test
+#check KS.Shell.Perturbation.admissible
+#print axioms KS.Shell.Perturbation.admissible
+#check KS.Shell.Pure.pairings
+#print axioms KS.Shell.Pure.pairings
+#check KS.Shell.Perturbation.step
+#print axioms KS.Shell.Perturbation.step
+#check KS.Shell.Perturbation.pure
+#print axioms KS.Shell.Perturbation.pure
+#check KS.Shell.Perturbation.insertion
+#print axioms KS.Shell.Perturbation.insertion
+#check KS.Shell.Perturbation.energy
+#print axioms KS.Shell.Perturbation.energy
+#check KS.Shell.Approx.integrate
+#print axioms KS.Shell.Approx.integrate
+#check KS.Shell.Perturbation.logarithm
+#print axioms KS.Shell.Perturbation.logarithm
+#check KS.Shell.fifth_order
+#print axioms KS.Shell.fifth_order
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -548,235 +566,251 @@ run_cmd do
       for c in d.constants do
         unless c.isUnsafe do ns := ns.push c.name
         if c.isTheorem then theorems := theorems + 1
-  unless ns.contains `KS.theorem_P && ns.contains `KS.thermal_convergence &&
-      ns.contains `KS.Decay.regular_refinements && ns.contains `KS.assembled_P &&
-      ns.contains `KS.Model.spatial_refinement && ns.contains `KS.Model.subdivision &&
-      ns.contains `KS.Model.response_refinement && ns.contains `KS.Model.trace_ratio &&
-      ns.contains `KS.Model.trace_refinement && ns.contains `KS.Hamiltonian.Poly.selfadjoint &&
-      ns.contains `KS.Hamiltonian.Poly.compact &&
-      ns.contains `KS.Hamiltonian.Poly.physical_selfadjoint &&
-      ns.contains `KS.Hamiltonian.Poly.family &&
-      ns.contains `KS.Hamiltonian.Poly.spectrum &&
-      ns.contains `KS.Hamiltonian.Poly.Family.generator &&
-      ns.contains `KS.Hamiltonian.Poly.Family.strict &&
-      ns.contains `KS.Hamiltonian.Poly.heat &&
-      ns.contains `KS.PhysicalParameters.exact_trace &&
-      ns.contains `KS.PhysicalParameters.subdivision &&
-      ns.contains `KS.Hamiltonian.Poly.Graph.in_operator &&
-      ns.contains `KS.Hamiltonian.Spectrum.physical_eigen &&
-      ns.contains `KS.Hamiltonian.Heat.unique &&
-      ns.contains `KS.Model.trace_independent &&
-      ns.contains `KS.PhysicalParameters.trace_refinement &&
-      ns.contains `KS.PhysicalParameters.response_trace_refinement &&
-      ns.contains `KS.Cover.curvature &&
-      ns.contains `KS.Cover.tree_compose &&
-      ns.contains `KS.Cover.circulation_mass &&
-      ns.contains `KS.Cover.box_bijective &&
-      ns.contains `KS.Rooted.Hierarchy.exact_product &&
-      ns.contains `KS.Rooted.Hierarchy.products &&
-      ns.contains `KS.Rooted.Hierarchy.comparison &&
-      ns.contains `KS.Cover.GaussianLifts.hierarchy &&
-      ns.contains `KS.Cover.GaussianLifts.uniform &&
-      ns.contains `KS.Envelope.assignment &&
-      ns.contains `KS.Envelope.critical_displacement &&
-      ns.contains `KS.Envelope.root_variation &&
-      ns.contains `KS.Envelope.coefficients &&
-      ns.contains `KS.Rooted.form_bound &&
-      ns.contains `KS.Rooted.LiftBound.substitute &&
-      ns.contains `KS.Rooted.Hierarchy.Assignment.step &&
-      ns.contains `KS.Fiber.G1 &&
-      ns.contains `KS.Fiber.G1_sum &&
-      ns.contains `KS.Fiber.Quadratic.projected_zero &&
-      ns.contains `KS.Fiber.Quadratic.G2 &&
-      ns.contains `KS.Fiber.Quadratic.effective &&
-      ns.contains `KS.Slab.hessian_action &&
-      ns.contains `KS.Slab.G2 &&
-      ns.contains `KS.Slab.constraints &&
-      ns.contains `KS.Slab.lift_bound &&
-      ns.contains `KS.Disk.persist &&
-      ns.contains `KS.Strip.denominator &&
-      ns.contains `KS.Strip.gram_lower &&
-      ns.contains `KS.Strip.system_real &&
-      ns.contains `KS.Strip.width_pos &&
-      ns.contains `KS.Strip.inverse_holo &&
-      ns.contains `KS.Strip.inverse_bound_H2 &&
-      ns.contains `KS.Strip.lift_real &&
-      ns.contains `KS.Strip.summation &&
-      ns.contains `KS.Strip.reconstruct_periodic &&
-      ns.contains `KS.Brillouin.decay &&
-      ns.contains `KS.Slab.physical_eq &&
-      ns.contains `KS.Slab.covariant &&
-      ns.contains `KS.Slab.kernel_bound &&
-      ns.contains `KS.Slab.gradient_bound &&
-      ns.contains `KS.Slab.holder &&
-      ns.contains `KS.Slab.differences &&
-      ns.contains `KS.Slab.G3 &&
-      ns.contains `KS.Brillouin.inversion &&
-      ns.contains `KS.Slab.plane_action &&
-      ns.contains `KS.Slab.gauge &&
-      ns.contains `KS.Slab.reproduce &&
-      ns.contains `KS.Grouping.nested &&
-      ns.contains `KS.Block.block_reconstruct &&
-      ns.contains `KS.Block.G4 &&
-      ns.contains `KS.Block.differences &&
-      ns.contains `KS.Block.holder &&
-      ns.contains `KS.Block.gauge &&
-      ns.contains `KS.Block.curvature &&
-      ns.contains `KS.Block.lifts &&
-      ns.contains `KS.Block.products &&
-      ns.contains `KS.Slab.G5 &&
-      ns.contains `KS.Dyadic.G6 &&
-      ns.contains `KS.Dyadic.gauge_sum &&
-      ns.contains `KS.Dyadic.residual_pair &&
-      ns.contains `KS.Dyadic.physical_error &&
-      ns.contains `KS.Dyadic.increment_error &&
-      ns.contains `KS.Block.derivative_comparison &&
-      ns.contains `KS.Block.close &&
-      ns.contains `KS.Block.compared &&
-      ns.contains `KS.Block.uniform &&
-      ns.contains `KS.SlabTime.path_minimum &&
-      ns.contains `KS.SlabTime.gap &&
-      ns.contains `KS.SlabTime.rooted_comparison &&
-      ns.contains `KS.SlabTime.coefficient_probe &&
-      ns.contains `KS.SlabTime.coefficient_symmetric &&
-      ns.contains `KS.SlabTime.coefficient_comparison &&
-      ns.contains `KS.Block.Geometry.diagonal_products &&
-      ns.contains `KS.Block.Geometry.gaussian_change &&
-      ns.contains `KS.Block.Inputs.identifies &&
-      ns.contains `KS.Block.Inputs.pair &&
-      ns.contains `KS.Block.Inputs.uniform &&
-      ns.contains `KS.Block.Inputs.difference &&
-      ns.contains `KS.Block.Inputs.restart &&
-      ns.contains `KS.Block.Schedule.decompose &&
-      ns.contains `KS.Block.Interaction.unique_path &&
-      ns.contains `KS.Block.Interaction.initial &&
-      ns.contains `KS.Block.Interaction.comparison &&
-      ns.contains `KS.PhysicalParameters.small_aspect &&
-      ns.contains `KS.PhysicalParameters.slab_trace &&
-      ns.contains `KS.Block.Schedule.quadratic_rule &&
-      ns.contains `KS.Block.Schedule.transport_rule &&
-      ns.contains `KS.Cluster.Network.estimate &&
-      ns.contains `KS.Cluster.Network.local_rule &&
-      ns.contains `KS.Cluster.Network.source &&
-      ns.contains `KS.Cluster.output_norm &&
-      ns.contains `KS.Axial.exp_logQ &&
-      ns.contains `KS.Axial.logQ_equivariant &&
-      ns.contains `KS.Axial.χ_gauge &&
-      ns.contains `KS.Axial.tree_identity &&
-      ns.contains `KS.Axial.monomial_uniform &&
-      ns.contains `KS.Axial.derivative_cost &&
-      ns.contains `KS.Axial.tensor_eq &&
-      ns.contains `KS.Block.Diagram.local_rule &&
-      ns.contains `KS.Block.System.bounded &&
-      ns.contains `KS.Block.System.comparison &&
-      ns.contains `KS.Axial.Regular.tree &&
-      ns.contains `KS.Axial.Regular.color_le &&
-      ns.contains `KS.Grid.sample_lift &&
-      ns.contains `KS.Trial.sensitivity &&
-      ns.contains `KS.Trial.ShellPair.evaluate &&
-      ns.contains `KS.PhysicalParameters.trial_trace &&
-      ns.contains `KS.PhysicalParameters.diagram_trace &&
-      ns.contains `KS.Trial.prob &&
-      ns.contains `KS.Trial.transfer &&
-      ns.contains `KS.Trial.rounded &&
-      ns.contains `KS.Binary.quotient &&
-      ns.contains `KS.Binary.measurable_endpoint &&
-      ns.contains `KS.Binary.endpoint_comp &&
-      ns.contains `KS.Binary.endpoint_gauge &&
-      ns.contains `KS.Binary.endpoint_quotient &&
-      ns.contains `KS.Binary.observable_endpoint &&
-      ns.contains `KS.Binary.Agree.iterate &&
-      ns.contains `KS.Binary.raw_plane &&
-      ns.contains `KS.Binary.raw_reflections &&
-      ns.contains `KS.Binary.raw_face_gap &&
-      ns.contains `KS.Grid.R1 &&
-      ns.contains `KS.Grid.grouped_R1 &&
-      ns.contains `KS.Tile.bad_local &&
-      ns.contains `KS.Tile.cover_iff &&
-      ns.contains `KS.Tile.disseminated &&
-      ns.contains `KS.Tile.Layout.energy &&
-      ns.contains `KS.Tile.Layout.R2 &&
-      ns.contains `KS.Tile.Route.boards &&
-      ns.contains `KS.Tile.Route.R4 &&
-      ns.contains `KS.Tile.Route.common_failure &&
-      ns.contains `KS.Plane.bad_iff &&
-      ns.contains `KS.Plane.endpoint_reflection &&
-      ns.contains `KS.Torus.board &&
-      ns.contains `KS.Reflection.Faces.Cut.kernel &&
-      ns.contains `KS.Tile.Layout.single_board &&
-      ns.contains `KS.Tile.Layout.groups &&
-      ns.contains `KS.Tile.Layout.R3 &&
-      ns.contains `KS.Tile.Route.reflections &&
-      ns.contains `KS.Tile.Route.unrestricted_R4 &&
-      ns.contains `KS.Tile.Route.boardLaw &&
-      ns.contains `KS.Hamiltonian.Poly.Family.local_error &&
-      ns.contains `KS.Hamiltonian.Poly.Family.uniform_kernel &&
-      ns.contains `KS.Hamiltonian.Poly.Family.trotter_le &&
-      ns.contains `KS.Hamiltonian.Poly.Family.event_limit &&
-      ns.contains `KS.Hamiltonian.Poly.Family.free_product &&
-      ns.contains `KS.Hamiltonian.Poly.Family.single_inv &&
-      ns.contains `KS.RP.Factors.compose &&
-      ns.contains `KS.Torus.trotter_factor &&
-      ns.contains `KS.Hamiltonian.Heat.reflection_positive &&
-      ns.contains `KS.Model.reflection_positive &&
-      ns.contains `KS.Model.R3 &&
-      ns.contains `KS.Model.R4 &&
-      ns.contains `KS.Model.common_failure &&
-      ns.contains `KS.Micro.kernel_bound &&
-      ns.contains `KS.Micro.partition_bound &&
-      ns.contains `KS.Micro.W_eq &&
-      ns.contains `KS.Micro.slab_moment &&
-      ns.contains `KS.Model.microscopic &&
-      ns.contains `KS.Model.Initial.history &&
-      ns.contains `KS.Model.bounded_history &&
-      ns.contains `KS.Block.block_extend &&
-      ns.contains `KS.SlabTime.extraction &&
-      ns.contains `KS.SlabTime.assigned_tree &&
-      ns.contains `KS.SlabTime.gaussian_value &&
-      ns.contains `KS.SlabTime.colorPower_gauge &&
-      ns.contains `KS.Axial.mismatch_word &&
-      ns.contains `KS.SlabTime.gaussian_coercivity &&
-      ns.contains `KS.Trial.sector_bound &&
-      ns.contains `KS.Trial.control &&
-      ns.contains `KS.Trial.tiny_volume &&
-      ns.contains `KS.Trial.Control.trial_moment &&
-      ns.contains `KS.Transport.Endpoint.moment &&
-      ns.contains `KS.Trial.Control.regular_moment &&
-      ns.contains `KS.Model.retained_moments &&
-      ns.contains `KS.Model.uniform_history &&
-      ns.contains `KS.Transport.Ratio.density &&
-      ns.contains `KS.Tile.Route.stopped_step &&
-      ns.contains `KS.Tile.Route.Steps.stopped &&
-      ns.contains `KS.Tile.Rules.steps &&
-      ns.contains `KS.Tile.Rules.endpoint &&
-      ns.contains `KS.Model.grid_tv &&
-      ns.contains `KS.Model.grid_power &&
-      ns.contains `KS.Transport.Ratio.reverse &&
-      ns.contains `KS.Tile.Route.Steps.backward &&
-      ns.contains `KS.Tile.Route.Steps.marginal &&
-      ns.contains `KS.Model.replay_terminal &&
-      ns.contains `KS.Model.replay_comparison &&
-      ns.contains `KS.Model.Success.observation &&
-      ns.contains `KS.ProductLaw.piDensity &&
-      ns.contains `KS.Shell.law_density &&
-      ns.contains `KS.Shell.weighted_stein &&
-      ns.contains `KS.Shell.thermodynamic &&
-      ns.contains `KS.Shell.ibp &&
-      ns.contains `KS.Quantile.draw &&
-      ns.contains `KS.Shell.coupled_family &&
-      ns.contains `KS.Shell.coupling &&
-      ns.contains `KS.Shell.clipping &&
-      ns.contains `KS.Shell.mixed_moment &&
-      ns.contains `KS.Shell.Wick.recursion &&
-      ns.contains `KS.Shell.Wick.tilted_recursion &&
-      ns.contains `KS.Shell.Approx.increase &&
-      ns.contains `KS.Shell.entry_reduction &&
-      ns.contains `KS.Shell.radial_step &&
-      ns.contains `KS.Shell.Admissible.radial_error &&
-      ns.contains `KS.Shell.Pure.insertion &&
-      ns.contains `KS.Shell.Pure.test &&
-      ns.contains `KS.Model.response_trace_refinement do
-    throwError "Missing main theorem in project module data"
+  for target in #[
+      `KS.theorem_P,
+      `KS.thermal_convergence,
+      `KS.Decay.regular_refinements,
+      `KS.assembled_P,
+      `KS.Model.spatial_refinement,
+      `KS.Model.subdivision,
+      `KS.Model.response_refinement,
+      `KS.Model.trace_ratio,
+      `KS.Model.trace_refinement,
+      `KS.Hamiltonian.Poly.selfadjoint,
+      `KS.Hamiltonian.Poly.compact,
+      `KS.Hamiltonian.Poly.physical_selfadjoint,
+      `KS.Hamiltonian.Poly.family,
+      `KS.Hamiltonian.Poly.spectrum,
+      `KS.Hamiltonian.Poly.Family.generator,
+      `KS.Hamiltonian.Poly.Family.strict,
+      `KS.Hamiltonian.Poly.heat,
+      `KS.PhysicalParameters.exact_trace,
+      `KS.PhysicalParameters.subdivision,
+      `KS.Hamiltonian.Poly.Graph.in_operator,
+      `KS.Hamiltonian.Spectrum.physical_eigen,
+      `KS.Hamiltonian.Heat.unique,
+      `KS.Model.trace_independent,
+      `KS.PhysicalParameters.trace_refinement,
+      `KS.PhysicalParameters.response_trace_refinement,
+      `KS.Cover.curvature,
+      `KS.Cover.tree_compose,
+      `KS.Cover.circulation_mass,
+      `KS.Cover.box_bijective,
+      `KS.Rooted.Hierarchy.exact_product,
+      `KS.Rooted.Hierarchy.products,
+      `KS.Rooted.Hierarchy.comparison,
+      `KS.Cover.GaussianLifts.hierarchy,
+      `KS.Cover.GaussianLifts.uniform,
+      `KS.Envelope.assignment,
+      `KS.Envelope.critical_displacement,
+      `KS.Envelope.root_variation,
+      `KS.Envelope.coefficients,
+      `KS.Rooted.form_bound,
+      `KS.Rooted.LiftBound.substitute,
+      `KS.Rooted.Hierarchy.Assignment.step,
+      `KS.Fiber.G1,
+      `KS.Fiber.G1_sum,
+      `KS.Fiber.Quadratic.projected_zero,
+      `KS.Fiber.Quadratic.G2,
+      `KS.Fiber.Quadratic.effective,
+      `KS.Slab.hessian_action,
+      `KS.Slab.G2,
+      `KS.Slab.constraints,
+      `KS.Slab.lift_bound,
+      `KS.Disk.persist,
+      `KS.Strip.denominator,
+      `KS.Strip.gram_lower,
+      `KS.Strip.system_real,
+      `KS.Strip.width_pos,
+      `KS.Strip.inverse_holo,
+      `KS.Strip.inverse_bound_H2,
+      `KS.Strip.lift_real,
+      `KS.Strip.summation,
+      `KS.Strip.reconstruct_periodic,
+      `KS.Brillouin.decay,
+      `KS.Slab.physical_eq,
+      `KS.Slab.covariant,
+      `KS.Slab.kernel_bound,
+      `KS.Slab.gradient_bound,
+      `KS.Slab.holder,
+      `KS.Slab.differences,
+      `KS.Slab.G3,
+      `KS.Brillouin.inversion,
+      `KS.Slab.plane_action,
+      `KS.Slab.gauge,
+      `KS.Slab.reproduce,
+      `KS.Grouping.nested,
+      `KS.Block.block_reconstruct,
+      `KS.Block.G4,
+      `KS.Block.differences,
+      `KS.Block.holder,
+      `KS.Block.gauge,
+      `KS.Block.curvature,
+      `KS.Block.lifts,
+      `KS.Block.products,
+      `KS.Slab.G5,
+      `KS.Dyadic.G6,
+      `KS.Dyadic.gauge_sum,
+      `KS.Dyadic.residual_pair,
+      `KS.Dyadic.physical_error,
+      `KS.Dyadic.increment_error,
+      `KS.Block.derivative_comparison,
+      `KS.Block.close,
+      `KS.Block.compared,
+      `KS.Block.uniform,
+      `KS.SlabTime.path_minimum,
+      `KS.SlabTime.gap,
+      `KS.SlabTime.rooted_comparison,
+      `KS.SlabTime.coefficient_probe,
+      `KS.SlabTime.coefficient_symmetric,
+      `KS.SlabTime.coefficient_comparison,
+      `KS.Block.Geometry.diagonal_products,
+      `KS.Block.Geometry.gaussian_change,
+      `KS.Block.Inputs.identifies,
+      `KS.Block.Inputs.pair,
+      `KS.Block.Inputs.uniform,
+      `KS.Block.Inputs.difference,
+      `KS.Block.Inputs.restart,
+      `KS.Block.Schedule.decompose,
+      `KS.Block.Interaction.unique_path,
+      `KS.Block.Interaction.initial,
+      `KS.Block.Interaction.comparison,
+      `KS.PhysicalParameters.small_aspect,
+      `KS.PhysicalParameters.slab_trace,
+      `KS.Block.Schedule.quadratic_rule,
+      `KS.Block.Schedule.transport_rule,
+      `KS.Cluster.Network.estimate,
+      `KS.Cluster.Network.local_rule,
+      `KS.Cluster.Network.source,
+      `KS.Cluster.output_norm,
+      `KS.Axial.exp_logQ,
+      `KS.Axial.logQ_equivariant,
+      `KS.Axial.χ_gauge,
+      `KS.Axial.tree_identity,
+      `KS.Axial.monomial_uniform,
+      `KS.Axial.derivative_cost,
+      `KS.Axial.tensor_eq,
+      `KS.Block.Diagram.local_rule,
+      `KS.Block.System.bounded,
+      `KS.Block.System.comparison,
+      `KS.Axial.Regular.tree,
+      `KS.Axial.Regular.color_le,
+      `KS.Grid.sample_lift,
+      `KS.Trial.sensitivity,
+      `KS.Trial.ShellPair.evaluate,
+      `KS.PhysicalParameters.trial_trace,
+      `KS.PhysicalParameters.diagram_trace,
+      `KS.Trial.prob,
+      `KS.Trial.transfer,
+      `KS.Trial.rounded,
+      `KS.Binary.quotient,
+      `KS.Binary.measurable_endpoint,
+      `KS.Binary.endpoint_comp,
+      `KS.Binary.endpoint_gauge,
+      `KS.Binary.endpoint_quotient,
+      `KS.Binary.observable_endpoint,
+      `KS.Binary.Agree.iterate,
+      `KS.Binary.raw_plane,
+      `KS.Binary.raw_reflections,
+      `KS.Binary.raw_face_gap,
+      `KS.Grid.R1,
+      `KS.Grid.grouped_R1,
+      `KS.Tile.bad_local,
+      `KS.Tile.cover_iff,
+      `KS.Tile.disseminated,
+      `KS.Tile.Layout.energy,
+      `KS.Tile.Layout.R2,
+      `KS.Tile.Route.boards,
+      `KS.Tile.Route.R4,
+      `KS.Tile.Route.common_failure,
+      `KS.Plane.bad_iff,
+      `KS.Plane.endpoint_reflection,
+      `KS.Torus.board,
+      `KS.Reflection.Faces.Cut.kernel,
+      `KS.Tile.Layout.single_board,
+      `KS.Tile.Layout.groups,
+      `KS.Tile.Layout.R3,
+      `KS.Tile.Route.reflections,
+      `KS.Tile.Route.unrestricted_R4,
+      `KS.Tile.Route.boardLaw,
+      `KS.Hamiltonian.Poly.Family.local_error,
+      `KS.Hamiltonian.Poly.Family.uniform_kernel,
+      `KS.Hamiltonian.Poly.Family.trotter_le,
+      `KS.Hamiltonian.Poly.Family.event_limit,
+      `KS.Hamiltonian.Poly.Family.free_product,
+      `KS.Hamiltonian.Poly.Family.single_inv,
+      `KS.RP.Factors.compose,
+      `KS.Torus.trotter_factor,
+      `KS.Hamiltonian.Heat.reflection_positive,
+      `KS.Model.reflection_positive,
+      `KS.Model.R3,
+      `KS.Model.R4,
+      `KS.Model.common_failure,
+      `KS.Micro.kernel_bound,
+      `KS.Micro.partition_bound,
+      `KS.Micro.W_eq,
+      `KS.Micro.slab_moment,
+      `KS.Model.microscopic,
+      `KS.Model.Initial.history,
+      `KS.Model.bounded_history,
+      `KS.Block.block_extend,
+      `KS.SlabTime.extraction,
+      `KS.SlabTime.assigned_tree,
+      `KS.SlabTime.gaussian_value,
+      `KS.SlabTime.colorPower_gauge,
+      `KS.Axial.mismatch_word,
+      `KS.SlabTime.gaussian_coercivity,
+      `KS.Trial.sector_bound,
+      `KS.Trial.control,
+      `KS.Trial.tiny_volume,
+      `KS.Trial.Control.trial_moment,
+      `KS.Transport.Endpoint.moment,
+      `KS.Trial.Control.regular_moment,
+      `KS.Model.retained_moments,
+      `KS.Model.uniform_history,
+      `KS.Transport.Ratio.density,
+      `KS.Tile.Route.stopped_step,
+      `KS.Tile.Route.Steps.stopped,
+      `KS.Tile.Rules.steps,
+      `KS.Tile.Rules.endpoint,
+      `KS.Model.grid_tv,
+      `KS.Model.grid_power,
+      `KS.Transport.Ratio.reverse,
+      `KS.Tile.Route.Steps.backward,
+      `KS.Tile.Route.Steps.marginal,
+      `KS.Model.replay_terminal,
+      `KS.Model.replay_comparison,
+      `KS.Model.Success.observation,
+      `KS.ProductLaw.piDensity,
+      `KS.Shell.law_density,
+      `KS.Shell.weighted_stein,
+      `KS.Shell.thermodynamic,
+      `KS.Shell.ibp,
+      `KS.Quantile.draw,
+      `KS.Shell.coupled_family,
+      `KS.Shell.coupling,
+      `KS.Shell.clipping,
+      `KS.Shell.mixed_moment,
+      `KS.Shell.Wick.recursion,
+      `KS.Shell.Wick.tilted_recursion,
+      `KS.Shell.Approx.increase,
+      `KS.Shell.entry_reduction,
+      `KS.Shell.radial_step,
+      `KS.Shell.Admissible.radial_error,
+      `KS.Shell.Pure.insertion,
+      `KS.Shell.Pure.test,
+      `KS.Shell.Perturbation.admissible,
+      `KS.Shell.Pure.pairings,
+      `KS.Shell.Perturbation.step,
+      `KS.Shell.Perturbation.pure,
+      `KS.Shell.Perturbation.insertion,
+      `KS.Shell.Perturbation.energy,
+      `KS.Shell.Approx.integrate,
+      `KS.Shell.Perturbation.logarithm,
+      `KS.Shell.fifth_order,
+      `KS.Model.response_trace_refinement] do
+    unless ns.contains target do
+      throwError "Missing safe declaration {target} in project module data"
   let go : CollectAxioms.M Unit := ns.forM CollectAxioms.collect
   let (_, s) := (go.run env).run {}
   for a in s.axioms do
