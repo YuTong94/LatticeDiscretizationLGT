@@ -106,6 +106,16 @@ $$
 $$
 Here the inequalities mean bounds on every direction in the unit box. The last estimate concerns a local lift. Obtaining the orthogonal splitting in (5) also requires control of the Gram inverse.
 
+### Gram gap on the small-curvature box
+
+[`Flat.small_gram`](../KSRefinement/SmallPlaquetteGram.lean) proves the uniform gap on the actual periodic lattice. For each grouping $k$ there are $r,g>0$ such that, for all positive periods, all periodic $B$ with plaquette gaps at most $r$ and every free $X$ with $\|X\|_\infty\le r$,
+
+$$
+L_B(X)L_B(X)^\mathsf{T}\ \ge\ gI .
+$$
+
+The proof [restores the tree zeros](../KSRefinement/PeriodicTwist.lean) and [identifies the finite derivative](../KSRefinement/HardJacobian.lean). A nonzero [constraint entry](../KSRefinement/ConstraintRange.lean) is within four coarse cells. The [transported section](../KSRefinement/SectionRange.lean) has finite range depending only on $k$. [Growth in the cell distance](../KSRefinement/CellGrowth.lean) and [exponential row bounds](../KSRefinement/RectangularDecay.lean) control both absolute row and column sums, including at wrapped bonds. For $E=L_B(X)S_B-I$ these sums can both be made at most $1/2$. [Testing on the lift](../KSRefinement/ApproximateGram.lean) gives $g=1/(4AB)$ for positive upper bounds $A,B$ on the two sums for $S_B$. This argument only gives a gap for the constraint Gram matrix. The energy Hessian on the constrained space requires its own comparison.
+
 ## How the proof avoids circularity
 
 **The flat gap comes from a reconstruction identity.** In [`FlatGap.lean`](../KSRefinement/FlatGap.lean), $L$ is the linearized constraint and $C$ is curl. A right inverse of $L$ gives the orthogonal splitting. The identity $FC+JL=I$ gives $v=FCv$ on $\ker L$. Summing the row and column bounds on $F$ gives $\lVert v\rVert_2^2\le AB\lVert Cv\rVert_2^2$. The auxiliary Gaussian has gap one in the complementary directions. The constructor `FlatGeometry.ofPaths` accepts weighted path fillings and support counts.
