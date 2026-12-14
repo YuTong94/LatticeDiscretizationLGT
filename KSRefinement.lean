@@ -307,8 +307,10 @@ import KSRefinement.ReflectionGlue
 import KSRefinement.ReflectionIndicators
 import KSRefinement.ReflectionLimit
 import KSRefinement.ReflectionOrbit
+import KSRefinement.RegularDraw
 import KSRefinement.RegularEndpoint
 import KSRefinement.RegularPhase
+import KSRefinement.RegularShell
 import KSRefinement.RegularWindow
 import KSRefinement.ReplayObservation
 import KSRefinement.ReplayedLaw
@@ -330,11 +332,15 @@ import KSRefinement.Scales
 import KSRefinement.SectorMoment
 import KSRefinement.SeriesLimit
 import KSRefinement.SeriesPower
+import KSRefinement.ShellBoxes
 import KSRefinement.ShellCoupling
+import KSRefinement.ShellDecoding
+import KSRefinement.ShellDomain
 import KSRefinement.ShellFreeEnergy
 import KSRefinement.ShellParts
 import KSRefinement.ShellPolynomial
 import KSRefinement.ShellRecursion
+import KSRefinement.ShellRestriction
 import KSRefinement.ShellSeries
 import KSRefinement.ShellTail
 import KSRefinement.ShellTilt

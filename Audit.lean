@@ -472,6 +472,26 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Shell.Perturbation.logarithm
 #check KS.Shell.fifth_order
 #print axioms KS.Shell.fifth_order
+#check KS.Shell.normal_survival
+#print axioms KS.Shell.normal_survival
+#check KS.Shell.tilted_box
+#print axioms KS.Shell.tilted_box
+#check KS.Shell.Overlap.masses
+#print axioms KS.Shell.Overlap.masses
+#check KS.Shell.Overlap.log_error
+#print axioms KS.Shell.Overlap.log_error
+#check KS.Shell.exit_order
+#print axioms KS.Shell.exit_order
+#check KS.Shell.regular_fifth_order
+#print axioms KS.Shell.regular_fifth_order
+#check KS.Shell.corrected_law
+#print axioms KS.Shell.corrected_law
+#check KS.Shell.Overlap.sample
+#print axioms KS.Shell.Overlap.sample
+#check KS.Shell.regular_draw
+#print axioms KS.Shell.regular_draw
+#check KS.Shell.history_inside
+#print axioms KS.Shell.history_inside
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -808,6 +828,16 @@ run_cmd do
       `KS.Shell.Approx.integrate,
       `KS.Shell.Perturbation.logarithm,
       `KS.Shell.fifth_order,
+      `KS.Shell.normal_survival,
+      `KS.Shell.tilted_box,
+      `KS.Shell.Overlap.masses,
+      `KS.Shell.Overlap.log_error,
+      `KS.Shell.exit_order,
+      `KS.Shell.regular_fifth_order,
+      `KS.Shell.corrected_law,
+      `KS.Shell.Overlap.sample,
+      `KS.Shell.regular_draw,
+      `KS.Shell.history_inside,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
