@@ -641,6 +641,9 @@ import KSRefinement.MagneticSynthesis
 import KSRefinement.MagneticWeight
 import KSRefinement.Main
 import KSRefinement.MassCalculus
+import KSRefinement.MatchConstants
+import KSRefinement.MatchEvent
+import KSRefinement.MatchUniform
 import KSRefinement.MatchedInterpolation
 import KSRefinement.MatrixEntries
 import KSRefinement.MatrixJet
@@ -934,6 +937,12 @@ import KSRefinement.RestoreTree
 import KSRefinement.RestoredAngles
 import KSRefinement.RestoredInverse
 import KSRefinement.RestoredPerturbation
+import KSRefinement.RetainedDecay
+import KSRefinement.RetainedDraws
+import KSRefinement.RetainedHistory
+import KSRefinement.RetainedMatch
+import KSRefinement.RetainedScale
+import KSRefinement.RetainedSums
 import KSRefinement.RootAssignment
 import KSRefinement.RootChain
 import KSRefinement.RootComparison

@@ -337,7 +337,7 @@ $$
  C_1m\sqrt{P}\,U^{-1.01}+C_2m\sqrt{P}\,U^{-0.51}
  + C_3 S^{-12/5}P^{0.47},
 $$
-where $P$ is the retained mesh and $S$ the terminal mesh. This is the contribution below the cut to (T2). The heat comparison of the prolonged retained fields across two meshes, the assembly of the actual Wilson stencils and the nonlinear flow estimate are still required for (P).
+where $P$ is the retained mesh and $S$ the terminal mesh. This is the contribution below the cut to (T2). The next sections compare the retained fields and complete (T2).
 
 ## Comparing the two heat evolutions
 
@@ -359,3 +359,14 @@ $$
  \le C\,\|v\|_\infty\, b/P
 $$
 for every $t\ge0$. The constant depends only on the schedule. This estimate needs a bound on the actual field at $P$ to complete the retained part of (T2).
+
+## The full common-time estimate (T2)
+
+[MatchUniform](../KSRefinement/MatchUniform.lean) proves `Tile.Route.match_uniform_power` on the joint normal history, assuming the uniform kernel estimates and interaction color symmetry supplied by the physical construction. Let $S$ be the terminal spacing, $h\le b$ the two comparison spacings, and $z=-\log S$. Assume $3z\le-\log b$ and $z$ above the explicit threshold for the coordinate tails. For fixed initial and residual bounds $D,C\ge0$, the failure probability for the six time-zero spatial components together is at most $121\exp(-S^{-1/200})$. Off the exceptional set, every controlled reconstruction satisfies
+$$
+ \|L_b(b^{1/10})-I_b L_h(b^{1/10})\|_\infty
+ \le C_* S^{-12/5}\, b^{149/1000}.
+$$
+The displayed power of $b$ implies the manuscript's $9/100$ bound since $0<b\le1$. The Lean theorem gives $C_*$ explicitly as `Kernels.matchCap`.
+
+[RetainedScale](../KSRefinement/RetainedScale.lean) finds a retained mesh $b^{2/5}\le P\le 2^k b^{2/5}$ even when a group is shorter than usual. [RetainedSums](../KSRefinement/RetainedSums.lean) gives a crude estimate on the entire spacetime field there. Combined with the interpolation estimate, the retained error has mesh factor $b P^{-301/200}$. [RetainedDecay](../KSRefinement/RetainedDecay.lean) checks the powers in all four terms. [MatchEvent](../KSRefinement/MatchEvent.lean) uses the same normal draw on both grids and selects the moment parameter $m=300+\lceil S^{-1/200}\rceil$. No independence between the two comparison errors is assumed.

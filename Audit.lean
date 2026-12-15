@@ -2756,6 +2756,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Reconstruction.retained_average
 #check KS.Reconstruction.retained_compare
 #print axioms KS.Reconstruction.retained_compare
+#check KS.Tile.Route.pairBand_size
+#print axioms KS.Tile.Route.pairBand_size
+#check KS.Tile.Route.Controlled.size
+#print axioms KS.Tile.Route.Controlled.size
+#check KS.Tile.Route.Controlled.compare_retained
+#print axioms KS.Tile.Route.Controlled.compare_retained
+#check KS.Tile.Route.cut_of_level
+#print axioms KS.Tile.Route.cut_of_level
+#check KS.Tile.Route.match_all
+#print axioms KS.Tile.Route.match_all
+#check KS.Tile.Route.match_uniform_power
+#print axioms KS.Tile.Route.match_uniform_power
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -4234,6 +4246,12 @@ run_cmd do
       `KS.Reconstruction.interpolate_steps,
       `KS.Reconstruction.retained_average,
       `KS.Reconstruction.retained_compare,
+      `KS.Tile.Route.pairBand_size,
+      `KS.Tile.Route.Controlled.size,
+      `KS.Tile.Route.Controlled.compare_retained,
+      `KS.Tile.Route.cut_of_level,
+      `KS.Tile.Route.match_all,
+      `KS.Tile.Route.match_uniform_power,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
