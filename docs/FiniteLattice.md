@@ -41,3 +41,18 @@ The main result [PhysicalParameters.spatial_refinement](../KSRefinement/Physical
 [PhysicalTraceBounds](../KSRefinement/PhysicalTraceBounds.lean) states (P) and the bound against the limit in complex norm. In `PhysicalParameters.theorem_P`, the constants $C,c,n_0$ precede the levels $m\ge n\ge n_0$ and both basis choices. The exponent is $10^{-11}$. The two series of norms are summable by `trace_summable`. `product_refinement` writes the numerator as the product of individual multiplication operators after the Gibbs factor.
 
 [PhysicalConnected](../KSRefinement/PhysicalConnected.lean) applies the result to two lists of loops and their concatenation. Their covariance converges to the joint limit minus the product of the individual limits. The error is bounded by the sum of the three separate errors. `PhysicalParameters.connected_refinement` gives the two-loop example of §1.3 with both rates and both summability conclusions.
+
+### Choices of finite-lattice data
+
+[ModelRefinement](../KSRefinement/ModelRefinement.lean) transfers the result to every `Model` with the same prescribed physical data. Kernel uniqueness and trace independence in [Identification](../KSRefinement/Identification.lean) identify its correlation at every level with the one from the physical construction. The resulting `Model.physical_trace_refinement` has no further comparison assumptions.
+
+### Higher connected correlations
+
+[RefinementAlgebra](../KSRefinement/RefinementAlgebra.lean) proves closure under finite sums and products, retaining the limiting values and the exponent. A convergent real sequence is bounded, so the product estimate follows by adding and subtracting one mixed product. Taking the minimum of the two positive decay constants controls both summands.
+
+For a tuple of $m\ge1$ rectangles, [PhysicalCumulants](../KSRefinement/PhysicalCumulants.lean) uses the usual partition formula
+$$
+ \sum_{\pi}(-1)^{|\pi|-1} (|\pi|-1)!
+   \prod_{B\in\pi} C_n((\gamma_i)_{i\in B}).
+$$
+The partition is of the positions in the tuple, so repeated observables retain their multiplicities. Within a block the positions occur in increasing order. The theorem `PhysicalParameters.cumulant_refinement` proves both estimates of §1.3 and absolute summability. The limit is the same formula applied to the limiting moments. [CumulantExamples](../KSRefinement/CumulantExamples.lean) checks that the first two cases give the ordinary moment and covariance.

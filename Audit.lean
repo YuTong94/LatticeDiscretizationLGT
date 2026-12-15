@@ -3040,6 +3040,28 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.PhysicalParameters.covariance_error
 #check KS.PhysicalParameters.connected_refinement
 #print axioms KS.PhysicalParameters.connected_refinement
+#check KS.Model.canonical_correlation
+#print axioms KS.Model.canonical_correlation
+#check KS.Model.correlation_refinement
+#print axioms KS.Model.correlation_refinement
+#check KS.Model.physical_trace_refinement
+#print axioms KS.Model.physical_trace_refinement
+#check KS.Model.physical_connected_refinement
+#print axioms KS.Model.physical_connected_refinement
+#check KS.HasRefinementLimit.sum
+#print axioms KS.HasRefinementLimit.sum
+#check KS.HasRefinementLimit.prod
+#print axioms KS.HasRefinementLimit.prod
+#check KS.PhysicalParameters.cumulant_refinement
+#print axioms KS.PhysicalParameters.cumulant_refinement
+#check KS.PhysicalParameters.tendsto_cumulant
+#print axioms KS.PhysicalParameters.tendsto_cumulant
+#check KS.jointCumulant_one
+#print axioms KS.jointCumulant_one
+#check KS.jointCumulant_two
+#print axioms KS.jointCumulant_two
+#check KS.PhysicalParameters.cumulant_two
+#print axioms KS.PhysicalParameters.cumulant_two
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -4660,6 +4682,17 @@ run_cmd do
       `KS.PhysicalParameters.tendsto_covariance,
       `KS.PhysicalParameters.covariance_error,
       `KS.PhysicalParameters.connected_refinement,
+      `KS.Model.canonical_correlation,
+      `KS.Model.correlation_refinement,
+      `KS.Model.physical_trace_refinement,
+      `KS.Model.physical_connected_refinement,
+      `KS.HasRefinementLimit.sum,
+      `KS.HasRefinementLimit.prod,
+      `KS.PhysicalParameters.cumulant_refinement,
+      `KS.PhysicalParameters.tendsto_cumulant,
+      `KS.jointCumulant_one,
+      `KS.jointCumulant_two,
+      `KS.PhysicalParameters.cumulant_two,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

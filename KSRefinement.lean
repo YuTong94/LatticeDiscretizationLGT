@@ -287,6 +287,7 @@ import KSRefinement.CubeTilt
 import KSRefinement.CubeTree
 import KSRefinement.CubeVariation
 import KSRefinement.CubicComparison
+import KSRefinement.CumulantExamples
 import KSRefinement.CurlEstimate
 import KSRefinement.CurlExtraction
 import KSRefinement.CurlHessian
@@ -702,6 +703,7 @@ import KSRefinement.MixedInterior
 import KSRefinement.MixedMoments
 import KSRefinement.MixedParameters
 import KSRefinement.MixedSylvester
+import KSRefinement.ModelRefinement
 import KSRefinement.MomentTransport
 import KSRefinement.MomentumStrip
 import KSRefinement.Morse
@@ -804,6 +806,7 @@ import KSRefinement.Phase
 import KSRefinement.Physical
 import KSRefinement.PhysicalConnected
 import KSRefinement.PhysicalCorrelations
+import KSRefinement.PhysicalCumulants
 import KSRefinement.PhysicalDraws
 import KSRefinement.PhysicalExistence
 import KSRefinement.PhysicalGrid
@@ -924,6 +927,7 @@ import KSRefinement.ReferenceBlock
 import KSRefinement.ReferenceCorrection
 import KSRefinement.ReferenceGap
 import KSRefinement.Refinement
+import KSRefinement.RefinementAlgebra
 import KSRefinement.Reflection
 import KSRefinement.ReflectionComposition
 import KSRefinement.ReflectionFactors
