@@ -296,3 +296,17 @@ $$
 The proof telescopes powers around each periodic row. In time, let $A$ and $D$ be the maxima of the absolute values of a differentiable family and its derivative over a common index set. If the $k$-th moments of $U^p A$ and $U^{p+2}D$ are each at most $B U^2$ throughout $0\le u\le1$, then the moment of $\max_u U^p A$ is at most $(4+4k)B$ for $0\le p\le4$. Here $U=\sqrt{u+t^2}$. The theorem states the continuity and attainment requirements explicitly. It applies the fundamental theorem of calculus to each indexed path and checks integrability before exchanging the probability and time integrals.
 
 These two general bounds still require the pointwise estimates to be supplied at the indicated derivative orders. The Wilson flow comparison remains open.
+
+## Uniform heat estimates on the actual normal history
+
+[MaximalEvolution](../KSRefinement/MaximalEvolution.lean) and [MaximalConstants](../KSRefinement/MaximalConstants.lean) combine the spatial and temporal estimates. For the value and one signed difference, the spatial maximum uses up to two additional differences and the time derivative uses two more. Thus the pointwise estimates through order five suffice. At even order $2m$ with $m\ge300$, the cost of the maxima after taking the root is bounded by a universal constant and a loss of $U^{-1/100}$.
+
+[HeatUniformBands](../KSRefinement/HeatUniformBands.lean) proves the following bounds for each fixed spatial readout and $d=0,1$ on the physical joint normal law. Each row has one measurable exceptional set of probability at most $5e^{-m}$ for all sites, signed directions and $0\le u\le1$. Here $P$ is the mesh at the retained level. The explicit constants depend on the reconstruction estimates and, in the last row, on $\eta$.
+
+| Input to the differentiated heat evolution | Uniform bound |
+| --- | --- |
+| Full Gaussian field | $C m U^{-0.51-d}$ |
+| Linear band below $P$ | $C m P^{1/2} U^{-1.01-d}$ |
+| Quadratic band below $P$ | $C_\eta m P^\eta U^{-\eta-0.01-d}$ for $0<\eta\le1/2$ |
+
+The quadratic result assumes color invariance of the interactions, as in the physical trajectory. Taking $\eta=1/50$ gives the reconstruction exponent $0.03$ and taking $\eta=1/2$ gives the cutoff estimate. These bounds concern the polynomial terms of the field split. The deterministic remainder and the comparison of the retained fields still have to be included in the flow estimates.

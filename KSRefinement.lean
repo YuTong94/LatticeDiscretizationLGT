@@ -483,6 +483,7 @@ import KSRefinement.HeatEvents
 import KSRefinement.HeatExchange
 import KSRefinement.HeatGauge
 import KSRefinement.HeatGenerator
+import KSRefinement.HeatHistory
 import KSRefinement.HeatInitial
 import KSRefinement.HeatInterpolation
 import KSRefinement.HeatJensen
@@ -492,6 +493,7 @@ import KSRefinement.HeatOscillation
 import KSRefinement.HeatProduct
 import KSRefinement.HeatProfile
 import KSRefinement.HeatRatio
+import KSRefinement.HeatReadout
 import KSRefinement.HeatResidual
 import KSRefinement.HeatRows
 import KSRefinement.HeatSeries
@@ -500,6 +502,8 @@ import KSRefinement.HeatSupremum
 import KSRefinement.HeatSurvival
 import KSRefinement.HeatTrace
 import KSRefinement.HeatTrotter
+import KSRefinement.HeatUniform
+import KSRefinement.HeatUniformBands
 import KSRefinement.HeatVariation
 import KSRefinement.HessianJet
 import KSRefinement.HessianLipschitz
@@ -624,13 +628,19 @@ import KSRefinement.MatrixJet
 import KSRefinement.MatrixSensitivity
 import KSRefinement.MatrixTransfer
 import KSRefinement.MaximalBudget
+import KSRefinement.MaximalConstants
 import KSRefinement.MaximalCycle
+import KSRefinement.MaximalEvolution
+import KSRefinement.MaximalEvolve
 import KSRefinement.MaximalFubini
 import KSRefinement.MaximalGrowth
 import KSRefinement.MaximalInterval
 import KSRefinement.MaximalPath
 import KSRefinement.MaximalPlane
 import KSRefinement.MaximalPower
+import KSRefinement.MaximalRoot
+import KSRefinement.MaximalSlack
+import KSRefinement.MaximalSlice
 import KSRefinement.MaximalTime
 import KSRefinement.MeasureRatio
 import KSRefinement.MeshInterpolation
@@ -1110,6 +1120,7 @@ import KSRefinement.SourceDiagram
 import KSRefinement.SpaceTimeDensity
 import KSRefinement.SpatialAverage
 import KSRefinement.SpatialAxes
+import KSRefinement.SpatialCoefficients
 import KSRefinement.SpatialDecay
 import KSRefinement.SpatialFamily
 import KSRefinement.SpatialJet
@@ -1129,6 +1140,7 @@ import KSRefinement.SpatialShift
 import KSRefinement.SpatialSlab
 import KSRefinement.SpatialSpread
 import KSRefinement.SpatialSquare
+import KSRefinement.SpatialTime
 import KSRefinement.SpatialTransport
 import KSRefinement.SpatialWeights
 import KSRefinement.SpatialWord
@@ -1394,6 +1406,7 @@ import KSRefinement.WilsonWeight
 import KSRefinement.WindowEvents
 import KSRefinement.WindowFraction
 import KSRefinement.Windows
+import KSRefinement.WithFailure
 import KSRefinement.WordParameter
 import KSRefinement.WordRank
 import KSRefinement.WordRemainder

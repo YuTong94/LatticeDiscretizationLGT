@@ -2700,6 +2700,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Maximal.weighted_path
 #check KS.Maximal.time_bound
 #print axioms KS.Maximal.time_bound
+#check KS.SpatialHeat.rate_eq
+#print axioms KS.SpatialHeat.rate_eq
+#check KS.SpatialHeat.evolve_deriv
+#print axioms KS.SpatialHeat.evolve_deriv
+#check KS.Maximal.HeatBounds.moment
+#print axioms KS.Maximal.HeatBounds.moment
+#check KS.Tile.Route.Readout.Tests.uniform
+#print axioms KS.Tile.Route.Readout.Tests.uniform
+#check KS.Tile.Route.gaussian_uniform
+#print axioms KS.Tile.Route.gaussian_uniform
+#check KS.Tile.Route.cut_uniform
+#print axioms KS.Tile.Route.cut_uniform
+#check KS.Tile.Route.pair_uniform
+#print axioms KS.Tile.Route.pair_uniform
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -4150,6 +4164,13 @@ run_cmd do
       `KS.Maximal.MeanBound.integral,
       `KS.Maximal.weighted_path,
       `KS.Maximal.time_bound,
+      `KS.SpatialHeat.rate_eq,
+      `KS.SpatialHeat.evolve_deriv,
+      `KS.Maximal.HeatBounds.moment,
+      `KS.Tile.Route.Readout.Tests.uniform,
+      `KS.Tile.Route.gaussian_uniform,
+      `KS.Tile.Route.cut_uniform,
+      `KS.Tile.Route.pair_uniform,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
