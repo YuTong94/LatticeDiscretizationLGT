@@ -161,3 +161,11 @@ $$
  \|N_h(f)-N_h(g)\|\le S(AE+B\|f-g\|)+ C A^2\|f-g\|.
 $$
 The proof also bounds $N_h(f)-Q_h(g)$ for the early Picard argument and $\nabla_h N_h(f)$ in terms of the first two differences. These are estimates on the local formula. Using the formula along a gauge transformation requires chart validity for the transformed links.
+
+## A time-dependent vertex gauge
+
+[DrivenODE](../KSRefinement/DrivenODE.lean) and [DrivenGauge](../KSRefinement/DrivenGauge.lean) solve a gauge ODE on a finite interval with a continuous input path. A cutoff in the joint parameter and state space gives global bounds for this finite problem. Each quaternion remains on the unit sphere, so the cutoff is identically one there.
+
+[WilsonMovingGauge](../KSRefinement/WilsonMovingGauge.lean) differentiates the vertex action on both ends of a physical Wilson link. [Local.framed_exists](../KSRefinement/WilsonGaugePath.lean) constructs a gauge starting at the identity with generator given by the divergence of $A-X$. Here $A$ is the physical log of the gauged path and $X$ is any continuous reference field. Each closed trace stays unchanged by the pointwise holonomy transformation.
+
+[Framed.inside](../KSRefinement/WilsonLogChart.lean) proves chart persistence from initial link smallness and a bound $h\|A\|\le \rho$ on the preceding interval. [Framed.derivative](../KSRefinement/WilsonGaugeRate.lean) identifies the exact relative equation there. For $X=0$, [Framed.parabolic](../KSRefinement/WilsonGaugeRate.lean) gives $\partial_t A=\Delta_h A+N_h(A)$. Deriving the required field bounds from the prepared initial data and propagating an error through positive times remain separate estimates.

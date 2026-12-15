@@ -319,6 +319,8 @@ import KSRefinement.DoubleSlack
 import KSRefinement.DoubleTime
 import KSRefinement.DrawScale
 import KSRefinement.DriftStability
+import KSRefinement.DrivenGauge
+import KSRefinement.DrivenODE
 import KSRefinement.Dyadic
 import KSRefinement.DyadicCount
 import KSRefinement.DyadicEstimate
@@ -1474,11 +1476,15 @@ import KSRefinement.WilsonDeviation
 import KSRefinement.WilsonDistance
 import KSRefinement.WilsonFlux
 import KSRefinement.WilsonForce
+import KSRefinement.WilsonGaugePath
+import KSRefinement.WilsonGaugeRate
 import KSRefinement.WilsonLinearization
 import KSRefinement.WilsonLinkBounds
+import KSRefinement.WilsonLogChart
 import KSRefinement.WilsonLogLaw
 import KSRefinement.WilsonMaximum
 import KSRefinement.WilsonMotion
+import KSRefinement.WilsonMovingGauge
 import KSRefinement.WilsonNonlinear
 import KSRefinement.WilsonODE
 import KSRefinement.WilsonPatch

@@ -2896,6 +2896,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.SpatialFlow.Local.Tame.nonlinear_diff
 #check KS.SpatialFlow.Local.Tame.nonlinear_gradient
 #print axioms KS.SpatialFlow.Local.Tame.nonlinear_gradient
+#check KS.WilsonHeat.driven_gauge
+#print axioms KS.WilsonHeat.driven_gauge
+#check KS.WilsonHeat.Motion.moving
+#print axioms KS.WilsonHeat.Motion.moving
+#check KS.SpatialFlow.Local.framed_exists
+#print axioms KS.SpatialFlow.Local.framed_exists
+#check KS.SpatialFlow.Local.Framed.inside
+#print axioms KS.SpatialFlow.Local.Framed.inside
+#check KS.SpatialFlow.Local.Framed.derivative
+#print axioms KS.SpatialFlow.Local.Framed.derivative
+#check KS.SpatialFlow.Local.Framed.parabolic
+#print axioms KS.SpatialFlow.Local.Framed.parabolic
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -4444,6 +4456,12 @@ run_cmd do
       `KS.SpatialFlow.Local.Tame.quadratic_compare,
       `KS.SpatialFlow.Local.Tame.nonlinear_diff,
       `KS.SpatialFlow.Local.Tame.nonlinear_gradient,
+      `KS.WilsonHeat.driven_gauge,
+      `KS.WilsonHeat.Motion.moving,
+      `KS.SpatialFlow.Local.framed_exists,
+      `KS.SpatialFlow.Local.Framed.inside,
+      `KS.SpatialFlow.Local.Framed.derivative,
+      `KS.SpatialFlow.Local.Framed.parabolic,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
