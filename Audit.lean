@@ -2628,6 +2628,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.Route.ColorForm.test
 #check KS.Tile.Route.simultaneous
 #print axioms KS.Tile.Route.simultaneous
+#check KS.Reconstruction.Averaging.averaged_squares
+#print axioms KS.Reconstruction.Averaging.averaged_squares
+#check KS.Reconstruction.Averaging.averaged_product
+#print axioms KS.Reconstruction.Averaging.averaged_product
+#check KS.Reconstruction.Spatial.Family.interpolate
+#print axioms KS.Reconstruction.Spatial.Family.interpolate
+#check KS.Reconstruction.Spatial.Family.noise
+#print axioms KS.Reconstruction.Spatial.Family.noise
+#check KS.Reconstruction.Spatial.Family.response
+#print axioms KS.Reconstruction.Spatial.Family.response
+#check KS.Reconstruction.Spatial.Family.matrix
+#print axioms KS.Reconstruction.Spatial.Family.matrix
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -4042,6 +4054,12 @@ run_cmd do
       `KS.Tile.Route.linear_test,
       `KS.Tile.Route.ColorForm.test,
       `KS.Tile.Route.simultaneous,
+      `KS.Reconstruction.Averaging.averaged_squares,
+      `KS.Reconstruction.Averaging.averaged_product,
+      `KS.Reconstruction.Spatial.Family.interpolate,
+      `KS.Reconstruction.Spatial.Family.noise,
+      `KS.Reconstruction.Spatial.Family.response,
+      `KS.Reconstruction.Spatial.Family.matrix,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
