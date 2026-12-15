@@ -85,3 +85,14 @@ $$
 when the one-link oscillations of $p$ and $u_j$ are bounded by $D$ and $D\tau^j$ respectively.
 
 [Fields.test](../KSRefinement/SlabTestSeries.lean) combines the results at $J=4$. It assumes `Fields.Bounds`, which includes regularity and initial values, the phase and transport equations on the chart, the derivative bounds and the one-link oscillations. It gives `SlabTest` with a specific positive candidate. The equations and estimates for an actual family of characteristics are still required.
+
+## Periodic action and choice of aspect
+
+[SlabSeed](../KSRefinement/SlabSeed.lean) identifies the six signed energies $E,-u_0,\ldots,-u_4$ in the existing rooted action. For the periodic configuration $U$, the log of the candidate product equals the time count times the log normalization minus the corresponding energy series, including at the seam. The normalization cancels from the comparison. Its exact numeric value is unnecessary.
+
+[WKB.start](../KSRefinement/SlabStart.lean) gives a positive aspect threshold depending only on the chart and derivative bound. Below this threshold, two hypotheses imply `Microscopic.Start` for the true law.
+
+* `Uniform` asks for the real transport hierarchy and estimates of `Fields.Bounds` for every initial configuration on sufficiently fine grids.
+* `Identified` asks for rooted Taylor segments of the six total energies with a single array of jets. This is where spatial locality and identification of the leading quadratic form enter the argument.
+
+The theorem does not require an estimate on the error in a derivative of the exact heat kernel. It is conditional on these two hypotheses. Compatibility of the resulting jets with the trajectory and the history estimate for the observable must also be established for the trace theorem.

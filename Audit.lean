@@ -2044,6 +2044,14 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Microscopic.WKB.Fields.test
 #check KS.Microscopic.WKB.Fields.kernel_log
 #print axioms KS.Microscopic.WKB.Fields.kernel_log
+#check KS.Microscopic.WKB.Fields.log_periodic
+#print axioms KS.Microscopic.WKB.Fields.log_periodic
+#check KS.Microscopic.WKB.Identified.log_error
+#print axioms KS.Microscopic.WKB.Identified.log_error
+#check KS.Microscopic.WKB.start_of_width
+#print axioms KS.Microscopic.WKB.start_of_width
+#check KS.Microscopic.WKB.start
+#print axioms KS.Microscopic.WKB.start
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3166,6 +3174,10 @@ run_cmd do
       `KS.Microscopic.WKB.Fields.Bounds.correction,
       `KS.Microscopic.WKB.Fields.test,
       `KS.Microscopic.WKB.Fields.kernel_log,
+      `KS.Microscopic.WKB.Fields.log_periodic,
+      `KS.Microscopic.WKB.Identified.log_error,
+      `KS.Microscopic.WKB.start_of_width,
+      `KS.Microscopic.WKB.start,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
