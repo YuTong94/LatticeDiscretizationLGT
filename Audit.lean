@@ -2734,6 +2734,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.Route.physical_product_uniform
 #check KS.Tile.Route.physical_cut_uniform
 #print axioms KS.Tile.Route.physical_cut_uniform
+#check KS.SpatialHeat.compare_path
+#print axioms KS.SpatialHeat.compare_path
+#check KS.SpatialHeat.triangle_center
+#print axioms KS.SpatialHeat.triangle_center
+#check KS.SpatialHeat.defect_high
+#print axioms KS.SpatialHeat.defect_high
+#check KS.SpatialHeat.restrict_laplace
+#print axioms KS.SpatialHeat.restrict_laplace
+#check KS.SpatialHeat.Gradient.compare
+#print axioms KS.SpatialHeat.Gradient.compare
+#check KS.SpatialHeat.Gradient.compare_near
+#print axioms KS.SpatialHeat.Gradient.compare_near
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -4201,6 +4213,12 @@ run_cmd do
       `KS.Tile.Route.correction_uniform,
       `KS.Tile.Route.physical_product_uniform,
       `KS.Tile.Route.physical_cut_uniform,
+      `KS.SpatialHeat.compare_path,
+      `KS.SpatialHeat.triangle_center,
+      `KS.SpatialHeat.defect_high,
+      `KS.SpatialHeat.restrict_laplace,
+      `KS.SpatialHeat.Gradient.compare,
+      `KS.SpatialHeat.Gradient.compare_near,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

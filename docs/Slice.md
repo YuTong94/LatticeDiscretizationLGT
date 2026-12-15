@@ -338,3 +338,13 @@ $$
  + C_3 S^{-12/5}P^{0.47},
 $$
 where $P$ is the retained mesh and $S$ the terminal mesh. This is the contribution below the cut to (T2). The heat comparison of the prolonged retained fields across two meshes, the assembly of the actual Wilson stencils and the nonlinear flow estimate are still required for (P).
+
+## Comparing the two heat evolutions
+
+[HeatComparison](../KSRefinement/HeatComparison.lean) proves the second estimate of (H4) for every nonnegative time and every integer mesh ratio. Let $b=1/M$, $h=1/N$ with $N=Mm$, and let $I$ sample every $m$-th point in each direction. If all signed first differences of $f$ divided by $h$ have norm at most $L$, then
+$$
+ \|I P_h(t)f-P_b(t)If\|_\infty\le C b L.
+$$
+The constant is independent of $N,M,m,t$. The nearby-data version adds $\|If-g\|_\infty$ for arbitrary coarse data $g$.
+
+[StrideAverage](../KSRefinement/StrideAverage.lean) pairs opposite translations in the triangular average of the fine second differences. [StrideEvolution](../KSRefinement/StrideEvolution.lean) bounds the generator discrepancy after heat evolution by both $C L/U$ and $C b^2 L/U^3$ with $U=\sqrt{u+h^2}$. [HeatBarrier](../KSRefinement/HeatBarrier.lean) integrates the two bounds together by comparing the norm of the change along $P_b(t-u)I P_h(u) f$ with a multiple of $bU/(b+U)$.

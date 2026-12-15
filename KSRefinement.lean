@@ -481,7 +481,9 @@ import KSRefinement.HardSmooth
 import KSRefinement.HardSolution
 import KSRefinement.HardSupport
 import KSRefinement.HeatAttenuation
+import KSRefinement.HeatBarrier
 import KSRefinement.HeatCollar
+import KSRefinement.HeatComparison
 import KSRefinement.HeatComposition
 import KSRefinement.HeatContraction
 import KSRefinement.HeatControl
@@ -507,6 +509,7 @@ import KSRefinement.HeatProfile
 import KSRefinement.HeatRatio
 import KSRefinement.HeatReadout
 import KSRefinement.HeatResidual
+import KSRefinement.HeatRestriction
 import KSRefinement.HeatRows
 import KSRefinement.HeatSeries
 import KSRefinement.HeatStep
@@ -1154,6 +1157,7 @@ import KSRefinement.SpatialShift
 import KSRefinement.SpatialSlab
 import KSRefinement.SpatialSpread
 import KSRefinement.SpatialSquare
+import KSRefinement.SpatialStride
 import KSRefinement.SpatialTime
 import KSRefinement.SpatialTransport
 import KSRefinement.SpatialWeights
@@ -1177,6 +1181,9 @@ import KSRefinement.StoppedComparison
 import KSRefinement.StoppedDensity
 import KSRefinement.StoppedRoute
 import KSRefinement.StrictKernel
+import KSRefinement.StrideAverage
+import KSRefinement.StrideDefect
+import KSRefinement.StrideEvolution
 import KSRefinement.StripInverse
 import KSRefinement.StripMode
 import KSRefinement.StripNorm
