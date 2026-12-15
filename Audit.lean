@@ -2008,6 +2008,24 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Microscopic.LogTime.wave_deriv
 #check KS.Microscopic.LogTime.build
 #print axioms KS.Microscopic.LogTime.build
+#check KS.Microscopic.Collar.bound
+#print axioms KS.Microscopic.Collar.bound
+#check KS.Microscopic.Collar.regular
+#print axioms KS.Microscopic.Collar.regular
+#check KS.Microscopic.Collar.choose
+#print axioms KS.Microscopic.Collar.choose
+#check KS.Microscopic.Collar.change_action
+#print axioms KS.Microscopic.Collar.change_action
+#check KS.Microscopic.Collar.compare
+#print axioms KS.Microscopic.Collar.compare
+#check KS.Microscopic.Collar.normLog_deriv
+#print axioms KS.Microscopic.Collar.normLog_deriv
+#check KS.Microscopic.Collar.initial
+#print axioms KS.Microscopic.Collar.initial
+#check KS.Microscopic.Collar.gain
+#print axioms KS.Microscopic.Collar.gain
+#check KS.Microscopic.Collar.slab
+#print axioms KS.Microscopic.Collar.slab
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3112,6 +3130,15 @@ run_cmd do
       `KS.Microscopic.uniform_time_derivative,
       `KS.Microscopic.LogTime.wave_deriv,
       `KS.Microscopic.LogTime.build,
+      `KS.Microscopic.Collar.bound,
+      `KS.Microscopic.Collar.regular,
+      `KS.Microscopic.Collar.choose,
+      `KS.Microscopic.Collar.change_action,
+      `KS.Microscopic.Collar.compare,
+      `KS.Microscopic.Collar.normLog_deriv,
+      `KS.Microscopic.Collar.initial,
+      `KS.Microscopic.Collar.gain,
+      `KS.Microscopic.Collar.slab,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

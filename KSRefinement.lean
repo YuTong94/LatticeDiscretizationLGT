@@ -144,6 +144,12 @@ import KSRefinement.Coarse
 import KSRefinement.CoarseCurl
 import KSRefinement.CoefficientSeries
 import KSRefinement.Coercivity
+import KSRefinement.CollarBump
+import KSRefinement.CollarDensity
+import KSRefinement.CollarError
+import KSRefinement.CollarProduct
+import KSRefinement.CollarTest
+import KSRefinement.CollarWidth
 import KSRefinement.CollectedRoots
 import KSRefinement.ColorMatrix
 import KSRefinement.ColorRows

@@ -60,3 +60,11 @@ $$
 $$
 
 [UniformTime](../KSRefinement/UniformTime.lean) promotes the pointwise time derivative to the continuous-function norm using joint continuity and compactness. [SlabCutError](../KSRefinement/SlabCutError.lean) combines these facts. Its theorem `LogTime.build` reduces `Approximation` to the initial limit, the cutoff values, the interior bound where $\chi\ne0$ and a one-link estimate on each displayed cutoff term. There is no division by $\chi$.
+
+## A concrete product cutoff
+
+[CollarBump](../KSRefinement/CollarBump.lean) uses a smooth transition of $2-q/b$ on a single link and bounds both derivatives on the compact group. [CollarProduct](../KSRefinement/CollarProduct.lean) differentiates the product. All unaffected factors are exactly the same after replacement, including in the case that a factor vanishes.
+
+Given the chart radius, [CollarWidth](../KSRefinement/CollarWidth.lean) chooses positive $b,r,\delta$ independent of the period. When the cutoff derivative at link $e$ contributes, the relative cost there lies in $[b,2b]$. If the terminal endpoint has relative cost at most $r$ and the replacement has cost at most $r$ from that endpoint, its relative cost is at most $4r$. The loss of free action $\sigma=\sum_e |X_e|^2/2$ is at least $4\delta$.
+
+[CollarDensity](../KSRefinement/CollarDensity.lean) writes the logarithm as the Gaussian normalization including the Haar constant, minus $\sigma/(Gs)$, plus a correction $B$. It proves the initial limit when $B$ is continuous with $B(0,0)=0$. A change of $B$ of at most $\delta/(Gs)$ leaves a gain of $3\delta/(Gs)$. [CollarError](../KSRefinement/CollarError.lean) spends one third of this gain on the gradient prefactor. [CollarTest](../KSRefinement/CollarTest.lean) proves the single-slab test from these estimates. The remaining hypotheses in `Collar.Correction` concern regularity, the interior differential residual, the first derivatives of the logarithm and the change of $B$ under one replacement. The cutoff and the initial point mass now follow from explicit formulas.
