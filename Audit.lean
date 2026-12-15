@@ -1940,6 +1940,26 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Block.physical_gaussian
 #check KS.Block.InitialJets.build_orbit
 #print axioms KS.Block.InitialJets.build_orbit
+#check KS.Block.MatchedOrbit.steps
+#print axioms KS.Block.MatchedOrbit.steps
+#check KS.Trial.raw_same
+#print axioms KS.Trial.raw_same
+#check KS.Microscopic.Start.change
+#print axioms KS.Microscopic.Start.change
+#check KS.Microscopic.Start.of_seed
+#print axioms KS.Microscopic.Start.of_seed
+#check KS.Block.MatchedOrbit.rules
+#print axioms KS.Block.MatchedOrbit.rules
+#check KS.Block.Evolution.rules
+#print axioms KS.Block.Evolution.rules
+#check KS.Block.Schedule.gaussian_input
+#print axioms KS.Block.Schedule.gaussian_input
+#check KS.PhysicalParameters.short_schedule
+#print axioms KS.PhysicalParameters.short_schedule
+#check KS.PhysicalParameters.start_power
+#print axioms KS.PhysicalParameters.start_power
+#check KS.PhysicalParameters.orbit_trace
+#print axioms KS.PhysicalParameters.orbit_trace
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3010,6 +3030,16 @@ run_cmd do
       `KS.Tile.ShellChart.quadratic_block,
       `KS.Block.physical_gaussian,
       `KS.Block.InitialJets.build_orbit,
+      `KS.Block.MatchedOrbit.steps,
+      `KS.Trial.raw_same,
+      `KS.Microscopic.Start.change,
+      `KS.Microscopic.Start.of_seed,
+      `KS.Block.MatchedOrbit.rules,
+      `KS.Block.Evolution.rules,
+      `KS.Block.Schedule.gaussian_input,
+      `KS.PhysicalParameters.short_schedule,
+      `KS.PhysicalParameters.start_power,
+      `KS.PhysicalParameters.orbit_trace,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

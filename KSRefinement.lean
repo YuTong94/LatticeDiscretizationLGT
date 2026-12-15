@@ -599,6 +599,9 @@ import KSRefinement.OrbitCorrection
 import KSRefinement.OrbitInduction
 import KSRefinement.OrbitResponse
 import KSRefinement.OrbitStage
+import KSRefinement.OrbitStart
+import KSRefinement.OrbitSteps
+import KSRefinement.OrbitTrace
 import KSRefinement.OrbitUpdate
 import KSRefinement.OrthogonalBounds
 import KSRefinement.OscillatorForm

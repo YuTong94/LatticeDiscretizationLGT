@@ -4,7 +4,7 @@
 
 This repository contains a research draft and a Lean 4 formalization for the $2+1$ dimensional $SU(2)$ Kogut–Susskind Hamiltonian. The problem is to control the change in thermal Wilson loop correlations as the spatial lattice spacing is halved at fixed physical volume, temperature, coupling, rectangular contours and positive flow times.
 
-**Lean constructs the finite-lattice model. The spatial convergence claim (P) remains conditional.** Both comparison methods for (P) require a uniform comparison of probability laws and a successful reconstruction of the flowed observables. Establishing these hypotheses for the interacting model remains open in this formalization.
+**Lean constructs the finite-lattice model. The spatial convergence claim (P) remains conditional.** Lean now constructs the multiscale interaction from compatible initial tensors. The remaining estimates concern the physical microscopic law and the comparison of flowed observables on successful histories.
 
 ## Main results
 
@@ -16,6 +16,9 @@ This repository contains a research draft and a Lean 4 formalization for the $2+
 | Verified for periodic backgrounds with small plaquettes | [`KS.Flat.hard_solution`](KSRefinement/HardSolution.lean) | Solves the nonlinear constraint (5) in a uniform box. |
 | Conditional on interaction regularity | [`KS.Flat.uniform_classical_minimum`](KSRefinement/ReferenceGap.lean) | Constructs the classical minimum with uniform spectral bounds and the energy identity (8) at small curvature. |
 | Conditional on interaction regularity | [`KS.Flat.classical_coordinates`](KSRefinement/ClassicalCoordinates.lean) | Gives the smooth substitution (8), a uniform inverse domain and the positive forward determinant. |
+| Verified for compatible initial jets | [`InitialJets.build_orbit`](KSRefinement/GaussianStep.lean) | Constructs a regular trajectory with both one-step identities and the prescribed input tensors. |
+| Conditional on the microscopic law estimate for compatible jets | [`start_power`](KSRefinement/OrbitTrace.lean) | Proves the common-grid total variation bound for the blocked physical laws. |
+| Conditional on that microscopic estimate and successful histories | [`orbit_trace`](KSRefinement/OrbitTrace.lean) | Proves (P) for a sufficiently large grouping length. |
 | Conditional on `Construction` | [`trace_refinement`](KSRefinement/PhysicalExistence.lean#L84) | Uses the coefficient comparison, regular laws and reconstructed observables. |
 | Conditional on single-step comparisons and successful histories | [`replay_trace`](KSRefinement/ReplayLimit.lean) | Specializes the coefficient argument to the actual blocking maps and constructed backward laws. |
 | Conditional on chart data, a regular interaction and successful histories | [`chart_trace`](KSRefinement/ChartTrace.lean) | Derives the single-step comparisons from microscopic and grouped chart estimates at coupling $GL$. |
