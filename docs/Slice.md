@@ -98,7 +98,7 @@ The [tracking condition](../KSRefinement/RouteTracking.lean) is a relation betwe
 * [RefreshCoordinate](../KSRefinement/RefreshCoordinate.lean) and [RemainingScore](../KSRefinement/RemainingScore.lean) integrate out the unrevealed normal inputs. [ReplayScore](../KSRefinement/ReplayScore.lean) does the same with the physical reverse kernels. Both operations preserve the respective means.
 * [TrackingStep](../KSRefinement/TrackingStep.lean) compares these scores for each fixed past and adds twice the one-step total variation error. [TrackingTransfer](../KSRefinement/TrackingTransfer.lean) iterates this comparison. This avoids any assumption of joint measurability of the frame and quantile choices. It does not construct a jointly measurable coupling of the whole path.
 
-[Trajectory.histories_of_normals](../KSRefinement/NormalHistories.lean) applies the comparison to failure of the actual flowed-loop estimate. Its premise remains open. It requires a small normal exceptional event and a tracking relation for that event. The Taylor reconstruction, the spatially smoothed linear and quadratic fields and the deterministic nonlinear flow comparison are the main outstanding estimates.
+[Trajectory.histories_of_normals](../KSRefinement/NormalHistories.lean) applies the comparison to failure of the actual flowed-loop estimate. Its premise remains open. It requires a small normal exceptional event and a tracking relation for that event. Remaining estimates include propagation of the reconstruction, spatial smoothing of the linear and quadratic fields and the deterministic nonlinear flow comparison.
 
 ## Derivatives at nonzero fluctuation
 
@@ -107,4 +107,28 @@ The [tracking condition](../KSRefinement/RouteTracking.lean) is a relation betwe
 * [EntryAverage](../KSRefinement/EntryAverage.lean) differentiates the weighted Hessian integral along the entire displaced segment with a moving center. [CubeMorse](../KSRefinement/CubeMorse.lean) uses the smallness of the center and the displacement to keep that segment inside the energy chart, then controls the positive square root by the Sylvester equation.
 * [CubeBackward](../KSRefinement/CubeBackward.lean) differentiates the actual inverse on a product ball. The cutoff is inactive there. The inverse size estimate places the graph inside the forward chart, and injectivity selects the branch at every point. The final hard constraint uses the existing joint implicit estimate.
 
-These direct estimates still contain dimension factors. A Taylor estimate uniform in the side length needs further control.
+The direct estimates contain dimension factors. The following argument removes them for the centered cubic approximations.
+
+## One-step Taylor estimate on rectangular lattices
+
+[ReconstructionTaylor](../KSRefinement/ReconstructionTaylor.lean) proves a uniform estimate in the tree frame. Write $p=(B,w)$ for the coarse link logarithms and Morse coordinates, with the joint maximum norm. Write $\Psi(p)$ for the absolute logarithms of the free fine links. Each row of the approximating map $\Psi_i$ uses a cube of side $i+1$ centered at that row's parent cell. The two derivatives $L_i$ and $H_i$ are taken at zero. For any common box radius $R\ge0$ satisfying $2R<\min(N,T,i+1)$,
+
+$$
+ \bigl\|\Psi(p)-L_i p-\tfrac12 H_i(p,p)\bigr\|_\infty
+ \le A e^{-\eta R}+C\|p\|_\infty^3 .
+$$
+
+For a regular interaction and an adequate chart the radius of the input ball, $A,C$ and $\eta>0$ are independent of the periods, the cube side and the incoming ratio. The [operator bounds](../KSRefinement/ReconstructionRectangle.lean) for $\Psi_i$ hold through every fixed finite order on a sufficiently small ball. The finite-volume term accounts for comparing actual values of $\Psi$ with $\Psi_i$. No equality of derivatives on different periods is assumed.
+
+* [ReconstructionLocal](../KSRefinement/ReconstructionLocal.lean) combines the interior estimates for the inverse Morse map, the center and the nonlinear constraint. [ReconstructionAngles](../KSRefinement/ReconstructionAngles.lean) restores the reference link. Agreement on a box bounds the central discrepancy by an exponential in its radius.
+* [ReconstructionNoise](../KSRefinement/ReconstructionNoise.lean) uses the signed displacement of the parent cell and the edge's offset inside it. This gives compatible restrictions from the cover. [ReconstructionPull](../KSRefinement/ReconstructionPull.lean) proves contractivity of the two pullbacks and exact recovery of the fluctuation variables. [ReconstructionCubes](../KSRefinement/ReconstructionCubes.lean) uses one more derivative and exponential comparison between successive cube sizes to obtain a common bound.
+* [TaylorBall](../KSRefinement/TaylorBall.lean) proves a norm bound on the cubic remainder using two mean value estimates. [TaylorTail](../KSRefinement/TaylorTail.lean) applies interpolation to the difference between a scalar output and the same output with distant inputs removed. [ReconstructionDecay](../KSRefinement/ReconstructionDecay.lean) gives exponential operator bounds for both discarded parts.
+
+For $i\ge\max(N,T)$, [ReconstructionRows](../KSRefinement/ReconstructionRows.lean) proves the following bounds with a common positive rate $\theta$ and finite constant $D$. Here $d_j$ is the distance in parent cells from output $e$ to input $j$, including both types of input. The [finite sums](../KSRefinement/ReconstructionKernel.lean) recover the actual derivatives of the approximating map.
+
+$$
+ \sum_j e^{\theta d_j}|(L_i)_{ej}|\le D,\qquad
+ \sum_{j,l} e^{\theta\max(d_j,d_l)} |(H_i)_{ejl}|\le D.
+$$
+
+These results apply to one step. An interpolating gauge with bounds for products of the linear maps, the probabilistic slice estimates, and the nonlinear flow comparison are still required.

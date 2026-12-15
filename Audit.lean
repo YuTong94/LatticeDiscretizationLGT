@@ -2478,6 +2478,30 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.displaced_free_graph
 #check KS.Tile.ShellChart.displaced_angles
 #print axioms KS.Tile.ShellChart.displaced_angles
+#check KS.Smooth.ball_cubic
+#print axioms KS.Smooth.ball_cubic
+#check KS.Smooth.coefficient_tail
+#print axioms KS.Smooth.coefficient_tail
+#check KS.Tile.ShellChart.reconstruction_locality
+#print axioms KS.Tile.ShellChart.reconstruction_locality
+#check KS.Tile.ShellChart.angle_locality
+#print axioms KS.Tile.ShellChart.angle_locality
+#check KS.Tile.ShellChart.angle_bounds
+#print axioms KS.Tile.ShellChart.angle_bounds
+#check KS.Tile.ShellChart.local_derivatives
+#print axioms KS.Tile.ShellChart.local_derivatives
+#check KS.Tile.ShellChart.local_approximation
+#print axioms KS.Tile.ShellChart.local_approximation
+#check KS.Tile.ShellChart.taylor_control
+#print axioms KS.Tile.ShellChart.taylor_control
+#check KS.Tile.ShellChart.truncation_bound
+#print axioms KS.Tile.ShellChart.truncation_bound
+#check KS.Tile.ShellChart.weighted_rows
+#print axioms KS.Tile.ShellChart.weighted_rows
+#check KS.Tile.ShellChart.first_sum
+#print axioms KS.Tile.ShellChart.first_sum
+#check KS.Tile.ShellChart.second_sum
+#print axioms KS.Tile.ShellChart.second_sum
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3817,6 +3841,18 @@ run_cmd do
       `KS.Tile.ShellChart.displaced_shift,
       `KS.Tile.ShellChart.displaced_free_graph,
       `KS.Tile.ShellChart.displaced_angles,
+      `KS.Smooth.ball_cubic,
+      `KS.Smooth.coefficient_tail,
+      `KS.Tile.ShellChart.reconstruction_locality,
+      `KS.Tile.ShellChart.angle_locality,
+      `KS.Tile.ShellChart.angle_bounds,
+      `KS.Tile.ShellChart.local_derivatives,
+      `KS.Tile.ShellChart.local_approximation,
+      `KS.Tile.ShellChart.taylor_control,
+      `KS.Tile.ShellChart.truncation_bound,
+      `KS.Tile.ShellChart.weighted_rows,
+      `KS.Tile.ShellChart.first_sum,
+      `KS.Tile.ShellChart.second_sum,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
