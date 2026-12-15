@@ -1898,6 +1898,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.classical_test
 #check KS.Tile.ShellChart.cube_test_limit
 #print axioms KS.Tile.ShellChart.cube_test_limit
+#check KS.Cube.LinkBox.scale_eq
+#print axioms KS.Cube.LinkBox.scale_eq
+#check KS.Tile.ShellChart.SameSlice.inputs
+#print axioms KS.Tile.ShellChart.SameSlice.inputs
+#check KS.Tile.ShellChart.SameSlice.fluctuations
+#print axioms KS.Tile.ShellChart.SameSlice.fluctuations
+#check KS.Tile.ShellChart.cube_response
+#print axioms KS.Tile.ShellChart.cube_response
+#check KS.Block.GaussianTangent.law
+#print axioms KS.Block.GaussianTangent.law
+#check KS.Block.TransportTangent.law
+#print axioms KS.Block.TransportTangent.law
+#check KS.Block.InitialJets.construct_of_tangents
+#print axioms KS.Block.InitialJets.construct_of_tangents
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2947,6 +2961,13 @@ run_cmd do
       `KS.Tile.ShellChart.gaussian_test,
       `KS.Tile.ShellChart.classical_test,
       `KS.Tile.ShellChart.cube_test_limit,
+      `KS.Cube.LinkBox.scale_eq,
+      `KS.Tile.ShellChart.SameSlice.inputs,
+      `KS.Tile.ShellChart.SameSlice.fluctuations,
+      `KS.Tile.ShellChart.cube_response,
+      `KS.Block.GaussianTangent.law,
+      `KS.Block.TransportTangent.law,
+      `KS.Block.InitialJets.construct_of_tangents,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

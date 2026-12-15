@@ -314,6 +314,14 @@ The two quadratic reference charts on either side of a change in weight have the
 
 [LayerResponse](../KSRefinement/LayerResponse.lean) determines the direct response of a changed layer on the old minimizing field. [ClassicalRay](../KSRefinement/ClassicalRay.lean) and [TangentBlock](../KSRefinement/TangentBlock.lean) combine the two arguments. For every cubic period, `gaussian_test` computes the principal coefficient and `classical_test` computes the difference at every other classical degree. They equal the sum of the appropriate tangent densities on the Gaussian lift over the fine children of the root, including the scale factor. The normalized periodic tests converge to the stationary output by `cube_test_limit`.
 
+### Positive loops and the two linear limits
+
+The [Haar normalization](../KSRefinement/HaarNormalization.lean) is independent of the local link box. On their common patch the two boxes give the same parameterized mass, which is finite and strictly positive. [MorseGerm](../KSRefinement/MorseGerm.lean) shows that agreeing energies near the common center have the same Morse map and determinant near zero displacement. [SliceGerm](../KSRefinement/SliceGerm.lean) proves that the inverse substitutions also agree even when their trimming radii differ.
+
+For a change at positive loop order, the entire classical layer is unchanged. [FluctuationGerm](../KSRefinement/FluctuationGerm.lean) identifies both the assigned Jacobian and the earlier tilted functions near zero. Equality of their gradients gives equality of each first-pair fluctuation contribution. The remaining inherited term has the direct response computed in [LayerResponse](../KSRefinement/LayerResponse.lean).
+
+[CubeResponse](../KSRefinement/CubeResponse.lean) thus proves the finite-period response at **every retained degree**, including changes of weight. [TangentLaws](../KSRefinement/TangentLaws.lean) reduces the two inputs of the trajectory construction to two limits involving only linear Gaussian lifts. The first is the principal quadratic block sum at the next ratio. The second is the sum of an arbitrary changed tensor on the children, with prefactor $s^{1-\ell}$, compared to its prescribed diagonal transport. Neither limit requires a nonlinear interaction as input.
+
 ## Open work
 
-Prove the positive-loop response, identify the limits of the tangent block sums on the cover and construct the physical microscopic seed.
+Identify the limits of the tangent block sums on the cover and construct the physical microscopic seed.
