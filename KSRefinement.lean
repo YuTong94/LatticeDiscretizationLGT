@@ -165,6 +165,8 @@ import KSRefinement.CutoffRate
 import KSRefinement.Cutoffs
 import KSRefinement.DecayBasic
 import KSRefinement.DecayRows
+import KSRefinement.DensityControl
+import KSRefinement.DensityJet
 import KSRefinement.DensityReach
 import KSRefinement.DerivativeEnvelope
 import KSRefinement.DerivativeRows

@@ -533,6 +533,10 @@ $$
 
 A second application of the matrix inverse and implicit derivative estimates gives uniform bounds through each fixed order for the inverse map on these arguments. [The complete reconstruction](../KSRefinement/GlobalJet.lean) has uniform Fréchet bounds through each fixed order for both $y(w)$ and $z(w)$, for every $w$ in the Gaussian space. This conclusion uses a regular interaction and the chart choice above.
 
+### Haar and inherited summands
+
+The [global derivative bounds](../KSRefinement/DensityJet.lean) follow by composing the reconstruction with the Haar logarithm on a compact subchart and with each clipped inherited density. Together with first-derivative decay, they give the [complete summand estimates](../KSRefinement/DensityControl.lean) for these two families at every fixed order. Thus `Tile.ShellChart.uniform_of_diagonal` needs only the corresponding estimates for the diagonal logarithms.
+
 **Local changes can have small interior effects even when the matrices do not agree exactly.** Suppose two matrices obey the same inverse estimate and have forward row bounds $C_1,C_2$ at rate $\eta$. Let $\epsilon$ bound the unweighted rows of the difference restricted to both indices inside the radius-$M$ ball about $x$. For $Q=V/(g/2)$, `Controlled.local_change_le` proves
 
 $$

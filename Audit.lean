@@ -1180,6 +1180,12 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.input_bound
 #check KS.Tile.ShellChart.free_bound
 #print axioms KS.Tile.ShellChart.free_bound
+#check KS.Tile.ShellChart.inherited_control
+#print axioms KS.Tile.ShellChart.inherited_control
+#check KS.Tile.ShellChart.haar_control
+#print axioms KS.Tile.ShellChart.haar_control
+#check KS.Tile.ShellChart.uniform_of_diagonal
+#print axioms KS.Tile.ShellChart.uniform_of_diagonal
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1870,6 +1876,9 @@ run_cmd do
       `KS.Tile.ShellChart.backward_bound,
       `KS.Tile.ShellChart.input_bound,
       `KS.Tile.ShellChart.free_bound,
+      `KS.Tile.ShellChart.inherited_control,
+      `KS.Tile.ShellChart.haar_control,
+      `KS.Tile.ShellChart.uniform_of_diagonal,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
