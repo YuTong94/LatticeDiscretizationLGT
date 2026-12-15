@@ -2924,6 +2924,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.SpatialFlow.Local.Initial.evolve
 #check KS.SpatialFlow.Local.Early.remainder_estimate
 #print axioms KS.SpatialFlow.Local.Early.remainder_estimate
+#check KS.SpatialFlow.Local.Early.second
+#print axioms KS.SpatialFlow.Local.Early.second
+#check KS.SpatialFlow.Local.Early.source_gradient
+#print axioms KS.SpatialFlow.Local.Early.source_gradient
+#check KS.SpatialFlow.longD_error
+#print axioms KS.SpatialFlow.longD_error
+#check KS.SpatialFlow.Slope.commutator_para
+#print axioms KS.SpatialFlow.Slope.commutator_para
+#check KS.SpatialFlow.convError_bound
+#print axioms KS.SpatialFlow.convError_bound
+#check KS.SpatialFlow.Forced.sampled
+#print axioms KS.SpatialFlow.Forced.sampled
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -4486,6 +4498,12 @@ run_cmd do
       `KS.SpatialFlow.Local.Initial.bootstrap,
       `KS.SpatialFlow.Local.Initial.evolve,
       `KS.SpatialFlow.Local.Early.remainder_estimate,
+      `KS.SpatialFlow.Local.Early.second,
+      `KS.SpatialFlow.Local.Early.source_gradient,
+      `KS.SpatialFlow.longD_error,
+      `KS.SpatialFlow.Slope.commutator_para,
+      `KS.SpatialFlow.convError_bound,
+      `KS.SpatialFlow.Forced.sampled,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

@@ -187,3 +187,13 @@ $$
 for every signed first difference $D$. The last estimate is (H6).
 
 [WilsonBootstrap](../KSRefinement/WilsonBootstrap.lean) rules out the first time that $t^{0.03}(\|A-L\|+\sqrt{t}\|D(A-L)\|)+h^{0.06}\|A-L\|$ reaches $K^4$. Up to that time the log chart stays valid and [WilsonPicardError](../KSRefinement/WilsonPicardError.lean) bounds the forcing of $Z$ by $K^8 t^{-0.795}$. The gain of $0.205$ gives strict improvement at the proposed crossing.
+
+## A two-derivative approach to the grid comparison
+
+[Early.second](../KSRefinement/WilsonSecond.lean) proves the order-two estimate of (H7), $\|D_2D_1 A(t)\|\le K^5 t^{-1.265}$, for all signed steps. It restarts the equation at $t/2$ and puts one difference on the heat kernel. This gives $\|\nabla_h N_h(A(t))\|\le K^9t^{-1.53}$. Higher differences in the manuscript's version of (H7) have not been used here.
+
+The comparison uses the mild equations. Put $R(t)=I_bP_h(t)-P_b(t)I_b$. For a coarse difference $D_b$ the corresponding [fine stride](../KSRefinement/SpatialStrideDerivative.lean) $D_*$ satisfies $D_b I_b=I_bD_*$. With $s=t/2$, [commutator_diff](../KSRefinement/HeatComparisonGradient.lean) gives
+$$
+ D_bR(t)f=R(s)P_h(s)D_* f+D_bP_b(s)R(s)f.
+$$
+Applying (H4) to each half gives $\|R(t)f\|+\sqrt t\|D_bR(t)f\|\le 25 C b\|\nabla_h f\|$. [convError_bound](../KSRefinement/HeatComparisonIntegral.lean) bounds the corresponding integrated error by $49 C b t$ times a uniform gradient bound on the source. This handles the linear heat mismatch directly without a pointwise consistency estimate for the Laplacian of the nonlinear solution.

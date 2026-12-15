@@ -504,6 +504,8 @@ import KSRefinement.HeatAttenuation
 import KSRefinement.HeatBarrier
 import KSRefinement.HeatCollar
 import KSRefinement.HeatComparison
+import KSRefinement.HeatComparisonGradient
+import KSRefinement.HeatComparisonIntegral
 import KSRefinement.HeatComposition
 import KSRefinement.HeatContraction
 import KSRefinement.HeatControl
@@ -1176,6 +1178,7 @@ import KSRefinement.SpatialFamily
 import KSRefinement.SpatialFlowData
 import KSRefinement.SpatialFlowGain
 import KSRefinement.SpatialFlowWeights
+import KSRefinement.SpatialForcingBounds
 import KSRefinement.SpatialJet
 import KSRefinement.SpatialKernel
 import KSRefinement.SpatialLinear
@@ -1200,6 +1203,7 @@ import KSRefinement.SpatialSpread
 import KSRefinement.SpatialSquare
 import KSRefinement.SpatialStencil
 import KSRefinement.SpatialStride
+import KSRefinement.SpatialStrideDerivative
 import KSRefinement.SpatialTime
 import KSRefinement.SpatialTransport
 import KSRefinement.SpatialWeights
@@ -1504,8 +1508,10 @@ import KSRefinement.WilsonRectangleSum
 import KSRefinement.WilsonRegularity
 import KSRefinement.WilsonResidual
 import KSRefinement.WilsonRestriction
+import KSRefinement.WilsonSecond
 import KSRefinement.WilsonShortTime
 import KSRefinement.WilsonSideVelocity
+import KSRefinement.WilsonSlopeSource
 import KSRefinement.WilsonSmoothing
 import KSRefinement.WilsonStencil
 import KSRefinement.WilsonTelescope
