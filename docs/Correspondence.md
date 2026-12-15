@@ -2,7 +2,7 @@
 
 The table links [the paper](../paper/KS_spatial_refinement.tex) to declarations in the compiled Lean environment. The scope column records what the named declarations cover. Existence and declaration kind are checked by [the index tool](../paper/check.py). The mathematical interpretation requires reading the statements. See also the [model audit](ModelAudit.md) and the [change log](MathematicalChanges.md).
 
-This is an interim index with 134 of 174 labels mapped.
+This is an interim index with 139 of 174 labels mapped.
 
 * **Checked** — Lean proves the indicated statement, possibly with different notation.
 * **Derived** — The text deduces the assertion from the listed checked results.
@@ -144,6 +144,16 @@ This is an interim index with 134 of 174 labels mapped.
 | [(history-ratio)](../paper/sections/04-renormalization.tex#L451) | Derived | The paper writes the product of conditional ratios as a two-sided density bound. In Lean domination of measures transfers the required nonnegative expectations and support. | [`KS.Model.replay_comparison`](../KSRefinement/PhysicalReplay.lean)<br>[`KS.Model.replay_kept`](../KSRefinement/ReplayInitial.lean)<br>[`KS.PhysicalParameters.Trajectory.replay_support`](../KSRefinement/ReplayInitial.lean) |
 | [sec:shrinking-box](../paper/sections/04-renormalization.tex#L458) | Alternative | The paper uses a smooth radial cutoff for sampling. Lean uses coordinatewise clipping and a local slope bound, after the smooth calculation of coefficients. | [`KS.Shell.clamp_bound`](../KSRefinement/ClippedQuantile.lean)<br>[`KS.Shell.LocalSlope.ratio`](../KSRefinement/ClippedQuantile.lean)<br>[`KS.Shell.uniform_draw`](../KSRefinement/ClippedPolynomial.lean) |
 | [(sharp-draw)](../paper/sections/04-renormalization.tex#L467) | Checked | Uniform quantile displacement on the shrinking box. In Lean the initial bound includes an exponentially small patch error which fits into the threshold on sufficiently fine grids. | [`KS.Tile.ShellChart.chart_draw`](../KSRefinement/TiltPotentialSlope.lean)<br>[`KS.PhysicalParameters.Trajectory.replay_draws`](../KSRefinement/PhysicalDraws.lean) |
+
+## 5. Coercivity on the entire regular set
+
+| Source | Status | Scope | Lean |
+| --- | --- | --- | --- |
+| [coercivity-on-the-entire-regular-set](../paper/sections/05-coercivity.tex#L1) | Context | The assigned positive energy of a linear field is unchanged after passing to its rooted tree representative. | [`KS.SlabTime.assigned_nonneg`](../KSRefinement/CurlExtraction.lean)<br>[`KS.SlabTime.signal_tree`](../KSRefinement/SignalGauge.lean)<br>[`KS.SlabTime.assigned_tree`](../KSRefinement/SignalGauge.lean) |
+| [(D)](../paper/sections/05-coercivity.tex#L17) | Checked | Uniform lower bound on the regular region for the periodic curvature sum by the specified Gaussian assignment, extended to the full retained trial action. | [`KS.SlabTime.coercivity`](../KSRefinement/QuadraticCoercivity.lean)<br>[`KS.SlabTime.gaussian_coercivity`](../KSRefinement/QuadraticCoercivity.lean)<br>[`KS.Trial.action_lower`](../KSRefinement/TrialCoercivity.lean) |
+| [(E)](../paper/sections/05-coercivity.tex#L38) | Checked | Local recovery of each curl component from the assigned energies. The source on the cover may be any bounded linear field. | [`KS.SlabTime.surface_power`](../KSRefinement/CurlExtraction.lean)<br>[`KS.SlabTime.extraction`](../KSRefinement/CurlExtraction.lean) |
+| [(F)](../paper/sections/05-coercivity.tex#L51) | Checked | The componentwise estimate in Lean gives a fourth power of the radius from the two strips. The sixth power is sufficient for summing the quadratic error in the paper. | [`KS.Axial.flat_fixed`](../KSRefinement/RootTransition.lean)<br>[`KS.Axial.mismatch_word`](../KSRefinement/RootTransition.lean)<br>[`KS.Axial.mismatch_local`](../KSRefinement/RootTransition.lean)<br>[`KS.SlabTime.assigned_difference`](../KSRefinement/AssignedDifference.lean) |
+| [(R)](../paper/sections/05-coercivity.tex#L82) | Checked | The lower bound on the normalization uses an explicit small set of links. The regular exponential moment is for the restricted physical measure, with no prior success probability bound. | [`KS.Trial.tiny_regular`](../KSRefinement/TrialVolume.lean)<br>[`KS.Trial.tiny_energy`](../KSRefinement/TrialVolume.lean)<br>[`KS.Trial.tiny_mass`](../KSRefinement/TrialVolume.lean)<br>[`KS.Trial.action_upper`](../KSRefinement/TrialBounds.lean)<br>[`KS.Trial.Control.trial_moment`](../KSRefinement/TrialPartition.lean)<br>[`KS.Trial.Control.regular_moment`](../KSRefinement/RegularEndpoint.lean) |
 
 ## 10. Proof of the refinement theorem
 

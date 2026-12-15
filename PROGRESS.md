@@ -16,7 +16,7 @@ The publication revision is in progress. It retains the archived manuscript, the
 
 [The paper statement](KSRefinement/PaperStatement.lean) now quantifies directly over the physical inputs and arbitrary numerator and denominator bases. [The model audit](docs/ModelAudit.md) and [mathematical change log](docs/MathematicalChanges.md) record the Pauli, trace, Hamiltonian and Wilson flow calculations and the distinction between machine checks and interpretation.
 
-The [separate typeset revision](paper/KS_spatial_refinement.pdf) includes the fixed-lattice proof, short-slab expansion, Gaussian comparison, conditional integration and reconstruction, closing comparison and discussion. The [interim correspondence](docs/Correspondence.md) checks 134 labels against 426 distinct compiled declarations. Sections 5–9 still need detailed review. The [build instructions](paper/README.md) distinguish the two manuscripts.
+The [separate typeset revision](paper/KS_spatial_refinement.pdf) includes the fixed-lattice proof, short-slab expansion, Gaussian comparison, conditional integration, reconstruction and coercivity, closing comparison and discussion. The [interim correspondence](docs/Correspondence.md) checks 139 labels against 444 distinct compiled declarations. Sections 6–9 still need detailed review. The [build instructions](paper/README.md) distinguish the two manuscripts.
 
 The [Gaussian interpolation](docs/Gaussian.md#localization-composition-and-cutoff-comparison) now gives (G3) for every Hölder exponent strictly between zero and one on each enlarged cell. Exact composition (G4) holds on all bounded inputs, with absolute convergence on the cover.
 

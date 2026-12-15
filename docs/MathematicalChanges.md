@@ -81,6 +81,10 @@ The paper retains all fixed comparison exponents below one quarter in (18). The 
 
 The trial history starts with the actual conditioned terminal law. The ratio comparison applies only to the conditional kernels below this terminal field. Thus the error in a nonnegative expectation is multiplicative. The [verified sampling procedure](Slice.md#quantile-coupling-on-a-shrinking-box) uses coordinatewise clipping for this step. The radial version in the paper has the same local slope control. Both retain the fixed smooth cutoff for computation of the density coefficients.
 
+### 17. Coercivity with different root gauges, §5
+
+The proof tracks the factor in front of the fine curl sum from the tent weights to the positive assigned energy. The two ordered strips give an even smaller polynomial loss in the change of root in (F). Both powers are summable with the stated exponential weight. The normalization argument keeps the conditional law and the stopped subprobability measure separate throughout.
+
 ## Scope of the machine checks
 
 The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. Section 11 remains an optional alternative. No statement from that approach is used to establish (P).
