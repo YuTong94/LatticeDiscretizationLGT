@@ -284,6 +284,7 @@ import KSRefinement.HardCoarea
 import KSRefinement.HardConstraint
 import KSRefinement.HardDerivatives
 import KSRefinement.HardJacobian
+import KSRefinement.HardJet
 import KSRefinement.HardLipschitz
 import KSRefinement.HardRate
 import KSRefinement.HardRows
@@ -315,6 +316,7 @@ import KSRefinement.HistoryTail
 import KSRefinement.HolomorphicMatrix
 import KSRefinement.Homogeneous
 import KSRefinement.Identification
+import KSRefinement.ImplicitJet
 import KSRefinement.InducedComposition
 import KSRefinement.InducedLift
 import KSRefinement.InfiniteSector
@@ -628,6 +630,7 @@ import KSRefinement.SmoothDensity
 import KSRefinement.SmoothPathBounds
 import KSRefinement.SmoothPolynomial
 import KSRefinement.SmoothWords
+import KSRefinement.SolutionJet
 import KSRefinement.SourceAssembly
 import KSRefinement.SourceDiagram
 import KSRefinement.SpaceTimeDensity

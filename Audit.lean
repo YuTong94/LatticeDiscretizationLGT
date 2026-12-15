@@ -1144,6 +1144,16 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Decay.MatrixJet.mul
 #check KS.Decay.MatrixJet.inverse
 #print axioms KS.Decay.MatrixJet.inverse
+#check KS.Decay.MatrixJet.implicit_bound
+#print axioms KS.Decay.MatrixJet.implicit_bound
+#check KS.Tile.adequate_chart
+#print axioms KS.Tile.adequate_chart
+#check KS.Tile.ShellChart.solution_bound
+#print axioms KS.Tile.ShellChart.solution_bound
+#check KS.Tile.ShellChart.solution_jet
+#print axioms KS.Tile.ShellChart.solution_jet
+#check KS.Tile.ShellChart.normal_jet
+#print axioms KS.Tile.ShellChart.normal_jet
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1816,6 +1826,11 @@ run_cmd do
       `KS.Decay.cell_profile,
       `KS.Decay.MatrixJet.mul,
       `KS.Decay.MatrixJet.inverse,
+      `KS.Decay.MatrixJet.implicit_bound,
+      `KS.Tile.adequate_chart,
+      `KS.Tile.ShellChart.solution_bound,
+      `KS.Tile.ShellChart.solution_jet,
+      `KS.Tile.ShellChart.normal_jet,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

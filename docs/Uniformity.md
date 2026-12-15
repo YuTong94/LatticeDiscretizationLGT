@@ -495,6 +495,16 @@ For [matrix entries](../KSRefinement/MatrixJet.lean), suppose all these norms ar
 
 [The inverse estimate](../KSRefinement/InverseJet.lean) needs only a nonsingular determinant and exponential rows of the inverse at the base point, in addition to the input matrix bounds. Differentiating $M M^{-1}=1$ gives $D_u M^{-1}=-M^{-1}(D_u M)M^{-1}$. Induction gives positive decay at each fixed finite order, with no uniformity in the derivative order claimed.
 
+### Uniform derivatives of the hard solution
+
+[The chart choice](../KSRefinement/HardJet.lean) in `Tile.adequate_chart` restricts the Haar patch to the common radius of the hard-map estimates. This restriction is possible at each grouping length for every regular interaction. It precedes the choice of the cutoff, periods, ratio and background.
+
+In the resulting open ball $\|y-x\|_\infty<2D u$ about the minimum, write $z$ for the solution and $K=1-RL$ for the kernel projection. Its Jacobian is
+$$
+ D_y z = (1+R(D_z\mathrm{hard}-L))^{-1} K .
+$$
+The derivative of the hard map has range four throughout a neighborhood, so all its derivatives have this same entry support. The inverse estimate above applies to the square matrix in parentheses. [Implicit differentiation](../KSRefinement/ImplicitJet.lean) and the [application to the actual solution](../KSRefinement/SolutionJet.lean) give uniform maximum-norm bounds for $z$ and exponential entry bounds for its Jacobian and the square matrix through every fixed finite order. The open ball contains every input produced by the smooth cutoff.
+
 **Local changes can have small interior effects even when the matrices do not agree exactly.** Suppose two matrices obey the same inverse estimate and have forward row bounds $C_1,C_2$ at rate $\eta$. Let $\epsilon$ bound the unweighted rows of the difference restricted to both indices inside the radius-$M$ ball about $x$. For $Q=V/(g/2)$, `Controlled.local_change_le` proves
 
 $$
