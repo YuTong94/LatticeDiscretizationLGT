@@ -4,8 +4,11 @@
 
 ## Current result
 
-[`PhysicalParameters.orbit_trace`](KSRefinement/OrbitTrace.lean) reduces the coefficient route to two inputs. The first is a compatible microscopic array with a comparison to the true small-plaquette law. The second is the successful-history bound for the flowed Wilson observables. [`PhysicalParameters.start_power`](KSRefinement/OrbitTrace.lean) proves the power-law comparison of the blocked measures from the first input alone.
+[`PhysicalParameters.identified_trace`](KSRefinement/TrackTrace.lean) reduces the coefficient route to a compatible Taylor identification of six explicit microscopic energies and the successful-history bound for the flowed Wilson observables. The same file proves the power-law comparison of the blocked measures from the first input alone.
 
+* [`Path.short_kernel`](KSRefinement/TrackKernel.lean) proves the uniform short-time expansion of the true physical kernel with a log error bounded by $C(2N^2)(Gau)^5$. It uses the one-link exchange estimate, the solved short characteristic and the period-independent transport bounds. The [microscopic guide](docs/Microscopic.md) gives the derivation and its scope.
+* `81ffd1a` proves the transport hierarchy at arbitrary finite order and `f219bbe` extends the solution for the cutoff test. `d8ed849`, `1e527a6` and `12fb83a` prove spatial locality and bounds for the derivatives of the summed amplitudes.
+* The next microscopic step is [`WKB.Identified`](KSRefinement/SlabSeed.lean) for [`Path.mesh`](KSRefinement/TrackFields.lean), together with [`InitialJets`](KSRefinement/OrbitStage.lean). It requires one period-independent array with the correct leading Gaussian tensor.
 * `3d35309` constructs the trajectory from two local laws and the seed.
 * `4be554d` through `dcb8aab` prove the one-step response by comparing classical orders, stationary corrections and the five fluctuation coefficients.
 * `da3d8f7` and `5fa0dcc` prove the principal Gaussian identity by signal nesting and periodization. This discharges both local laws.

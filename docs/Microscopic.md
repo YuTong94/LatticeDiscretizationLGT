@@ -95,7 +95,7 @@ when the one-link oscillations of $p$ and $u_j$ are bounded by $D$ and $D\tau^j$
 * `Uniform` asks for the real transport hierarchy and estimates of `Fields.Bounds` for every initial configuration on sufficiently fine grids.
 * `Identified` asks for rooted Taylor segments of the six total energies with a single array of jets. This is where spatial locality and identification of the leading quadratic form enter the argument.
 
-The theorem does not require an estimate on the error in a derivative of the exact heat kernel. It is conditional on these two hypotheses. Compatibility of the resulting jets with the trajectory and the history estimate for the observable must also be established for the trace theorem.
+The theorem does not require an estimate on the error in a derivative of the exact heat kernel. The construction below discharges `Uniform` for the explicit mesh. The Taylor identification, compatibility of the resulting tensors with the trajectory and the history estimate for the observable remain to be proved.
 
 ## Short paths in ambient quaternions
 
@@ -182,9 +182,9 @@ The correction is smooth through zero and splits as a sum of single-plaquette co
 
 [TrackClip](../KSRefinement/TrackClip.lean) uses a smooth scalar cutoff on the duration and each angular coordinate before solving the boundary problem. The arguments stay in the short domain. When the absolute values are below $1/16384$ the arguments are unchanged. [TrackGlobal](../KSRefinement/TrackGlobal.lean) and [TrackFields](../KSRefinement/TrackFields.lean) prove all the requirements of `Fields.Admissible` for this extension, at every finite order.
 
-[TrackInterior](../KSRefinement/TrackInterior.lean) and [TrackCutTransport](../KSRefinement/TrackCutTransport.lean) prove agreement of the physical jet with the extended jet in the smaller chart. This gives the transport equations and the bound $|D_{ej}E_s|\le 1/s$ there. The remaining bounds in the cutoff test concern one-link oscillations and derivatives of the summed normalized coefficients.
+[TrackInterior](../KSRefinement/TrackInterior.lean) and [TrackCutTransport](../KSRefinement/TrackCutTransport.lean) prove agreement of the physical jet with the extended jet in the smaller chart. This gives the transport equations and the bound $|D_{ej}E_s|\le 1/s$ there. The next sections establish the one-link oscillations and derivatives of the summed normalized coefficients.
 
-## Remaining uniform estimate
+## Uniform derivative criterion
 
 For each of $p,w_0,\ldots,w_4$ considered as a function of both endpoints and duration, take the partial derivative in the terminal quaternion at one specified link. The [column estimate](../KSRefinement/TrackColumn.lean) asks for a uniform bound on this linear functional and its first derivative in the ambient product norm. The domain has initial norm at most one, chord norm less than $1/4096$, and absolute duration less than $1/4096$.
 
@@ -215,3 +215,16 @@ For each of $p,w_0,\ldots,w_4$ considered as a function of both endpoints and du
 [TrackCompareSum](../KSRefinement/TrackCompareSum.lean) pairs nearby sites using the aligned balls and treats each outer sum separately. [TrackLocalSum](../KSRefinement/TrackLocalSum.lean) proves that the derivative of the sum is again local at its marked link. Applying this once to the gradient and a second time at the same link to the Laplacian closes the recurrence.
 
 [TrackLayerLocal](../KSRefinement/TrackLayerLocal.lean) proves exponential locality of the contributions to $w_j$ at every fixed order $j$. The normalized coefficients have uniform column bounds up to any prescribed finite order. These constants can depend on the order.
+
+## Uniform physical heat-kernel comparison
+
+[TrackFaceDecay](../KSRefinement/TrackFaceDecay.lean) establishes locality for the integrated phase correction. [TrackUniform](../KSRefinement/TrackUniform.lean) combines its column estimates with those of the normalized amplitudes. The explicit fields satisfy the complete uniform test at order four. All periods use a common chart width and bound.
+
+[TrackKernel](../KSRefinement/TrackKernel.lean) gives a pointwise consequence independent of the Taylor identification. For every $G>0$ there are a link chart $d$, positive $c,r,\epsilon$ and finite $C\ge0$ such that, for every positive spatial period $N$, $a>0$, $0<u\le c$ and $Gau\le\epsilon$,
+$$
+\big|\log K_{au}(U,V)-\log P_{d,G,a,u}(U,V)\big|
+\le C\,(2N^2)\,(Gau)^5
+$$
+whenever all the one-link costs are less than $r$. Here $K$ is the physical heat kernel and $P$ is the explicit fourth-order kernel of [SlabTestSeries](../KSRefinement/SlabTestSeries.lean) with the [solved fields](../KSRefinement/TrackFields.lean). This estimate uses the physical generator, the initial normalization and the one-link exchange estimate. It requires no model of killed diffusion.
+
+[TrackTrace](../KSRefinement/TrackTrace.lean) chooses a sufficiently short aspect and supplies the microscopic law comparison from identification of these energies with the rooted array. The trace conclusion still assumes that identification, compatibility of the initial tensors and the successful-history estimate.

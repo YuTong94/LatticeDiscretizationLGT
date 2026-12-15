@@ -2232,6 +2232,30 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Microscopic.Path.normalized_columns
 #check KS.Microscopic.Path.normalized_finite
 #print axioms KS.Microscopic.Path.normalized_finite
+#check KS.Microscopic.Path.Match.correction_change
+#print axioms KS.Microscopic.Path.Match.correction_change
+#check KS.Microscopic.Path.face_local
+#print axioms KS.Microscopic.Path.face_local
+#check KS.Microscopic.Path.correction_columns
+#print axioms KS.Microscopic.Path.correction_columns
+#check KS.Microscopic.Path.estimates
+#print axioms KS.Microscopic.Path.estimates
+#check KS.Microscopic.Path.uniform_test
+#print axioms KS.Microscopic.Path.uniform_test
+#check KS.Microscopic.Path.uniform
+#print axioms KS.Microscopic.Path.uniform
+#check KS.Microscopic.Path.start_identified
+#print axioms KS.Microscopic.Path.start_identified
+#check KS.PhysicalParameters.microscopic_schedule
+#print axioms KS.PhysicalParameters.microscopic_schedule
+#check KS.PhysicalParameters.identified_power
+#print axioms KS.PhysicalParameters.identified_power
+#check KS.PhysicalParameters.identified_trace
+#print axioms KS.PhysicalParameters.identified_trace
+#check KS.Microscopic.Path.kernel_profile
+#print axioms KS.Microscopic.Path.kernel_profile
+#check KS.Microscopic.Path.short_kernel
+#print axioms KS.Microscopic.Path.short_kernel
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3448,6 +3472,18 @@ run_cmd do
       `KS.Microscopic.Path.layer_local,
       `KS.Microscopic.Path.normalized_columns,
       `KS.Microscopic.Path.normalized_finite,
+      `KS.Microscopic.Path.Match.correction_change,
+      `KS.Microscopic.Path.face_local,
+      `KS.Microscopic.Path.correction_columns,
+      `KS.Microscopic.Path.estimates,
+      `KS.Microscopic.Path.uniform_test,
+      `KS.Microscopic.Path.uniform,
+      `KS.Microscopic.Path.start_identified,
+      `KS.PhysicalParameters.microscopic_schedule,
+      `KS.PhysicalParameters.identified_power,
+      `KS.PhysicalParameters.identified_trace,
+      `KS.Microscopic.Path.kernel_profile,
+      `KS.Microscopic.Path.short_kernel,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

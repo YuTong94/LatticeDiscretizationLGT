@@ -4,7 +4,7 @@
 
 This repository contains a research draft and a Lean 4 formalization for the $2+1$ dimensional $SU(2)$ Kogut–Susskind Hamiltonian. The problem is to control the change in thermal Wilson loop correlations as the spatial lattice spacing is halved at fixed physical volume, temperature, coupling, rectangular contours and positive flow times.
 
-**Lean constructs the finite-lattice model. The spatial convergence claim (P) remains conditional.** Lean now constructs the multiscale interaction from compatible initial tensors. The remaining estimates concern the physical microscopic law and the comparison of flowed observables on successful histories.
+**Lean constructs the finite-lattice model. The spatial convergence claim (P) remains conditional.** Lean proves the uniform short-time expansion for the physical heat kernel and constructs the multiscale interaction from compatible initial tensors. The remaining work is to identify the six microscopic Taylor arrays and to prove the successful-history comparison for flowed observables.
 
 ## Main results
 
@@ -16,6 +16,9 @@ This repository contains a research draft and a Lean 4 formalization for the $2+
 | Verified for periodic backgrounds with small plaquettes | [`KS.Flat.hard_solution`](KSRefinement/HardSolution.lean) | Solves the nonlinear constraint (5) in a uniform box. |
 | Conditional on interaction regularity | [`KS.Flat.uniform_classical_minimum`](KSRefinement/ReferenceGap.lean) | Constructs the classical minimum with uniform spectral bounds and the energy identity (8) at small curvature. |
 | Conditional on interaction regularity | [`KS.Flat.classical_coordinates`](KSRefinement/ClassicalCoordinates.lean) | Gives the smooth substitution (8), a uniform inverse domain and the positive forward determinant. |
+| Verified for short aspect and nearby endpoints | [`Path.short_kernel`](KSRefinement/TrackKernel.lean) | Bounds the log error of the explicit fourth-order approximation by $C(2N^2)(Gau)^5$ uniformly in the spatial period. See the [microscopic proof](docs/Microscopic.md). |
+| Verified for all periods | [`Path.uniform_test`](KSRefinement/TrackUniform.lean) | Proves transport, derivative and one-link oscillation bounds on a common short chart. |
+| Conditional on compatible Taylor identification and successful histories | [`identified_trace`](KSRefinement/TrackTrace.lean) | Proves (P) at sufficiently short aspect and sufficiently large grouping. |
 | Verified for compatible initial jets | [`InitialJets.build_orbit`](KSRefinement/GaussianStep.lean) | Constructs a regular trajectory with both one-step identities and the prescribed input tensors. |
 | Conditional on the microscopic law estimate for compatible jets | [`start_power`](KSRefinement/OrbitTrace.lean) | Proves the common-grid total variation bound for the blocked physical laws. |
 | Conditional on that microscopic estimate and successful histories | [`orbit_trace`](KSRefinement/OrbitTrace.lean) | Proves (P) for a sufficiently large grouping length. |
