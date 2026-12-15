@@ -1605,6 +1605,19 @@ example {N : ℕ} [NeZero N] (p : KS.PhysicalParameters N) (γ : List KS.Wilson.
 #check KS.Tile.Route.Kernels.T4_exp
 #check KS.Tile.Route.Kernels.T4
 #check KS.Tile.Route.uniform_T4
+#check KS.SpatialHeat.WeightedRows.mul
+#check KS.SpatialHeat.WeightedRows.column
+#check KS.SpatialHeat.weighted_word
+#check KS.SpatialHeat.WeightedRows.entry
+#check KS.SpatialHeat.heat_pointwise
+#check KS.SpatialHeat.timeWord_deriv
+#check KS.SpatialHeat.iterated_timeWord
+#check KS.SpatialHeat.iterated_entry
+#check KS.SpatialHeat.timeWord_mixed
+#check KS.SpatialHeat.uniform_heat_kernel
+#check KS.SpatialHeat.Decays.iterated
+#check KS.Tile.Route.shellDerivative_covariance
+#check KS.Tile.Route.uniform_T4_mixed
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3243,6 +3256,19 @@ run_cmd do
       `KS.Tile.Route.Kernels.T4_exp,
       `KS.Tile.Route.Kernels.T4,
       `KS.Tile.Route.uniform_T4,
+      `KS.SpatialHeat.WeightedRows.mul,
+      `KS.SpatialHeat.WeightedRows.column,
+      `KS.SpatialHeat.weighted_word,
+      `KS.SpatialHeat.WeightedRows.entry,
+      `KS.SpatialHeat.heat_pointwise,
+      `KS.SpatialHeat.timeWord_deriv,
+      `KS.SpatialHeat.iterated_timeWord,
+      `KS.SpatialHeat.iterated_entry,
+      `KS.SpatialHeat.timeWord_mixed,
+      `KS.SpatialHeat.uniform_heat_kernel,
+      `KS.SpatialHeat.Decays.iterated,
+      `KS.Tile.Route.shellDerivative_covariance,
+      `KS.Tile.Route.uniform_T4_mixed,
       `KS.Model.trace_refinement,
       `KS.Model.response_trace_refinement,
       `KS.Model.trace_ratio,

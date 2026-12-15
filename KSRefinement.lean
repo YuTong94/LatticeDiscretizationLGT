@@ -520,13 +520,17 @@ import KSRefinement.HeatGenerator
 import KSRefinement.HeatHistory
 import KSRefinement.HeatInitial
 import KSRefinement.HeatInterpolation
+import KSRefinement.HeatIterated
 import KSRefinement.HeatJensen
+import KSRefinement.HeatKernelDecay
 import KSRefinement.HeatMaximum
+import KSRefinement.HeatMixedBounds
 import KSRefinement.HeatMixedControl
 import KSRefinement.HeatOrder
 import KSRefinement.HeatOscillation
 import KSRefinement.HeatPhysicalCut
 import KSRefinement.HeatPhysicalProduct
+import KSRefinement.HeatPointwise
 import KSRefinement.HeatProduct
 import KSRefinement.HeatProducts
 import KSRefinement.HeatProfile
@@ -546,6 +550,9 @@ import KSRefinement.HeatUniform
 import KSRefinement.HeatUniformBands
 import KSRefinement.HeatUniformBracket
 import KSRefinement.HeatVariation
+import KSRefinement.HeatWeightedEntry
+import KSRefinement.HeatWeightedRows
+import KSRefinement.HeatWeightedWord
 import KSRefinement.HessianJet
 import KSRefinement.HessianLipschitz
 import KSRefinement.HessianPullback
@@ -1021,6 +1028,7 @@ import KSRefinement.RouteJoint
 import KSRefinement.RouteKernels
 import KSRefinement.RouteLinearFamily
 import KSRefinement.RouteLocalization
+import KSRefinement.RouteMixedT4
 import KSRefinement.RouteNormalLaw
 import KSRefinement.RouteOverflow
 import KSRefinement.RouteParent

@@ -28,6 +28,7 @@ The proof does not construct a continuum Gibbs operator or give numerical consta
 
 | Revision | Verified result |
 | --- | --- |
+| `7c29d31` | Full spatial covariance (T4) with unrestricted Gaussian pairing on the reconstructed shells. |
 | `4a11f91` | Exponential spatial heat rows and the covariance convolution in (T4). |
 | `a1adebb` | Improved logarithmic exponent for the same physical trace and limit. |
 | `b56be2c` | Physical estimates (L1) and (L2) on one common grid, for all finer levels. |

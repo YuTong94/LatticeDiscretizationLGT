@@ -323,6 +323,20 @@ Both factors use the **same unrestricted Gaussian history**. The estimate uses s
 
 This is a separate verification of (T4). The proof of (P) uses the direct estimates on coefficient matrices above.
 
+### Spatial differences and time derivatives of the heat kernel
+
+Let $H_l(u)$ be the counting measure kernel for a signed difference word $l$ followed by the heat evolution. Write $j=|l|$ and let $b$ count physical time derivatives. The theorem [`SpatialHeat.uniform_heat_kernel`](../KSRefinement/HeatKernelDecay.lean) proves the pointwise bound after (T4). For any fixed $j,b,m$ it gives
+$$
+ \left|\partial_u^b H_l(u)(x,y)\right|
+ \le C_{j,b,m} U^{-j-2b}(t/U)^2 (1+d(x,y)/U)^{-m-4},
+ \qquad 0\le u\le1.
+$$
+The constant is uniform in the mesh, word, sites and time. Time derivatives are taken on the real line, including at zero.
+
+[HeatWeightedRows](../KSRefinement/HeatWeightedRows.lean) uses the triangle inequality to compose matrices with exponential row bounds. Translation invariance transfers each bound to columns. [HeatWeightedWord](../KSRefinement/HeatWeightedWord.lean) splits the time in half for each additional spatial difference. In the final product [HeatWeightedEntry](../KSRefinement/HeatWeightedEntry.lean) places the exponential weight on the longer of the two displacements and uses the maximum entry estimate on the other factor. [HeatPointwise](../KSRefinement/HeatPointwise.lean) obtains exponential decay $\exp(-d/(4U))$.
+
+[HeatIterated](../KSRefinement/HeatIterated.lean) identifies each time derivative with an application of the discrete Laplacian, both for operators and for their entries. Each application costs two spatial differences in [HeatMixedBounds](../KSRefinement/HeatMixedBounds.lean). [`Route.uniform_T4_mixed`](../KSRefinement/RouteMixedT4.lean) applies the result to each factor in (T4), replacing $U^{-2j}$ by $U^{-2(j+2b)}$ for all $j,b\ge0$. It differentiates at fixed normal variables before taking the covariance.
+
 ## Controlling all sites and times
 
 [MaximalPlane](../KSRefinement/MaximalPlane.lean) and [MaximalTime](../KSRefinement/MaximalTime.lean) provide a direct alternative to the nets in §8. Write $k=2m>0$. If the $k$-th absolute moments at every site of $f,U D_0f,U D_1f,U^2D_0D_1f$ are at most $B$ for $0<U\le2$, the moment of the spatial maximum is at most
