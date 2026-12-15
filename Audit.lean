@@ -2556,6 +2556,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.AdjustedControl.replay
 #check KS.Tile.ShellChart.AdjustedControl.perturbed
 #print axioms KS.Tile.ShellChart.AdjustedControl.perturbed
+#check KS.Tile.ShellChart.adjustedSecond_color
+#print axioms KS.Tile.ShellChart.adjustedSecond_color
+#check KS.Tile.ShellChart.noise_half
+#print axioms KS.Tile.ShellChart.noise_half
+#check KS.Tile.ShellChart.adjusted_centered
+#print axioms KS.Tile.ShellChart.adjusted_centered
+#check KS.Tile.ShellChart.adjusted_rows
+#print axioms KS.Tile.ShellChart.adjusted_rows
+#check KS.Tile.ShellChart.AdjustedRows.noise
+#print axioms KS.Tile.ShellChart.AdjustedRows.noise
+#check KS.Tile.ShellChart.adjustedSecond_sum
+#print axioms KS.Tile.ShellChart.adjustedSecond_sum
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3934,6 +3946,12 @@ run_cmd do
       `KS.Tile.ShellChart.adjusted_control,
       `KS.Tile.ShellChart.AdjustedControl.replay,
       `KS.Tile.ShellChart.AdjustedControl.perturbed,
+      `KS.Tile.ShellChart.adjustedSecond_color,
+      `KS.Tile.ShellChart.noise_half,
+      `KS.Tile.ShellChart.adjusted_centered,
+      `KS.Tile.ShellChart.adjusted_rows,
+      `KS.Tile.ShellChart.AdjustedRows.noise,
+      `KS.Tile.ShellChart.adjustedSecond_sum,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

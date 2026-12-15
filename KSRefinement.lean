@@ -2,12 +2,15 @@ import KSRefinement.AbsoluteField
 import KSRefinement.AbsoluteGradient
 import KSRefinement.AbsoluteRows
 import KSRefinement.Adjacent
+import KSRefinement.AdjustedCentering
 import KSRefinement.AdjustedControl
 import KSRefinement.AdjustedFrame
 import KSRefinement.AdjustedJets
 import KSRefinement.AdjustedLinear
 import KSRefinement.AdjustedPerturbation
 import KSRefinement.AdjustedReplay
+import KSRefinement.AdjustedRows
+import KSRefinement.AdjustedSpin
 import KSRefinement.AdjustedTaylor
 import KSRefinement.AliasBlock
 import KSRefinement.AliasGroups
@@ -504,6 +507,7 @@ import KSRefinement.InitialConnection
 import KSRefinement.InitialHistory
 import KSRefinement.InitialMoment
 import KSRefinement.InputRotation
+import KSRefinement.InsertedRows
 import KSRefinement.IntegratedRows
 import KSRefinement.InteractingEnvelope
 import KSRefinement.InteriorEnvelope
@@ -1268,6 +1272,7 @@ import KSRefinement.TrimBounds
 import KSRefinement.TrimJacobian
 import KSRefinement.TrimRegularity
 import KSRefinement.TrimSolution
+import KSRefinement.TripleRows
 import KSRefinement.TwistedIdentity
 import KSRefinement.TwistedSection
 import KSRefinement.UniformChart

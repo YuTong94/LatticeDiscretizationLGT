@@ -188,3 +188,9 @@ $$
    \|p-q\|(\|p\|+\|q\|)\right).
 $$
 [AdjustedFrame](../KSRefinement/AdjustedFrame.lean) proves that the output coordinates recover the exact links in the new frame. [AdjustedReplay](../KSRefinement/AdjustedReplay.lean) composes the tree gauge on the aligned fine replay, the inherited coarse frame and the new periodic correction. Thus the resulting logarithms are on the orbit of the physical fine state whenever the replay identity holds. These estimates are for a single step.
+
+## Centering and decay in the adjusted gauge
+
+[AdjustedSpin](../KSRefinement/AdjustedSpin.lean) and [AdjustedCentering](../KSRefinement/AdjustedCentering.lean) prove covariance of the new noise map and the full second coefficient under simultaneous color rotations for color-invariant inputs. In particular $H'(LX,MX)$ is centered, coordinate by coordinate, for color-equivariant linear images of the same unrestricted normal vector.
+
+[InsertedRows](../KSRefinement/InsertedRows.lean), [TripleRows](../KSRefinement/TripleRows.lean) and [AdjustedRows](../KSRefinement/AdjustedRows.lean) prove the exponential absolute row estimates for the adjusted linear and bilinear maps. Moving from the output tail to its head costs at most one coarse cell. The new Hessian term is bounded by the product of two weighted linear sums. The estimates include all fine outputs and both kinds of input axes. The kernel expansions are finite equalities on the physical periods. The probabilistic estimates after composition with the spatial heat kernels remain open.
