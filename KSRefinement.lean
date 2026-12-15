@@ -12,6 +12,7 @@ import KSRefinement.AdjustedReplay
 import KSRefinement.AdjustedRows
 import KSRefinement.AdjustedSpin
 import KSRefinement.AdjustedTaylor
+import KSRefinement.AffineBarrier
 import KSRefinement.AliasBlock
 import KSRefinement.AliasGroups
 import KSRefinement.AliasSymmetry
@@ -244,13 +245,17 @@ import KSRefinement.CopyIndex
 import KSRefinement.CopyPeriod
 import KSRefinement.CorrectionControl
 import KSRefinement.CountableConditional
+import KSRefinement.CovariantBernstein
 import KSRefinement.CovariantBounds
 import KSRefinement.CovariantCommute
+import KSRefinement.CovariantDissipation
+import KSRefinement.CovariantEnvelope
 import KSRefinement.CovariantEstimates
 import KSRefinement.CovariantLaplacian
 import KSRefinement.CovariantRemainder
 import KSRefinement.CovariantSecond
 import KSRefinement.CovariantShift
+import KSRefinement.CovariantSmoothing
 import KSRefinement.CovariantSource
 import KSRefinement.CoverCoefficient
 import KSRefinement.CoverDecay
@@ -288,6 +293,7 @@ import KSRefinement.CurlHessian
 import KSRefinement.CurvatureBox
 import KSRefinement.CurvatureDerivative
 import KSRefinement.CurvatureEquation
+import KSRefinement.CurvatureSmoothing
 import KSRefinement.CutoffRate
 import KSRefinement.Cutoffs
 import KSRefinement.DecayBasic
@@ -1463,6 +1469,7 @@ import KSRefinement.WilsonMotion
 import KSRefinement.WilsonODE
 import KSRefinement.WilsonPeak
 import KSRefinement.WilsonPlaquette
+import KSRefinement.WilsonSmoothing
 import KSRefinement.WilsonVariation
 import KSRefinement.WilsonWeight
 import KSRefinement.WindowEvents

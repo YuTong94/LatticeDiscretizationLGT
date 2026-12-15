@@ -2816,6 +2816,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.WilsonHeat.First.bound_source₁
 #check KS.WilsonHeat.Second.bound_source₂
 #print axioms KS.WilsonHeat.Second.bound_source₂
+#check KS.affine_maximum
+#print axioms KS.affine_maximum
+#check KS.WilsonHeat.dissipation
+#print axioms KS.WilsonHeat.dissipation
+#check KS.WilsonHeat.profile_differential
+#print axioms KS.WilsonHeat.profile_differential
+#check KS.WilsonHeat.smoothing
+#print axioms KS.WilsonHeat.smoothing
+#check KS.WilsonHeat.Evolves.preserve
+#print axioms KS.WilsonHeat.Evolves.preserve
+#check KS.WilsonHeat.Evolves.gradient
+#print axioms KS.WilsonHeat.Evolves.gradient
+#check KS.WilsonHeat.Evolves.smooth
+#print axioms KS.WilsonHeat.Evolves.smooth
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -4324,6 +4338,13 @@ run_cmd do
       `KS.WilsonHeat.bound_source,
       `KS.WilsonHeat.First.bound_source₁,
       `KS.WilsonHeat.Second.bound_source₂,
+      `KS.affine_maximum,
+      `KS.WilsonHeat.dissipation,
+      `KS.WilsonHeat.profile_differential,
+      `KS.WilsonHeat.smoothing,
+      `KS.WilsonHeat.Evolves.preserve,
+      `KS.WilsonHeat.Evolves.gradient,
+      `KS.WilsonHeat.Evolves.smooth,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

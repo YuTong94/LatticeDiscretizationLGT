@@ -26,7 +26,7 @@ $$
 
 For unit quaternions, $|P-1|^2=2(1-\operatorname{Re}P)$. At a maximum of this loss in the closed hemisphere $\operatorname{Re}P\ge0$, the flux has maximum norm as well. [WilsonPeak](../KSRefinement/WilsonPeak.lean) checks the sign of all four inner products in the real part of the equation using the invariance of the norm under transport. [FiniteBarrier](../KSRefinement/FiniteBarrier.lean) proves a differential inequality for finite maxima and excludes a first exit from the hemisphere.
 
-These results control curvature itself. The estimates on its spatial differences, the short-time comparison of the gauge-fixed trajectories and the uniform long-time comparison across grids are separate steps.
+These results control curvature itself. The spatial difference bounds are proved below. The short-time comparison of the gauge-fixed trajectories and the long-time comparison across grids are separate steps.
 
 ## Covariant differences
 
@@ -54,7 +54,7 @@ $$
  (\partial_t-\Delta_U)D_i X =
  D_iY+[D_i,\Delta_U]X+[V_i,T_iX],\qquad V_i=n\,U_i' U_i^* .
 $$
-These are exact identities at finite spacing. A uniform bound on the differentiated solutions still needs estimates on the right sides and a parabolic argument.
+These are exact identities at finite spacing. The estimates below control the forcing and the evolution of the differentiated solutions.
 
 ## Differentiated forcing estimates
 
@@ -67,3 +67,24 @@ $$
 \end{aligned}
 $$
 The first two inequalities require only the bounds occurring on their right sides. [CovariantBounds](../KSRefinement/CovariantBounds.lean) and [CovariantSecond](../KSRefinement/CovariantSecond.lean) give product and shift rules through the necessary orders. [CovariantRemainder](../KSRefinement/CovariantRemainder.lean) controls the real part correction and the two ordered products separately. No coefficient grows with $n$.
+
+## Positive-time curvature regularity
+
+[WilsonHeat.Evolves.smooth](../KSRefinement/WilsonSmoothing.lean) applies to the actual temporal-gauge equation at speed $n^2$. Suppose $\|G(a)\|_\infty\le K\le n^2$. Choose a window length $r$ with
+$$
+0<r\le1,\qquad (2+4(46K)^2)r\le\tfrac12.
+$$
+Put $H(A,B,S)=2(1+A^2+2AB+4S^2)$ and
+$$
+ L=\frac{H(K,12K^2,28K^3)}r,\qquad
+ J=\frac{H(L,28K^3+38KL,44L^2+244K^2L+268K^4)}r.
+$$
+For all $t\ge a+2r$, the curvature and its first two covariant differences are bounded by $K,L,J$, respectively. These bounds are polynomial in $K$ and $1/r$ and hold for arbitrarily long elapsed time. The first difference bound already holds for $t\ge a+r$.
+
+[CovariantDissipation](../KSRefinement/CovariantDissipation.lean) proves the squared-norm identity one axis at a time. [CovariantBernstein](../KSRefinement/CovariantBernstein.lean) uses the local energy
+$$
+ w(x,t)=|X(x,t)|^2+(t-a)\sum_i|D_iX(x,t)|^2.
+$$
+The negative squares from the scalar heat equation for $|X|^2$ absorb the derivative of $t-a$. For a finite family of sections with norms bounded by $A$, forcing bounded by $B$ and differentiated forcing bounded by $S+C\max\|D_i X\|_\infty$, [CovariantEnvelope](../KSRefinement/CovariantEnvelope.lean) gives $w'\le 2AB+4S^2+(2+4C^2)w$ at a maximum over the whole family and grid. [CovariantSmoothing](../KSRefinement/CovariantSmoothing.lean) controls this maximum on a short interval. [CurvatureSmoothing](../KSRefinement/CurvatureSmoothing.lean) applies the result first to $G$ and then simultaneously to its two first differences.
+
+This proves the curvature regularity estimates needed in a direct lattice approach to long-time propagation. Transferring the estimates to the gauge and comparison used for (P) requires further work.
