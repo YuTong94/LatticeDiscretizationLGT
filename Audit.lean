@@ -2942,6 +2942,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.SpatialFlow.Local.Tame.remainder_compare
 #check KS.SpatialFlow.Local.Early.defect
 #print axioms KS.SpatialFlow.Local.Early.defect
+#check KS.SpatialFlow.Local.Restart.initial_gap
+#print axioms KS.SpatialFlow.Local.Restart.initial_gap
+#check KS.SpatialFlow.Local.Restart.identity
+#print axioms KS.SpatialFlow.Local.Restart.identity
+#check KS.SpatialFlow.Local.Restart.response_integral
+#print axioms KS.SpatialFlow.Local.Restart.response_integral
+#check KS.SpatialFlow.Local.Restart.control
+#print axioms KS.SpatialFlow.Local.Restart.control
+#check KS.SpatialFlow.Local.Restart.H10
+#print axioms KS.SpatialFlow.Local.Restart.H10
+#check KS.SpatialFlow.Local.compare_start
+#print axioms KS.SpatialFlow.Local.compare_start
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -4513,6 +4525,12 @@ run_cmd do
       `KS.SpatialFlow.Local.stencil_compare,
       `KS.SpatialFlow.Local.Tame.remainder_compare,
       `KS.SpatialFlow.Local.Early.defect,
+      `KS.SpatialFlow.Local.Restart.initial_gap,
+      `KS.SpatialFlow.Local.Restart.identity,
+      `KS.SpatialFlow.Local.Restart.response_integral,
+      `KS.SpatialFlow.Local.Restart.control,
+      `KS.SpatialFlow.Local.Restart.H10,
+      `KS.SpatialFlow.Local.compare_start,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

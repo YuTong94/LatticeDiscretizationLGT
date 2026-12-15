@@ -207,3 +207,18 @@ $$
  \|N_b(I_b A_h(t))-I_b N_h(A_h(t))\|\le K^{10} b\,t^{-1.53}.
 $$
 This is the nonlinear contribution in (H9). The differentiated heat comparison above takes care of the linear part in the time-integrated equation.
+
+## Comparison through the first positive time
+
+[Local.compare_start](../KSRefinement/WilsonTwoGrids.lean) uses the exact [PairData](../KSRefinement/StencilPair.lean) of the refinement criterion and the choice $\delta=b^{1/10}$. Take $K$ above the prepared data constant, the local threshold and the heat comparison constant. If $\delta\le T\le 1$ and $K^{10}T^{1/5}\le1$, the two original Wilson trajectories admit gauged log representatives on $[0,T]$. With $v=A_b-I_bA_h$, [Restart.control and Restart.H10](../KSRefinement/WilsonGapStability.lean) prove for each signed coarse difference $D_b$ and $\delta\le t\le T$ that
+$$
+ t^{1/5}\left(\|v(t)\|+\sqrt{t-\delta}\,\|D_b v(t)\|\right)
+ \le K^{13}\delta^{17/100}.
+$$
+In particular this proves (H10) when $T$ is an inverse power of $K$. The proof is specialized to the restart used by the physical refinement criterion.
+
+* [WilsonInitialGap](../KSRefinement/WilsonInitialGap.lean) uses the linear mismatch at $\delta$, the two separate Picard smoothing estimates and the (H6) errors. The sampled correction also uses the heat restriction estimate.
+* [WilsonGapEquation](../KSRefinement/WilsonGapEquation.lean) subtracts the restarted mild equations exactly. [WilsonGapDefect](../KSRefinement/WilsonGapDefect.lean) integrates the consistency bounds, using $b=\delta^{10}$ to absorb the initial inverse powers of $\delta$.
+* [WilsonGapResponse](../KSRefinement/WilsonGapResponse.lean) bounds the remaining nonlinear difference. [Flow.stability_bound](../KSRefinement/Flow.lean) and a first-crossing argument absorb its contribution with factor at most $1/4$.
+
+The subsequent comparison to the blocked reference and the propagation to all specified trace times are still required.

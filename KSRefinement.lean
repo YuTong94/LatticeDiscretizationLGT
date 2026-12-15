@@ -1485,8 +1485,13 @@ import KSRefinement.WilsonDistance
 import KSRefinement.WilsonEarly
 import KSRefinement.WilsonFlux
 import KSRefinement.WilsonForce
+import KSRefinement.WilsonGapDefect
+import KSRefinement.WilsonGapEquation
+import KSRefinement.WilsonGapResponse
+import KSRefinement.WilsonGapStability
 import KSRefinement.WilsonGaugePath
 import KSRefinement.WilsonGaugeRate
+import KSRefinement.WilsonInitialGap
 import KSRefinement.WilsonLinearization
 import KSRefinement.WilsonLinkBounds
 import KSRefinement.WilsonLogChart
@@ -1510,6 +1515,8 @@ import KSRefinement.WilsonRectangleSum
 import KSRefinement.WilsonRegularity
 import KSRefinement.WilsonRemainderComparison
 import KSRefinement.WilsonResidual
+import KSRefinement.WilsonRestart
+import KSRefinement.WilsonRestartSmoothing
 import KSRefinement.WilsonRestriction
 import KSRefinement.WilsonSecond
 import KSRefinement.WilsonShortTime
@@ -1520,6 +1527,7 @@ import KSRefinement.WilsonStencil
 import KSRefinement.WilsonStencilComparison
 import KSRefinement.WilsonTelescope
 import KSRefinement.WilsonTileAverage
+import KSRefinement.WilsonTwoGrids
 import KSRefinement.WilsonVariation
 import KSRefinement.WilsonVelocity
 import KSRefinement.WilsonWalkExpansion
