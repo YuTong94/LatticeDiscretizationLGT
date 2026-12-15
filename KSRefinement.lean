@@ -18,6 +18,7 @@ import KSRefinement.AssignedDifference
 import KSRefinement.AssignedForm
 import KSRefinement.AssignedGauge
 import KSRefinement.AtBound
+import KSRefinement.AverageJet
 import KSRefinement.AverageRemainder
 import KSRefinement.AxialCalculus
 import KSRefinement.AxialControl
@@ -202,6 +203,7 @@ import KSRefinement.EnergyChannels
 import KSRefinement.EnergyData
 import KSRefinement.EnergyDensity
 import KSRefinement.EnergyGradient
+import KSRefinement.EnergyJet
 import KSRefinement.EnergyMinimum
 import KSRefinement.EnergyOverlap
 import KSRefinement.EnergySpectrum
@@ -310,6 +312,7 @@ import KSRefinement.HeatSupremum
 import KSRefinement.HeatSurvival
 import KSRefinement.HeatTrace
 import KSRefinement.HeatTrotter
+import KSRefinement.HessianJet
 import KSRefinement.HessianLipschitz
 import KSRefinement.HessianPullback
 import KSRefinement.HistoryTail
@@ -624,6 +627,7 @@ import KSRefinement.SlicePolynomial
 import KSRefinement.SliceScales
 import KSRefinement.SliceTransfer
 import KSRefinement.SlopeLocality
+import KSRefinement.SlotJet
 import KSRefinement.SmallPlaquetteGram
 import KSRefinement.SmoothConstraint
 import KSRefinement.SmoothDensity

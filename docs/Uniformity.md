@@ -505,6 +505,20 @@ $$
 $$
 The derivative of the hard map has range four throughout a neighborhood, so all its derivatives have this same entry support. The inverse estimate above applies to the square matrix in parentheses. [Implicit differentiation](../KSRefinement/ImplicitJet.lean) and the [application to the actual solution](../KSRefinement/SolutionJet.lean) give uniform maximum-norm bounds for $z$ and exponential entry bounds for its Jacobian and the square matrix through every fixed finite order. The open ball contains every input produced by the smooth cutoff.
 
+### Constrained Hessian and Morse average
+
+[The free energy estimates](../KSRefinement/SlotJet.lean) put arbitrary unit directions in the remaining derivative slots after fixing one gradient index or two Hessian indices. For the pullback by $z(y)$, the extra second derivative term has entries
+$$
+ \sum_\ell (\partial_\ell F)(z(y))\,\partial_i\partial_j z_\ell(y).
+$$
+[Symmetry](../KSRefinement/HessianJet.lean) bounds the derivatives of the second factor by the smaller of two exponentials from $\ell$ to $i$ and $j$. Their geometric mean gives enough decay to sum over $\ell$ uniformly. The [constrained Hessian](../KSRefinement/EnergyJet.lean) also contains the ordinary pullback of the free Hessian and the constant projection from the normal penalty.
+
+[The integrated estimate](../KSRefinement/AverageJet.lean) applies to
+$$
+ H(v)=\int_0^1 2(1-t)\,D^2 E(x+t v)\,dt,\qquad \|v\|_\infty<2D u .
+$$
+Each derivative inserts a further power of $t$, bounded by one on the unit interval. At each fixed order, both the Hessian and $H$ have exponential entry estimates uniform over all periods, incoming ratios and sufficiently regular backgrounds.
+
 **Local changes can have small interior effects even when the matrices do not agree exactly.** Suppose two matrices obey the same inverse estimate and have forward row bounds $C_1,C_2$ at rate $\eta$. Let $\epsilon$ bound the unweighted rows of the difference restricted to both indices inside the radius-$M$ ball about $x$. For $Q=V/(g/2)$, `Controlled.local_change_le` proves
 
 $$
