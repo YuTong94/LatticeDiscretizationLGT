@@ -1782,6 +1782,16 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.energy_comparison
 #check KS.Tile.ShellChart.center_comparison
 #print axioms KS.Tile.ShellChart.center_comparison
+#check KS.Block.Schedule.Allows.quadratic_compared
+#print axioms KS.Block.Schedule.Allows.quadratic_compared
+#check KS.Tile.ShellChart.centered_site_comparison
+#print axioms KS.Tile.ShellChart.centered_site_comparison
+#check KS.Tile.ShellChart.slope_comparison
+#print axioms KS.Tile.ShellChart.slope_comparison
+#check KS.Tile.ShellChart.classical_rate
+#print axioms KS.Tile.ShellChart.classical_rate
+#check KS.Tile.ShellChart.classical_array_rate
+#print axioms KS.Tile.ShellChart.classical_array_rate
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2773,6 +2783,11 @@ run_cmd do
       `KS.Tile.ShellChart.site_comparison,
       `KS.Tile.ShellChart.energy_comparison,
       `KS.Tile.ShellChart.center_comparison,
+      `KS.Block.Schedule.Allows.quadratic_compared,
+      `KS.Tile.ShellChart.centered_site_comparison,
+      `KS.Tile.ShellChart.slope_comparison,
+      `KS.Tile.ShellChart.classical_rate,
+      `KS.Tile.ShellChart.classical_array_rate,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
