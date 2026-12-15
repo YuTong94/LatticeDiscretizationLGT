@@ -3016,6 +3016,30 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.SpatialFlow.Local.spatial_estimate
 #check KS.PhysicalParameters.spatial_refinement
 #print axioms KS.PhysicalParameters.spatial_refinement
+#check KS.Model.loop_multiplier
+#print axioms KS.Model.loop_multiplier
+#check KS.Model.insertionOperator_prod
+#print axioms KS.Model.insertionOperator_prod
+#check KS.Model.product_trace_ratio
+#print axioms KS.Model.product_trace_ratio
+#check KS.PhysicalParameters.correlation_refinement
+#print axioms KS.PhysicalParameters.correlation_refinement
+#check KS.PhysicalParameters.tendsto_trace
+#print axioms KS.PhysicalParameters.tendsto_trace
+#check KS.PhysicalParameters.theorem_P
+#print axioms KS.PhysicalParameters.theorem_P
+#check KS.PhysicalParameters.trace_summable
+#print axioms KS.PhysicalParameters.trace_summable
+#check KS.PhysicalParameters.product_refinement
+#print axioms KS.PhysicalParameters.product_refinement
+#check KS.PhysicalParameters.covariance_refinement
+#print axioms KS.PhysicalParameters.covariance_refinement
+#check KS.PhysicalParameters.tendsto_covariance
+#print axioms KS.PhysicalParameters.tendsto_covariance
+#check KS.PhysicalParameters.covariance_error
+#print axioms KS.PhysicalParameters.covariance_error
+#check KS.PhysicalParameters.connected_refinement
+#print axioms KS.PhysicalParameters.connected_refinement
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -4624,6 +4648,18 @@ run_cmd do
       `KS.SpatialFlow.Local.insertion_bound,
       `KS.SpatialFlow.Local.spatial_estimate,
       `KS.PhysicalParameters.spatial_refinement,
+      `KS.Model.loop_multiplier,
+      `KS.Model.insertionOperator_prod,
+      `KS.Model.product_trace_ratio,
+      `KS.PhysicalParameters.correlation_refinement,
+      `KS.PhysicalParameters.tendsto_trace,
+      `KS.PhysicalParameters.theorem_P,
+      `KS.PhysicalParameters.trace_summable,
+      `KS.PhysicalParameters.product_refinement,
+      `KS.PhysicalParameters.covariance_refinement,
+      `KS.PhysicalParameters.tendsto_covariance,
+      `KS.PhysicalParameters.covariance_error,
+      `KS.PhysicalParameters.connected_refinement,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

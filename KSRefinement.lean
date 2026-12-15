@@ -802,6 +802,8 @@ import KSRefinement.PeriodicTwist
 import KSRefinement.PeriodicVariations
 import KSRefinement.Phase
 import KSRefinement.Physical
+import KSRefinement.PhysicalConnected
+import KSRefinement.PhysicalCorrelations
 import KSRefinement.PhysicalDraws
 import KSRefinement.PhysicalExistence
 import KSRefinement.PhysicalGrid
@@ -811,6 +813,7 @@ import KSRefinement.PhysicalReplay
 import KSRefinement.PhysicalSector
 import KSRefinement.PhysicalSpatialRefinement
 import KSRefinement.PhysicalTrace
+import KSRefinement.PhysicalTraceBounds
 import KSRefinement.PhysicalTracking
 import KSRefinement.PhysicalTrajectory
 import KSRefinement.PhysicalTree
@@ -1507,6 +1510,7 @@ import KSRefinement.WilsonLinkChart
 import KSRefinement.WilsonLinkCurvature
 import KSRefinement.WilsonLogChart
 import KSRefinement.WilsonLogLaw
+import KSRefinement.WilsonLoopOperators
 import KSRefinement.WilsonMaximum
 import KSRefinement.WilsonMotion
 import KSRefinement.WilsonMovingGauge

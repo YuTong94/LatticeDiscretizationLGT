@@ -23,3 +23,21 @@ The names in this section are relative to `KS.Hamiltonian.Poly`, except for the 
 ## Dependence on the lattice
 
 The regularity and summability bounds here concern one fixed lattice. In particular the exponent in the polynomial dimension bound grows with the number of links. These arguments supply the exact microscopic measures to which the comparison must be applied. The required uniform estimates on successive blocked measures are described in [Status.md](Status.md).
+
+## The trace and the product of Wilson loops
+
+[Wilson](../KSRefinement/Wilson.lean) identifies the unit quaternions with the special unitary matrices of size two. The theorem `fundamental_trace` relates the ordinary matrix trace to twice the quaternion real part. The plaquette energy in [Energy](../KSRefinement/Energy.lean) sums one minus this real part over all vertices. The [Hamiltonian](../KSRefinement/Hamiltonian.lean) has coefficients $G/2$ for the electric Casimirs and $4/(Ga^2)$ for multiplication by the plaquette energy. The Wilson equation in `Energy.Solves` uses the Casimir gradient with coefficient $-4/a^2$.
+
+[PhysicalTrace](../KSRefinement/PhysicalTrace.lean) builds the Gibbs operator by spectral expansion on the gauge-invariant subspace. [GibbsTrace](../KSRefinement/GibbsTrace.lean) proves the diagonal sum identities in arbitrary countable Hilbert bases. [WilsonLoopOperators](../KSRefinement/WilsonLoopOperators.lean) then proves the literal operator formula in §1.2.
+
+* `Model.loop_multiplier` identifies a single factor almost everywhere as multiplication by half the fundamental trace of the flowed holonomy.
+* `Model.insertionOperator_prod` proves that multiplication by the observable agrees with the product of these operators. All factors use the same configuration. Repeated loops and distinct flow times are allowed.
+* `Model.product_trace_ratio` identifies the normalized trace of the resulting operator product with the real spectral correlation, embedded in the complex numbers.
+
+## The limit in §1.3
+
+The main result [PhysicalParameters.spatial_refinement](../KSRefinement/PhysicalSpatialRefinement.lean) applies at every positive integral initial side count. [PhysicalCorrelations](../KSRefinement/PhysicalCorrelations.lean) specializes to the constructed eigenbasis and defines `limitValue` as the limit of the resulting spectral correlations. It proves convergence to that same real number in any sequence of countable bases.
+
+[PhysicalTraceBounds](../KSRefinement/PhysicalTraceBounds.lean) states (P) and the bound against the limit in complex norm. In `PhysicalParameters.theorem_P`, the constants $C,c,n_0$ precede the levels $m\ge n\ge n_0$ and both basis choices. The exponent is $10^{-11}$. The two series of norms are summable by `trace_summable`. `product_refinement` writes the numerator as the product of individual multiplication operators after the Gibbs factor.
+
+[PhysicalConnected](../KSRefinement/PhysicalConnected.lean) applies the result to two lists of loops and their concatenation. Their covariance converges to the joint limit minus the product of the individual limits. The error is bounded by the sum of the three separate errors. `PhysicalParameters.connected_refinement` gives the two-loop example of §1.3 with both rates and both summability conclusions.
