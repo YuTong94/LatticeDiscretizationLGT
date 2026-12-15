@@ -527,6 +527,12 @@ $$
 $$
 [The two end terms in the Leibniz formula](../KSRefinement/VanishingJet.lean) vanish at $w=v$. Bounds through order $n$ for $M$ therefore control order $n+1$ of the square. The [fixed Sylvester inverse](../KSRefinement/SylvesterJet.lean) transfers the estimate to $M$, using its exponential rows on pairs of labels. The result gives [exponential entry estimates for $S$](../KSRefinement/RootJet.lean) and [maximum-norm estimates for $v\mapsto S(v)v$](../KSRefinement/ForwardJet.lean) on the same ball, uniform for every fixed finite order.
 
+### Inverse Morse map and global reconstruction
+
+[Interpolation on nested balls](../KSRefinement/InteriorJet.lean) converts a small value bound and a uniform bound through order $n+1$ into spatial decay through order $n$ on a smaller ball. The argument works in arbitrary real normed spaces. [The application to the Morse Jacobian](../KSRefinement/MorseInverseJet.lean) uses a ball of radius $3(2D u)/4$. The smooth cutoff takes values of norm strictly below $3u/4$, so the inverse image of every trimmed argument lies in that ball.
+
+A second application of the matrix inverse and implicit derivative estimates gives uniform bounds through each fixed order for the inverse map on these arguments. [The complete reconstruction](../KSRefinement/GlobalJet.lean) has uniform Fréchet bounds through each fixed order for both $y(w)$ and $z(w)$, for every $w$ in the Gaussian space. This conclusion uses a regular interaction and the chart choice above.
+
 **Local changes can have small interior effects even when the matrices do not agree exactly.** Suppose two matrices obey the same inverse estimate and have forward row bounds $C_1,C_2$ at rate $\eta$. Let $\epsilon$ bound the unweighted rows of the difference restricted to both indices inside the radius-$M$ ball about $x$. For $Q=V/(g/2)$, `Controlled.local_change_le` proves
 
 $$

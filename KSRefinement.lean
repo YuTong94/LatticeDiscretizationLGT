@@ -264,6 +264,7 @@ import KSRefinement.GaussianMatrix
 import KSRefinement.GaussianMoments
 import KSRefinement.GibbsTrace
 import KSRefinement.GlobalJacobian
+import KSRefinement.GlobalJet
 import KSRefinement.GlobalODE
 import KSRefinement.GlobalTilt
 import KSRefinement.Graded
@@ -330,6 +331,7 @@ import KSRefinement.InitialHistory
 import KSRefinement.InitialMoment
 import KSRefinement.IntegratedRows
 import KSRefinement.InteractingEnvelope
+import KSRefinement.InteriorJet
 import KSRefinement.Interpolation
 import KSRefinement.InverseConsequences
 import KSRefinement.InverseDecay
@@ -405,6 +407,7 @@ import KSRefinement.MorseChange
 import KSRefinement.MorseData
 import KSRefinement.MorseFactor
 import KSRefinement.MorseInverse
+import KSRefinement.MorseInverseJet
 import KSRefinement.MorseJacobian
 import KSRefinement.MorseOverlap
 import KSRefinement.MorseRows
