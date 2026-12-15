@@ -84,4 +84,18 @@ The constants are chosen before the periods, the incoming ratio and the backgrou
 
 [DrawScale](../KSRefinement/DrawScale.lean) absorbs the finite-volume error into the bound using $t=\rho/(N2^i)$ and the upper bound on the stride. [RecoveryBounds](../KSRefinement/RecoveryBounds.lean) uses both the preliminary and repeated central margins. [RecoveryRoute](../KSRefinement/RecoveryRoute.lean) transfers the estimates to one full-measure set for the entire route.
 
-The map $F$ may be chosen separately at each input. The result compares conditional laws. To deduce the successful-history estimate one must still control the composition of the reconstructions, the contributions of the linear and quadratic random fields on the slice, and the nonlinear Wilson flow.
+## Passing to a joint normal event
+
+[Trajectory.tracking_bound](../KSRefinement/PhysicalTracking.lean) works on the product of unrestricted standard normal vectors for all steps of a physical route. Write $E$ for a measurable exceptional event in this product, $D$ for a measurable exceptional event of the original fine field, and $S$ for the terminal spacing. Under the deterministic tracking condition below, for any fixed $q>0$ and all sufficiently small $S$ it gives
+$$
+ \mathbb P_{\rm replay}(D) \le \mathbb P_{\rm normals}(E)+2\exp(-q S^{-1/200}).
+$$
+The threshold can depend on $q$. It is independent of the finest cutoff. The two extra terms cover clipping and violation of $\|\xi_r\|_\infty<r^{-1/200}$ at any step. [RouteSpacing](../KSRefinement/RouteSpacing.lean), [RouteClipping](../KSRefinement/RouteClipping.lean) and [RouteOverflow](../KSRefinement/RouteOverflow.lean) bound their costs using the exact free-coordinate count bound and the geometric decrease of the spacings.
+
+The [tracking condition](../KSRefinement/RouteTracking.lean) is a relation between the physical state at a level and the normal inputs. It must hold initially with the proved gauge bound. At an intermediate level with some successful completion of the already drawn inputs, it must supply a small representative. It must advance for every admissible normal perturbation and matching fine representative that still permits success. At the finest level the relation must imply $D$ does not occur whenever the inputs are successful.
+
+* [ConditionalScore](../KSRefinement/ConditionalScore.lean) compares expected failure probabilities on two spaces when only the laws of their readouts are close. It disintegrates one score over the readout. Setting the integrand to zero off the matching fiber and on a null exceptional set preserves its mean and gives a pointwise bound against the other score.
+* [RefreshCoordinate](../KSRefinement/RefreshCoordinate.lean) and [RemainingScore](../KSRefinement/RemainingScore.lean) integrate out the unrevealed normal inputs. [ReplayScore](../KSRefinement/ReplayScore.lean) does the same with the physical reverse kernels. Both operations preserve the respective means.
+* [TrackingStep](../KSRefinement/TrackingStep.lean) compares these scores for each fixed past and adds twice the one-step total variation error. [TrackingTransfer](../KSRefinement/TrackingTransfer.lean) iterates this comparison. This avoids any assumption of joint measurability of the frame and quantile choices. It does not construct a jointly measurable coupling of the whole path.
+
+[Trajectory.histories_of_normals](../KSRefinement/NormalHistories.lean) applies the comparison to failure of the actual flowed-loop estimate. Its premise remains open. It requires a small normal exceptional event and a tracking relation for that event. The Taylor reconstruction, the spatially smoothed linear and quadratic fields and the deterministic nonlinear flow comparison are the main outstanding estimates.

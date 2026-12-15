@@ -2436,6 +2436,36 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.Route.Steps.recovered
 #check KS.PhysicalParameters.Trajectory.replay_draws
 #print axioms KS.PhysicalParameters.Trajectory.replay_draws
+#check KS.Transport.Score.fiber_compare
+#print axioms KS.Transport.Score.fiber_compare
+#check KS.Transport.replace_preserving
+#print axioms KS.Transport.replace_preserving
+#check KS.Transport.remaining_integral
+#print axioms KS.Transport.remaining_integral
+#check KS.Tile.Route.chance_integral
+#print axioms KS.Tile.Route.chance_integral
+#check KS.Tile.Route.Steps.exact_endpoint
+#print axioms KS.Tile.Route.Steps.exact_endpoint
+#check KS.Tile.Route.Tracking.step
+#print axioms KS.Tile.Route.Tracking.step
+#check KS.Tile.Route.Tracking.transfer
+#print axioms KS.Tile.Route.Tracking.transfer
+#check KS.Tile.Route.sum_envelope
+#print axioms KS.Tile.Route.sum_envelope
+#check KS.Tile.Route.clipping_tail
+#print axioms KS.Tile.Route.clipping_tail
+#check KS.Tile.Route.overflow_tail
+#print axioms KS.Tile.Route.overflow_tail
+#check KS.Tile.Route.Tracking.tail
+#print axioms KS.Tile.Route.Tracking.tail
+#check KS.Model.unsuccessful_measurable
+#print axioms KS.Model.unsuccessful_measurable
+#check KS.PhysicalParameters.Trajectory.tracking_bound
+#print axioms KS.PhysicalParameters.Trajectory.tracking_bound
+#check KS.PhysicalParameters.Trajectory.histories_of_normals
+#print axioms KS.PhysicalParameters.Trajectory.histories_of_normals
+#check KS.PhysicalParameters.Trajectory.refinement_of_normals
+#print axioms KS.PhysicalParameters.Trajectory.refinement_of_normals
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3754,6 +3784,21 @@ run_cmd do
       `KS.Tile.recovery_bounds,
       `KS.Tile.Route.Steps.recovered,
       `KS.PhysicalParameters.Trajectory.replay_draws,
+      `KS.Transport.Score.fiber_compare,
+      `KS.Transport.replace_preserving,
+      `KS.Transport.remaining_integral,
+      `KS.Tile.Route.chance_integral,
+      `KS.Tile.Route.Steps.exact_endpoint,
+      `KS.Tile.Route.Tracking.step,
+      `KS.Tile.Route.Tracking.transfer,
+      `KS.Tile.Route.sum_envelope,
+      `KS.Tile.Route.clipping_tail,
+      `KS.Tile.Route.overflow_tail,
+      `KS.Tile.Route.Tracking.tail,
+      `KS.Model.unsuccessful_measurable,
+      `KS.PhysicalParameters.Trajectory.tracking_bound,
+      `KS.PhysicalParameters.Trajectory.histories_of_normals,
+      `KS.PhysicalParameters.Trajectory.refinement_of_normals,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
