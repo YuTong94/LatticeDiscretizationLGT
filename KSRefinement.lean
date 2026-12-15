@@ -40,6 +40,7 @@ import KSRefinement.AxialWalk
 import KSRefinement.BackgroundChange
 import KSRefinement.BackwardKernel
 import KSRefinement.BackwardRoute
+import KSRefinement.BackwardTransfer
 import KSRefinement.BinaryAverage
 import KSRefinement.BinaryBlock
 import KSRefinement.BinaryGauge
@@ -297,6 +298,7 @@ import KSRefinement.FlowTransfer
 import KSRefinement.FluxProjection
 import KSRefinement.FormPolarization
 import KSRefinement.ForwardJet
+import KSRefinement.ForwardTransfer
 import KSRefinement.FrameRotation
 import KSRefinement.FrameVariation
 import KSRefinement.FreeCoordinates
@@ -485,7 +487,9 @@ import KSRefinement.MirrorFace
 import KSRefinement.MixedBoard
 import KSRefinement.MixedBounds
 import KSRefinement.MixedHistory
+import KSRefinement.MixedInterior
 import KSRefinement.MixedParameters
+import KSRefinement.MixedSylvester
 import KSRefinement.MomentTransport
 import KSRefinement.MomentumStrip
 import KSRefinement.Morse
@@ -496,6 +500,8 @@ import KSRefinement.MorseGradient
 import KSRefinement.MorseInverse
 import KSRefinement.MorseInverseJet
 import KSRefinement.MorseJacobian
+import KSRefinement.MorseJacobianTransfer
+import KSRefinement.MorseLogTransfer
 import KSRefinement.MorseOverlap
 import KSRefinement.MorseRows
 import KSRefinement.MorseShell
@@ -777,6 +783,7 @@ import KSRefinement.SpectralSum
 import KSRefinement.SpinVariation
 import KSRefinement.SquareChart
 import KSRefinement.SquareSmooth
+import KSRefinement.SquareTransfer
 import KSRefinement.Stability
 import KSRefinement.StepCost
 import KSRefinement.StepIntegral

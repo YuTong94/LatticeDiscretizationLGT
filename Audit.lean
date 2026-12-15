@@ -1482,6 +1482,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.hessian_transfer
 #check KS.Tile.ShellChart.average_transfer
 #print axioms KS.Tile.ShellChart.average_transfer
+#check KS.Decay.Mixed.square_transfer
+#print axioms KS.Decay.Mixed.square_transfer
+#check KS.Flat.mixed_control
+#print axioms KS.Flat.mixed_control
+#check KS.Tile.ShellChart.forward_transfer
+#print axioms KS.Tile.ShellChart.forward_transfer
+#check KS.Tile.ShellChart.backward_transfer
+#print axioms KS.Tile.ShellChart.backward_transfer
+#check KS.Tile.ShellChart.jacobian_transfer
+#print axioms KS.Tile.ShellChart.jacobian_transfer
+#check KS.Tile.ShellChart.morse_comparison
+#print axioms KS.Tile.ShellChart.morse_comparison
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2323,6 +2335,12 @@ run_cmd do
       `KS.Decay.BoxMap.derivative,
       `KS.Tile.ShellChart.hessian_transfer,
       `KS.Tile.ShellChart.average_transfer,
+      `KS.Decay.Mixed.square_transfer,
+      `KS.Flat.mixed_control,
+      `KS.Tile.ShellChart.forward_transfer,
+      `KS.Tile.ShellChart.backward_transfer,
+      `KS.Tile.ShellChart.jacobian_transfer,
+      `KS.Tile.ShellChart.morse_comparison,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

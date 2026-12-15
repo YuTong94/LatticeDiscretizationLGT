@@ -87,6 +87,12 @@ $$
 
 [Tile.ShellChart.average_transfer](../KSRefinement/AverageTransfer.lean) then integrates the discrepancy along the segments from the two minima. The same prefactor works throughout each segment because multiplying a displacement error by a number in $[0,1]$ preserves its bound.
 
+### The Morse map and its Jacobian
+
+The two tori can have different dimensions. A [rectangular Sylvester equation](../KSRefinement/MixedSylvester.lean) compares their positive square roots across the partial copy map. The [weighted estimate](../KSRefinement/MixedInterior.lean) uses distance on the product of the two index sets. This gives [forward comparison](../KSRefinement/ForwardTransfer.lean) and [inverse comparison](../KSRefinement/BackwardTransfer.lean) for the actual trimmed coordinates. Input values outside the common box may differ arbitrarily.
+
+[Tile.ShellChart.jacobian_transfer](../KSRefinement/MorseJacobianTransfer.lean) compares the derivatives by interpolation. The [logarithm comparison](../KSRefinement/MorseLogTransfer.lean) controls each diagonal entry of the resulting logarithmic Jacobian, with exponential decay in the distance to the edge of the common box.
+
 ## Open work
 
 The exact sums specify the functions that need to be localized. The [manuscript](../manuscript/KS_spatial_refinement_revised.tex) also asks for invariance of each root, exponential comparison of the positive loop orders across periodic boxes, identification of the retained background derivatives with the trial tensors, and uniform Taylor remainders. These are separate estimates. [Tile.physical_local_step](../KSRefinement/RootFormula.lean) shows that providing the [Taylor segments](../KSRefinement/RootTaylor.lean) for these roots suffices for the localization hypothesis of the trace theorem.
