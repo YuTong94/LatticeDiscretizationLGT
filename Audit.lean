@@ -2520,6 +2520,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.TaylorControl.restored
 #check KS.Tile.ShellChart.TaylorControl.perturbed
 #print axioms KS.Tile.ShellChart.TaylorControl.perturbed
+#check KS.Flat.liftPotential_grad
+#print axioms KS.Flat.liftPotential_grad
+#check KS.Flat.liftPotential_rows
+#print axioms KS.Flat.liftPotential_rows
+#check KS.Flat.liftPotential_period
+#print axioms KS.Flat.liftPotential_period
+#check KS.Tile.ShellChart.first_background
+#print axioms KS.Tile.ShellChart.first_background
+#check KS.Tile.ShellChart.first_commensurate
+#print axioms KS.Tile.ShellChart.first_commensurate
+#check KS.Tile.ShellChart.first_interpolation
+#print axioms KS.Tile.ShellChart.first_interpolation
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3880,6 +3892,12 @@ run_cmd do
       `KS.Tile.ShellChart.restoration_inverse,
       `KS.Tile.ShellChart.TaylorControl.restored,
       `KS.Tile.ShellChart.TaylorControl.perturbed,
+      `KS.Flat.liftPotential_grad,
+      `KS.Flat.liftPotential_rows,
+      `KS.Flat.liftPotential_period,
+      `KS.Tile.ShellChart.first_background,
+      `KS.Tile.ShellChart.first_commensurate,
+      `KS.Tile.ShellChart.first_interpolation,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

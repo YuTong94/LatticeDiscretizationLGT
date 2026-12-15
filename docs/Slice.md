@@ -152,3 +152,13 @@ $$
  C\|w-y\|_\infty+C\|p-q\|_\infty(\|p\|_\infty+\|q\|_\infty)
 $$
 to the one-step remainder above. In particular $y$ can be the scaled independent normal draw and $q$ can drop the non-Gaussian background. This result does not yet bound the accumulation of those errors over a history.
+
+## The linear gauge correction
+
+[ReconstructionTangent](../KSRefinement/ReconstructionTangent.lean) identifies the first derivative in the background at zero fluctuation with the constrained Gaussian lift on the comparison cube. Choose $i+1=2NT$. Both periods divide this side and $i\ge\max(N,T)$, so the weighted derivative estimates still apply. [CommensurateCube](../KSRefinement/CommensurateCube.lean) proves that each sampled background is then an exact translate of the periodic input. Translation covariance of the angular kernel yields the actual rectangular Gaussian lift in every row.
+
+[AngularRead](../KSRefinement/AngularRead.lean) proves the following identity for the full array, where $s=2^k$, $M=2^m$, $B=\mathrm{angular}(M,s,c)v$ is the averaged lift in angle units and $\nabla$ is the forward difference.
+$$
+ F L_i(v,0)=B+\nabla g(v).
+$$
+[AngularPrimitive](../KSRefinement/AngularPrimitive.lean) constructs $g$ directly from the difference between the straight and raw blocking rules and the final tree paths. Its rows are [finite stencils on $B$](../KSRefinement/AngularPotential.lean) repeated over cells. [AngularMove](../KSRefinement/AngularMove.lean) proves periodicity, including across the seam of the physical torus. Under the convention $U_{xy}\mapsto h_x U_{xy}h_y^{-1}$ the derivative of $h=\exp g$ contributes $-\nabla g$.
