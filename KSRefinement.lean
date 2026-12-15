@@ -150,6 +150,8 @@ import KSRefinement.ContinuousQuantile
 import KSRefinement.ContourDecay
 import KSRefinement.ContourMean
 import KSRefinement.ContractRows
+import KSRefinement.ContractionDecay
+import KSRefinement.ContractionSum
 import KSRefinement.ContractionWord
 import KSRefinement.Convergence
 import KSRefinement.CoordinateCost
@@ -640,6 +642,7 @@ import KSRefinement.ShellDomain
 import KSRefinement.ShellFreeEnergy
 import KSRefinement.ShellIdentification
 import KSRefinement.ShellIntegral
+import KSRefinement.ShellPairTail
 import KSRefinement.ShellParts
 import KSRefinement.ShellPolynomial
 import KSRefinement.ShellReconstruction
@@ -719,6 +722,7 @@ import KSRefinement.SourceAssembly
 import KSRefinement.SourceDiagram
 import KSRefinement.SpaceTimeDensity
 import KSRefinement.SpatialAxes
+import KSRefinement.SpatialJet
 import KSRefinement.SpatialMode
 import KSRefinement.SpatialRefinement
 import KSRefinement.SpatialSlab

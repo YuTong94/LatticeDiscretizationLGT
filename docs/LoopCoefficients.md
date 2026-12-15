@@ -27,6 +27,14 @@ The empty word contributes $v_d(0)$. [Shell.Perturbation.triangular](../KSRefine
 
 The [zero-coordinate identities](../KSRefinement/ChartRoots.lean) recover the constrained minimum and eliminate the normal penalty. The first loop includes diagonal entries of the Gram, hard correction and Morse logarithms and the scalar Haar terms. Each old fine root and each fine coordinate is assigned to the coarse cell containing its site. For $s=2^{i-j}$ the classical root receives the factor $s$ and the root at order $d+1$ receives $s^{-d}$. Lean verifies the coupling ratio giving these factors.
 
+## Spatial tail of the paired coordinates
+
+[Tile.ShellChart.pair_tail](../KSRefinement/ShellPairTail.lean) proves an absolute bound $D$ on each sum of nonempty words and a truncation error $D e^{-\eta R}$ if every paired coordinate is required to lie within distance $R$ of the root. The grouping and regular interaction are fixed. One pair of constants works for all periods, incoming ratios and fields on the chart. No minimum period is required.
+
+The [coordinate estimates](../KSRefinement/SpatialJet.lean) attach a separate exponential weight to every derivative at the origin. Each new vertex can be [moved to the first coordinate](../KSRefinement/ContractionDecay.lean) at the cost of a fixed reduction in the exponent. There are at most four contracted pairs. The resulting [weighted absolute sum](../KSRefinement/ContractionSum.lean) factors into single-coordinate sums with bounds from torus growth.
+
+This truncates the **summed coordinates**. The dependence of the remaining derivatives on the exterior background and on periodic winding still needs a separate comparison.
+
 ## Open work
 
 The exact sums specify the functions that need to be localized. The [manuscript](../manuscript/KS_spatial_refinement_revised.tex) also asks for invariance of each root, exponential comparison across periodic boxes, identification of the retained background derivatives with the trial tensors, and uniform Taylor remainders. These are separate estimates. [Tile.physical_local_step](../KSRefinement/RootFormula.lean) shows that providing the [Taylor segments](../KSRefinement/RootTaylor.lean) for these roots suffices for the localization hypothesis of the trace theorem.

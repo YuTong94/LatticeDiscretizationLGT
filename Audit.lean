@@ -1380,6 +1380,22 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.physical_formula
 #check KS.Tile.physical_local_step
 #print axioms KS.Tile.physical_local_step
+#check KS.Shell.SpatialJet.shift
+#print axioms KS.Shell.SpatialJet.shift
+#check KS.Shell.Contraction.next
+#print axioms KS.Shell.Contraction.next
+#check KS.Shell.PairWord.estimate
+#print axioms KS.Shell.PairWord.estimate
+#check KS.Shell.weighted_source
+#print axioms KS.Shell.weighted_source
+#check KS.Shell.source_tail
+#print axioms KS.Shell.source_tail
+#check KS.Tile.ShellChart.pair_control
+#print axioms KS.Tile.ShellChart.pair_control
+#check KS.Tile.ShellChart.vertex_control
+#print axioms KS.Tile.ShellChart.vertex_control
+#check KS.Tile.ShellChart.pair_tail
+#print axioms KS.Tile.ShellChart.pair_tail
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2170,6 +2186,14 @@ run_cmd do
       `KS.Tile.ShellChart.uniform_formula,
       `KS.Tile.physical_formula,
       `KS.Tile.physical_local_step,
+      `KS.Shell.SpatialJet.shift,
+      `KS.Shell.Contraction.next,
+      `KS.Shell.PairWord.estimate,
+      `KS.Shell.weighted_source,
+      `KS.Shell.source_tail,
+      `KS.Tile.ShellChart.pair_control,
+      `KS.Tile.ShellChart.vertex_control,
+      `KS.Tile.ShellChart.pair_tail,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
