@@ -348,3 +348,14 @@ $$
 The constant is independent of $N,M,m,t$. The nearby-data version adds $\|If-g\|_\infty$ for arbitrary coarse data $g$.
 
 [StrideAverage](../KSRefinement/StrideAverage.lean) pairs opposite translations in the triangular average of the fine second differences. [StrideEvolution](../KSRefinement/StrideEvolution.lean) bounds the generator discrepancy after heat evolution by both $C L/U$ and $C b^2 L/U^3$ with $U=\sqrt{u+h^2}$. [HeatBarrier](../KSRefinement/HeatBarrier.lean) integrates the two bounds together by comparing the norm of the change along $P_b(t-u)I P_h(u) f$ with a multiple of $bU/(b+U)$.
+
+## The contribution of retained interpolation
+
+[BlockSampling](../KSRefinement/BlockSampling.lean) shows that an average of the prolonged field returns the input exactly. It also bounds the distance from that average to the aligned sample by seven times the block side count times a bound on the individual lattice increments. [LevelLipschitz](../KSRefinement/LevelLipschitz.lean) supplies these increments by applying the proved first-difference estimate to the physical interpolation.
+
+For a given field $v$ on mesh $P$ and any finer meshes $h\le b\le P$ in the same tower, [LevelRestriction](../KSRefinement/LevelRestriction.lean) proves for each time-zero spatial component
+$$
+ \|I P_h(t)T_{h,P}v-P_b(t)T_{b,P}v\|_\infty
+ \le C\,\|v\|_\infty\, b/P
+$$
+for every $t\ge0$. The constant depends only on the schedule. This estimate needs a bound on the actual field at $P$ to complete the retained part of (T2).

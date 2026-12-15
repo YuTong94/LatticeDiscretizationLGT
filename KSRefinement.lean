@@ -90,6 +90,7 @@ import KSRefinement.BlockLocalization
 import KSRefinement.BlockLocation
 import KSRefinement.BlockNesting
 import KSRefinement.BlockReflection
+import KSRefinement.BlockSampling
 import KSRefinement.BlockSupport
 import KSRefinement.BlockSymbol
 import KSRefinement.BondCost
@@ -583,6 +584,8 @@ import KSRefinement.LevelCoarea
 import KSRefinement.LevelConnection
 import KSRefinement.LevelDeterminant
 import KSRefinement.LevelInterpolation
+import KSRefinement.LevelLipschitz
+import KSRefinement.LevelRestriction
 import KSRefinement.LevelSecond
 import KSRefinement.LevelSmooth
 import KSRefinement.LiftBound
