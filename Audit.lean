@@ -736,6 +736,22 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Cube.LinkBox.array_integral
 #check KS.Cube.LinkBox.array_log
 #print axioms KS.Cube.LinkBox.array_log
+#check KS.Decay.LevelChart.extend_continuous
+#print axioms KS.Decay.LevelChart.extend_continuous
+#check KS.Decay.LevelChart.slice_continuous
+#print axioms KS.Decay.LevelChart.slice_continuous
+#check KS.Decay.LevelChart.slice_integral
+#print axioms KS.Decay.LevelChart.slice_integral
+#check KS.Decay.LevelChart.log_pushforward
+#print axioms KS.Decay.LevelChart.log_pushforward
+#check KS.PatchDensity.glue
+#print axioms KS.PatchDensity.glue
+#check KS.Cube.LinkBox.transfer
+#print axioms KS.Cube.LinkBox.transfer
+#check KS.Cube.RegularPatch.density
+#print axioms KS.Cube.RegularPatch.density
+#check KS.Cube.moving_density
+#print axioms KS.Cube.moving_density
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1204,6 +1220,14 @@ run_cmd do
       `KS.Cube.colors_volume,
       `KS.Cube.LinkBox.array_integral,
       `KS.Cube.LinkBox.array_log,
+      `KS.Decay.LevelChart.extend_continuous,
+      `KS.Decay.LevelChart.slice_continuous,
+      `KS.Decay.LevelChart.slice_integral,
+      `KS.Decay.LevelChart.log_pushforward,
+      `KS.PatchDensity.glue,
+      `KS.Cube.LinkBox.transfer,
+      `KS.Cube.RegularPatch.density,
+      `KS.Cube.moving_density,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

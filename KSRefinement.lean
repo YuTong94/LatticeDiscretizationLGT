@@ -92,6 +92,7 @@ import KSRefinement.ColorTransport
 import KSRefinement.ColorVolume
 import KSRefinement.CommonEndpoint
 import KSRefinement.CommonRate
+import KSRefinement.CompactChart
 import KSRefinement.CompactIdentity
 import KSRefinement.CompactLift
 import KSRefinement.CompactSpectrum
@@ -327,6 +328,8 @@ import KSRefinement.MixedHistory
 import KSRefinement.MomentTransport
 import KSRefinement.MomentumStrip
 import KSRefinement.Morse
+import KSRefinement.MovingDensity
+import KSRefinement.MovingHaar
 import KSRefinement.Near
 import KSRefinement.NearFlat
 import KSRefinement.NearIdentity
@@ -343,6 +346,7 @@ import KSRefinement.ParameterRate
 import KSRefinement.Parseval
 import KSRefinement.PartitionFloor
 import KSRefinement.Parts
+import KSRefinement.PatchCoordinates
 import KSRefinement.PeriodicAssignment
 import KSRefinement.PeriodicCover
 import KSRefinement.PeriodicDomain
@@ -403,6 +407,7 @@ import KSRefinement.ReflectionOrbit
 import KSRefinement.RegularDensity
 import KSRefinement.RegularDraw
 import KSRefinement.RegularEndpoint
+import KSRefinement.RegularPatch
 import KSRefinement.RegularPhase
 import KSRefinement.RegularShell
 import KSRefinement.RegularWindow
@@ -490,7 +495,9 @@ import KSRefinement.SlabStationary
 import KSRefinement.SlabTime
 import KSRefinement.SlabTrace
 import KSRefinement.SlabVelocity
+import KSRefinement.SliceDensity
 import KSRefinement.SliceEntropy
+import KSRefinement.SliceGaussian
 import KSRefinement.SmallPlaquetteGram
 import KSRefinement.SmoothConstraint
 import KSRefinement.SmoothDensity

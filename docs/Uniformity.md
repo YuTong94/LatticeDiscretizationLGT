@@ -192,7 +192,14 @@ J(x)=\det D_{v=x}\big[\operatorname{angle}(\operatorname{rotate}(v)\operatorname
 $$
 It is smooth and $J(0)=1$. On a small box $1/2<J<2$. The chain rule makes $J(x)\,dx$ [invariant on overlaps](../KSRefinement/LinkOverlap.lean). [Averaging over translations](../KSRefinement/LocalHaarVolume.lean) gives the exact positive normalization $j=cJ$ for the project's probability Haar measure. [The same $j$](../KSRefinement/HaarLinkChart.lean) works for every reference link.
 
-[The array theorem](../KSRefinement/LinkArrayChart.lean) uses the [adapted finite product-density lemma](ExternalSources.md) and the [Lebesgue coordinate permutation](../KSRefinement/ColorVolume.lean). For any finite number of links, the product of the translated Haar measures on the patch pulls back to $\prod_e j(x_e)\,dx$. The negative logarithm of this product is smooth there. These results leave the evaluation of the moving-output density to be justified.
+[The array theorem](../KSRefinement/LinkArrayChart.lean) uses the [adapted finite product-density lemma](ExternalSources.md) and the [Lebesgue coordinate permutation](../KSRefinement/ColorVolume.lean). For any finite number of links, the product of the translated Haar measures on the patch pulls back to $\prod_e j(x_e)\,dx$. The negative logarithm of this product is smooth there.
+### Evaluation at a moving center
+
+An identity integrated over $a$ determines a density only almost everywhere. To justify evaluating at zero for each choice of the background, [the extension argument](../KSRefinement/CompactChart.lean) uses a continuous test $V$ that vanishes in the outer half of the input box. It multiplies the two determinant factors by $V$ and restores the missing kernel part of the Gaussian with a factor proportional to $\exp(\|Kz\|_2^2/(2t))$. The constant of proportionality is the ratio of the Gaussian normalizations in the output and input dimensions. This function, composed with $\zeta^{-1}$, extends by zero to a bounded continuous function.
+
+[The slice integral](../KSRefinement/SliceGaussian.lean) is now an integral against one fixed Gaussian law of the extended function evaluated at $Ky+Ra$. It is continuous in $a$ and [represents the pushforward](../KSRefinement/SliceDensity.lean) for every nonnegative measurable test. On the overlap of two output patches, the continuous densities agree everywhere by [positivity of Haar measure on open sets](../KSRefinement/MovingDensity.lean). A countable subcover then suffices for equality of the measures.
+
+[The moving-center formula](../KSRefinement/MovingHaar.lean) takes a [geometric patch](../KSRefinement/RegularPatch.lean) at every output, including the condition that all retained preimages of nearby outputs lie in the inner input box. It gives the density for a continuous nonnegative weight vanishing off the retained domain. At the center it divides the slice value at zero by $j(0)$ to the number of coarse bonds. The proof uses no background derivative.
 
 ## How the proof avoids circularity
 
