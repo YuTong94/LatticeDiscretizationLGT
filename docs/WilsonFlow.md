@@ -27,3 +27,31 @@ $$
 For unit quaternions, $|P-1|^2=2(1-\operatorname{Re}P)$. At a maximum of this loss in the closed hemisphere $\operatorname{Re}P\ge0$, the flux has maximum norm as well. [WilsonPeak](../KSRefinement/WilsonPeak.lean) checks the sign of all four inner products in the real part of the equation using the invariance of the norm under transport. [FiniteBarrier](../KSRefinement/FiniteBarrier.lean) proves a differential inequality for finite maxima and excludes a first exit from the hemisphere.
 
 These results control curvature itself. The estimates on its spatial differences, the short-time comparison of the gauge-fixed trajectories and the uniform long-time comparison across grids are separate steps.
+
+## Covariant differences
+
+Write $n$ for the number of sites per side and $G=n^2(P-1)$ for the full quaternion curvature in spatial units. The imaginary part $Z$ obeys the exact relation
+$$
+ Z=G+\frac{1}{2n^2}GG^*.
+$$
+[CovariantSource](../KSRefinement/CovariantSource.lean) uses this identity to express the curvature equation in the form $\partial_t G=\Delta_U G+E$, where $\Delta_U=n^2\sum_i(T_i+T_{-i}-2)$ and
+$$
+ E=\tfrac12\sum_i(T_i+T_{-i}-2)(GG^*)
+   +(T_{-1}Z+T_0 Z-2Z)G+G(T_{-0}Z+T_1 Z-2Z).
+$$
+Here $t$ denotes time in spatial units. [Motion.heat](../KSRefinement/CurvatureEquation.lean) checks this formula along the actual link equation with coefficient $n^2$.
+
+Let $D_i=n(T_i-1)$, $D_{-i}=n(T_{-i}-1)$ and $C_{ij}=n^2[T_i,T_j]$. The elementary square gives
+$$
+ C_{01}X=G(T_1T_0X)-(T_0T_1X)G .
+$$
+[CovariantCommute](../KSRefinement/CovariantCommute.lean) and [CovariantLaplacian](../KSRefinement/CovariantLaplacian.lean) prove the paired identity
+$$
+ [D_i,\Delta_U]X=-\sum_j \big[D_{-j}(C_{ij}X)+T_{-j}C_{ij}(D_{-j}X)\big].
+$$
+This cancellation removes the unpaired factor $n$. [HeatAt.plus_deriv](../KSRefinement/CurvatureDerivative.lean) treats the changing links too. If $\partial_t X=\Delta_U X+Y$, then
+$$
+ (\partial_t-\Delta_U)D_i X =
+ D_iY+[D_i,\Delta_U]X+[V_i,T_iX],\qquad V_i=n\,U_i' U_i^* .
+$$
+These are exact identities at finite spacing. A uniform bound on the differentiated solutions still needs estimates on the right sides and a parabolic argument.

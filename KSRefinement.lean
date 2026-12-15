@@ -244,6 +244,10 @@ import KSRefinement.CopyIndex
 import KSRefinement.CopyPeriod
 import KSRefinement.CorrectionControl
 import KSRefinement.CountableConditional
+import KSRefinement.CovariantCommute
+import KSRefinement.CovariantLaplacian
+import KSRefinement.CovariantShift
+import KSRefinement.CovariantSource
 import KSRefinement.CoverCoefficient
 import KSRefinement.CoverDecay
 import KSRefinement.CoverFilling
@@ -278,6 +282,8 @@ import KSRefinement.CurlEstimate
 import KSRefinement.CurlExtraction
 import KSRefinement.CurlHessian
 import KSRefinement.CurvatureBox
+import KSRefinement.CurvatureDerivative
+import KSRefinement.CurvatureEquation
 import KSRefinement.CutoffRate
 import KSRefinement.Cutoffs
 import KSRefinement.DecayBasic
