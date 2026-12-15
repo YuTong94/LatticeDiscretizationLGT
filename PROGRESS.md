@@ -22,6 +22,8 @@ The [separate typeset revision](paper/KS_spatial_refinement.pdf) has an updated 
 
 The [Haar calculation](docs/ModelAudit.md#haar-probability-and-short-time-units) proves the numerical factor $16\pi^2$ on every link. [Paper.K1](KSRefinement/PaperSlab.lean) gives the kernel estimate with the explicit prefactor and a closed endpoint bound.
 
+[The action gap](docs/Microscopic.md#why-the-phase-is-a-minimum) now identifies the stationary phase with the global minimum in the class of continuously differentiable curves, even against competitors that leave the chart.
+
 ## How the last estimates fit together
 
 1. **Initial data and blocking.** [The short-slab calculation](docs/Microscopic.md#identifying-the-initial-tensors) identifies the physical Taylor data. The [trajectory](KSRefinement/PhysicalTrajectory.lean) has a matched interaction, all required grouped estimates and the uniform total variation comparison on an intermediate grid.

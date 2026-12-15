@@ -1696,6 +1696,13 @@ example {N : ℕ} [NeZero N] (p : KS.PhysicalParameters N) (γ : List KS.Wilson.
 #check KS.Paper.slab_eq
 #check KS.Paper.K1
 #print axioms KS.Paper.K1
+#check KS.Microscopic.Path.magnetic_remainder
+#check KS.Microscopic.Path.Moves.kinetic_gap
+#check KS.Microscopic.Path.Critical.action_gap
+#check KS.Microscopic.Path.Interior.minimum
+#check KS.Microscopic.Path.Interior.unique
+#check KS.Paper.K1_minimum
+#print axioms KS.Paper.K1_minimum
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3418,6 +3425,12 @@ run_cmd do
       `KS.Paper.prefactor,
       `KS.Paper.slab_eq,
       `KS.Paper.K1,
+      `KS.Microscopic.Path.magnetic_remainder,
+      `KS.Microscopic.Path.Moves.kinetic_gap,
+      `KS.Microscopic.Path.Critical.action_gap,
+      `KS.Microscopic.Path.Interior.minimum,
+      `KS.Microscopic.Path.Interior.unique,
+      `KS.Paper.K1_minimum,
       `KS.Model.trace_refinement,
       `KS.Model.response_trace_refinement,
       `KS.Model.trace_ratio,
@@ -3502,6 +3515,7 @@ run_cmd do
     `KS.Microscopic.Path.short_kernel_all_orders,
     `KS.Cube.LinkBox.scale_exact,
     `KS.Paper.K1,
+    `KS.Paper.K1_minimum,
     `KS.Model.physical_trace_refinement]
   let mainCheck : CollectAxioms.M Unit := mainProofs.forM CollectAxioms.collect
   let (_, mainState) := (mainCheck.run env).run {}

@@ -43,6 +43,10 @@ The new [uniform kernel proof](Microscopic.md#every-finite-transport-order) uses
 
 [The chart calculation](ModelAudit.md#haar-probability-and-short-time-units) determines the absolute constant in the probability density at the identity. Earlier proofs needed only that the constant was positive and independent of chart width. The direct statement [Paper.K1](../KSRefinement/PaperSlab.lean) now includes the same numerical prefactor as the paper for every finite order. The result agrees with the original normalization.
 
+### 9. Global minimization on a short slab, §2
+
+[The chord comparison](Microscopic.md#why-the-phase-is-a-minimum) proves a strict action gap against arbitrary continuously differentiable competitors with fixed endpoints. It replaces the original compactness argument and the speed bound on every hypothetical minimizer. The only small velocity used belongs to the constructed stationary path. The numerical comparison has the same constants in every volume, and gives the requested phase as the actual minimum.
+
 ## Scope of the machine checks
 
 The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. Section 11 remains an optional alternative. No statement from that approach is used to establish (P).

@@ -136,6 +136,20 @@ $$
 $$
 Each component $sD_{ej}E_s$ has absolute value at most one. The action is evaluated on the unique small solution of the verified boundary problem. The identity does not use global minimality or a heat-kernel asymptotic assumption. The next two sections construct the higher transport coefficients.
 
+## Why the phase is a minimum
+
+The Hamilton–Jacobi identity above uses stationarity of the small solution. A separate comparison establishes global minimality. [PaperAction](../KSRefinement/PaperAction.lean) first treats continuously differentiable group-valued paths. The competitor needs no chart or velocity bound.
+
+Write $Q$ for the solution, $P$ for its quaternion velocity, $H$ for a competitor with velocity $R$, and $D=H-Q$. Write $S$ for the dimensionless action multiplied by the duration $s$.
+
+* [TrackFaceRemainder](../KSRefinement/TrackFaceRemainder.lean) estimates the change in the magnetic energy after subtracting the linear term. Each plaquette contributes at most $3/2$ times the sum of the four squared chords. Each link occurs twice, giving the constant three.
+* [TrackChord](../KSRefinement/TrackChord.lean) uses $\langle Q_e,D_e\rangle=-|D_e|^2/2$ for the normal part of the chord. This controls the error in using a difference of group-valued paths in the first variation.
+* [TrackKineticGap](../KSRefinement/TrackKineticGap.lean) bounds $\sum_e |D_e(t)|^2$ by $\int_0^1\sum_e|R_e-P_e|^2$. Combining this with the previous two estimates, [TrackMinimum](../KSRefinement/TrackMinimum.lean) proves
+  $$
+  S(H,R)\ge S(Q,P)+\frac32\int_0^1\sum_e |R_e-P_e|^2.
+  $$
+  The same constants work on every spatial period, including one. This also proves uniqueness.
+
 ## Transport integrals
 
 Write $p=(X,Y,s)$ and $p_t=(X,q(t),ts)$. [TrackPull](../KSRefinement/TrackPull.lean) proves that the set of short solutions with $\|w\|_\infty<1/128$ is open and closed under restriction, and $(p_u)_t=p_{ut}$. The derivative along $p_t$ at $t=1$ is denoted by $\mathcal R$.
@@ -242,7 +256,7 @@ for all periods, couplings and spacings when $0<u\le c$, $z\le\epsilon$ and the 
 * [TrackAllOrders](../KSRefinement/TrackAllOrders.lean) combines the first and second derivatives, the equations and the oscillation estimates at every finite truncation. The derivative bound depends on $J$. The width precedes the choice of $J$.
 * [SlabAllOrders](../KSRefinement/SlabAllOrders.lean) gives the actual positive exponential and proves its logarithm formula. The original differential test measures interior error in units of $Gz^4$. The new lemma `scaledError_rate` proves the exact change of units giving $C_J G z^J$ at positive time.
 * [HeatAllOrders](../KSRefinement/HeatAllOrders.lean) bounds the convolution of the residual directly, retaining the exponential. The explicit repair price is proportional to $G$. Integrating it over the physical time $au$ gives an extra factor $z\le1$ and leaves a constant independent of $G$.
-* The identity `parametrix_four` recovers the same fourth-order kernel used in the proof of (P). This result addresses the logarithmic error itself. The interpretation by global action minimization, the Van Vleck formula and the analytic connected-support representation in (K2) are separate arguments in the paper. The checked localization uses real derivatives through any given finite order.
+* The identity `parametrix_four` recovers the same fourth-order kernel used in the proof of (P). This result addresses the logarithmic error itself. The [minimum](#why-the-phase-is-a-minimum) has a separate proof. The Van Vleck formula and the analytic connected-support representation in (K2) are mathematical arguments in the paper. The checked localization uses real derivatives through any given finite order.
 
 ## Local spacetime densities
 
