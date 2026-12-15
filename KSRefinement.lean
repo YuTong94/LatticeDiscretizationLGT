@@ -274,6 +274,7 @@ import KSRefinement.GroupEquations
 import KSRefinement.GroupedRemainder
 import KSRefinement.HaarLinkChart
 import KSRefinement.HaarLogBound
+import KSRefinement.HaarSensitivity
 import KSRefinement.HaarSplit
 import KSRefinement.HalfLaw
 import KSRefinement.Hamiltonian
@@ -316,6 +317,7 @@ import KSRefinement.Identification
 import KSRefinement.InducedComposition
 import KSRefinement.InducedLift
 import KSRefinement.InfiniteSector
+import KSRefinement.InheritedSensitivity
 import KSRefinement.InitialAction
 import KSRefinement.InitialHistory
 import KSRefinement.InitialMoment
@@ -515,6 +517,7 @@ import KSRefinement.ResponseConvergence
 import KSRefinement.ResponseTV
 import KSRefinement.RestoreTree
 import KSRefinement.RootAssignment
+import KSRefinement.RootChain
 import KSRefinement.RootCurvature
 import KSRefinement.RootDecay
 import KSRefinement.RootEnergy
@@ -554,6 +557,7 @@ import KSRefinement.ShellFreeEnergy
 import KSRefinement.ShellIntegral
 import KSRefinement.ShellParts
 import KSRefinement.ShellPolynomial
+import KSRefinement.ShellReconstruction
 import KSRefinement.ShellRecursion
 import KSRefinement.ShellRestriction
 import KSRefinement.ShellRows
