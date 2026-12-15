@@ -66,6 +66,7 @@ import KSRefinement.Bounds
 import KSRefinement.BoxAlignment
 import KSRefinement.BoxConstraint
 import KSRefinement.BoxCoordinates
+import KSRefinement.BoxDensity
 import KSRefinement.BoxFields
 import KSRefinement.BoxGram
 import KSRefinement.BoxMatrix
@@ -194,6 +195,7 @@ import KSRefinement.DecayRows
 import KSRefinement.DensityControl
 import KSRefinement.DensityJet
 import KSRefinement.DensityReach
+import KSRefinement.DensityTransfer
 import KSRefinement.DerivativeEnvelope
 import KSRefinement.DerivativeRows
 import KSRefinement.DerivativeSlice
@@ -293,6 +295,7 @@ import KSRefinement.FreeCoordinates
 import KSRefinement.FreeGradient
 import KSRefinement.FreeLocality
 import KSRefinement.FreeRows
+import KSRefinement.FreeTransfer
 import KSRefinement.Functions
 import KSRefinement.FutureHistory
 import KSRefinement.Gauge
@@ -379,10 +382,12 @@ import KSRefinement.InitialHistory
 import KSRefinement.InitialMoment
 import KSRefinement.IntegratedRows
 import KSRefinement.InteractingEnvelope
+import KSRefinement.InteriorEnvelope
 import KSRefinement.InteriorError
 import KSRefinement.InteriorJet
 import KSRefinement.InteriorLipschitz
 import KSRefinement.InteriorPlaquette
+import KSRefinement.InteriorSum
 import KSRefinement.Interpolation
 import KSRefinement.IntervalJet
 import KSRefinement.InverseConsequences
@@ -633,6 +638,7 @@ import KSRefinement.RootLocality
 import KSRefinement.RootPlaquette
 import KSRefinement.RootSmooth
 import KSRefinement.RootTaylor
+import KSRefinement.RootTransfer
 import KSRefinement.RootTransition
 import KSRefinement.RootVariation
 import KSRefinement.RootedJets

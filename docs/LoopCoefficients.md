@@ -57,6 +57,12 @@ For matrices $A,B$ on two tori let $E,F$ be the [partial permutations](../KSRefi
 
 The [Gram inverse and normal section](../KSRefinement/BoxProjection.lean) bound the discrepancy of the orthogonal kernel projections. Copy a solution by setting it equal to zero outside the box. The nonlinear residual is [zero four cells inside](../KSRefinement/BoxSolution.lean) and bounded everywhere by the cutoff logarithm estimate. A [weighted inverse estimate](../KSRefinement/InteriorLipschitz.lean) with factor two now bounds the difference of the solutions using both the residual and the kernel coordinates.
 
+### Incoming interactions
+
+[Tile.Box.rooted_transfer](../KSRefinement/RootTransfer.lean) compares a planted density for any bounded tensor family and $|t|\le 1$, including a displacement error controlled by the interior weight. The [periodic representatives](../KSRefinement/BoxDensity.lean) place the two roots at the same offset in the cover. Removing a common tensor tail gives identical values. [Differentiating this equality](../KSRefinement/DensityTransfer.lean) bounds the discrepancy of the first derivatives by that of the two tails.
+
+[Tile.Box.free_transfer](../KSRefinement/FreeTransfer.lean) compares the **full incoming gradient** with constants uniform in both periods and the ratio. It sums the two [decaying envelopes](../KSRefinement/InteriorEnvelope.lean) on their respective lattices and uses the free Hessian estimate for the displacement error. This controls the gradient before imposing the nonlinear constraint.
+
 ## Open work
 
 The exact sums specify the functions that need to be localized. The [manuscript](../manuscript/KS_spatial_refinement_revised.tex) also asks for invariance of each root, exponential comparison across periodic boxes, identification of the retained background derivatives with the trial tensors, and uniform Taylor remainders. These are separate estimates. [Tile.physical_local_step](../KSRefinement/RootFormula.lean) shows that providing the [Taylor segments](../KSRefinement/RootTaylor.lean) for these roots suffices for the localization hypothesis of the trace theorem.
