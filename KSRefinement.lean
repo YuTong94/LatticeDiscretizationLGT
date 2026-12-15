@@ -301,6 +301,7 @@ import KSRefinement.FluxProjection
 import KSRefinement.FormPolarization
 import KSRefinement.ForwardJet
 import KSRefinement.ForwardTransfer
+import KSRefinement.FrameComparison
 import KSRefinement.FrameRotation
 import KSRefinement.FrameVariation
 import KSRefinement.FreeCoordinates
@@ -342,6 +343,7 @@ import KSRefinement.GroupedRemainder
 import KSRefinement.GroupedTrace
 import KSRefinement.HaarLinkChart
 import KSRefinement.HaarLogBound
+import KSRefinement.HaarRotation
 import KSRefinement.HaarSensitivity
 import KSRefinement.HaarSplit
 import KSRefinement.HalfLaw
@@ -394,6 +396,7 @@ import KSRefinement.InheritedSensitivity
 import KSRefinement.InitialAction
 import KSRefinement.InitialHistory
 import KSRefinement.InitialMoment
+import KSRefinement.InputRotation
 import KSRefinement.IntegratedRows
 import KSRefinement.InteractingEnvelope
 import KSRefinement.InteriorEnvelope
@@ -507,6 +510,7 @@ import KSRefinement.MorseJacobian
 import KSRefinement.MorseJacobianTransfer
 import KSRefinement.MorseLogTransfer
 import KSRefinement.MorseOverlap
+import KSRefinement.MorseRotation
 import KSRefinement.MorseRows
 import KSRefinement.MorseShell
 import KSRefinement.MorseSlots
@@ -532,6 +536,7 @@ import KSRefinement.OscillatorForm
 import KSRefinement.OscillatorMoment
 import KSRefinement.OscillatorSeries
 import KSRefinement.OutputComparison
+import KSRefinement.OutputGauge
 import KSRefinement.PairBox
 import KSRefinement.PairComparison
 import KSRefinement.PairDecay
@@ -665,6 +670,8 @@ import KSRefinement.RootTransition
 import KSRefinement.RootVariation
 import KSRefinement.RootedJets
 import KSRefinement.RotatedContraction
+import KSRefinement.RotatedFunctions
+import KSRefinement.RotatedMatrix
 import KSRefinement.RotatedTrial
 import KSRefinement.RoundedResponse
 import KSRefinement.RowControl
@@ -723,6 +730,7 @@ import KSRefinement.SingleGenerator
 import KSRefinement.SingleKernel
 import KSRefinement.SingleStep
 import KSRefinement.SingleTensor
+import KSRefinement.SiteJacobian
 import KSRefinement.SiteRotation
 import KSRefinement.Slab
 import KSRefinement.SlabCancellation
@@ -792,6 +800,7 @@ import KSRefinement.SquareChart
 import KSRefinement.SquareSmooth
 import KSRefinement.SquareTransfer
 import KSRefinement.Stability
+import KSRefinement.StationaryRotation
 import KSRefinement.StepCost
 import KSRefinement.StepIntegral
 import KSRefinement.StoppedComparison
@@ -841,6 +850,7 @@ import KSRefinement.Tilt
 import KSRefinement.TiltInterpolation
 import KSRefinement.TiltRoot
 import KSRefinement.TiltRootSum
+import KSRefinement.TiltRotation
 import KSRefinement.TiltRows
 import KSRefinement.TiltValues
 import KSRefinement.TiltedMoments

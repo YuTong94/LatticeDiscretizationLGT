@@ -1516,6 +1516,28 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Shell.PairWord.rotate_batch
 #check KS.Shell.loopSource_rotate
 #print axioms KS.Shell.loopSource_rotate
+#check KS.Decay.Rotation.Carries.projection
+#print axioms KS.Decay.Rotation.Carries.projection
+#check KS.Tile.ShellChart.FrameComparison.solution
+#print axioms KS.Tile.ShellChart.FrameComparison.solution
+#check KS.Tile.ShellChart.FrameComparison.center_eq
+#print axioms KS.Tile.ShellChart.FrameComparison.center_eq
+#check KS.Decay.Rotation.Carries.log
+#print axioms KS.Decay.Rotation.Carries.log
+#check KS.Decay.Rotation.Carries.root
+#print axioms KS.Decay.Rotation.Carries.root
+#check KS.Tile.ShellChart.FrameComparison.inverse
+#print axioms KS.Tile.ShellChart.FrameComparison.inverse
+#check KS.Cube.haar_spin
+#print axioms KS.Cube.haar_spin
+#check KS.Tile.ShellChart.FrameComparison.potentials
+#print axioms KS.Tile.ShellChart.FrameComparison.potentials
+#check KS.Tile.ShellChart.FrameComparison.site_jacobian
+#print axioms KS.Tile.ShellChart.FrameComparison.site_jacobian
+#check KS.Tile.ShellChart.output_gauge
+#print axioms KS.Tile.ShellChart.output_gauge
+#check KS.Tile.ShellChart.gauge_locality
+#print axioms KS.Tile.ShellChart.gauge_locality
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2374,6 +2396,17 @@ run_cmd do
       `KS.Shell.rotate_act,
       `KS.Shell.PairWord.rotate_batch,
       `KS.Shell.loopSource_rotate,
+      `KS.Decay.Rotation.Carries.projection,
+      `KS.Tile.ShellChart.FrameComparison.solution,
+      `KS.Tile.ShellChart.FrameComparison.center_eq,
+      `KS.Decay.Rotation.Carries.log,
+      `KS.Decay.Rotation.Carries.root,
+      `KS.Tile.ShellChart.FrameComparison.inverse,
+      `KS.Cube.haar_spin,
+      `KS.Tile.ShellChart.FrameComparison.potentials,
+      `KS.Tile.ShellChart.FrameComparison.site_jacobian,
+      `KS.Tile.ShellChart.output_gauge,
+      `KS.Tile.ShellChart.gauge_locality,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

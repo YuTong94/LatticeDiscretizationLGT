@@ -27,6 +27,7 @@ This repository contains a research draft and a Lean 4 formalization for the $2+
 | Conditional on a regular color-invariant interaction | [`KS.Tile.ShellChart.curvature_gain`](KSRefinement/NonlinearMargin.lean) | Proves the full-group interior margin required by (7) for every sufficiently large grouping length. |
 | Conditional on interaction regularity and positive scale parameters | [`KS.Tile.physical_formula`](KSRefinement/RootFormula.lean) | Proves the site sum and scale factors in (13) before the local Taylor expansion. |
 | Conditional on a regular interaction and an adequate chart | [`KS.Tile.ShellChart.output_locality`](KSRefinement/BoxComparison.lean) | Compares the six site coefficients on two tori with exponentially small error when their backgrounds agree on a large box. |
+| Conditional on a regular color-invariant interaction and an adequate chart | [`KS.Tile.ShellChart.output_gauge`](KSRefinement/OutputGauge.lean) | Proves invariance at each site under any periodic change of gauge at small curvature. |
 | Conditional on a regular color-invariant interaction at a sufficient grouping length, microscopic data, coefficient localization and successful histories | [`localized_trace`](KSRefinement/LocalizedTrace.lean) | Supplies the preliminary and full-group margins and the uniform derivative estimates. |
 | Conditional on `ResponseConstruction` | [`response_trace_refinement`](KSRefinement/PhysicalExistence.lean#L89) | Uses absolute conditional response and the same kind of observable comparison. |
 
