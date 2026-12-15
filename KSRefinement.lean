@@ -68,6 +68,7 @@ import KSRefinement.BackgroundLimit
 import KSRefinement.BackwardKernel
 import KSRefinement.BackwardRoute
 import KSRefinement.BackwardTransfer
+import KSRefinement.BandMoment
 import KSRefinement.BinaryAverage
 import KSRefinement.BinaryBlock
 import KSRefinement.BinaryGauge
@@ -110,6 +111,7 @@ import KSRefinement.BoxPair
 import KSRefinement.BoxProjection
 import KSRefinement.BoxSolution
 import KSRefinement.BoxTangent
+import KSRefinement.BracketMoment
 import KSRefinement.CanonicalArray
 import KSRefinement.CanonicalSchedule
 import KSRefinement.CarriedDraw
@@ -545,6 +547,8 @@ import KSRefinement.JacobianDecay
 import KSRefinement.JetBound
 import KSRefinement.JetMatch
 import KSRefinement.JetPair
+import KSRefinement.JointMoment
+import KSRefinement.JointMomentTail
 import KSRefinement.KSReflection
 import KSRefinement.KernelComparison
 import KSRefinement.KernelCost

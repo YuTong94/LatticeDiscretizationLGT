@@ -20,7 +20,7 @@ The first command fetches cached Mathlib artifacts. The project uses [Lean 4.19.
 
 ### Reading the result
 
-For this snapshot the audit reported **21,537 safe declarations** across **1,387 project modules**, including **15,289 theorem entries**. The only axioms encountered were `propext`, `Quot.sound` and `Classical.choice`. The count covers generated declarations as well as handwritten proofs. The import-only root, the audit program and the dependency libraries are outside the project count.
+For this snapshot the audit reported **21,596 safe declarations** across **1,391 project modules**, including **15,342 theorem entries**. The only axioms encountered were `propext`, `Quot.sound` and `Classical.choice`. The count covers generated declarations as well as handwritten proofs. The import-only root, the audit program and the dependency libraries are outside the project count.
 
 The verification script also rejected deliberately missing and duplicate imports and all four prohibited tokens in separate test files. In an isolated test of the audit, a private helper used an imported theorem that depended on an extra axiom. The audit rejected that dependency by name. These tests used temporary files outside the project.
 

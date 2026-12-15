@@ -274,3 +274,9 @@ $$
  C B H G U^{-1}\min(1,(U/V)^{2/5}).
 $$
 Here $H,G$ are the two inner kernel bounds and $B$ is the outer bound at scale $V$. An inner first difference will use $G$ proportional to $U^{-1}$. These are coefficient estimates conditional on the stated matrix bounds. No independence between the two fields was used.
+
+## Moments at individual space-time points
+
+[JointMoment](../KSRefinement/JointMoment.lean), [BandMoment](../KSRefinement/BandMoment.lean) and [BracketMoment](../KSRefinement/BracketMoment.lean) transfer the coefficient estimates to the actual joint normal law. If the coefficient bound above is $D$, the $2m$-th moment of the corresponding scalar readout is at most $(6mD)^{2m}$ for any positive integer $m$. In the product estimate the colors must be distinct. [The proof](../KSRefinement/BracketMoment.lean) checks that an individual normal coordinate affects only its own color in the linear reconstruction. Thus the product's diagonal terms vanish even for different spatial offsets.
+
+[JointMomentTail](../KSRefinement/JointMomentTail.lean) gives failure probability at most $e^{-m}$ at any positive threshold at least $12mD$. Simultaneous estimates over space and a continuum of times require further work.
