@@ -930,6 +930,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Flat.penalty_patch
 #check KS.Flat.large_penalty
 #print axioms KS.Flat.large_penalty
+#check KS.Grid.cell_multiple
+#print axioms KS.Grid.cell_multiple
+#check KS.Flat.fine_mass_repeat
+#print axioms KS.Flat.fine_mass_repeat
+#check KS.Flat.free_repeat
+#print axioms KS.Flat.free_repeat
+#check KS.Flat.penalty_repeat
+#print axioms KS.Flat.penalty_repeat
+#check KS.Flat.uniform_penalty
+#print axioms KS.Flat.uniform_penalty
+#check KS.Flat.classical_reference_gap
+#print axioms KS.Flat.classical_reference_gap
+#check KS.Flat.uniform_classical_minimum
+#print axioms KS.Flat.uniform_classical_minimum
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1495,6 +1509,13 @@ run_cmd do
       `KS.Flat.patch_near,
       `KS.Flat.penalty_patch,
       `KS.Flat.large_penalty,
+      `KS.Grid.cell_multiple,
+      `KS.Flat.fine_mass_repeat,
+      `KS.Flat.free_repeat,
+      `KS.Flat.penalty_repeat,
+      `KS.Flat.uniform_penalty,
+      `KS.Flat.classical_reference_gap,
+      `KS.Flat.uniform_classical_minimum,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

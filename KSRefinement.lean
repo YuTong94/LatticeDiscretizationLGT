@@ -447,6 +447,7 @@ import KSRefinement.RectifiedIntegral
 import KSRefinement.RectifiedRows
 import KSRefinement.ReferenceBlock
 import KSRefinement.ReferenceCorrection
+import KSRefinement.ReferenceGap
 import KSRefinement.Refinement
 import KSRefinement.Reflection
 import KSRefinement.ReflectionComposition
@@ -463,6 +464,9 @@ import KSRefinement.RegularPhase
 import KSRefinement.RegularShell
 import KSRefinement.RegularWindow
 import KSRefinement.RegularWords
+import KSRefinement.RepeatEnergy
+import KSRefinement.RepeatFields
+import KSRefinement.RepeatedSum
 import KSRefinement.ReplayBalance
 import KSRefinement.ReplayLimit
 import KSRefinement.ReplayObservation

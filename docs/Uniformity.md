@@ -9,6 +9,7 @@
 | How is a level-independent bound obtained for the four matrices? | [`Refinement.lean`](../KSRefinement/Refinement.lean) · `Decay.all_refinements` |
 | Where is the critical point constructed, independently of that choice of paths? | [`Phase.lean`](../KSRefinement/Phase.lean) · `Decay.uniform_phase` |
 | When do regular dyadic fields satisfy the smallness conditions? | [`RegularPhase.lean`](../KSRefinement/RegularPhase.lean) · `Decay.regular_refinements` |
+| Which theorem applies to the actual nonlinear constrained energy? | [`ReferenceGap.lean`](../KSRefinement/ReferenceGap.lean) · `Flat.uniform_classical_minimum` |
 | How does one get the change in energy in (8)? | [`Morse.lean`](../KSRefinement/Morse.lean) · `Decay.Phase.Solved.morse` |
 | Which analytic inputs are still needed for (P)? | [`Model.spatial_refinement`](../KSRefinement/SpatialRefinement.lean) and [`Model.response_refinement`](../KSRefinement/ResponseConvergence.lean), with hypotheses explained in the [status guide](Status.md) |
 
@@ -147,6 +148,15 @@ The penalty has finite range. Suppose the flat bounds on $H_I$ and $R_I$ are $U$
 3. Choose an integer $K>R$. If both side counts exceed $2(K+1)$, the [periodic frame](../KSRefinement/PatchFrame.lean) built from signed displacements agrees with the tree frame at both ends of every edge of the patch. A different frame is allowed at each center. Its pure gauge differs from $B$ by at most $2K\delta$ there. Choose $\delta$ so this is at most $u$.
 4. The quadratic partition gives a gap of $e/2$. No comparison of two inverse Gram matrices is required.
 
+### Removing the period threshold
+
+[Repetition](../KSRefinement/RepeatedSum.lean) gives the factor $L^3$ for sums on the torus with periods $(LN,LT)$ of an $(N,T)$-periodic function. [The repetition map](../KSRefinement/RepeatFields.lean) preserves the lifted variation, including its zeros on the cube trees. The hard equation commutes with repetition. [Differentiating these identities](../KSRefinement/RepeatEnergy.lean) gives
+$$
+ \langle v^{(L)}, A_B^{(L)} v^{(L)}\rangle=L^3\langle v,A_B v\rangle,\qquad
+ \|v^{(L)}\|_2^2=L^3\|v\|_2^2.
+$$
+Choose $L$ large enough and cancel the common factor. [`Flat.classical_reference_gap`](../KSRefinement/ReferenceGap.lean) then restricts to the kernel and proves the projected gap for every pair of positive periods. It assumes a regular interaction and a sufficiently small bound on the coarse plaquettes. It includes flat fields with nontrivial holonomy.
+
 ### Minimization on the Gaussian chart
 
 [`Flat.uniform_minimum`](../KSRefinement/UniformMinimum.lean) assumes $H_{\rm ref}(B)\ge bI$ for $b>0$. It chooses the radii, costs and decay rate before the periods, the field, the incoming ratio and $|t|\le1$. [The radius selection](../KSRefinement/MinimumScale.lean) ensures that $V a<b/4$ and $D_0\delta\le b/4$. Thus the gap is at least $b/2$ on the ball of radius $a$ and $b/4$ on the doubled ball. [The choice of exponential rate](../KSRefinement/EnergySpectrum.lean) uses the growth bound for the fine coordinates, with the same rate on every torus.
@@ -159,7 +169,7 @@ $$
 
 For $\|v\|_\infty\le a$, the average $H(v)=2\int_0^1(1-u)E''(x+uv)\,du$ also has gap $b/4$. [Taking the directional derivative of a whole row](../KSRefinement/RowVelocity.lean) provides the weighted bounds along these segments. `EnergyWell.morse` supplies a positive square root $S$ with weighted bounds on both $S$ and $S^{-1}$, and proves $E(x+v)-E(x)=\|Sv\|_2^2/2$. The spectral logarithm is controlled at the same rate. The smooth change of variables and its Jacobian require further work.
 
-At $B=I,t=0$, `Flat.identity_minimum` discharges the gap hypothesis by the classical calculation and gives $x=0$. The regularity of the interaction is still required.
+For the classical energy ($t=0$), [`Flat.uniform_classical_minimum`](../KSRefinement/ReferenceGap.lean) supplies the reference gap and proves the full `EnergyWell` conclusion on all positive periods. At zero curvature the size estimate gives $x=0$. The regularity of the interaction is still required.
 
 ### Differentiation of the infinite density
 
@@ -385,4 +395,4 @@ $$
 
 ## Relation to the main theorem
 
-The constraint Gram matrix and orthogonal splitting are controlled at small curvature. The disintegration of the regular trial integrals is proved. Positivity of the reference Hessian outside the periodic orbit of the identity, the propagation of the weighted derivative estimates through the nonlinear changes of variables and the transformation of the residual mass to the estimated shell integral remain open. The minimum on the full Gaussian chart and the Morse energy identity now use only the reference gap in addition to interaction regularity and the small-curvature box. The determinant and the transformed measure require further arguments. The [status guide](Status.md) separates this problem from the finite-lattice construction and the estimates already available for the averaged tent constraint.
+The constraint Gram matrix and orthogonal splitting are controlled at small curvature. The disintegration of the regular trial integrals is proved. The classical minimum and the Morse energy identity hold under interaction regularity and a uniform small-curvature condition. The sharper plaquette bound in (7), propagation of the weighted derivative estimates through the nonlinear changes of variables and transformation of the residual mass to the estimated shell integral remain open. The determinant and the transformed measure require further arguments. The [status guide](Status.md) separates this problem from the finite-lattice construction and the estimates already available for the averaged tent constraint.
