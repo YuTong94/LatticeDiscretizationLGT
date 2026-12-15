@@ -1682,6 +1682,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.argument_graph
 #check KS.Tile.ShellChart.free_graph
 #print axioms KS.Tile.ShellChart.free_graph
+#check KS.Tile.ShellChart.morse_log_derivatives
+#print axioms KS.Tile.ShellChart.morse_log_derivatives
+#check KS.Tile.ShellChart.correction_derivatives
+#print axioms KS.Tile.ShellChart.correction_derivatives
+#check KS.Tile.ShellChart.gram_root_derivatives
+#print axioms KS.Tile.ShellChart.gram_root_derivatives
+#check KS.Tile.ShellChart.term_derivatives
+#print axioms KS.Tile.ShellChart.term_derivatives
+#check KS.Tile.ShellChart.tilt_derivatives
+#print axioms KS.Tile.ShellChart.tilt_derivatives
+#check KS.Tile.ShellChart.origin_derivatives
+#print axioms KS.Tile.ShellChart.origin_derivatives
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2623,6 +2635,12 @@ run_cmd do
       `KS.Tile.ShellChart.shift_derivatives,
       `KS.Tile.ShellChart.argument_graph,
       `KS.Tile.ShellChart.free_graph,
+      `KS.Tile.ShellChart.morse_log_derivatives,
+      `KS.Tile.ShellChart.correction_derivatives,
+      `KS.Tile.ShellChart.gram_root_derivatives,
+      `KS.Tile.ShellChart.term_derivatives,
+      `KS.Tile.ShellChart.tilt_derivatives,
+      `KS.Tile.ShellChart.origin_derivatives,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

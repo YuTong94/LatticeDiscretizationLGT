@@ -205,6 +205,12 @@ For every fixed grouping and every regular incoming interaction, **center_deriva
 
 [CubeMorse](../KSRefinement/CubeMorse.lean) applies the average and square-root estimates to the actual stationary energy and differentiates the forward Morse map. [CubeBackward](../KSRefinement/CubeBackward.lean) treats the inverse as the selected local solution, using the verified injection radius and the inverse Jacobian rows. The cutoff equals the identity near zero. The results **argument_graph** and **free_graph** bound the incoming logarithms paired with the reconstructed slice and free fields, respectively. The estimates hold at zero Gaussian displacement while allowing derivatives in both variables.
 
+### Mixed derivatives of the shell tilt
+
+[CubeMorseLog](../KSRefinement/CubeMorseLog.lean) estimates the two diagonal logarithms of the forward Morse derivative. The second matrix is identified locally with the inverse positive square root times the Jacobian. [CubeHardLog](../KSRefinement/CubeHardLog.lean) does the same for the lifted constraint and the Gram determinant, including its distribution over coarse sites. [CubeTerm](../KSRefinement/CubeTerm.lean) adds the Haar logarithm and inherited rooted interaction.
+
+[tilt_derivatives](../KSRefinement/CubeTilt.lean) bounds all mixed derivatives of the resulting physical tilt at zero Gaussian displacement on a common ball in the incoming logarithms. Here the polynomial volume loss from summing over sites is allowed. The same file treats the uncontracted site contributions separately.
+
 ## Open work
 
 Construct the regular physical interaction, establish the finite-period bound through order 14 for the five positive loop orders and prove the normalized tensor identities. In particular, deriving the triangular recurrence in (15) still requires controlling how the stationary points vary with the lower entries and the background. Equality of the total energies before Taylor truncation does not give equality of individual rooted derivatives for different assignments.

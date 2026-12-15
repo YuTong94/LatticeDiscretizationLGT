@@ -207,13 +207,17 @@ import KSRefinement.CubeDeviation
 import KSRefinement.CubeEquation
 import KSRefinement.CubeGauge
 import KSRefinement.CubeGeometry
+import KSRefinement.CubeHardLog
 import KSRefinement.CubeMorse
+import KSRefinement.CubeMorseLog
 import KSRefinement.CubeNormal
 import KSRefinement.CubePeriod
 import KSRefinement.CubePlanted
 import KSRefinement.CubeSites
 import KSRefinement.CubeSolve
 import KSRefinement.CubeSplitting
+import KSRefinement.CubeTerm
+import KSRefinement.CubeTilt
 import KSRefinement.CubeTree
 import KSRefinement.CubeVariation
 import KSRefinement.CurlEstimate
