@@ -54,6 +54,7 @@ import KSRefinement.BinaryLocal
 import KSRefinement.BinaryRemainder
 import KSRefinement.BinaryVariation
 import KSRefinement.Block
+import KSRefinement.BlockChildren
 import KSRefinement.BlockComparison
 import KSRefinement.BlockConstraint
 import KSRefinement.BlockCoordinates
@@ -107,6 +108,7 @@ import KSRefinement.ChartSmoothBox
 import KSRefinement.ChartTrace
 import KSRefinement.ChartTranslation
 import KSRefinement.Chessboard
+import KSRefinement.ChildEvaluation
 import KSRefinement.ChildPaths
 import KSRefinement.CircleUniqueness
 import KSRefinement.ClassicalAssignment
@@ -636,6 +638,7 @@ import KSRefinement.PeriodicDerivatives
 import KSRefinement.PeriodicDomain
 import KSRefinement.PeriodicIdentification
 import KSRefinement.PeriodicMinimum
+import KSRefinement.PeriodicProbe
 import KSRefinement.PeriodicRate
 import KSRefinement.PeriodicResponse
 import KSRefinement.PeriodicSlabLaw
@@ -991,6 +994,7 @@ import KSRefinement.TraceLog
 import KSRefinement.Transfer
 import KSRefinement.TransitionEnergy
 import KSRefinement.Transport
+import KSRefinement.TransportTangent
 import KSRefinement.TreeAmbient
 import KSRefinement.TreeBox
 import KSRefinement.TreeCoordinates

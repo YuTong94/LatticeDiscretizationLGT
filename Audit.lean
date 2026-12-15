@@ -1912,6 +1912,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Block.TransportTangent.law
 #check KS.Block.InitialJets.construct_of_tangents
 #print axioms KS.Block.InitialJets.construct_of_tangents
+#check KS.Tile.ShellChart.probe_limit
+#print axioms KS.Tile.ShellChart.probe_limit
+#check KS.Tile.ShellChart.collect_children
+#print axioms KS.Tile.ShellChart.collect_children
+#check KS.Tile.ShellChart.child_evaluation
+#print axioms KS.Tile.ShellChart.child_evaluation
+#check KS.Tile.ShellChart.transport_limit
+#print axioms KS.Tile.ShellChart.transport_limit
+#check KS.Block.physical_response
+#print axioms KS.Block.physical_response
+#check KS.Block.InitialJets.construct_of_gaussian
+#print axioms KS.Block.InitialJets.construct_of_gaussian
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2968,6 +2980,12 @@ run_cmd do
       `KS.Block.GaussianTangent.law,
       `KS.Block.TransportTangent.law,
       `KS.Block.InitialJets.construct_of_tangents,
+      `KS.Tile.ShellChart.probe_limit,
+      `KS.Tile.ShellChart.collect_children,
+      `KS.Tile.ShellChart.child_evaluation,
+      `KS.Tile.ShellChart.transport_limit,
+      `KS.Block.physical_response,
+      `KS.Block.InitialJets.construct_of_gaussian,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

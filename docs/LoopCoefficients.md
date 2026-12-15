@@ -322,6 +322,14 @@ For a change at positive loop order, the entire classical layer is unchanged. [F
 
 [CubeResponse](../KSRefinement/CubeResponse.lean) thus proves the finite-period response at **every retained degree**, including changes of weight. [TangentLaws](../KSRefinement/TangentLaws.lean) reduces the two inputs of the trajectory construction to two limits involving only linear Gaussian lifts. The first is the principal quadratic block sum at the next ratio. The second is the sum of an arbitrary changed tensor on the children, with prefactor $s^{1-\ell}$, compared to its prescribed diagonal transport. Neither limit requires a nonlinear interaction as input.
 
+### The diagonal response on the cover
+
+[PeriodicProbe](../KSRefinement/PeriodicProbe.lean) proves that signed periodic representatives eventually agree with every fixed tuple of input coordinates. Their sup norm never increases. The absolutely summable coefficient majorant gives convergence for each whole form. [BlockChildren](../KSRefinement/BlockChildren.lean) decomposes the origin block into its half-open child offsets, even at coarse period one.
+
+[ChildEvaluation](../KSRefinement/ChildEvaluation.lean) rewrites each tangent density as an evaluation of the corresponding lifted coefficient on the periodic probe. The curl of the restored angular field agrees with the original curl, so both give the same tree coordinates. Distant copies of free links can fall on the tree after periodization. The proof therefore retains all columns at finite period and removes the tree columns only on the limiting independent test field.
+
+[TransportTangent](../KSRefinement/TransportTangent.lean) proves the resulting limit for every retained degree, every incoming ratio and every independent bounded field. It is exactly the given diagonal transport. In particular **`Block.physical_response` proves `ResponseLaw` without an additional hypothesis**. The trajectory theorem `InitialJets.construct_of_gaussian` still uses a compatible seed and the principal Gaussian limit.
+
 ## Open work
 
-Identify the limits of the tangent block sums on the cover and construct the physical microscopic seed.
+Identify the principal Gaussian block sum with the next prescribed quadratic tensor and construct the physical microscopic seed.
