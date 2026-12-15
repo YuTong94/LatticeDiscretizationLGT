@@ -1726,6 +1726,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.CoverControl.represents_color
 #check KS.Tile.ShellChart.stationary_output
 #print axioms KS.Tile.ShellChart.stationary_output
+#check KS.Axial.Canonical.same
+#print axioms KS.Axial.Canonical.same
+#check KS.Rooted.SameTensor.density
+#print axioms KS.Rooted.SameTensor.density
+#check KS.Block.Schedule.reweight_diagonal
+#print axioms KS.Block.Schedule.reweight_diagonal
+#check KS.Block.orbit_iff
+#print axioms KS.Block.orbit_iff
+#check KS.Block.Schedule.axial_gaussian
+#print axioms KS.Block.Schedule.axial_gaussian
+#check KS.Block.AxialOrbit.change
+#print axioms KS.Block.AxialOrbit.change
+#check KS.Block.Interaction.change_density
+#print axioms KS.Block.Interaction.change_density
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2689,6 +2703,13 @@ run_cmd do
       `KS.Tile.ShellChart.Assignment.TaylorDecay.represents,
       `KS.Tile.ShellChart.CoverControl.represents_color,
       `KS.Tile.ShellChart.stationary_output,
+      `KS.Axial.Canonical.same,
+      `KS.Rooted.SameTensor.density,
+      `KS.Block.Schedule.reweight_diagonal,
+      `KS.Block.orbit_iff,
+      `KS.Block.Schedule.axial_gaussian,
+      `KS.Block.AxialOrbit.change,
+      `KS.Block.Interaction.change_density,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

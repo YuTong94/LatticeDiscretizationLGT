@@ -85,6 +85,7 @@ import KSRefinement.BoxPair
 import KSRefinement.BoxProjection
 import KSRefinement.BoxSolution
 import KSRefinement.BoxTangent
+import KSRefinement.CanonicalArray
 import KSRefinement.CanonicalSchedule
 import KSRefinement.CasimirPower
 import KSRefinement.CauchyIntegral
@@ -94,6 +95,7 @@ import KSRefinement.CellGrowth
 import KSRefinement.CellTransfer
 import KSRefinement.CenterGap
 import KSRefinement.CenterTransfer
+import KSRefinement.ChangeWeight
 import KSRefinement.ChannelPower
 import KSRefinement.ChannelTranslation
 import KSRefinement.Chart
@@ -666,6 +668,7 @@ import KSRefinement.RadialPolynomial
 import KSRefinement.RadialSeries
 import KSRefinement.Rate
 import KSRefinement.RatioDensity
+import KSRefinement.RatioOrbit
 import KSRefinement.RayDerivative
 import KSRefinement.RayTaylor
 import KSRefinement.RealKernel
@@ -992,6 +995,8 @@ import KSRefinement.UniformVariation
 import KSRefinement.VanishingJet
 import KSRefinement.VertexPlane
 import KSRefinement.VertexSide
+import KSRefinement.WeightDiagonal
+import KSRefinement.WeightOrbit
 import KSRefinement.WeightedTensor
 import KSRefinement.WeightedTests
 import KSRefinement.WeightedTransport

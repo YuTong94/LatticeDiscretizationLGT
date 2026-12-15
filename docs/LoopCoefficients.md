@@ -229,6 +229,20 @@ The proof uses [finite support](../KSRefinement/PeriodicSupport.lean) of the cub
 
 The output weight can be smaller than the input weight. This result alone does not supply a weight valid after arbitrarily many steps or identify the arrays with a prescribed trajectory.
 
+### Changing weights and realizing a trajectory
+
+[Canonical.same](../KSRefinement/CanonicalArray.lean) proves uniqueness from the local tests. The polarization argument works inside the linear subspace of finite fields vanishing on the tree. Its point probes read every remaining entry. At different weights the unweighted entries agree. [Lowering the weight](../KSRefinement/ChangeWeight.lean) contracts the norm, preserves the nonlinear density and [commutes with the Gaussian diagonal](../KSRefinement/WeightDiagonal.lean).
+
+[orbit_iff](../KSRefinement/RatioOrbit.lean) characterizes the families $X_r$ that can be realized as the arrays of a regular interaction. Besides the prescribed Gaussian entry, one needs uniform boundedness at each degree and the estimate
+
+$$
+\|X_{i+kn,d}-X_{j+kn,d}\|\le C_d (s^{-1/8})^n,\qquad s=2^k.
+$$
+
+For the reverse implication, take the first $k$ arrays as seed values. At each other degree the source at $r$ is $X_{r+k,d}-D_{r,d}X_{r,d}$, independent of the extra argument of earlier entries. The existing transport and comparison estimates prove regularity. Induction then recovers $X$ at every ratio. This is a realization of a prescribed family. Its use still requires proof of the comparison estimate and of the physical equation for that family.
+
+[AxialOrbit.change](../KSRefinement/WeightOrbit.lean) applies the construction after decreasing the weight of the entire family. It retains color invariance and canonical arrays. The same file supplies the Gaussian starting orbit with these properties.
+
 ## Open work
 
 Construct the regular physical interaction and prove the normalized tensor identities. In particular, deriving the triangular recurrence in (15) still requires controlling how the stationary points vary with the lower entries and the background. Equality of the total energies before Taylor truncation does not give equality of individual rooted derivatives for different assignments.
