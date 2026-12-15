@@ -465,6 +465,12 @@ $$
 
 [One shell constant and one threshold](../KSRefinement/SliceScales.lean) work for all grouping lengths through the prescribed maximum and for either input tolerance. The finite minimum is taken over lengths, independently of periods and depth. The [stationary point](../KSRefinement/ShellChart.lean) is chosen independently of the cutoff and agrees with the unique small minimum. The [grouped-step construction](../KSRefinement/ConcreteStep.lean) requires bounds on these specific functions. The [physical trace criterion](../KSRefinement/ConcreteTrace.lean) no longer requires a separate hypothesis identifying the mass with a Gaussian integral.
 
+### Size and derivative rows of the global tilt
+
+The [right inverse](../KSRefinement/SliceCount.lean) gives $|J|\le |I|$ for target and source coordinate counts. The number of roots is at most $2^{3k}|I|$. The [Gram and correction logarithms](../KSRefinement/GramLog.lean) have uniformly bounded diagonal entries at sufficiently small curvature. Their traces control the [log coarea weight](../KSRefinement/CoareaLogBound.lean). The [Haar contribution](../KSRefinement/HaarLogBound.lean) is bounded on a common compact subchart. Combining these estimates with the Morse trace and inherited terms gives [a uniform bound](../KSRefinement/TiltValues.lean) $|v_j(w)|\le D|I|$ for each of the five extended coefficients, globally in $w$.
+
+For the derivative condition it suffices to bound the entries of orders one through ten by $C\exp(-\theta d(i,j))$ for each pair of participating coordinates, allowing repetition. [Splitting this decay](../KSRefinement/ShellRows.lean) gives one factor of rate $\theta/10$ for every coordinate relative to a chosen one. [The recursive row estimate](../KSRefinement/CoordinateRows.lean) sums those factors with a common volume growth constant. [The criterion](../KSRefinement/TiltRows.lean) allows the pair bound to be proved directly on coordinates.
+
 **Local changes can have small interior effects even when the matrices do not agree exactly.** Suppose two matrices obey the same inverse estimate and have forward row bounds $C_1,C_2$ at rate $\eta$. Let $\epsilon$ bound the unweighted rows of the difference restricted to both indices inside the radius-$M$ ball about $x$. For $Q=V/(g/2)$, `Controlled.local_change_le` proves
 
 $$

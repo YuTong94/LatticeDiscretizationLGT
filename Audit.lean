@@ -1080,6 +1080,26 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.StepEstimates.expansion
 #check KS.PhysicalParameters.concrete_trace
 #print axioms KS.PhysicalParameters.concrete_trace
+#check KS.Flat.CoordinateBound.rows
+#print axioms KS.Flat.CoordinateBound.rows
+#check KS.Flat.PairBound.coordinates
+#print axioms KS.Flat.PairBound.coordinates
+#check KS.Flat.shell_rows
+#print axioms KS.Flat.shell_rows
+#check KS.Tile.ShellChart.bounded_of_pairs
+#print axioms KS.Tile.ShellChart.bounded_of_pairs
+#check KS.Flat.HardChart.site_card
+#print axioms KS.Flat.HardChart.site_card
+#check KS.Flat.gram_log_bounds
+#print axioms KS.Flat.gram_log_bounds
+#check KS.Flat.hard_weight_bound
+#print axioms KS.Flat.hard_weight_bound
+#check KS.Tile.SliceRadii.haar_bound
+#print axioms KS.Tile.SliceRadii.haar_bound
+#check KS.Tile.ShellChart.uniform_values
+#print axioms KS.Tile.ShellChart.uniform_values
+#check KS.Tile.ShellChart.uniform_of_pairs
+#print axioms KS.Tile.ShellChart.uniform_of_pairs
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1720,6 +1740,16 @@ run_cmd do
       `KS.Tile.ShellChart.step_shell,
       `KS.Tile.StepEstimates.expansion,
       `KS.PhysicalParameters.concrete_trace,
+      `KS.Flat.CoordinateBound.rows,
+      `KS.Flat.PairBound.coordinates,
+      `KS.Flat.shell_rows,
+      `KS.Tile.ShellChart.bounded_of_pairs,
+      `KS.Flat.HardChart.site_card,
+      `KS.Flat.gram_log_bounds,
+      `KS.Flat.hard_weight_bound,
+      `KS.Tile.SliceRadii.haar_bound,
+      `KS.Tile.ShellChart.uniform_values,
+      `KS.Tile.ShellChart.uniform_of_pairs,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
