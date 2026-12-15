@@ -1481,6 +1481,8 @@ import KSRefinement.WilsonCarry
 import KSRefinement.WilsonCell
 import KSRefinement.WilsonCoefficients
 import KSRefinement.WilsonConsistency
+import KSRefinement.WilsonCutRegularity
+import KSRefinement.WilsonCutTime
 import KSRefinement.WilsonDeviation
 import KSRefinement.WilsonDistance
 import KSRefinement.WilsonEarly
@@ -1514,10 +1516,12 @@ import KSRefinement.WilsonPeak
 import KSRefinement.WilsonPhysicalTime
 import KSRefinement.WilsonPicardError
 import KSRefinement.WilsonPlaquette
+import KSRefinement.WilsonPower
 import KSRefinement.WilsonRectangleSplit
 import KSRefinement.WilsonRectangleSum
 import KSRefinement.WilsonReference
 import KSRefinement.WilsonRegularity
+import KSRefinement.WilsonRegularityCost
 import KSRefinement.WilsonRelativeEstimate
 import KSRefinement.WilsonRemainderComparison
 import KSRefinement.WilsonResidual

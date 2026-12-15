@@ -242,3 +242,9 @@ Assume both paths start in the chart and let $K$ dominate the geometry constants
 [WilsonSampleSide](../KSRefinement/WilsonSampleSide.lean) proves that the exponential of a sampled field on the coarse mesh is the exact power of the first fine link. Telescoping the straight path against this constant word costs at most $b^2 J B$ for log slope $B$ and chart constant $J$. Converting back to physical logarithms adds at most $bJ^2 B$ to the H10 discrepancy. The estimate holds for every positive integer refinement ratio.
 
 [WilsonLinkCurvature](../KSRefinement/WilsonLinkCurvature.lean) gives $\|\mathrm{curv}(U)\|\le 2B+2A^2$ for short-link and link-slope constants $A,B$. The two translated corners each cost at most one first difference. The remaining commutator is quadratic in the distances of the two base links from the identity.
+
+## Explicit time scales
+
+Write $K\ge10000$ for the early bound. [WilsonCutTime](../KSRefinement/WilsonCutTime.lean) chooses $\tau=K^{-60}$. The early estimates on $[\tau/2,\tau]$ give physical log size and slope at most $K^{64}$, hence link constants at most $K^{66}$ and physical curvature at most $K^{140}$ at $\tau/2$. This is [WilsonCutRegularity](../KSRefinement/WilsonCutRegularity.lean).
+
+[WilsonPower](../KSRefinement/WilsonPower.lean) and [WilsonRegularityCost](../KSRefinement/WilsonRegularityCost.lean) track all powers through the two covariant Bernstein estimates. Both smoothing windows of length $K^{-300}$ fit between $\tau/2$ and $\tau$. The quadratic rate restriction holds for this choice. The two covariant difference constants are at most $K^{1150}$ and $K^{4950}$. Up to a final time of at most $K$, the reference size, first difference and blocked defect all fit within the late bound $K^{6000}$ after conversion to log coordinates where needed.

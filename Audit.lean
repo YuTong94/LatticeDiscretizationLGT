@@ -2984,6 +2984,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.SpatialFlow.Local.Geometry.start_gap
 #check KS.WilsonHeat.LinkSlope.curvature
 #print axioms KS.WilsonHeat.LinkSlope.curvature
+#check KS.SpatialFlow.Local.Scale.smoothing_short
+#print axioms KS.SpatialFlow.Local.Scale.smoothing_short
+#check KS.SpatialFlow.Local.Scale.second_power
+#print axioms KS.SpatialFlow.Local.Scale.second_power
+#check KS.SpatialFlow.Local.Scale.rate_power
+#print axioms KS.SpatialFlow.Local.Scale.rate_power
+#check KS.SpatialFlow.Local.Scale.cut_short
+#print axioms KS.SpatialFlow.Local.Scale.cut_short
+#check KS.SpatialFlow.Local.Scale.waiting
+#print axioms KS.SpatialFlow.Local.Scale.waiting
+#check KS.SpatialFlow.Local.Early.cut_links
+#print axioms KS.SpatialFlow.Local.Early.cut_links
+#check KS.SpatialFlow.Local.Early.cut_curvature
+#print axioms KS.SpatialFlow.Local.Early.cut_curvature
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -4576,6 +4590,13 @@ run_cmd do
       `KS.SpatialFlow.Local.Geometry.sample_chord,
       `KS.SpatialFlow.Local.Geometry.start_gap,
       `KS.WilsonHeat.LinkSlope.curvature,
+      `KS.SpatialFlow.Local.Scale.smoothing_short,
+      `KS.SpatialFlow.Local.Scale.second_power,
+      `KS.SpatialFlow.Local.Scale.rate_power,
+      `KS.SpatialFlow.Local.Scale.cut_short,
+      `KS.SpatialFlow.Local.Scale.waiting,
+      `KS.SpatialFlow.Local.Early.cut_links,
+      `KS.SpatialFlow.Local.Early.cut_curvature,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
