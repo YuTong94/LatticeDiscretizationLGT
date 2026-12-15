@@ -672,10 +672,14 @@ import KSRefinement.RadialIntegral
 import KSRefinement.RadialPolynomial
 import KSRefinement.RadialSeries
 import KSRefinement.Rate
+import KSRefinement.RatioAverage
+import KSRefinement.RatioBackward
 import KSRefinement.RatioCenter
 import KSRefinement.RatioClassical
 import KSRefinement.RatioDensity
 import KSRefinement.RatioEnergy
+import KSRefinement.RatioForward
+import KSRefinement.RatioHessian
 import KSRefinement.RatioOrbit
 import KSRefinement.RatioReserve
 import KSRefinement.RatioShift

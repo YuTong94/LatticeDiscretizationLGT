@@ -1792,6 +1792,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.classical_rate
 #check KS.Tile.ShellChart.classical_array_rate
 #print axioms KS.Tile.ShellChart.classical_array_rate
+#check KS.Tile.ShellChart.shifted_hessian
+#print axioms KS.Tile.ShellChart.shifted_hessian
+#check KS.Tile.ShellChart.average_comparison
+#print axioms KS.Tile.ShellChart.average_comparison
+#check KS.Tile.ShellChart.root_comparison
+#print axioms KS.Tile.ShellChart.root_comparison
+#check KS.Tile.ShellChart.forward_comparison
+#print axioms KS.Tile.ShellChart.forward_comparison
+#check KS.Tile.ShellChart.shift_comparison
+#print axioms KS.Tile.ShellChart.shift_comparison
+#check KS.Tile.ShellChart.argument_comparison
+#print axioms KS.Tile.ShellChart.argument_comparison
+#check KS.Tile.ShellChart.free_comparison
+#print axioms KS.Tile.ShellChart.free_comparison
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2788,6 +2802,13 @@ run_cmd do
       `KS.Tile.ShellChart.slope_comparison,
       `KS.Tile.ShellChart.classical_rate,
       `KS.Tile.ShellChart.classical_array_rate,
+      `KS.Tile.ShellChart.shifted_hessian,
+      `KS.Tile.ShellChart.average_comparison,
+      `KS.Tile.ShellChart.root_comparison,
+      `KS.Tile.ShellChart.forward_comparison,
+      `KS.Tile.ShellChart.shift_comparison,
+      `KS.Tile.ShellChart.argument_comparison,
+      `KS.Tile.ShellChart.free_comparison,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
