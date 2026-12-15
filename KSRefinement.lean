@@ -8,6 +8,8 @@ import KSRefinement.AliasWeight
 import KSRefinement.AlternatingCopy
 import KSRefinement.AnalyticHeat
 import KSRefinement.AnchorBlock
+import KSRefinement.AnchoredDerivative
+import KSRefinement.AnchoredSum
 import KSRefinement.ApproximateGram
 import KSRefinement.Assembly
 import KSRefinement.AssignedBounds
@@ -138,6 +140,7 @@ import KSRefinement.ContractRows
 import KSRefinement.Convergence
 import KSRefinement.CoordinateCost
 import KSRefinement.CoordinateCut
+import KSRefinement.CoordinateInterpolation
 import KSRefinement.CoordinateMirror
 import KSRefinement.CoordinateRows
 import KSRefinement.CopyIndex
@@ -672,6 +675,9 @@ import KSRefinement.TileMoment
 import KSRefinement.TileRoute
 import KSRefinement.TileSchedule
 import KSRefinement.Tilt
+import KSRefinement.TiltInterpolation
+import KSRefinement.TiltRoot
+import KSRefinement.TiltRootSum
 import KSRefinement.TiltRows
 import KSRefinement.TiltValues
 import KSRefinement.TiltedMoments

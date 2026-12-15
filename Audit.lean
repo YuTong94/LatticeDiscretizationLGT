@@ -1100,6 +1100,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.uniform_values
 #check KS.Tile.ShellChart.uniform_of_pairs
 #print axioms KS.Tile.ShellChart.uniform_of_pairs
+#check KS.Flat.coordinate_interpolate
+#print axioms KS.Flat.coordinate_interpolate
+#check KS.Flat.coordinate_swap
+#print axioms KS.Flat.coordinate_swap
+#check KS.Flat.Anchored.iterate
+#print axioms KS.Flat.Anchored.iterate
+#check KS.Flat.pair_of_roots
+#print axioms KS.Flat.pair_of_roots
+#check KS.Flat.TrimBounds.global_sum
+#print axioms KS.Flat.TrimBounds.global_sum
+#check KS.Tile.ShellChart.tilt_eq
+#print axioms KS.Tile.ShellChart.tilt_eq
+#check KS.Tile.ShellChart.uniform_of_roots
+#print axioms KS.Tile.ShellChart.uniform_of_roots
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1750,6 +1764,13 @@ run_cmd do
       `KS.Tile.SliceRadii.haar_bound,
       `KS.Tile.ShellChart.uniform_values,
       `KS.Tile.ShellChart.uniform_of_pairs,
+      `KS.Flat.coordinate_interpolate,
+      `KS.Flat.coordinate_swap,
+      `KS.Flat.Anchored.iterate,
+      `KS.Flat.pair_of_roots,
+      `KS.Flat.TrimBounds.global_sum,
+      `KS.Tile.ShellChart.tilt_eq,
+      `KS.Tile.ShellChart.uniform_of_roots,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
