@@ -261,6 +261,12 @@ For a non-Gaussian degree, [Schedule.solve](../KSRefinement/RatioSolution.lean) 
 
 [cubic_comparison](../KSRefinement/CubicComparison.lean) allows the normed space to vary with the period. [stationary_rate](../KSRefinement/StationaryRate.lean) combines this with the high derivative estimates already proved for the actual stationary assignment. It suffices to bound the change of the **values** of the coefficient on a common small ball in the background. The cost may grow subexponentially in the side of the torus. This comparison between different incoming ratios is distinct from comparing two periods at the same incoming ratio.
 
+### The two incoming classical energies
+
+[RatioEnergy](../KSRefinement/RatioEnergy.lean) assumes comparison of the incoming coefficients at exponent $p$. Factoring out $(s^{-p})^n$ leaves an array with bounded norm. Linearity of the density and the joint site estimate control all fixed derivatives of the resulting difference. On summing over sites, the auxiliary penalty cancels exactly.
+
+[center_comparison](../KSRefinement/RatioCenter.lean) estimates the distance between the actual stationary points on the same cubic torus and with the same background. The gradient of the first energy at the second center equals the difference of gradients there. The verified inverse Morse estimates convert it to a displacement bound at the original comparison exponent. The constants may grow subexponentially in the side length. The rooted stationary correction and the positive loop orders still require comparisons.
+
 ## Open work
 
 Construct the regular physical interaction and prove the normalized tensor identities. In particular, deriving the triangular recurrence in (15) still requires controlling how the stationary points vary with the lower entries and the background. Equality of the total energies before Taylor truncation does not give equality of individual rooted derivatives for different assignments.

@@ -672,7 +672,9 @@ import KSRefinement.RadialIntegral
 import KSRefinement.RadialPolynomial
 import KSRefinement.RadialSeries
 import KSRefinement.Rate
+import KSRefinement.RatioCenter
 import KSRefinement.RatioDensity
+import KSRefinement.RatioEnergy
 import KSRefinement.RatioOrbit
 import KSRefinement.RatioReserve
 import KSRefinement.RatioSolution
