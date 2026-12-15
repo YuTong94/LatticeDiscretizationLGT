@@ -541,6 +541,10 @@ The [global derivative bounds](../KSRefinement/DensityJet.lean) follow by compos
 
 [The parameter integral theorem](../KSRefinement/IntervalJet.lean) uses joint smoothness near the integration interval to differentiate under the integral. Compactness supplies local domination for each finite lattice. The quantitative bound uses only the derivatives in the lattice variable at the point under consideration. [Applied to the logarithm](../KSRefinement/LogJet.lean), it gives exponential entry bounds through order $n$ from the matrix estimates through order $n+1$ and the zero-order inverse rows along the entire pencil $1+t(H-1)$.
 
+### Locality of the logarithms
+
+For $P=1+t(H-1)$, [the derivative of the integrand](../KSRefinement/LogSensitivity.lean) is $P^{-1}(D H)P^{-1}$. [Left and right multiplication](../KSRefinement/MatrixSensitivity.lean) preserve a bound that decays from the location of the differentiated variable to the output row. The left multiplier uses weighted rows, and the right multiplier uses column sums. For a Jacobian the required bound follows by interchanging the two differentiations. [The hard-coordinate logarithm](../KSRefinement/CorrectionControl.lean) thus satisfies both the finite-order bound and the derivative decay estimate after substitution of the reconstructed links.
+
 **Local changes can have small interior effects even when the matrices do not agree exactly.** Suppose two matrices obey the same inverse estimate and have forward row bounds $C_1,C_2$ at rate $\eta$. Let $\epsilon$ bound the unweighted rows of the difference restricted to both indices inside the radius-$M$ ball about $x$. For $Q=V/(g/2)$, `Controlled.local_change_le` proves
 
 $$

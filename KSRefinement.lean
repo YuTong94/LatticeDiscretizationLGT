@@ -147,6 +147,7 @@ import KSRefinement.CoordinateMirror
 import KSRefinement.CoordinateRows
 import KSRefinement.CopyIndex
 import KSRefinement.CopyPeriod
+import KSRefinement.CorrectionControl
 import KSRefinement.CoverDecay
 import KSRefinement.CoverFilling
 import KSRefinement.CoverJacobian
@@ -389,12 +390,14 @@ import KSRefinement.LogLocal
 import KSRefinement.LogPencil
 import KSRefinement.LogRemainder
 import KSRefinement.LogRows
+import KSRefinement.LogSensitivity
 import KSRefinement.LoopDegree
 import KSRefinement.LoopProjection
 import KSRefinement.Main
 import KSRefinement.MassCalculus
 import KSRefinement.MatrixEntries
 import KSRefinement.MatrixJet
+import KSRefinement.MatrixSensitivity
 import KSRefinement.MeasureRatio
 import KSRefinement.Microscopic
 import KSRefinement.Minimum
@@ -466,6 +469,7 @@ import KSRefinement.PlaneCharacter
 import KSRefinement.PlaneGauge
 import KSRefinement.PlaneHolder
 import KSRefinement.PlaquetteCost
+import KSRefinement.PointControl
 import KSRefinement.PolarHessian
 import KSRefinement.PolarMatrix
 import KSRefinement.PolynomialCore
