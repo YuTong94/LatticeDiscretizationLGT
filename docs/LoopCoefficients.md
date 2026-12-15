@@ -35,6 +35,16 @@ The [coordinate estimates](../KSRefinement/SpatialJet.lean) attach a separate ex
 
 This truncates the **summed coordinates**. The dependence of the remaining derivatives on the exterior background and on periodic winding still needs a separate comparison.
 
+## Comparison between boxes
+
+[Tile.ShellChart.output_comparison](../KSRefinement/OutputComparison.lean) gives exponential control of all six output roots from the following data.
+
+* Match shell axes within $R$ and scalar roots within $2R$ by bijections preserving the distinguished site.
+* Compare the classical density and Gram diagonal at the center.
+* Compare the scalar summands of the tilt at common increments on the matched axes.
+
+The proof uses [interpolation](../KSRefinement/MatchedInterpolation.lean) to compare mixed derivatives, with an [exponential tail](../KSRefinement/RootComparison.lean) for unmatched roots. A [termwise estimate](../KSRefinement/PairComparison.lean) requires at most $2(d-m)$ shell derivatives of an input of power $m$ in the coefficient of power $d$. [Counting the retained coordinates](../KSRefinement/PairLocality.lean) costs only a fraction of the available exponential rate. The two tori need not have the same periods.
+
 ## Open work
 
 The exact sums specify the functions that need to be localized. The [manuscript](../manuscript/KS_spatial_refinement_revised.tex) also asks for invariance of each root, exponential comparison across periodic boxes, identification of the retained background derivatives with the trial tensors, and uniform Taylor remainders. These are separate estimates. [Tile.physical_local_step](../KSRefinement/RootFormula.lean) shows that providing the [Taylor segments](../KSRefinement/RootTaylor.lean) for these roots suffices for the localization hypothesis of the trace theorem.

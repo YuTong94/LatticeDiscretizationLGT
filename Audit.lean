@@ -1396,6 +1396,24 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.vertex_control
 #check KS.Tile.ShellChart.pair_tail
 #print axioms KS.Tile.ShellChart.pair_tail
+#check KS.Shell.PairWord.contribution_match
+#print axioms KS.Shell.PairWord.contribution_match
+#check KS.Shell.near_comparison
+#print axioms KS.Shell.near_comparison
+#check KS.Shell.source_comparison
+#print axioms KS.Shell.source_comparison
+#check KS.Shell.TensorMatch.vertex
+#print axioms KS.Shell.TensorMatch.vertex
+#check KS.Flat.ScalarMatch.all
+#print axioms KS.Flat.ScalarMatch.all
+#check KS.Flat.coordinate_root_compare
+#print axioms KS.Flat.coordinate_root_compare
+#check KS.Tile.ShellChart.matched_tensors
+#print axioms KS.Tile.ShellChart.matched_tensors
+#check KS.Tile.ShellChart.pair_comparison
+#print axioms KS.Tile.ShellChart.pair_comparison
+#check KS.Tile.ShellChart.output_comparison
+#print axioms KS.Tile.ShellChart.output_comparison
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2194,6 +2212,15 @@ run_cmd do
       `KS.Tile.ShellChart.pair_control,
       `KS.Tile.ShellChart.vertex_control,
       `KS.Tile.ShellChart.pair_tail,
+      `KS.Shell.PairWord.contribution_match,
+      `KS.Shell.near_comparison,
+      `KS.Shell.source_comparison,
+      `KS.Shell.TensorMatch.vertex,
+      `KS.Flat.ScalarMatch.all,
+      `KS.Flat.coordinate_root_compare,
+      `KS.Tile.ShellChart.matched_tensors,
+      `KS.Tile.ShellChart.pair_comparison,
+      `KS.Tile.ShellChart.output_comparison,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
