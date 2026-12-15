@@ -308,6 +308,12 @@ Under **ResponseLaw** the update keeps the previous matches and fills the new on
 
 [CubeGerm](../KSRefinement/CubeGerm.lean) proves that the selected solutions of the hard equation for two charts agree near zero. In joint logarithm and slice coordinates the weighted logarithms of the planted field are first order. If the unweighted classical tensors of two interactions agree below degree $n+1$, [ClassicalOrder](../KSRefinement/ClassicalOrder.lean) bounds their joint gradient difference by $O(\|p\|^n)$. At the second center its vertical component gives the gradient of the first energy. The Morse estimate in [CenterOrder](../KSRefinement/CenterOrder.lean) then bounds the difference of centers by $O(\|X\|^n)$ in the background logarithms $X$. In particular the displacement from the quadratic reference is second order. These local constants may depend on the cubic period.
 
+### Classical response on finite periodic cubes
+
+The two quadratic reference charts on either side of a change in weight have the same classical energy near zero. [StationaryGerm](../KSRefinement/StationaryGerm.lean) proves equality of their centers and slopes there. [StationaryOrder](../KSRefinement/StationaryOrder.lean) proves cancellation separately at each fine site. For degree $r$ at least three, the displacement between the actual two centers is of order $r-1$. The linear term left after subtracting the reference slope has a second-order coefficient. The quadratic Taylor remainder is of order $2(r-1)$. Both errors therefore vanish through degree $r$. At the principal degree the correction itself is third order.
+
+[LayerResponse](../KSRefinement/LayerResponse.lean) determines the direct response of a changed layer on the old minimizing field. [ClassicalRay](../KSRefinement/ClassicalRay.lean) and [TangentBlock](../KSRefinement/TangentBlock.lean) combine the two arguments. For every cubic period, `gaussian_test` computes the principal coefficient and `classical_test` computes the difference at every other classical degree. They equal the sum of the appropriate tangent densities on the Gaussian lift over the fine children of the root, including the scale factor. The normalized periodic tests converge to the stationary output by `cube_test_limit`.
+
 ## Open work
 
-Prove the two local identities and construct the physical microscopic seed. The stationary displacement estimate still needs to be combined with the individual site corrections and the identification of the tangent tensors on the cover.
+Prove the positive-loop response, identify the limits of the tangent block sums on the cover and construct the physical microscopic seed.

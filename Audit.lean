@@ -1888,6 +1888,16 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.center_difference
 #check KS.Tile.ShellChart.same_center
 #print axioms KS.Tile.ShellChart.same_center
+#check KS.Tile.ShellChart.corrected_difference
+#print axioms KS.Tile.ShellChart.corrected_difference
+#check KS.Tile.ShellChart.layer_limit
+#print axioms KS.Tile.ShellChart.layer_limit
+#check KS.Tile.ShellChart.gaussian_test
+#print axioms KS.Tile.ShellChart.gaussian_test
+#check KS.Tile.ShellChart.classical_test
+#print axioms KS.Tile.ShellChart.classical_test
+#check KS.Tile.ShellChart.cube_test_limit
+#print axioms KS.Tile.ShellChart.cube_test_limit
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2932,6 +2942,11 @@ run_cmd do
       `KS.Tile.ShellChart.site_gradient_difference,
       `KS.Tile.ShellChart.center_difference,
       `KS.Tile.ShellChart.same_center,
+      `KS.Tile.ShellChart.corrected_difference,
+      `KS.Tile.ShellChart.layer_limit,
+      `KS.Tile.ShellChart.gaussian_test,
+      `KS.Tile.ShellChart.classical_test,
+      `KS.Tile.ShellChart.cube_test_limit,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

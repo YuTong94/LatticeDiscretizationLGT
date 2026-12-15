@@ -114,6 +114,7 @@ import KSRefinement.ClassicalCoordinates
 import KSRefinement.ClassicalHessian
 import KSRefinement.ClassicalMorse
 import KSRefinement.ClassicalOrder
+import KSRefinement.ClassicalRay
 import KSRefinement.ClassicalSlope
 import KSRefinement.ClassicalTransfer
 import KSRefinement.ClassicalTrial
@@ -470,6 +471,7 @@ import KSRefinement.KernelCycle
 import KSRefinement.KernelOperator
 import KSRefinement.LargePenalty
 import KSRefinement.LatticeOperator
+import KSRefinement.LayerResponse
 import KSRefinement.LeadingDegree
 import KSRefinement.LevelChart
 import KSRefinement.LevelCoarea
@@ -906,6 +908,8 @@ import KSRefinement.SquareSmooth
 import KSRefinement.SquareTransfer
 import KSRefinement.Stability
 import KSRefinement.StationaryCover
+import KSRefinement.StationaryGerm
+import KSRefinement.StationaryOrder
 import KSRefinement.StationaryRate
 import KSRefinement.StationaryRotation
 import KSRefinement.StepCost
@@ -931,6 +935,7 @@ import KSRefinement.SylvesterJet
 import KSRefinement.SymmetricArray
 import KSRefinement.SystemAnalytic
 import KSRefinement.SystemSymmetry
+import KSRefinement.TangentBlock
 import KSRefinement.TangentDensity
 import KSRefinement.TangentMinimum
 import KSRefinement.TangentTree
