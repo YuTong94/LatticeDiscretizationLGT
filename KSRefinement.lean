@@ -778,6 +778,8 @@ import KSRefinement.UniformPerturbation
 import KSRefinement.UniformPulled
 import KSRefinement.UniformRoot
 import KSRefinement.UniformSpan
+import KSRefinement.UniformStep
+import KSRefinement.UniformTrace
 import KSRefinement.UniformVariation
 import KSRefinement.VanishingJet
 import KSRefinement.VertexPlane

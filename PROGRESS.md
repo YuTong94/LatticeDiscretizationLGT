@@ -1,6 +1,6 @@
 # Lean formalization progress on 15 December 2026
 
-**Lean now identifies the exact normalized trial fiber integral with a restricted Gaussian shell under explicit estimates on the minimizing field and five smooth functions. The spatial refinement claim (P) remains conditional.** See [the manuscript](manuscript/KS_spatial_refinement_revised.tex) and the [proof status](docs/Status.md).
+**Lean proves uniform derivative bounds for the five explicit shell coefficients from interaction regularity. The exact normalized trial fiber integral agrees with a restricted Gaussian shell under the symmetry and central plaquette margin hypotheses. The spatial refinement claim (P) remains conditional.** See [the manuscript](manuscript/KS_spatial_refinement_revised.tex) and the [proof status](docs/Status.md).
 
 ## Where the proof stands
 
@@ -44,16 +44,18 @@ For a regular interaction, [`KS.Flat.uniform_classical_minimum`](KSRefinement/Re
 
 The [trace logarithms](KSRefinement/MorseTrace.lean) have uniformly bounded diagonal contributions. The exact [change of density](KSRefinement/SliceIdentity.lean) retains the general tree average. For a color-invariant interaction, the classical term cancels and [the five residual coefficients](KSRefinement/GlobalTilt.lean) extend smoothly to all Gaussian coordinates, with exact agreement on the retained image. Lean supplies the common shell scales, support comparisons, both dimension bounds and the auxiliary probability.
 
-The criterion [`PhysicalParameters.concrete_trace`](KSRefinement/ConcreteTrace.lean) proves (P) under the following remaining hypotheses.
+The criterion [`PhysicalParameters.uniform_trace`](KSRefinement/UniformTrace.lean) proves (P) under the following remaining hypotheses.
 
 * A regular interaction with common color conjugation symmetry for its rooted coefficients.
 * Microscopic `SeedData` and the exceptional-set and Wilson-flow estimates in `Model.Success`.
-* [`Tile.StepEstimates`](KSRefinement/ConcreteStep.lean) for the prescribed steps. These require the fine plaquette margin at the minimum, volume-independent derivative row bounds for the five explicit coefficients and localization of the rescaled energy. See the [uniformity guide](docs/Uniformity.md) for the current bounds.
+* [`Tile.MarginAndLocalization`](KSRefinement/UniformStep.lean) for the prescribed steps. This requires the fine plaquette margin at the minimum and localization of the rescaled energy. See the [uniformity guide](docs/Uniformity.md) for the current bounds.
 
 ## Derivative estimates
 
-At `c791d8d` the [full value estimate](KSRefinement/TiltValues.lean) for the coefficients is uniform in the lattice dimensions and incoming depth at small curvature. At `bc3a9b5` the [interpolation theorem](KSRefinement/TiltInterpolation.lean) reduces the remaining derivative bound to first-derivative decay for individual roots and unweighted coordinate bounds through order eleven. The [Jacobian of the reconstructed free variables](KSRefinement/GlobalJacobian.lean) has uniform exponential rows and columns on the entire extended domain. Extending these estimates to each logarithm and inherited density is still necessary.
+At `c791d8d` the [full value estimate](KSRefinement/TiltValues.lean) for the coefficients is uniform in the lattice dimensions and incoming depth at small curvature. At `bc3a9b5` the [interpolation theorem](KSRefinement/TiltInterpolation.lean) reduces the remaining derivative bound to first-derivative decay for individual roots and unweighted coordinate bounds through order eleven. The [Jacobian of the reconstructed free variables](KSRefinement/GlobalJacobian.lean) has uniform exponential rows and columns on the entire extended domain.
+
+At `07f4ee7` [`Tile.uniform_shell`](KSRefinement/UniformPerturbation.lean) supplies the full derivative estimate. The proof controls each finite order of the Jacobians, Hessians, positive root, inverse coordinates and matrix logarithms. It uses column and row estimates to preserve spatial decay in each differentiated summand. A [common threshold](KSRefinement/UniformStep.lean) applies throughout the physical support for all grouping lengths up to the chosen maximum.
 
 ## Verification
 
-The project-wide audit including `concrete_trace` and `TrimBounds.link_decay` examined **13,967 safe declarations** in **773 modules**, including **9,716 theorem entries**. It found only `propext`, `Quot.sound` and `Classical.choice`. The [verification guide](docs/Verification.md) explains how to reproduce the checks and how to read conditional results.
+The project-wide audit including `uniform_shell` and `uniform_trace` examined **14,394 safe declarations** in **807 modules**, including **10,031 theorem entries**. It found only `propext`, `Quot.sound` and `Classical.choice`. The [verification guide](docs/Verification.md) explains how to reproduce the checks and how to read conditional results.
