@@ -39,7 +39,7 @@ This truncates the **summed coordinates**. The dependence of the remaining deriv
 
 [Tile.ShellChart.output_comparison](../KSRefinement/OutputComparison.lean) gives exponential control of all six output roots from the following data.
 
-* Match shell axes within $R$ and scalar roots within $2R$ by bijections preserving the distinguished site.
+* Match shell axes within $R$ and scalar roots within $2R$ by bijections preserving the distinguished site. [Tile.Box.alignment](../KSRefinement/BoxAlignment.lean) supplies these maps when all periods exceed $4R$. The [coordinate identities](../KSRefinement/BoxCoordinates.lean) include equality after trimming common increments.
 * Compare the classical density and Gram diagonal at the center.
 * Compare the scalar summands of the tilt at common increments on the matched axes.
 

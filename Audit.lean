@@ -1414,6 +1414,16 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.pair_comparison
 #check KS.Tile.ShellChart.output_comparison
 #print axioms KS.Tile.ShellChart.output_comparison
+#check KS.Tile.Box.copyFine_parts
+#print axioms KS.Tile.Box.copyFine_parts
+#check KS.Tile.Box.alignment_centered
+#print axioms KS.Tile.Box.alignment_centered
+#check KS.Tile.Box.alignment_rel
+#print axioms KS.Tile.Box.alignment_rel
+#check KS.Tile.Box.paired_trim
+#print axioms KS.Tile.Box.paired_trim
+#check KS.Tile.Box.paired_support
+#print axioms KS.Tile.Box.paired_support
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2221,6 +2231,11 @@ run_cmd do
       `KS.Tile.ShellChart.matched_tensors,
       `KS.Tile.ShellChart.pair_comparison,
       `KS.Tile.ShellChart.output_comparison,
+      `KS.Tile.Box.copyFine_parts,
+      `KS.Tile.Box.alignment_centered,
+      `KS.Tile.Box.alignment_rel,
+      `KS.Tile.Box.paired_trim,
+      `KS.Tile.Box.paired_support,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
