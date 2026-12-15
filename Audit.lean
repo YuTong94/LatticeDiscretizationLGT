@@ -2908,6 +2908,22 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.SpatialFlow.Local.Framed.derivative
 #check KS.SpatialFlow.Local.Framed.parabolic
 #print axioms KS.SpatialFlow.Local.Framed.parabolic
+#check KS.SpatialFlow.Forced.duhamel
+#print axioms KS.SpatialFlow.Forced.duhamel
+#check KS.SpatialFlow.Prepared.second_later
+#print axioms KS.SpatialFlow.Prepared.second_later
+#check KS.SpatialFlow.Prepared.second_early
+#print axioms KS.SpatialFlow.Prepared.second_early
+#check KS.SpatialFlow.Local.scale_threshold
+#print axioms KS.SpatialFlow.Local.scale_threshold
+#check KS.SpatialFlow.Local.Initial.forcing_bound
+#print axioms KS.SpatialFlow.Local.Initial.forcing_bound
+#check KS.SpatialFlow.Local.Initial.bootstrap
+#print axioms KS.SpatialFlow.Local.Initial.bootstrap
+#check KS.SpatialFlow.Local.Initial.evolve
+#print axioms KS.SpatialFlow.Local.Initial.evolve
+#check KS.SpatialFlow.Local.Early.remainder_estimate
+#print axioms KS.SpatialFlow.Local.Early.remainder_estimate
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -4462,6 +4478,14 @@ run_cmd do
       `KS.SpatialFlow.Local.Framed.inside,
       `KS.SpatialFlow.Local.Framed.derivative,
       `KS.SpatialFlow.Local.Framed.parabolic,
+      `KS.SpatialFlow.Forced.duhamel,
+      `KS.SpatialFlow.Prepared.second_later,
+      `KS.SpatialFlow.Prepared.second_early,
+      `KS.SpatialFlow.Local.scale_threshold,
+      `KS.SpatialFlow.Local.Initial.forcing_bound,
+      `KS.SpatialFlow.Local.Initial.bootstrap,
+      `KS.SpatialFlow.Local.Initial.evolve,
+      `KS.SpatialFlow.Local.Early.remainder_estimate,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

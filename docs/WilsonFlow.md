@@ -145,7 +145,7 @@ The finite family [Local.stencil](../KSRefinement/WilsonStencil.lean) represents
 * [WilsonPatchConstant](../KSRefinement/WilsonPatchConstant.lean) proves that the entire quadratic term vanishes on spatially constant arrays. The divergence vanishes identically, and the flux has zero derivative. The transported flux minus the original flux, divided by the square of the ray parameter, tends to zero. The second-order Taylor formula identifies the coefficient.
 * [WilsonTelescope](../KSRefinement/WilsonTelescope.lean) subtracts the central constant-array value and writes each resulting increment as at most two directed steps. The factor $h^{-1}$ left after the quadratic scaling supplies the difference denominator. [Local.stencil_scaled](../KSRefinement/WilsonStencil.lean) verifies the resulting identity.
 
-This supplies the stencil required by the [deterministic criterion](../KSRefinement/SpatialRefinementCriterion.lean). The time-dependent gauge, early comparison and late stability still need proofs.
+This supplies the stencil required by the [deterministic criterion](../KSRefinement/SpatialRefinementCriterion.lean). The gauge construction and the early single-grid estimates follow below.
 
 ## Uniform local estimates
 
@@ -168,4 +168,22 @@ The proof also bounds $N_h(f)-Q_h(g)$ for the early Picard argument and $\nabla_
 
 [WilsonMovingGauge](../KSRefinement/WilsonMovingGauge.lean) differentiates the vertex action on both ends of a physical Wilson link. [Local.framed_exists](../KSRefinement/WilsonGaugePath.lean) constructs a gauge starting at the identity with generator given by the divergence of $A-X$. Here $A$ is the physical log of the gauged path and $X$ is any continuous reference field. Each closed trace stays unchanged by the pointwise holonomy transformation.
 
-[Framed.inside](../KSRefinement/WilsonLogChart.lean) proves chart persistence from initial link smallness and a bound $h\|A\|\le \rho$ on the preceding interval. [Framed.derivative](../KSRefinement/WilsonGaugeRate.lean) identifies the exact relative equation there. For $X=0$, [Framed.parabolic](../KSRefinement/WilsonGaugeRate.lean) gives $\partial_t A=\Delta_h A+N_h(A)$. Deriving the required field bounds from the prepared initial data and propagating an error through positive times remain separate estimates.
+[Framed.inside](../KSRefinement/WilsonLogChart.lean) proves chart persistence from initial link smallness and a bound $h\|A\|\le \rho$ on the preceding interval. [Framed.derivative](../KSRefinement/WilsonGaugeRate.lean) identifies the exact relative equation there. For $X=0$, [Framed.parabolic](../KSRefinement/WilsonGaugeRate.lean) gives $\partial_t A=\Delta_h A+N_h(A)$. The following single-grid argument proves the field bounds from prepared initial data.
+
+## Starting from the heat tests
+
+[SpatialDuhamel](../KSRefinement/SpatialDuhamel.lean) verifies variation of constants on each closed time interval. [SpatialPicard](../KSRefinement/SpatialPicard.lean) obtains the size and first differences of the quadratic Picard term $Y$ together with the later smoothing estimate (H8). Below $h^2$ the proof uses the mesh-regularized test directly, yielding $h^{0.06}\|Y(t)\|\le 2K^2$.
+
+Choose $K$ above the fixed [local threshold](../KSRefinement/WilsonShortTime.lean), with the input satisfying the prepared bounds at $K$. Let $0<T\le 1$ with
+$$
+ K^{10} T^{1/5}\le1,\qquad K^{10} h^{1/5}\le1 .
+$$
+[Local.Initial.evolve](../KSRefinement/WilsonEarly.lean) gives a vertex gauge of the actual Wilson path on $[0,T]$ and a physical field $A$ which exponentiates to the gauged links. No bootstrap estimate is assumed. With $L=P_h(t)A^0$ and $Z=A-L-Y$, the verified conclusions for $0<t\le T$ include
+$$
+ \|A(t)\|\le K^2 t^{-0.265},\qquad
+ \|\nabla_h A(t)\|\le K^2 t^{-0.765},\qquad
+ \|Z(t)\|+\sqrt{t}\|D Z(t)\|\le K^9 t^{0.205}
+$$
+for every signed first difference $D$. The last estimate is (H6).
+
+[WilsonBootstrap](../KSRefinement/WilsonBootstrap.lean) rules out the first time that $t^{0.03}(\|A-L\|+\sqrt{t}\|D(A-L)\|)+h^{0.06}\|A-L\|$ reaches $K^4$. Up to that time the log chart stays valid and [WilsonPicardError](../KSRefinement/WilsonPicardError.lean) bounds the forcing of $Z$ by $K^8 t^{-0.795}$. The gain of $0.205$ gives strict improvement at the proposed crossing.
