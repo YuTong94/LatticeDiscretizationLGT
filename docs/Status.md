@@ -92,7 +92,7 @@ For a single root and loop order $\ell$, [`Trial.Segment`](../KSRefinement/RootT
 * [`Trial.Localized.action_error`](../KSRefinement/LocalAction.lean) applies Taylor's theorem, restores the tails, sums all six orders and counts all periodic vertices. For $t=GL/(N2^i)$ the total error is bounded by a constant times $(N2^i)^{-2}$.
 * [`Tile.SeedData.initial`](../KSRefinement/InitialAction.lean) combines the estimate with the two survival profiles of §2 and the [exact normalization](../KSRefinement/RegularDensity.lean) of the physical slab law. The scalar from the value at the flat field disappears in the measure comparison.
 
-The construction of the transport solutions and their survival profiles, and the localization, differentiation and identification of the physical Taylor coefficients, remain open.
+[Safe.transport](../KSRefinement/TrackPhysical.lean) constructs the short-path solution of the physical transport equations at every finite order. The [direct comparison](Microscopic.md) uses a residual test and a one-link estimate for the actual heat kernel. This route avoids the killed-kernel survival assumptions. The extension and uniform estimates required by the test, spatial localization and the identification of the microscopic Taylor coefficients remain open.
 
 ### The grouped integral and the physical trace
 

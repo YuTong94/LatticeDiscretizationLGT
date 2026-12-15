@@ -84,7 +84,7 @@ D\tau^2+(J+1)DGs
 $$
 when the one-link oscillations of $p$ and $u_j$ are bounded by $D$ and $D\tau^j$ respectively.
 
-[Fields.test](../KSRefinement/SlabTestSeries.lean) combines the results at $J=4$. It assumes `Fields.Bounds`, which includes regularity and initial values, the phase and transport equations on the chart, the derivative bounds and the one-link oscillations. It gives `SlabTest` with a specific positive candidate. The equations and estimates for an actual family of characteristics are still required.
+[Fields.test](../KSRefinement/SlabTestSeries.lean) combines the results at $J=4$. It assumes `Fields.Bounds`, which includes regularity and initial values, the phase and transport equations on the chart, the derivative bounds and the one-link oscillations. It gives `SlabTest` with a specific positive candidate. The equations for the actual short paths are proved below. Uniform estimates and the extension to the full fields are separate requirements.
 
 ## Periodic action and choice of aspect
 
@@ -107,7 +107,7 @@ The speed square and the inner product here are taken separately on each link. T
 
 [TrackIntegral](../KSRefinement/TrackIntegral.lean) and [TrackMotion](../KSRefinement/TrackMotion.lean) integrate the acceleration and subtract the mean of its primitive. Adding this result to the endpoint chord gives the next velocity. [TrackPair](../KSRefinement/TrackPair.lean) bounds the products and their differences in the supremum norm. [TrackSolve](../KSRefinement/TrackSolve.lean) proves that the map preserves the closed velocity ball of radius $1/32$ and contracts by $1/2$ for $|s|<1/128$, endpoint chord less than $1/128$, and initial norm less than $3/2$. This includes all spatial periods and physical endpoints with relative angular sup norm less than $1/384$. The solution is unique in this ball, with a geometric iteration error.
 
-[TrackRadial](../KSRefinement/TrackRadial.lean) proves the equation for the scalar defect $f=|q|^2-1$ on each link, namely $f''=-2|w|^2 f$. For unit endpoints it has zero boundary values. [TrackUnit](../KSRefinement/TrackUnit.lean) bounds $\|f\|_\infty$ by $4\|w\|_\infty^2\|f\|_\infty$, so the entire curve lies on SU(2). This solves the stated boundary equation. The variational identity with the physical action and the transport estimates require further proofs.
+[TrackRadial](../KSRefinement/TrackRadial.lean) proves the equation for the scalar defect $f=|q|^2-1$ on each link, namely $f''=-2|w|^2 f$. For unit endpoints it has zero boundary values. [TrackUnit](../KSRefinement/TrackUnit.lean) bounds $\|f\|_\infty$ by $4\|w\|_\infty^2\|f\|_\infty$, so the entire curve lies on SU(2). The variational and transport identities below use this solution.
 
 [TrackFree](../KSRefinement/TrackFree.lean) and [TrackReference](../KSRefinement/TrackReference.lean) identify the solution at zero magnetic coupling with the exact group exponential. [TrackShort](../KSRefinement/TrackShort.lean) bounds the velocity change by $256s^2$ and hence the position change at fraction $v$ of the path by $256s^2v$. The bounds hold on the same interval of times and angular inputs as the contraction theorem. [TrackRestrict](../KSRefinement/TrackRestrict.lean) verifies the change of velocity and of the position integral under restriction to $[0,u]$ and rescaling to $[0,1]$.
 
@@ -134,7 +134,7 @@ $$
 $$
 \partial_s E_s + \frac12\sum_{e,j}(D_{ej}E_s)^2=4\operatorname{energy}(W).
 $$
-Each component $sD_{ej}E_s$ has absolute value at most one. The action is evaluated on the unique small solution of the verified boundary problem. The identity does not use global minimality or a heat-kernel asymptotic assumption. The higher transport coefficients and their locality remain to be constructed.
+Each component $sD_{ej}E_s$ has absolute value at most one. The action is evaluated on the unique small solution of the verified boundary problem. The identity does not use global minimality or a heat-kernel asymptotic assumption. The next two sections construct the higher transport coefficients.
 
 ## Transport integrals
 
@@ -152,3 +152,21 @@ B_{j+1}H=\int_0^1 t^j h(t)\,dt,\qquad
 (\mathcal R+j+1)B_{j+1}H=H(p).
 $$
 The first integral vanishes on the diagonal. It needs one extra derivative of the source and has no division by zero. These are general transport identities. Applying them to the physical sources also requires identifying the spatial generator and controlling the sums over links.
+
+## Physical transport hierarchy
+
+[TrackGenerators](../KSRefinement/TrackGenerators.lean) differentiates ambient functions along the physical left rotations, including repeated derivatives. [TrackDirection](../KSRefinement/TrackDirection.lean) expands the terminal velocity in those directions. On unit endpoints this gives
+$$
+\mathcal R H=s\left(\partial_s H+
+\sum_{e,j} D_{ej}E_s\,D_{ej}H\right).
+$$
+
+[TrackDiagonal](../KSRefinement/TrackDiagonal.lean) proves that at zero duration the scaled momentum in left coordinates is precisely the angular coordinate of the endpoint. Its divergence on the diagonal equals three for each link. The source of the first coefficient at each link is minus half the divergence of that link's scaled momentum. Subtracting its diagonal value in the equation for $B_0$ gives the required dimension term.
+
+[TrackHierarchy](../KSRefinement/TrackHierarchy.lean) recursively constructs smooth link contributions. Let $w_j$ be their sum. For $w_{j+1}$ the source at link $e$ is
+$$
+\frac12\sum_a\left(D_{ea}^2 w_j+\sum_{k=0}^j D_{ea}w_k\,D_{ea}w_{j-k}\right).
+$$
+[TrackAmplitude](../KSRefinement/TrackAmplitude.lean) restores $u_j=s^jw_j$ and computes the time derivatives, spatial derivatives and pairings. The initial values $u_j(U,U,0)$ are zero. [Safe.transport](../KSRefinement/TrackPhysical.lean) proves the complete predicate `Slab.Transport` with the physical action and these coefficients at every finite order and every positive duration in the short domain.
+
+This result concerns derivatives inside the chart. It does not yet give the global regular extension needed for the cutoff test, bounds uniform in the period for the differentiated link sums, or the spatial Taylor arrays.

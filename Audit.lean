@@ -2132,6 +2132,26 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Microscopic.Path.Good.first_transport
 #check KS.Microscopic.Path.Good.next_transport
 #print axioms KS.Microscopic.Path.Good.next_transport
+#check KS.Microscopic.Path.Within.component_jet
+#print axioms KS.Microscopic.Path.Within.component_jet
+#check KS.Microscopic.Path.Good.transport
+#print axioms KS.Microscopic.Path.Good.transport
+#check KS.Microscopic.Path.diagonal_component
+#print axioms KS.Microscopic.Path.diagonal_component
+#check KS.Microscopic.Path.divergence_diag
+#print axioms KS.Microscopic.Path.divergence_diag
+#check KS.Microscopic.Path.layers_good
+#print axioms KS.Microscopic.Path.layers_good
+#check KS.Microscopic.Path.initial_ray
+#print axioms KS.Microscopic.Path.initial_ray
+#check KS.Microscopic.Path.higher_ray
+#print axioms KS.Microscopic.Path.higher_ray
+#check KS.Microscopic.Path.coeff_origin
+#print axioms KS.Microscopic.Path.coeff_origin
+#check KS.Microscopic.Path.Safe.coeff_time
+#print axioms KS.Microscopic.Path.Safe.coeff_time
+#check KS.Microscopic.Path.Safe.transport
+#print axioms KS.Microscopic.Path.Safe.transport
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3298,6 +3318,16 @@ run_cmd do
       `KS.Microscopic.Path.Good.next_bound,
       `KS.Microscopic.Path.Good.first_transport,
       `KS.Microscopic.Path.Good.next_transport,
+      `KS.Microscopic.Path.Within.component_jet,
+      `KS.Microscopic.Path.Good.transport,
+      `KS.Microscopic.Path.diagonal_component,
+      `KS.Microscopic.Path.divergence_diag,
+      `KS.Microscopic.Path.layers_good,
+      `KS.Microscopic.Path.initial_ray,
+      `KS.Microscopic.Path.higher_ray,
+      `KS.Microscopic.Path.coeff_origin,
+      `KS.Microscopic.Path.Safe.coeff_time,
+      `KS.Microscopic.Path.Safe.transport,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
