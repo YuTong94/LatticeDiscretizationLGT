@@ -222,3 +222,9 @@ In particular this proves (H10) when $T$ is an inverse power of $K$. The proof i
 * [WilsonGapResponse](../KSRefinement/WilsonGapResponse.lean) bounds the remaining nonlinear difference. [Flow.stability_bound](../KSRefinement/Flow.lean) and a first-crossing argument absorb its contribution with factor at most $1/4$.
 
 The subsequent comparison to the blocked reference and the propagation to all specified trace times are still required.
+
+## The relative equation at later times
+
+[WilsonGeometry](../KSRefinement/WilsonGeometry.lean) bounds the exponential and the differential of the cutoff log on fixed compact balls. [WilsonLinkChart](../KSRefinement/WilsonLinkChart.lean) converts ordinary link differences to physical log estimates and bounds the physical divergence of a field by six times its first-difference bound.
+
+Let $W$ be a reference satisfying the blocked equation with ambient error $b^2 C$, and write $X$ for its physical logs. [WilsonReference](../KSRefinement/WilsonReference.lean) passes the error through the differential of the log, giving at most $J b C$ with $J$ the fixed chart constant. While both paths lie in the chart, their log difference $v=A-X$ in the relative gauge satisfies a forced heat equation. [WilsonRelativeEstimate](../KSRefinement/WilsonRelativeEstimate.lean) shows that the extra term from the common reference divergence has norm at most $24J^2\|\nabla_b X\|\|v\|$. This leaves just the one first difference of $v$ already present in the nonlinear estimate.

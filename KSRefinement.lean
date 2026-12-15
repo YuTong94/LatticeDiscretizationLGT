@@ -1491,9 +1491,11 @@ import KSRefinement.WilsonGapResponse
 import KSRefinement.WilsonGapStability
 import KSRefinement.WilsonGaugePath
 import KSRefinement.WilsonGaugeRate
+import KSRefinement.WilsonGeometry
 import KSRefinement.WilsonInitialGap
 import KSRefinement.WilsonLinearization
 import KSRefinement.WilsonLinkBounds
+import KSRefinement.WilsonLinkChart
 import KSRefinement.WilsonLogChart
 import KSRefinement.WilsonLogLaw
 import KSRefinement.WilsonMaximum
@@ -1512,7 +1514,9 @@ import KSRefinement.WilsonPicardError
 import KSRefinement.WilsonPlaquette
 import KSRefinement.WilsonRectangleSplit
 import KSRefinement.WilsonRectangleSum
+import KSRefinement.WilsonReference
 import KSRefinement.WilsonRegularity
+import KSRefinement.WilsonRelativeEstimate
 import KSRefinement.WilsonRemainderComparison
 import KSRefinement.WilsonResidual
 import KSRefinement.WilsonRestart

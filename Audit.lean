@@ -2954,6 +2954,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.SpatialFlow.Local.Restart.H10
 #check KS.SpatialFlow.Local.compare_start
 #print axioms KS.SpatialFlow.Local.compare_start
+#check KS.SpatialFlow.Local.geometry_threshold
+#print axioms KS.SpatialFlow.Local.geometry_threshold
+#check KS.SpatialFlow.Local.Geometry.coord_slope
+#print axioms KS.SpatialFlow.Local.Geometry.coord_slope
+#check KS.SpatialFlow.Local.Geometry.gaugeRate_diff
+#print axioms KS.SpatialFlow.Local.Geometry.gaugeRate_diff
+#check KS.SpatialFlow.Local.Geometry.relative_bound
+#print axioms KS.SpatialFlow.Local.Geometry.relative_bound
+#check KS.SpatialFlow.Local.Geometry.reference_rate
+#print axioms KS.SpatialFlow.Local.Geometry.reference_rate
+#check KS.SpatialFlow.Local.Framed.gap_deriv
+#print axioms KS.SpatialFlow.Local.Framed.gap_deriv
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -4531,6 +4543,12 @@ run_cmd do
       `KS.SpatialFlow.Local.Restart.control,
       `KS.SpatialFlow.Local.Restart.H10,
       `KS.SpatialFlow.Local.compare_start,
+      `KS.SpatialFlow.Local.geometry_threshold,
+      `KS.SpatialFlow.Local.Geometry.coord_slope,
+      `KS.SpatialFlow.Local.Geometry.gaugeRate_diff,
+      `KS.SpatialFlow.Local.Geometry.relative_bound,
+      `KS.SpatialFlow.Local.Geometry.reference_rate,
+      `KS.SpatialFlow.Local.Framed.gap_deriv,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
