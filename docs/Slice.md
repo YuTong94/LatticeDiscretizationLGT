@@ -357,6 +357,21 @@ $$
 $$
 This uses the physical response with its factor of one half and includes the case of coincident input scales.
 
+### Summing the quadratic reconstruction
+
+Write $H_l(u)$ for the heat operator followed by $d$ signed lattice differences, $U=\sqrt{u+t^2}$, and $J_r$ for the sum over both input scales at a fixed generation scale $r$. Under the color symmetry of the physical trajectory, [RouteQuadraticRMS](../KSRefinement/RouteQuadraticRMS.lean) proves the following bounds at each site for $0\le u\le1$ and integers $m\ge 1$.
+$$
+\begin{aligned}
+ \|\partial_u^b H_l(u)J_r\|_{2m}
+ &\le C_{d,b}m U^{-d-2b}\min(1,\sqrt{r/U}),\\
+ \left\|\partial_u^b H_l(u)\sum_r J_r\right\|_{2m}
+ &\le C_{d,b}m U^{-d-2b}\big(1+\max(0,\log(1/U))\big).
+\end{aligned}
+$$
+The same constant works for all moments, routes, volumes and levels. Taking $m=1$ gives the root-mean-square estimates. These bounds use the unrestricted joint law. The probability of the event on which a sampled history follows the reconstruction enters separately.
+
+[HeatDerivativeKernel](../KSRefinement/HeatDerivativeKernel.lean) identifies the differentiated kernels. [RouteQuadraticScale](../KSRefinement/RouteQuadraticScale.lean) uses the spatial averaging gain for each ordered pair before summing over its inputs. [RouteQuadraticLog](../KSRefinement/RouteQuadraticLog.lean) also treats a partial band of scales below a spacing $a$, with $1+\max(0,\log(a/U))$ in place of the last factor. To recover a logarithm uniformly down to $u=0$, [RouteLogSeries](../KSRefinement/RouteLogSeries.lean) bounds the geometric sum by $1+1/(\eta\log 2)$ and takes $\eta=1/(2+2\max(0,\log(a/U)))$. Then $(a/U)^\eta\le e$.
+
 ## Controlling all sites and times
 
 [MaximalPlane](../KSRefinement/MaximalPlane.lean) and [MaximalTime](../KSRefinement/MaximalTime.lean) provide a direct alternative to the nets in §8. Write $k=2m>0$. If the $k$-th absolute moments at every site of $f,U D_0f,U D_1f,U^2D_0D_1f$ are at most $B$ for $0<U\le2$, the moment of the spatial maximum is at most

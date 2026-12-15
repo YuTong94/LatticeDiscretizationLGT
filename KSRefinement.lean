@@ -512,6 +512,7 @@ import KSRefinement.HeatContraction
 import KSRefinement.HeatControl
 import KSRefinement.HeatCoordinates
 import KSRefinement.HeatCorrection
+import KSRefinement.HeatDerivativeKernel
 import KSRefinement.HeatEvents
 import KSRefinement.HeatExchange
 import KSRefinement.HeatExponential
@@ -1031,6 +1032,7 @@ import KSRefinement.RouteJoint
 import KSRefinement.RouteKernels
 import KSRefinement.RouteLinearFamily
 import KSRefinement.RouteLocalization
+import KSRefinement.RouteLogSeries
 import KSRefinement.RouteMixedT4
 import KSRefinement.RouteNormalLaw
 import KSRefinement.RouteOverflow
@@ -1043,6 +1045,9 @@ import KSRefinement.RouteParent
 import KSRefinement.RoutePowers
 import KSRefinement.RouteQuadratic
 import KSRefinement.RouteQuadraticFamily
+import KSRefinement.RouteQuadraticLog
+import KSRefinement.RouteQuadraticRMS
+import KSRefinement.RouteQuadraticScale
 import KSRefinement.RouteReadout
 import KSRefinement.RouteResidual
 import KSRefinement.RouteRotation

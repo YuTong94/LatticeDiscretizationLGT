@@ -1637,6 +1637,19 @@ example {N : ℕ} [NeZero N] (p : KS.PhysicalParameters N) (γ : List KS.Wilson.
 #check KS.Tile.Route.pairHeat_centered
 #check KS.Tile.Route.Kernels.pairHeat_decay
 #check KS.Tile.Route.uniform_pair_rms
+#check KS.SpatialHeat.iterated_kernel
+#check KS.Tile.Route.series_estimate
+#check KS.Tile.Route.optimal_series
+#check KS.Tile.Route.pair_series_log
+#check KS.Tile.Route.pair_at_sharp
+#check KS.Tile.Route.atScale_apply
+#check KS.Tile.Route.atScale_moment
+#check KS.Tile.Route.pair_moment_log
+#check KS.Tile.Route.Kernels.scale_moment
+#check KS.Tile.Route.Kernels.quadratic_band_log
+#check KS.Tile.Route.Kernels.quadratic_log
+#check KS.Tile.Route.uniform_quadratic_moments
+#check KS.Tile.Route.uniform_quadratic_rms
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3307,6 +3320,19 @@ run_cmd do
       `KS.Tile.Route.pairHeat_centered,
       `KS.Tile.Route.Kernels.pairHeat_decay,
       `KS.Tile.Route.uniform_pair_rms,
+      `KS.SpatialHeat.iterated_kernel,
+      `KS.Tile.Route.series_estimate,
+      `KS.Tile.Route.optimal_series,
+      `KS.Tile.Route.pair_series_log,
+      `KS.Tile.Route.pair_at_sharp,
+      `KS.Tile.Route.atScale_apply,
+      `KS.Tile.Route.atScale_moment,
+      `KS.Tile.Route.pair_moment_log,
+      `KS.Tile.Route.Kernels.scale_moment,
+      `KS.Tile.Route.Kernels.quadratic_band_log,
+      `KS.Tile.Route.Kernels.quadratic_log,
+      `KS.Tile.Route.uniform_quadratic_moments,
+      `KS.Tile.Route.uniform_quadratic_rms,
       `KS.Model.trace_refinement,
       `KS.Model.response_trace_refinement,
       `KS.Model.trace_ratio,

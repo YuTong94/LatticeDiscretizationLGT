@@ -10,6 +10,10 @@
 
 There are no additional mathematical estimates assumed in these results. Section 11 is outside the main argument. The [theorem index](docs/TheoremIndex.md) retains earlier conditional formulations, including the separate response criterion. The supplied manuscript remains unchanged.
 
+[The quadratic reconstruction](docs/Slice.md#summing-the-quadratic-reconstruction) now has the single logarithm of §8 after heat averaging. The bound holds for all even moments and all fixed orders of spatial differences and time derivatives.
+
+The publication revision is in progress. It retains the archived manuscript, the physical trace, the full range of finer levels and the stated exponent. Work includes a separate typeset proof, a statement-by-statement correspondence, an audit of the model and independent checking of exported proof terms. No validation results for those additional checks are inferred from the Lean 4.19 build.
+
 ## How the last estimates fit together
 
 1. **Initial data and blocking.** [The short-slab calculation](docs/Microscopic.md#identifying-the-initial-tensors) identifies the physical Taylor data. The [trajectory](KSRefinement/PhysicalTrajectory.lean) has a matched interaction, all required grouped estimates and the uniform total variation comparison on an intermediate grid.
@@ -28,6 +32,7 @@ The proof does not construct a continuum Gibbs operator or give numerical consta
 
 | Revision | Verified result |
 | --- | --- |
+| `49508e2` | Exponential covariance decay and the smoothed root-mean-square estimate for each ordered quadratic pair. |
 | `9a0bb86` | Full pointwise heat kernel and (T4) estimates with arbitrary mixed derivatives. |
 | `7c29d31` | Full spatial covariance (T4) with unrestricted Gaussian pairing on the reconstructed shells. |
 | `4a11f91` | Exponential spatial heat rows and the covariance convolution in (T4). |
