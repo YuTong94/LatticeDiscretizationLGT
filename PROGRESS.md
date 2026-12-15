@@ -50,6 +50,8 @@ The criterion [`PhysicalParameters.uniform_trace`](KSRefinement/UniformTrace.lea
 * Microscopic `SeedData` and the exceptional-set and Wilson-flow estimates in `Model.Success`.
 * [`Tile.MarginAndLocalization`](KSRefinement/UniformStep.lean) for the prescribed steps. This requires the fine plaquette margin at the minimum and localization of the rescaled energy. See the [uniformity guide](docs/Uniformity.md) for the current bounds.
 
+The more specialized [`PhysicalParameters.grouped_trace`](KSRefinement/GroupedTrace.lean) chooses the microscopic threshold and proves the preliminary margins uniformly. The remaining margin requirement is now a [single full-group curvature gain](KSRefinement/PreliminaryMargin.lean). Localization is still required at every grouped step.
+
 ## Derivative estimates
 
 At `c791d8d` the [full value estimate](KSRefinement/TiltValues.lean) for the coefficients is uniform in the lattice dimensions and incoming depth at small curvature. At `bc3a9b5` the [interpolation theorem](KSRefinement/TiltInterpolation.lean) reduces the remaining derivative bound to first-derivative decay for individual roots and unweighted coordinate bounds through order eleven. The [Jacobian of the reconstructed free variables](KSRefinement/GlobalJacobian.lean) has uniform exponential rows and columns on the entire extended domain.
@@ -58,4 +60,4 @@ At `07f4ee7` [`Tile.uniform_shell`](KSRefinement/UniformPerturbation.lean) suppl
 
 ## Verification
 
-The project-wide audit including `uniform_shell` and `uniform_trace` examined **14,394 safe declarations** in **807 modules**, including **10,031 theorem entries**. It found only `propext`, `Quot.sound` and `Classical.choice`. The [verification guide](docs/Verification.md) explains how to reproduce the checks and how to read conditional results.
+The project-wide audit including `uniform_shell` and `grouped_trace` examined **14,423 safe declarations** in **810 modules**, including **10,054 theorem entries**. It found only `propext`, `Quot.sound` and `Classical.choice`. The [verification guide](docs/Verification.md) explains how to reproduce the checks and how to read conditional results.

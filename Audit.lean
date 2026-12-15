@@ -1208,6 +1208,12 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.physical_perturbation
 #check KS.PhysicalParameters.uniform_trace
 #print axioms KS.PhysicalParameters.uniform_trace
+#check KS.Tile.preliminary_margin
+#print axioms KS.Tile.preliminary_margin
+#check KS.Tile.repeated_margin
+#print axioms KS.Tile.repeated_margin
+#check KS.PhysicalParameters.grouped_trace
+#print axioms KS.PhysicalParameters.grouped_trace
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1912,6 +1918,9 @@ run_cmd do
       `KS.Tile.common_perturbation,
       `KS.Tile.physical_perturbation,
       `KS.PhysicalParameters.uniform_trace,
+      `KS.Tile.preliminary_margin,
+      `KS.Tile.repeated_margin,
+      `KS.PhysicalParameters.grouped_trace,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

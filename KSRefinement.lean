@@ -280,6 +280,7 @@ import KSRefinement.GridEnergy
 import KSRefinement.GroupCoordinates
 import KSRefinement.GroupEquations
 import KSRefinement.GroupedRemainder
+import KSRefinement.GroupedTrace
 import KSRefinement.HaarLinkChart
 import KSRefinement.HaarLogBound
 import KSRefinement.HaarSensitivity
@@ -476,6 +477,8 @@ import KSRefinement.PolynomialCore
 import KSRefinement.PolynomialEnergy
 import KSRefinement.PositiveRoot
 import KSRefinement.PositiveWeight
+import KSRefinement.PreliminaryMargin
+import KSRefinement.PreliminaryRadius
 import KSRefinement.ProductQuantile
 import KSRefinement.ProjectedMass
 import KSRefinement.Projection

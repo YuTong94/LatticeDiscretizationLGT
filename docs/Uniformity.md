@@ -465,6 +465,12 @@ $$
 
 [One shell constant and one threshold](../KSRefinement/SliceScales.lean) work for all grouping lengths through the prescribed maximum and for either input tolerance. The finite minimum is taken over lengths, independently of periods and depth. The [stationary point](../KSRefinement/ShellChart.lean) is chosen independently of the cutoff and agrees with the unique small minimum. The [grouped-step construction](../KSRefinement/ConcreteStep.lean) requires bounds on these specific functions. The [physical trace criterion](../KSRefinement/ConcreteTrace.lean) no longer requires a separate hypothesis identifying the mass with a Gaussian integral.
 
+### Preliminary and repeated plaquette margins
+
+The [exact ratio of chord scales](../KSRefinement/PreliminaryRadius.lean) is $\delta_j(c)/\delta_{j+k}(c)=(2^k)^{49/100}$. At the minimum the direct bound for the fine plaquette distance is $L_k\delta_j(c)$, where $L_k$ is `ShellChart.roughCost`. Choose one $M\ge1$ dominating $2 L_k(2^k)^{49/100}$ for the finitely many preliminary lengths, and set the microscopic cost threshold to $b=M^2c$. Then the [preliminary margin](../KSRefinement/PreliminaryMargin.lean) follows for every short group at sufficiently fine levels, uniformly over time periods and incoming depths.
+
+A repeated full group of length $k$ has the same cost threshold at both ends. The sufficient gain at small curvature $\delta$ is then a fine plaquette distance at most $\delta/(2(2^k)^{49/100})$. `ShellChart.CurvatureGain` records this open estimate. [The grouped trace theorem](../KSRefinement/GroupedTrace.lean) uses it only at the full length. It also needs the local Taylor estimates for all applicable steps, microscopic data at both thresholds, symmetry, interaction regularity and the successful-history estimates.
+
 ### Size and derivative rows of the global tilt
 
 The [right inverse](../KSRefinement/SliceCount.lean) gives $|J|\le |I|$ for target and source coordinate counts. The number of roots is at most $2^{3k}|I|$. The [Gram and correction logarithms](../KSRefinement/GramLog.lean) have uniformly bounded diagonal entries at sufficiently small curvature. Their traces control the [log coarea weight](../KSRefinement/CoareaLogBound.lean). The [Haar contribution](../KSRefinement/HaarLogBound.lean) is bounded on a common compact subchart. Combining these estimates with the Morse trace and inherited terms gives [a uniform bound](../KSRefinement/TiltValues.lean) $|v_j(w)|\le D|I|$ for each of the five extended coefficients, globally in $w$.
