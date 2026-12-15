@@ -207,3 +207,11 @@ For each of $p,w_0,\ldots,w_4$ considered as a function of both endpoints and du
 [TrackPerturb](../KSRefinement/TrackPerturb.lean) and [TrackDirectionDecay](../KSRefinement/TrackDirectionDecay.lean) apply scalar interpolation to pairs of affine variations in two possibly different dimensions. Both base data and directions can have small errors. [TrackLocalLeft](../KSRefinement/TrackLocalLeft.lean) specializes this to the left derivative at the marked site and to the divergence source.
 
 [TrackLocalIntegral](../KSRefinement/TrackLocalIntegral.lean) proves that both transport integrals preserve exponential locality, possibly at a smaller positive rate. In particular the contribution at each link to $w_0$ now has uniform bounds in every fixed derivative order and an exponential comparison across spatial periods. Controlling the derivatives of the summed coefficients also needs estimates for the responses to distant links.
+
+## Summing the normalized coefficients
+
+[TrackDistant](../KSRefinement/TrackDistant.lean) compares varying a distant link with keeping it fixed. Interpolation gives an exponentially decaying bound for the response, including every fixed number of further derivatives. [TrackSum](../KSRefinement/TrackSum.lean) sums the resulting majorant with the uniform torus estimate. This proves a uniform bound for a derivative at one marked link of an extensive sum.
+
+[TrackCompareSum](../KSRefinement/TrackCompareSum.lean) pairs nearby sites using the aligned balls and treats each outer sum separately. [TrackLocalSum](../KSRefinement/TrackLocalSum.lean) proves that the derivative of the sum is again local at its marked link. Applying this once to the gradient and a second time at the same link to the Laplacian closes the recurrence.
+
+[TrackLayerLocal](../KSRefinement/TrackLayerLocal.lean) proves exponential locality of the contributions to $w_j$ at every fixed order $j$. The normalized coefficients have uniform column bounds up to any prescribed finite order. These constants can depend on the order.

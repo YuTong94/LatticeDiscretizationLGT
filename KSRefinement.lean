@@ -1038,12 +1038,14 @@ import KSRefinement.TrackBoundary
 import KSRefinement.TrackBounds
 import KSRefinement.TrackClip
 import KSRefinement.TrackColumn
+import KSRefinement.TrackCompareSum
 import KSRefinement.TrackCorrection
 import KSRefinement.TrackCutTransport
 import KSRefinement.TrackDiagonal
 import KSRefinement.TrackDifferentiate
 import KSRefinement.TrackDirection
 import KSRefinement.TrackDirectionDecay
+import KSRefinement.TrackDistant
 import KSRefinement.TrackEnergy
 import KSRefinement.TrackFields
 import KSRefinement.TrackFlow
@@ -1056,10 +1058,12 @@ import KSRefinement.TrackHamilton
 import KSRefinement.TrackHierarchy
 import KSRefinement.TrackIntegral
 import KSRefinement.TrackInterior
+import KSRefinement.TrackLayerLocal
 import KSRefinement.TrackLocal
 import KSRefinement.TrackLocalAlgebra
 import KSRefinement.TrackLocalIntegral
 import KSRefinement.TrackLocalLeft
+import KSRefinement.TrackLocalSum
 import KSRefinement.TrackMagnetic
 import KSRefinement.TrackMotion
 import KSRefinement.TrackNeighborhood
@@ -1080,6 +1084,7 @@ import KSRefinement.TrackSmooth
 import KSRefinement.TrackSolve
 import KSRefinement.TrackSources
 import KSRefinement.TrackStationary
+import KSRefinement.TrackSum
 import KSRefinement.TrackSuperposition
 import KSRefinement.TrackTangent
 import KSRefinement.TrackTransport

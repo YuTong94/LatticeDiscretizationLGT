@@ -2212,6 +2212,26 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Microscopic.Path.Local.next
 #check KS.Microscopic.Path.first_local
 #print axioms KS.Microscopic.Path.first_local
+#check KS.Microscopic.Path.Local.far_jet
+#print axioms KS.Microscopic.Path.Local.far_jet
+#check KS.Microscopic.Path.growth_sum
+#print axioms KS.Microscopic.Path.growth_sum
+#check KS.Microscopic.Path.Local.columns
+#print axioms KS.Microscopic.Path.Local.columns
+#check KS.Microscopic.Path.compare_sites
+#print axioms KS.Microscopic.Path.compare_sites
+#check KS.Microscopic.Path.Local.sum_left
+#print axioms KS.Microscopic.Path.Local.sum_left
+#check KS.Microscopic.Path.source_local
+#print axioms KS.Microscopic.Path.source_local
+#check KS.Microscopic.Path.siteTotal_local
+#print axioms KS.Microscopic.Path.siteTotal_local
+#check KS.Microscopic.Path.layer_local
+#print axioms KS.Microscopic.Path.layer_local
+#check KS.Microscopic.Path.normalized_columns
+#print axioms KS.Microscopic.Path.normalized_columns
+#check KS.Microscopic.Path.normalized_finite
+#print axioms KS.Microscopic.Path.normalized_finite
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3418,6 +3438,16 @@ run_cmd do
       `KS.Microscopic.Path.Local.first,
       `KS.Microscopic.Path.Local.next,
       `KS.Microscopic.Path.first_local,
+      `KS.Microscopic.Path.Local.far_jet,
+      `KS.Microscopic.Path.growth_sum,
+      `KS.Microscopic.Path.Local.columns,
+      `KS.Microscopic.Path.compare_sites,
+      `KS.Microscopic.Path.Local.sum_left,
+      `KS.Microscopic.Path.source_local,
+      `KS.Microscopic.Path.siteTotal_local,
+      `KS.Microscopic.Path.layer_local,
+      `KS.Microscopic.Path.normalized_columns,
+      `KS.Microscopic.Path.normalized_finite,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
