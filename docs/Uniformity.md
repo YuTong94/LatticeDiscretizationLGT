@@ -138,6 +138,15 @@ The penalty has finite range. Suppose the flat bounds on $H_I$ and $R_I$ are $U$
 
 [The finite frame rotations](../KSRefinement/FrameRotation.lean) preserve squared mass. [The linearized constraint](../KSRefinement/SpinVariation.lean) intertwines the two rotations. For [the energy Hessian](../KSRefinement/RotatedTrial.lean), only the quadratic density must be gauge invariant. The higher terms have a cubic error at a pure gauge. [`Flat.pure_reference`](../KSRefinement/PureGaugeGap.lean) proves a uniform projected gap for every periodic gauge transform of the identity. A flat field with nontrivial holonomy may require a nonperiodic frame on the cover.
 
+### Localizing the classical gap
+
+[`Flat.large_penalty`](../KSRefinement/LargePenalty.lean) proves a positive gap for $A_B$ on **all** sufficiently large periods, uniformly in the incoming ratio and the repeating field with sufficiently small plaquettes. It does not impose a condition on holonomy.
+
+1. Choose the tent-window radius $M$ from the pure-gauge gap $e$ and the forward row bound, so the localization error is at most $e/4$.
+2. [Continuity of the constraint derivative on the cover](../KSRefinement/SlopeLocality.lean) and [finite range of its Gram term](../KSRefinement/PenaltyLocality.lean) combine with the [free-energy comparison](#local-changes-of-the-free-energy). The growth estimate converts entry errors to [window row errors](../KSRefinement/PatchRows.lean) of at most $e/4$. This determines a larger radius $R$ and a link tolerance $u$.
+3. Choose an integer $K>R$. If both side counts exceed $2(K+1)$, the [periodic frame](../KSRefinement/PatchFrame.lean) built from signed displacements agrees with the tree frame at both ends of every edge of the patch. A different frame is allowed at each center. Its pure gauge differs from $B$ by at most $2K\delta$ there. Choose $\delta$ so this is at most $u$.
+4. The quadratic partition gives a gap of $e/2$. No comparison of two inverse Gram matrices is required.
+
 ### Minimization on the Gaussian chart
 
 [`Flat.uniform_minimum`](../KSRefinement/UniformMinimum.lean) assumes $H_{\rm ref}(B)\ge bI$ for $b>0$. It chooses the radii, costs and decay rate before the periods, the field, the incoming ratio and $|t|\le1$. [The radius selection](../KSRefinement/MinimumScale.lean) ensures that $V a<b/4$ and $D_0\delta\le b/4$. Thus the gap is at least $b/2$ on the ball of radius $a$ and $b/4$ on the doubled ball. [The choice of exponential rate](../KSRefinement/EnergySpectrum.lean) uses the growth bound for the fine coordinates, with the same rate on every torus.

@@ -918,6 +918,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Flat.free_locality
 #check KS.Flat.free_entry_locality
 #print axioms KS.Flat.free_entry_locality
+#check KS.Flat.AtFlat.locality
+#print axioms KS.Flat.AtFlat.locality
+#check KS.Flat.base_locality
+#print axioms KS.Flat.base_locality
+#check KS.Flat.penalty_locality
+#print axioms KS.Flat.penalty_locality
+#check KS.Flat.patch_near
+#print axioms KS.Flat.patch_near
+#check KS.Flat.penalty_patch
+#print axioms KS.Flat.penalty_patch
+#check KS.Flat.large_penalty
+#print axioms KS.Flat.large_penalty
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1477,6 +1489,12 @@ run_cmd do
       `KS.Flat.local_root_decay,
       `KS.Flat.free_locality,
       `KS.Flat.free_entry_locality,
+      `KS.Flat.AtFlat.locality,
+      `KS.Flat.base_locality,
+      `KS.Flat.penalty_locality,
+      `KS.Flat.patch_near,
+      `KS.Flat.penalty_patch,
+      `KS.Flat.large_penalty,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

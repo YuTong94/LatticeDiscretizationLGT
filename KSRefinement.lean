@@ -314,6 +314,7 @@ import KSRefinement.KSReflection
 import KSRefinement.KernelComparison
 import KSRefinement.KernelCycle
 import KSRefinement.KernelOperator
+import KSRefinement.LargePenalty
 import KSRefinement.LatticeOperator
 import KSRefinement.LeadingDegree
 import KSRefinement.LevelChart
@@ -388,8 +389,11 @@ import KSRefinement.Parseval
 import KSRefinement.PartitionFloor
 import KSRefinement.Parts
 import KSRefinement.PatchCoordinates
+import KSRefinement.PatchFrame
+import KSRefinement.PatchRows
 import KSRefinement.PenalizedGap
 import KSRefinement.PenaltyControl
+import KSRefinement.PenaltyLocality
 import KSRefinement.PeriodicAssignment
 import KSRefinement.PeriodicCover
 import KSRefinement.PeriodicDomain
@@ -553,6 +557,7 @@ import KSRefinement.SlabVelocity
 import KSRefinement.SliceDensity
 import KSRefinement.SliceEntropy
 import KSRefinement.SliceGaussian
+import KSRefinement.SlopeLocality
 import KSRefinement.SmallPlaquetteGram
 import KSRefinement.SmoothConstraint
 import KSRefinement.SmoothDensity
