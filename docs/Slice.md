@@ -370,3 +370,24 @@ $$
 The displayed power of $b$ implies the manuscript's $9/100$ bound since $0<b\le1$. The Lean theorem gives $C_*$ explicitly as `Kernels.matchCap`.
 
 [RetainedScale](../KSRefinement/RetainedScale.lean) finds a retained mesh $b^{2/5}\le P\le 2^k b^{2/5}$ even when a group is shorter than usual. [RetainedSums](../KSRefinement/RetainedSums.lean) gives a crude estimate on the entire spacetime field there. Combined with the interpolation estimate, the retained error has mesh factor $b P^{-301/200}$. [RetainedDecay](../KSRefinement/RetainedDecay.lean) checks the powers in all four terms. [MatchEvent](../KSRefinement/MatchEvent.lean) uses the same normal draw on both grids and selects the moment parameter $m=300+\lceil S^{-1/200}\rceil$. No independence between the two comparison errors is assumed.
+
+## Reduction to the deterministic Wilson comparison
+
+[SpatialRefinementCriterion](../KSRefinement/SpatialRefinementCriterion.lean) proves `PhysicalParameters.refinement_of_spatial`. Given a countable physical Hilbert basis at every level, it suffices to exhibit a finite family of quadratic terms with uniformly bounded coefficient sum and prove [SpatialFlow.Comparison](../KSRefinement/SpatialComparison.lean) for that choice. This is a statement entirely on spatial tori, without shell or probability hypotheses. Its conclusion is the upper estimate in (H2) at $\delta=b^{1/10}$ for pairs satisfying the heat and mismatch bounds. The time-zero links of the actual observables are definitionally the exponentials of the mesh times these spatial fields, as checked by `Route.sample_links`.
+
+[SpatialStencil](../KSRefinement/SpatialStencil.lean) permits a finite sum of shifted scalar components multiplied by shifted signed first differences. The two colors in each product must be distinct. Denote the term index set by $I$ and suppose that for each output component the sum of absolute weights is at most $B$, uniformly in the grid. Offsets may depend on the grid. With the hypotheses on the terminal spacing and the two grids from (T2), [StencilPair](../KSRefinement/StencilPair.lean) proves `Tile.Route.pair_data_uniform` with failure probability at most
+$$
+ \big[121+2(60+31|I|)\big]\exp(-S^{-1/200}).
+$$
+The good event is independent of the choice of controlled reconstruction. With $M=\mathrm{dataCost}(D,C,B) S^{-12/5}\ge1$, both fields are [prepared](../KSRefinement/SpatialPrepared.lean). For each mesh $r$, $L_r(u)=P_r(u)A_r$, $s=u+r^2$, $t=v+r^2$ and $0\le u,v\le1$, the bounds include
+$$
+\begin{aligned}
+\|L_r(u)\|_\infty &\le 2M s^{-0.265},\\
+\|\nabla_r L_r(u)\|_\infty &\le 2M s^{-0.765},\\
+\|P_r(v)Q_r(L_r(u))\|_\infty
+ &\le M^2\big[s^{-1.03}\min(1,(s/t)^{0.2}) + s^{-0.82}\big].
+\end{aligned}
+$$
+These imply (H1) with $2M$ and give the quadratic hypothesis used in the [Picard estimates](../KSRefinement/Flow.lean). The mismatch is at most $M b^{149/1000}$ on this same event. [StencilCost](../KSRefinement/StencilCost.lean) gives the common size bound, and [StencilEvent](../KSRefinement/StencilEvent.lean) uses the distinct-color product theorem to control every term. No assumption of centering a nonlinear correction is necessary.
+
+The remaining task is to choose the terms for the Wilson vector field and prove the deterministic nonlinear comparison for the corresponding prepared data. The theorem for arbitrary stencils does not identify that vector field.

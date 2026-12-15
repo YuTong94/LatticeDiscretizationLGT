@@ -4,7 +4,7 @@
 
 This repository contains a research draft and a Lean 4 formalization for the $2+1$ dimensional $SU(2)$ Kogut–Susskind Hamiltonian. The problem is to control the change in thermal Wilson loop correlations as the spatial lattice spacing is halved at fixed physical volume, temperature, coupling, rectangular contours and positive flow times.
 
-**Lean proves the common-grid comparison of the physical blocked laws. The Wilson-loop convergence claim (P) remains conditional.** The proof constructs the microscopic Taylor coefficients and their multiscale evolution from the physical data. One analytic input remains for (P), the successful-history bound for the flowed observables.
+**Lean proves the common-grid comparison of the physical blocked laws. The Wilson-loop convergence claim (P) remains conditional.** The proof constructs the microscopic Taylor coefficients and their multiscale evolution from the physical data. The remaining input is a deterministic comparison for the Wilson flow on two spatial lattices.
 
 ## Main results
 
@@ -23,6 +23,8 @@ This repository contains a research draft and a Lean 4 formalization for the $2+
 | Verified for the physical trajectory | [`Trajectory.replay_draws`](KSRefinement/PhysicalDraws.lean) | Gives the conditional Gaussian comparison in every admissible small gauge under the replay marginal, for all steps simultaneously. |
 | Verified on coupled paths with the stated initial and draw bounds | [`Segment.t3`](KSRefinement/RouteResidual.lean) | The small-field induction gives the error in (T3) uniformly over the number of scales. |
 | Verified for controlled reconstructions | [`Route.physical_product_uniform`](KSRefinement/HeatPhysicalProduct.lean) and [`Route.match_uniform_power`](KSRefinement/MatchUniform.lean) | [Uniform heat estimates](docs/Slice.md#heat-estimates-for-the-controlled-physical-reconstruction) for a fixed pair of spatial readouts and [the two-grid comparison (T2)](docs/Slice.md#the-full-common-time-estimate-t2). |
+| Verified for every finite stencil of the prescribed form | [`Route.pair_data_uniform`](KSRefinement/StencilPair.lean) | Controls (H1) on both lattices and the mismatch (T2) on a single event, uniformly over controlled reconstructions. |
+| Conditional on [deterministic Wilson comparison](docs/Slice.md#reduction-to-the-deterministic-wilson-comparison) | [`PhysicalParameters.refinement_of_spatial`](KSRefinement/SpatialRefinementCriterion.lean) | Proves (P) given a uniformly bounded choice of stencils and the nonlinear estimate on the resulting spatial data. |
 | Conditional on the [spatial estimates and Wilson comparison](docs/Slice.md#wilson-comparison-on-explicit-fields) | [`Trajectory.refinement_of_fields`](KSRefinement/FieldComparison.lean) | The remaining estimate concerns explicit fields of independent normals with controlled residuals. |
 | Conditional on a normal event and deterministic tracking | [`Trajectory.refinement_of_normals`](KSRefinement/NormalHistories.lean) | Bounds the clipping and coordinate tails at arbitrary depth. The [slice and flow estimates](docs/Slice.md#passing-to-a-joint-normal-event) are still required. |
 | Conditional on successful histories | [`Trajectory.refinement`](KSRefinement/PhysicalTrajectory.lean) | Proves (P) given the exceptional-set and Wilson-flow estimates on the constructed replay law. |

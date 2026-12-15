@@ -2768,6 +2768,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.Route.match_all
 #check KS.Tile.Route.match_uniform_power
 #print axioms KS.Tile.Route.match_uniform_power
+#check KS.SpatialFlow.Prepared.value_mesh
+#print axioms KS.SpatialFlow.Prepared.value_mesh
+#check KS.SpatialFlow.Stencil.Bound.quadraticData
+#print axioms KS.SpatialFlow.Stencil.Bound.quadraticData
+#check KS.SpatialFlow.heatDerivative
+#print axioms KS.SpatialFlow.heatDerivative
+#check KS.Tile.Route.pair_data_uniform
+#print axioms KS.Tile.Route.pair_data_uniform
+#check KS.Tile.Route.sample_links
+#print axioms KS.Tile.Route.sample_links
+#check KS.PhysicalParameters.Trajectory.fields_of_spatial
+#print axioms KS.PhysicalParameters.Trajectory.fields_of_spatial
+#check KS.PhysicalParameters.refinement_of_spatial
+#print axioms KS.PhysicalParameters.refinement_of_spatial
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -4252,6 +4266,13 @@ run_cmd do
       `KS.Tile.Route.cut_of_level,
       `KS.Tile.Route.match_all,
       `KS.Tile.Route.match_uniform_power,
+      `KS.SpatialFlow.Prepared.value_mesh,
+      `KS.SpatialFlow.Stencil.Bound.quadraticData,
+      `KS.SpatialFlow.heatDerivative,
+      `KS.Tile.Route.pair_data_uniform,
+      `KS.Tile.Route.sample_links,
+      `KS.PhysicalParameters.Trajectory.fields_of_spatial,
+      `KS.PhysicalParameters.refinement_of_spatial,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
