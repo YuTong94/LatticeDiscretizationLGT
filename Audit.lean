@@ -2782,6 +2782,22 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.PhysicalParameters.Trajectory.fields_of_spatial
 #check KS.PhysicalParameters.refinement_of_spatial
 #print axioms KS.PhysicalParameters.refinement_of_spatial
+#check KS.WilsonHeat.gradient_eq
+#print axioms KS.WilsonHeat.gradient_eq
+#check KS.WilsonHeat.force_X
+#print axioms KS.WilsonHeat.force_X
+#check KS.WilsonHeat.force_Y
+#print axioms KS.WilsonHeat.force_Y
+#check KS.WilsonHeat.Motion.square
+#print axioms KS.WilsonHeat.Motion.square
+#check KS.WilsonHeat.rate_at_peak
+#print axioms KS.WilsonHeat.rate_at_peak
+#check KS.finite_maximum
+#print axioms KS.finite_maximum
+#check KS.WilsonHeat.Evolves.maximum
+#print axioms KS.WilsonHeat.Evolves.maximum
+#check KS.WilsonHeat.wilson_curvature
+#print axioms KS.WilsonHeat.wilson_curvature
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -4273,6 +4289,14 @@ run_cmd do
       `KS.Tile.Route.sample_links,
       `KS.PhysicalParameters.Trajectory.fields_of_spatial,
       `KS.PhysicalParameters.refinement_of_spatial,
+      `KS.WilsonHeat.gradient_eq,
+      `KS.WilsonHeat.force_X,
+      `KS.WilsonHeat.force_Y,
+      `KS.WilsonHeat.Motion.square,
+      `KS.WilsonHeat.rate_at_peak,
+      `KS.finite_maximum,
+      `KS.WilsonHeat.Evolves.maximum,
+      `KS.WilsonHeat.wilson_curvature,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

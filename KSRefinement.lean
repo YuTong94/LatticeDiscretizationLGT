@@ -378,6 +378,7 @@ import KSRefinement.FiberSplit
 import KSRefinement.FiberTrace
 import KSRefinement.FieldComparison
 import KSRefinement.FieldLift
+import KSRefinement.FiniteBarrier
 import KSRefinement.FiniteHeat
 import KSRefinement.FiniteMomentum
 import KSRefinement.FiniteRayleigh
@@ -1443,7 +1444,15 @@ import KSRefinement.WeightedTensor
 import KSRefinement.WeightedTests
 import KSRefinement.WeightedTransport
 import KSRefinement.Wilson
+import KSRefinement.WilsonCarry
+import KSRefinement.WilsonCell
+import KSRefinement.WilsonFlux
+import KSRefinement.WilsonForce
+import KSRefinement.WilsonMaximum
+import KSRefinement.WilsonMotion
 import KSRefinement.WilsonODE
+import KSRefinement.WilsonPeak
+import KSRefinement.WilsonPlaquette
 import KSRefinement.WilsonVariation
 import KSRefinement.WilsonWeight
 import KSRefinement.WindowEvents
