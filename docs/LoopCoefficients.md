@@ -175,6 +175,8 @@ With $n=13$, [background_bounds](../KSRefinement/BackgroundLimit.lean) supplies 
 
 For an equation $P(y,f(y))=0$ the proof [selects the local inverse](../KSRefinement/SelectedGraph.lean) of $(y,z)\mapsto(y,P(y,z))$ by uniqueness. It [holds the inverse of the partial derivative fixed](../KSRefinement/FrozenGraph.lean) at the evaluation point when bounding higher derivatives. The coefficient of the highest derivative in the remaining product vanishes at that point. The [product estimate](../KSRefinement/BoundedApplication.lean) therefore needs bounds only on lower derivatives of the unknown. For the minimum, [the partial gradient](../KSRefinement/ParameterGradient.lean) gives the equation and the verified Hessian supplies its derivative in the slice variable.
 
+[parameter_level_solution](../KSRefinement/ParameterLevel.lean) applies the same argument to a varying constraint chart. It uses the inverse row bound of two for the rectified constraint and local injectivity of the chart. A bound on the joint derivatives of the rectified equation remains an input. The result allows a solution selected on a different domain provided it solves the equation and stays inside this chart.
+
 ### Classical output on cubic tori
 
 [center_of_sites](../KSRefinement/CubeSites.lean) sums joint site bounds and adds the auxiliary normal energy. Each term is evaluated at the stationary point, with both arguments kept independent while differentiating. The number of fine sites is a cubic polynomial in the period for fixed grouping length.
