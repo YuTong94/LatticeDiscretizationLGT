@@ -2256,6 +2256,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Microscopic.Path.kernel_profile
 #check KS.Microscopic.Path.short_kernel
 #print axioms KS.Microscopic.Path.short_kernel
+#check KS.Microscopic.Path.Within.spin_run
+#print axioms KS.Microscopic.Path.Within.spin_run
+#check KS.Microscopic.Path.layer_invariant
+#print axioms KS.Microscopic.Path.layer_invariant
+#check KS.Microscopic.Path.density_local
+#print axioms KS.Microscopic.Path.density_local
+#check KS.Microscopic.Path.slab_balance
+#print axioms KS.Microscopic.Path.slab_balance
+#check KS.Microscopic.Path.slab_gauge
+#print axioms KS.Microscopic.Path.slab_gauge
+#check KS.Microscopic.Path.slab_decay
+#print axioms KS.Microscopic.Path.slab_decay
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3484,6 +3496,12 @@ run_cmd do
       `KS.PhysicalParameters.identified_trace,
       `KS.Microscopic.Path.kernel_profile,
       `KS.Microscopic.Path.short_kernel,
+      `KS.Microscopic.Path.Within.spin_run,
+      `KS.Microscopic.Path.layer_invariant,
+      `KS.Microscopic.Path.density_local,
+      `KS.Microscopic.Path.slab_balance,
+      `KS.Microscopic.Path.slab_gauge,
+      `KS.Microscopic.Path.slab_decay,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
