@@ -2652,6 +2652,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.Route.split_field
 #check KS.Tile.Route.Controlled.residual_le
 #print axioms KS.Tile.Route.Controlled.residual_le
+#check KS.Tile.Route.pair_series
+#print axioms KS.Tile.Route.pair_series
+#check KS.Tile.Route.bracket_series
+#print axioms KS.Tile.Route.bracket_series
+#check KS.Reconstruction.Averaging.Profile.smooth
+#print axioms KS.Reconstruction.Averaging.Profile.smooth
+#check KS.Tile.Route.linear_bound
+#print axioms KS.Tile.Route.linear_bound
+#check KS.Tile.Route.linear_cut_bound
+#print axioms KS.Tile.Route.linear_cut_bound
+#check KS.Tile.Route.pair_band_bound
+#print axioms KS.Tile.Route.pair_band_bound
+#check KS.Tile.Route.product_bound
+#print axioms KS.Tile.Route.product_bound
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -4078,6 +4092,13 @@ run_cmd do
       `KS.Tile.Route.pair_color,
       `KS.Tile.Route.split_field,
       `KS.Tile.Route.Controlled.residual_le,
+      `KS.Tile.Route.pair_series,
+      `KS.Tile.Route.bracket_series,
+      `KS.Reconstruction.Averaging.Profile.smooth,
+      `KS.Tile.Route.linear_bound,
+      `KS.Tile.Route.linear_cut_bound,
+      `KS.Tile.Route.pair_band_bound,
+      `KS.Tile.Route.product_bound,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

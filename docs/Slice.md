@@ -264,3 +264,13 @@ The proof uses the coefficient matrices directly. [SpatialParent](../KSRefinemen
 [RouteInputFamily](../KSRefinement/RouteInputFamily.lean) includes both the inherited field and the scaled fresh normal. [RouteQuadraticFamily](../KSRefinement/RouteQuadraticFamily.lean) proves an absolute row bound $C r/\sqrt{pq}$ for the quadratic source at spacing $r$ with ordered inputs $p,q$, propagated to any finer level. Its spatial area can again be taken at most $(2^k p)^2$. These are uniform coefficient bounds for all actual microscopic depths.
 
 [RouteBand](../KSRefinement/RouteBand.lean) and [RouteSplit](../KSRefinement/RouteSplit.lean) split the field at any retained mesh $P$. The coarse term is the exact interpolated connection at $P$. The finer terms comprise linear draws below $P$, quadratic sources below $P$ with inputs on either side of the cut, and the propagated errors. [RouteGeometricTail](../KSRefinement/RouteGeometricTail.lean) bounds the sum of the errors in supremum norm by $C S^{-12/5}P^{47/100}$. The constant includes a geometric series and is independent of route length.
+
+## Summation after spatial averaging
+
+[AveragingProfile](../KSRefinement/AveragingProfile.lean) treats a matrix at scale $U$ whose absolute row and column sums are at most $H$ and whose maximum entry is at most $H(t/U)^2$. For an input shell of spacing $p$ and row sum $C$, the averaged row has Euclidean norm at most $HC\min(1,p/U)$. The same bounds can be used again after taking the ordered tensor product of two such rows, including shifts and different component choices.
+
+[AveragingPairSum](../KSRefinement/AveragingPairSum.lean) and [AveragingBracketSum](../KSRefinement/AveragingBracketSum.lean) sum the gains at every spacing. For a band cut at $P$, [SmoothedBands](../KSRefinement/SmoothedBands.lean) gives the linear estimate $C H\sqrt P/U$, and $CH/\sqrt U$ on the full field. The quadratic coefficient norm is at most $C_\eta H (P/U)^\eta$ for any $0<\eta\le1/2$. [SmoothedProduct](../KSRefinement/SmoothedProduct.lean) bounds the norm for the additionally averaged product of two linear fields by
+$$
+ C B H G U^{-1}\min(1,(U/V)^{2/5}).
+$$
+Here $H,G$ are the two inner kernel bounds and $B$ is the outer bound at scale $V$. An inner first difference will use $G$ proportional to $U^{-1}$. These are coefficient estimates conditional on the stated matrix bounds. No independence between the two fields was used.

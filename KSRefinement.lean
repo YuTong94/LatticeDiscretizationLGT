@@ -48,7 +48,11 @@ import KSRefinement.AtBound
 import KSRefinement.AverageJet
 import KSRefinement.AverageRemainder
 import KSRefinement.AverageTransfer
+import KSRefinement.AveragingBracketSum
+import KSRefinement.AveragingGain
+import KSRefinement.AveragingPairSum
 import KSRefinement.AveragingProduct
+import KSRefinement.AveragingProfile
 import KSRefinement.AveragingRows
 import KSRefinement.AxialCalculus
 import KSRefinement.AxialControl
@@ -165,6 +169,7 @@ import KSRefinement.ClusterWeight
 import KSRefinement.CoareaLogBound
 import KSRefinement.Coarse
 import KSRefinement.CoarseCurl
+import KSRefinement.CoefficientBound
 import KSRefinement.CoefficientSeries
 import KSRefinement.Coercivity
 import KSRefinement.CollarBump
@@ -936,6 +941,7 @@ import KSRefinement.RouteParent
 import KSRefinement.RoutePowers
 import KSRefinement.RouteQuadratic
 import KSRefinement.RouteQuadraticFamily
+import KSRefinement.RouteReadout
 import KSRefinement.RouteResidual
 import KSRefinement.RouteRotation
 import KSRefinement.RouteSegment
@@ -1082,6 +1088,9 @@ import KSRefinement.SmoothDensity
 import KSRefinement.SmoothPathBounds
 import KSRefinement.SmoothPolynomial
 import KSRefinement.SmoothWords
+import KSRefinement.SmoothedBands
+import KSRefinement.SmoothedParts
+import KSRefinement.SmoothedProduct
 import KSRefinement.SolutionJet
 import KSRefinement.SourceAssembly
 import KSRefinement.SourceDiagram
@@ -1094,6 +1103,7 @@ import KSRefinement.SpatialLinear
 import KSRefinement.SpatialMode
 import KSRefinement.SpatialNoise
 import KSRefinement.SpatialParent
+import KSRefinement.SpatialProfile
 import KSRefinement.SpatialPropagation
 import KSRefinement.SpatialQuadratic
 import KSRefinement.SpatialRefinement
