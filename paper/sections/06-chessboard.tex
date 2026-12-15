@@ -13,7 +13,7 @@ Thus \(2\le n_j/n_{j+1}\le s\). The counts in each direction are divisible by \(
  G_j=\bigcap_{0\le i\le j}\left\{\max_p q((V_i)_p)<d_i\right\},
  \qquad G_{-1}=\Omega .
 \]
-For the chord cutoff take \(d_i=\alpha n_i^{-1+\xi}\), increasing \(\alpha>0\) by a fixed factor at the input of a shorter preliminary step only. The distance cutoff also gives \(d_i\asymp n_i^{-1+\xi}\) by the sine formula in \secref{coercivity-on-the-entire-regular-set}. In both cases the thresholds are those used in the regular comparison.
+Take \(d_i=\alpha n_i^{-1+\xi}\) with \(\alpha>0\) fixed. Only at the input of a shorter preliminary step do we replace \(\alpha\) by the larger fixed coefficient of the regular comparison. Thus equality with the threshold counts as failure.
 
 \begin{proposition}[Uniform removal of the restrictions]\label{prop:removal}
 There are constants \(q_*>0\) and \(n_*\) independent of the number of levels and both endpoint meshes such that, for \(n_{j_*}\ge n_*\),
@@ -32,9 +32,18 @@ Reflect in a coordinate vertex plane and its opposite. Denote the reflection by 
 \end{equation}
 Indeed, in the time direction the two half products of slab kernels agree upon reflection, by symmetry and simultaneous gauge invariance. Integrating the interiors, with the two boundary slices fixed, gives the squared modulus of one half integral times a positive measure on the boundary.
 
-For a spatial reflection, subdivide each time step into equal intervals and use symmetric splitting of the electric and magnetic semigroups. Insert gauge variables at every substep. Each factor is a positive function of one plaquette, either a magnetic weight or a central electric heat kernel invariant under inversion. Every plaquette lies in one closed half. Split any factors in the boundary planes into equal square roots. Conditional integration of the interiors gives the same squared modulus as before.
+\paragraph{Splitting a slab for spatial reflection.}\label{sec:split-reflection}
+Let \(P_u\) and \(S_u\) denote the free and interacting semigroups at this fixed spacing and write \(V\) for the potential. Put \(D_u=e^{-uV}P_u\). For a slab of time \(t>0\) use the kernel of \(D_{t/(2m)}^m\) composed with its transpose. Every magnetic plaquette belongs to one closed half, as does each free single-link kernel. Inversion of a normal link preserves the latter kernel when both endpoints are inverted. Split weights in the boundary planes into equal square roots. Integration over an intermediate configuration preserves the reflected product representation. Indeed, keep its boundary links as common integration variables and integrate the two interiors separately. This applies successively at each step, also to the transposed half. Substitution of the gauged final slice respects the same reflection. Hence the approximating weights give nonnegative Gram matrices for any finite family of half-space events.
 
-Retain the original time slices and multiply the temporal links along each retained interval. This projection commutes with reflection. Changing gauge on the intermediate slices and using Haar invariance leaves the split kernel evaluated at the composite gauge transform of the final slice. At fixed mesh the split kernel tends in \(L^1\) to the exact kernel. For example, under the free bridges the trapezoidal sums converge on continuous paths and the magnetic weights are at most one. Products over the finitely many retained intervals are dominated by the product of free kernels at positive time. The normalizers converge to a positive number, so \eqref{eq:reflection} follows even for discontinuous tests.
+Here is the limit argument, which will also be useful for the initial moment. On a finite sum \(f\) of free eigenfunctions, differentiate
+\[
+   e^{(v-u)V(X)}\big(S_v P_{u-v}f\big)(X),\qquad 0\le v\le u .
+\]
+The free generators cancel. The absolute derivative is at most
+\(\|f\|_\infty(S_v|V(X)-V(\cdot)|)(X)\).
+The rows \(|V(X)-V(\cdot)|\) form a compact set of continuous functions and vanish at their respective starting points. Strong continuity and contraction give a bound \(o(1)\|f\|_\infty\), uniform in \(X\) and \(v\le u\) as \(u\downarrow0\). Density gives \(\|S_u-D_u\|_{\infty\to\infty}=o(u)\). Telescoping now gives convergence of the half-slab operators in this norm.
+
+To pass to kernels, write the composition as the integral of two half-slab rows. Replace one row at a time by its limit. In each difference the other row is an admissible continuous test, bounded uniformly in \(m\) by the supremum of the free half-slab kernel or of the exact half-slab kernel. This gives uniform convergence to the exact kernel. Divide every approximating weight by the same positive \(Z_h\) in \eqref{eq:slab-law}. The entries of each Gram matrix converge by domination by the product of free kernels. Positivity passes to the limit, first for linear combinations of indicators and then by bounded approximation for all bounded measurable \(f\). This proves \eqref{eq:reflection}.
 
 \paragraph{Even numbers of tiles.}
 Tile the torus by closed rectangular boxes with integer sides and even counts in all three directions. Copy functions of the links of a reference tile to tile \(D\) by alternating reflections in each coordinate, writing \(\theta_D f\) for the copy. If \(R\) is the number of tiles and \(f_D\) are nonnegative bounded measurable functions on the reference tile, then
@@ -119,19 +128,18 @@ By induction \(M_{j-K}\le \tfrac12 e^{-16x_j}\), since \(x_{j-K}\ge16x_j\) when 
 
 The covering by eight tilings gives
 \begin{equation}\tag{R4}\label{eq:R4}
- \Prob(G_j^c)\le M_j\le\tfrac12e^{-q_*n_j^\xi}
-       \le C n_j^3 e^{-q_*n_j^\xi}.
+ \Prob(G_j^c)\le M_j\le\tfrac12e^{-q_*n_j^\xi} .
 \end{equation}
 This proves Proposition~\ref{prop:removal} subject only to the initial estimate.
 
 \subsection{The microscopic estimate for the KS measure}\label{microscopic-estimate-for-the-ks-measure}
 
-We prove
+There is a constant \(\lambda>0\), independent of the mesh, such that
 \begin{equation}\label{eq:initial-moment}
  \E e^{\lambda n_0 W(V_0)}
  \le \exp\!\big(C\mathcal N_0\log(2+n_0)\big)
 \end{equation}
-for fixed \(\lambda>0\), without any plaquette restriction. The two ingredients are a pointwise estimate on one slab and a lower bound for the full partition function. In particular we do not need a lower bound on a conditional normalizer.
+without any plaquette restriction. The two ingredients are a pointwise estimate on one slab and a lower bound for the full partition function. In particular we do not need a lower bound on a conditional normalizer.
 
 Write \(E=2n_0^2\) for the number of spatial links, \(t=ch\), \(W_s\) for the spatial plaquette sum on a slice, and
 \[
@@ -142,21 +150,32 @@ By the chord triangle inequality and two incidences per link,
  D(X,Y)\le 2D(X,Z)+2D(Y,Z),\qquad
  W_s(X)\le2W_s(Z)+16D(X,Z).
 \]
-For the second bound compare the products around each plaquette, square, and use Cauchy--Schwarz on the four displacements. The temporal plaquettes between adjacent slices contribute exactly \(D(U_m,v_m\cdot U_{m+1})\), including at the time seam.
+For the second bound, compare the products around each plaquette, square, and use Cauchy--Schwarz on the four displacements. The temporal plaquettes between adjacent slices contribute exactly \(D(U_m,v_m\cdot U_{m+1})\), including at the time seam.
 
 \paragraph{A one-link estimate.}\label{sec:radial-moment}
-Let \(P_u\) denote the free semigroup, with generator \(\mathcal L=-GC_e/2\) on one link. Put \(y=\frac12\Tr X\), \(q=1-y\). On radial functions \(\mathcal L=(G/8)((1-y^2)\partial_y^2-3y\partial_y)\). For \(k\ge1\),
+On one link the free semigroup \(P_u\) has generator \(\mathcal L=-GC_e/2\). Put \(y=\frac12\Tr X\), \(q=1-y\). On polynomials in \(y\), \(\mathcal L=(G/8)((1-y^2)\partial_y^2-3y\partial_y)\). For integers \(k\ge1\),
 \[
  \mathcal L q^k
    =\frac{Gk}{8}q^{k-1}\big[3y+(k-1)(1+y)\big]
    \le Gk^2 q^{k-1}.
 \]
-Starting at the identity and integrating the generator identity gives \(P_u q^k(I)\le k!(Gu)^k\) by induction. Independence and translation now give, for the product process,
+Starting at the identity and integrating the generator identity gives \(P_u q^k(I)\le k!(Gu)^k\) by induction. Product factorization and translation now give
 \[
- \E_X^{\,0} e^{b D(X,X_u)}\le 2^E
+ \big(P_u e^{b D(X,\cdot)}\big)(X)\le 2^E
        \quad\text{if}\quad b\ge0,\quad bGu\le1/2 .
 \]
-The free kernel at \(t/2\) is bounded by \((Ch^{-3/2})^E\), by summing \(n^2 e^{-(n^2-1)Gt/16}\) per link in \eqref{eq:free-kernel}.
+
+\paragraph{The size of a free row.}\label{sec:free-row}
+We need only a logarithmic cost per link. Put \(J=E\log(2+n_0)\). Then
+\[
+ \sup_{X,Y} P_{t/2}(X,Y)\le \exp(CJ).
+\]
+Indeed the free operator is a product over links. For a single link integrate out the second link of the free system with one spatial site. By the fixed-lattice estimates of \secref{exact-spacetime-representation} this two-link system has an integer \(d\) such that \(\sum_j(1+\lambda_j)^{-d}<\infty\) and \(\|\psi_j\|_\infty\le C(1+\lambda_j)^d\). The inequality
+\[
+ e^{-u\lambda}(1+\lambda)^{2d}
+       \le e^u (3d)!\,u^{-3d}(1+\lambda)^{-d}
+\]
+bounds its kernel at \(u=t/2=cL/(2n_0)\) by \(C n_0^{3d}\). The other link is integrated with probability measure, so this bound holds for the marginal. Taking the product proves the claim with a constant independent of the number of links.
 
 \paragraph{Suppression at the endpoints.}\label{sec:slab-suppression}
 Choose \(\rho=h^{-1}\min\{c/(2G),1/(32Gc)\}\). Split the free kernel at \(t/2\). In the integral over \(Z\), use
@@ -167,27 +186,23 @@ Choose \(\rho=h^{-1}\min\{c/(2G),1/(32Gc)\}\). Split the free kernel at \(t/2\).
 In each term integrate the weighted half kernel by the one-link estimate and bound the other half by its supremum. Since the potential is nonnegative, this gives
 \[
  K_h(t;X,Y)\le P_t(X,Y)
- \le (Ch^{-3/2})^E e^{-2\rho D(X,Y)} .
+ \le \exp(CJ) e^{-2\rho D(X,Y)} .
 \]
-In particular this is a Gaussian upper bound in the sum of the squared link distances.
 
-For spatial suppression split the interacting kernel at \(t/2\) and bound its second half by the same free supremum. Put \(V=4W_s/(Gh^2)\). By convexity of the exponential, the total mass of the first half satisfies
+For spatial suppression split the interacting kernel at \(t/2\) and bound its second half by the same free supremum. Set \(V=4W_s/(Gh^2)\) and \(u=t/2\). By convexity of the exponential applied to the \(m\) magnetic factors along the successive free steps,
 \[
-\begin{aligned}
- (e^{-tH_h/2}1)(X)
- &=\E_X^{\,0}\exp\!\left[-\int_0^{t/2} V(X_u)\dd u\right]\\
- &\le\frac2t\int_0^{t/2}\E_X^{\,0}e^{-t V(X_u)/2}\dd u
- \le 2^E e^{-2\rho W_s(X)} .
-\end{aligned}
+ (D_{u/m}^m 1)(X)
+ \le \frac1m\sum_{i=0}^{m-1}\big(P_{iu/m}e^{-uV}\big)(X)
+ \le 2^E e^{-2\rho W_s(X)}.
 \]
-Indeed \(4\rho\le (t/2)4/(Gh^2)\), and the comparison of spatial costs leaves a factor \(e^{32\rho D(X,X_u)}\) with \(32\rho Gu\le1/2\). This use of a single intermediate time avoids a maximal estimate on paths. Taking the geometric mean gives
+Indeed \(4\rho\le (t/2)4/(Gh^2)\), and the comparison of spatial costs leaves a factor \(e^{32\rho D(X,Z)}\) at the sampled field \(Z\) with \(32\rho Gu\le1/2\). Passing to the limit as in \secref{geometry-and-reflection-positivity} gives the same bound for \(S_u1\). Combining the two estimates, according as \(W_s(X)\) or \(D(X,Y)\) is larger, gives
 \begin{equation}\label{eq:joint-suppression}
  K_h(t;X,Y)
- \le (Ch^{-3/2})^E e^{-\rho(W_s(X)+D(X,Y))}.
+ \le \exp(CJ) e^{-\rho(W_s(X)+D(X,Y))}.
 \end{equation}
 
-\paragraph{A positive trial function for the normalization.}\label{sec:partition-floor}
-Choose an integer \(m\asymp h^{-1}\) with \(m\ge2\) and \(m\ge32/(Gh)\). Set \(b(X)=1-q(X)/2\) on one link and \(F(U)=\prod_e b(U_e)^m\). Differentiation by the same radial formula gives
+\paragraph{A nonnegative trial function for the normalization.}\label{sec:partition-floor}
+Choose an integer \(k>\max\{2,32/(GL)\}\) and put \(m=kn_0\), so \(m\ge32/(Gh)\). Set \(b(X)=1-q(X)/2\) on one link and \(F(U)=\prod_e b(U_e)^m\). Differentiation by the same radial formula gives
 \[
  \frac G2 C_e b^m
  =\frac{Gm}{16} b^{m-1}\big[3-(m+2)q\big]
@@ -201,9 +216,10 @@ The function \(F\) need not be gauge invariant. Use the invariant unit vector \(
  \ge \|e^{-\beta H_h/2}1\|_2^2
  \ge e^{-\beta A}\|F\|_2^2 .
 \]
-Restricting all spatial links to a ball of radius \(m^{-1/2}\) gives \(b^m\ge c'>0\) there and Haar mass at least \(c''m^{-3/2}\) per link. Since \(\beta A=O(\mathcal N_0)\), we get
-\(\log Z_h\ge-C\mathcal N_0\log(2+n_0)\).
+Since \(F(I)=1\) and its total degree is at most \(mE\), the point evaluation bound in \secref{exact-spacetime-representation} gives
+\[
+ 1\le (1+mE)^{4E}\|F\|_2^2.
+\]
+Thus \(\log Z_h\ge-C\mathcal N_0\log(2+n_0)\), since \(\beta A=O(\mathcal N_0)\).
 
-For comparison the local kernel lower bound gives the same conclusion. If all slice and gauge links have distance \(O(\sqrt h)\) to the identity, the free density is at least \((c'h^{-3/2})^E\) by \eqref{eq:free-kernel}. For a single link under the free bridge, the marginal on the first half is dominated by a constant times the free marginal from the initial endpoint. This follows by dividing the supremum of the remaining kernel by the endpoint lower bound. Reverse time on the second half. The first radial moment gives mean squared distance \(O(h)\) from the identity throughout. Thus the bridge mean of \(W_s\) is \(O(Eh)\), and Jensen's inequality bounds its mean Feynman--Kac weight from below by \(e^{-CE}\). The cost of the link restrictions in the negative logarithm is \(O(\mathcal N_0\log(2+n_0))\).
-
-Finally multiply \eqref{eq:joint-suppression} over the \(\beta/t\) slabs. The exponential is \(e^{-\rho W(V_0)}\) and \(\rho/n_0>0\) is independent of the mesh. Integrating against product probability Haar measure and using the lower bound for \(Z_h\) proves \eqref{eq:initial-moment} for \(\lambda\le\rho/n_0\). This completes the proof of Proposition~\ref{prop:removal}.
+Finally multiply \eqref{eq:joint-suppression} over the \(\beta/t\) slabs. The product of the decay factors is \(e^{-\rho W(V_0)}\) and \(\rho/n_0>0\) is independent of the mesh. Integrating against product probability Haar measure and using the lower bound for \(Z_h\) proves \eqref{eq:initial-moment} for \(\lambda\le\rho/n_0\). This completes the proof of Proposition~\ref{prop:removal}.

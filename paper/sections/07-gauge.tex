@@ -1,30 +1,63 @@
-\section{A global small gauge on the three-dimensional SU(2) torus}\label{a-global-small-gauge-on-the-three-dimensional-su2-torus}
+\section{A periodic gauge for the terminal field}\label{a-global-small-gauge-on-the-three-dimensional-su2-torus}
 
-\textbf{Lemma.} Let the periodic cubical lattice have three side counts \(n_i\ge4\) and \(n=\min_i n_i\). Suppose every plaquette has class angle at most \(\delta\). There is a periodic vertex gauge \(g\) such that every link obeys
+The reconstruction will start on a lattice of spacing \(S\), coarser than the lattice of comparison. We need logarithms of the links there, including the temporal links. An axial gauge based at one vertex could accumulate errors all the way across the torus. We use axial gauges on smaller cells and join them in three stages.
 
+Write \(|u-v|\) for chordal distance on the unit quaternion sphere. It is bi-invariant and \(|u-1|^2=2q(u)\).
+
+\begin{lemma}[Periodic gauge]\label{lem:global-gauge}
+Suppose the three periods are at least \(n\ge1\) and every plaquette satisfies \(|U_p-1|\le\delta\), where \(\delta\ge0\). There is a periodic vertex gauge \(g\) with
 \[
- d(I,g(x)U_{xy}g(y)^{-1})\le C(\sqrt\delta+n^{-1}).
+   \max_{xy}|g(x)U_{xy}g(y)^{-1}-1|
+        \le C(\sqrt\delta+1/n).
 \]
+The constant is absolute. There is no condition on the winding holonomies.
+\end{lemma}
 
-Here \(d\) is the round distance on \(SU(2)=S^3\), with diameter \(\pi\). The constant is absolute. No restriction on the three winding holonomies is needed. The same conclusion on a fixed-shape torus follows with any comparable side parameter.
-
-\textbf{Choose a coarse skeleton at the curvature scale.} Put \(\ell=\lfloor\min(\delta^{-1/2},n/4)\rfloor\), interpreting the first term as infinity at zero curvature. If \(\ell\) is below a fixed absolute threshold, the diameter bound suffices after increasing \(C\). Otherwise split each cyclic coordinate into consecutive intervals of integer lengths between \(\ell\) and \(2\ell\), by absorbing the remainder in the last of \(\lfloor n_i/\ell\rfloor\) intervals. This gives embedded rectangular cells with common faces. We have \(\ell\delta\le1/\ell\) and \(1/\ell\le C(\sqrt\delta+n^{-1})\).
-
-\textbf{Each closed coarse cube has a small axial gauge.} For a cube \(Q\), let \(T_Q(x)\) be the transporter from its lower corner to \(x\), following the coordinate directions in fixed order. For a positive edge \(x y\) inside \(Q\), commute the final step of the path \(T_Q(x)U_{xy}\) left past the steps in later directions until obtaining \(T_Q(y)\). Each interchange changes the product by at most \(\delta\) in the bi-invariant distance. At most \(4\ell\) interchanges are required. Consequently
-
+\begin{proof}
+Let \(\varepsilon=\sqrt\delta+1/n\). If \(\varepsilon>1/2\), use the diameter bound. Otherwise put
 \[
- d(I,T_Q(x)U_{xy}T_Q(y)^{-1})\le4\ell\delta\le4/\ell .
- \tag{U1}\label{eq:U1}
+ \ell=\lfloor1/\varepsilon\rfloor,\qquad
+ 2\le\ell\le n,\qquad \ell^2\delta\le1,\qquad 1/\ell\le2\varepsilon .
 \]
+On the cover, divide each coordinate into intervals of length \(\ell\), adding the remainder of a period to the last interval, and repeat periodically. Nonzero cell widths are between \(\ell\) and \(2\ell\). This convention also works for one interval in a period.
 
-The argument includes tangential edges on the boundary and the reversed orientations. Adjacent cubes need not have compatible axial gauges.
+For each closed cell \(Q\), let \(T_Q(x)\) be the transporter from the lower corner to \(x\), in coordinate order. Commuting a last step to its position in that order uses at most \(4\ell\) plaquettes, since at most two later coordinates occur. The chordal error per exchange is at most \(\delta\). Thus for each edge in the cell,
+\begin{equation}\tag{U1}\label{eq:U1}
+ |T_Q(x)U_{xy}T_Q(y)^{-1}-1|\le4/\ell.
+\end{equation}
+In particular, if \(f=gT_Q^{-1}\) in this cell, the difference between \(|f(x)-f(y)|\) and the transformed link error in gauge \(g\) is at most \(4/\ell\).
 
-\textbf{The required extension is quantitative in dimensions two and three.} On a coarse \(k\)-cell, \(k=2,3\), assume values in \(S^3\) are prescribed at the boundary grid vertices with distance at most \(A/\ell\) on boundary grid edges. They extend to all grid vertices with distance at most \(C(A)/\ell\) along every edge. To prove this, divide all coordinates by \(\ell\), obtaining a box with side lengths in \([1,2]\). Multilinearly interpolate in \(\mathbb R^4\) on each boundary grid cell and normalize back to \(S^3\). When \(\ell\ge4k(A+1)\), the convex combinations have norm at least \(1/2\), and the interpolation is \(C_k(A+1)\)-Lipschitz. This holds on each face by the derivative bound on each grid cell, and globally because boundary path distance on these boxes is bounded by a constant times Euclidean distance. For adjacent faces one can pass through their common face, and opposite faces are separated by at least one. For smaller \(\ell\) the assertion follows by arbitrary extension and the diameter bound.
+\paragraph{Extending boundary values.}\label{sec:boundary-extension}
+For \(k=1,2,3\), suppose a map from the boundary vertices of a \(k\)-cell to \(S^3\) has error at most \(A/\ell\) on adjacent boundary vertices. It extends to the cell with neighbor differences at most \(C(A)/\ell\). We prove this directly for the grid.
 
-The interpolated boundary omits a ball of radius bounded below in terms of \(A\). Cover each of its finitely many domain faces by \(O_A(\varepsilon^{-(k-1)})\) sets whose images have diameter at most \(\varepsilon\). Their spherical \(2\varepsilon\)-balls have total volume \(O_A(\varepsilon^{4-k})\), strictly below the volume of \(S^3\) for a sufficiently small fixed \(\varepsilon(A)>0\). Choose a point outside these balls. Stereographic projection from that point is Lipschitz with constant depending only on \(A\) on the image, as follows directly from the denominator \(1-\langle x,p\rangle\) in its formula. Extend each projected real coordinate into the box by \(\inf_{y\in\partial Q}(f(y)+K\lvert x-y\rvert)\), with \(K\) its Lipschitz constant. Inverse stereographic projection is globally Lipschitz for the round metric, by its conformal factor \(2/(1+\lvert z\rvert^2)\). Restricting back to grid vertices proves the extension. This gives uniform control of the extensions corresponding to \(\pi_1(S^3)=\pi_2(S^3)=0\).
+In the maximum distance on sites, the boundary data are \(B/\ell\)-Lipschitz with \(B=6A+2\). Indeed two vertices on the same face can be joined there by a coordinate path of length at most three times their distance. For intersecting faces choose an intermediate vertex on their intersection by changing one coordinate of the first vertex to the corresponding coordinate of the second. Neither of the two distances increases. Opposite faces are at least \(\ell\) apart, and the target has diameter two. This last case suffices for an interval.
 
-\textbf{Construct the periodic gauge by increasing cell dimension.} Fix \(g=I\) at the coarse vertices. For each coarse edge select one incident cube \(Q\), and express the prescribed endpoint values in its frame as \(f(x)=g(x)T_Q(x)^{-1}\). Join the endpoint values by a shortest geodesic traversed in equal steps along the coarse edge. Then \(d(f(x),f(y))\le\pi/\ell\) for neighbor vertices. Set \(g=fT_Q\) at the newly filled vertices. By \eqref{eq:U1} each transformed edge has angle at most \((\pi+4)/\ell\).
+There is a point \(p\in S^3\) at distance at least \(1/(8m)\) from the entire image for some \(m\) depending only on \(B\). To see this, put \(K=(\lceil16B\rceil+1)m\) and take \(m\) so large that \(6(K+1)^2<m^3\). Bin the at most two free coordinates on each face in intervals of length \(2\ell/K\), allowing the far endpoint its own bin. There are at most \(6(K+1)^2\) pieces, each with image diameter at most \(2B/K\le1/(8m)\). Now take the \(m^3\) unit quaternions with positive real part and imaginary coordinates
+\[
+   (j_1,j_2,j_3)/(2m),\qquad 0\le j_i<m,\quad j_i\in\mathbb Z .
+\]
+Two distinct points are at least \(1/(2m)\) apart. At most one of them can be within \(1/(8m)\) of the image of any one piece. A remaining point gives the required \(p\).
 
-Next process each coarse face once, using any incident cube \(Q\). Suppose already constructed boundary edges have transformed angle at most \(A/\ell\). In this cube's frame the prescribed \(f=gT_Q^{-1}\) on the boundary then has neighboring distances at most \((A+4)/\ell\) by \eqref{eq:U1} and the triangle inequality. Extend \(f\) by the preceding result and set \(g=fT_Q\) on the face interior. Every new transformed edge has angle at most \((C(A+4)+4)/\ell\). The same step fills each cube from its boundary. There are only three stages, and the constants remain absolute. Each common cell is processed once on the periodic quotient and all later extensions preserve its values. This proves the lemma.
+For \(\iota(v)=v/|v|^2\), the chart \(u\mapsto\iota(p-u)\) takes the boundary data into the plane \(p\cdot z=1/2\). The identity
+\[
+ |\iota(v)-\iota(w)|=\frac{|v-w|}{|v||w|}
+\]
+bounds its Lipschitz constant on these data. Extend the four real coordinates to the cell by the Lipschitz extension formula \(\inf_y(f_j(y)+D\,|x-y|_\infty)\), using the boundary vertices \(y\), chart coordinates \(f_j\) and their common Lipschitz bound \(D\). Project onto the plane and use \(z\mapsto p-\iota(z)\) to return to the sphere. Every point of the plane has norm at least \(1/2\), so the return map has bounded Lipschitz constant. The composed map preserves the boundary values and gives the claimed extension.
 
-\textbf{Scope.} The construction supplies existence, and a Borel choice is possible by using the first admissible point of a countable dense set in the omitted-ball argument and a fixed tie-breaking rule at antipodal endpoints. The bound does not provide a smooth, Lipschitz, local or gauge-equivariant selection as a function of the original links.
+\paragraph{Filling the torus.}\label{sec:periodic-fill}
+Start with \(g=1\) at the coarse vertices. Fill the edges, then the faces, then the three-dimensional cells. If the current boundary link errors are at most \(A/\ell\), the values of \(gT_Q^{-1}\) on the boundary have neighbor differences at most \((A+4)/\ell\). Extend them as above and multiply on the right by \(T_Q\). By \eqref{eq:U1} the new link errors are at most \((C(A+4)+4)/\ell\). For the first stage the hypothesis on boundary links is empty.
+
+Use the same extension for every periodic translate of a cell with its given data. A vertex is first assigned in the relative interior of its least cell and keeps that value at every later stage. Since successive cuts are at least two units apart, each fine edge lies in the least closed cell of one endpoint. Its estimate is therefore preserved as well. This construction on the cover gives a periodic gauge. Three applications of the extension bound and \(1/\ell\le2\varepsilon\) prove the lemma.
+\end{proof}
+
+\paragraph{One measurable choice.}\label{sec:gauge-selection}
+Return to the physical grids in units \(L=1\). At level \(i\) the periods are \(N_0 2^i,N_0 2^i,T_0 2^i\), with \(T_0\ge1\), and \(S=1/(N_0 2^i)\). The terminal restriction is \(q(U_p)<\alpha S^{49/50}\). Lemma~\ref{lem:global-gauge} bounds each transformed chord by \(C S^{49/200}\), since we take two square roots and \(1/n\le N_0 S\) for the least period \(n\).
+
+Increase \(C\) by one and impose this bound strictly. It holds on a nonempty open set of gauges for each retained configuration. From a fixed countable dense sequence in the finite product of vertex groups choose the first qualifying gauge, using a fixed default off the retained set. Each test is Borel by continuity on finitely many links. This makes the choice measurable without requiring any regularity of the intermediate extensions.
+
+For sufficiently small \(S\) all the transformed links are in the logarithm chart. Use the three half-angle coordinates from \secref{sec:hamiltonian}, up to the signed permutation described in \secref{spatial-flow-observable}. Write \(S A_S(e)\) for their logarithm on edge \(e=xy\). Then
+\begin{equation}\label{eq:initial-connection}
+ \exp(S A_S(e))=g(x)U_e g(y)^{-1},\qquad
+ \|A_S\|_\infty\le C S^{-4/5}.
+\end{equation}
+Indeed the logarithms are bounded by \(C S^{49/200}\le C S^{1/5}\). This is one measurable initial connection on the whole retained grid, independent of the finer cutoff.

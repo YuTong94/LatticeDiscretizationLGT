@@ -97,7 +97,7 @@ The [operator inequality](Comparison.md#reflection-with-bounded-functions) now i
 
 [The revised removal argument](../paper/sections/06-chessboard.tex) gives the deterministic chord loss even at singular averages. It applies both chessboard inequalities before restricting the original measure. With a gap of 200 steps the cutoff exponent gives a factor 16, enough to cover the eight missing factors. Simultaneous induction on the current failure probability and the cumulative sum absorbs the polynomial count.
 
-The microscopic proof now averages one magnetic insertion time and uses the exact radial generator. A positive product polynomial controls the full partition function by comparison with the invariant constant function. The product polynomial itself need not be gauge invariant. The bridge lower estimate is retained as a separate calculation.
+The microscopic proof now averages one magnetic insertion time and uses the exact radial generator. A positive product polynomial controls the full partition function by comparison with the invariant constant function. The product polynomial itself need not be gauge invariant. The final choice of a single proof is recorded in item 23.
 
 ### 21. Contour conventions and the type of (P), §1
 
@@ -110,6 +110,12 @@ Two independent type checks in [Audit.lean](../Audit.lean) now expand the numera
 The publication revision now reproduces the statement of (P) and its boxed inequality verbatim from the archive. It keeps the positive-time insertion and the same limit bound with $\kappa=10^{-11}$. The [checker](../paper/check.py) compares that text, fingerprints the physical definitions through the rate, and requires an explicit [reason](../paper/omissions.tsv) for every archived label removed. In a separate copy, changes to the finer-level quantifier, exponent, flow time, half trace, magnetic coefficient and flow coefficient each failed the check. Changing an omitted label and citing a nonexistent theorem also failed.
 
 The paper now ends the proof at the stated rate. It omits the connected-correlation and stronger-rate corollaries, a variable-rate discussion, the conditional response approach and the speculative power-law argument. The separate Lean results for cumulants and the larger exponent remain in the library. Section 1 uses the coordinate product rule for the Casimir and the verified electric lower bound $Gd/8$ outside degree $d$. No decomposition into spins or formal passage of a heat multiplier to the continuum enters the proof.
+
+### 23. A single heat kernel argument and the periodic gauge, §§6–7
+
+The restriction is the open Wilson cost test with exponent $49/50$, including its boundary in the failure event. Section 6 uses the half-slab product $D_u=e^{-uV}P_u$ and its transpose. The verified [operator estimate](../KSRefinement/HeatStep.lean), [uniform kernel convergence](../KSRefinement/HeatTrotter.lean) and [event limit](../KSRefinement/HeatEvents.lean) give reflection positivity on the original law. Jensen's inequality for a finite product supplies the magnetic suppression. The [fixed two-link spectral estimate](../KSRefinement/HeatSupremum.lean) costs at most a logarithm per link. This suffices for the same initial moment, with no sharp free-density power. Polynomial evaluation at the identity gives the norm bound for the partition function. The bridge alternatives have been removed.
+
+The terminal gauge proof now uses the [chordal gauge](../KSRefinement/GaugePeriodic.lean), including (U1) in chordal distance. It extends the grid data by finite packing and inversion without passing to interpolated boundary maps. The [measurable choice](../KSRefinement/GaugeSelection.lean) uses strict inequalities on the retained physical grid. In §10 the citation is to the [initial connection](../KSRefinement/InitialConnection.lean) satisfying $\|A_S\|_\infty\le C S^{-4/5}$. The local axial frame of (U1) by itself would not give a global logarithm.
 
 ## Scope of the machine checks
 

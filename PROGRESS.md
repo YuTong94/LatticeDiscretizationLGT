@@ -20,7 +20,7 @@ The publication revision is in progress. It retains the archived manuscript, the
 
 [The paper statement](KSRefinement/PaperStatement.lean) now quantifies directly over the physical inputs and arbitrary numerator and denominator bases. [The model audit](docs/ModelAudit.md) and [mathematical change log](docs/MathematicalChanges.md) record the Pauli, trace, Hamiltonian and Wilson flow calculations and the distinction between machine checks and interpretation.
 
-The [separate typeset revision](paper/KS_spatial_refinement.pdf) retains the archived wording and display of (P). The [interim correspondence](docs/Correspondence.md) checks 144 labels against 540 distinct compiled declarations. The revision omits the alternative proof and supplementary rate claims. Work continues on aligning the intermediate estimates with their checked specializations. The [build instructions](paper/README.md) distinguish the two manuscripts.
+The [separate typeset revision](paper/KS_spatial_refinement.pdf) retains the archived wording and display of (P). The [interim correspondence](docs/Correspondence.md) checks 153 labels against 614 distinct compiled declarations. Sections 6–7 now use the verified fixed-volume kernel argument, Wilson cost restriction, chordal extension and measurable gauge. The analytic and probabilistic estimates in §§2–5 and 8–9 are under review. The [build instructions](paper/README.md) distinguish the two manuscripts.
 
 [The reflection argument](docs/Comparison.md#reflection-with-bounded-functions) now covers bounded complex observables and finite families of labels on rectangular boards with three arbitrary even tile counts.
 
