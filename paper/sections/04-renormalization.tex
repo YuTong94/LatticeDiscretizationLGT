@@ -271,37 +271,48 @@ The negative log density acquires the \emph{positive} logarithm of the forward J
  D_yw=S(y)(I+J(y)),\qquad
  J(y)v=S(y)^{-1}\bigl(DS(y)[v]\bigr)z',
 \]
-so that this logarithm equals \(\tfrac12\Tr\log H(y)+\Tr\log(I+J(y))\). The second logarithm is its convergent series at the identity. The traces can be assigned by diagonal entries, with each color block traced as a whole.
+so that this logarithm equals \(\tfrac12\Tr\log H(y)+\Tr\log(I+J(y))\). The second logarithm is defined by the integral along the segment from the identity, as in \secref{sec:matrix-functions}. The traces can be assigned by diagonal entries, with each color block traced as a whole.
 
 \paragraph{A smooth extension.}\label{sec:smooth-extension}
 Include the negative logarithm of \eqref{eq:6} and the logarithm of the forward Jacobian in the first correction. The remaining negative log weight after the quadratic change has the form
 \[
  V(w)=\sum_{j=1}^5t^{j-1} V_j(w).
 \]
-Here and below the output field is suppressed from the notation. The \(V_j\) include the inherited terms of \eqref{eq:2} evaluated on the inverse changes of variables. Compose them with a smooth radial cutoff in each three-component coordinate, equal to the identity near zero and with image in the smaller product ball. This fixed-radius cutoff preserves rotations. Uniformly over the extension,
+The \(V_j\) contain the terms of \eqref{eq:2} evaluated at the inverse changes of variables. To extend them to all \(w\), first apply the same smooth scalar cutoff to every coordinate of \(w\). It is the identity on a fixed box around zero and maps into the inverse chart. Only the values near zero will enter the coefficients. In particular no rotation symmetry of the cutoff is required.
+
+Write \(I\) for the set of scalar free coordinates. There are common constants such that for \(0<t\le1\),
 \[
- \sup_i|\partial_i V|\le D,\qquad
+ \sup_w |V_j(w)|\le C_s|I|,\quad
+ \sup_{w,i}|\partial_i V(w)|\le D,\quad
  \sup_{i_1}\sum_{i_2,\ldots,i_q}
- \sup_w|\partial_{i_1}\cdots\partial_{i_q} V_j(w)|\le D_s,
- \quad 1\le q\le10 .
+ \sup_w|\partial_{i_1}\cdots\partial_{i_q} V_j(w)|\le C_s
+ \quad(1\le q\le10).
 \]
-The indices here are scalar coordinates. The estimates of the next subsection apply with any one index fixed. The values of the potentials themselves need only be bounded by \(C_s\mathcal N(r)\).
+We prove these estimates in the next subsection. The supremum in the last bound is taken inside the sum.
 
 \paragraph{A conditional Gaussian comparison.}
 Write \(\E_u\) for expectation in the normalized law with density proportional to
-\(\exp(-\|w\|_2^2/(2t)-uV(w))\), \(0\le u\le1\). Condition on an initial segment in any ordering of the scalar coordinates. For the next coordinate the logarithmic derivative of the density relative to \(N(0,t)\) is a conditional mean of \(-u\partial_i V\), hence belongs to \([-D,D]\). Differentiation under the remaining finite-dimensional integral is justified by the bounds just given. The ratio of its density to that of \(N(Dt,t)\) is decreasing, and the ratio to that of \(N(-Dt,t)\) is increasing. A monotone density ratio crosses one at most once, so the conditional distribution is between these two Gaussians in stochastic order. Sampling successively by their common quantile parameter yields independent standard normals \(Z_i\) with
+\(\exp(-\|w\|_2^2/(2t)-uV(w))\), \(0\le u\le1\). The weight relative to the Gaussian changes by a factor at most \(e^{D|x-y|}\) when one coordinate is changed from \(x\) to \(y\). Integrating out any of the other coordinates preserves this bound. Given the preceding coordinates in a fixed order, the ratio of the next conditional density to the \(N(Dt,t)\) density is decreasing in the weak sense. Its ratio to the \(N(-Dt,t)\) density is increasing. Indeed shifting the Gaussian mean multiplies the density by a constant times \(e^{\pm Dx}\). Comparing the masses of the half-lines on either side of any cut puts the conditional distribution between the two translates. The densities are positive and the distribution functions continuous and strictly increasing. Using the conditional quantiles successively gives a measurable draw from independent standard normals \(Z_i\) with
 \begin{equation}
  \max_i|w_i-\sqrt t Z_i|\le Dt .
  \tag{9}\label{eq:9}
 \end{equation}
-In particular \(\E_u|w_i|^k\le C_k t^{k/2}\) for each fixed \(k\) and \(t\le1\). The Gaussian tail and a union bound give
-\[
- \Prob_u(\|w\|_\infty>c_s\delta_r)
- \le C_s\mathcal N(r)e^{-c'_s t^{-2\epsilon}}
-\]
-for any fixed \(c_s>0\), with changed constants.
+In particular, for each fixed \(n\) the expectation of the absolute value of a product of \(n\) coordinates, allowing repetitions, is at most \(C_n t^{n/2}\).
 
-To compare integrals, restrict the auxiliary \(P_By\) to a sufficiently small fixed sup norm ball. Each of its scalar variances is at most \(t\), so the discarded fraction is at most \(C_s\mathcal N(r)e^{-c_s/t}\), independently of the kernel coordinate. All regular inputs have \(K_By=K_Bz=O_s(\delta_r)\) in sup norm. Thus the entire restricted domain maps into the region where the extension equals the true integrand. Conversely \eqref{eq:7} and the inverse of \eqref{eq:8} put a product ball \(\|w\|_\infty<c_s\delta_r\) inside this image. By \eqref{eq:9} the omitted fraction of the extended integral has the displayed tail bound. These are relative estimates on the two positive integrals. Their logarithms therefore differ by \(O_s(\mathcal N(r)t^5)\), with room for any fixed higher power in place of five. The same two restrictions couple the true trial conditional law to the extended law with the sum of the two exceptional probabilities.
+\paragraph{The domain of integration.}\label{sec:shell-overlap}
+Restrict the auxiliary variable to \(\|P_By\|_\infty\le r_0\) for a small fixed \(r_0>0\). This retains exactly the fraction
+\(p_0=\Prob(\|P_B\sqrt t Z\|_\infty\le r_0)\)
+of the fiber integral, also with any event on the reconstructed free links. Indeed the normal and tangential coordinates separate. Equivalently, exchange the normal components of \(y\) and an independent Gaussian by the volume-preserving involution
+\((y,z)\mapsto(K_By+P_Bz,K_Bz+P_By)\).
+On the retained inputs \(K_By=K_Bz_B(K_By)=O_s(\delta_r)\), so this window lies inside the quadratic chart and its image \(D_B\) lies where the extension is exact. Conversely \eqref{eq:7} and the uniform inverse bound put the box \(\|w\|_\infty<c_s t^{49/100}\) in \(D_B\).
+
+After removing the minimum and the field-independent normalization factors, let \(M_B\) be the remaining fiber mass. The change of variables gives
+\[
+  M_B p_0 = (\E_{\rm G} e^{-V})\Prob_1(D_B),
+\]
+where the subscript \({\rm G}\) denotes product Gaussian measure of variance \(t\), and \(\Prob_1\) uses the tilt at \(u=1\). By \eqref{eq:9} and the row bound on \(P_B\), both probabilities on the two sides dominate the probability that all \(|Z_i|\le c'_s t^{-1/100}\), for fixed small \(c'_s>0\) and sufficiently small \(t\). Put \(a=2\exp(-(c'_s)^2t^{-1/50}/2)\). For \(a\le1/2\), this common lower bound is at least
+\((1-a)^{|I|}\ge e^{-2a|I|}\).
+Thus both masses are positive, and replacing the restricted mass by the full tilted integral costs at most \(2a|I|\le C_s\mathcal N(r)t^5\) in the logarithm, uniformly in the dimension.
 
 \paragraph{Expansion of the logarithm.}
 With \(\E_{\rm G}\) denoting normalized Gaussian expectation at variance \(t\), differentiation in \(u\) gives
@@ -314,44 +325,29 @@ We compute the right side using the exact integration by parts identity
  \E_u(w_i f)=t\E_u(\partial_i f)-tu\E_u(f\,\partial_i V).
  \tag{11}\label{eq:11}
 \end{equation}
-For a smooth insertion \(F\), write \(B_iF(w)=\int_0^1\partial_i F(vw)\dd v\). The identity \(F(w)=F(0)+\sum_i w_i B_iF(w)\) turns \eqref{eq:11} into
+There are two issues in using \eqref{eq:11}. The remainder must be linear in the volume. The coefficients must also be assigned to individual cells for the next step.
+
+\paragraph{A uniform remainder.}\label{sec:uniform-moments}
+For \(p=0,\ldots,5\), expand the expectation of a product of \(n\) coordinates through powers strictly below \(t^p\), with error \(C_{p,n}t^p\). The coefficients and the error constants are bounded independently of the coordinate choices and of \(|I|\), uniformly for \(0\le u\le1\). The coefficients are continuous in \(u\). At \(p=0\) the product bound after \eqref{eq:9} suffices.
+
+Suppose this assertion holds at \(p\). We can then insert a function \(F\) with bounded absolute derivative sums through \(2p\), at a cost proportional to that bound. Indeed expand \(F\) at zero along \(vw\), \(0\le v\le1\). For each term the newly exposed coordinates multiply the original product, and their coefficients sum absolutely by the derivative bound. The integral remainder has \(2p\) extra coordinates. Taking the supremum of each derivative before summing and applying the product bound gives the factor \(t^p\). At \(p=0\) use the bound on \(F\) itself.
+
+For the step to \(p+1\), remove the first coordinate \(w_i\) of a nonempty product by \eqref{eq:11}. Differentiating the remaining product removes one matching coordinate at a time. The other term inserts
+\(\partial_i V=\sum_{j=1}^5t^{j-1}\partial_i V_j\).
+Since \(i\) is fixed, these insertions have the required derivative sums through \(2p\le8\), uniformly in the volume. Both terms carry the extra factor \(t\). This proves the induction, the empty product having expectation one. Finally insert the \(V_j\) themselves at \(p=5\) into the empty product. Summing also the first derivative index costs \(|I|\), and the zeroth-order bound has the same size. Thus integration in \eqref{eq:10} yields a polynomial through \(t^4\) with error \(C_s|I|t^5\). The domain comparison gives the same error order for the actual integral.
+
+\paragraph{Assignment of the coefficients.}
+For a smooth bounded insertion \(F\) with the required bounded derivatives put \(B_i F(w)=\int_0^1\partial_i F(vw)\dd v\). Since \(F(w)=F(0)+\sum_i w_i B_i F(w)\), \eqref{eq:11} gives
 \begin{equation}\label{eq:radial-pair}
  \E_u F=F(0)+t\sum_i\E_u(\partial_i B_i F)
-       -u\sum_{j=1}^5 t^j\sum_i\E_u\bigl[(B_iF)\partial_iV_j\bigr].
+       -u\sum_{j=1}^5 t^j\sum_i\E_u\bigl[(B_iF)\partial_i V_j\bigr].
 \end{equation}
-This formula gains at least one power of \(t\) at every iteration, without expanding an exponential of size proportional to the volume.
-
-Start with \(t^{j_0-1}V_{j_0}\). In the first sum a pair of derivatives is contracted within the current expression. In the last sum one derivative joins it to a differentiated \(V_j\). After \(n\) operations, with attachments of orders \(j_1,\ldots,j_q\), the power and the integrated scalar factor are
+The first operation pairs two derivatives within the current expression. The second attaches a new differentiated potential. Record the coordinates and the choices of operations in order. Starting with \(t^{j_0-1} V_{j_0}\), after \(n\) operations including \(q\) attachments of orders \(j_1,\ldots,j_q\), the power and scalar factor after integration at zero are
 \[
  d=j_0-1+n+\sum_{i=1}^q(j_i-1),\qquad
  \int_0^1(-u)^q\dd u=\frac{(-1)^q}{q+1}.
 \]
-The factor applies when the expression is evaluated at zero. Stop a branch as soon as \(d\ge5\), leaving the expectation intact. Every branch stops in at most five operations and uses at most ten derivatives. At each step the coordinate sum pairs two scalar slots. The sum over all three colors at a fixed link is invariant under a common orthogonal change of frame, and all differentiated arguments on a radial segment transform in the same way.
-
-For the absolute bound fix the first paired coordinate, which assigns the term to its containing output cell. At every attachment the new vertex shares an index with the previous expression. After applying the product rule, a spanning tree of these pairings therefore joins all potential factors. Sum the other indices from the leaves inward using the derivative bounds above. Internal pairs only identify further indices. The bounds hold for the supremum over the radial arguments, and differentiating a radial argument gives factors in \([0,1]\). Thus each branch has absolute sum at most \(C_s\) per fixed first coordinate. There are \(O_s(\mathcal N(r))\) first coordinates and a bounded number of branches. The whole remainder in \eqref{eq:10} is \(O_s(\mathcal N(r)t^5)\). The term without any pair is \(V(0)\), whose roots have already been assigned. This proves the required uniform expansion through \(t^4\).
-
-\paragraph{The first correction in the original variables.}
-As a check on signs and normalization, write the action before \eqref{eq:8} as \(E/t+R+tS+\cdots\), including the negative logarithm of \eqref{eq:6}. Let \(H_0=E''(m)\) and let \(Z\) be centered Gaussian with covariance \(H_0^{-1}\). Up to field-independent constants, the terms through order \(t\) in the negative log integral are
-\begin{equation}
- \begin{aligned}
- &E(m)/t+R(m)+\tfrac12\log\det H_0\\
- &\quad +t\left\{S(m)
-    +\E\left[\tfrac12R''(m)[Z,Z]+\tfrac1{24}E^{(4)}(m)[Z^4]\right]\right.\\
- &\hspace{48mm}\left.-\tfrac12\E\left[
-   \left(R'(m)[Z]+\tfrac16 E'''(m)[Z^3]\right)^2\right]\right\}.
- \end{aligned}
- \tag{12}\label{eq:12}
-\end{equation}
-Here \(Z^j\) denotes repeated insertion. Indeed, at fixed finite dimension set \(y=m+\sqrt t Z\). The term in \(\sqrt t\) is odd, and the negative logarithm subtracts half its second moment at the next order. Taylor expansion on \(\|Z\|\le t^{-1/12}\) and Gaussian tails from strict convexity justify the calculation. Uniqueness of the coefficients at fixed dimension identifies them with those in the uniform expansion of \eqref{eq:10}.
-
-For a differentiable interpolation on a fixed integration domain the conditional expectation of the differentiated action is the derivative of the negative log integral. Its order-one term is
-\[
- \partial_\lambda R(m)+R'(m)[\dot m]
- +\tfrac12\Tr\Bigl[H_0^{-1}
-    \bigl(\partial_\lambda E''(m)+E'''(m)[\dot m]\bigr)\Bigr],
- \qquad \dot m=-H_0^{-1}\partial_\lambda E'(m).
-\]
-Partial derivatives here keep the argument fixed. The formula follows by differentiating the stationary equation and inserting the differentiated action in \eqref{eq:11}, retaining two extra field degrees for its factor \(t^{-1}\). In particular the movement of the stationary point contributes already at order one. Our comparison below uses the coefficients at the two endpoints directly.
+Only terms with \(d\le4\) contribute. Indeed after five operations all remaining terms cost \(O(t^5)\) at fixed volume by boundedness of the derivatives through order ten. Uniqueness of the coefficients of an expansion on \(t>0\) now identifies the displayed calculation with the polynomial in the uniform remainder estimate. Assign a nonempty sequence to the coarse cell of its first paired coordinate. The empty sequence contributes \(V_j(0)\) at its own order, with the existing assignment. We next control the dependence of these cell contributions on the background.
 
 \subsection{Locality and bounds for a single step}\label{locality-and-bounds-for-the-one-step-map}
 

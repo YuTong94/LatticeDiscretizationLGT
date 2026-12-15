@@ -143,6 +143,12 @@ At fixed ratio the [transported finite section](../KSRefinement/TwistedIdentity.
 
 The [localization](../KSRefinement/LargePenalty.lean) uses a penalty on the free Hessian, followed by restriction to the tangential space and the normal Gaussian. The estimate (7r) uses the [interior comparison](../KSRefinement/InteriorPlaquette.lean) with a tapered Gaussian input. For each fixed ratio the error can be made an arbitrarily small multiple of the coarse curvature. The [margin](../KSRefinement/NonlinearMargin.lean) first fixes the grouping using only the aspect and the Gaussian curl estimate. Only then does the proof require small curvature. This gives the half-radius margin used in the integration. No specified second-order remainder at arbitrary regular outputs is needed for (P).
 
+### 27. Integrate the actual fiber and identify its coefficients
+
+Section 4.4 now separates the conditional quantile bound from the two probabilities in the chart comparison. The auxiliary normal window contributes a scalar factor. A product lower bound controls the logarithms even when neither probability is close to one in large volume. Ten absolute derivative rows give the error per coordinate by expanding moments under the normalized tilt. The ordered contractions then identify the coefficients at fixed volume by uniqueness. Their first paired coordinate specifies the output site. The independent first-correction calculation in the original variables has no use in the proof of (P) and is omitted.
+
+The error remains of order five per input cell, and the strict cutoff, actual output fiber and normalization in (P) are unchanged. The scalar smooth extension is used only on the Gaussian side of the calculation. Rotation of the contracted coefficients requires equivariance near zero.
+
 ## Scope of the machine checks
 
 The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. The alternative in Section 11 of the archive is omitted from the revision. The dependency audit checks independence of that approach.
