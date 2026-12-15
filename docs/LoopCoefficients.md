@@ -328,8 +328,14 @@ For a change at positive loop order, the entire classical layer is unchanged. [F
 
 [ChildEvaluation](../KSRefinement/ChildEvaluation.lean) rewrites each tangent density as an evaluation of the corresponding lifted coefficient on the periodic probe. The curl of the restored angular field agrees with the original curl, so both give the same tree coordinates. This proof retains all columns at finite period and removes the tree columns on the limiting independent test field. In fact signed periodization preserves independence because it preserves zero coordinates. [GaussianProbe](../KSRefinement/GaussianProbe.lean) uses this property and expands the principal quadratic form as the sum of the assigned energies of the three scalar channels.
 
-[TransportTangent](../KSRefinement/TransportTangent.lean) proves the resulting limit for every retained degree, every incoming ratio and every independent bounded field. It is exactly the given diagonal transport. In particular **`Block.physical_response` proves `ResponseLaw` without an additional hypothesis**. The trajectory theorem `InitialJets.construct_of_gaussian` still uses a compatible seed and the principal Gaussian limit.
+[TransportTangent](../KSRefinement/TransportTangent.lean) proves the resulting limit for every retained degree, every incoming ratio and every independent bounded field. It is exactly the given diagonal transport. In particular **`Block.physical_response` proves `ResponseLaw` without an additional hypothesis**.
+
+### The principal Gaussian block identity
+
+[SignalNesting](../KSRefinement/SignalNesting.lean) proves that the fine signal at ratio $Ms$ is $s^2$ times the signal at ratio $M$ on the angular lift, evaluated on the same finest grid. The half-open children partition the coarse cell. Summing their assigned energies therefore gives the next assigned energy, with the required scaling.
+
+[GaussianStep](../KSRefinement/GaussianStep.lean) applies this identity to each of the three colors. **`ShellChart.quadratic_block` holds at every finite cubic period**, including period one. Passing to the cover proves `Block.physical_gaussian`. Both local laws are now theorems. Given canonical color-invariant input jets with prescribed principal quadratic tensor, **`Block.InitialJets.build_orbit` constructs a regular matched interaction at a positive spatial weight**. Its input tensors agree with the original tensors after removal of the respective weights. The construction includes every preliminary group and every full step at every incoming ratio.
 
 ## Open work
 
-Identify the principal Gaussian block sum with the next prescribed quadratic tensor and construct the physical microscopic seed.
+Identify jets of this kind that approximate the physical microscopic law with the required uniform error.

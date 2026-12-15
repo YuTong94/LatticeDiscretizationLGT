@@ -371,6 +371,7 @@ import KSRefinement.GaussianMinimum
 import KSRefinement.GaussianMoments
 import KSRefinement.GaussianProbe
 import KSRefinement.GaussianStationary
+import KSRefinement.GaussianStep
 import KSRefinement.GibbsTrace
 import KSRefinement.GlobalJacobian
 import KSRefinement.GlobalJet
@@ -836,6 +837,7 @@ import KSRefinement.ShiftedRows
 import KSRefinement.SideTransport
 import KSRefinement.SignalEquation
 import KSRefinement.SignalGauge
+import KSRefinement.SignalNesting
 import KSRefinement.SignalPeriod
 import KSRefinement.SignedLine
 import KSRefinement.SingleBoard
