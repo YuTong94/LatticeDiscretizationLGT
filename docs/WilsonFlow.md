@@ -55,3 +55,15 @@ $$
  D_iY+[D_i,\Delta_U]X+[V_i,T_iX],\qquad V_i=n\,U_i' U_i^* .
 $$
 These are exact identities at finite spacing. A uniform bound on the differentiated solutions still needs estimates on the right sides and a parabolic argument.
+
+## Differentiated forcing estimates
+
+Let $Y_0=E$ and let $Y_i,Y_{ij}$ denote the forcing terms after applying the differentiated identity once and twice, in that order. Suppose $K,L,J$ bound the supremum norms of $G$, all $D_iG$ and all $D_jD_iG$, respectively. [CovariantEstimates](../KSRefinement/CovariantEstimates.lean) proves
+$$
+\begin{aligned}
+ \|Y_0\| &\le 12K^2,\\
+ \|Y_i\| &\le 28K^3+38KL,\\
+ \|Y_{ij}\| &\le 44L^2+244K^2L+268K^4+46KJ .
+\end{aligned}
+$$
+The first two inequalities require only the bounds occurring on their right sides. [CovariantBounds](../KSRefinement/CovariantBounds.lean) and [CovariantSecond](../KSRefinement/CovariantSecond.lean) give product and shift rules through the necessary orders. [CovariantRemainder](../KSRefinement/CovariantRemainder.lean) controls the real part correction and the two ordered products separately. No coefficient grows with $n$.

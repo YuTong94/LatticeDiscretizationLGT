@@ -244,8 +244,12 @@ import KSRefinement.CopyIndex
 import KSRefinement.CopyPeriod
 import KSRefinement.CorrectionControl
 import KSRefinement.CountableConditional
+import KSRefinement.CovariantBounds
 import KSRefinement.CovariantCommute
+import KSRefinement.CovariantEstimates
 import KSRefinement.CovariantLaplacian
+import KSRefinement.CovariantRemainder
+import KSRefinement.CovariantSecond
 import KSRefinement.CovariantShift
 import KSRefinement.CovariantSource
 import KSRefinement.CoverCoefficient
