@@ -205,6 +205,12 @@ The box and tolerance are independent of the periods, the ratio, $|t|\le1$ and t
 
 For a single root, [interpolation](../KSRefinement/RootInterpolation.lean) uses an extra scalar coordinate to rotate the links by small relative angles. [A derivative of order $n+1$](../KSRefinement/DerivativeSlice.lean) bounds the change of the order $n$ derivative between the two slices. [The exterior comparison](../KSRefinement/RootLocality.lean) uses exact agreement of short words and spends half of the weight on the tail. To sum over all roots, the proof keeps an exponential factor of rate $\mu/4$ in the distance to $i$.
 
+For the Euler equation the error must also vanish with the curvature. Suppose $0<\delta\le1/25$, both coarse curvatures and the common displacement have norm at most $\delta$, and the backgrounds agree within distance $2R$ of $i$. Then [the gradient at the displaced point](../KSRefinement/LocalGradient.lean) satisfies
+$$
+ |(\nabla F_B(x)-\nabla F_{B'}(x))_i|\le C\delta \exp(-\mu R/4).
+$$
+[The short part of each rooted energy increment cancels](../KSRefinement/IncrementLocality.lean). The tail costs at most $C\delta^2\exp(-\mu R/2)$, so taking a step $\delta\exp(-\mu R/4)$ gives the stated derivative bound. For the [constraint force](../KSRefinement/LocalMultiplier.lean), sufficiently small displacement and curvature together with local closeness of $B$ to the identity give $|((J_B(x)-L_1)^\top p)_i|\le\varepsilon\|p\|_\infty$. The patch radius and tolerances are independent of the periods.
+
 ### The small gradient
 
 [The root bound](../KSRefinement/RootCurvature.lean) is quadratic in the plaquette bound $\delta$ because each monomial has at least two loop factors. [Changing one coordinate](../KSRefinement/CoordinateCost.lean) affects a root at distance $R$ only through the long-loop array. Combining the two estimates and summing over the roots gives an energy change at most $C\delta^2$ for a displacement $\delta e_i$ from the reference field.

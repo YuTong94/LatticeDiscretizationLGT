@@ -343,6 +343,7 @@ import KSRefinement.HolomorphicMatrix
 import KSRefinement.Homogeneous
 import KSRefinement.Identification
 import KSRefinement.ImplicitJet
+import KSRefinement.IncrementLocality
 import KSRefinement.InducedComposition
 import KSRefinement.InducedLift
 import KSRefinement.InfiniteSector
@@ -398,7 +399,9 @@ import KSRefinement.LocalChange
 import KSRefinement.LocalCharge
 import KSRefinement.LocalGaussian
 import KSRefinement.LocalGaussianError
+import KSRefinement.LocalGradient
 import KSRefinement.LocalHaarVolume
+import KSRefinement.LocalMultiplier
 import KSRefinement.LocalRule
 import KSRefinement.Locality
 import KSRefinement.Localization
