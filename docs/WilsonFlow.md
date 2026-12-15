@@ -137,4 +137,12 @@ Here $V_{b,i}(W)$ is the velocity in physical connection units computed from the
 
 [WilsonLinearization](../KSRefinement/WilsonLinearization.lean) differentiates this function at zero. The moving transports multiply fluxes which vanish there. The derivative of the log differential multiplies a vanishing velocity. What remains is the curl contribution and the difference of the endpoint divergences. [Local.laplace_apply](../KSRefinement/WilsonLogLaw.lean) checks the cancellation of all mixed terms and gives exactly $\Delta_h$ with speed one.
 
-This calculation identifies the local vector field. The time-dependent gauge, quadratic stencil, early comparison and late stability still need proofs.
+## The quadratic Wilson stencil
+
+The finite family [Local.stencil](../KSRefinement/WilsonStencil.lean) represents the Taylor coefficient of the actual gauge-fixed field at every mesh. The same finite index type and real weights work on all grids. Its coefficient mass is a finite number independent of the number of sites.
+
+* [WilsonPatchSpin](../KSRefinement/WilsonPatchSpin.lean) proves that a half turn about an axis different from the output color negates that scalar output. For two input coordinates of the same color the two signs multiply to one. Differentiation twice therefore gives [zero coefficient](../KSRefinement/WilsonCoefficients.lean) even if the inputs are at different sites.
+* [WilsonPatchConstant](../KSRefinement/WilsonPatchConstant.lean) proves that the entire quadratic term vanishes on spatially constant arrays. The divergence vanishes identically, and the flux has zero derivative. The transported flux minus the original flux, divided by the square of the ray parameter, tends to zero. The second-order Taylor formula identifies the coefficient.
+* [WilsonTelescope](../KSRefinement/WilsonTelescope.lean) subtracts the central constant-array value and writes each resulting increment as at most two directed steps. The factor $h^{-1}$ left after the quadratic scaling supplies the difference denominator. [Local.stencil_scaled](../KSRefinement/WilsonStencil.lean) verifies the resulting identity.
+
+This supplies the stencil required by the [deterministic criterion](../KSRefinement/SpatialRefinementCriterion.lean). The time-dependent gauge, early comparison and late stability still need proofs.

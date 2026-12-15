@@ -1465,6 +1465,7 @@ import KSRefinement.WilsonBlockVelocity
 import KSRefinement.WilsonBlocking
 import KSRefinement.WilsonCarry
 import KSRefinement.WilsonCell
+import KSRefinement.WilsonCoefficients
 import KSRefinement.WilsonConsistency
 import KSRefinement.WilsonDeviation
 import KSRefinement.WilsonDistance
@@ -1477,6 +1478,8 @@ import KSRefinement.WilsonMaximum
 import KSRefinement.WilsonMotion
 import KSRefinement.WilsonODE
 import KSRefinement.WilsonPatch
+import KSRefinement.WilsonPatchConstant
+import KSRefinement.WilsonPatchSpin
 import KSRefinement.WilsonPeak
 import KSRefinement.WilsonPhysicalTime
 import KSRefinement.WilsonPlaquette
@@ -1486,6 +1489,8 @@ import KSRefinement.WilsonRegularity
 import KSRefinement.WilsonRestriction
 import KSRefinement.WilsonSideVelocity
 import KSRefinement.WilsonSmoothing
+import KSRefinement.WilsonStencil
+import KSRefinement.WilsonTelescope
 import KSRefinement.WilsonTileAverage
 import KSRefinement.WilsonVariation
 import KSRefinement.WilsonVelocity
