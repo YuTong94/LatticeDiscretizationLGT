@@ -1806,6 +1806,26 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.argument_comparison
 #check KS.Tile.ShellChart.free_comparison
 #print axioms KS.Tile.ShellChart.free_comparison
+#check KS.Tile.ShellChart.jacobian_comparison
+#print axioms KS.Tile.ShellChart.jacobian_comparison
+#check KS.Tile.ShellChart.log_change
+#print axioms KS.Tile.ShellChart.log_change
+#check KS.Tile.ShellChart.common_log
+#print axioms KS.Tile.ShellChart.common_log
+#check KS.Tile.ShellChart.shifted_log_comparison
+#print axioms KS.Tile.ShellChart.shifted_log_comparison
+#check KS.Tile.ShellChart.hard_log_comparison
+#print axioms KS.Tile.ShellChart.hard_log_comparison
+#check KS.Tile.ShellChart.bond_comparison
+#print axioms KS.Tile.ShellChart.bond_comparison
+#check KS.Tile.ShellChart.inherited_comparison
+#print axioms KS.Tile.ShellChart.inherited_comparison
+#check KS.Tile.ShellChart.term_comparison
+#print axioms KS.Tile.ShellChart.term_comparison
+#check KS.Tile.ShellChart.origin_comparison
+#print axioms KS.Tile.ShellChart.origin_comparison
+#check KS.Tile.ShellChart.tilt_comparison
+#print axioms KS.Tile.ShellChart.tilt_comparison
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2809,6 +2829,16 @@ run_cmd do
       `KS.Tile.ShellChart.shift_comparison,
       `KS.Tile.ShellChart.argument_comparison,
       `KS.Tile.ShellChart.free_comparison,
+      `KS.Tile.ShellChart.jacobian_comparison,
+      `KS.Tile.ShellChart.log_change,
+      `KS.Tile.ShellChart.common_log,
+      `KS.Tile.ShellChart.shifted_log_comparison,
+      `KS.Tile.ShellChart.hard_log_comparison,
+      `KS.Tile.ShellChart.bond_comparison,
+      `KS.Tile.ShellChart.inherited_comparison,
+      `KS.Tile.ShellChart.term_comparison,
+      `KS.Tile.ShellChart.origin_comparison,
+      `KS.Tile.ShellChart.tilt_comparison,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

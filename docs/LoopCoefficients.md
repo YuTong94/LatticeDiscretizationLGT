@@ -271,6 +271,12 @@ For a non-Gaussian degree, [Schedule.solve](../KSRefinement/RatioSolution.lean) 
 
 [RatioHessian](../KSRefinement/RatioHessian.lean) bounds the change in the Hessian at a common displacement from the two centers. The estimate uses the third derivative of one energy to account for the distance between the centers. [RatioAverage](../KSRefinement/RatioAverage.lean) integrates it along both segments and specializes the transport estimates to identity matrices. [RatioForward](../KSRefinement/RatioForward.lean) applies the mixed Sylvester equation to the positive roots. Finally [RatioBackward](../KSRefinement/RatioBackward.lean) compares the inverse images of a common Morse coordinate, the arguments of the constraint, and the reconstructed free fields. All these steps preserve the comparison exponent $p$ on a uniform small ball in the background and Morse variables. They require regularity and incoming comparison for the interaction.
 
+### Comparing the logarithm of the density
+
+[RatioJacobian](../KSRefinement/RatioJacobian.lean) interpolates one component of the forward map at a time. [RatioLog](../KSRefinement/RatioLog.lean) bounds the change in each diagonal entry of both matrix logarithms at common displacement. The comparison uses the exact factorization of the forward Jacobian and the resolvent bounds for the two matrix pencils. [RatioAxis](../KSRefinement/RatioAxis.lean) moves the displacement and includes the logarithm from the hard constraint. [RatioTerm](../KSRefinement/RatioTerm.lean) controls the Haar factor and the inherited interaction.
+
+For any $0<q<p$, [RatioTilt](../KSRefinement/RatioTilt.lean) proves a bound at exponent $q$ for the uncontracted value and any fixed number of displacement derivatives of the difference of the two tilts at zero. It uses a regular interaction with comparison at $p$ and the adequacy of the chart radii. A first interpolation controls the Jacobian at an exponent strictly between $q$ and $p$. A second interpolation controls the derivatives of the tilt. The Gram contribution cancels before summation.
+
 ## Open work
 
 Construct the regular physical interaction and prove the normalized tensor identities. In particular, deriving the triangular recurrence in (15) still requires controlling how the stationary points vary with the lower entries and the background. Equality of the total energies before Taylor truncation does not give equality of individual rooted derivatives for different assignments.
