@@ -587,7 +587,9 @@ import KSRefinement.SlabVelocity
 import KSRefinement.SliceBounds
 import KSRefinement.SliceDensity
 import KSRefinement.SliceEntropy
+import KSRefinement.SliceExponent
 import KSRefinement.SliceGaussian
+import KSRefinement.SliceIdentity
 import KSRefinement.SliceInterior
 import KSRefinement.SliceLaw
 import KSRefinement.SliceTransfer
@@ -698,6 +700,8 @@ import KSRefinement.TrialPair
 import KSRefinement.TrialPartition
 import KSRefinement.TrialPeak
 import KSRefinement.TrialRegion
+import KSRefinement.TrialRepresentation
+import KSRefinement.TrialSlice
 import KSRefinement.TrialTensorRows
 import KSRefinement.TrialTrace
 import KSRefinement.TrialTransfer

@@ -431,7 +431,20 @@ For a retained output $B$, [the selected density](../KSRefinement/FiberSelection
 
 Write $\delta$ and $\varepsilon$ for bounds on coarse and fine plaquette chord distances. On the entire retained set the [tree comparison](../KSRefinement/SharpRegion.lean) gives $\|z\|_\infty\le C_s\varepsilon$ for the logarithmic free links. Restricting $\|P_By\|_\infty$ to a fixed small window puts $y$ inside the translated Morse domain. [Uniqueness of the hard solution](../KSRefinement/SliceTransfer.lean) identifies the solutions in the Haar and energy charts, even when their radii differ. The artificial inner cutoff in the Haar chart is one there.
 
-For the converse inclusion, suppose all fine plaquettes at the minimum have chord distance at most $\varepsilon/2$. Then a [uniform link Lipschitz estimate](../KSRefinement/BackgroundChange.lean) gives the [inner ball](../KSRefinement/SliceInterior.lean) of radius $\kappa_s\varepsilon$ inside the retained window. [The radii](../KSRefinement/SliceBounds.lean) are chosen before the periods or background. The direct comparison proves the margin if $(12\cdot 2C(L+C_{\rm origin})+1)\delta\le\varepsilon/2$. This condition does not give the gain in (7) when the coarse tolerance is larger. [The shell theorem for this density](../KSRefinement/SliceLaw.lean) still needs a perturbation with its derivative bounds and the pointwise density identity.
+For the converse inclusion, suppose all fine plaquettes at the minimum have chord distance at most $\varepsilon/2$. Then a [uniform link Lipschitz estimate](../KSRefinement/BackgroundChange.lean) gives the [inner ball](../KSRefinement/SliceInterior.lean) of radius $\kappa_s\varepsilon$ inside the retained window. [The radii](../KSRefinement/SliceBounds.lean) are chosen before the periods or background. The direct comparison proves the margin if $(12\cdot 2C(L+C_{\rm origin})+1)\delta\le\varepsilon/2$. This condition does not give the gain in (7) when the coarse tolerance is larger. [The shell theorem for this density](../KSRefinement/SliceLaw.lean) isolates the change of variables from the bounds on the perturbation.
+
+### The exact residual
+
+Let $G_J(t)$ be the Gaussian prefactor for the target coordinates and $G_I(t)$ the one for all fine coordinates. Let $a$ be the reciprocal of the output chart density at zero. The [field-independent logarithm](../KSRefinement/SliceExponent.lean) is $L=\log a+\log G_J(t)-\log G_I(t)$. For $z$ the hard solution at $y$, write $H(z)$ for the product of the two constraint factors, $J(z)$ for the input Haar density and $V(z)$ for the tree average evaluated at the reconstructed links. Put $n(y)=\|P_By\|_2^2/2$.
+
+On the sharp region, after multiplication by $\exp(E(x)/t-L)$ the exact fiber integrand is the pulled-back Gaussian density times $\exp(-W(y))$, where
+
+$$
+ W(y)=\log\det Dw(y-x)-\log H(z)-\log J(z)
+       -\left(\log V(z)+(E(y)-n(y))/t\right).
+$$
+
+[This identity](../KSRefinement/SliceIdentity.lean) uses positivity of every factor. [The trial specialization](../KSRefinement/TrialSlice.lean) proves positivity of the Haar average and handles the change of indices between factored and original periods. [The resulting shell statement](../KSRefinement/TrialRepresentation.lean) applies to the exact normalized mass in the trace theorem and bounds both coordinate counts by nine times the fine volume. It still requires the central margin, radius conditions and a global polynomial perturbation with bounded derivatives that agrees with $W$ on the retained image.
 
 **Local changes can have small interior effects even when the matrices do not agree exactly.** Suppose two matrices obey the same inverse estimate and have forward row bounds $C_1,C_2$ at rate $\eta$. Let $\epsilon$ bound the unweighted rows of the difference restricted to both indices inside the radius-$M$ ball about $x$. For $Q=V/(g/2)$, `Controlled.local_change_le` proves
 
@@ -442,4 +455,4 @@ $$
 
 ## Relation to the main theorem
 
-The constraint Gram matrix and orthogonal splitting are controlled at small curvature. The disintegration of the regular trial integrals is proved. The classical minimum and smooth Morse substitution hold under interaction regularity and a uniform small-curvature condition. The sharper plaquette bound in (7), propagation of the weighted derivative estimates through the nonlinear changes of variables and transformation of the residual mass to the estimated shell integral remain open. The [status guide](Status.md) separates this problem from the finite-lattice construction and the estimates already available for the averaged tent constraint.
+The constraint Gram matrix and orthogonal splitting are controlled at small curvature. The disintegration of the regular trial integrals is proved. The classical minimum and smooth Morse substitution hold under interaction regularity and a uniform small-curvature condition. The sharper plaquette bound in (7), propagation of the weighted derivative estimates through the nonlinear changes of variables and construction of a uniformly controlled perturbation for the exact residual remain open. The [status guide](Status.md) separates this problem from the finite-lattice construction and the estimates already available for the averaged tent constraint.

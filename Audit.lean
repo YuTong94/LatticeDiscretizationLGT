@@ -1032,6 +1032,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Flat.Radii.density_mass
 #check KS.Flat.SliceBounds.represents
 #print axioms KS.Flat.SliceBounds.represents
+#check KS.Flat.slice_exponent
+#print axioms KS.Flat.slice_exponent
+#check KS.Flat.SliceBounds.density_eq
+#print axioms KS.Flat.SliceBounds.density_eq
+#check KS.Flat.SliceBounds.represents_of_residual
+#print axioms KS.Flat.SliceBounds.represents_of_residual
+#check KS.Cube.treeWeight_pos
+#print axioms KS.Cube.treeWeight_pos
+#check KS.Flat.trial_card
+#print axioms KS.Flat.trial_card
+#check KS.Tile.sliceMass_eq
+#print axioms KS.Tile.sliceMass_eq
+#check KS.Tile.slice_represents
+#print axioms KS.Tile.slice_represents
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1648,6 +1662,13 @@ run_cmd do
       `KS.Flat.SliceBounds.inner,
       `KS.Flat.Radii.density_mass,
       `KS.Flat.SliceBounds.represents,
+      `KS.Flat.slice_exponent,
+      `KS.Flat.SliceBounds.density_eq,
+      `KS.Flat.SliceBounds.represents_of_residual,
+      `KS.Cube.treeWeight_pos,
+      `KS.Flat.trial_card,
+      `KS.Tile.sliceMass_eq,
+      `KS.Tile.slice_represents,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
