@@ -33,7 +33,7 @@ The [zero-coordinate identities](../KSRefinement/ChartRoots.lean) recover the co
 
 The [coordinate estimates](../KSRefinement/SpatialJet.lean) attach a separate exponential weight to every derivative at the origin. Each new vertex can be [moved to the first coordinate](../KSRefinement/ContractionDecay.lean) at the cost of a fixed reduction in the exponent. There are at most four contracted pairs. The resulting [weighted absolute sum](../KSRefinement/ContractionSum.lean) factors into single-coordinate sums with bounds from torus growth.
 
-This truncates the **summed coordinates**. The dependence of the remaining derivatives on the exterior background and on periodic winding still needs a separate comparison.
+This truncates the **summed coordinates**. [Localization on the covering lattice](#localization-on-the-covering-lattice) controls the dependence on the exterior background and on periodic winding.
 
 ## Comparison between boxes
 
@@ -193,7 +193,7 @@ For the constraint matrix $L$, [splitting_bounds](../KSRefinement/CubeSplitting.
 
 [The first variation](../KSRefinement/CubeVariation.lean) evaluates a joint derivative on the vector with zero background component and slice component $x-x_0$. For either choice of center, common bounds on the planted sites and the normal term through order $n+2$ give bounds through $n+1$ for [the corrected classical output](../KSRefinement/CubeClassical.lean). [joint_classical](../KSRefinement/CubePlanted.lean) now supplies both sets of bounds. The proof estimates the constrained energy on a product ball before shrinking the background radius to place the stationary points inside it.
 
-For every fixed grouping and every regular incoming interaction, **center_derivatives** and **classical_derivatives** in the same file give subexponential bounds on the cubic tori at every finite order. This settles the classical coefficient of the finite-period derivative estimate. Identifying its Taylor tensors remains a separate question.
+For every fixed grouping and every regular incoming interaction, **center_derivatives** and **classical_derivatives** in the same file give subexponential bounds on the cubic tori at every finite order. This settles the classical coefficient of the finite-period derivative estimate. The [Taylor array construction](#existence-of-the-one-step-taylor-arrays) and the [principal Gaussian identity](#the-principal-gaussian-block-identity) identify the tensors used by the physical trajectory.
 
 ### Parameter integrals on the background space
 
@@ -239,7 +239,7 @@ $$
 \|X_{i+kn,d}-X_{j+kn,d}\|\le C_d (s^{-1/8})^n,\qquad s=2^k.
 $$
 
-For the reverse implication, take the first $k$ arrays as seed values. At each other degree the source at $r$ is $X_{r+k,d}-D_{r,d}X_{r,d}$, independent of the extra argument of earlier entries. The existing transport and comparison estimates prove regularity. Induction then recovers $X$ at every ratio. This is a realization of a prescribed family. Its use still requires proof of the comparison estimate and of the physical equation for that family.
+For the reverse implication, take the first $k$ arrays as seed values. At each other degree the source at $r$ is $X_{r+k,d}-D_{r,d}X_{r,d}$, independent of the extra argument of earlier entries. The existing transport and comparison estimates prove regularity. Induction then recovers $X$ at every ratio. This is a realization of a prescribed family. The [finite-period comparison](#all-six-outputs-with-a-common-weight) and the [construction of the trajectory](#constructing-the-trajectory-from-two-local-laws) verify the additional requirements in the physical application.
 
 [AxialOrbit.change](../KSRefinement/WeightOrbit.lean) applies the construction after decreasing the weight of the entire family. It retains color invariance and canonical arrays. The same file supplies the Gaussian starting orbit with these properties.
 

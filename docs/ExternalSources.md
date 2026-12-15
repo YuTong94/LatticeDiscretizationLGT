@@ -14,6 +14,10 @@ The November version of `Stein.lean` is byte-identical. The change to `PiDensity
 
 The upstream [challenge](https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/ChallengeSpec.lean) concerns the four-dimensional Wilson plaquette measure. Its [chart Jacobians](https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/Work/F05/Jacobian.lean), [Haar jets](https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/Primitives/HAAR_LOG_JETS/Differential.lean) and [Gaussian completion](https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/RG08/Gaussian/Completion.lean) depend on its gauge, blocking and lattice definitions. The KS model uses a heat operator on two-dimensional spatial links, slab endpoints and a deterministic block map. The upstream continuum theorem and the [review group's acceptance checks](https://github.com/yang-mills-group/YM/blob/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028/docs/checks.md) establish no identification of these measures. The single-step estimates in [`KS.Tile.Rules`](../KSRefinement/SingleStep.lean) require a separate argument.
 
+### Use in the physical proof
+
+The transitive dependencies of [`KS.PhysicalParameters.theorem_P`](../KSRefinement/PhysicalTraceBounds.lean) include `KS.ProductLaw.piDensity`, `KS.Shell.law_density`, `KS.Shell.weighted_stein` and the product derivative lemmas in [YMWick](../KSRefinement/YMWick.lean). In particular the argument uses `KS.Shell.Wick.deriv_mean` in the proof of [`tilted_recursion`](../KSRefinement/TiltedWick.lean). The unperturbed `Wick.recursion` is separately verified. The adapted proofs are compiled as local source files.
+
 ## Provenance and reproduction
 
 | Repository | Commit | Entries in the supplied SHA-256 manifest |

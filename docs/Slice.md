@@ -30,7 +30,7 @@ For $S=1/(N2^i)$, the terminal cutoff in Wilson cost is $cS^{49/50}$. Passing fr
 
 [Trajectory.replay_initial](../KSRefinement/ReplayInitial.lean) proves this initial-field hypothesis of §8 for the constructed trajectory. The reverse direction of the likelihood comparison implies absolute continuity with respect to the conditioned physical law, so the entire retained history holds almost surely. The terminal frame is chosen once for all finer cutoffs. No additional exceptional probability is charged for selecting it.
 
-The later sections treat fine fluctuations and their heat-averaged products. The nonlinear flow comparison remains open.
+The later sections treat fine fluctuations and their heat-averaged products. The [lattice Wilson-flow argument](WilsonFlow.md) applies these estimates to the nonlinear evolution.
 
 ## Quantile coupling on a shrinking box
 
@@ -137,7 +137,7 @@ These results apply to one step. Subsequent sections describe the interpolating 
 
 [ReconstructionColor](../KSRefinement/ReconstructionColor.lean) proves simultaneous color equivariance of both derivatives under color invariance at the chosen ratio. [ReconstructionSpin](../KSRefinement/ReconstructionSpin.lean) uses the local inverse and reinserts the reference link. The fluctuation neighborhood can depend on the background. [SeparateGerm](../KSRefinement/SeparateGerm.lean) proves that equality on each such neighborhood still determines both derivatives jointly. It first establishes equality of the full gradients along the zero section, then uses symmetry for the mixed terms.
 
-[ReconstructionCentering](../KSRefinement/ReconstructionCentering.lean) proves that $H_i(LX,MX)$ has mean zero in each output coordinate whenever $X$ is a finite product of unrestricted standard normal color triples and $L,M$ are linear maps commuting with the coordinate half-turns. The inputs can be correlated. [NormalBilinear](../KSRefinement/NormalBilinear.lean) proves integrability by finite expansion. This step establishes the cancellation for the tree-frame Hessian. The variance bounds and the passage to the flowed observable still require separate estimates.
+[ReconstructionCentering](../KSRefinement/ReconstructionCentering.lean) proves that $H_i(LX,MX)$ has mean zero in each output coordinate whenever $X$ is a finite product of unrestricted standard normal color triples and $L,M$ are linear maps commuting with the coordinate half-turns. The inputs can be correlated. [NormalBilinear](../KSRefinement/NormalBilinear.lean) proves integrability by finite expansion. This step establishes the cancellation for the tree-frame Hessian. See [pointwise moments](#moments-at-individual-space-time-points) and [the passage to the flowed observable](WilsonFlow.md#completing-the-deterministic-estimate) for the subsequent estimates.
 
 ## Applying the expansion to an actual replay step
 
@@ -151,7 +151,7 @@ adds at most
 $$
  C\|w-y\|_\infty+C\|p-q\|_\infty(\|p\|_\infty+\|q\|_\infty)
 $$
-to the one-step remainder above. In particular $y$ can be the scaled independent normal draw and $q$ can drop the non-Gaussian background. This result does not yet bound the accumulation of those errors over a history.
+to the one-step remainder above. In particular $y$ can be the scaled independent normal draw and $q$ can drop the non-Gaussian background. [Propagation along the entire hierarchy](#propagation-along-the-physical-hierarchy) controls their accumulation over a history.
 
 ## The linear gauge correction
 
@@ -193,7 +193,7 @@ $$
 
 [AdjustedSpin](../KSRefinement/AdjustedSpin.lean) and [AdjustedCentering](../KSRefinement/AdjustedCentering.lean) prove covariance of the new noise map and the full second coefficient under simultaneous color rotations for color-invariant inputs. In particular $H'(LX,MX)$ is centered, coordinate by coordinate, for color-equivariant linear images of the same unrestricted normal vector.
 
-[InsertedRows](../KSRefinement/InsertedRows.lean), [TripleRows](../KSRefinement/TripleRows.lean) and [AdjustedRows](../KSRefinement/AdjustedRows.lean) prove the exponential absolute row estimates for the adjusted linear and bilinear maps. Moving from the output tail to its head costs at most one coarse cell. The new Hessian term is bounded by the product of two weighted linear sums. The estimates include all fine outputs and both kinds of input axes. The kernel expansions are finite equalities on the physical periods. The probabilistic estimates after composition with the spatial heat kernels remain open.
+[InsertedRows](../KSRefinement/InsertedRows.lean), [TripleRows](../KSRefinement/TripleRows.lean) and [AdjustedRows](../KSRefinement/AdjustedRows.lean) prove the exponential absolute row estimates for the adjusted linear and bilinear maps. Moving from the output tail to its head costs at most one coarse cell. The new Hessian term is bounded by the product of two weighted linear sums. The estimates include all fine outputs and both kinds of input axes. The kernel expansions are finite equalities on the physical periods. The [uniform heat estimates](#uniform-heat-estimates-on-the-actual-normal-history) apply these expansions after spatial smoothing.
 
 ## Propagation along the physical hierarchy
 
@@ -295,7 +295,7 @@ $$
 $$
 The proof telescopes powers around each periodic row. In time, let $A$ and $D$ be the maxima of the absolute values of a differentiable family and its derivative over a common index set. If the $k$-th moments of $U^p A$ and $U^{p+2}D$ are each at most $B U^2$ throughout $0\le u\le1$, then the moment of $\max_u U^p A$ is at most $(4+4k)B$ for $0\le p\le4$. Here $U=\sqrt{u+t^2}$. The theorem states the continuity and attainment requirements explicitly. It applies the fundamental theorem of calculus to each indexed path and checks integrability before exchanging the probability and time integrals.
 
-These two general bounds still require the pointwise estimates to be supplied at the indicated derivative orders. The Wilson flow comparison remains open.
+The next estimates supply the pointwise bounds at the derivative orders required by these two maximal inequalities.
 
 ## Uniform heat estimates on the actual normal history
 
@@ -390,4 +390,4 @@ $$
 $$
 These imply (H1) with $2M$ and give the quadratic hypothesis used in the [Picard estimates](../KSRefinement/Flow.lean). The mismatch is at most $M b^{149/1000}$ on this same event. [StencilCost](../KSRefinement/StencilCost.lean) gives the common size bound, and [StencilEvent](../KSRefinement/StencilEvent.lean) uses the distinct-color product theorem to control every term. No assumption of centering a nonlinear correction is necessary.
 
-The remaining task is to choose the terms for the Wilson vector field and prove the deterministic nonlinear comparison for the corresponding prepared data. The theorem for arbitrary stencils does not identify that vector field.
+[WilsonStencil](../KSRefinement/WilsonStencil.lean) gives the finite family used for the lattice Wilson vector field. Its [derivation from the quadratic term](WilsonFlow.md#the-quadratic-wilson-stencil) proves the color separation and uniform coefficient bound. [WilsonSpatialEstimate](../KSRefinement/WilsonSpatialEstimate.lean) proves the deterministic nonlinear comparison for this family. Applying the criterion yields [the physical spatial refinement theorem](../KSRefinement/PhysicalSpatialRefinement.lean).

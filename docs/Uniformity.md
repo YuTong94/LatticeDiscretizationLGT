@@ -11,7 +11,7 @@
 | When do regular dyadic fields satisfy the smallness conditions? | [`RegularPhase.lean`](../KSRefinement/RegularPhase.lean) · `Decay.regular_refinements` |
 | Which theorem applies to the actual nonlinear constrained energy? | [`ReferenceGap.lean`](../KSRefinement/ReferenceGap.lean) · `Flat.uniform_classical_minimum` |
 | How does one get the change in energy in (8)? | [`Morse.lean`](../KSRefinement/Morse.lean) · `Decay.Phase.Solved.morse` |
-| Which analytic inputs are still needed for (P)? | [`Model.spatial_refinement`](../KSRefinement/SpatialRefinement.lean) and [`Model.response_refinement`](../KSRefinement/ResponseConvergence.lean), with hypotheses explained in the [status guide](Status.md) |
+| Where do these estimates enter (P)? | [`PhysicalParameters.trajectory_exists`](../KSRefinement/PhysicalTrajectory.lean) constructs the physical trajectory. [`PhysicalParameters.spatial_refinement`](../KSRefinement/PhysicalSpatialRefinement.lean) applies the final deterministic estimate, as explained in the [status guide](Status.md). |
 
 ## The uniform estimate
 
@@ -383,7 +383,7 @@ for $j\le i$, $2b,2c\le\sigma^2$, positive decay parameter and arbitrary positiv
 
 [Pointwise finiteness](../KSRefinement/TrialFiber.lean) follows by bounding the sharp integral by the finite continuous-weight slice. Finiteness of the trial measure gives integrability. The real density vanishes off the retained coarse event. For any candidate minimum $E$ and field-independent constant $L$, [the exact residual mass](../KSRefinement/FiberExpansion.lean) is $M(U)=\exp(E(U)/t-L)\,W(U)$ with incoming coupling $t$. This proves the event identity in `Tile.StepData` even before estimating $M$.
 
-[The trace criterion](../KSRefinement/FiberTrace.lean) chooses a common starting level for all the cutoff inequalities over finitely many group lengths. It still needs the shell estimate on the exact $M$, the localization of the coarse Taylor coefficients, the microscopic seed, interaction regularity and control of the observable on successful histories.
+[The trace criterion](../KSRefinement/FiberTrace.lean) chooses a common starting level for all the cutoff inequalities over finitely many group lengths. As inputs it takes the shell estimate on the exact $M$, the localization of the coarse Taylor coefficients, the microscopic seed, interaction regularity and control of the observable on successful histories.
 
 ## How the proof avoids circularity
 
@@ -510,7 +510,7 @@ $$
 $$
 Here $c$ is the slab aspect ratio. The threshold is uniform over both periods and all incoming ratios at fixed grouping length. [First choose the radius](../KSRefinement/PlaquetteScale.lean) so the exponential tail times the radius is small. The Taylor tolerance is then chosen at that radius. [The interior proof](../KSRefinement/InteriorPlaquette.lean) combines the patch comparison with the [exact periodic Gaussian minimizer](Gaussian.md#periodic-slab-energy). [Repetition and gauge covariance](../KSRefinement/EquilibriumCurvature.lean) remove the period threshold.
 
-This proves the margin needed from (7) without assigning the manuscript's particular logarithmic rate to the nonlinear remainder. `Tile.SufficientGroup` is the scalar inequality that the leading coefficient above is at most $1/(4s^{49/100})$. It holds for all sufficiently large $k$. Choosing $\varepsilon=1/(4s^{49/100})$ gives the required $\delta/(2s^{49/100})$ fine chord bound. [The resulting trace theorem](../KSRefinement/LocalizedTrace.lean) still requires localization of the rescaled energy, microscopic data at both thresholds, symmetry, interaction regularity and the successful-history estimates.
+This proves the margin needed from (7) without assigning the manuscript's particular logarithmic rate to the nonlinear remainder. `Tile.SufficientGroup` is the scalar inequality that the leading coefficient above is at most $1/(4s^{49/100})$. It holds for all sufficiently large $k$. Choosing $\varepsilon=1/(4s^{49/100})$ gives the required $\delta/(2s^{49/100})$ fine chord bound. [The resulting trace theorem](../KSRefinement/LocalizedTrace.lean) assumes localization of the rescaled energy, microscopic data at both thresholds, symmetry, interaction regularity and the successful-history estimates.
 
 ### Size and derivative rows of the global tilt
 
@@ -613,4 +613,4 @@ $$
 
 ## Relation to the main theorem
 
-The constraint Gram matrix and orthogonal splitting are controlled at small curvature. The disintegration of the regular trial integrals is proved. The classical minimum and smooth Morse substitution hold under interaction regularity and a uniform small-curvature condition. The uniform derivative estimates now extend through the nonlinear changes of variables to the full shell perturbation. The interior margin required by (7) holds for sufficiently large groups under root color symmetry. Localization of the rescaled coefficients remains open. The [status guide](Status.md) separates this problem from the finite-lattice construction and the estimates already available for the averaged tent constraint.
+The constraint Gram matrix and orthogonal splitting are controlled at small curvature. The disintegration of the regular trial integrals is proved. The classical minimum and smooth Morse substitution hold under interaction regularity and a uniform small-curvature condition. The uniform derivative estimates now extend through the nonlinear changes of variables to the full shell perturbation. The interior margin required by (7) holds for sufficiently large groups under root color symmetry. [Localization on the covering lattice](LoopCoefficients.md#localization-on-the-covering-lattice) supplies the comparison of rescaled coefficients. The [physical trajectory](../KSRefinement/PhysicalTrajectory.lean) supplies interaction regularity and the symmetry used above.

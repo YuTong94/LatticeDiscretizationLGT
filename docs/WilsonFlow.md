@@ -221,7 +221,7 @@ In particular this proves (H10) when $T$ is an inverse power of $K$. The proof i
 * [WilsonGapEquation](../KSRefinement/WilsonGapEquation.lean) subtracts the restarted mild equations exactly. [WilsonGapDefect](../KSRefinement/WilsonGapDefect.lean) integrates the consistency bounds, using $b=\delta^{10}$ to absorb the initial inverse powers of $\delta$.
 * [WilsonGapResponse](../KSRefinement/WilsonGapResponse.lean) bounds the remaining nonlinear difference. [Flow.stability_bound](../KSRefinement/Flow.lean) and a first-crossing argument absorb its contribution with factor at most $1/4$.
 
-The subsequent comparison to the blocked reference and the propagation to all specified trace times are still required.
+The following estimates compare this field to the blocked reference and propagate the error through all the prescribed trace times.
 
 ## The relative equation at later times
 

@@ -3,16 +3,19 @@ type: software
 title: "KS Spatial Refinement — Lean formalization of equal-time thermal Wilson loops"
 message: >-
   Please cite this software and identify the commit used. The repository
-  includes a research draft and a partial Lean formalization. The quantitative
-  convergence theorem has explicit multiscale hypotheses.
+  includes a research draft and a Lean proof of the quantitative spatial
+  refinement theorem for equal-time thermal Wilson loops.
 authors:
   - name: "KS Spatial Refinement contributors"
 version: "0.1.0"
 abstract: >-
   A Lean 4 project for the SU(2) Kogut–Susskind Hamiltonian in two spatial
   dimensions. It constructs the finite-lattice spectrum and heat kernel,
-  relates thermal traces to Euclidean expectations, and proves a conditional
-  spatial refinement estimate for flowed Wilson loops.
+  identifies thermal traces with Euclidean expectations, and proves
+  quantitative dyadic convergence of equal-time thermal correlations of
+  rectangular Wilson loops at positive flow times from the physical
+  parameters. The proof includes absolute summability and the corresponding
+  estimates for connected correlations.
 keywords:
   - Lean 4
   - formal verification

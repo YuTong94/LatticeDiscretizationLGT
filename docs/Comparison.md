@@ -1,6 +1,6 @@
-# From thermal traces to a conditional convergence theorem
+# From thermal traces to the spatial refinement bound
 
-The [status guide](Status.md) identifies the hypotheses at each step. The names below are relative to the Lean namespace `KS`.
+The [physical theorem](../KSRefinement/PhysicalTraceBounds.lean) gives the pair and limit bounds in §1.3. The [status guide](Status.md) identifies the hypotheses of the intermediate reductions. The names below are relative to the Lean namespace `KS`.
 
 ## From the Hamiltonian to the Euclidean law
 
@@ -25,7 +25,7 @@ The proof of the trace identity starts from the spectral series for the Gibbs op
 4. [`GibbsTrace.lean`](../KSRefinement/GibbsTrace.lean) constructs the Gibbs operator as a norm-convergent sum of weighted rank-one projections. `Gibbs.HasTrace A z` means the diagonal of $A$ sums to $z$ in every Hilbert basis indexed by the natural numbers. `Gibbs.trace_mul` proves this for the product of the Gibbs operator with any bounded linear operator, by bounding the double series using Parseval before interchanging sums.
 5. [`PhysicalTrace.lean`](../KSRefinement/PhysicalTrace.lean) constructs the bounded multiplication operator on the gauge-invariant subspace. `Model.gibbs_eigen`, `Model.gibbs_trace_pos` and `Model.insertion_trace` verify the spectral action, positivity of the denominator and the numerator formula. These yield the basis-independent trace ratio used above.
 
-The earlier entry points `assembled_P`, `parseval_P`, `spectral_P` and `theorem_P` remain available. [`transfer_P`](../KSRefinement/Dyadic.lean) provides a separate proof from one-step spectral data. It uses the midpoint on all levels $n\ge1$, so the initial time count may be odd.
+The earlier conditional entry points `assembled_P`, `parseval_P`, `spectral_P` and `KS.theorem_P` remain available. The result from physical parameters is named `KS.PhysicalParameters.theorem_P`. [`transfer_P`](../KSRefinement/Dyadic.lean) provides a separate proof from one-step spectral data. It uses the midpoint on all levels $n\ge1$, so the initial time count may be odd.
 
 ## Two comparisons through a common lattice
 
@@ -44,7 +44,15 @@ $$
 
 The lower bound on $z$ makes the exceptional probability small enough. The upper bound gives $\exp(10^7 z)\le x^{1/5}$, so the positive stability exponent is dominated by the negative term $0.017y$. [`Rate.lean`](../KSRefinement/Rate.lean) and [`Limit.lean`](../KSRefinement/Limit.lean) carry out the comparison and pass to the limit by completeness of the real numbers.
 
+## Applying the estimates to the physical model
+
+For every fixed physical input, [PhysicalTrajectory](../KSRefinement/PhysicalTrajectory.lean) chooses a short aspect and a sufficiently long grouping to obtain the multiscale law comparison. [The physical replay](Slice.md#conditional-draws-along-the-physical-replay) supplies the Gaussian draws, and [the spatial estimates](Slice.md#reduction-to-the-deterministic-wilson-comparison) give simultaneous control of the linear heat fields, quadratic terms and mismatch. These use the same intermediate levels as the law comparison.
+
+[The Wilson estimate](WilsonFlow.md#completing-the-deterministic-estimate) applies to the selected spatial fields. [PhysicalSpatialRefinement](../KSRefinement/PhysicalSpatialRefinement.lean) combines it with the two-grid criterion. [PhysicalTraceBounds](../KSRefinement/PhysicalTraceBounds.lean) identifies the two-sided quantitative statement and the limit for the complex normalized trace. No choice of auxiliary Euclidean time subdivision, comparison law or spatial estimate is required from the caller.
+
 ### The response argument in §11
+
+This earlier conditional alternative is outside the scope of the main proof. [Audit.lean](../Audit.lean) checks the transitive dependencies of the physical theorems to confirm that they do not use it.
 
 [`Tilt.lean`](../KSRefinement/Tilt.lean) proves the convexity and derivative bounds for bounded exponential tilts. [`RoundedResponse.lean`](../KSRefinement/RoundedResponse.lean) handles rounding to a grouped dyadic mesh. [`ResponseTV.lean`](../KSRefinement/ResponseTV.lean) passes from a bound on the absolute logarithmic response to the distance between endpoint laws, using a countable dense set of interpolation parameters and continuity to obtain one common full-measure set.
 
