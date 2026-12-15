@@ -252,6 +252,7 @@ import KSRefinement.FlatTrees
 import KSRefinement.Flow
 import KSRefinement.FlowGauge
 import KSRefinement.FlowTransfer
+import KSRefinement.FluxProjection
 import KSRefinement.FormPolarization
 import KSRefinement.ForwardJet
 import KSRefinement.FrameRotation
@@ -399,6 +400,9 @@ import KSRefinement.LogRows
 import KSRefinement.LogSensitivity
 import KSRefinement.LoopDegree
 import KSRefinement.LoopProjection
+import KSRefinement.MagneticPlane
+import KSRefinement.MagneticSynthesis
+import KSRefinement.MagneticWeight
 import KSRefinement.Main
 import KSRefinement.MassCalculus
 import KSRefinement.MatrixEntries
@@ -444,6 +448,7 @@ import KSRefinement.OmittedPower
 import KSRefinement.OpenApproximation
 import KSRefinement.OrthogonalBounds
 import KSRefinement.OscillatorForm
+import KSRefinement.OscillatorMoment
 import KSRefinement.OscillatorSeries
 import KSRefinement.PairDecay
 import KSRefinement.ParameterRate
@@ -470,6 +475,7 @@ import KSRefinement.PhysicalReplay
 import KSRefinement.PhysicalSector
 import KSRefinement.PhysicalTrace
 import KSRefinement.PhysicalTree
+import KSRefinement.PinnedOscillator
 import KSRefinement.PlacedPlane
 import KSRefinement.PlaneAction
 import KSRefinement.PlaneCharacter
@@ -664,6 +670,7 @@ import KSRefinement.SourceAssembly
 import KSRefinement.SourceDiagram
 import KSRefinement.SpaceTimeDensity
 import KSRefinement.SpatialAxes
+import KSRefinement.SpatialMode
 import KSRefinement.SpatialRefinement
 import KSRefinement.SpatialSlab
 import KSRefinement.SpatialSquare
