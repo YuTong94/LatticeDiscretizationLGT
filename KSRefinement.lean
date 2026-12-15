@@ -276,6 +276,7 @@ import KSRefinement.GaussianLifts
 import KSRefinement.GaussianMatrix
 import KSRefinement.GaussianMinimum
 import KSRefinement.GaussianMoments
+import KSRefinement.GaussianStationary
 import KSRefinement.GibbsTrace
 import KSRefinement.GlobalJacobian
 import KSRefinement.GlobalJet
@@ -511,6 +512,7 @@ import KSRefinement.PulledRows
 import KSRefinement.PureExpansion
 import KSRefinement.PureGaugeGap
 import KSRefinement.QuadraticCoercivity
+import KSRefinement.QuadraticConstraint
 import KSRefinement.QuaternionChart
 import KSRefinement.QuaternionJet
 import KSRefinement.QuaternionLog
