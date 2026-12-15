@@ -70,6 +70,8 @@ import KSRefinement.BlockReflection
 import KSRefinement.BlockSupport
 import KSRefinement.BlockSymbol
 import KSRefinement.BondCost
+import KSRefinement.BondExchange
+import KSRefinement.BondTransfer
 import KSRefinement.BoundedApplication
 import KSRefinement.Bounds
 import KSRefinement.BoxAlignment
@@ -349,6 +351,7 @@ import KSRefinement.ForwardTransfer
 import KSRefinement.FrameComparison
 import KSRefinement.FrameRotation
 import KSRefinement.FrameVariation
+import KSRefinement.FreeBond
 import KSRefinement.FreeCoordinates
 import KSRefinement.FreeGradient
 import KSRefinement.FreeLocality
@@ -409,10 +412,12 @@ import KSRefinement.HardRows
 import KSRefinement.HardSmooth
 import KSRefinement.HardSolution
 import KSRefinement.HardSupport
+import KSRefinement.HeatCollar
 import KSRefinement.HeatComposition
 import KSRefinement.HeatContraction
 import KSRefinement.HeatCoordinates
 import KSRefinement.HeatEvents
+import KSRefinement.HeatExchange
 import KSRefinement.HeatGauge
 import KSRefinement.HeatGenerator
 import KSRefinement.HeatInterpolation

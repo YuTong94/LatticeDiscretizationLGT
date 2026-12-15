@@ -1960,6 +1960,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.PhysicalParameters.start_power
 #check KS.PhysicalParameters.orbit_trace
 #print axioms KS.PhysicalParameters.orbit_trace
+#check KS.Hamiltonian.Poly.Bond.exchange
+#print axioms KS.Hamiltonian.Poly.Bond.exchange
+#check KS.Hamiltonian.Poly.Bond.energy_delta
+#print axioms KS.Hamiltonian.Poly.Bond.energy_delta
+#check KS.Hamiltonian.Poly.Bond.Bound.comp
+#print axioms KS.Hamiltonian.Poly.Bond.Bound.comp
+#check KS.Hamiltonian.Poly.Family.heat_exchange
+#print axioms KS.Hamiltonian.Poly.Family.heat_exchange
+#check KS.Hamiltonian.Poly.Family.free_displacement
+#print axioms KS.Hamiltonian.Poly.Family.free_displacement
+#check KS.Hamiltonian.Poly.Family.collar
+#print axioms KS.Hamiltonian.Poly.Family.collar
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3040,6 +3052,12 @@ run_cmd do
       `KS.PhysicalParameters.short_schedule,
       `KS.PhysicalParameters.start_power,
       `KS.PhysicalParameters.orbit_trace,
+      `KS.Hamiltonian.Poly.Bond.exchange,
+      `KS.Hamiltonian.Poly.Bond.energy_delta,
+      `KS.Hamiltonian.Poly.Bond.Bound.comp,
+      `KS.Hamiltonian.Poly.Family.heat_exchange,
+      `KS.Hamiltonian.Poly.Family.free_displacement,
+      `KS.Hamiltonian.Poly.Family.collar,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
