@@ -14,15 +14,15 @@ open Axial Trial Block Grid Finset Filter Topology
 open scoped Classical
 set_option synthInstance.maxSize 1024
 variable {S : Schedule} {A : Interaction S} {k m l : ℕ}
-  {Q : ShellChart A k} {Y : Q.Assignment} {s C R t D : ℝ}
+  {Y : Assignment S} {s C R t D : ℝ}
 
 open Decay Smooth Box Real
 variable {n : ℕ} {u : ℕ → ℝ}
 
-def Assignment.approximant (Y : Q.Assignment) (m l i : ℕ) (x : LogField) :=
+def Assignment.approximant (Y : Assignment S) (m l i : ℕ) (x : LogField) :=
   Y.periodicRoot m l (angles x) i
 
-def PeriodicBounds (Y : Q.Assignment) (n : ℕ) (s : ℝ) (u : ℕ → ℝ) : Prop :=
+def PeriodicBounds (Y : Assignment S) (n : ℕ) (s : ℝ) (u : ℕ → ℝ) : Prop :=
   ∀ m l, l ∈ range 6 → ∀ i x, ‖x‖ < s → AtBound n (Y.approximant m l i) x (u i)
 
 namespace CoverControl

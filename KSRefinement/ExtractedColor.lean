@@ -43,12 +43,12 @@ open Axial Cover Trial Block Rooted Iteration Envelope Decay Smooth Finset Filte
 open scoped Classical
 set_option synthInstance.maxSize 1024
 variable {S : Schedule} {A : Interaction S} {k m l : ℕ} {s μ : ℝ}
-  {Q : ShellChart A k} {Y : Q.Assignment} {a : KernelCost} {u : ℕ → ℝ} {v : Jets}
+  {Y : Assignment S} {a : KernelCost} {u : ℕ → ℝ} {v : Jets}
 
 open Wilson
 
 theorem CoverControl.taylor_color (H : CoverControl Y)
-    (hc : ColorInvariant S.μ (A.atRatio m)) (d : Degree 5)
+    (hc : Y.admissible m) (d : Degree 5)
     (hd : ContDiffAt ℝ d.k (Y.backgroundRoot m d.ell) 0)
     (b : SU2) (x : LogField) :
     Y.taylorForm m d (fun _ => spinField b x) = Y.taylorForm m d (fun _ => x) := by
@@ -72,7 +72,7 @@ theorem CoverControl.taylor_color (H : CoverControl Y)
 
 theorem CoverControl.represents_color (H : CoverControl Y)
     (hs : 0 < s) (hu : Subexponential u) (hb : PeriodicBounds Y 14 s u)
-    (hc : ColorInvariant S.μ (A.atRatio m)) {hμ : 0 < μ} (hv : Y.Represents hμ m v) :
+    (hc : Y.admissible m) {hμ : 0 < μ} (hv : Y.Represents hμ m v) :
     ColorInvariant μ v := by
   obtain ⟨_,hr,_,hb'⟩ := H.convergence (n := 13) hs hu hb
   intro d z b U

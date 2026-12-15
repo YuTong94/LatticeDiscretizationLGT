@@ -14,9 +14,9 @@ open Axial Trial Block Grid Finset Filter Topology
 open scoped Classical
 set_option synthInstance.maxSize 1024
 variable {S : Schedule} {A : Interaction S} {k m l : ℕ}
-  {Q : ShellChart A k} {Y : Q.Assignment} {s C R t D : ℝ}
+  {Y : Assignment S} {s C R t D : ℝ}
 
-structure BackgroundBounds (Y : Q.Assignment) (s C : ℝ) : Prop where
+structure BackgroundBounds (Y : Assignment S) (s C : ℝ) : Prop where
   pos : 0 < s
   nonneg : 0 ≤ C
   smooth : ∀ m l, l ∈ range 6 → ∀ x : LogField, ‖x‖ ≤ s →
@@ -24,7 +24,7 @@ structure BackgroundBounds (Y : Q.Assignment) (s C : ℝ) : Prop where
   bound : ∀ m l, l ∈ range 6 → ∀ x : LogField, ‖x‖ ≤ s →
     ‖iteratedFDeriv ℝ (cap l + 1) (Y.backgroundRoot m l) x‖ ≤ C
 
-def Assignment.Identifies (Y : Q.Assignment) (m : ℕ) (w : Jets) : Prop :=
+def Assignment.Identifies (Y : Assignment S) (m : ℕ) (w : Jets) : Prop :=
   ∀ d : Iteration.Degree 5, ∀ x : LogField, LocalField x →
     (d.k.factorial:ℝ)⁻¹ * iteratedFDeriv ℝ d.k (Y.backgroundRoot m d.ell) 0 (fun _ => x) =
       Rooted.form S.positive 0 Cover.radius d.k (w d) (fun _ => x)
@@ -55,7 +55,7 @@ theorem segment_smooth {x : LogField} (m : ℕ) (hl : l ∈ range 6) (hx : ‖x�
   intro u hu
   exact ((h.along m hl hx hu).1.comp u (contDiffAt_id.smul contDiffAt_const)).contDiffWithinAt
 
-theorem segment_coefficient (H : CoverControl Y) (hc : ColorInvariant S.μ (A.atRatio m))
+theorem segment_coefficient (H : CoverControl Y) (hc : Y.admissible m)
     {w : Jets} (hi : Y.Identifies m w) (hl : l ∈ range 6)
     (hr : 0 ≤ R) (z : Cover.Site) (U : Links) (p : ℕ) (hp : p ∈ range (cap l + 1)) (hn : p ≠ 0) :
     segmentJet (Y.coverRay m l (angles (cutField R z U))) p =

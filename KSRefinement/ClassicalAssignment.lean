@@ -28,12 +28,18 @@ theorem compensation_zero (hB : B.Regular) (hb : G.R.Adequate) (hu : G.near U)
     (m : ℕ) : ∑ z, Q.compensation G m U z = 0 := by
   simp only [compensation,← mul_sum,sum_collectAt,G.sum_slope hB hb hu, mul_zero]
 
-def compensated (hB : B.Regular) (hb : G.R.Adequate) : Q.Assignment where
+def compensated (_hB : B.Regular) (_hb : G.R.Adequate) : Assignment S where
   outputRoot m U z d := Q.outputRoot m U z d - if d = 0 then Q.compensation G m U z else 0
+  admissible m := ColorInvariant S.μ (A.atRatio m)
+
+def compensated_balance (hB : B.Regular) (hb : G.R.Adequate) :
+    Balance Q (Q.compensated G hB hb) where
   radius := G.P.σ/2
   pos := half_pos G.P.small
+  allowed _ h := h
   balance := by
     intro N T _ _ m U hu d
+    simp only [compensated]
     by_cases hd : d = 0
     · simp only [hd,if_true,sum_sub_distrib,Q.compensation_zero G hB hb hu,sub_zero]
     simp only [if_neg hd,sub_zero]
@@ -62,7 +68,10 @@ def reference (S : Schedule) (k : ℕ) := charts S.quadraticOnly S.quadratic_reg
 theorem reference_adequate (S : Schedule) (k : ℕ) : (reference S k).R.Adequate :=
   charts_adequate S.quadraticOnly S.quadratic_regular k
 
-def stationaryAssignment : Q.Assignment :=
+def stationaryAssignment : Assignment S :=
   Q.compensated (reference S k) S.quadratic_regular (reference_adequate S k)
+
+def stationary_balance : Balance Q Q.stationaryAssignment :=
+  Q.compensated_balance (reference S k) S.quadratic_regular (reference_adequate S k)
 
 end KS.Tile.ShellChart

@@ -2268,6 +2268,44 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Microscopic.Path.slab_gauge
 #check KS.Microscopic.Path.slab_decay
 #print axioms KS.Microscopic.Path.slab_decay
+#check KS.Tile.ShellChart.direct_balance
+#print axioms KS.Tile.ShellChart.direct_balance
+#check KS.Tile.ShellChart.stationary_balance
+#print axioms KS.Tile.ShellChart.stationary_balance
+#check KS.Microscopic.Path.slab_derivatives
+#print axioms KS.Microscopic.Path.slab_derivatives
+#check KS.Microscopic.Path.slab_control
+#print axioms KS.Microscopic.Path.slab_control
+#check KS.Microscopic.Path.slab_identified
+#print axioms KS.Microscopic.Path.slab_identified
+#check KS.Microscopic.Path.microscopic_identification
+#print axioms KS.Microscopic.Path.microscopic_identification
+#check KS.Microscopic.Path.tangent_test
+#print axioms KS.Microscopic.Path.tangent_test
+#check KS.Microscopic.Path.Maxwell.rates
+#print axioms KS.Microscopic.Path.Maxwell.rates
+#check KS.Microscopic.Path.wave_maxwell
+#print axioms KS.Microscopic.Path.wave_maxwell
+#check KS.Microscopic.Path.probe_limit_energy
+#print axioms KS.Microscopic.Path.probe_limit_energy
+#check KS.Microscopic.Path.wave_value
+#print axioms KS.Microscopic.Path.wave_value
+#check KS.Microscopic.Path.quadratic_test
+#print axioms KS.Microscopic.Path.quadratic_test
+#check KS.Microscopic.Path.initial_data
+#print axioms KS.Microscopic.Path.initial_data
+#check KS.Microscopic.Path.initial_orbit
+#print axioms KS.Microscopic.Path.initial_orbit
+#check KS.PhysicalParameters.trajectory_exists
+#print axioms KS.PhysicalParameters.trajectory_exists
+#check KS.PhysicalParameters.Trajectory.rules
+#print axioms KS.PhysicalParameters.Trajectory.rules
+#check KS.PhysicalParameters.Trajectory.failure
+#print axioms KS.PhysicalParameters.Trajectory.failure
+#check KS.PhysicalParameters.Trajectory.refinement
+#print axioms KS.PhysicalParameters.Trajectory.refinement
+#check KS.PhysicalParameters.blocked_power
+#print axioms KS.PhysicalParameters.blocked_power
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3502,6 +3540,25 @@ run_cmd do
       `KS.Microscopic.Path.slab_balance,
       `KS.Microscopic.Path.slab_gauge,
       `KS.Microscopic.Path.slab_decay,
+      `KS.Tile.ShellChart.direct_balance,
+      `KS.Tile.ShellChart.stationary_balance,
+      `KS.Microscopic.Path.slab_derivatives,
+      `KS.Microscopic.Path.slab_control,
+      `KS.Microscopic.Path.slab_identified,
+      `KS.Microscopic.Path.microscopic_identification,
+      `KS.Microscopic.Path.tangent_test,
+      `KS.Microscopic.Path.Maxwell.rates,
+      `KS.Microscopic.Path.wave_maxwell,
+      `KS.Microscopic.Path.probe_limit_energy,
+      `KS.Microscopic.Path.wave_value,
+      `KS.Microscopic.Path.quadratic_test,
+      `KS.Microscopic.Path.initial_data,
+      `KS.Microscopic.Path.initial_orbit,
+      `KS.PhysicalParameters.trajectory_exists,
+      `KS.PhysicalParameters.Trajectory.rules,
+      `KS.PhysicalParameters.Trajectory.failure,
+      `KS.PhysicalParameters.Trajectory.refinement,
+      `KS.PhysicalParameters.blocked_power,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

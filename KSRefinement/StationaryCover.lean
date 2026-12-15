@@ -47,6 +47,6 @@ def StationaryTensors : Prop :=
 theorem matches_of_stationary (hA : A.Regular) (ha : Q.R.Adequate)
     (h : Q.StationaryTensors) : Q.Matches := by
   obtain ⟨s,C,hb,hi⟩ := h
-  exact ⟨_,s,C,Q.stationary_control hA ha,hb,hi⟩
+  exact ⟨_,s,C,⟨Q.stationary_balance⟩,Q.stationary_control hA ha,hb,hi⟩
 
 end KS.Tile.ShellChart

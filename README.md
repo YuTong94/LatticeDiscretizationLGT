@@ -4,7 +4,7 @@
 
 This repository contains a research draft and a Lean 4 formalization for the $2+1$ dimensional $SU(2)$ Kogut–Susskind Hamiltonian. The problem is to control the change in thermal Wilson loop correlations as the spatial lattice spacing is halved at fixed physical volume, temperature, coupling, rectangular contours and positive flow times.
 
-**Lean constructs the finite-lattice model. The spatial convergence claim (P) remains conditional.** Lean proves the uniform short-time expansion for the physical heat kernel and constructs the multiscale interaction from compatible initial tensors. The remaining work is to identify the six microscopic Taylor arrays and to prove the successful-history comparison for flowed observables.
+**Lean proves the common-grid comparison of the physical blocked laws. The Wilson-loop convergence claim (P) remains conditional.** The proof constructs the microscopic Taylor coefficients and their multiscale evolution from the physical data. One analytic input remains for (P), the successful-history bound for the flowed observables.
 
 ## Main results
 
@@ -18,7 +18,9 @@ This repository contains a research draft and a Lean 4 formalization for the $2+
 | Conditional on interaction regularity | [`KS.Flat.classical_coordinates`](KSRefinement/ClassicalCoordinates.lean) | Gives the smooth substitution (8), a uniform inverse domain and the positive forward determinant. |
 | Verified for short aspect and nearby endpoints | [`Path.short_kernel`](KSRefinement/TrackKernel.lean) | Bounds the log error of the explicit fourth-order approximation by $C(2N^2)(Gau)^5$ uniformly in the spatial period. See the [microscopic proof](docs/Microscopic.md). |
 | Verified for all periods | [`Path.uniform_test`](KSRefinement/TrackUniform.lean) | Proves transport, derivative and one-link oscillation bounds on a common short chart. |
-| Conditional on compatible Taylor identification and successful histories | [`identified_trace`](KSRefinement/TrackTrace.lean) | Proves (P) at sufficiently short aspect and sufficiently large grouping. |
+| Verified for sufficiently short aspect | [`Path.initial_orbit`](KSRefinement/TrackQuadratic.lean) | Gives a canonical, color-invariant initial array with the prescribed principal Gaussian part and the microscopic comparison for the true law. |
+| Verified from physical parameters | [`PhysicalParameters.blocked_power`](KSRefinement/PhysicalTrajectory.lean) | Bounds total variation on a common grid by $B e^{-\mathrm{level}(N,n)/32}$ uniformly over all finer cutoffs, for every sufficiently large initial time count. |
+| Conditional on successful histories | [`Trajectory.refinement`](KSRefinement/PhysicalTrajectory.lean) | Proves (P) given the exceptional-set and Wilson-flow estimates on the constructed replay law. |
 | Verified for compatible initial jets | [`InitialJets.build_orbit`](KSRefinement/GaussianStep.lean) | Constructs a regular trajectory with both one-step identities and the prescribed input tensors. |
 | Conditional on the microscopic law estimate for compatible jets | [`start_power`](KSRefinement/OrbitTrace.lean) | Proves the common-grid total variation bound for the blocked physical laws. |
 | Conditional on that microscopic estimate and successful histories | [`orbit_trace`](KSRefinement/OrbitTrace.lean) | Proves (P) for a sufficiently large grouping length. |

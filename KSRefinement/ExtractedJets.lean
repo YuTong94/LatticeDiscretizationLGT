@@ -21,19 +21,19 @@ open Axial Cover Trial Block Rooted Iteration Envelope Decay Smooth Finset Filte
 open scoped Classical
 set_option synthInstance.maxSize 1024
 variable {S : Schedule} {A : Interaction S} {k m l : ℕ} {s μ : ℝ}
-  {Q : ShellChart A k} {Y : Q.Assignment} {a : KernelCost} {u : ℕ → ℝ} {v : Jets}
+  {Y : Assignment S} {a : KernelCost} {u : ℕ → ℝ} {v : Jets}
 
-def Assignment.taylorForm (Y : Q.Assignment) (m : ℕ) (d : Degree 5) : Form LogField d.k :=
+def Assignment.taylorForm (Y : Assignment S) (m : ℕ) (d : Degree 5) : Form LogField d.k :=
   (d.k.factorial:ℝ)⁻¹ • iteratedFDeriv ℝ d.k (Y.backgroundRoot m d.ell) 0
 
-def Assignment.Represents (Y : Q.Assignment) (hμ : 0 < μ) (m : ℕ) (v : Jets) : Prop :=
+def Assignment.Represents (Y : Assignment S) (hμ : 0 < μ) (m : ℕ) (v : Jets) : Prop :=
   ∀ d : Degree 5, ∀ x : LogField, LocalField x →
     Y.taylorForm m d (fun _ => x) = form hμ 0 Cover.radius d.k (v d) (fun _ => x)
 
 theorem Assignment.represents_iff :
     Y.Represents S.positive m v ↔ Y.Identifies m v := Iff.rfl
 
-def Assignment.TaylorDecay (Y : Q.Assignment) (a : KernelCost) : Prop :=
+def Assignment.TaylorDecay (Y : Assignment S) (a : KernelCost) : Prop :=
   ∀ m d, ProbeDecay a (Y.taylorForm m d)
 
 theorem CoverControl.taylor_decay (H : CoverControl Y) (hs : 0 < s) (hu : Subexponential u)

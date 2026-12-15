@@ -15,7 +15,7 @@ set_option synthInstance.maxSize 1024
 variable {S : Schedule} {A : Interaction S} {N T M P k m l : ℕ}
   [NeZero N] [NeZero T] [NeZero M] [NeZero P]
   {U : SpaceTime N T} {V X : Angles} {z : Point N T} {y : Point M P}
-  {R s δ : ℝ} {Q : ShellChart A k} {Y : Q.Assignment}
+  {R s δ : ℝ} {Y : Assignment S}
 
 namespace CoverControl
 variable (H : CoverControl Y) {ρ c : ℝ}
@@ -59,7 +59,7 @@ theorem cutoff_bounds (N : ℕ) [NeZero N] (hr : 0 < ρ) (hc : 0 < c) (hs : 0 < 
   exact ⟨hj,(logBox_chord N hr hc H.factor_pos.le j).trans_lt h₃,h₄,h₅⟩
 
 theorem physical_ray (N : ℕ) [NeZero N] (hr : 0 < ρ) (hc : 0 < c) (hs : 0 < s) :
-    ∃ n : ℕ, ∀ j ≥ n, ∀ T, ∀ [NeZero T], ∀ m, ColorInvariant S.μ (A.atRatio m) →
+    ∃ n : ℕ, ∀ j ≥ n, ∀ T, ∀ [NeZero T], ∀ m, Y.admissible m →
     ∀ U ∈ support (N*2^j) (T*2^j) (width N j c), ∀ z, ∀ l ∈ Finset.range 6,
       let t := localCoupling N ρ j
       let R := logBox H.factor t

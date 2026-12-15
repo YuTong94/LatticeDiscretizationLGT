@@ -17,25 +17,35 @@ variable {S : Schedule} {A : Interaction S} {N T M P k m l : ℕ}
   {U : SpaceTime N T} {V X : Angles} {z : Point N T} {y : Point M P}
   {R s δ : ℝ} {Q : ShellChart A k}
 
-/-- A choice of rooted densities with the same total as the exact
-shell expansion on a common regularity neighborhood. -/
-structure Assignment (Q : ShellChart A k) where
+/-- The functions to be expanded, with the hypothesis needed for
+their gauge invariance. A microscopic density can take this to be true. -/
+structure Assignment (S : Schedule) where
   outputRoot : {N T : ℕ} → [NeZero N] → [NeZero T] → ℕ → SpaceTime N T → Point N T → ℕ → ℝ
+  admissible : ℕ → Prop
+
+/-- For a shell step the chosen sites must reproduce the exact sum on
+a common neighborhood and allow every color-invariant input. -/
+structure Balance (Q : ShellChart A k) (Y : Assignment S) where
   radius : ℝ
   pos : 0 < radius
+  allowed : ∀ m, ColorInvariant S.μ (A.atRatio m) → Y.admissible m
   balance : ∀ N T, ∀ [NeZero N] [NeZero T], ∀ m, ∀ U : SpaceTime N T,
     Axial.Regular radius (lift U) → ∀ l,
-      ∑ z, Q.outputRoot m U z l = ∑ z, outputRoot m U z l
+      ∑ z, Q.outputRoot m U z l = ∑ z, Y.outputRoot m U z l
 
-def direct (Q : ShellChart A k) : Q.Assignment where
+def direct (Q : ShellChart A k) : Assignment S where
   outputRoot := Q.outputRoot
+  admissible m := ColorInvariant S.μ (A.atRatio m)
+
+def direct_balance (Q : ShellChart A k) : Balance Q Q.direct where
   radius := 1
   pos := zero_lt_one
+  allowed _ h := h
   balance := by intros; rfl
 
-variable {Y : Q.Assignment}
+variable {Y : Assignment S}
 
-structure CoverControl (Y : Q.Assignment) where
+structure CoverControl (Y : Assignment S) where
   radius : ℝ
   small : 0 < radius
   cost : KernelCost
@@ -45,7 +55,7 @@ structure CoverControl (Y : Q.Assignment) where
     ∀ (z : Point N T) (y : Point M P) (R : ℝ), 0 ≤ R → Box.Fits N T R → Box.Fits M P R →
     Agrees z y R (lift U) (lift V) → ∀ l ∈ Finset.range 6,
     |Y.outputRoot m U z l - Y.outputRoot m V y l| ≤ cost.size * exp (-cost.rate*R)
-  gauge : ∀ N T, ∀ [NeZero N] [NeZero T], ∀ m, ColorInvariant S.μ (A.atRatio m) →
+  gauge : ∀ N T, ∀ [NeZero N] [NeZero T], ∀ m, Y.admissible m →
     ∀ U : SpaceTime N T, Axial.Regular radius (lift U) →
     ∀ W : SpaceTime N T, ∀ g : Frame, Period N T g → lift W = Axial.gauge g (lift U) →
     ∀ z d, Y.outputRoot m U z d = Y.outputRoot m W z d
@@ -60,11 +70,11 @@ theorem cover_control (Q : ShellChart A k) (hA : A.Regular) (ha : Q.R.Adequate) 
   intro N T _ _ m hc U hu
   exact H N T m hc U (hu.weaken (min_le_right ..))
 
-def Assignment.periodicRoot (Y : Q.Assignment) (m l : ℕ) (V : Angles) (n : ℕ) :=
+def Assignment.periodicRoot (Y : Assignment S) (m l : ℕ) (V : Angles) (n : ℕ) :=
   let z : Point (n+1) (n+1) := 0
   Y.outputRoot m (Box.periodic z V) z l
 
-def Assignment.coverRoot (Y : Q.Assignment) (m l : ℕ) (V : Angles) :=
+def Assignment.coverRoot (Y : Assignment S) (m l : ℕ) (V : Angles) :=
   limUnder atTop (Y.periodicRoot m l V)
 
 theorem fits_eventually (R : ℝ) : ∀ᶠ n : ℕ in atTop, Box.Fits (n+1) (n+1) R := by

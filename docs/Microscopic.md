@@ -1,6 +1,6 @@
 # The microscopic law
 
-The needed estimate is [`KS.Microscopic.Start`](../KSRefinement/OrbitStart.lean) for a compatible fixed coefficient array, on every sufficiently fine spacetime lattice. The comparison is multiplicative and may discard a constant independent of the field.
+[Path.initial_orbit](../KSRefinement/TrackQuadratic.lean) proves [`KS.Microscopic.Start`](../KSRefinement/OrbitStart.lean) for a compatible fixed coefficient array, on every sufficiently fine spacetime lattice. The comparison is multiplicative and may discard a constant independent of the field.
 
 ## Exchanging one link with a free copy
 
@@ -24,7 +24,7 @@ $$
 
 Use the free copy started at $U$. The function $1-q(U_e^{-1}W_e)/r$ has expectation at least one half by [the free first moment](../KSRefinement/FreeBond.lean). Multiply by it on the left. Wherever it is positive we may exchange the two copies and apply the assumed comparison. The resulting free integral is one. The price for this estimate is independent of the number of links.
 
-This is a route to the logarithmic kernel bound in §2 using the heat semigroup. The estimate is useful when $g$ is supported where a cutoff varies and the cost of replacing a single bond provides an exponentially small $C$. Constructing the approximate density with the required differential estimates and identifying its physical Taylor coefficients remain open.
+This is a route to the logarithmic kernel bound in §2 using the heat semigroup. The estimate is useful when $g$ is supported where a cutoff varies and the cost of replacing a single bond provides an exponentially small $C$. The construction of the approximate density and the identification of its Taylor coefficients are given below.
 
 ## Turning the residual into a slab bound
 
@@ -95,7 +95,7 @@ when the one-link oscillations of $p$ and $u_j$ are bounded by $D$ and $D\tau^j$
 * `Uniform` asks for the real transport hierarchy and estimates of `Fields.Bounds` for every initial configuration on sufficiently fine grids.
 * `Identified` asks for rooted Taylor segments of the six total energies with a single array of jets. This is where spatial locality and identification of the leading quadratic form enter the argument.
 
-The theorem does not require an estimate on the error in a derivative of the exact heat kernel. The construction below discharges `Uniform` for the explicit mesh. The Taylor identification, compatibility of the resulting tensors with the trajectory and the history estimate for the observable remain to be proved.
+The theorem does not require an estimate on the error in a derivative of the exact heat kernel. The construction below discharges `Uniform` and `Identified` for the explicit mesh and gives compatible tensors for the trajectory.
 
 ## Short paths in ambient quaternions
 
@@ -227,10 +227,22 @@ $$
 $$
 whenever all the one-link costs are less than $r$. Here $K$ is the physical heat kernel and $P$ is the explicit fourth-order kernel of [SlabTestSeries](../KSRefinement/SlabTestSeries.lean) with the [solved fields](../KSRefinement/TrackFields.lean). This estimate uses the physical generator, the initial normalization and the one-link exchange estimate. It requires no model of killed diffusion.
 
-[TrackTrace](../KSRefinement/TrackTrace.lean) chooses a sufficiently short aspect and supplies the microscopic law comparison from identification of these energies with the rooted array. The trace conclusion still assumes that identification, compatibility of the initial tensors and the successful-history estimate.
+[TrackTrace](../KSRefinement/TrackTrace.lean) chooses a sufficiently short aspect and supplies the microscopic law comparison from identification of these energies with the rooted array. The following arguments verify that identification and the required compatibility. The successful-history estimate is a separate problem.
 
 ## Local spacetime densities
 
 [TrackRotate](../KSRefinement/TrackRotate.lean) and [TrackEquivariance](../KSRefinement/TrackEquivariance.lean) show that endpoint frame rotations commute with the polynomial boundary problem, including at nearby nonunit endpoints. This permits differentiation of the identities. [TrackColor](../KSRefinement/TrackColor.lean) and [TrackInvariant](../KSRefinement/TrackInvariant.lean) prove the rotation law for the left derivatives and momentum. The two color matrices cancel in each contracted term, giving gauge invariance at every order of the transport recurrence.
 
 [TrackSiteAction](../KSRefinement/TrackSiteAction.lean) assigns each spatial vertex its two outgoing kinetic terms and its positive plaquette. It also assigns the signed amplitudes $-c^j w_j$ by their outgoing links. [TrackSlab](../KSRefinement/TrackSlab.lean) proves exact summation on periodic spacetime grids and invariance under periodic changes of frame for $0<c<\mathrm{radius}$ and sufficiently small plaquettes. [TrackSlabBox](../KSRefinement/TrackSlabBox.lean) supplies a common exponential comparison for these six densities between two tori with matching boxes. Only one layer of the box is lost in forming the gauged next endpoint. This proves the finite-volume locality and balance inputs to Taylor extraction.
+
+## Identifying the initial tensors
+
+[TrackSlabJets](../KSRefinement/TrackSlabJets.lean) bounds every fixed order of the derivatives of the rooted densities on a common ball of bounded logarithmic fields. Evaluation at any lifted edge is a bounded linear map of norm at most one. The terminal endpoint uses a product of three links. Both estimates are independent of the period.
+
+[CoverCoefficient](../KSRefinement/CoverCoefficient.lean) now lets a family of site assignments specify the hypothesis for its gauge identity. The physical slab needs no extra hypothesis. Shell matching still requires an explicit `Balance` proof that the sum is exact on a common neighborhood and that color invariance suffices. The direct and stationary choices supply their respective proofs. This allows [TrackAssignment](../KSRefinement/TrackAssignment.lean) to use the same infinite-volume construction and Taylor remainder estimate for the microscopic densities. [TrackInitial](../KSRefinement/TrackInitial.lean) selects a positive exponential weight below the decay rate. Decreasing that weight leaves the finite-volume functions unchanged.
+
+The principal quadratic coefficient requires a separate calculation. [TrackLinear](../KSRefinement/TrackLinear.lean) and [TrackFirstOrder](../KSRefinement/TrackFirstOrder.lean) identify the linearized fixed point by uniqueness. [TrackMaxwell](../KSRefinement/TrackMaxwell.lean) computes the derivative of the projected magnetic force on imaginary quaternions. [TrackPack](../KSRefinement/TrackPack.lean), [TrackSignals](../KSRefinement/TrackSignals.lean) and [TrackPulse](../KSRefinement/TrackPulse.lean) combine the three real periodic Maxwell solutions, including the temporal links in the terminal condition.
+
+[TrackSquareLimit](../KSRefinement/TrackSquareLimit.lean), [TrackEndpoints](../KSRefinement/TrackEndpoints.lean) and [TrackLinearPower](../KSRefinement/TrackLinearPower.lean) give the quadratic limit along each probe. The identity for unit quaternions expresses the plaquette cost as half the squared chord, so only first variations enter this limit. [TrackQuadratic](../KSRefinement/TrackQuadratic.lean) equates it with half the second derivative on every periodic probe. Taking the common limit and using uniqueness of the canonical tensors proves the prescribed quadratic coefficient exactly.
+
+[PhysicalTrajectory](../KSRefinement/PhysicalTrajectory.lean) constructs the regular trajectory from these tensors for every sufficiently large initial time count and arbitrarily large minimum group size. Its `blocked_power` theorem compares the two blocked physical laws in total variation at a common scale. The estimate for flowed loops in `Trajectory.refinement` still assumes `Trajectory.Histories`.

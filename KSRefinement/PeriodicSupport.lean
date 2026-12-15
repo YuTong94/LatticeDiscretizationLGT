@@ -49,8 +49,8 @@ end Axial
 
 namespace Tile.ShellChart
 open Block Finset
-variable {S : Schedule} {A : Interaction S} {k : ℕ} {Q : ShellChart A k}
-  {Y : Q.Assignment} {m l i n : ℕ} {e : Component}
+variable {S : Schedule} {A : Interaction S} {k : ℕ}
+  {Y : Assignment S} {m l i n : ℕ} {e : Component}
 
 theorem signed_radius (i : ℕ) (x : Point (i+1) (i+1)) :
     size (signedSite x) ≤ i := by

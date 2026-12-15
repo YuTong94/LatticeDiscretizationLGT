@@ -15,8 +15,8 @@ set_option synthInstance.maxSize 1024
 variable {S : Schedule} {A : Interaction S} {k : ℕ} {ρ c : ℝ}
 
 def ShellChart.Matches (Q : ShellChart A k) : Prop :=
-  ∃ (Y : Q.Assignment) (s C : ℝ),
-    Nonempty (ShellChart.CoverControl Y) ∧ ShellChart.BackgroundBounds Y s C ∧
+  ∃ (Y : ShellChart.Assignment S) (s C : ℝ),
+    Nonempty (Q.Balance Y) ∧ Nonempty (ShellChart.CoverControl Y) ∧ ShellChart.BackgroundBounds Y s C ∧
     ∀ m, m = 0 ∨ k = S.k → Y.Identifies m (A.atRatio (m+k))
 
 theorem assigned_steps (N : ℕ) [NeZero N] (hA : A.Regular)
@@ -35,8 +35,8 @@ theorem assigned_steps (N : ℕ) [NeZero N] (hA : A.Regular)
           Localized S.μ (localCoupling N ρ j) D (A.atRatio (m+k)) U
             (Shell.rescaleEnergy (localCoupling N ρ i) (localCoupling N ρ j)
               (Q.minimum m U) (Q.coeffs m U)) a := by
-    obtain ⟨Y,s,C,⟨H⟩,hb,hm⟩ := hy k hp hk
-    obtain ⟨n,B,hB,h⟩ := hb.localized H hA (charts_adequate A hA k) N hr hc
+    obtain ⟨Y,s,C,⟨b⟩,⟨H⟩,hb,hm⟩ := hy k hp hk
+    obtain ⟨n,B,hB,h⟩ := hb.localized H b hA (charts_adequate A hA k) N hr hc
     exact ⟨n,B,hB,fun j hj i hij hi T _ m hstep => h j hj i hij hi T m (hs m) (hm m hstep)⟩
   choose! n B hB h using hh
   let I := range (S.k+1)

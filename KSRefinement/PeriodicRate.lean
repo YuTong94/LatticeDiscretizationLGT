@@ -13,18 +13,18 @@ open Axial Cover Trial Block Rooted Iteration Envelope Decay Smooth Finset Filte
 open scoped Classical
 set_option synthInstance.maxSize 1024
 variable {S : Schedule} {A : Interaction S} {k m l : ℕ} {s μ : ℝ}
-  {Q : ShellChart A k} {Y : Q.Assignment} {a : KernelCost} {u : ℕ → ℝ} {v : Jets}
+  {Y : Assignment S} {a : KernelCost} {u : ℕ → ℝ} {v : Jets}
 
 open Real
 variable {p q : ℝ} {d : Degree 5}
 
-def Assignment.cubicJet (Y : Q.Assignment) (m i : ℕ) (d : Degree 5) : Form LogField d.k :=
+def Assignment.cubicJet (Y : Assignment S) (m i : ℕ) (d : Degree 5) : Form LogField d.k :=
   iteratedFDeriv ℝ d.k (Y.approximant m d.ell i) 0
 
-def Assignment.coverJet (Y : Q.Assignment) (m : ℕ) (d : Degree 5) : Form LogField d.k :=
+def Assignment.coverJet (Y : Assignment S) (m : ℕ) (d : Degree 5) : Form LogField d.k :=
   iteratedFDeriv ℝ d.k (Y.backgroundRoot m d.ell) 0
 
-def Assignment.PeriodicRate (Y : Q.Assignment) (p : ℝ) (d : Degree 5) : Prop :=
+def Assignment.PeriodicRate (Y : Assignment S) (p : ℝ) (d : Degree 5) : Prop :=
   ∃ u : ℕ → ℝ, Subexponential u ∧ ∀ i j n b,
     ‖Y.cubicJet (i+S.k*n) b d - Y.cubicJet (j+S.k*n) b d‖ ≤
       u b * ((S.s:ℝ)^(-p))^n

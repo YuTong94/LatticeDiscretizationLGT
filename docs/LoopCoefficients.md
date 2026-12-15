@@ -336,6 +336,6 @@ For a change at positive loop order, the entire classical layer is unchanged. [F
 
 [GaussianStep](../KSRefinement/GaussianStep.lean) applies this identity to each of the three colors. **`ShellChart.quadratic_block` holds at every finite cubic period**, including period one. Passing to the cover proves `Block.physical_gaussian`. Both local laws are now theorems. Given canonical color-invariant input jets with prescribed principal quadratic tensor, **`Block.InitialJets.build_orbit` constructs a regular matched interaction at a positive spatial weight**. Its input tensors agree with the original tensors after removal of the respective weights. The construction includes every preliminary group and every full step at every incoming ratio.
 
-## Open work
+## Physical input
 
-Identify jets of this kind that approximate the physical microscopic law with the required uniform error.
+[Path.initial_orbit](../KSRefinement/TrackQuadratic.lean) constructs compatible jets with the required microscopic error. The [initial tensor calculation](Microscopic.md#identifying-the-initial-tensors) uses the same periodic probes and Maxwell signals as the Gaussian block identity. [Trajectory.rules](../KSRefinement/PhysicalTrajectory.lean) now supplies the physical matching conditions throughout the multiscale argument.

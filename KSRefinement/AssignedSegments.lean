@@ -13,7 +13,7 @@ open Axial Trial Block Grid Finset Filter Topology
 open scoped Classical
 set_option synthInstance.maxSize 1024
 variable {S : Schedule} {A : Interaction S} {k m l : ℕ}
-  {Q : ShellChart A k} {Y : Q.Assignment} {s C R t D : ℝ}
+  {Q : ShellChart A k} {Y : Assignment S} {s C R t D : ℝ}
 
 open Real Cube
 variable {ρ c : ℝ}
@@ -21,7 +21,7 @@ variable {ρ c : ℝ}
 theorem BackgroundBounds.segment (h : BackgroundBounds Y s C)
     (H : CoverControl Y) (hr : 0 < ρ) (hc : 0 < c)
     (hD : max H.cost.size (C * (max 1 (H.linkConstant ρ c))^13) ≤ D)
-    (hm : ColorInvariant S.μ (A.atRatio m))
+    (hm : Y.admissible m)
     {w : Jets} (hi : Y.Identifies m w) (hl : l ∈ range 6)
     (ht : 0 < t) (z : Cover.Site) (U : Links) {F : ℝ}
     (hR : 0 ≤ R) (h₁ : 6*|log t| ≤ S.μ*R) (h₂ : 6*|log t| ≤ H.cost.rate*R)
@@ -46,7 +46,7 @@ theorem BackgroundBounds.segment (h : BackgroundBounds Y s C)
     (pow_le_pow_right₀ (le_max_left ..) (Nat.sub_le ..))) h.nonneg
 
 theorem BackgroundBounds.localized (h : BackgroundBounds Y s C)
-    (H : CoverControl Y) (hA : A.Regular) (ha : Q.R.Adequate)
+    (H : CoverControl Y) (b : Balance Q Y) (hA : A.Regular) (ha : Q.R.Adequate)
     (N : ℕ) [NeZero N] (hr : 0 < ρ) (hc : 0 < c) :
     ∃ (n : ℕ) (B : ℝ), 0 ≤ B ∧ ∀ j ≥ n, ∀ i, j ≤ i → i-j = k →
     ∀ T, ∀ [NeZero T], ∀ m, ColorInvariant S.μ (A.atRatio m) →
@@ -58,7 +58,7 @@ theorem BackgroundBounds.localized (h : BackgroundBounds Y s C)
   obtain ⟨a,hp,hf⟩ := Q.uniform_formula hA ha
   obtain ⟨n,hn⟩ := H.physical_ray N hr hc h.pos
   obtain ⟨n',hn'⟩ := eventually_atTop.mp ((chordScale_zero N c).eventually
-    (ge_mem_nhds (lt_min hp Y.pos)))
+    (ge_mem_nhds (lt_min hp b.pos)))
   refine ⟨max n n',max H.cost.size (C * (max 1 (H.linkConstant ρ c))^13),
     H.cost.nonneg.trans (le_max_left ..),?_⟩
   intro j hj i hij hi T _ m hm hid D hD
@@ -67,11 +67,11 @@ theorem BackgroundBounds.localized (h : BackgroundBounds Y s C)
     have hb := (Cube.belongs (chordScale_pos N j hc) (chordScale_sq N j hc).le hu).weaken
       (hn' j ((le_max_right ..).trans hj))
     refine (hf _ _ m U (hb.weaken (min_le_left ..)) _ _ ?_ l hl).trans
-      (Y.balance _ _ m U (hb.weaken (min_le_right ..)) l)
+      (b.balance _ _ m U (hb.weaken (min_le_right ..)) l)
     rw [localCoupling_ratio N hr hij,hi]
   intro z l hl
-  obtain ⟨h₁,h₂,h₃,h₄,h₅⟩ := hn j ((le_max_left ..).trans hj) T m hm U hu z l hl
-  exact h.segment H hr hc hD hm hid hl (localCoupling_pos hr N j) _ _
+  obtain ⟨h₁,h₂,h₃,h₄,h₅⟩ := hn j ((le_max_left ..).trans hj) T m (b.allowed m hm) U hu z l hl
+  exact h.segment H hr hc hD (b.allowed m hm) hid hl (localCoupling_pos hr N j) _ _
     (logBox_pos H.factor_pos _).le h₁ h₂ h₃ (h₄.trans (min_le_left ..)) h₅
 
 end KS.Tile.ShellChart

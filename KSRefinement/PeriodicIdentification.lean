@@ -14,12 +14,12 @@ open Axial Trial Block Grid Finset Filter Topology
 open scoped Classical
 set_option synthInstance.maxSize 1024
 variable {S : Schedule} {A : Interaction S} {k m l : ℕ}
-  {Q : ShellChart A k} {Y : Q.Assignment} {s C R t D : ℝ}
+  {Y : Assignment S} {s C R t D : ℝ}
 
 open Decay Smooth Real
 variable {v : Jets} {u : ℕ → ℝ}
 
-def Assignment.PeriodicMatching (Y : Q.Assignment) (m : ℕ) (v : Jets) : Prop :=
+def Assignment.PeriodicMatching (Y : Assignment S) (m : ℕ) (v : Jets) : Prop :=
   ∀ d : Iteration.Degree 5, ∀ x : LogField, LocalField x →
     Tendsto (fun i => (d.k.factorial:ℝ)⁻¹ *
       iteratedFDeriv ℝ d.k (Y.approximant m d.ell i) 0 (fun _ => x)) atTop

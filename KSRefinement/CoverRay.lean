@@ -16,12 +16,12 @@ set_option synthInstance.maxSize 1024
 variable {S : Schedule} {A : Interaction S} {N T M P k m l : ℕ}
   [NeZero N] [NeZero T] [NeZero M] [NeZero P]
   {U : SpaceTime N T} {V X : Angles} {z : Point N T} {y : Point M P}
-  {R s δ : ℝ} {Q : ShellChart A k} {Y : Q.Assignment}
+  {R s δ : ℝ} {Y : Assignment S}
 
-def Assignment.coverRay (Y : Q.Assignment) (m l : ℕ) (V : Angles) (u : ℝ) :=
+def Assignment.coverRay (Y : Assignment S) (m l : ℕ) (V : Angles) (u : ℝ) :=
   Y.coverRoot m l (u • V)
 
-theorem Assignment.coverRay_zero (Y : Q.Assignment) (m l : ℕ) (V : Angles) :
+theorem Assignment.coverRay_zero (Y : Assignment S) (m l : ℕ) (V : Angles) :
     Y.coverRay m l V 0 = Y.coverRoot m l 0 := by rw [coverRay,zero_smul]
 
 namespace CoverControl
@@ -40,7 +40,7 @@ theorem ray_compare (hv : Small (H.radius/12) V) (hx : Small (H.radius/12) X)
   H.locality (hv.scale hu) (hx.scale hu) hr (fun e h => by rw [Pi.smul_apply,Pi.smul_apply,he e h])
     _ hl
 
-theorem tree_compare (hc : ColorInvariant S.μ (A.atRatio m))
+theorem tree_compare (hc : Y.admissible m)
     (hu : Axial.Regular δ (lift U)) (hd : 0 ≤ δ) (hs : δ ≤ H.radius)
     (hr : 0 ≤ R) (hz : Box.Fits N T (R+1)) (hδ : 2*R*δ < Chart.width/4)
     (hv : Small (H.radius/12) (treeInput R (site z) (lift U))) (hl : l ∈ Finset.range 6) :
@@ -60,7 +60,7 @@ theorem tree_compare (hc : ColorInvariant S.μ (A.atRatio m))
   exact (rotate_angle (((hu.tree hd _ e).trans (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_left he zero_le_two) hd)).trans_lt hδ)).symm
 
-theorem color (hc : ColorInvariant S.μ (A.atRatio m)) (a : Wilson.SU2)
+theorem color (hc : Y.admissible m) (a : Wilson.SU2)
     (hv : Small (H.radius/12) V) (l : ℕ) :
     Y.coverRoot m l (fun e => Cube.transport a (V e)) = Y.coverRoot m l V := by
   have he : Y.periodicRoot m l (fun e => Cube.transport a (V e)) = Y.periodicRoot m l V := by

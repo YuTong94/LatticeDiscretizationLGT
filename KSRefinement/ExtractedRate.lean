@@ -42,7 +42,7 @@ open Axial Cover Trial Block Rooted Iteration Envelope Decay Smooth Finset Filte
 open scoped Classical
 set_option synthInstance.maxSize 1024
 variable {S : Schedule} {A : Interaction S} {k m l : ℕ} {s μ : ℝ}
-  {Q : ShellChart A k} {Y : Q.Assignment} {a : KernelCost} {u : ℕ → ℝ} {v : Jets}
+  {Y : Assignment S} {a : KernelCost} {u : ℕ → ℝ} {v : Jets}
 
 open Real
 variable {p q : ℝ} {d : Degree 5}

@@ -1,18 +1,21 @@
 # Lean formalization progress on 15 December 2026
 
-**Lean constructs the matched multiscale interaction from compatible initial tensors. The spatial refinement claim (P) remains conditional.** See [the manuscript](manuscript/KS_spatial_refinement_revised.tex) and the [proof status](docs/Status.md).
+**Lean now derives the matched multiscale interaction and the comparison of blocked laws from physical data. The spatial refinement claim (P) remains conditional on the successful-history bound.** See [the manuscript](manuscript/KS_spatial_refinement_revised.tex) and [proof status](docs/Status.md).
 
 ## Current result
 
-[`PhysicalParameters.identified_trace`](KSRefinement/TrackTrace.lean) reduces the coefficient route to a compatible Taylor identification of six explicit microscopic energies and the successful-history bound for the flowed Wilson observables. The same file proves the power-law comparison of the blocked measures from the first input alone.
+[`PhysicalParameters.blocked_power`](KSRefinement/PhysicalTrajectory.lean) gives the common-grid total variation bound for every sufficiently large initial time count. For every prescribed minimum group length it chooses a sufficient group. At every sufficiently large level $n$ it supplies two grouped levels $i,j$ satisfying the scale conditions. The two laws blocked to $i$ from $n$ and any $m \ge n$ are within $B e^{-\mathrm{level}(N,n)/32}$ in total variation. The constant can depend on the physical parameters and scale choices.
+
+[`Trajectory.refinement`](KSRefinement/PhysicalTrajectory.lean) uses one remaining input, `Trajectory.Histories`. The latter requires an exceptional-set bound and a uniform comparison for the nonlinear Wilson flow under the actual replayed law. The next mathematical work is in §§7–9.
 
 * [`Path.short_kernel`](KSRefinement/TrackKernel.lean) proves the uniform short-time expansion of the true physical kernel with a log error bounded by $C(2N^2)(Gau)^5$. It uses the one-link exchange estimate, the solved short characteristic and the period-independent transport bounds. The [microscopic guide](docs/Microscopic.md) gives the derivation and its scope.
 * `81ffd1a` proves the transport hierarchy at arbitrary finite order and `f219bbe` extends the solution for the cutoff test. `d8ed849`, `1e527a6` and `12fb83a` prove spatial locality and bounds for the derivatives of the summed amplitudes.
-* The next microscopic step is [`WKB.Identified`](KSRefinement/SlabSeed.lean) for [`Path.mesh`](KSRefinement/TrackFields.lean), together with [`InitialJets`](KSRefinement/OrbitStage.lean). It requires one period-independent array with the correct leading Gaussian tensor.
+* `b59ccc8` proves exact local summation and gauge invariance of the signed densities and uniform exponential comparison across spacetime boxes.
+* [TrackInitial](KSRefinement/TrackInitial.lean) extracts the infinite, canonical, color-invariant tensors and supplies the Taylor segments for every cutoff width. [TrackQuadratic](KSRefinement/TrackQuadratic.lean) proves that the tangent path is the earlier Maxwell signal and its local energy gives the principal quadratic coefficient. This discharges both `WKB.Identified` and `InitialJets` for the same array.
 * `3d35309` constructs the trajectory from two local laws and the seed.
 * `4be554d` through `dcb8aab` prove the one-step response by comparing classical orders, stationary corrections and the five fluctuation coefficients.
 * `da3d8f7` and `5fa0dcc` prove the principal Gaussian identity by signal nesting and periodization. This discharges both local laws.
-* [OrbitSteps](KSRefinement/OrbitSteps.lean) and [OrbitStart](KSRefinement/OrbitStart.lean) prove the grouped measure tests and transfer the initial law across weights. The microscopic comparison and the observable estimates in §§7–9 remain open.
+* [OrbitSteps](KSRefinement/OrbitSteps.lean) and [OrbitStart](KSRefinement/OrbitStart.lean) prove the grouped measure tests and transfer the initial law across weights. The remaining observable estimates are in §§7–9.
 
 ## Earlier estimates
 
@@ -64,7 +67,7 @@ For fixed $s=2^k$ and every $\varepsilon>0$, [the maximum fine chord](KSRefineme
 
 The [trace logarithms](KSRefinement/MorseTrace.lean) have uniformly bounded diagonal contributions. The exact [change of density](KSRefinement/SliceIdentity.lean) retains the general tree average. For a color-invariant interaction, the classical term cancels and [the five residual coefficients](KSRefinement/GlobalTilt.lean) extend smoothly to all Gaussian coordinates, with exact agreement on the retained image. Lean supplies the common shell scales, support comparisons, both dimension bounds and the auxiliary probability.
 
-The criterion [`PhysicalParameters.uniform_trace`](KSRefinement/UniformTrace.lean) proves (P) under the following remaining hypotheses.
+The earlier criterion [`PhysicalParameters.uniform_trace`](KSRefinement/UniformTrace.lean) has the following hypotheses. The direct trajectory theorem above replaces its microscopic input with the proved law comparison.
 
 * A regular interaction with common color conjugation symmetry for its rooted coefficients.
 * Microscopic `SeedData` and the exceptional-set and Wilson-flow estimates in `Model.Success`.

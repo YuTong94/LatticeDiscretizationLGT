@@ -13,11 +13,11 @@ open Axial Cover Trial Block Rooted Iteration Envelope Decay Smooth Finset Filte
 open scoped Classical
 set_option synthInstance.maxSize 1024
 variable {S : Schedule} {A : Interaction S} {k m l : ℕ} {s μ : ℝ}
-  {Q : ShellChart A k} {Y : Q.Assignment} {a : KernelCost} {u : ℕ → ℝ} {v : Jets}
+  {Y : Assignment S} {a : KernelCost} {u : ℕ → ℝ} {v : Jets}
 
 variable {p q : ℝ} {d : Degree 5}
 
-def Assignment.ValueRate (Y : Q.Assignment) (p : ℝ) (l : ℕ) : Prop :=
+def Assignment.ValueRate (Y : Assignment S) (p : ℝ) (l : ℕ) : Prop :=
   ∃ R : ℝ, 0 < R ∧ ∃ u : ℕ → ℝ, Subexponential u ∧ ∀ i j n b x, ‖x‖ < R →
     ‖Y.approximant (i+S.k*n) l b x - Y.approximant (j+S.k*n) l b x‖ ≤
       u b * ((S.s:ℝ)^(-p))^n

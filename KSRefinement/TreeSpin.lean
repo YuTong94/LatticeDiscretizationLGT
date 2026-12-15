@@ -53,16 +53,16 @@ open Axial Trial Block Filter Topology
 open scoped Classical
 set_option synthInstance.maxSize 1024
 variable {S : Schedule} {A : Interaction S} {k m l : ℕ}
-  {Q : ShellChart A k} {Y : Q.Assignment} {s C : ℝ}
+  {Y : Assignment S} {s C : ℝ}
 
-def Assignment.backgroundRoot (Y : Q.Assignment) (m l : ℕ) (x : LogField) : ℝ :=
+def Assignment.backgroundRoot (Y : Assignment S) (m l : ℕ) (x : LogField) : ℝ :=
   Y.coverRoot m l (angles x)
 
-theorem Assignment.background_ray (Y : Q.Assignment) (m l : ℕ) (x : LogField) :
+theorem Assignment.background_ray (Y : Assignment S) (m l : ℕ) (x : LogField) :
     Y.coverRay m l (angles x) = fun u => Y.backgroundRoot m l (u • x) := rfl
 
 theorem CoverControl.first_zero (H : CoverControl Y)
-    (hc : ColorInvariant S.μ (A.atRatio m)) (l : ℕ)
+    (hc : Y.admissible m) (l : ℕ)
     (hf : DifferentiableAt ℝ (Y.backgroundRoot m l) 0) :
     fderiv ℝ (Y.backgroundRoot m l) 0 = 0 := by
   let f := Y.backgroundRoot m l
