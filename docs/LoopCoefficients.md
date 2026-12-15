@@ -157,6 +157,18 @@ $$
 
 [Gauge invariance](../KSRefinement/SlopeRotation.lean) follows by transporting the first variation under the common source rotation. [The paired segments](../KSRefinement/CenterGap.lean) joining each reference center to its physical center stay in the reference chart at sufficiently small curvature. Their discrepancy has the same exponential interior estimate as the two pairs of centers, with the smaller of their two rates. [Interpolation at parameter zero](../KSRefinement/SlopeTransfer.lean) gives an exponential bound on the difference between the first variations. [Collecting fine sites](../KSRefinement/CompensationTransfer.lean) preserves this estimate, so [stationary_control](../KSRefinement/StationaryCover.lean) supplies all covering-lattice hypotheses for this assignment.
 
+## Passing background derivatives to the limit
+
+[CoverControl.convergence](../KSRefinement/BackgroundLimit.lean) proves a criterion for uniform bounds on the covering lattice. On a ball of bounded logarithm fields suppose the periodic approximant on the cubic torus of side $i+1$ has Fréchet derivatives of orders zero to $n+1$ bounded by $u_i$, uniformly over the ratio and loop order. It suffices that the nonnegative sequence $u$ have the [subexponential growth property](../KSRefinement/Subexponential.lean)
+
+$$
+\sum_{i\ge0}u_i e^{-a i}<\infty\qquad\text{for every }a>0 .
+$$
+
+This includes any fixed polynomial in the volume. Consecutive tori agree on a box of radius $i/2$. Their values have an exponentially small discrepancy. [Dividing each difference by its derivative majorant](../KSRefinement/InteriorSequence.lean) gives common bounds for interior interpolation. Multiplying back still gives exponential decay through order $n$ on a smaller ball. The [local series theorem](../KSRefinement/LocalSeries.lean) differentiates the sum of consecutive differences on that ball. This also gives an [exponential bound on the remaining tail](../KSRefinement/InteriorLimit.lean), including derivatives in operator norm.
+
+With $n=13$, [background_bounds](../KSRefinement/BackgroundLimit.lean) supplies the required Taylor remainder hypothesis. [periodic_iff](../KSRefinement/PeriodicIdentification.lean) proves that matching the tensors of the limiting function is equivalent to convergence of the corresponding derivatives at zero on cubic tori. The two finite-period inputs together suffice for **StationaryTensors**.
+
 ## Open work
 
-Construct the regular physical interaction and prove the background bounds and normalized tensor identities in **StationaryTensors**. In particular, deriving the triangular recurrence in (15) still requires controlling how the stationary points vary with the lower entries and the background. Equality of the total energies before Taylor truncation does not give equality of individual rooted derivatives for different assignments.
+Construct the regular physical interaction, establish the finite-period bound through order 14 and prove the normalized tensor identities. In particular, deriving the triangular recurrence in (15) still requires controlling how the stationary points vary with the lower entries and the background. Equality of the total energies before Taylor truncation does not give equality of individual rooted derivatives for different assignments.

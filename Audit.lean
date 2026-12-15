@@ -1592,6 +1592,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.stationary_control
 #check KS.Tile.ShellChart.matches_of_stationary
 #print axioms KS.Tile.ShellChart.matches_of_stationary
+#check KS.Smooth.AtBound.series
+#print axioms KS.Smooth.AtBound.series
+#check KS.Smooth.interior_limit
+#print axioms KS.Smooth.interior_limit
+#check KS.Tile.ShellChart.CoverControl.convergence
+#print axioms KS.Tile.ShellChart.CoverControl.convergence
+#check KS.Tile.ShellChart.CoverControl.background_bounds
+#print axioms KS.Tile.ShellChart.CoverControl.background_bounds
+#check KS.Tile.ShellChart.CoverControl.derivative_limit
+#print axioms KS.Tile.ShellChart.CoverControl.derivative_limit
+#check KS.Tile.ShellChart.CoverControl.periodic_iff
+#print axioms KS.Tile.ShellChart.CoverControl.periodic_iff
+#check KS.Tile.ShellChart.stationary_tensors
+#print axioms KS.Tile.ShellChart.stationary_tensors
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2488,6 +2502,13 @@ run_cmd do
       `KS.Tile.ShellChart.compensation_locality,
       `KS.Tile.ShellChart.stationary_control,
       `KS.Tile.ShellChart.matches_of_stationary,
+      `KS.Smooth.AtBound.series,
+      `KS.Smooth.interior_limit,
+      `KS.Tile.ShellChart.CoverControl.convergence,
+      `KS.Tile.ShellChart.CoverControl.background_bounds,
+      `KS.Tile.ShellChart.CoverControl.derivative_limit,
+      `KS.Tile.ShellChart.CoverControl.periodic_iff,
+      `KS.Tile.ShellChart.stationary_tensors,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

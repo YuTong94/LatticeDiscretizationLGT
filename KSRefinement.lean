@@ -42,6 +42,7 @@ import KSRefinement.AxialPath
 import KSRefinement.AxialReach
 import KSRefinement.AxialWalk
 import KSRefinement.BackgroundChange
+import KSRefinement.BackgroundLimit
 import KSRefinement.BackwardKernel
 import KSRefinement.BackwardRoute
 import KSRefinement.BackwardTransfer
@@ -413,8 +414,10 @@ import KSRefinement.InteriorEnvelope
 import KSRefinement.InteriorError
 import KSRefinement.InteriorJacobian
 import KSRefinement.InteriorJet
+import KSRefinement.InteriorLimit
 import KSRefinement.InteriorLipschitz
 import KSRefinement.InteriorPlaquette
+import KSRefinement.InteriorSequence
 import KSRefinement.InteriorSlope
 import KSRefinement.InteriorSum
 import KSRefinement.Interpolation
@@ -467,6 +470,7 @@ import KSRefinement.LocalGradient
 import KSRefinement.LocalHaarVolume
 import KSRefinement.LocalMultiplier
 import KSRefinement.LocalRule
+import KSRefinement.LocalSeries
 import KSRefinement.Locality
 import KSRefinement.Localization
 import KSRefinement.LocalizedTrace
@@ -569,6 +573,7 @@ import KSRefinement.PeriodicAction
 import KSRefinement.PeriodicAssignment
 import KSRefinement.PeriodicCover
 import KSRefinement.PeriodicDomain
+import KSRefinement.PeriodicIdentification
 import KSRefinement.PeriodicMinimum
 import KSRefinement.PeriodicResponse
 import KSRefinement.PeriodicSlabLaw
@@ -831,6 +836,7 @@ import KSRefinement.StripNorm
 import KSRefinement.StripReconstruction
 import KSRefinement.StripRows
 import KSRefinement.StripSummation
+import KSRefinement.Subexponential
 import KSRefinement.SumBox
 import KSRefinement.SupercellPattern
 import KSRefinement.SurfaceAverage
