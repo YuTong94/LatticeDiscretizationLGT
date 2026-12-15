@@ -800,6 +800,22 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Flat.HardChart.identity_hessian
 #check KS.Flat.constrained_gap
 #print axioms KS.Flat.constrained_gap
+#check KS.Axial.density_tail
+#print axioms KS.Axial.density_tail
+#check KS.Trial.root_tail
+#print axioms KS.Trial.root_tail
+#check KS.Flat.root_decay
+#print axioms KS.Flat.root_decay
+#check KS.Flat.trial_decay
+#print axioms KS.Flat.trial_decay
+#check KS.Flat.free_decay
+#print axioms KS.Flat.free_decay
+#check KS.Flat.free_tensor_rows
+#print axioms KS.Flat.free_tensor_rows
+#check KS.Flat.free_rows
+#print axioms KS.Flat.free_rows
+#check KS.Flat.free_grad_lipschitz
+#print axioms KS.Flat.free_grad_lipschitz
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1300,6 +1316,14 @@ run_cmd do
       `KS.Flat.HardChart.energy_hessian,
       `KS.Flat.HardChart.identity_hessian,
       `KS.Flat.constrained_gap,
+      `KS.Axial.density_tail,
+      `KS.Trial.root_tail,
+      `KS.Flat.root_decay,
+      `KS.Flat.trial_decay,
+      `KS.Flat.free_decay,
+      `KS.Flat.free_tensor_rows,
+      `KS.Flat.free_rows,
+      `KS.Flat.free_grad_lipschitz,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

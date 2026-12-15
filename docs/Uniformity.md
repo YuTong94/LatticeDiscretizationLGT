@@ -105,7 +105,20 @@ This holds everywhere the solution estimate applies and $\|z\|_\infty<1/3$, for 
 
 [`Smooth.density_bound`](../KSRefinement/SmoothDensity.lean) controls a rooted density in any real normed parameter space. If the derivative of each link at order $j\le n$ has operator norm at most $a^j$, a tuple of length $k$ and radius $R$ costs at most a constant times $(6ka(1+R))^j$. The estimate counts repeated traversals of a periodic link. The exponential weight absorbs $(1+R)^n$, so the original coefficient norm controls the differentiated series. The bound is uniform over the root and the two periods.
 
-[The link extension](../KSRefinement/ClippedLinks.lean) agrees with the exact exponential chart for $\|x\|_\infty<1/3$. [The root estimate](../KSRefinement/SmoothPolynomial.lean) holds before summing over sites. [`Flat.local_derivatives`](../KSRefinement/TrialDerivatives.lean) gives $C_n D V$ for the scaled polynomial and all derivatives through order $n$ in that box when $|t|\le 1$ and every coefficient norm is at most $D$. It allows arbitrary reference fields. This is a bound in the operator norm for the supremum norm. Spatially weighted row bounds for the Hessian require further work.
+[The link extension](../KSRefinement/ClippedLinks.lean) agrees with the exact exponential chart for $\|x\|_\infty<1/3$. [The root estimate](../KSRefinement/SmoothPolynomial.lean) holds before summing over sites. [`Flat.local_derivatives`](../KSRefinement/TrialDerivatives.lean) gives $C_n D V$ for the scaled polynomial and all derivatives through order $n$ in that box when $|t|\le 1$ and every coefficient norm is at most $D$. It allows arbitrary reference fields. This is a bound in the operator norm for the supremum norm. For spatially weighted estimates a separate argument removes the volume factor.
+
+### Spatial decay in the free coordinates
+
+[The tail identity](../KSRefinement/DensityReach.lean) splits the polynomial at any real distance $R$. Tuples whose loops may reach distance $R$ form a new coefficient array at exponent $\mu/2$ with norm at most $D\exp(\mu(1-R)/2)$. [Erasing a free coordinate](../KSRefinement/DirectionalReach.lean) outside that distance leaves the rest unchanged. The chain rule for this projection makes the short contribution vanish whenever any slot of a derivative is that coordinate. This works even if several traversals or derivatives use the same link.
+
+[Each root](../KSRefinement/RootDecay.lean) therefore gives exponential decay in the distance from the root to any specified derivative slot. [Summing over roots](../KSRefinement/TrialDecay.lean) uses two slots $i,j$ and the triangle inequality. The resulting bound for the translated free energy is
+$$
+ |D^n F_B(x)[m_1,\ldots,m_n]|
+ \le C_{k,n} e^{-\mu d(i,j)/6}\prod_l\|m_l\|_\infty ,
+$$
+where two specified slots are coordinate vectors at $i,j$ and may coincide. The distance uses coarse cells. The constants for a regular interaction are uniform in both periods, all incoming ratios, arbitrary backgrounds, $|t|\le 1$ and $\|x\|_\infty<1/3$.
+
+[The higher tensor theorem](../KSRefinement/TrialTensorRows.lean) pins one slot of $D^{n+1}F_B$. It gives a majorant chosen before the evaluation point whose sum over the remaining $n$ slots, weighted by $\exp(\eta\sum_l d(i,j_l))$, is bounded uniformly for $\eta=\mu/(12(n+1))$. [The Hessian and its differences](../KSRefinement/FreeRows.lean) have row bounds at exponent $\mu/12$. The [mean value proof](../KSRefinement/HessianLipschitz.lean) leaves the displacement as an arbitrary direction, giving a bound proportional to its supremum norm. These results concern the free variables before solving the nonlinear equation.
 
 ## Small curvature and the linearized constraint
 
@@ -279,4 +292,4 @@ $$
 
 ## Relation to the main theorem
 
-The constraint Gram matrix and orthogonal splitting are controlled at small curvature. The disintegration of the regular trial integrals is proved. The constrained energy Hessian away from identity, higher spatially weighted interaction derivatives and the transformation of the residual mass to the estimated shell integral remain open. The Morse identity gives the energy along the change of variables. The determinant and the transformed measure require further arguments. The [status guide](Status.md) separates this problem from the finite-lattice construction and the estimates already available for the averaged tent constraint.
+The constraint Gram matrix and orthogonal splitting are controlled at small curvature. The disintegration of the regular trial integrals is proved. The constrained energy Hessian away from identity, the propagation of the weighted derivative estimates through the nonlinear changes of variables and the transformation of the residual mass to the estimated shell integral remain open. The Morse identity gives the energy along the change of variables. The determinant and the transformed measure require further arguments. The [status guide](Status.md) separates this problem from the finite-lattice construction and the estimates already available for the averaged tent constraint.

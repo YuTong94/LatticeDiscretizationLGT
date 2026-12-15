@@ -145,10 +145,13 @@ import KSRefinement.CurvatureBox
 import KSRefinement.CutoffRate
 import KSRefinement.Cutoffs
 import KSRefinement.DecayBasic
+import KSRefinement.DecayRows
+import KSRefinement.DensityReach
 import KSRefinement.DerivativeEnvelope
 import KSRefinement.DerivativeRows
 import KSRefinement.DiagonalProduct
 import KSRefinement.DifferentiatedLimit
+import KSRefinement.DirectionalReach
 import KSRefinement.DiskBounds
 import KSRefinement.Dyadic
 import KSRefinement.DyadicCount
@@ -215,6 +218,7 @@ import KSRefinement.FlowTransfer
 import KSRefinement.FormPolarization
 import KSRefinement.FrameVariation
 import KSRefinement.FreeCoordinates
+import KSRefinement.FreeRows
 import KSRefinement.Functions
 import KSRefinement.FutureHistory
 import KSRefinement.Gauge
@@ -265,6 +269,7 @@ import KSRefinement.HeatSupremum
 import KSRefinement.HeatSurvival
 import KSRefinement.HeatTrace
 import KSRefinement.HeatTrotter
+import KSRefinement.HessianLipschitz
 import KSRefinement.HessianPullback
 import KSRefinement.HistoryTail
 import KSRefinement.HolomorphicMatrix
@@ -434,6 +439,7 @@ import KSRefinement.ResponseConvergence
 import KSRefinement.ResponseTV
 import KSRefinement.RestoreTree
 import KSRefinement.RootAssignment
+import KSRefinement.RootDecay
 import KSRefinement.RootEnergy
 import KSRefinement.RootPlaquette
 import KSRefinement.RootTaylor
@@ -600,6 +606,7 @@ import KSRefinement.TrialBounds
 import KSRefinement.TrialCoefficients
 import KSRefinement.TrialCoercivity
 import KSRefinement.TrialContinuity
+import KSRefinement.TrialDecay
 import KSRefinement.TrialDerivatives
 import KSRefinement.TrialDisintegration
 import KSRefinement.TrialExpansion
@@ -610,6 +617,7 @@ import KSRefinement.TrialPair
 import KSRefinement.TrialPartition
 import KSRefinement.TrialPeak
 import KSRefinement.TrialRegion
+import KSRefinement.TrialTensorRows
 import KSRefinement.TrialTrace
 import KSRefinement.TrialTransfer
 import KSRefinement.TrialVolume
