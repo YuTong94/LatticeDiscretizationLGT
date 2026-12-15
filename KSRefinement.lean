@@ -479,6 +479,7 @@ import KSRefinement.LikelihoodMoment
 import KSRefinement.Limit
 import KSRefinement.LineTaylor
 import KSRefinement.LinearBlock
+import KSRefinement.LinearEquilibrium
 import KSRefinement.LinkArrayChart
 import KSRefinement.LinkCasimir
 import KSRefinement.LinkChart
@@ -533,6 +534,7 @@ import KSRefinement.MeshProduct
 import KSRefinement.Microscopic
 import KSRefinement.MicroscopicMultiplier
 import KSRefinement.Minimum
+import KSRefinement.MinimumDensity
 import KSRefinement.MinimumEquations
 import KSRefinement.MinimumScale
 import KSRefinement.MirrorFace
@@ -702,6 +704,7 @@ import KSRefinement.RatioTerm
 import KSRefinement.RatioTilt
 import KSRefinement.RatioTransport
 import KSRefinement.RayDerivative
+import KSRefinement.RayLeading
 import KSRefinement.RayTaylor
 import KSRefinement.RealKernel
 import KSRefinement.RealMomentum
@@ -923,6 +926,9 @@ import KSRefinement.SylvesterJet
 import KSRefinement.SymmetricArray
 import KSRefinement.SystemAnalytic
 import KSRefinement.SystemSymmetry
+import KSRefinement.TangentDensity
+import KSRefinement.TangentMinimum
+import KSRefinement.TangentTree
 import KSRefinement.TaperCurl
 import KSRefinement.TaperField
 import KSRefinement.TaperPatch

@@ -1858,6 +1858,22 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Block.MatchedOrbit.periodic
 #check KS.Block.InitialJets.construct
 #print axioms KS.Block.InitialJets.construct
+#check KS.Flat.gaussLift_smul
+#print axioms KS.Flat.gaussLift_smul
+#check KS.Tile.ShellChart.linear_equilibrium
+#print axioms KS.Tile.ShellChart.linear_equilibrium
+#check KS.Tile.ShellChart.minimum_derivative
+#print axioms KS.Tile.ShellChart.minimum_derivative
+#check KS.Flat.weightedColors_derivative
+#print axioms KS.Flat.weightedColors_derivative
+#check KS.Flat.density_tangent
+#print axioms KS.Flat.density_tangent
+#check KS.Smooth.leading_difference
+#print axioms KS.Smooth.leading_difference
+#check KS.Tile.ShellChart.density_limit
+#print axioms KS.Tile.ShellChart.density_limit
+#check KS.Tile.ShellChart.higher_limit
+#print axioms KS.Tile.ShellChart.higher_limit
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2887,6 +2903,14 @@ run_cmd do
       `KS.Block.InitialJets.reach,
       `KS.Block.MatchedOrbit.periodic,
       `KS.Block.InitialJets.construct,
+      `KS.Flat.gaussLift_smul,
+      `KS.Tile.ShellChart.linear_equilibrium,
+      `KS.Tile.ShellChart.minimum_derivative,
+      `KS.Flat.weightedColors_derivative,
+      `KS.Flat.density_tangent,
+      `KS.Smooth.leading_difference,
+      `KS.Tile.ShellChart.density_limit,
+      `KS.Tile.ShellChart.higher_limit,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

@@ -296,6 +296,12 @@ The [initial family](../KSRefinement/OrbitStage.lean) uses the entire seed at ra
 
 Under **ResponseLaw** the update keeps the previous matches and fills the new one. [OrbitColor](../KSRefinement/OrbitColor.lean) recovers color symmetry by induction on the ratio using uniqueness on local tests. [OrbitInduction](../KSRefinement/OrbitInduction.lean) starts with exponent $3/16$ after reducing the weight as necessary. Each update chooses an intermediate exponent strictly above $1/8$. Only finitely many updates occur. The end result has positive spatial weight, unchanged microscopic tensors, regularity and color invariance. With **GaussianLaw** it satisfies every required periodic identity.
 
+### The tangent of the physical minimum
+
+[LinearEquilibrium](../KSRefinement/LinearEquilibrium.lean) applies the patch comparison to a globally small background. With the same field on both sides, the matching radius may be arbitrarily large. [minimum_derivative](../KSRefinement/TangentMinimum.lean) identifies the derivative of the minimizing field in absolute logarithms at zero as the three-color Gaussian lift of the sampled direction on the torus.
+
+[TangentTree](../KSRefinement/TangentTree.lean) divides each tree coordinate by the square of one plus the radius. This gives a uniform quadratic remainder in the sup norm and a continuous linear derivative to the space of weighted coordinates. Restoring those factors inside the multilinear form recovers the exact density. [TangentDensity](../KSRefinement/TangentDensity.lean) and [MinimumDensity](../KSRefinement/MinimumDensity.lean) show that the leading coefficient of a degree-$n$ density on the minimizing field is its value on this linearized tree field. All rescaled limits at lower degrees vanish. [RayLeading](../KSRefinement/RayLeading.lean) recovers normalized Taylor coefficients from such limits.
+
 ## Open work
 
 Prove the two local identities and construct the physical microscopic seed. Deriving the triangular recurrence in (15) requires controlling how the stationary points vary with the lower entries and the background. Equality of the total energies before Taylor truncation does not give equality of individual rooted derivatives for different assignments.
