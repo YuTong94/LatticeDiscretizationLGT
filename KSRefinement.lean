@@ -564,9 +564,12 @@ import KSRefinement.PairDecay
 import KSRefinement.PairLocality
 import KSRefinement.PairedSlopes
 import KSRefinement.ParameterGradient
+import KSRefinement.ParameterHard
 import KSRefinement.ParameterLevel
+import KSRefinement.ParameterLinks
 import KSRefinement.ParameterMinimum
 import KSRefinement.ParameterRate
+import KSRefinement.ParameterSites
 import KSRefinement.ParametricWords
 import KSRefinement.Parseval
 import KSRefinement.PartitionFloor

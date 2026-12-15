@@ -177,6 +177,12 @@ For an equation $P(y,f(y))=0$ the proof [selects the local inverse](../KSRefinem
 
 [parameter_level_solution](../KSRefinement/ParameterLevel.lean) applies the same argument to a varying constraint chart. It uses the inverse row bound of two for the rectified constraint and local injectivity of the chart. A bound on the joint derivatives of the rectified equation remains an input. The result allows a solution selected on a different domain provided it solves the equation and stays inside this chart.
 
+### Varying the constraint and the free energy
+
+The independent variables are a bounded field of logarithms $X$ on the cover and a free slice coordinate $z$ on a cubic torus. At each free link the [absolute coordinate](../KSRefinement/ParameterLinks.lean) is the logarithm of the product of the rotation of $z$ with the reference link read from $X$. Each input projection has norm at most one.
+
+On a ball independent of the period, the absolute field realizes exactly the same fine links. [joint_hard](../KSRefinement/ParameterHard.lean) expresses the constraint as the identity-background constraint in absolute coordinates followed by a link quotient. The radius accounts for the $16^k$ bound on grouped link deviations. This gives common bounds at every fixed derivative order. [joint_root and base_bound](../KSRefinement/ParameterSites.lean) give the same conclusion for a rooted polynomial in the free field and each entry of the constraint matrix at zero. The matrix estimate uses one additional derivative, in a direction with zero background component.
+
 ### Classical output on cubic tori
 
 [center_of_sites](../KSRefinement/CubeSites.lean) sums joint site bounds and adds the auxiliary normal energy. Each term is evaluated at the stationary point, with both arguments kept independent while differentiating. The number of fine sites is a cubic polynomial in the period for fixed grouping length.
