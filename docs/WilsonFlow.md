@@ -108,3 +108,14 @@ $$
  \|W_i' W_i^*- b V_i(x)\|\le b^2(J+2KL).
 $$
 To establish consistency with the coarse equation, one also needs the velocity computed by the coarse Wilson stencil on these same products.
+
+## Rectangular curvature average
+
+[WilsonRectangleSplit](../KSRefinement/WilsonRectangleSplit.lean) proves that extending a rectangle to the right multiplies its holonomy on the left by the transported strip holonomy. Extending it upward multiplies on the right. [WilsonDeviation](../KSRefinement/WilsonDeviation.lean) controls the error from adding the corresponding quaternion increments. It uses unitarity to add the chord costs and charges their product to the quadratic remainder.
+
+[WilsonHeat.block_normalized](../KSRefinement/WilsonRectangleSum.lean) gives an estimate at every aligned vertex $x$ of the coarse lattice. For $n=M m$, $b=1/M$ and $\|G\|\le K$, let $G_b$ denote the normalized curvature of the blocked links. Then
+$$
+ \left|G_b(x)-\frac{1}{m^2}\sum_{p,q=0}^{m-1}T_0^p T_1^q G(x)\right|
+ \le b^2 K^2.
+$$
+The sum uses transport along the horizontal segment followed by the vertical one. The estimate allows arbitrary integer ratios and wrap-around.
