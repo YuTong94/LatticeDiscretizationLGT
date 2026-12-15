@@ -37,6 +37,16 @@ This truncates the **summed coordinates**. The dependence of the remaining deriv
 
 ## Comparison between boxes
 
+[Tile.ShellChart.output_locality](../KSRefinement/BoxComparison.lean) proves that if two small-curvature backgrounds agree on the translated radius-$R$ box and both space and time periods of both tori exceed $2R$, then for each $\ell=0,\ldots,5$,
+
+$$
+|F_{\ell,z}(U)-F_{\ell,y}(W)|\le C e^{-\nu R}.
+$$
+
+The curvature threshold, positive rate and prefactor are uniform over the periods and the incoming ratio. The hypotheses on the fixed grouped chart are regularity of the interaction and adequacy of its hard-coordinate radii. The latter can be achieved by [the chart construction](../KSRefinement/HardJet.lean). The comparison is for the root assignment in the site sum, before expansion in the background. It allows the two gauge fields to differ arbitrarily outside the shared box, subject to the curvature condition.
+
+### Scalar inputs for the comparison
+
 [Tile.ShellChart.output_comparison](../KSRefinement/OutputComparison.lean) gives exponential control of all six output roots from the following data.
 
 * Match shell axes within $R$ and scalar roots within $2R$ by bijections preserving the distinguished site. [Tile.Box.alignment](../KSRefinement/BoxAlignment.lean) supplies these maps when all periods exceed $4R$. The [coordinate identities](../KSRefinement/BoxCoordinates.lean) include equality after trimming common increments.
@@ -93,6 +103,12 @@ The two tori can have different dimensions. A [rectangular Sylvester equation](.
 
 [Tile.ShellChart.jacobian_transfer](../KSRefinement/MorseJacobianTransfer.lean) compares the derivatives by interpolation. The [logarithm comparison](../KSRefinement/MorseLogTransfer.lean) controls each diagonal entry of the resulting logarithmic Jacobian, with exponential decay in the distance to the edge of the common box.
 
+### Applying the comparison to the full coefficient
+
+[FreeSiteTransfer](../KSRefinement/FreeSiteTransfer.lean) adds the two errors for the minimum and the trimmed inverse image, then controls the Haar logarithm on each link and the hard-coordinate correction. [ShellTermTransfer](../KSRefinement/ShellTermTransfer.lean) combines these bounds with the Morse logarithm and the inherited density. Every scalar summand now has a bound by a constant times the exponential of minus a positive rate times its distance to the boundary.
+
+[Tile.ShellChart.matched_data](../KSRefinement/BoxComparison.lean) takes the paired coordinates within $R/3$ and the scalar summands within $2R/3$. The remaining distance to the boundary is at least $R/3$ for every summand. This supplies all hypotheses of the comparison across tori, including those used in interpolation of the mixed derivatives.
+
 ## Open work
 
-The exact sums specify the functions that need to be localized. The [manuscript](../manuscript/KS_spatial_refinement_revised.tex) also asks for invariance of each root, exponential comparison of the positive loop orders across periodic boxes, identification of the retained background derivatives with the trial tensors, and uniform Taylor remainders. These are separate estimates. [Tile.physical_local_step](../KSRefinement/RootFormula.lean) shows that providing the [Taylor segments](../KSRefinement/RootTaylor.lean) for these roots suffices for the localization hypothesis of the trace theorem.
+The exact sums specify the functions that need to be localized. The [manuscript](../manuscript/KS_spatial_refinement_revised.tex) also asks for invariance of each root, identification of the retained background derivatives with the trial tensors, and uniform Taylor remainders. These are separate estimates. [Tile.physical_local_step](../KSRefinement/RootFormula.lean) shows that providing the [Taylor segments](../KSRefinement/RootTaylor.lean) for these roots suffices for the localization hypothesis of the trace theorem.

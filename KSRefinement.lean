@@ -66,6 +66,7 @@ import KSRefinement.BlockSymbol
 import KSRefinement.BondCost
 import KSRefinement.Bounds
 import KSRefinement.BoxAlignment
+import KSRefinement.BoxComparison
 import KSRefinement.BoxConstraint
 import KSRefinement.BoxCoordinates
 import KSRefinement.BoxDensity
@@ -305,6 +306,7 @@ import KSRefinement.FreeCoordinates
 import KSRefinement.FreeGradient
 import KSRefinement.FreeLocality
 import KSRefinement.FreeRows
+import KSRefinement.FreeSiteTransfer
 import KSRefinement.FreeTransfer
 import KSRefinement.Functions
 import KSRefinement.FutureHistory
@@ -700,6 +702,7 @@ import KSRefinement.ShellScale
 import KSRefinement.ShellSeries
 import KSRefinement.ShellSolutionTransfer
 import KSRefinement.ShellTail
+import KSRefinement.ShellTermTransfer
 import KSRefinement.ShellTilt
 import KSRefinement.ShellWord
 import KSRefinement.ShiftOrder

@@ -1494,6 +1494,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.jacobian_transfer
 #check KS.Tile.ShellChart.morse_comparison
 #print axioms KS.Tile.ShellChart.morse_comparison
+#check KS.Tile.ShellChart.input_transfer
+#print axioms KS.Tile.ShellChart.input_transfer
+#check KS.Tile.ShellChart.haar_transfer
+#print axioms KS.Tile.ShellChart.haar_transfer
+#check KS.Tile.ShellChart.correction_transfer
+#print axioms KS.Tile.ShellChart.correction_transfer
+#check KS.Tile.ShellChart.term_transfer
+#print axioms KS.Tile.ShellChart.term_transfer
+#check KS.Tile.ShellChart.matched_data
+#print axioms KS.Tile.ShellChart.matched_data
+#check KS.Tile.ShellChart.output_locality
+#print axioms KS.Tile.ShellChart.output_locality
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2341,6 +2353,12 @@ run_cmd do
       `KS.Tile.ShellChart.backward_transfer,
       `KS.Tile.ShellChart.jacobian_transfer,
       `KS.Tile.ShellChart.morse_comparison,
+      `KS.Tile.ShellChart.input_transfer,
+      `KS.Tile.ShellChart.haar_transfer,
+      `KS.Tile.ShellChart.correction_transfer,
+      `KS.Tile.ShellChart.term_transfer,
+      `KS.Tile.ShellChart.matched_data,
+      `KS.Tile.ShellChart.output_locality,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
