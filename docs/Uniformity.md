@@ -218,7 +218,13 @@ $$
  |(LF-a)_j|\le\varepsilon d,\qquad
  |(HF-L^\top p)_i|\le(\varepsilon+C e^{-\mu R/4})d.
 $$
-The first estimate uses agreement to distance five. The second needs agreement to distance $R_0+2R$ for $R\ge0$. The constants $R_0$ and the upper bound on $d$ may depend on $\varepsilon$. The coefficient $C$ is fixed before $\varepsilon$. The proof combines [quadratic Taylor bounds](../KSRefinement/EulerTaylor.lean) with a [change of coordinates](../KSRefinement/ChartTranslation.lean) whose derivative is block diagonal on links. The [force estimate in absolute coordinates](../KSRefinement/AbsoluteGradient.lean) accounts for that derivative.
+The first estimate uses agreement to distance five. The second needs agreement to distance $9+2R$ for $R\ge0$. The uniform upper bound on $d$ may depend on $\varepsilon$. The fixed nine cells account for a column radius of four and an evaluation radius of five. The coefficient $C$ is fixed before $\varepsilon$. The proof combines [quadratic Taylor bounds](../KSRefinement/EulerTaylor.lean) with a [change of coordinates](../KSRefinement/ChartTranslation.lean) whose derivative is block diagonal on links. The [force estimate in absolute coordinates](../KSRefinement/AbsoluteGradient.lean) accounts for that derivative.
+
+[The stability identity](../KSRefinement/EulerInverse.lean) writes $F-Ga$ as a sum of two matrices applied to these residuals. Here $G$ denotes the exact periodic Gaussian minimizer. Both matrices have [uniform exponential rows](../KSRefinement/EulerRows.lean). The [interior estimate](../KSRefinement/EulerStability.lean) now yields the [nonlinear comparison](../KSRefinement/GaussianComparison.lean)
+$$
+ |(F-Ga)_i|\le C(\varepsilon+\exp(-\eta R))d
+$$
+when the backgrounds agree to distance $9+3R$ at $i$. Crucially, $C,\eta$ and the nine-cell offset precede $\varepsilon$. The only smallness threshold depending on $\varepsilon$ is the upper bound on $d$.
 
 ### The small gradient
 

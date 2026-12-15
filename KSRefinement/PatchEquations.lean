@@ -87,27 +87,51 @@ theorem Equilibrium.weaken {b : ℝ} (h : Equilibrium A m B x p b) (hbd : b ≤ 
     Equilibrium A m B x p d :=
   ⟨h.size.trans hbd,h.multiplier.trans hbd,h.feasible,h.stationary⟩
 
+theorem MatchAt.transpose (i : Source N T k) (h : MatchAt (finePos N T k i) 9 B V)
+    (hb : DifferentiableAt ℝ (hard N T k B) x)
+    (hv : DifferentiableAt ℝ (hard N T k V) x) (p : Target N T → ℝ) :
+    ((hardMatrix N T k B x)ᵀ *ᵥ p) i = ((hardMatrix N T k V x)ᵀ *ᵥ p) i := by
+  refine Finset.sum_congr rfl fun a _ => ?_
+  simp only [Matrix.transpose_apply]
+  by_cases he : dist (coarsePos N T a) (finePos N T k i) ≤ 4
+  · have ha : MatchAt (coarsePos N T a) 5 B V := h.shrink (by linarith only [he])
+    have hc : (fun t : ℝ => hard N T k B (x+t • unit i) a) =
+        (fun t : ℝ => hard N T k V (x+t • unit i) a) := by
+      funext t
+      have hh := ha.group a (x+t • unit i)
+      unfold background at hh
+      simp only [hard,constraint,hh,ha (site a.1.1,a.1.2) (by rw [coarse_center]; simp)]
+    have hd := congrArg (fun f => deriv f 0) hc
+    simp only [hard,array_line] at hd
+    rw [hardMatrix_entry hb,hardMatrix_entry hv]
+    exact congrArg (· * p a) hd
+  rw [not_not.mp (mt (hard_band hb a i) he),not_not.mp (mt (hard_band hv a i) he)]
+
 theorem force_residual (A : Interaction S) (hA : A.Regular) (k : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ ε : ℝ, 0 < ε → ∃ L u : ℝ, 0 < L ∧ 0 < u ∧
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ ε : ℝ, 0 < ε → ∃ u : ℝ, 0 < u ∧
       ∀ N T, ∀ [NeZero N] [NeZero T], ∀ {m B} {x : Source N T k → ℝ} {p d V R},
       Equilibrium A m B x p d → Repeats N T V → 0 < d → d ≤ u → 0 ≤ R →
       Axial.Regular d B → Axial.Regular d V → (∀ e, gap (V e) ≤ d) →
-      ∀ i, MatchAt (finePos N T k i) (L+(R+R)) B V →
+      ∀ i, MatchAt (finePos N T k i) (9+(R+R)) B V →
       |(gaussianMatrix N T k (2^m) S.c *ᵥ absoluteField V x -
         (constraintMatrix N T k)ᵀ *ᵥ p) i| ≤ (ε+C*exp (-(S.μ/4)*R))*d := by
   obtain ⟨C,hc,hg⟩ := local_gradient A hA k
   refine ⟨C,hc,fun ε he => ?_⟩
-  obtain ⟨L,u,hL,hu,hl⟩ := local_multiplier k (half_pos he)
+  obtain ⟨_,u,_,hu,hl⟩ := local_multiplier k (half_pos he)
   obtain ⟨s,hs,ha⟩ := absolute_gradient A hA k (half_pos he)
-  refine ⟨L,min u (min s (1/25)),hL,by positivity,?_⟩
+  obtain ⟨b,hb,hb'⟩ := box_diff k
+  refine ⟨min (min u b) (min s (1/25)),by positivity,?_⟩
   intro N T _ _ m B x p d V R h hv hd hd' hr hB hV hw i hi
-  obtain ⟨h1,h2,h3⟩ := (le_min_iff.mp hd').imp id le_min_iff.mp
+  obtain ⟨⟨h1,h4⟩,h2,h3⟩ := (le_min_iff.mp hd').imp le_min_iff.mp le_min_iff.mp
   have ht := hg N T B V m (by norm_num : |(0:ℝ)| ≤ 1) hd h3 hr hB hV x h.size i
-    (hi.shrink (by rw [dist_self,add_zero]; exact le_add_of_nonneg_left hL.le))
-  have hn := ((hi.shrink (z' := finePos N T k i) (r := L) (by
-    rw [dist_self,add_zero]; exact le_add_of_nonneg_right (by positivity))).near_one hw)
-  have hm := hl N T B (hB.weaken h1) x (h.size.trans h1) i
-    (hn.recenter (by rw [dist_self,add_zero]) h1) p
+    (hi.shrink (by rw [dist_self,add_zero]; exact le_add_of_nonneg_left (by norm_num)))
+  have hn : MatchAt (finePos N T k i) 9 B V :=
+    hi.shrink (by rw [dist_self,add_zero]; exact le_add_of_nonneg_right (by positivity))
+  have hq' := hn.transpose i (hb' N T B (hB.weaken h4) x (h.size.trans h4))
+    (hb' N T V (hV.weaken h4) x (h.size.trans h4)) p
+  have hm := hl N T V (hV.weaken h1) x (h.size.trans h1) i
+    (fun e _ => by rw [Pi.one_apply,one_mul,gap_inv]; exact (hw e).trans h1) p
+  rw [← hq'] at hm
   have hm' := hm.trans (mul_le_mul_of_nonneg_left h.multiplier (half_pos he).le)
   have hq := (norm_le_pi_norm _ i).trans (ha N T m V hv h2 hw x h.size)
   rw [Real.norm_eq_abs,Pi.sub_apply,abs_sub_comm] at hq

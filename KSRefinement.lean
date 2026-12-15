@@ -228,6 +228,9 @@ import KSRefinement.EquilibriumAction
 import KSRefinement.EquilibriumGauge
 import KSRefinement.EquilibriumRepeat
 import KSRefinement.Euclidean
+import KSRefinement.EulerInverse
+import KSRefinement.EulerRows
+import KSRefinement.EulerStability
 import KSRefinement.EulerTaylor
 import KSRefinement.EvenCut
 import KSRefinement.ExactBoard
@@ -278,6 +281,7 @@ import KSRefinement.FutureHistory
 import KSRefinement.Gauge
 import KSRefinement.Gaussian
 import KSRefinement.GaussianCoefficient
+import KSRefinement.GaussianComparison
 import KSRefinement.GaussianCubic
 import KSRefinement.GaussianHierarchy
 import KSRefinement.GaussianLifts
