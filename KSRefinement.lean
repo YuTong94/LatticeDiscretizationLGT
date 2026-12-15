@@ -222,6 +222,7 @@ import KSRefinement.CubeTerm
 import KSRefinement.CubeTilt
 import KSRefinement.CubeTree
 import KSRefinement.CubeVariation
+import KSRefinement.CubicComparison
 import KSRefinement.CurlEstimate
 import KSRefinement.CurlExtraction
 import KSRefinement.CurlHessian
@@ -420,6 +421,7 @@ import KSRefinement.HessianJet
 import KSRefinement.HessianLipschitz
 import KSRefinement.HessianPullback
 import KSRefinement.HessianTransfer
+import KSRefinement.HighInterpolation
 import KSRefinement.HistoryTail
 import KSRefinement.HolomorphicMatrix
 import KSRefinement.Homogeneous
@@ -872,6 +874,7 @@ import KSRefinement.SquareSmooth
 import KSRefinement.SquareTransfer
 import KSRefinement.Stability
 import KSRefinement.StationaryCover
+import KSRefinement.StationaryRate
 import KSRefinement.StationaryRotation
 import KSRefinement.StepCost
 import KSRefinement.StepIntegral

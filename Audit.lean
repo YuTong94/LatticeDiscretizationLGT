@@ -1762,6 +1762,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.CoverControl.normalized_rate
 #check KS.Tile.ShellChart.CoverControl.extracted_rate
 #print axioms KS.Tile.ShellChart.CoverControl.extracted_rate
+#check KS.Smooth.first_fraction
+#print axioms KS.Smooth.first_fraction
+#check KS.Smooth.higher_rate
+#print axioms KS.Smooth.higher_rate
+#check KS.Block.cubic_comparison
+#print axioms KS.Block.cubic_comparison
+#check KS.Tile.ShellChart.Assignment.ValueRate.derivative
+#print axioms KS.Tile.ShellChart.Assignment.ValueRate.derivative
+#check KS.Tile.ShellChart.stationary_rate
+#print axioms KS.Tile.ShellChart.stationary_rate
+#check KS.Tile.ShellChart.stationary_origin
+#print axioms KS.Tile.ShellChart.stationary_origin
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2743,6 +2755,12 @@ run_cmd do
       `KS.Tile.ShellChart.CoverControl.cubic_error,
       `KS.Tile.ShellChart.CoverControl.normalized_rate,
       `KS.Tile.ShellChart.CoverControl.extracted_rate,
+      `KS.Smooth.first_fraction,
+      `KS.Smooth.higher_rate,
+      `KS.Block.cubic_comparison,
+      `KS.Tile.ShellChart.Assignment.ValueRate.derivative,
+      `KS.Tile.ShellChart.stationary_rate,
+      `KS.Tile.ShellChart.stationary_origin,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

@@ -255,6 +255,12 @@ For a non-Gaussian degree, [Schedule.solve](../KSRefinement/RatioSolution.lean) 
 
 [CoverControl.extracted_rate](../KSRefinement/ExtractedRate.lean) proves this conclusion for the weighted array norm at any sufficiently small positive weight. It combines the estimate on the derivative with exponential decay in the farthest argument before summing the entries. The result is conditional on the finite-period comparison at the chosen degree.
 
+### Finite-period values suffice
+
+[higher_rate](../KSRefinement/HighInterpolation.lean) controls any fixed derivative order at any strictly smaller exponent, using sufficiently many bounded derivatives on a ball. The order needed is independent of the ball radius, the dimension and the period. For the first derivative, $n+1$ bounded derivatives retain the fraction $n/(n+2)$ of the value exponent. Applying the previous estimate to the function and then to its first derivative gives a second derivative bound at the square of the previous fraction. Balancing this against the value on a short line gives the next fraction.
+
+[cubic_comparison](../KSRefinement/CubicComparison.lean) allows the normed space to vary with the period. [stationary_rate](../KSRefinement/StationaryRate.lean) combines this with the high derivative estimates already proved for the actual stationary assignment. It suffices to bound the change of the **values** of the coefficient on a common small ball in the background. The cost may grow subexponentially in the side of the torus. This comparison between different incoming ratios is distinct from comparing two periods at the same incoming ratio.
+
 ## Open work
 
 Construct the regular physical interaction and prove the normalized tensor identities. In particular, deriving the triangular recurrence in (15) still requires controlling how the stationary points vary with the lower entries and the background. Equality of the total energies before Taylor truncation does not give equality of individual rooted derivatives for different assignments.
