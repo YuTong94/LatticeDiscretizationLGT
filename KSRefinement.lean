@@ -188,8 +188,11 @@ import KSRefinement.EnergyChannels
 import KSRefinement.EnergyData
 import KSRefinement.EnergyDensity
 import KSRefinement.EnergyGradient
+import KSRefinement.EnergyMinimum
 import KSRefinement.EnergyOverlap
+import KSRefinement.EnergySpectrum
 import KSRefinement.EnergyWeight
+import KSRefinement.EnergyWell
 import KSRefinement.Envelope
 import KSRefinement.Euclidean
 import KSRefinement.EvenCut
@@ -351,6 +354,7 @@ import KSRefinement.MatrixEntries
 import KSRefinement.MeasureRatio
 import KSRefinement.Microscopic
 import KSRefinement.Minimum
+import KSRefinement.MinimumScale
 import KSRefinement.MirrorFace
 import KSRefinement.MixedBoard
 import KSRefinement.MixedBounds
@@ -470,6 +474,7 @@ import KSRefinement.RootVariation
 import KSRefinement.RootedJets
 import KSRefinement.RoundedResponse
 import KSRefinement.RowControl
+import KSRefinement.RowVelocity
 import KSRefinement.SaddleInverse
 import KSRefinement.SaddleRegularity
 import KSRefinement.SaddleTest
@@ -650,6 +655,7 @@ import KSRefinement.TwistedSection
 import KSRefinement.UniformChart
 import KSRefinement.UniformEvaluation
 import KSRefinement.UniformHistory
+import KSRefinement.UniformMinimum
 import KSRefinement.UniformPatch
 import KSRefinement.UniformPulled
 import KSRefinement.UniformSpan

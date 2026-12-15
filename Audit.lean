@@ -866,6 +866,26 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Flat.EnergyBounds.hessian_close
 #check KS.Flat.uniform_energy_bounds
 #print axioms KS.Flat.uniform_energy_bounds
+#check KS.Decay.morse_on_segment
+#print axioms KS.Decay.morse_on_segment
+#check KS.Decay.RowControl.velocity
+#print axioms KS.Decay.RowControl.velocity
+#check KS.Flat.fine_spectrum
+#print axioms KS.Flat.fine_spectrum
+#check KS.Flat.EnergyBounds.gap
+#print axioms KS.Flat.EnergyBounds.gap
+#check KS.Flat.minimum_scale
+#print axioms KS.Flat.minimum_scale
+#check KS.Flat.MinimumScale.averaged
+#print axioms KS.Flat.MinimumScale.averaged
+#check KS.Flat.MinimumScale.minimize
+#print axioms KS.Flat.MinimumScale.minimize
+#check KS.Flat.EnergyWell.morse
+#print axioms KS.Flat.EnergyWell.morse
+#check KS.Flat.uniform_minimum
+#print axioms KS.Flat.uniform_minimum
+#check KS.Flat.identity_minimum
+#print axioms KS.Flat.identity_minimum
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1399,6 +1419,16 @@ run_cmd do
       `KS.Flat.constrained_rows,
       `KS.Flat.EnergyBounds.hessian_close,
       `KS.Flat.uniform_energy_bounds,
+      `KS.Decay.morse_on_segment,
+      `KS.Decay.RowControl.velocity,
+      `KS.Flat.fine_spectrum,
+      `KS.Flat.EnergyBounds.gap,
+      `KS.Flat.minimum_scale,
+      `KS.Flat.MinimumScale.averaged,
+      `KS.Flat.MinimumScale.minimize,
+      `KS.Flat.EnergyWell.morse,
+      `KS.Flat.uniform_minimum,
+      `KS.Flat.identity_minimum,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

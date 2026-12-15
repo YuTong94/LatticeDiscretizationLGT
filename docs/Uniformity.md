@@ -128,6 +128,20 @@ $$
 $$
 The reference retains the actual background and its holonomy. Its uniform positive lower bound at small curvature requires a further argument.
 
+### Minimization on the Gaussian chart
+
+[`Flat.uniform_minimum`](../KSRefinement/UniformMinimum.lean) assumes $H_{\rm ref}(B)\ge bI$ for $b>0$. It chooses the radii, costs and decay rate before the periods, the field, the incoming ratio and $|t|\le1$. [The radius selection](../KSRefinement/MinimumScale.lean) ensures that $V a<b/4$ and $D_0\delta\le b/4$. Thus the gap is at least $b/2$ on the ball of radius $a$ and $b/4$ on the doubled ball. [The choice of exponential rate](../KSRefinement/EnergySpectrum.lean) uses the growth bound for the fine coordinates, with the same rate on every torus.
+
+[The frozen Hessian iteration](../KSRefinement/EnergyMinimum.lean) converges from zero to an interior point $x$ with $P_Bx=0$ and $\|x\|_\infty\le L\delta$. It is the unique critical point on the doubled ball. For every $\|y\|_\infty\le2a$,
+$$
+ E(x)+\tfrac{b}{8}\|y-x\|_2^2\le E(y).
+$$
+[The solution at $x$](../KSRefinement/EnergyWell.lean) blocks exactly to $B$ and satisfies $\|z(x)\|_\infty\le 2C(L+\mathrm{originCost}(k))\delta$. This bound depends on the grouping depth and does not give the improved plaquette factor in (7).
+
+For $\|v\|_\infty\le a$, the average $H(v)=2\int_0^1(1-u)E''(x+uv)\,du$ also has gap $b/4$. [Taking the directional derivative of a whole row](../KSRefinement/RowVelocity.lean) provides the weighted bounds along these segments. `EnergyWell.morse` supplies a positive square root $S$ with weighted bounds on both $S$ and $S^{-1}$, and proves $E(x+v)-E(x)=\|Sv\|_2^2/2$. The spectral logarithm is controlled at the same rate. The smooth change of variables and its Jacobian require further work.
+
+At $B=I,t=0$, `Flat.identity_minimum` discharges the gap hypothesis by the classical calculation and gives $x=0$. The regularity of the interaction is still required.
+
 ### Differentiation of the infinite density
 
 [`Smooth.density_bound`](../KSRefinement/SmoothDensity.lean) controls a rooted density in any real normed parameter space. If the derivative of each link at order $j\le n$ has operator norm at most $a^j$, a tuple of length $k$ and radius $R$ costs at most a constant times $(6ka(1+R))^j$. The estimate counts repeated traversals of a periodic link. The exponential weight absorbs $(1+R)^n$, so the original coefficient norm controls the differentiated series. The bound is uniform over the root and the two periods.
@@ -341,4 +355,4 @@ $$
 
 ## Relation to the main theorem
 
-The constraint Gram matrix and orthogonal splitting are controlled at small curvature. The disintegration of the regular trial integrals is proved. Positivity of the reference Hessian away from identity, the propagation of the weighted derivative estimates through the nonlinear changes of variables and the transformation of the residual mass to the estimated shell integral remain open. The Morse identity gives the energy along the change of variables. The determinant and the transformed measure require further arguments. The [status guide](Status.md) separates this problem from the finite-lattice construction and the estimates already available for the averaged tent constraint.
+The constraint Gram matrix and orthogonal splitting are controlled at small curvature. The disintegration of the regular trial integrals is proved. Positivity of the reference Hessian away from identity, the propagation of the weighted derivative estimates through the nonlinear changes of variables and the transformation of the residual mass to the estimated shell integral remain open. The minimum on the full Gaussian chart and the Morse energy identity now use only the reference gap in addition to interaction regularity and the small-curvature box. The determinant and the transformed measure require further arguments. The [status guide](Status.md) separates this problem from the finite-lattice construction and the estimates already available for the averaged tent constraint.
