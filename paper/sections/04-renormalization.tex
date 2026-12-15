@@ -4,24 +4,30 @@ We integrate out the scales between a microscopic spacing and a prescribed outpu
 
 \subsection{Scales and Gaussian inputs}\label{parameters-and-gaussian-inputs}
 
-Return to physical spacings. At spacing \(r\) write
+Return to physical spacings. At spacing \(r\) let \(n_r=L/r\) and write
 \[
- t=Gr,\qquad \delta_r=t^{1/2-\epsilon},\qquad
- \mathcal N(r)=(L/r)^2\beta/(cr).
+  t=Gr,\qquad \mathcal N(r)=n_r^2\beta/(cr),\qquad
+  \delta_r=\sqrt{2\alpha}\,n_r^{-49/100}.
 \]
-Here \(\mathcal N(r)\) counts spacetime vertices, and the shortest period in lattice units is comparable to \(1/r\). We keep \(0<\epsilon\le1/100\) visible in the estimates and use \(\epsilon=1/100\) in the construction. A regular field has all plaquette distances to the identity at most \(\delta_r\), allowing a fixed multiplicative factor as specified below. We use the Casimir distance. Equivalently the quaternion chord at threshold \(d\) is \(2\sin(d/4)\). All the estimates also apply with a fixed multiple of \(\delta_r\) as chord threshold. We explain the null boundary of the restricted integrals when constructing their densities.
+Here \(\mathcal N(r)\) counts spacetime vertices and \(\alpha>0\) is fixed. With \(|u-1|\) the Euclidean quaternion chord, regularity means
+\[
+  q(U_p)<\alpha n_r^{-49/50}
+  \quad\text{or equivalently}\quad |U_p-1|<\delta_r
+  \quad\text{for every plaquette }p .
+\]
+We use the strict cutoff throughout. In particular \(\delta_r\) is a fixed multiple of \(t^{1/2-\epsilon}\) with \(\epsilon=1/100\). Distances of group elements below are chord distances.
 
-Fix a sufficiently large dyadic \(s=2^J\). A step of ratio \(s\) means exactly \(J\) applications of the raw map \eqref{eq:B} in all three directions. The spacetime aspect stays fixed. Given \(h\le a\), write \(a/h=d s^j\) with \(d\) dyadic and \(1\le d<s\). If \(d>1\), start from \(h\) with one step of ratio \(d\). Enlarge its \emph{input} threshold by one constant covering the finitely many possible preliminary steps to put the minimizer in the interior. Then take \(j\) full steps to \(a\). From \(a\) onward both families use the same steps and thresholds.
+Fix a sufficiently large dyadic \(s=2^J\). A step of ratio \(s\) means \(J\) applications of the raw map \eqref{eq:B} in all three directions at fixed aspect \(c\). Given microscopic spacings \(h\le a\), write \(a/h=d s^j\) with \(d\) dyadic and \(1\le d<s\). If \(d>1\), start from \(h\) with a step of ratio \(d\). Only on its input enlarge \(\alpha\) to one fixed constant covering all these preliminary ratios. Then take \(j\) full steps to \(a\). Above \(a\) the two histories use the same steps and thresholds.
 
 \begin{proposition}[Comparison on regular histories]\label{prop:regular-comparison}
-Let \(b=s^m a\) be sufficiently small. For each microscopic spacing \(h\le a\), condition the law \eqref{eq:slab-law} at \(h\) on regularity at every level through \(b\), and denote the law of its output by \(\nu_{h,b}\). For \(p'=1/8\),
+Let \(b=s^m a\) be sufficiently small. Condition the law \eqref{eq:slab-law} at \(h\) on regularity at every tested level through \(b\) and denote the output law by \(\nu_{h,b}\). Uniformly for all finer dyadic \(h\le a\),
 \[
- d_{\rm TV}(\nu_{a,b},\nu_{h,b})\le C\bigl(b^2+b^{-4}(a/b)^{p'}\bigr).
+ d_{\rm TV}(\nu_{a,b},\nu_{h,b})\le C\bigl(b^2+b^{-4}(a/b)^{1/8}\bigr).
 \]
-The constant and the upper bound on \(b\) are independent of the number of levels between \(h\) and \(a\).
+The constant and the upper bound on \(b\) are independent of both \(m\) and \(a/h\).
 \end{proposition}
 
-We prove the proposition in \secref{closing-the-finite-system-over-arbitrarily-many-scales}. The subsequent conditional reconstruction estimate uses the same densities before normalization.
+We first compare the unnormalized restricted measures. The normalization in \secref{closing-the-finite-system-over-arbitrarily-many-scales} uses positivity of their masses, which also follows from Section~6. The proof of that positivity uses only the unnormalized comparison and Section~5. We will need the same restricted integrals to reconstruct observables.
 
 \paragraph{Quadratic energy in angle units.}
 A \emph{root} is the vertex to which we assign a term of a sum. At spacing \(r\) assign to each root the sum of the microscopic quadratic slab densities in its half-open cube at spacing \(h\), evaluated at the constrained minimum, times \(r/h\). The factor follows by extracting \(1/(Gr)\) from an action at coupling \(Gh\). The total Hessian on angle cochains is comparable to the squared lattice curl, by \secref{sec:effective-curl}. Its null directions include periodic gradients and constants. By \eqref{eq:assigned-rate}, the assigned coefficients at common spacing \(r\ge a\) differ by \(O((a/r)^{3/16})\) in the norm \eqref{eq:3} for a sufficiently small positive weight. The half-open convention makes this assignment exact under grouping.
@@ -35,11 +41,10 @@ For \(R=nr\), let \(T^h_{r,R}\) lift angles from \(R\) to \(r\) with the quadrat
 \end{equation}
 Indeed conversion of \eqref{eq:G3} to angles gives \(n^{-1}\), and taking an unscaled difference gives another \(n^{-1}\). Sum with \(\gamma\) below the decay rate there. The bound precedes the choice of \(s\), and also applies to the preliminary step.
 
-Since \(dT^h_{r,R}\) kills gradients, we can put a linear input \(A\) in the coordinate tree gauge based at \(X(f)\). At distance \(D\) the tree loop of a link can be filled by \(O((1+D)^2)\) faces within that radius plus one. More explicitly, commute the extra step through the later coordinate segments of the tree path, using a strip of plaquettes for each segment. This even gives \(O(1+D)\) plaquettes for the ordered paths. The exponential weight absorbs either bound, so
+Each circulation row annihilates gradients of point masses, by the gradient identity of the composing lift. For bounded \(A\), subtract the gradient of its path sum along the coordinate tree rooted at \(X(f)\). This leaves the row evaluation unchanged. Indeed the path sum grows at most linearly with distance, so the vertex cancellations can be summed absolutely by \eqref{eq:1}. Commute the extra step of an edge through the later coordinate segments of the path. The two resulting strips contain at most \(2D\) faces for an edge based at distance \(D\). Its value in tree gauge is therefore at most \(2D\|dA\|_\infty\). Absorbing \(D\) in the exponential gives
 \[
  \|dT^h_{r,R}A\|_\infty\le C' n^{-2}\|dA\|_\infty .
 \]
-On a periodic lift the potential of this tree gauge can grow with distance. Truncate it on the cover and use exponential convergence to remove the truncation. In particular no smallness of the global holonomies is required.
 
 \subsection{The retained coefficients}\label{a-fixed-set-of-coefficients}
 
@@ -48,11 +53,11 @@ Use the universal cover even when evaluating a periodic field. Let \(P_{x,u}\) b
 \[
  \chi_{x,e}(U)=\log\!\left(U(P_{x,u})U_e U(P_{x,v})^{-1}\right).
 \]
-Extend the logarithm smoothly and equivariantly to the whole group, using a radial cutoff supported inside its injectivity chart. It vanishes on tree edges, and each coordinate transforms by the adjoint action at \(x\). The strip filling just used and invariance of the distance under multiplication give
+Use a smooth radial cutoff equal to one near the identity and supported inside the logarithm chart. A change of gauge conjugates the loop by the gauge at \(x\), so its logarithm transforms in the adjoint representation there. The coordinate vanishes on tree edges. Commuting the final edge through the later segments now gives a product of conjugated plaquettes or their inverses. By invariance and the triangle inequality for the chord, the distance to one is at most \(2d(x,e)\delta_r\). Hence
 \[
- |\chi_{x,e}(U)|\le C(1+d(x,e))^2\delta_r
+ |\chi_{x,e}(U)|\le C d(x,e)\delta_r .
 \]
-on the regular set. This holds also when the right side is large since the extension is bounded. Derivatives of any fixed order grow at most polynomially in the path length, by unitarity and the product rule. Translates that wind around the torus are retained with their unwrapped distances.
+Here and below links on a periodic field are indexed on the cover. Different lifts of the same link retain their distances on the cover. Derivatives of each required order grow at most polynomially in the path length by the product rule and unitarity.
 
 \paragraph{A finite set of degrees.}
 Up to a field-independent constant, the trial negative log density has the form
@@ -62,32 +67,37 @@ Up to a field-independent constant, the trial negative log density has the form
        F_{\ell,k,x}[\chi_x(U)^{\otimes k}].
  \tag{2}\label{eq:2}
 \end{equation}
-Each tensor is symmetric, translation covariant and invariant under simultaneous color rotation. Its slots run over non-tree links and their color components. We include \(1/k!\) in the Taylor coefficient. Only the pair \((\ell,k)\) ranges over a finite list. Each tensor may use links arbitrarily far from its root. We measure it by
+We store one symmetric tensor per degree and translate the root. A slot on a tree edge has zero coefficient. The density of each degree is invariant under simultaneous color rotation and thus under changes of gauge. We include \(1/k!\) in the Taylor coefficient. Only the pair \((\ell,k)\) ranges over a finite list. Each tensor may use links arbitrarily far from its root. We measure it by
 \begin{equation}
  \|F\|_\mu=\sup_x\sum_{e_1,\ldots,e_k}
    e^{\mu D}\|F_{x;e_1\ldots e_k}\|,\qquad D=\max_i d(x,e_i).
  \tag{3}\label{eq:3}
 \end{equation}
-All color norms are equivalent at each retained degree. There is no invariant linear functional on the adjoint representation. Equivalently, summing the identity and the three half turns about the coordinate axes gives zero in that representation. Thus the linear term vanishes at each root. The constant term will be kept in the normalization of the density. The entry \((0,2)\) is the assigned quadratic form above, expressed in the independent tree coordinates.
+The sum includes all color indices, with absolute values of the scalar components. There is no invariant linear functional on the adjoint representation. Equivalently, summing the identity and the three half turns about the coordinate axes gives zero in that representation. Thus the linear term vanishes at each root. The constant term will be kept in the normalization of the density. The entry \((0,2)\) is the assigned quadratic form above, expressed in the independent tree coordinates.
 
 \paragraph{Taylor expansion without a global small-link gauge.}\label{sec:taylor-cut}
-Consider a gauge-invariant rooted coefficient at order \(\ell\) whose change on replacing the field outside a box of radius \(R\) is at most \(Ce^{-\nu R}\). This comparison includes two tori agreeing in the box. Suppose its derivatives in the small-link chart through order \(13-2\ell\) are bounded on the sup norm ball and its retained Taylor tensors obey \eqref{eq:3}. We prove these estimates below for each integration step. For the microscopic action they follow from \secref{an-exponentially-local-approximation-for-the-exact-slabs}. In particular, the classical density at \(x\) consists of the kinetic energies of the outgoing spatial edges and the magnetic energy of its face along the minimizing path. These terms are invariant under simultaneous rotations at the endpoints. Assign the signed logarithmic amplitudes by their outgoing links. The connected-support calculation for a particular density retains just the supports joined to its assigned edge or face.
+Here is the estimate we will use at each step. An assigned density at order \(\ell\) has an infinite-volume value on small link fields, defined by comparison on boxes. We need two bounds. Agreement on a box of radius \(R\) gives error at most \(Ce^{-\nu R}\), and along rays from zero the derivative of order \(13-2\ell\) is bounded by \(C\) times the corresponding power of the link sup norm. The retained coefficients at zero have finite norm \eqref{eq:3}. We establish these properties below for the shell contributions. For the initial six densities the bounds are those of Section~2.
 
-Put \(D_*=A(1+|\log t|)\). The box about \(x\) of this radius fits inside the torus for small \(r\). In the tree gauge there, keep the links with both endpoints in the box and set all others to the identity. The kept logarithms are \(O(D_*^2\delta_r)\). Comparison with the modified field costs \(Ce^{-\nu(D_*-1)}\). We may now pass to the cover by repeating this comparison with increasing tori. With tree links fixed to one, the non-tree logarithms on the cover are independent coordinates. Multiply them by \(u\in[0,1]\) to obtain a ray in the small chart. Its plaquettes remain in the fixed neighborhood required for differentiation. This argument uses no independence of different lifts of one periodic random link.
+For \(0<t\le1\) choose \(R=6(1+|\log t|)/\min(\mu,\nu)\). The box of radius \(R+1\) embeds in the torus for sufficiently small \(r\). Use tree gauge there and keep the logarithms of just the edges whose \emph{initial} vertices lie in the box of radius \(R\). Set the other entries to zero. The resulting field \(X\) on the cover vanishes on the tree. It satisfies
+\[
+ \|X\|_\infty\le CR\delta_r\le C(1+|\log t|)^2 t^{49/100}.
+\]
+In particular it is in the small logarithm chart. The periodic density differs from the value on this field by at most \(Ce^{-\nu R}\). This uses invariance at the root, with the gauge fixed on the larger box. The retained Taylor polynomial on the ray \(uX\), \(0\le u\le1\), is exactly the part of the full tensor sum with all initial sites inside the smaller box. The remaining entries cost at most \(Ce^{-\mu R}\) since the extended logarithm is bounded.
 
-Taylor's formula on the ray bounds the first omitted order by
+Both errors are at most \(Ct^6\) before multiplication by \(t^{\ell-1}\). Taylor's formula on the ray, with \(0\le\ell\le5\), bounds the remaining error by
 \begin{equation}
- C t^{\ell-1}(D_*^2\delta_r)^{13-2\ell}
- \le C t^{11/2-13\epsilon}(1+|\log t|)^{26}.
+ C t^{\ell-1}\left[(1+|\log t|)^2 t^{49/100}\right]^{13-2\ell}
+ \le C' t^5.
  \tag{4}\label{eq:4}
 \end{equation}
-Here the actual power is \(11/2-(13-2\ell)\epsilon\), strictly greater than five. Restoring the omitted tensor entries costs \(O(t^{-1}e^{-\mu(D_*-1)})\) by \eqref{eq:3}. Choose \(A\) large for both exponential errors. The total error at a root is \(O(t^5)\).
+Indeed \(1+|\log t|\le100t^{-1/100}\), and
+\(\ell-1+(47/100)(13-2\ell)\ge5\). This proves the fifth-order estimate per root, apart from the value at zero.
 
-For the initial step use the six rooted contributions of \secref{sec:slab-locality}. Their matching-box estimate \eqref{eq:K2} and the uniform derivative bounds just proved there give precisely the locality and smoothness used here. By \eqref{eq:K1} the logarithmic residual is \(O(\mathcal N(r)t^5)\). The phase gives order zero in \eqref{eq:2}, and \(-u_j\) gives order \(\ell=j+1\). The second variation of the phase at the identity is the quadratic minimum of \secref{sec:gaussian-symbol}, since the path there is constant and the differentiated boundary equation is the linear oscillator equation. This supplies the initial entry \((0,2)\) with the specified root assignment.
+For the initial step use the six assignments of \secref{sec:slab-locality}. The phase gives order zero in \eqref{eq:2}, and \(-u_j\) gives order \(\ell=j+1\). The calculation of \secref{sec:gaussian-symbol} identifies the quadratic term of the phase at each root. Together \eqref{eq:K1}, \eqref{eq:K2} and \eqref{eq:4} give logarithmic error \(O(\mathcal N(r)t^5)\) in the initial density, after extracting a field-independent constant.
 
 \subsection{The hard constraint in local coordinates}\label{the-hard-constraint-in-local-coordinates}
 
-Fix a single ratio \(s\). Throughout the construction of a step we work with bounds on the incoming tensors in \eqref{eq:3} and with their prescribed quadratic entry. We will first compute their successors at the flat field and prove bounds uniform in depth. Only then will we choose the common neighborhoods on which the estimates at nonflat fields are used.
+Fix a ratio \(s\) for one step. We describe the estimates for a family of incoming tensors with the prescribed Gaussian entry and a common bound in \eqref{eq:3}. We will construct that family one degree at a time in \secref{closing-the-finite-system-over-arbitrarily-many-scales}. The single-step radii and constants below can depend on this bound and on \(s\). They are independent of both periods and the microscopic ratio.
 
 \paragraph{Remove the internal gauges.}\label{sec:internal-gauges}
 Write \(Q\) for the raw composite. In each half-open \(s\)-cube use the ordered tree from its corner, the anchor. Change gauge to make the tree links equal to one, leaving the frame at the anchor unchanged. Given the tree links, each other link is now multiplied on the left and right by fixed group elements. Product probability Haar measure therefore splits into the original tree variables and independent Haar variables on the remaining links. The output \(Q\) is unchanged, as is any gauge-invariant weight. The tree integral is one.
@@ -97,7 +107,7 @@ For prescribed output \(B\), define the reference field \(U^B\) by taking all in
  \max_e |z_e|\le C_s\delta_r,\qquad
  \max_p d(B_p,I)\le C_s\delta_r.
 \]
-Indeed every path in the first average differs from the straight path by a loop with a bounded plaquette filling. In a ball about any unit quaternion the normalized average is Lipschitz, so the same comparison holds for its output. Iterate for the fixed number of steps, comparing each time to the product of the straight paths. The resulting bound applies to the four sides of an output face. It also compares an internal fine link, joined to the tree, to the identity, and a crossing link to the path between its two anchors. This proves both assertions. All normalization denominators are separated from zero along this construction. Conversely \(U^B\) has only trivial plaquettes and copies of coarse plaquettes. The same comparison gives a defect of order \(C_s\max_p d(B_p,I)\) on blocking \(U^B\), since its straight anchor path is \(B_E\).
+Indeed every path in the first average differs from the straight path by a loop with a bounded plaquette filling. In a sufficiently small ball about any unit quaternion the normalized average is Lipschitz, so the same comparison holds for its output. Iterate for the fixed number of steps, comparing each time to the product of the straight paths. The resulting bound applies to the four sides of an output face. It also compares an internal fine link, joined to the tree, to the identity, and a crossing link to the path between its two anchors. This proves both assertions. All normalization denominators are separated from zero along this construction. Conversely \(U^B\) has only trivial plaquettes and copies of coarse plaquettes. The same comparison gives a defect of order \(C_s\max_p d(B_p,I)\) on blocking \(U^B\), since its straight anchor path is \(B_E\).
 
 \paragraph{A local right inverse at the identity.}\label{sec:flat-section}
 In the free coordinates set
@@ -120,71 +130,128 @@ The transverse factor is \(1/4\). The longitudinal tent gives the remaining fact
 \]
 Call this lift \(J\). Add the gradient of a potential equal to \(WJa\) at the anchors, extended constantly in each cube. This corrects the connector term exactly. Iterate the resulting right inverse and finally fix the \(s\)-cube trees by a gradient vanishing at the anchors. Both row and column sums are bounded at fixed \(s\), independently of the periods. In particular \(L_I L_I^*\) has a uniform positive lower bound.
 
-\paragraph{Transferring a gap from the flat field.}\label{sec:patch-gap}
-We give the localization argument also for later use with nonlocal Hessians. Suppose a symmetric matrix \(A\) has uniformly exponentially summable rows. Associate each index with its site. Choose real windows \(\varphi_j\) of radius \(M\) such that
+\paragraph{The constraint at small curvature.}\label{sec:patch-gap}
+We will use the following matrix estimates repeatedly. Index a free link by its coarse cell, and a coarse link by its initial vertex. Use periodic cell distances. By an exponential row bound at rate \(\eta\) we mean
 \[
- \sum_j\varphi_j(x)^2=1,\qquad
- \sum_j|\varphi_j(x)-\varphi_j(y)|^2\le C\, d(x,y)^2/M^2 .
+ \sup_i \sum_j e^{\eta d(i,j)}|A_{ij}|\le C .
 \]
-For instance translate one smooth bump at spacing comparable to \(M\), with a plateau large enough to cover the gaps, and divide by the square root of the sum of the squares. One can also use all translates with the same normalization. Expanding the squares gives
-\[
- \sum_j\langle\varphi_j v,A\varphi_j v\rangle-\langle v,Av\rangle
- =-\tfrac12\sum_{x,y} A_{xy}\bar v_x v_y\sum_j(\varphi_j(x)-\varphi_j(y))^2 .
-\]
-The absolute error is at most \(CM^{-2}\|v\|_2^2\) by the second row moment. On the doubled box, fix a coarse tree gauge. Extend this gauge constantly inside each fine cube, preserving its tree. The angles in the coarse box have size \(O(M^2\max d(B_p,I))\). The coordinate changes on the matrix indices are orthogonal rotations. For \(L_BL_B^*\) the entries on the smaller box therefore approach the flat entries uniformly at fixed large \(M\), by finite range and smoothness. For matrices with the locality property proved in \secref{locality-and-bounds-for-the-one-step-map}, there is also a row error \(O(e^{-\eta M})\) from changing the field outside the doubled box. Take \(M\) large, then the plaquette bound small. This transfers a strictly positive flat gap to the curved background. A small period can be treated by periodic repetition whenever the matrix is the periodization of its repeated version. In applications to sufficiently fine meshes the chosen windows already fit.
+When needed we take the same bound for the transpose. These bounds multiply under matrix multiplication. If a symmetric matrix \(A\) has this bound and \(A\ge gI\), \(g>0\), its resolvents \((A+\lambda I)^{-1}\) have row bound \(C'/(g+\lambda)\) at a smaller positive rate, simultaneously for \(\lambda\ge0\). Indeed fix a column \(j\) and conjugate by \(e^{q\eta d(i,j)}\), where \(0<q\le1\). The change is bounded by \(qC\) in absolute row and column sums by convexity of the exponential. Choose \(qC\le g/2\). Testing on the weighted inverse column bounds its Euclidean norm by \(2/(g+\lambda)\). Summing the entrywise estimate at rate \(q\eta/2\) costs a fixed factor by cubic lattice growth.
 
-A positive gap and exponential row bounds give exponential rows for the inverse. Conjugation by \(e^{\eta d(x,\cdot)}\) changes the matrix by \(O(\eta)\) in absolute row and column sums. Hence the conjugated inverse is bounded on \(\ell^2\) for small \(\eta\). Vary the center \(x\) to get entrywise decay, then decrease the exponent to sum the rows. All choices are independent of the volume.
+To apply this to the constraint, transport each coarse input of the finite section to the cell of its fine output along ordered paths in \(B\). Apply the scalar formula in that frame, separately in each color. Denote the resulting section by \(S_B\). At zero plaquette curvature a tree frame trivializes \(B\) on the cover. In that frame the constraint differential and section reduce to the flat formulas. Thus \(L_BS_B=I\) even in the presence of holonomy.
+
+At small curvature each finite dependency box has its own tree frame in which the link deviations from one are uniformly small. This keeps the quaternion denominators away from zero. The differentiated equation depends continuously on the links and the free coordinates in this box. Compactness at fixed range therefore gives
+\[
+ \|C'_B(z)S_B-I\|_{2\to2}\le1/2
+\]
+uniformly for small \(\max_p d(B_p,I)\) and \(\|z\|_\infty\). Indeed the entries tend uniformly to their flat values in the local frames. There are boundedly many terms in each row and column, counting with multiplicity on a torus. We can thus make both sums of absolute errors at most \(1/2\). Since \(S_B\) has bounded row and column sums, testing the adjoint on a coarse vector gives \(C'_B(z)C'_B(z)^*\ge gI\) for a common \(g>0\).
 
 \paragraph{The level coordinates.}
 With \(G_B=L_BL_B^*\), put
 \[
  R_B=L_B^*G_B^{-1},\qquad P_B=R_BL_B,\qquad K_B=I-P_B .
 \]
-The map \(\zeta=K_Bz+R_B C_B(z)\) has derivative \(I\) at zero and \(L_B\zeta=C_B(z)\). On the level \(C_B(z)=0\), set \(\zeta=K_By\) and solve
+Here \(P_B,K_B\) are complementary orthogonal projections. All three matrices and their transposes have exponential row bounds. The map
+\(\zeta(z)=K_B z+R_B C_B(z)\)
+has derivative \(I\) at zero and \(L_B\zeta(z)=C_B(z)\). On the level \(C_B(z)=0\), set \(\zeta(z)=K_B y\) and solve
 \begin{equation}
  z=K_By-R_B\bigl(C_B(z)-L_Bz\bigr).
  \tag{5}\label{eq:5}
 \end{equation}
-The constant forcing is \(O_s(\max_p d(B_p,I))\) by the reference comparison. The derivative of the nonlinear part has row norm \(O_s(\|z\|_\infty)\), also with a small exponential weight, by finite range and the inverse bound. Thus the equation has a unique small solution \(z_B(K_By)\) for small data, by contraction in a fixed sup norm box. Conversely every regular input belongs to this chart for \(r\) small, since \(K_Bz\) is then small. The same argument works with a small target \(C_B(z)=a\), by adding \(R_Ba\) to the right side.
+Write \(\Delta=\max_p d(B_p,I)\). The constant forcing is \(O_s(\Delta)\) by the reference comparison. On a fixed small box, \(R_B(C'_B(z)-L_B)\) and its transpose have exponential row bounds at most \(1/2\), by finite range, continuity and the inverse estimates. Contraction gives a unique small solution \(z=z_B(K_By)\) with
+\(\|z\|_\infty\le C_s(\|K_By\|_\infty+\Delta)\).
+Every retained input lies in this chart at small enough \(r\), since its \(z\) and hence \(K_Bz\) are small.
 
-\paragraph{Density on a moving level set.}
-Let \(j\) be the probability Haar density in exponential coordinates on one link. Relative to Lebesgue measure on \(\ker L_B\), the fiber weight is, up to a field-independent factor,
+\paragraph{Density on a moving level set.}\label{sec:coarea-moving}
+Let \(j\) be the one-link probability Haar density in exponential coordinates, \(j(0)=(16\pi^2)^{-1}\). The field-dependent factor in the measure on the level is
 \begin{equation}
- (\det G_B)^{-1/2}
- \det[I+R_B(C'_B(z)-L_B)]^{-1}
- \prod_{e\ \mathrm{free}} j(z_e).
+ \mathcal J_B(z)=
+ \frac{\prod_{e\ \mathrm{free}} j(z_e)}
+ {\sqrt{\det G_B}\,\det[I+R_B(C'_B(z)-L_B)]}.
  \tag{6}\label{eq:6}
 \end{equation}
-Here \(j(0)=(16\pi^2)^{-1}\). To check the Jacobian despite the moving reference, take local orthonormal coordinates \(u\) on \(\ker L_B\) and use the map \((u,B)\mapsto U(z_B(u))\). At the point of differentiation measure its fine variations in the exponential chart with the reference held at its current value. Call such a variation \(v\), and write \(b\) for the right-translated output variation. Put
+The last determinant is positive by the contraction bound. The relevant level varies with the output, so we detail how to evaluate a density there.
+
+First freeze the reference field \(U^B\). Change variables from \(z\) to \(\zeta(z)\). The splitting into tangential and normal directions uses
 \[
- A=I+R_B(C'_B(z)-L_B).
+ (u,a)\longmapsto (K_Bu+R_Ba,L_Bu).
 \]
-In these fixed tangent coordinates \(L_B A v=C'_B(z)v=b\), by differentiating the actual output. At fixed \(B\) a variation \(du\) gives \(Av=du\). In the splitting \(\ker L_B\oplus\operatorname{ran}P_B\) the map \((du,b)\mapsto Av\) is therefore triangular with diagonal \(I,R_B\). Changes of the reference or of the chosen basis enter only the off-diagonal block. Since \(R_B^*R_B=G_B^{-1}\), the absolute determinant of the normal block is \((\det G_B)^{-1/2}\). The contraction bound gives \(\det A>0\) by continuity along the segment from the identity. Dividing by the output Haar density at zero contributes the constant \(j(0)^{-1}\) per output link. This proves \eqref{eq:6} by ordinary change of variables on coordinate patches. The formula is independent of the local orthonormal basis and applies to measurable nonnegative weights by approximation.
+This is an involution, hence preserves product Lebesgue measure. Integrate with an auxiliary normal of variance \(t\) in each of the \(p\) scalar constraint coordinates. The auxiliary coordinate is \(G_B^{-1/2} L_By\), of squared norm \(\|P_By\|_2^2\). Its linear change contributes \((\det G_B)^{-1/2}\). In particular for a continuous nonnegative input weight \(V\) supported in the inner part of the chart on the free links, the density at output logarithm \(a\), relative to Lebesgue measure, is represented by
+\[
+ (2\pi t)^{-p/2}\!
+ \int_{\{y\,:\,K_By+R_Ba\in\operatorname{im}\zeta\}}
+ e^{-\|P_By\|_2^2/(2t)}\,\mathcal J_B(z_a)V(U(z_a))\dd y,
+ \qquad z_a=\zeta^{-1}(K_By+R_Ba).
+\]
+Here the image is taken on the input chart. The formula initially holds after integration in \(a\). To get a continuous representative, include the missing Gaussian in \(K_By\) and compensate in the integrand by \(e^{\|K_Bz_a\|_2^2/(2t)}\). The resulting function of \(\zeta(z_a)\) extends continuously by zero and is bounded at fixed volume. Integration against the fixed full Gaussian now gives continuity in \(a\).
 
-In particular a regular input with a density has an absolutely continuous output on the whole image, by the rough plaquette bound and the same chart at that bound. A single plaquette lying on a fixed small positive distance sphere has zero Haar measure, by integration in one of its links. For the sufficiently large periods here that link occurs once. Thus strict or closed thresholds give the same stopped measures at every level. For conditional formulas we use the density supplied by the chart on each regular output.
-
-Insert an independent normalized Gaussian in \(\operatorname{ran}P_B\) of covariance \(tP_B\). Its dimension is the fixed number of scalar constraints. This replaces the kernel variable by an unconstrained \(y\), adds \(\|P_By\|_2^2/2\) to the classical energy and contributes only a constant normalization. The negative logarithm of \eqref{eq:6} is of order \(\ell=1\).
+Divide by the output Haar density. On overlapping patches the continuous representatives agree everywhere since Haar measure is positive on open sets. At the center \(a=0\) the division costs \(j(0)^{-1}\) per coarse link, independent of \(B\). Every retained input with output close to \(B\) belongs to the inner chart by the reference estimate and continuity of the reference. A countable cover and monotone approximation inside the open input event therefore give the pushforward restricted to the strict output event. This argument also gives a measurable fiber integral. At \(a=0\) the normal term adds \(\|P_By\|_2^2/2\) to the classical energy, while \(-\log\mathcal J_B(z)\) enters at order \(\ell=1\).
 
 \paragraph{The classical minimum.}\label{sec:classical-gap}
-Let \(E(y)\) denote the sum of the classical terms on the chart, including the normal Gaussian energy. At \(B=I,y=0\) the Hessian in the \(K_I\) directions dominates the squared fine curl. Indeed only the quadratic entry contributes. For a tree-fixed variation with zero raw differential, each internal link is a circulation along its tree loop. For a crossing link subtract the linearized output on the corresponding coarse edge, which is zero. The difference is a sum of circulations of paths with the same anchors. Fill these loops in a fixed box. The number of terms, their coefficients and the number of boxes meeting one face are bounded at fixed \(s\). Cauchy--Schwarz and summation show that the squared norm of the variation is bounded by \(C_s\) times the squared curl. The normal directions have gap one.
-
-The patch argument now applies at \(y=0\). The local comparisons required here follow by differentiating \eqref{eq:5}, with the Gram inverse already controlled. We detail the estimates in \secref{locality-and-bounds-for-the-one-step-map}. The third derivative row bound preserves the gap on a product ball \(\|y\|_\infty<d_0\). The gradient at zero has sup norm \(O_s(\max_p d(B_p,I))\) since the tree loops vanish for a flat background and their bounds are polynomial in the radius times this plaquette bound. The inverse Hessian has bounded row sums. Freeze the Hessian at zero and solve for a stationary point by contraction on a ball of twice the size of the first Newton step. The third derivative bound makes the contraction factor less than one half for small curvature. Strict convexity gives uniqueness in the product ball. Write \(m\) for this minimum. Then
+Write \(F_B(z)\) for the sum of the classical terms of the incoming action before division by \(t\). Put
 \[
- \|m\|_\infty\le C_s\max_p d(B_p,I),\qquad P_Bm=0,
+ H_B=F_B''(0),\qquad E(y)=F_B(z_B(K_By))+\tfrac12\|P_By\|_2^2 .
 \]
-the last equality because only the inserted Gaussian depends on \(P_By\).
+At identity the free Hessian \(H_I\) is the Gaussian Hessian. Every higher classical term vanishes to order at least three, and the first variation of the tree coordinates is their linear tree projection. By the curl bound of Section~5, \(H_I\) dominates the squared fine curl. On \(\ker L_I\) this controls the squared field norm. Indeed subtract from a tree-fixed field the reference copy of its raw average. This difference kills gradients. Subtracting a path gradient based at a nearby anchor expresses each entry of the difference through a bounded number of plaquettes, by the strip filling. On the kernel the difference is the field itself. Summation gives a uniform bound since the stencil is fixed at this ratio. The term \(P_I\) supplies a unit gap on the normal space.
 
-\paragraph{A margin inside the fine cutoff.}
-At identity the derivative of the minimizing configuration is the Gaussian minimizer modulo gauge. This follows by differentiating the constraint and the stationary equation. Only the quadratic entry survives in the latter, since the first derivative of the incoming energy vanishes at identity. For each fine face \(f\), take its plaquette logarithm in the frame of its containing anchor. This is a smooth local function of the output in the sense of \secref{locality-and-bounds-for-the-one-step-map}, equivariant under the anchor rotation. Its norm is unchanged by the tree gauge on a patch. On a patch of radius \(A_s(1+|\log t|)\) as in \secref{sec:taylor-cut}, expand through first order, with the patch constant large enough to make the tails \(O_s(t^6)\). We obtain
+\paragraph{The Hessian at small curvature.}\label{sec:penalized-hessian}
+To localize the gap use the free matrix
+\[
+ A_B=H_B+\omega L_B^*L_B.
+\]
+At identity \(H_I\) is positive semidefinite. Thus
+\[
+ \langle K_Iv,H_IK_Iv\rangle
+ \le 2\langle v,H_Iv\rangle+2\|H_I\|\|P_Iv\|_2^2,\qquad
+ \|P_Iv\|_2\le\|R_I\|\|L_Iv\|_2 .
+\]
+Choosing \(\omega\) large gives \(A_I\ge e I\) for a fixed \(e>0\). The same bound holds at every periodic gauge transform of the identity by the orthogonal color rotations.
+
+For clarity, take windows \(\varphi_j\) obtained by normalizing the translates of \((M-d(i,j))_+\) to have \(\sum_j\varphi_j(i)^2=1\) at each cell \(i\). The number of cells in a ball of radius \(M\) is at most a fixed multiple of that in a ball of radius \(M/2\) on any rectangular torus. This and the Lipschitz bound on the tents give
+\[
+ \sum_j(\varphi_j(i)-\varphi_j(k))^2\le C d(i,k)^2/M^2 .
+\]
+Expanding the localized quadratic forms gives
+\[
+ \sum_j\langle\varphi_j v,A_B\varphi_j v\rangle-\langle v,A_Bv\rangle
+ =-\tfrac12\sum_{i,k} (A_B)_{ik} v_i v_k\sum_j(\varphi_j(i)-\varphi_j(k))^2 .
+\]
+The absolute error is at most \(C_sM^{-2}\|v\|_2^2\) by the exponential row bound. Choose \(M\) to make it at most \(e\|v\|_2^2/4\). For the entries in each window the error of replacing \(B\) by a pure gauge has row sum at most \(e/4\) once \(B\) is sufficiently close to that gauge on a larger fixed box. This follows from finite range for the constraint and the local estimates of \secref{locality-and-bounds-for-the-one-step-map} for \(H_B\). For large periods extend a coordinate tree frame on that box to a periodic frame. The chord error is at most twice the box radius times \(\Delta\), by the same strip estimate. Each window may use its own frame. We obtain \(A_B\ge (e/2)I\) uniformly. For smaller periods repeat the field and variation on a larger torus. Both the quadratic form and squared norm acquire the same multiplicity since the root sums use the cover. Restricting to \(\ker L_B\) gives a common gap for \(K_B^*H_BK_B+P_B\).
+
+The actual energy uses \(z_B(K_By)\). If \(D=D_yz\), \(W=(D_z\zeta)^{-1}R_B\) and \(\lambda=W^*\nabla F_B(z)\), differentiating \eqref{eq:5} twice gives
+\[
+ E''(y)=D^*\left(F_B''(z)-\sum_i\lambda_i C''_{B,i}(z)\right)D+P_B .
+\]
+The reference has plaquette chords at most \(\Delta\). Since every classical monomial has degree at least two, one undifferentiated tree coordinate in its gradient gives \(\|\nabla F_B(0)\|_\infty\le C_s\Delta\), by the exponential weights. The derivative rows of \secref{locality-and-bounds-for-the-one-step-map} therefore bound the change from the reference Hessian by \(C_s(\Delta+\|y\|_\infty)\). A fixed neighborhood retains a positive gap. Iterating the gradient equation with the Hessian frozen at zero is a contraction there after reducing the radius, since the inverse has bounded row sums. The unique critical point \(m\) is the minimum in this box and satisfies
+\[
+ \|m\|_\infty\le C_s\Delta,\qquad P_Bm=0 .
+\]
+Only the auxiliary normal energy depends on \(P_By\). In the free coordinates the same solution satisfies \(C_B(z)=0\), \(\nabla F_B(z)=C'_B(z)^*p\) with \(\|z\|_\infty+\|p\|_\infty\le C_s\Delta\).
+
+\paragraph{A margin inside the fine cutoff.}\label{sec:nonlinear-margin}
+We need a leading coefficient independent of the ratio. For every \(\tau>0\), if \(\Delta\) is sufficiently small at fixed \(s,\tau\), then
 \begin{equation}
- \max_f d(U(z_B(K_Bm))_f,I)
- \le C' s^{-2}\delta_{sr}
-      +C_s\delta_{sr}^2(1+|\log t|)^4+O_s(t^6).
- \tag{7}\label{eq:7}
+ \max_f d(U(z_B(K_Bm))_f,I)\le (C s^{-2}+\tau)\Delta .
+ \tag{7r}\label{eq:7}
 \end{equation}
-For the linear term use \eqref{eq:1} against the individual angle bound \(C(1+D)^2\delta_{sr}\) at distance \(D\). Summing this polynomial against the exponential costs a constant independent of \(s\). Use the worst angle on the patch only for the quadratic remainder. This distinction removes the logarithm from the leading term.
+We give the comparison because applying a single global logarithm to \(B\) could lose uniformity.
 
-Since \(\delta_{sr}=s^{1/2-\epsilon}\delta_r\), first take \(s\) large enough to put the leading term below \(\delta_r/4\), then \(t\) small enough for the remaining terms to fit below \(\delta_r/4\). For a preliminary step of ratio \(d\), the rough estimate \(C_d\delta_{dr}\) suffices after enlarging the input threshold once. The derivative rows of the chart are bounded. Hence in both cases a product ball \(\|y-m\|_\infty<c_s\delta_r\) lies inside the true fine cutoff. This uses estimates for one nonlinear minimum at a time.
+Near one face choose a tree frame on the coarse box of radius \(4K\). Links there have chord at most \(8K\Delta\). Multiply their logarithms by
+\(\min(1,(2-D/K)_+)\) at distance \(D\) from the center, taking zero beyond the box. Call the tapered angles \(a\) and the corresponding field \(V\). For sufficiently small \(\Delta\) at fixed \(K\),
+\[
+ \|a\|_\infty\le C K\Delta,\qquad \|da\|_\infty\le C\Delta .
+\]
+Indeed the derivative of the taper costs \(1/K\), canceling the factor \(K\) on an angle. The error in replacing the four-link product by a sum is \(O(K^2\Delta^2)\). Both constants in the displayed bounds are independent of \(K,s\).
+
+Transport the equilibrium to this frame. Form the absolute fine angles \(X\) using its free displacement and the reference for \(V\). Let \(\mathcal G a\) be the periodic tree-fixed Gaussian minimum with raw average \(a\). Write \(d_0=C_s K\Delta\) for a bound on the angles, displacement and multiplier. In the interior of the patch, for any tolerance \(\sigma>0\), the linearized equations satisfy
+\[
+ |L_I X-a|\le\sigma d_0,\qquad
+ |H_I X-L_I^*p|\le(\sigma+C_s e^{-\eta_s R})d_0
+\]
+when the backgrounds agree out to \(9+2R\) cells and \(d_0\) is sufficiently small. The first estimate uses the fixed range of the blocking. For the second, compare the gradients using the exponential tail of the differentiated root sum and Taylor expand in absolute coordinates. The derivative of the change from translated coordinates to absolute angles is linkwise and tends to the identity. The tail is proportional to \(d_0\) because a first derivative of a classical term still contains a tree coordinate.
+
+The flat constrained inverse gives \(X-\mathcal G a\) as a sum of two exponentially decaying matrices applied to these residuals. Indeed the normal part is obtained by \(R_I\) on the first residual. Applying \(K_I\) to the second removes the multiplier, and the tangential part follows by inverting \(K_I^*H_IK_I+P_I\). Outside the interior the residuals are bounded by \(C_s d_0\). Thus agreement out to \(9+3R\) gives a central error at most \(C_s(\sigma+e^{-\eta'_s R})d_0\). Take \(K=4R\) with integer \(R\ge10\). First choose \(R\) so the exponential times \(K\) is small, next \(\sigma\) so \(K\sigma\) is small, and finally \(\Delta\) small enough to meet the Taylor tolerances and absorb the quadratic four-link error. By \eqref{eq:1} and the bound on \(da\), the remaining Gaussian curl costs \(Cs^{-2}\Delta\). This proves \eqref{eq:7}. As above, the comparison can be made on a repeated torus. The equilibrium equations persist under repetition by summing the translates of a test variation.
+
+For a full step choose \(s\) so \(Cs^{-2}\le1/(4s^{49/100})\) and take \(\tau=1/(4s^{49/100})\). Since \(\Delta\le\delta_{sr}=s^{49/100}\delta_r\), the minimum has fine chords at most \(\delta_r/2\). For a preliminary ratio \(d<s\), the rough bound \(C_d\delta_{dr}\) suffices after enlarging the input threshold once. Uniform Lipschitz bounds place a box \(\|y-m\|_\infty<c_s\delta_r\) inside the retained domain in either case.
 
 \subsection{Integrating one shell}\label{conditional-integration-with-a-volume-independent-remainder-per-cell}
 

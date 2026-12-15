@@ -24,7 +24,7 @@ The publication revision is in progress. It retains the archived manuscript, the
 
 [The paper statement](KSRefinement/PaperStatement.lean) now quantifies directly over the physical inputs and arbitrary numerator and denominator bases. [The model audit](docs/ModelAudit.md) and [mathematical change log](docs/MathematicalChanges.md) record the Pauli, trace, Hamiltonian and Wilson flow calculations and the distinction between machine checks and interpretation.
 
-The [separate typeset revision](paper/KS_spatial_refinement.pdf) retains the archived wording and display of (P). The [interim correspondence](docs/Correspondence.md) checks 152 labels against 751 distinct compiled declarations. Sections 2, 3, 6 and 7 follow the verified arguments. The remaining entries in §§4–5 and 8–10 are under review. The [build instructions](paper/README.md) distinguish the two manuscripts.
+The [separate typeset revision](paper/KS_spatial_refinement.pdf) retains the archived wording and display of (P). The [interim correspondence](docs/Correspondence.md) checks 155 labels against 836 distinct compiled declarations. Sections 2, 3, 4.1–4.3, 6 and 7 now use the verified arguments. The remainder of §§4–5 and §§8–10 are under review. The [build instructions](paper/README.md) distinguish the two manuscripts.
 
 [The reflection argument](docs/Comparison.md#reflection-with-bounded-functions) now covers bounded complex observables and finite families of labels on rectangular boards with three arbitrary even tile counts.
 
