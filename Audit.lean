@@ -2072,6 +2072,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Microscopic.Path.Solves.unit
 #check KS.Microscopic.Path.Solves.endpoints
 #print axioms KS.Microscopic.Path.Solves.endpoints
+#check KS.Microscopic.Path.Solves.speed_le
+#print axioms KS.Microscopic.Path.Solves.speed_le
+#check KS.Microscopic.Path.Solves.free
+#print axioms KS.Microscopic.Path.Solves.free
+#check KS.Microscopic.Path.scaled_position
+#print axioms KS.Microscopic.Path.scaled_position
+#check KS.Microscopic.Path.Window.restrict
+#print axioms KS.Microscopic.Path.Window.restrict
+#check KS.Microscopic.Path.reference_solves
+#print axioms KS.Microscopic.Path.reference_solves
+#check KS.Microscopic.Path.quadratic_velocity
+#print axioms KS.Microscopic.Path.quadratic_velocity
+#check KS.Microscopic.Path.quadratic_path
+#print axioms KS.Microscopic.Path.quadratic_path
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3208,6 +3222,13 @@ run_cmd do
       `KS.Microscopic.Path.project,
       `KS.Microscopic.Path.Solves.unit,
       `KS.Microscopic.Path.Solves.endpoints,
+      `KS.Microscopic.Path.Solves.speed_le,
+      `KS.Microscopic.Path.Solves.free,
+      `KS.Microscopic.Path.scaled_position,
+      `KS.Microscopic.Path.Window.restrict,
+      `KS.Microscopic.Path.reference_solves,
+      `KS.Microscopic.Path.quadratic_velocity,
+      `KS.Microscopic.Path.quadratic_path,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
