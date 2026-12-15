@@ -203,6 +203,7 @@ import KSRefinement.ElectricProduct
 import KSRefinement.ElectricRotation
 import KSRefinement.ElectricTail
 import KSRefinement.EllipticBound
+import KSRefinement.EndpointPower
 import KSRefinement.Energy
 import KSRefinement.EnergyArray
 import KSRefinement.EnergyBox
@@ -459,6 +460,7 @@ import KSRefinement.PenaltyLocality
 import KSRefinement.PeriodicAssignment
 import KSRefinement.PeriodicCover
 import KSRefinement.PeriodicDomain
+import KSRefinement.PeriodicStationary
 import KSRefinement.PeriodicTwist
 import KSRefinement.Phase
 import KSRefinement.Physical
@@ -601,7 +603,9 @@ import KSRefinement.ShiftSandwich
 import KSRefinement.ShiftTail
 import KSRefinement.ShiftedRows
 import KSRefinement.SideTransport
+import KSRefinement.SignalEquation
 import KSRefinement.SignalGauge
+import KSRefinement.SignalPeriod
 import KSRefinement.SignedLine
 import KSRefinement.SingleBoard
 import KSRefinement.SingleGenerator
