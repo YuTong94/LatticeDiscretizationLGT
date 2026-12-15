@@ -175,6 +175,12 @@ With $n=13$, [background_bounds](../KSRefinement/BackgroundLimit.lean) supplies 
 
 For an equation $P(y,f(y))=0$ the proof [selects the local inverse](../KSRefinement/SelectedGraph.lean) of $(y,z)\mapsto(y,P(y,z))$ by uniqueness. It [holds the inverse of the partial derivative fixed](../KSRefinement/FrozenGraph.lean) at the evaluation point when bounding higher derivatives. The coefficient of the highest derivative in the remaining product vanishes at that point. The [product estimate](../KSRefinement/BoundedApplication.lean) therefore needs bounds only on lower derivatives of the unknown. For the minimum, [the partial gradient](../KSRefinement/ParameterGradient.lean) gives the equation and the verified Hessian supplies its derivative in the slice variable.
 
+### Classical output on cubic tori
+
+[center_of_sites](../KSRefinement/CubeSites.lean) sums joint site bounds and adds the auxiliary normal energy. Each term is evaluated at the stationary point, with both arguments kept independent while differentiating. The number of fine sites is a cubic polynomial in the period for fixed grouping length.
+
+[The first variation](../KSRefinement/CubeVariation.lean) evaluates a joint derivative on the vector with zero background component and slice component $x-x_0$. For either choice of center, common bounds on the planted sites and the normal term through order $n+2$ give bounds through $n+1$ for [the corrected classical output](../KSRefinement/CubeClassical.lean). The theorem assumes those joint bounds for both the full and the quadratic reference interaction. A bound in the slice variable alone would not supply them.
+
 ## Open work
 
 Construct the regular physical interaction, establish the finite-period bound through order 14 and prove the normalized tensor identities. In particular, deriving the triangular recurrence in (15) still requires controlling how the stationary points vary with the lower entries and the background. Equality of the total energies before Taylor truncation does not give equality of individual rooted derivatives for different assignments.

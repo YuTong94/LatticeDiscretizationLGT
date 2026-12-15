@@ -1620,6 +1620,14 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.parameter_center
 #check KS.Tile.ShellChart.cube_center_bound
 #print axioms KS.Tile.ShellChart.cube_center_bound
+#check KS.Tile.ShellChart.center_of_sites
+#print axioms KS.Tile.ShellChart.center_of_sites
+#check KS.Tile.ShellChart.cube_variation
+#print axioms KS.Tile.ShellChart.cube_variation
+#check KS.Tile.ShellChart.compensated_bound
+#print axioms KS.Tile.ShellChart.compensated_bound
+#check KS.Tile.ShellChart.classical_on_cubes
+#print axioms KS.Tile.ShellChart.classical_on_cubes
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2530,6 +2538,10 @@ run_cmd do
       `KS.Smooth.minimum_bound,
       `KS.Tile.ShellChart.parameter_center,
       `KS.Tile.ShellChart.cube_center_bound,
+      `KS.Tile.ShellChart.center_of_sites,
+      `KS.Tile.ShellChart.cube_variation,
+      `KS.Tile.ShellChart.compensated_bound,
+      `KS.Tile.ShellChart.classical_on_cubes,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

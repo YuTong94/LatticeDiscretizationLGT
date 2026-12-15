@@ -201,11 +201,14 @@ import KSRefinement.CoverJacobian
 import KSRefinement.CoverRay
 import KSRefinement.CriticalShift
 import KSRefinement.CubeChart
+import KSRefinement.CubeClassical
 import KSRefinement.CubeDeviation
 import KSRefinement.CubeGauge
 import KSRefinement.CubeGeometry
 import KSRefinement.CubePeriod
+import KSRefinement.CubeSites
 import KSRefinement.CubeTree
+import KSRefinement.CubeVariation
 import KSRefinement.CurlEstimate
 import KSRefinement.CurlExtraction
 import KSRefinement.CurlHessian
