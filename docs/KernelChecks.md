@@ -2,7 +2,26 @@
 
 The [ordinary build](Verification.md) still uses Lean 4.19.0 and the pinned mathlib. The additional check sends proof terms, types and their dependencies to separate checkers. The later compiler runs in a temporary directory, without a newer mathlib or a change to the project's toolchain.
 
-## What was checked
+## First check of the manuscript interface
+
+The snapshot containing [PaperStatement](../KSRefinement/PaperStatement.lean) and the Pauli, Hamiltonian and flow identities was checked independently after the first full run. The [requested results](../tools/cross-check/roots.txt) then numbered 14. The two additional checks used the same file and both negative controls ran again.
+
+| Test | Result |
+| --- | --- |
+| Lean 4.19.0 build and audit | Passed for 24,511 safe declarations including 17,538 theorem entries in 1,632 modules |
+| Fresh Lean 4.19.0 project replay | Passed for 24,476 entries including all 17,538 theorem entries, with 51 repeated proofs checked separately |
+| Lean 4.36.0 from the empty kernel environment | Passed for 88,629 declarations including 66,633 theorems, after verifying the presence and kind of every project entry |
+| Nanoda 0.4.17 | Accepted all 88,629 declarations with only the three permitted axioms |
+
+```text
+c7eecb01ef5a41d5f8829b3a62039dd33216a7d6bf58b84d90d7de591a2c5973  proof.jsonl
+0e53c9ead0798abc09586aefa3b70f88641eecfc52458c811cd01023da203f87  manifest.tsv
+9f67016120300644c9768ca06dc210672c095741133b1dcd683ca0eb0b50a959  sources.sha256
+```
+
+The source manifest covers the library, import root, audit and verification programs, dependency pins and cross-check tools. It excludes the paper, documentation and generated files.
+
+## Initial whole-project check
 
 The first complete cross-check used the mathematical sources at `7149446317bf9513d6700c43ab3441a5b944fd45` on Linux x86-64. This snapshot includes the single-logarithm bound for the quadratic field. It includes modules outside the dependency graph of (P).
 
@@ -15,7 +34,7 @@ The first complete cross-check used the mathematical sources at `7149446317bf951
 | Nanoda 0.4.17 (Rust) | The same 88,429 declarations | Passed |
 | Con-Ron and Con-Leche, bundled with Lean 4.36.0 | Both declined to process the 4.19 definition of `Nat.ble` | No certificate |
 
-A preliminary export starting at [ten main theorems](../tools/cross-check/roots.txt) at `7c29d31` contained 81,767 declarations. Both Lean 4.36.0 and Nanoda accepted that export as well. The larger run additionally checks mathematical lemmas unused by the main theorem. The [Section 11 dependency audit](../Audit.lean) is a separate test of which lemmas enter (P).
+A preliminary export starting at the first ten names in [the theorem list](../tools/cross-check/roots.txt) at `7c29d31` contained 81,767 declarations. Both Lean 4.36.0 and Nanoda accepted that export as well. The larger run additionally checks mathematical lemmas unused by the main theorem. The [Section 11 dependency audit](../Audit.lean) is a separate test of which lemmas enter (P).
 
 The whole-project export was reproduced byte for byte. The checksums below identify that snapshot, with the file name shown by the script.
 

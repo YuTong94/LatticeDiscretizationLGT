@@ -2,6 +2,8 @@
 
 The entry point is [`PhysicalExistence.lean`](../KSRefinement/PhysicalExistence.lean). Given positive period, spacing, inverse temperature and coupling, with a positive integral spatial side count equal to period divided by spacing, `KS.PhysicalParameters.model` supplies the full dyadic sequence. The theorem `KS.PhysicalParameters.exact_trace` proves positivity of the partition trace and the Euclidean identity for any positive time subdivision. It has no spectral, heat or multiscale hypotheses. The Wilson flow is the one solved in [`WilsonODE.lean`](../KSRefinement/WilsonODE.lean).
 
+The [physical-model audit](ModelAudit.md) checks the matrix generators, plaquette and flow normalizations, the trace sums and the input quantifiers. [The paper statement](../KSRefinement/PaperStatement.lean) presents these inputs without an assumed spectrum or transfer law.
+
 ## Spectrum
 
 The names in this section are relative to `KS.Hamiltonian.Poly`, except for the abstract operator theory in `KS.Graded`.

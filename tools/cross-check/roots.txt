@@ -8,3 +8,7 @@ KS.PhysicalParameters.cumulant_refinement
 KS.PhysicalParameters.comparison_bounds
 KS.PhysicalParameters.theorem_P_sharper
 KS.Model.physical_trace_refinement
+KS.Paper.theorem_P
+KS.Paper.hamiltonian
+KS.Paper.rotation_matrix
+KS.Paper.flow

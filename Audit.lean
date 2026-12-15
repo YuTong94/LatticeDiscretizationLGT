@@ -1650,6 +1650,37 @@ example {N : ℕ} [NeZero N] (p : KS.PhysicalParameters N) (γ : List KS.Wilson.
 #check KS.Tile.Route.Kernels.quadratic_log
 #check KS.Tile.Route.uniform_quadratic_moments
 #check KS.Tile.Route.uniform_quadratic_rms
+#check KS.Paper.physical_space
+#check KS.Paper.traces
+#check KS.Paper.thermal_eq
+#check KS.Paper.thermal_unit
+#check KS.Paper.empty
+#check KS.Paper.parameters
+#check KS.Paper.level
+#check KS.Paper.theorem_P
+#print axioms KS.Paper.theorem_P
+#check KS.Paper.metric
+#check KS.Paper.circle_exp
+#check KS.Paper.rotation_matrix
+#print axioms KS.Paper.rotation_matrix
+#check KS.Paper.rotate_matrix
+#check KS.Paper.pauliD_eq
+#check KS.Paper.second
+#check KS.Paper.derivatives
+#check KS.Paper.electric
+#check KS.Paper.magnetic
+#check KS.Paper.hamiltonian
+#print axioms KS.Paper.hamiltonian
+#check KS.Paper.generator_re
+#check KS.Paper.rotation_deriv
+#check KS.Paper.tangent_frame
+#check KS.Paper.frame
+#check KS.Paper.direction_tangent
+#check KS.Paper.rotate_deriv
+#check KS.Paper.cost_hasDerivAt
+#check KS.Paper.gradient
+#check KS.Paper.flow
+#print axioms KS.Paper.flow
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3333,6 +3364,33 @@ run_cmd do
       `KS.Tile.Route.Kernels.quadratic_log,
       `KS.Tile.Route.uniform_quadratic_moments,
       `KS.Tile.Route.uniform_quadratic_rms,
+      `KS.Paper.physical_space,
+      `KS.Paper.traces,
+      `KS.Paper.thermal_eq,
+      `KS.Paper.thermal_unit,
+      `KS.Paper.empty,
+      `KS.Paper.parameters,
+      `KS.Paper.level,
+      `KS.Paper.theorem_P,
+      `KS.Paper.metric,
+      `KS.Paper.circle_exp,
+      `KS.Paper.rotation_matrix,
+      `KS.Paper.rotate_matrix,
+      `KS.Paper.pauliD_eq,
+      `KS.Paper.second,
+      `KS.Paper.derivatives,
+      `KS.Paper.electric,
+      `KS.Paper.magnetic,
+      `KS.Paper.hamiltonian,
+      `KS.Paper.generator_re,
+      `KS.Paper.rotation_deriv,
+      `KS.Paper.tangent_frame,
+      `KS.Paper.frame,
+      `KS.Paper.direction_tangent,
+      `KS.Paper.rotate_deriv,
+      `KS.Paper.cost_hasDerivAt,
+      `KS.Paper.gradient,
+      `KS.Paper.flow,
       `KS.Model.trace_refinement,
       `KS.Model.response_trace_refinement,
       `KS.Model.trace_ratio,
@@ -3410,6 +3468,10 @@ run_cmd do
     `KS.PhysicalParameters.connected_refinement, `KS.PhysicalParameters.cumulant_refinement,
     `KS.PhysicalParameters.comparison_bounds,
     `KS.PhysicalParameters.theorem_P_sharper,
+    `KS.Paper.theorem_P,
+    `KS.Paper.hamiltonian,
+    `KS.Paper.rotation_matrix,
+    `KS.Paper.flow,
     `KS.Model.physical_trace_refinement]
   let mainCheck : CollectAxioms.M Unit := mainProofs.forM CollectAxioms.collect
   let (_, mainState) := (mainCheck.run env).run {}

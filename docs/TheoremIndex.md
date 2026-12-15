@@ -6,6 +6,8 @@ The [main result](../KSRefinement/PhysicalSpatialRefinement.lean) uses the physi
 
 | Status | Lean declaration | Scope |
 | --- | --- | --- |
+| Verified from the four positive reals, the integral initial grid and the loop list | [`KS.Paper.theorem_P`](../KSRefinement/PaperStatement.lean) | [Both estimates for the operator quotient](ModelAudit.md), allowing different bases in the two sums, with trace convergence, strictly positive partition function and summability. |
+| Verified normalization identities | [`KS.Paper.rotation_matrix`](../KSRefinement/PaperPauli.lean), [`KS.Paper.hamiltonian`](../KSRefinement/PaperHamiltonian.lean) and [`KS.Paper.flow`](../KSRefinement/PaperFlow.lean) | The fundamental Pauli matrix exponentials, the bare-coupling formula and the actual linkwise Wilson flow in the Casimir metric. |
 | Verified from physical parameters | [`KS.PhysicalParameters.theorem_P_sharper`](../KSRefinement/PhysicalSharperRate.lean) | Both physical trace bounds with exponent $5\cdot10^{-10}$. |
 | Verified from physical parameters | [`KS.PhysicalParameters.comparison_bounds`](../KSRefinement/PhysicalComparisonBounds.lean) | Simultaneous law and observable errors of §10 on the physical grids. |
 | Verified from physical parameters | [`KS.PhysicalParameters.spatial_refinement`](../KSRefinement/PhysicalSpatialRefinement.lean) | Proves convergence, both rates and both absolute summability statements in `RefinementBound`. |

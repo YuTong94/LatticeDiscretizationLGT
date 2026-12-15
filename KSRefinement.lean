@@ -774,6 +774,12 @@ import KSRefinement.PairComparison
 import KSRefinement.PairDecay
 import KSRefinement.PairLocality
 import KSRefinement.PairedSlopes
+import KSRefinement.PaperFlow
+import KSRefinement.PaperFrame
+import KSRefinement.PaperHamiltonian
+import KSRefinement.PaperPauli
+import KSRefinement.PaperStatement
+import KSRefinement.PaperTrace
 import KSRefinement.ParameterContraction
 import KSRefinement.ParameterGradient
 import KSRefinement.ParameterHard

@@ -1,0 +1,28 @@
+# Mathematical change log
+
+The reference text is the [archived TeX manuscript](../manuscript/KS_spatial_refinement_revised.tex) of 13 December 2026. Its SHA-256 is `77c3644f278855c2ebebbefdb23b54c5fc04395594cff75047541047fd8fa601`. Its [PDF](../manuscript/KS_spatial_refinement_revised.pdf) has SHA-256 `60ba9b6b198fefa64409d7683656587a46c008acb3ac11ad339f56076f383ff0`. Both files are preserved. Section and equation identifiers below refer to the original unless indicated otherwise.
+
+## Invariants of the revision
+
+* The physical data, periodic square, Gauss law, full link Hilbert spaces, coupling and both Hamiltonian coefficients remain as in §1.1. The same plaquette potential generates the flow in the Casimir metric.
+* The observable is the normalized physical thermal trace of the product of flowed Wilson multipliers in §1.2. A single initial spatial slice is used at each level. Contours lie on the initial grid and each flow time is positive and fixed.
+* Both bounds in §1.3 hold with the same constants for all finer dyadic levels and for the limit. The statement retains the exponent $10^{-11}$. Improved estimates are given separately.
+* The [model audit](ModelAudit.md) explains how the formal definitions realize these conventions. No estimate on the renormalization, reconstruction or flow is a hypothesis of the physical theorem. No revision of the main statement has been required.
+
+## Physical statement and normalization
+
+### 1. Pauli rotations and the link metric, §§1.1–1.2
+
+The new proof evaluates the quaternion representation on the three axes and compares it to the stated Pauli matrices. The axes correspond to the opposite signs in reversed order. After this explicit change of basis, the one-parameter subgroups agree with the prescribed exponentials. Squaring cancels the signs, and summing removes the permutation. The signs also cancel between a directional derivative and its tangent vector in the gradient. This explains the coordinate change while retaining the original left multiplication convention, the factor four and the physical clock. See [PaperPauli](../KSRefinement/PaperPauli.lean), [PaperHamiltonian](../KSRefinement/PaperHamiltonian.lean), [PaperFrame](../KSRefinement/PaperFrame.lean) and [PaperFlow](../KSRefinement/PaperFlow.lean).
+
+### 2. A statement with the two operator traces, §§1.2–1.3
+
+[PaperTrace](../KSRefinement/PaperTrace.lean) spells out both diagonal sums, proves simultaneous convergence in arbitrary countable bases and positivity of the denominator, and checks normalization on the empty product. [PaperStatement](../KSRefinement/PaperStatement.lean) binds the four physical parameters, initial period and list of contours explicitly. The bases in the numerator and denominator may even differ. Their common sums identify this quotient with the original one. This is an equivalent formulation of (P) plus properties of its traces, with no change in the physical observable or its modulus.
+
+### 3. Connected correlations, §1.3
+
+The two-loop estimate extends to all joint cumulants by the finite partition formula and telescoping. Positions in the list are distinguishable even for repeated observables. This consequence uses the same exponent and permits different constants. See [PhysicalConnected](../KSRefinement/PhysicalConnected.lean) and [PhysicalCumulants](../KSRefinement/PhysicalCumulants.lean).
+
+## Scope of the machine checks
+
+The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. Section 11 remains an optional alternative. No statement from that approach is used to establish (P).

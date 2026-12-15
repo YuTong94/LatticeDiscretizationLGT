@@ -12,7 +12,9 @@ There are no additional mathematical estimates assumed in these results. Section
 
 [The quadratic reconstruction](docs/Slice.md#summing-the-quadratic-reconstruction) now has the single logarithm of §8 after heat averaging. The bound holds for all even moments and all fixed orders of spatial differences and time derivatives.
 
-The publication revision is in progress. It retains the archived manuscript, the physical trace, the full range of finer levels and the stated exponent. Work includes a separate typeset proof, a statement-by-statement correspondence, an audit of the model and independent checking of exported proof terms. [Lean 4.36.0 and Nanoda](docs/KernelChecks.md) independently accepted the export at `7149446`, with 88,429 declarations including dependencies. Two additional checkers declined the old definition of `Nat.ble`.
+The publication revision is in progress. It retains the archived manuscript, the physical trace, the full range of finer levels and the stated exponent. Work includes a separate typeset proof, a statement-by-statement correspondence, an audit of the model and independent checking of exported proof terms. [Lean 4.36.0 and Nanoda](docs/KernelChecks.md) accepted the expanded export of 88,629 declarations including dependencies and the physical-model checks. Two additional checkers declined the old definition of `Nat.ble`.
+
+[The paper statement](KSRefinement/PaperStatement.lean) now quantifies directly over the physical inputs and arbitrary numerator and denominator bases. [The model audit](docs/ModelAudit.md) and [mathematical change log](docs/MathematicalChanges.md) record the Pauli, trace, Hamiltonian and Wilson flow calculations and the distinction between machine checks and interpretation.
 
 ## How the last estimates fit together
 
@@ -32,6 +34,7 @@ The proof does not construct a continuum Gibbs operator or give numerical consta
 
 | Revision | Verified result |
 | --- | --- |
+| `e7466ba` | Reproducible isolated export, external kernel replays, negative controls and review of kernel fixes. |
 | `7149446` | Quadratic heat averaging with a logarithmic bound and control of all even moments. |
 | `49508e2` | Exponential covariance decay and the smoothed root-mean-square estimate for each ordered quadratic pair. |
 | `9a0bb86` | Full pointwise heat kernel and (T4) estimates with arbitrary mixed derivatives. |
