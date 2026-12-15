@@ -24,3 +24,5 @@ KS.Block.G4_field
 KS.Paper.R4
 KS.Model.reflection_observable
 KS.Reflection.Shape.physical
+KS.Paper.rectangle_mesh
+KS.Paper.contour

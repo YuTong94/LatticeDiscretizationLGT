@@ -99,6 +99,12 @@ The [operator inequality](Comparison.md#reflection-with-bounded-functions) now i
 
 The microscopic proof now averages one magnetic insertion time and uses the exact radial generator. A positive product polynomial controls the full partition function by comparison with the invariant constant function. The product polynomial itself need not be gauge invariant. The bridge lower estimate is retained as a separate calculation.
 
+### 21. Contour conventions and the type of (P), §1
+
+[PaperContour](../KSRefinement/PaperContour.lean) verifies the change of mesh, including both physical side lengths and the unchanged flow time. For any cut of a closed path into two pieces, `Paper.contour` compares the two choices of base point and both orientations at the same flowed field. The proof uses the real part of an inverse unit quaternion and cyclicity of the two-factor trace. This covers a cut in the interior of a side as well as at a corner.
+
+Two independent type checks in [Audit.lean](../Audit.lean) now expand the numerator and denominator in the physical Hilbert space and require the estimate with all four basis choices from just the original data. They fix the real exponent to $1/100000000000$ and the common constants and limit before either cutoff. The proofs of existence, convergence of the sums and positivity of the denominator remain in [PaperTrace](../KSRefinement/PaperTrace.lean).
+
 ## Scope of the machine checks
 
 The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. Section 11 remains an optional alternative. No statement from that approach is used to establish (P).

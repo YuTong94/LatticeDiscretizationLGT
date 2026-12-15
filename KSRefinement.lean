@@ -789,6 +789,7 @@ import KSRefinement.PairDecay
 import KSRefinement.PairLocality
 import KSRefinement.PairedSlopes
 import KSRefinement.PaperAction
+import KSRefinement.PaperContour
 import KSRefinement.PaperFlow
 import KSRefinement.PaperFrame
 import KSRefinement.PaperHamiltonian

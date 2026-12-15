@@ -2,7 +2,7 @@
 
 ## Active revision
 
-The latest complete verification is recorded in [Verification.md](docs/Verification.md). The new [reflection theorem](KSRefinement/HalfSpaceObservable.lean) and [rectangular chessboard inequality](KSRefinement/RectangularBoard.lean) have passed the Lean 4.19.0 build, axiom audit and kernel replay. The axiom audit found 26 selected proofs independent of Section 11. The external checks below apply to an earlier snapshot.
+The latest [pinned build, audit and replay](docs/Verification.md) cover the [rectangle geometry and contour identities](KSRefinement/PaperContour.lean). The audit also checks the two physical trace sums and demands both inequalities with the original exponent from the physical hypotheses alone. The 28 selected main proofs are independent of the response argument in Section 11 of the archive. The external checks below apply to an earlier snapshot.
 
 ## Result on 15 December 2026
 

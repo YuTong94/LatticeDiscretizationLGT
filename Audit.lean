@@ -4,7 +4,7 @@ import Lean.Util.CollectAxioms
 /-!
 # Main statement and dependencies
 
-The example checks the exact type of the physical estimate. No
+The examples check the exact type of the physical estimate. No
 construction, spectrum, field bound or time subdivision can be supplied
 as an additional hypothesis. The historical conditional results are
 separate declarations.
@@ -28,6 +28,38 @@ example {N : ℕ} [NeZero N] (p : KS.PhysicalParameters N) (γ : List KS.Wilson.
 example {N : ℕ} [NeZero N] (p : KS.PhysicalParameters N) (γ : List KS.Wilson.Rectangle) :
     KS.RefinementBound (p.model.correlation γ) p.L p.a₀ :=
   p.correlation_refinement γ
+
+section Paper
+open KS KS.Paper
+open scoped InnerProductSpace
+
+-- Spell out both diagonal sums independently of the names used in the
+-- proof. A change to the order, insertion or normalization fails here.
+example {N : ℕ} [NeZero N] (p : PhysicalParameters N) (γ : List Wilson.Rectangle)
+    (n : ℕ) (b d : HilbertBasis ℕ ℂ (p.model.Space n)) :
+    thermal p γ n b d =
+      (∑' j, ⟪b j, p.model.gibbsOperator n
+        ((γ.map (fun r => p.model.insertionOperator [r] n)).prod (b j))⟫_ℂ) /
+      (∑' j, ⟪d j, p.model.gibbsOperator n (d j)⟫_ℂ) := rfl
+
+-- A direct use of (P), with only the stated physical hypotheses.
+-- Both cutoffs, both basis pairs and both error bounds share constants.
+example (N : ℕ) [NeZero N] (G L β a₀ : ℝ)
+    (hG : 0 < G) (hL : 0 < L) (hβ : 0 < β) (ha : 0 < a₀)
+    (grid : L / a₀ = (N : ℝ)) (γ : List Wilson.Rectangle) :
+    let p : PhysicalParameters N := ⟨L,a₀,β,G,hL,ha,hβ,hG,grid⟩
+    ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∃ v : ℝ, ∃ n₀ : ℕ, ∀ n ≥ n₀,
+      let a := a₀ / 2^n
+      let ε := C * Real.exp (-c * (Real.log (L/a)) ^ (1/100000000000 : ℝ))
+      ∀ b d : HilbertBasis ℕ ℂ (p.model.Space n),
+        (∀ m ≥ n, ∀ b' d' : HilbertBasis ℕ ℂ (p.model.Space m),
+          ‖thermal p γ n b d - thermal p γ m b' d'‖ ≤ ε) ∧
+        ‖thermal p γ n b d - (v : ℂ)‖ ≤ ε := by
+  obtain ⟨_, C, c, κ, hC, hc, _, rfl, v, _, _, n₀, h⟩ :=
+    KS.Paper.theorem_P N G L β a₀ hG hL hβ ha grid γ
+  exact ⟨C, c, hC, hc, v, n₀, h⟩
+
+end Paper
 
 #check KS.Hamiltonian.Poly.selfadjoint
 #check KS.Hamiltonian.Poly.compact
@@ -1742,6 +1774,12 @@ example {N : ℕ} [NeZero N] (p : KS.PhysicalParameters N) (γ : List KS.Wilson.
 #check KS.Reflection.Shape.chessboard
 #check KS.Reflection.Shape.physical
 #print axioms KS.Reflection.Shape.physical
+#check KS.Paper.mesh_length
+#check KS.Paper.rectangle_mesh
+#print axioms KS.Paper.rectangle_mesh
+#check KS.Paper.reverse_trace
+#check KS.Paper.contour
+#print axioms KS.Paper.contour
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3501,6 +3539,10 @@ run_cmd do
       `KS.Reflection.even_chessboard,
       `KS.Reflection.Shape.chessboard,
       `KS.Reflection.Shape.physical,
+      `KS.Paper.mesh_length,
+      `KS.Paper.rectangle_mesh,
+      `KS.Paper.reverse_trace,
+      `KS.Paper.contour,
       `KS.Model.trace_refinement,
       `KS.Model.response_trace_refinement,
       `KS.Model.trace_ratio,
@@ -3594,6 +3636,8 @@ run_cmd do
     `KS.Paper.R4,
     `KS.Model.reflection_observable,
     `KS.Reflection.Shape.physical,
+    `KS.Paper.rectangle_mesh,
+    `KS.Paper.contour,
     `KS.Model.physical_trace_refinement]
   let mainCheck : CollectAxioms.M Unit := mainProofs.forM CollectAxioms.collect
   let (_, mainState) := (mainCheck.run env).run {}
