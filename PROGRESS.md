@@ -8,6 +8,7 @@
 
 [`Trajectory.refinement`](KSRefinement/PhysicalTrajectory.lean) uses one remaining input, `Trajectory.Histories`. The latter requires an exceptional-set bound and a uniform comparison for the nonlinear Wilson flow under the actual replayed law. The next mathematical work is in §§8–9.
 
+* [The replay initial field](docs/Slice.md#initial-field-under-the-physical-replay) is now constructed with a measurable frame and the required bound, uniformly in the finer cutoff.
 * [The global small gauge](docs/Slice.md#the-global-small-gauge) is proved for arbitrary periods. The proof gives the round-distance bound of §7 and a chordal form on the physical grids.
 
 * [`Path.short_kernel`](KSRefinement/TrackKernel.lean) proves the uniform short-time expansion of the true physical kernel with a log error bounded by $C(2N^2)(Gau)^5$. It uses the one-link exchange estimate, the solved short characteristic and the period-independent transport bounds. The [microscopic guide](docs/Microscopic.md) gives the derivation and its scope.

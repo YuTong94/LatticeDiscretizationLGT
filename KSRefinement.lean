@@ -372,11 +372,13 @@ import KSRefinement.Gauge
 import KSRefinement.GaugeAngle
 import KSRefinement.GaugeBoundary
 import KSRefinement.GaugeCell
+import KSRefinement.GaugeInitial
 import KSRefinement.GaugeIntervals
 import KSRefinement.GaugePacking
 import KSRefinement.GaugePasting
 import KSRefinement.GaugePeriodic
 import KSRefinement.GaugeRoutes
+import KSRefinement.GaugeSelection
 import KSRefinement.GaugeSkeleton
 import KSRefinement.Gaussian
 import KSRefinement.GaussianCoefficient
@@ -472,6 +474,7 @@ import KSRefinement.InducedLift
 import KSRefinement.InfiniteSector
 import KSRefinement.InheritedSensitivity
 import KSRefinement.InitialAction
+import KSRefinement.InitialConnection
 import KSRefinement.InitialHistory
 import KSRefinement.InitialMoment
 import KSRefinement.InputRotation
@@ -787,6 +790,7 @@ import KSRefinement.RepeatEnergy
 import KSRefinement.RepeatFields
 import KSRefinement.RepeatedSum
 import KSRefinement.ReplayBalance
+import KSRefinement.ReplayInitial
 import KSRefinement.ReplayLimit
 import KSRefinement.ReplayObservation
 import KSRefinement.ReplayedLaw

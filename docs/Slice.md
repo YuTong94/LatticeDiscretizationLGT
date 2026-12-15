@@ -21,3 +21,13 @@ for an absolute $C$. The conclusion includes zero curvature and arbitrary windin
 [GaugeIntervals](../KSRefinement/GaugeIntervals.lean) puts any integer remainder into the last interval. [GaugeSkeleton](../KSRefinement/GaugeSkeleton.lean) assigns each vertex its minimal cell, whose relative interior contains it. Every boundary vertex has lower dimension, and each fine edge lies in the minimal cell of one endpoint because successive cuts are at least two units apart. [GaugePasting](../KSRefinement/GaugePasting.lean) uses a single choice of extension for translated cell data. Periodic copies therefore agree. Filling one dimension at a time preserves all values from the previous stage.
 
 After three stages, take $s=\lfloor1/(\sqrt\delta+1/n)\rfloor$ when this is at least two. For larger curvatures or smaller periods the diameter bound suffices. The constants in all three extensions are independent of the periods.
+
+## Initial field under the physical replay
+
+[GaugeSelection](../KSRefinement/GaugeSelection.lean) gives a measurable choice for the finite spacetime grids. The admissible gauges under a strict uniform bound form an open set because there are finitely many links. Increasing the constant slightly makes this set nonempty on the retained configurations. Taking the first qualifying gauge from a countable dense sequence is measurable. This argument makes no measurability assumption about the individual choices in the cell construction.
+
+For $S=1/(N2^i)$, the terminal cutoff in Wilson cost is $cS^{49/50}$. Passing from cost to chordal curvature and then to a uniform gauge takes two square roots. [GaugeInitial](../KSRefinement/GaugeInitial.lean) absorbs the inverse-period term to give a link bound of order $S^{49/200}$. [InitialConnection](../KSRefinement/InitialConnection.lean) uses the colored coarse-edge array of the hard constraint. Exponentiating its logarithms recovers every gauge-transformed link, including temporal links. Its physical connection, obtained by dividing by $S$, has supremum norm at most $C S^{-4/5}$ on the retained grid for sufficiently small $S$.
+
+[Trajectory.replay_initial](../KSRefinement/ReplayInitial.lean) proves this initial-field hypothesis of §8 for the constructed trajectory. The reverse direction of the likelihood comparison implies absolute continuity with respect to the conditioned physical law, so the entire retained history holds almost surely. The terminal frame is chosen once for all finer cutoffs. No additional exceptional probability is charged for selecting it.
+
+The distribution of the fine fluctuations, their products after spatial evolution and the nonlinear flow comparison still have to be controlled.

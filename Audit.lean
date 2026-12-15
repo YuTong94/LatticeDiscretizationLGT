@@ -2336,6 +2336,22 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Gauge.chord_angle
 #check KS.Gauge.global_small_gauge
 #print axioms KS.Gauge.global_small_gauge
+#check KS.Reconstruction.open_selection
+#print axioms KS.Reconstruction.open_selection
+#check KS.Reconstruction.choose_frame
+#print axioms KS.Reconstruction.choose_frame
+#check KS.Reconstruction.initial_choice
+#print axioms KS.Reconstruction.initial_choice
+#check KS.Reconstruction.Selection.rescale
+#print axioms KS.Reconstruction.Selection.rescale
+#check KS.Reconstruction.initial_connection
+#print axioms KS.Reconstruction.initial_connection
+#check KS.Model.replay_kept
+#print axioms KS.Model.replay_kept
+#check KS.PhysicalParameters.Trajectory.replay_support
+#print axioms KS.PhysicalParameters.Trajectory.replay_support
+#check KS.PhysicalParameters.Trajectory.replay_initial
+#print axioms KS.PhysicalParameters.Trajectory.replay_initial
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3604,6 +3620,14 @@ run_cmd do
       `KS.Gauge.small_gauge,
       `KS.Gauge.chord_angle,
       `KS.Gauge.global_small_gauge,
+      `KS.Reconstruction.open_selection,
+      `KS.Reconstruction.choose_frame,
+      `KS.Reconstruction.initial_choice,
+      `KS.Reconstruction.Selection.rescale,
+      `KS.Reconstruction.initial_connection,
+      `KS.Model.replay_kept,
+      `KS.PhysicalParameters.Trajectory.replay_support,
+      `KS.PhysicalParameters.Trajectory.replay_initial,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
