@@ -1,6 +1,6 @@
-# Lean formalization progress on 14 December 2026
+# Lean formalization progress on 15 December 2026
 
-**The constraint Gram gap and orthogonal splitting are verified at small plaquette curvature. The spatial refinement claim (P) is still conditional.** Work paused after the linear estimates for equation (5) of [the manuscript](manuscript/KS_spatial_refinement_revised.tex). The last verified mathematical commit is `e6c0c67` on `main`. The starting revision for this session was `cd5cc7a`.
+**Lean now constructs the constrained classical minimum for every positive pair of periods under the regular-interaction hypothesis. The spatial refinement claim (P) remains conditional.** See [the manuscript](manuscript/KS_spatial_refinement_revised.tex) and the [proof status](docs/Status.md).
 
 ## Where the proof stands
 
@@ -14,7 +14,9 @@ $$
 
 Lean verifies $LKv=0$ and $\|v\|_2^2=\|Kv\|_2^2+\|Pv\|_2^2$. Each of $G^{-1},R,R^{\mathsf T},P,K$ satisfies $\sup_i\sum_j e^{\eta d(i,j)}|A_{ij}|\le C$ in the coarse cell distance. At $x=0$ these are the operators in (5). [`Flat.difference_rows`](KSRefinement/HardRows.lean) also makes the weighted rows and columns of $DC_B(x)-DC_B(0)$ arbitrarily small on a sufficiently small common box.
 
-The Gram matrix measures independence of the constraints. The energy Hessian has a different role. Its projected gap has been identified for the classical trial energy **at identity** under the regular-interaction hypothesis. Positivity near the constrained minimum on nonflat backgrounds remains open.
+The [nonlinear constraint](KSRefinement/HardSolution.lean) has a unique solution in the specified ball, with a convergent iteration and a derivative estimate. The [fiber formula](KSRefinement/FiberTrace.lean) connects the exact slice mass to the trace comparison. It retains the tree average for general trial actions.
+
+For a regular interaction, [`KS.Flat.uniform_classical_minimum`](KSRefinement/ReferenceGap.lean) at `22e65af` gives a single choice of constants for all periods, all incoming ratios and every periodic background of sufficiently small plaquette curvature. The [conclusions](KSRefinement/EnergyWell.lean) include a Newton iteration, a stationary point $x$ in the kernel of $P$, uniqueness and quadratic growth on the stated ball, a gap and exponential row bounds for both the Hessian and its Morse average, and the exact energy identity in (8). The constants can depend on $k$. The bound $O_k(\delta)$ for the free coordinates alone does not establish the improved $s^{-2}$ curvature estimate (7).
 
 ## Verified milestones
 
@@ -26,21 +28,17 @@ The Gram matrix measures independence of the constraints. The energy Hessian has
 | `96055be`, `8d71fd8`, `e004d95` | A finite right inverse and a curl reconstruction yield [uniform matrix estimates](KSRefinement/FlatSystem.lean). [The actual derivatives](KSRefinement/SmoothConstraint.lean) at identity equal the constraint and curl matrices. |
 | `1c16dc8`, `750e131`, `37dbf42` | [Termwise Fréchet differentiation](KSRefinement/SmoothDensity.lean) controls the infinite rooted series. A cubic error and polarization identify [the classical Hessian](KSRefinement/ClassicalHessian.lean) with the Gaussian matrix for a regular interaction. |
 | `e7743e6`, `5d7a1ce`, `e6c0c67` | A [transported local lift](KSRefinement/TwistedSection.lean) is exact at flat connections on the cover. Compactness, finite range and a two-sided sum estimate give the [periodic Gram gap](KSRefinement/SmallPlaquetteGram.lean), then the [orthogonal right inverse](KSRefinement/NormalSection.lean). |
+| `ed110f3`, `e7c2434` | Solution of (5), its derivative and determinant estimates. |
+| `dc8f952`, `68a0741`, `787c9f5`, `e2c49af`, `e912fee` | Coarea in logarithmic coordinates, Haar density, disintegration with the cutoff and the conditional fiber-to-trace comparison. |
+| `066211f`, `67aaf0c`, `dd911f9`, `f8e3ee0`, `ac23b60`, `6ac6c46` | Constrained Hessian at identity, local derivatives, gradient and uniform Hessian perturbation estimates. |
+| `fd9cac5`, `bfd4ca4`, `6eb32e9`, `d0b1f81`, `22e65af` | Minimum from a reference gap, pure-gauge comparison, locality, gap at small curvature on large periods and passage to all periods. |
 
 ## Next mathematical step
 
-Specialize the existing [fixed-point lemmas](KSRefinement/Constraint.lean) to the physical constraint. With $L=DC_B(0)$ and the corresponding $R,P,K$, the target is the interior solution of
+For (8), prove that the positive square root $S(v)$ of the averaged Hessian depends smoothly on the displacement $v$. Control its derivative uniformly in volume, and construct the inverse of $v\mapsto S(v)v$ on a uniform product ball. The energy identity is pointwise so far. The forward Jacobian and its locality require further estimates.
 
-$$
-z=Ky-R\bigl(C_B(z)-Lz\bigr).
-$$
-
-1. Identify the derivative of the lifted remainder with $R(DC_B(z)-L)$. Combine `Flat.orthogonal_rows` and `Flat.difference_rows` at a common exponent and choose a contraction constant below one.
-2. Use [`Cube.ref_error`](KSRefinement/ReferenceBlock.lean) and the logarithm bound to control $RC_B(0)$. Choose the curvature and input radii small enough for the strict margin in `Decay.solve_constraint`.
-3. Apply `Decay.constraint_derivative` and `Decay.solve_constraint`. Use [`Cube.box_iff`](KSRefinement/ConstraintBox.lean) to recover the exact group equation from the logarithmic equation.
-
-Beyond this step, the physical [`Tile.Charts`](KSRefinement/ChartRules.lean) still require the microscopic transport estimates, the change of variables with its coarea and Haar factors, and the localized energy and coefficient estimates. The interacting sources must satisfy [`Interaction.Regular`](KSRefinement/SlabSchedule.lean). The exceptional-set and Wilson-flow comparison in [`Model.Success`](KSRefinement/ReplayObservation.lean) remains separate. See the [proof status](docs/Status.md) and [uniformity guide](docs/Uniformity.md).
+The conditional theorem [`PhysicalParameters.fiber_trace`](KSRefinement/FiberTrace.lean) still needs microscopic `SeedData`, an interaction satisfying `Interaction.Regular`, the restricted shell expansion and localization in `FiberExpansion`, and the exceptional-set and Wilson-flow estimates in `Model.Success`. See the [uniformity guide](docs/Uniformity.md) for the current bounds.
 
 ## Verification
 
-At `e6c0c67`, `bash verify.sh` passed with Lean 4.19.0 and the pinned Mathlib. The audit examined **11,975 safe declarations** in **601 modules**, including **8,293 theorem entries**. It found only `propext`, `Quot.sound` and `Classical.choice`. The [verification guide](docs/Verification.md) explains how to reproduce the checks and how to read conditional results.
+The project-wide audit at `22e65af` examined **13,172 safe declarations** in **702 modules**, including **9,163 theorem entries**. It found only `propext`, `Quot.sound` and `Classical.choice`. The [verification guide](docs/Verification.md) explains how to reproduce the checks and how to read conditional results.
