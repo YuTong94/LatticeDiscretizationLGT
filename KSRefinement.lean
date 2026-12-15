@@ -1005,6 +1005,7 @@ import KSRefinement.RouteBudget
 import KSRefinement.RouteCentering
 import KSRefinement.RouteClipping
 import KSRefinement.RouteConnection
+import KSRefinement.RouteCovariance
 import KSRefinement.RouteDiagonal
 import KSRefinement.RouteDuhamel
 import KSRefinement.RouteError
@@ -1019,6 +1020,7 @@ import KSRefinement.RouteInputs
 import KSRefinement.RouteJoint
 import KSRefinement.RouteKernels
 import KSRefinement.RouteLinearFamily
+import KSRefinement.RouteLocalization
 import KSRefinement.RouteNormalLaw
 import KSRefinement.RouteOverflow
 import KSRefinement.RouteParent
@@ -1030,8 +1032,10 @@ import KSRefinement.RouteResidual
 import KSRefinement.RouteRotation
 import KSRefinement.RouteSegment
 import KSRefinement.RouteSpacing
+import KSRefinement.RouteSpatialCovariance
 import KSRefinement.RouteSpin
 import KSRefinement.RouteSplit
+import KSRefinement.RouteT4
 import KSRefinement.RouteTracking
 import KSRefinement.RouteWindow
 import KSRefinement.RowControl
@@ -1183,7 +1187,9 @@ import KSRefinement.SpatialArea
 import KSRefinement.SpatialAverage
 import KSRefinement.SpatialAxes
 import KSRefinement.SpatialBootstrapNorm
+import KSRefinement.SpatialCellDistance
 import KSRefinement.SpatialCoefficients
+import KSRefinement.SpatialColumnPair
 import KSRefinement.SpatialComparison
 import KSRefinement.SpatialCovariance
 import KSRefinement.SpatialDecay
@@ -1198,6 +1204,7 @@ import KSRefinement.SpatialForcingBounds
 import KSRefinement.SpatialJet
 import KSRefinement.SpatialKernel
 import KSRefinement.SpatialLinear
+import KSRefinement.SpatialLocalized
 import KSRefinement.SpatialMatrix
 import KSRefinement.SpatialMixed
 import KSRefinement.SpatialMode

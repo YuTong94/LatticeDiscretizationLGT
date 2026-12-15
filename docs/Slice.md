@@ -305,7 +305,23 @@ $$
  C_{r,j} D\, U^{-2j}\min(1,p/U)^2
  \exp\!\left(-s\,d(x,y)/\max(p,U)\right).
 $$
-By the triangle inequality one can transfer the output weight to both heat rows and use at most half the covariance exponent. The [remaining profile](../KSRefinement/SpatialArea.lean) has total at most $C_s(p/t)^2$ on the spatial slice. [SpatialOverlap](../KSRefinement/SpatialOverlap.lean) takes the smaller of the absolute row bound and the product of this profile mass with the squared row bound. The theorem `SpatialHeat.Decays.T4` weakens the remaining exponential to every fixed inverse polynomial. The input covariance estimate is a hypothesis of this convolution theorem.
+By the triangle inequality one can transfer the output weight to both heat rows and use at most half the covariance exponent. The [remaining profile](../KSRefinement/SpatialArea.lean) has total at most $C_s(p/t)^2$ on the spatial slice. [SpatialOverlap](../KSRefinement/SpatialOverlap.lean) takes the smaller of the absolute row bound and the product of this profile mass with the squared row bound. The theorem `SpatialHeat.Decays.T4` weakens the remaining exponential to every fixed inverse polynomial. The convolution theorem takes the input covariance estimate as a hypothesis. The next step supplies it for the reconstructed Gaussian shell.
+
+### The full shell covariance estimate (T4)
+
+For a regular interaction and positive coupling $\rho$, [RouteT4](../KSRefinement/RouteT4.lean) proves `KS.Tile.Route.uniform_T4`. For each fixed $m\in\mathbb N$ a single $C_m>0$ works for both $j=0,1$, all spatial and temporal periods, all routes and shells with spacing $p\ge t$, and $0\le u\le1$. For any two on-site component readouts $e,f$, the same signed difference word of length $j$ and any two sites,
+$$
+ \left|\operatorname{Cov}\big((H_j Z_{t,p}^e)(x),(H_j Z_{t,p}^f)(y)\big)\right|
+ \le \frac{C_m}{U^{2j}p}\min(1,p/U)^2
+ \big(1+d(x,y)/\max(p,U)\big)^{-m}.
+$$
+Both factors use the **same unrestricted Gaussian history**. The estimate uses spatial distance and permits the readouts to lie on different time slices. It makes no assertion about a covariance conditioned on a good event.
+
+1. [RouteCovariance](../KSRefinement/RouteCovariance.lean) uses the [adapted Wick recursion](ExternalSources.md) with zero and one further factor to prove centering and to identify covariance with the inner product of the two coefficient rows.
+2. [SpatialCellDistance](../KSRefinement/SpatialCellDistance.lean) bounds the change in distance under projection to parent cells, including across periodic seams. [SpatialLocalized](../KSRefinement/SpatialLocalized.lean) transports the exponential envelope of one input column to the output mesh in one interpolation estimate. [RouteLocalization](../KSRefinement/RouteLocalization.lean) applies this to the actual noise map. Its constants are independent of the depth of the reconstruction.
+3. For each input, at least one of the two outputs is at least half their separation from its center. [SpatialColumnPair](../KSRefinement/SpatialColumnPair.lean) uses decay there and sums the other factor with the absolute row estimate. [RouteSpatialCovariance](../KSRefinement/RouteSpatialCovariance.lean) obtains $D=C/p$ in the preceding convolution theorem and verifies the covariance identity after applying the heat operators. The result `Kernels.T4_exp` retains exponential decay before the passage to arbitrary inverse powers.
+
+This is a separate verification of (T4). The proof of (P) uses the direct estimates on coefficient matrices above.
 
 ## Controlling all sites and times
 

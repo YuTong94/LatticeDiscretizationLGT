@@ -6,6 +6,8 @@
 
 [A sharper choice of terminal grid](docs/Comparison.md#a-sharper-logarithmic-exponent) gives the exponent $5\cdot 10^{-10}$ for the same normalized trace and limit. [The joint comparison](KSRefinement/PhysicalComparisonBounds.lean) verifies both estimates of §10 at once, uniformly in all finer levels.
 
+[The spatial covariance estimate (T4)](docs/Slice.md#the-full-shell-covariance-estimate-t4) is also verified on the unrestricted Gaussian histories for any regular interaction and positive coupling. It includes both the gain on the spatial slice and decay with separation.
+
 There are no additional mathematical estimates assumed in these results. Section 11 is outside the main argument. The [theorem index](docs/TheoremIndex.md) retains earlier conditional formulations, including the separate response criterion. The supplied manuscript remains unchanged.
 
 ## How the last estimates fit together
@@ -26,6 +28,8 @@ The proof does not construct a continuum Gibbs operator or give numerical consta
 
 | Revision | Verified result |
 | --- | --- |
+| `4a11f91` | Exponential spatial heat rows and the covariance convolution in (T4). |
+| `a1adebb` | Improved logarithmic exponent for the same physical trace and limit. |
 | `b56be2c` | Physical estimates (L1) and (L2) on one common grid, for all finer levels. |
 | `b218265` | Direct type check for (P), dependency check for the eight main proofs and kernel replay. |
 | `9e8e99e` | Arbitrary physical realizations and positive finite orders of connected correlations. |

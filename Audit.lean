@@ -1593,6 +1593,18 @@ example {N : ℕ} [NeZero N] (p : KS.PhysicalParameters N) (γ : List KS.Wilson.
 #check KS.SpatialHeat.profile_transfer
 #check KS.SpatialHeat.Decays.smoothed
 #check KS.SpatialHeat.Decays.T4
+#check KS.Reconstruction.Spatial.separation_parent
+#check KS.Reconstruction.Spatial.noise_localized
+#check KS.Reconstruction.Spatial.Localized.interpolate
+#check KS.Tile.Route.Kernels.gaussian_localized
+#check KS.Tile.Route.linear_centered
+#check KS.Tile.Route.linear_covariance
+#check KS.Reconstruction.Spatial.localized_pair
+#check KS.Tile.Route.Kernels.shell_decay
+#check KS.Tile.Route.heat_covariance
+#check KS.Tile.Route.Kernels.T4_exp
+#check KS.Tile.Route.Kernels.T4
+#check KS.Tile.Route.uniform_T4
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3219,6 +3231,18 @@ run_cmd do
       `KS.SpatialHeat.profile_transfer,
       `KS.SpatialHeat.Decays.smoothed,
       `KS.SpatialHeat.Decays.T4,
+      `KS.Reconstruction.Spatial.separation_parent,
+      `KS.Reconstruction.Spatial.noise_localized,
+      `KS.Reconstruction.Spatial.Localized.interpolate,
+      `KS.Tile.Route.Kernels.gaussian_localized,
+      `KS.Tile.Route.linear_centered,
+      `KS.Tile.Route.linear_covariance,
+      `KS.Reconstruction.Spatial.localized_pair,
+      `KS.Tile.Route.Kernels.shell_decay,
+      `KS.Tile.Route.heat_covariance,
+      `KS.Tile.Route.Kernels.T4_exp,
+      `KS.Tile.Route.Kernels.T4,
+      `KS.Tile.Route.uniform_T4,
       `KS.Model.trace_refinement,
       `KS.Model.response_trace_refinement,
       `KS.Model.trace_ratio,
