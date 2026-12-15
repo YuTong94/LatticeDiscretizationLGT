@@ -2542,6 +2542,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Flat.physical_rows
 #check KS.Tile.ShellChart.gauge_control
 #print axioms KS.Tile.ShellChart.gauge_control
+#check KS.Cube.adjust_first
+#print axioms KS.Cube.adjust_first
+#check KS.Cube.adjustSecond_spin
+#print axioms KS.Cube.adjustSecond_spin
+#check KS.Smooth.substitute_cubic
+#print axioms KS.Smooth.substitute_cubic
+#check KS.Tile.ShellChart.adjustedFirst_split
+#print axioms KS.Tile.ShellChart.adjustedFirst_split
+#check KS.Tile.ShellChart.adjusted_control
+#print axioms KS.Tile.ShellChart.adjusted_control
+#check KS.Tile.ShellChart.AdjustedControl.replay
+#print axioms KS.Tile.ShellChart.AdjustedControl.replay
+#check KS.Tile.ShellChart.AdjustedControl.perturbed
+#print axioms KS.Tile.ShellChart.AdjustedControl.perturbed
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3913,6 +3927,13 @@ run_cmd do
       `KS.Block.prolong_constant,
       `KS.Flat.physical_rows,
       `KS.Tile.ShellChart.gauge_control,
+      `KS.Cube.adjust_first,
+      `KS.Cube.adjustSecond_spin,
+      `KS.Smooth.substitute_cubic,
+      `KS.Tile.ShellChart.adjustedFirst_split,
+      `KS.Tile.ShellChart.adjusted_control,
+      `KS.Tile.ShellChart.AdjustedControl.replay,
+      `KS.Tile.ShellChart.AdjustedControl.perturbed,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

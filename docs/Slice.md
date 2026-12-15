@@ -173,3 +173,18 @@ $$
 The composition proof uses the exact intermediate projection identity for the slab, and constant reproduction uses the harmonic mode. [ProlongationRows](../KSRefinement/ProlongationRows.lean) bounds the exponentially weighted absolute sums of the periodic rows of $P_{M,s}$ and of $s$ times its forward differences. The bound depends only on $c$ and the chosen rate below the slab decay rate. In particular it is independent of both ratios. Distances use the coarse parent of the output tail. [WeightedStencil](../KSRefinement/WeightedStencil.lean) obtains absolute sums by testing the signed weights directly on the torus.
 
 [PrimitiveGrowth](../KSRefinement/PrimitiveGrowth.lean) transfers the estimate to the finite stencil for $g$. [LinearGaugeBounds](../KSRefinement/LinearGaugeBounds.lean) proves both a maximum-norm estimate and an exponential absolute row bound for $g$ with constants allowed to depend on the grouping length $k$. This dependence is for the one-step gauge correction only. These are linear estimates. The expansion of the exponentiated gauge and control over the complete coupled history require additional arguments.
+
+## The adjusted representative and its Taylor bound
+
+[GaugeTriple](../KSRefinement/GaugeTriple.lean) analyzes a link with tail gauge $a$, link logarithm $b$ and head gauge $d$. The derivative of the logarithm of $\exp(a)\exp(b)\exp(-d)$ at zero is $a+b-d$. Its Hessian commutes with simultaneous color rotations. [AdjustedJets](../KSRefinement/AdjustedJets.lean) uses this Hessian on the linearized triple at each output and adds the inserted tree-frame Hessian. [AdjustedLinear](../KSRefinement/AdjustedLinear.lean) proves that the resulting first coefficient is exactly $B+\mathrm{noiseFirst}(w)$, with $B$ as in the linear gauge identity.
+
+[AdjustedControl](../KSRefinement/AdjustedControl.lean) gives a uniform ball, maximum-norm estimates for both coefficients and a cubic estimate for the adjusted field. [TaylorSubstitution](../KSRefinement/TaylorSubstitution.lean) handles the finite-volume error separately before expanding the link product. Write $p=(v,w)$, $y$ for a proposed fluctuation, $q$ for a proposed joint input, and $H'$ for the adjusted second coefficient. For $2R<\min(N,T)$ and $R\ge0$, [AdjustedPerturbation](../KSRefinement/AdjustedPerturbation.lean) proves that replacing the adjusted field by
+$$
+ B+\mathrm{noiseFirst}(y)+\tfrac12 H'(q,q)
+$$
+costs at most
+$$
+ C\left(e^{-\mu R}+\|p\|^3+\|w-y\|+
+   \|p-q\|(\|p\|+\|q\|)\right).
+$$
+[AdjustedFrame](../KSRefinement/AdjustedFrame.lean) proves that the output coordinates recover the exact links in the new frame. [AdjustedReplay](../KSRefinement/AdjustedReplay.lean) composes the tree gauge on the aligned fine replay, the inherited coarse frame and the new periodic correction. Thus the resulting logarithms are on the orbit of the physical fine state whenever the replay identity holds. These estimates are for a single step.

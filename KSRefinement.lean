@@ -2,6 +2,13 @@ import KSRefinement.AbsoluteField
 import KSRefinement.AbsoluteGradient
 import KSRefinement.AbsoluteRows
 import KSRefinement.Adjacent
+import KSRefinement.AdjustedControl
+import KSRefinement.AdjustedFrame
+import KSRefinement.AdjustedJets
+import KSRefinement.AdjustedLinear
+import KSRefinement.AdjustedPerturbation
+import KSRefinement.AdjustedReplay
+import KSRefinement.AdjustedTaylor
 import KSRefinement.AliasBlock
 import KSRefinement.AliasGroups
 import KSRefinement.AliasSymmetry
@@ -398,6 +405,7 @@ import KSRefinement.GaugePeriodic
 import KSRefinement.GaugeRoutes
 import KSRefinement.GaugeSelection
 import KSRefinement.GaugeSkeleton
+import KSRefinement.GaugeTriple
 import KSRefinement.Gaussian
 import KSRefinement.GaussianCoefficient
 import KSRefinement.GaussianComparison
@@ -1081,6 +1089,7 @@ import KSRefinement.TaylorBall
 import KSRefinement.TaylorDiagonal
 import KSRefinement.TaylorForm
 import KSRefinement.TaylorNatural
+import KSRefinement.TaylorSubstitution
 import KSRefinement.TaylorSymmetry
 import KSRefinement.TaylorTail
 import KSRefinement.TemperedInput
