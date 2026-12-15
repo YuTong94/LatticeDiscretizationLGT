@@ -367,6 +367,9 @@ import KSRefinement.MixedParameters
 import KSRefinement.MomentTransport
 import KSRefinement.MomentumStrip
 import KSRefinement.Morse
+import KSRefinement.MorseData
+import KSRefinement.MorseRows
+import KSRefinement.MorseSmooth
 import KSRefinement.MovingDensity
 import KSRefinement.MovingHaar
 import KSRefinement.Near
@@ -486,6 +489,7 @@ import KSRefinement.RootEnergy
 import KSRefinement.RootInterpolation
 import KSRefinement.RootLocality
 import KSRefinement.RootPlaquette
+import KSRefinement.RootSmooth
 import KSRefinement.RootTaylor
 import KSRefinement.RootTransition
 import KSRefinement.RootVariation
@@ -503,6 +507,7 @@ import KSRefinement.Scales
 import KSRefinement.SectionRange
 import KSRefinement.SectorMoment
 import KSRefinement.SeedComparison
+import KSRefinement.SegmentIntegral
 import KSRefinement.SeriesLimit
 import KSRefinement.SeriesPower
 import KSRefinement.SharpBlock
@@ -583,6 +588,7 @@ import KSRefinement.Spectral
 import KSRefinement.SpectralExistence
 import KSRefinement.SpectralSum
 import KSRefinement.SpinVariation
+import KSRefinement.SquareSmooth
 import KSRefinement.Stability
 import KSRefinement.StepCost
 import KSRefinement.StepIntegral

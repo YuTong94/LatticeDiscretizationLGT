@@ -952,6 +952,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Decay.RootControl.difference
 #check KS.Flat.fine_root_control
 #print axioms KS.Flat.fine_root_control
+#check KS.Decay.RootControl.smooth
+#print axioms KS.Decay.RootControl.smooth
+#check KS.Decay.RootControl.derivative
+#print axioms KS.Decay.RootControl.derivative
+#check KS.Flat.segment_smooth
+#print axioms KS.Flat.segment_smooth
+#check KS.Flat.morse_rows
+#print axioms KS.Flat.morse_rows
+#check KS.Flat.morse_slot
+#print axioms KS.Flat.morse_slot
+#check KS.Flat.MorseData.root_smooth
+#print axioms KS.Flat.MorseData.root_smooth
+#check KS.Flat.MorseData.derivative_rows
+#print axioms KS.Flat.MorseData.derivative_rows
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1528,6 +1542,13 @@ run_cmd do
       `KS.Decay.Functions.root,
       `KS.Decay.RootControl.difference,
       `KS.Flat.fine_root_control,
+      `KS.Decay.RootControl.smooth,
+      `KS.Decay.RootControl.derivative,
+      `KS.Flat.segment_smooth,
+      `KS.Flat.morse_rows,
+      `KS.Flat.morse_slot,
+      `KS.Flat.MorseData.root_smooth,
+      `KS.Flat.MorseData.derivative_rows,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
