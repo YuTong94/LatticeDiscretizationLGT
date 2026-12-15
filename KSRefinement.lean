@@ -200,12 +200,14 @@ import KSRefinement.CoverFilling
 import KSRefinement.CoverJacobian
 import KSRefinement.CoverRay
 import KSRefinement.CriticalShift
+import KSRefinement.CubeBackward
 import KSRefinement.CubeChart
 import KSRefinement.CubeClassical
 import KSRefinement.CubeDeviation
 import KSRefinement.CubeEquation
 import KSRefinement.CubeGauge
 import KSRefinement.CubeGeometry
+import KSRefinement.CubeMorse
 import KSRefinement.CubeNormal
 import KSRefinement.CubePeriod
 import KSRefinement.CubePlanted
@@ -272,8 +274,11 @@ import KSRefinement.EnergyOverlap
 import KSRefinement.EnergySpectrum
 import KSRefinement.EnergyWeight
 import KSRefinement.EnergyWell
+import KSRefinement.EntryAverage
 import KSRefinement.EntryBound
 import KSRefinement.EntryInverse
+import KSRefinement.EntryLog
+import KSRefinement.EntryRoot
 import KSRefinement.Envelope
 import KSRefinement.EquilibriumAction
 import KSRefinement.EquilibriumCurvature

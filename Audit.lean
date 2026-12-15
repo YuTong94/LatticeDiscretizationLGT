@@ -1662,6 +1662,26 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.classical_derivatives
 #check KS.Smooth.OnFiber.bounded_near
 #print axioms KS.Smooth.OnFiber.bounded_near
+#check KS.Smooth.EntryBound.logarithm
+#print axioms KS.Smooth.EntryBound.logarithm
+#check KS.Smooth.EntryBound.squareRoot
+#print axioms KS.Smooth.EntryBound.squareRoot
+#check KS.Smooth.centered_bound
+#print axioms KS.Smooth.centered_bound
+#check KS.Tile.ShellChart.average_derivatives
+#print axioms KS.Tile.ShellChart.average_derivatives
+#check KS.Tile.ShellChart.root_derivatives
+#print axioms KS.Tile.ShellChart.root_derivatives
+#check KS.Tile.ShellChart.forward_derivatives
+#print axioms KS.Tile.ShellChart.forward_derivatives
+#check KS.Tile.ShellChart.jacobian_derivatives
+#print axioms KS.Tile.ShellChart.jacobian_derivatives
+#check KS.Tile.ShellChart.shift_derivatives
+#print axioms KS.Tile.ShellChart.shift_derivatives
+#check KS.Tile.ShellChart.argument_graph
+#print axioms KS.Tile.ShellChart.argument_graph
+#check KS.Tile.ShellChart.free_graph
+#print axioms KS.Tile.ShellChart.free_graph
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2593,6 +2613,16 @@ run_cmd do
       `KS.Tile.ShellChart.center_derivatives,
       `KS.Tile.ShellChart.classical_derivatives,
       `KS.Smooth.OnFiber.bounded_near,
+      `KS.Smooth.EntryBound.logarithm,
+      `KS.Smooth.EntryBound.squareRoot,
+      `KS.Smooth.centered_bound,
+      `KS.Tile.ShellChart.average_derivatives,
+      `KS.Tile.ShellChart.root_derivatives,
+      `KS.Tile.ShellChart.forward_derivatives,
+      `KS.Tile.ShellChart.jacobian_derivatives,
+      `KS.Tile.ShellChart.shift_derivatives,
+      `KS.Tile.ShellChart.argument_graph,
+      `KS.Tile.ShellChart.free_graph,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

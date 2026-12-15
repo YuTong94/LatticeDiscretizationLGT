@@ -199,6 +199,12 @@ For every fixed grouping and every regular incoming interaction, **center_deriva
 
 [OnFiber.bounded_near](../KSRefinement/IntervalJet.lean) bounds a continuous integrand near a fixed parameter uniformly over the compact integration interval. A finite cover of that interval supplies one neighborhood in the parameter space. The same argument applied to the first derivative gives a dominating constant for differentiation under the integral. This removes the previous compact-ball hypothesis on the parameter space and allows the bounded logarithm fields on the cover.
 
+### Derivatives at zero Morse displacement
+
+[centered_bound](../KSRefinement/EntryAverage.lean) estimates the averaged Hessian with moving center and independent displacement. [EntryBound.squareRoot](../KSRefinement/EntryRoot.lean) applies implicit differentiation to the equation $S^2=H$ using the positive branch and the existing Sylvester inverse bound. [EntryBound.logarithm](../KSRefinement/EntryLog.lean) controls an integral matrix logarithm from resolvent bounds along the pencil at a single point.
+
+[CubeMorse](../KSRefinement/CubeMorse.lean) applies the average and square-root estimates to the actual stationary energy and differentiates the forward Morse map. [CubeBackward](../KSRefinement/CubeBackward.lean) treats the inverse as the selected local solution, using the verified injection radius and the inverse Jacobian rows. The cutoff equals the identity near zero. The results **argument_graph** and **free_graph** bound the incoming logarithms paired with the reconstructed slice and free fields, respectively. The estimates hold at zero Gaussian displacement while allowing derivatives in both variables.
+
 ## Open work
 
 Construct the regular physical interaction, establish the finite-period bound through order 14 for the five positive loop orders and prove the normalized tensor identities. In particular, deriving the triangular recurrence in (15) still requires controlling how the stationary points vary with the lower entries and the background. Equality of the total energies before Taylor truncation does not give equality of individual rooted derivatives for different assignments.
