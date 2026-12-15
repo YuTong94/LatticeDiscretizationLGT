@@ -454,6 +454,17 @@ $$
 
 Apply a [smooth scalar cutoff](../KSRefinement/CoordinateCut.lean) to each Morse coordinate, then the true inverse Morse map, then these five coefficients. The [choice of radii](../KSRefinement/TrimBounds.lean) is independent of the periods. The cutoff is the identity on the entire retained image, so the polynomial [agrees exactly](../KSRefinement/GlobalTilt.lean) there. The [inverse charts agree in a neighborhood](../KSRefinement/TrimSolution.lean) of each argument used by the extension. Thus [each global coefficient is smooth](../KSRefinement/TrimRegularity.lean) to any prescribed finite order. The uniform absolute derivative row bounds needed for the shell estimate require additional work.
 
+### The physical scales
+
+[The chord radius](../KSRefinement/ShellScale.lean) for the strict cutoff of cost $b$ on a side $N2^i$ satisfies
+
+$$
+ \sqrt{2\,\mathrm{width}(N,i,b)}
+ = \frac{\sqrt{2b}}{\rho^{49/100}}\,t^{49/100},\qquad t=\rho/(N2^i).
+$$
+
+[One shell constant and one threshold](../KSRefinement/SliceScales.lean) work for all grouping lengths through the prescribed maximum and for either input tolerance. The finite minimum is taken over lengths, independently of periods and depth. The [stationary point](../KSRefinement/ShellChart.lean) is chosen independently of the cutoff and agrees with the unique small minimum. The [grouped-step construction](../KSRefinement/ConcreteStep.lean) requires bounds on these specific functions. The [physical trace criterion](../KSRefinement/ConcreteTrace.lean) no longer requires a separate hypothesis identifying the mass with a Gaussian integral.
+
 **Local changes can have small interior effects even when the matrices do not agree exactly.** Suppose two matrices obey the same inverse estimate and have forward row bounds $C_1,C_2$ at rate $\eta$. Let $\epsilon$ bound the unweighted rows of the difference restricted to both indices inside the radius-$M$ ball about $x$. For $Q=V/(g/2)$, `Controlled.local_change_le` proves
 
 $$

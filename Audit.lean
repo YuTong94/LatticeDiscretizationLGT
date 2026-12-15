@@ -1066,6 +1066,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Flat.TrimBounds.derivative
 #check KS.Flat.TrimBounds.global_smooth
 #print axioms KS.Flat.TrimBounds.global_smooth
+#check KS.Tile.chordScale_eq
+#print axioms KS.Tile.chordScale_eq
+#check KS.Tile.common_shell
+#print axioms KS.Tile.common_shell
+#check KS.Flat.InteriorMinimum.stationaryPoint_eq
+#print axioms KS.Flat.InteriorMinimum.stationaryPoint_eq
+#check KS.Tile.ShellChart.center_valid
+#print axioms KS.Tile.ShellChart.center_valid
+#check KS.Tile.ShellChart.step_shell
+#print axioms KS.Tile.ShellChart.step_shell
+#check KS.Tile.StepEstimates.expansion
+#print axioms KS.Tile.StepEstimates.expansion
+#check KS.PhysicalParameters.concrete_trace
+#print axioms KS.PhysicalParameters.concrete_trace
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1699,6 +1713,13 @@ run_cmd do
       `KS.Flat.TrimBounds.exact,
       `KS.Flat.TrimBounds.derivative,
       `KS.Flat.TrimBounds.global_smooth,
+      `KS.Tile.chordScale_eq,
+      `KS.Tile.common_shell,
+      `KS.Flat.InteriorMinimum.stationaryPoint_eq,
+      `KS.Tile.ShellChart.center_valid,
+      `KS.Tile.ShellChart.step_shell,
+      `KS.Tile.StepEstimates.expansion,
+      `KS.PhysicalParameters.concrete_trace,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

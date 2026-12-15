@@ -1,6 +1,6 @@
 # Lean formalization progress on 15 December 2026
 
-**Lean now constructs the constrained classical minimum for every positive pair of periods under the regular-interaction hypothesis. The spatial refinement claim (P) remains conditional.** See [the manuscript](manuscript/KS_spatial_refinement_revised.tex) and the [proof status](docs/Status.md).
+**Lean now identifies the exact normalized trial fiber integral with a restricted Gaussian shell under explicit estimates on the minimizing field and five smooth functions. The spatial refinement claim (P) remains conditional.** See [the manuscript](manuscript/KS_spatial_refinement_revised.tex) and the [proof status](docs/Status.md).
 
 ## Where the proof stands
 
@@ -33,17 +33,23 @@ For a regular interaction, [`KS.Flat.uniform_classical_minimum`](KSRefinement/Re
 | `066211f`, `67aaf0c`, `dd911f9`, `f8e3ee0`, `ac23b60`, `6ac6c46` | Constrained Hessian at identity, local derivatives, gradient and uniform Hessian perturbation estimates. |
 | `fd9cac5`, `bfd4ca4`, `6eb32e9`, `d0b1f81`, `22e65af` | Minimum from a reference gap, pure-gauge comparison, locality, gap at small curvature on large periods and passage to all periods. |
 | `c53b46a`, `1206b69` | Square-root estimates via the Sylvester equation on pairs, smoothness of the Morse average and differential of its positive square root. |
+| `91ff67a`, `bda5574`, `e09ea72` | Smooth Morse coordinates, trace logarithms, Gaussian substitution and exact auxiliary probability for events. |
+| `0c58eb5`, `7021656`, `a8b8bcd` | Sharp support comparison, exact residual identity and global smooth extension under color symmetry. |
 
 ## The smooth substitution
 
 [`KS.Flat.classical_coordinates`](KSRefinement/ClassicalCoordinates.lean) uses the same classical minimum and constructs the smooth map in (8), with an inverse on a smaller uniform ball. Lean controls both rows and columns of the forward derivative relative to its center and of the inverse derivative. It proves positivity and factorization of the forward determinant.
 
-## Next mathematical step
+## From the exact fiber to the trace
 
-The [trace logarithms](KSRefinement/MorseTrace.lean) have uniformly bounded diagonal contributions. Identify the transformed measure, then connect the restricted mass to the shell estimate. The scale-dependent plaquette margin in (7) and the derivative estimates for the full perturbation remain open.
+The [trace logarithms](KSRefinement/MorseTrace.lean) have uniformly bounded diagonal contributions. The exact [change of density](KSRefinement/SliceIdentity.lean) retains the general tree average. For a color-invariant interaction, the classical term cancels and [the five residual coefficients](KSRefinement/GlobalTilt.lean) extend smoothly to all Gaussian coordinates, with exact agreement on the retained image. Lean supplies the common shell scales, support comparisons, both dimension bounds and the auxiliary probability.
 
-The conditional theorem [`PhysicalParameters.fiber_trace`](KSRefinement/FiberTrace.lean) still needs microscopic `SeedData`, an interaction satisfying `Interaction.Regular`, the restricted shell expansion and localization in `FiberExpansion`, and the exceptional-set and Wilson-flow estimates in `Model.Success`. See the [uniformity guide](docs/Uniformity.md) for the current bounds.
+The criterion [`PhysicalParameters.concrete_trace`](KSRefinement/ConcreteTrace.lean) proves (P) under the following remaining hypotheses.
+
+* A regular interaction with common color conjugation symmetry for its rooted coefficients.
+* Microscopic `SeedData` and the exceptional-set and Wilson-flow estimates in `Model.Success`.
+* [`Tile.StepEstimates`](KSRefinement/ConcreteStep.lean) for the prescribed steps. These require the fine plaquette margin at the minimum, volume-independent derivative row bounds for the five explicit coefficients and localization of the rescaled energy. See the [uniformity guide](docs/Uniformity.md) for the current bounds.
 
 ## Verification
 
-The project-wide audit including `classical_coordinates` examined **13,436 safe declarations** in **720 modules**, including **9,338 theorem entries**. It found only `propext`, `Quot.sound` and `Classical.choice`. The [verification guide](docs/Verification.md) explains how to reproduce the checks and how to read conditional results.
+The project-wide audit including `concrete_trace` examined **13,842 safe declarations** in **756 modules**, including **9,620 theorem entries**. It found only `propext`, `Quot.sound` and `Classical.choice`. The [verification guide](docs/Verification.md) explains how to reproduce the checks and how to read conditional results.

@@ -24,6 +24,14 @@ The [`Reconstructed`](../KSRefinement/Reconstructed.lean#L52) fields include a t
 
 [`PhysicalParameters.diagram_trace`](../KSRefinement/TrialTrace.lean) gives a more specialized coefficient route. It uses a short slab aspect ratio, an admissible spatial decay rate, explicit size conditions, a [`Block.System`](../KSRefinement/SourceAssembly.lean) and the `Histories` hypothesis for the resulting interaction. In particular [`Trial.History`](../KSRefinement/TrialPair.lean) still asks for the normalized densities, shell comparisons and two reconstructions. A formula for a proposed action alone cannot fill these fields.
 
+[`PhysicalParameters.concrete_trace`](../KSRefinement/ConcreteTrace.lean) is the most explicit grouped-integral route. Starting with a regular interaction, [`Tile.shellChart`](../KSRefinement/ShellChart.lean) supplies charts for all grouping lengths. For input tensors with common color conjugation symmetry, [`Tile.StepEstimates.expansion`](../KSRefinement/ConcreteStep.lean) proves the required shell representation. The following three estimates are required for each applicable step.
+
+* The true minimizing connection has fine plaquette chord distances at most half the incoming radius.
+* The five specified global coefficients are bounded by the coordinate count times a common constant. For each fixed first derivative, their absolute derivative rows through nine additional derivatives have a common bound.
+* The rescaled minimum and loop coefficients admit the localization and Taylor remainder in [`Trial.Localized`](../KSRefinement/LocalAction.lean) for the next specified interaction.
+
+This route also requires the regular interaction with its symmetry, microscopic `SeedData` and the `Model.Success` estimates. The [uniformity guide](Uniformity.md#the-physical-scales) describes which choices of parameters are already proved to exist.
+
 ## Which estimates are available
 
 | Draft | Verified scope | Remaining application to the interacting model |
