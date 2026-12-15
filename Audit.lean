@@ -2640,6 +2640,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Reconstruction.Spatial.Family.response
 #check KS.Reconstruction.Spatial.Family.matrix
 #print axioms KS.Reconstruction.Spatial.Family.matrix
+#check KS.Tile.Route.kernels_exist
+#print axioms KS.Tile.Route.kernels_exist
+#check KS.Tile.Route.linear_part_family
+#print axioms KS.Tile.Route.linear_part_family
+#check KS.Tile.Route.pair_part_family
+#print axioms KS.Tile.Route.pair_part_family
+#check KS.Tile.Route.pair_color
+#print axioms KS.Tile.Route.pair_color
+#check KS.Tile.Route.split_field
+#print axioms KS.Tile.Route.split_field
+#check KS.Tile.Route.Controlled.residual_le
+#print axioms KS.Tile.Route.Controlled.residual_le
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -4060,6 +4072,12 @@ run_cmd do
       `KS.Reconstruction.Spatial.Family.noise,
       `KS.Reconstruction.Spatial.Family.response,
       `KS.Reconstruction.Spatial.Family.matrix,
+      `KS.Tile.Route.kernels_exist,
+      `KS.Tile.Route.linear_part_family,
+      `KS.Tile.Route.pair_part_family,
+      `KS.Tile.Route.pair_color,
+      `KS.Tile.Route.split_field,
+      `KS.Tile.Route.Controlled.residual_le,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
