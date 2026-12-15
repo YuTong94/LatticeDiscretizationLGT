@@ -2384,6 +2384,30 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.potential_slope
 #check KS.Tile.ShellChart.chart_draw
 #print axioms KS.Tile.ShellChart.chart_draw
+#check KS.Flat.TrimBounds.decode
+#print axioms KS.Flat.TrimBounds.decode
+#check KS.Flat.TrimBounds.overlap
+#print axioms KS.Flat.TrimBounds.overlap
+#check KS.Tile.ShellChart.physical_overlap
+#print axioms KS.Tile.ShellChart.physical_overlap
+#check KS.Tile.ShellChart.physical_draw
+#print axioms KS.Tile.ShellChart.physical_draw
+#check KS.Flat.BlockRadius.open_density
+#print axioms KS.Flat.BlockRadius.open_density
+#check KS.Cube.selected_event
+#print axioms KS.Cube.selected_event
+#check KS.Transport.EventDensity.conditional_map
+#print axioms KS.Transport.EventDensity.conditional_map
+#check KS.Flat.BlockRadius.aligned_events
+#print axioms KS.Flat.BlockRadius.aligned_events
+#check KS.Trial.event_density
+#print axioms KS.Trial.event_density
+#check KS.Trial.backward_law
+#print axioms KS.Trial.backward_law
+#check KS.Tile.Route.Steps.forward_ac
+#print axioms KS.Tile.Route.Steps.forward_ac
+#check KS.Tile.Route.Steps.reverse_law
+#print axioms KS.Tile.Route.Steps.reverse_law
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3676,6 +3700,18 @@ run_cmd do
       `KS.Tile.ShellChart.small_slope,
       `KS.Tile.ShellChart.potential_slope,
       `KS.Tile.ShellChart.chart_draw,
+      `KS.Flat.TrimBounds.decode,
+      `KS.Flat.TrimBounds.overlap,
+      `KS.Tile.ShellChart.physical_overlap,
+      `KS.Tile.ShellChart.physical_draw,
+      `KS.Flat.BlockRadius.open_density,
+      `KS.Cube.selected_event,
+      `KS.Transport.EventDensity.conditional_map,
+      `KS.Flat.BlockRadius.aligned_events,
+      `KS.Trial.event_density,
+      `KS.Trial.backward_law,
+      `KS.Tile.Route.Steps.forward_ac,
+      `KS.Tile.Route.Steps.reverse_law,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

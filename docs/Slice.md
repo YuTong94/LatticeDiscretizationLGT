@@ -58,4 +58,15 @@ The constants are chosen before the periods, the incoming ratio and the backgrou
 * [InteriorFamily](../KSRefinement/InteriorFamily.lean) proves a volume-independent interior derivative bound for families of scalar functions. It uses subexponential bounds on one more derivative and exponentially accurate approximations from the preceding volume. Each function may choose its own approximation.
 * [TiltCubeSlope](../KSRefinement/TiltCubeSlope.lean) applies the estimate to periodic cubes. [TiltSmallSlope](../KSRefinement/TiltSmallSlope.lean) integrates the derivative from the identity and compares the given background to a centered periodic copy of its link logarithms. This last comparison accounts for the exponentially small term.
 
-Transferring the draw to the conditional laws of whole histories remains necessary.
+## Identifying the backward kernel
+
+[TrimBounds.overlap](../KSRefinement/SliceOverlap.lean) retains the measured free links in the Morse change of variables. On the whole retained region the cutoff is inactive. The two hard solutions with different chart radii agree, and the smooth reconstruction returns the selected links. [ShellChart.physical_draw](../KSRefinement/ChartOverlap.lean) now gives the preceding draw for the sharp fine-link trial measure whenever the radii, support and central margin in `Window` hold.
+
+[Route.Steps.reverse_law](../KSRefinement/ReplayConditional.lean) identifies the conditional law used for the actual replay. At a step with the small input and output cutoffs, for almost every coarse field under the corresponding replay marginal, the image of the backward kernel under `Trial.readFine` is the normalized fiber law whenever it has positive finite mass. This map reindexes the fine periods and fixes the internal tree. The theorem allows any energy constant in the positive scalar multiplier of the fiber. The draw above supplies positivity and finiteness at the chosen chart energy.
+
+1. [OpenFiber](../KSRefinement/OpenFiber.lean) applies the moving-center density identity to open subsets of the retained free links. [SelectedEvent](../KSRefinement/SelectedEvent.lean) evaluates the corresponding events of the fiber measure.
+2. [FreeEventDensity](../KSRefinement/FreeEventDensity.lean) includes the exact tree average. [AlignedEvent](../KSRefinement/AlignedEvent.lean) proves that the actual endpoint factors through the reindexed free links and carries the event identity to the spacetime grids.
+3. [CountableConditional](../KSRefinement/CountableConditional.lean) tests the conditional distribution on finite intersections of a countable topological basis. One null set suffices for all Borel events and all normalizing factors. [TrialConditional](../KSRefinement/TrialConditional.lean) applies this result to the restricted trial pushforward.
+4. The comparison of stopped and reconstructed measures gives absolute continuity of the replay marginal with respect to this pushforward, including the later cutoffs.
+
+The identity uses the given coarse field. Applying the draw in a newly chosen small gauge, composing the reconstructions across scales and proving the slice bounds remain necessary.

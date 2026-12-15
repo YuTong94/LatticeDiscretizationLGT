@@ -8,6 +8,7 @@
 
 [`Trajectory.refinement`](KSRefinement/PhysicalTrajectory.lean) uses one remaining input, `Trajectory.Histories`. The latter requires an exceptional-set bound and a uniform comparison for the nonlinear Wilson flow under the actual replayed law. The next mathematical work is in §§8–9.
 
+* [The conditional law](docs/Slice.md#identifying-the-backward-kernel) of the free links is identified on the replay marginal. The one-step chart applies at positive finite mass and the required support margins.
 * [The clipped quantile draw](docs/Slice.md#the-first-derivative-for-the-physical-chart) has a uniform displacement bound for the physical shell. The proof uses exponential locality and half-turn symmetries of the determinant and interaction terms.
 * [The replay initial field](docs/Slice.md#initial-field-under-the-physical-replay) is now constructed with a measurable frame and the required bound, uniformly in the finer cutoff.
 * [The global small gauge](docs/Slice.md#the-global-small-gauge) is proved for arbitrary periods. The proof gives the round-distance bound of §7 and a chordal form on the physical grids.
