@@ -420,12 +420,16 @@ import KSRefinement.HeatEvents
 import KSRefinement.HeatExchange
 import KSRefinement.HeatGauge
 import KSRefinement.HeatGenerator
+import KSRefinement.HeatInitial
 import KSRefinement.HeatInterpolation
 import KSRefinement.HeatJensen
 import KSRefinement.HeatMaximum
 import KSRefinement.HeatOrder
 import KSRefinement.HeatOscillation
 import KSRefinement.HeatProduct
+import KSRefinement.HeatProfile
+import KSRefinement.HeatRatio
+import KSRefinement.HeatResidual
 import KSRefinement.HeatRows
 import KSRefinement.HeatSeries
 import KSRefinement.HeatStep
@@ -433,6 +437,7 @@ import KSRefinement.HeatSupremum
 import KSRefinement.HeatSurvival
 import KSRefinement.HeatTrace
 import KSRefinement.HeatTrotter
+import KSRefinement.HeatVariation
 import KSRefinement.HessianJet
 import KSRefinement.HessianLipschitz
 import KSRefinement.HessianPullback

@@ -25,3 +25,19 @@ $$
 Use the free copy started at $U$. The function $1-q(U_e^{-1}W_e)/r$ has expectation at least one half by [the free first moment](../KSRefinement/FreeBond.lean). Multiply by it on the left. Wherever it is positive we may exchange the two copies and apply the assumed comparison. The resulting free integral is one. The price for this estimate is independent of the number of links.
 
 This is a route to the logarithmic kernel bound in §2 using the heat semigroup. The estimate is useful when $g$ is supported where a cutoff varies and the cost of replacing a single bond provides an exponentially small $C$. Constructing the approximate density with the required differential estimates and identifying its physical Taylor coefficients remain open.
+
+## Turning the residual into a slab bound
+
+Let $F_s$ be the candidate density started at $V$ and cut off to a local chart. Use physical time $0<s\le t$. [HeatVariation](../KSRefinement/HeatVariation.lean) differentiates $S_{t-s}F_s$ at positive times. Its derivative is the same semigroup applied to $(\partial_s+H)F_s$. [HeatInitial](../KSRefinement/HeatInitial.lean) derives the initial limit from concentration against uniformly convergent tests. [HeatRatio](../KSRefinement/HeatRatio.lean) sandwiches the terminal value between exponential multiples of the true kernel at $(U,V)$ by monotonicity. This works without dividing by the evolving density.
+
+[HeatResidual](../KSRefinement/HeatResidual.lean) uses a bound by $M L F_s$ plus one cutoff error per link, where $M=2N^2$. If each such error has replacement constant $C_s$ as above, the log comparison costs at most
+$$
+Mt\sup_{0<s<t}\left(L+2e^{16(t-s)/(Ga^2)} C_s\right).
+$$
+
+[HeatProfile](../KSRefinement/HeatProfile.lean) takes $L=C G(Gt)^4$ and $C_s=A e^{-2\delta/(Gs)}$. When $16(t/a)^2\le\delta$, $Gt\le1$ and $2Gt\le r$, the result is at most
+$$
+M\left(C+\frac{240A}{G\delta^5}\right)(Gt)^5.
+$$
+
+The formal conclusion is the same slab profile used by the microscopic comparison. In that numerical profile the intermediate kernel can be set to the true kernel and both auxiliary losses to zero because the full ratio has already been bounded. This argument does not identify a killed process. The hypothesis `Approximation` still requires the initial limit, a terminal value, and differential and cutoff estimates for a concrete candidate.

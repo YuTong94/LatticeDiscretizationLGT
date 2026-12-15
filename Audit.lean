@@ -1972,6 +1972,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Hamiltonian.Poly.Family.free_displacement
 #check KS.Hamiltonian.Poly.Family.collar
 #print axioms KS.Hamiltonian.Poly.Family.collar
+#check KS.Hamiltonian.Poly.Family.moving_derivative
+#print axioms KS.Hamiltonian.Poly.Family.moving_derivative
+#check KS.Hamiltonian.Poly.Family.kernel_sandwich
+#print axioms KS.Hamiltonian.Poly.Family.kernel_sandwich
+#check KS.Hamiltonian.Poly.Family.convolve_limit
+#print axioms KS.Hamiltonian.Poly.Family.convolve_limit
+#check KS.Hamiltonian.Poly.Family.integrated_error
+#print axioms KS.Hamiltonian.Poly.Family.integrated_error
+#check KS.Hamiltonian.Poly.Family.compare_parametrix
+#print axioms KS.Hamiltonian.Poly.Family.compare_parametrix
+#check KS.Hamiltonian.Poly.Family.fifth_profile
+#print axioms KS.Hamiltonian.Poly.Family.fifth_profile
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3058,6 +3070,12 @@ run_cmd do
       `KS.Hamiltonian.Poly.Family.heat_exchange,
       `KS.Hamiltonian.Poly.Family.free_displacement,
       `KS.Hamiltonian.Poly.Family.collar,
+      `KS.Hamiltonian.Poly.Family.moving_derivative,
+      `KS.Hamiltonian.Poly.Family.kernel_sandwich,
+      `KS.Hamiltonian.Poly.Family.convolve_limit,
+      `KS.Hamiltonian.Poly.Family.integrated_error,
+      `KS.Hamiltonian.Poly.Family.compare_parametrix,
+      `KS.Hamiltonian.Poly.Family.fifth_profile,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
