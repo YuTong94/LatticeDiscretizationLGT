@@ -167,7 +167,22 @@ $$
         {\det(I+DF(\zeta^{-1}(u)))}\,du .
 $$
 
-There are separate statements for real and extended nonnegative integrands. The latter handles integrability questions without a convention for divergent real integrals. The formula is for fixed $B$. Disintegration in the linear coordinate and the group measure still need to be addressed.
+There are separate statements for real and extended nonnegative integrands. The latter handles integrability questions without a convention for divergent real integrals. The formula is for fixed $B$.
+
+### Coarea in logarithmic coordinates
+
+[The linear involution](../KSRefinement/ConstraintExchange.lean) $(u,b)\mapsto(Ku+Rb,Lu)$ preserves product Lebesgue measure. Choose $D=G^{-1/2}$. [The normal Gaussian computation](../KSRefinement/NormalGaussian.lean) gives $\|Dv\|_2^2=\|Rv\|_2^2$ and $\det D=(\det G)^{-1/2}$. [The change in the auxiliary variable](../KSRefinement/NormalWindow.lean) uses the [adapted product Gaussian identity](ExternalSources.md). This retains any measurable set $W$ of the independent normal coordinates, including the whole space.
+
+For fixed $B$, write $m$ for the number of scalar constraints and $a$ for a variable in $\mathbb R^m$. For a measurable nonnegative test $U$, [the resulting theorem](../KSRefinement/HardCoarea.lean) is
+
+$$
+\Pr_{N(0,tI_m)}(W)\int_S U(C_B(z),z)\,dz =
+\int da\int_{Y_a}
+\frac{e^{-\|Py\|_2^2/(2t)}\,U(a,z_a(y))}
+     {(2\pi t)^{m/2}\sqrt{\det G}\,\det(I+DF(z_a(y)))}\,dy .
+$$
+
+Here $Y_a$ is defined by $DLy\in W$ and $Ky+Ra\in\zeta(S)$, and $z_a(y)=\zeta^{-1}(Ky+Ra)$. The [slice identities](../KSRefinement/LevelCoarea.lean) give $C_B(z_a(y))=a$ and $Kz_a(y)=Ky$. For $a=0$ this is exactly the solution of (5) on the retained set. The integral identity averages over $a$. Getting a density at the particular value $a=0$ when the reference field varies with the output requires additional arguments.
 
 ## How the proof avoids circularity
 

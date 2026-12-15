@@ -708,6 +708,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Decay.LevelChart.rectified_integral
 #check KS.Decay.LevelChart.rectified_lintegral
 #print axioms KS.Decay.LevelChart.rectified_lintegral
+#check KS.Decay.exchange_preserving
+#print axioms KS.Decay.exchange_preserving
+#check KS.Decay.normal_coords
+#print axioms KS.Decay.normal_coords
+#check KS.Decay.NormalCoords.window_integral
+#print axioms KS.Decay.NormalCoords.window_integral
+#check KS.Decay.LevelChart.disintegrate
+#print axioms KS.Decay.LevelChart.disintegrate
+#check KS.Decay.LevelChart.coarea
+#print axioms KS.Decay.LevelChart.coarea
+#check KS.Flat.HardChart.coarea
+#print axioms KS.Flat.HardChart.coarea
+#check KS.Flat.HardChart.zero_slice
+#print axioms KS.Flat.HardChart.zero_slice
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1162,6 +1176,13 @@ run_cmd do
       `KS.Flat.HardChart.weight_in_y,
       `KS.Decay.LevelChart.rectified_integral,
       `KS.Decay.LevelChart.rectified_lintegral,
+      `KS.Decay.exchange_preserving,
+      `KS.Decay.normal_coords,
+      `KS.Decay.NormalCoords.window_integral,
+      `KS.Decay.LevelChart.disintegrate,
+      `KS.Decay.LevelChart.coarea,
+      `KS.Flat.HardChart.coarea,
+      `KS.Flat.HardChart.zero_slice,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

@@ -109,6 +109,8 @@ import KSRefinement.ConstantMode
 import KSRefinement.Constraint
 import KSRefinement.ConstraintBox
 import KSRefinement.ConstraintCovariance
+import KSRefinement.ConstraintDisintegration
+import KSRefinement.ConstraintExchange
 import KSRefinement.ConstraintMaps
 import KSRefinement.ConstraintRange
 import KSRefinement.ConstraintVariation
@@ -226,6 +228,7 @@ import KSRefinement.HaarSplit
 import KSRefinement.HalfLaw
 import KSRefinement.Hamiltonian
 import KSRefinement.HardChart
+import KSRefinement.HardCoarea
 import KSRefinement.HardConstraint
 import KSRefinement.HardJacobian
 import KSRefinement.HardRate
@@ -277,6 +280,7 @@ import KSRefinement.KernelOperator
 import KSRefinement.LatticeOperator
 import KSRefinement.LeadingDegree
 import KSRefinement.LevelChart
+import KSRefinement.LevelCoarea
 import KSRefinement.LevelDeterminant
 import KSRefinement.LevelSmooth
 import KSRefinement.LiftBound
@@ -321,7 +325,9 @@ import KSRefinement.Near
 import KSRefinement.NearFlat
 import KSRefinement.NearIdentity
 import KSRefinement.NormalCell
+import KSRefinement.NormalGaussian
 import KSRefinement.NormalSection
+import KSRefinement.NormalWindow
 import KSRefinement.Observe
 import KSRefinement.OmittedPower
 import KSRefinement.OrthogonalBounds
