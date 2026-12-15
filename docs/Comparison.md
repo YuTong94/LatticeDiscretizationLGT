@@ -50,6 +50,18 @@ For every fixed physical input, [PhysicalTrajectory](../KSRefinement/PhysicalTra
 
 [The Wilson estimate](WilsonFlow.md#completing-the-deterministic-estimate) applies to the selected spatial fields. [PhysicalSpatialRefinement](../KSRefinement/PhysicalSpatialRefinement.lean) combines it with the two-grid criterion. [PhysicalTraceBounds](../KSRefinement/PhysicalTraceBounds.lean) identifies the two-sided quantitative statement and the limit for the complex normalized trace. No choice of auxiliary Euclidean time subdivision, comparison law or spatial estimate is required from the caller.
 
+### Uniform first failure through every tested level
+
+[The event in §6](../KSRefinement/PaperHistory.lean) is a union over a finite set of tested dyadic levels, including the initial and terminal fields. It tests the plaquettes of the iterates of the raw map on the periodic lift. A plaquette at equality fails. In terms of the spatial side count $z$, the test threshold is $c z^{-49/50}$ in Wilson cost. The larger coefficient $b$ applies only at the input of a short first group. Here $c,b$ denote cutoff coefficients, unrelated to the slab aspect or spacings. [The identity with the complement of the retained set](../KSRefinement/PaperHistory.lean) uses the lift of the actual endpoint and the equality of the two threshold formulas. Even a route with zero steps tests the input field, with the standard coefficient.
+
+For each physical system, all sufficiently large initial time counts $T$ and any prescribed lower bound on the grouping exponent, `Paper.R4` supplies a group size. For every $c>0$ it then gives $b\ge c$ and $q>0$ such that, for all sufficiently large terminal indices $i$ and **every** microscopic index $n\ge i$, the failure probability is at most
+
+$$
+  \exp\big[-q(N2^i)^{1/50}\big].
+$$
+
+[The proof](../KSRefinement/SharpHistory.lean) invokes the full induction on the unconditioned measure after deriving the restricted moments on the actual trajectory. It absorbs the polynomial count into the exponential. The slower common error function used to combine several estimates downstream is sufficient for (P).
+
 ### Both errors at one pair of levels
 
 [`PhysicalParameters.comparison_bounds`](../KSRefinement/PhysicalComparisonBounds.lean) proves the estimates in §10 for the exact Gibbs law. For every sufficiently large initial time count $T$ one can choose the grouping length at least as large as prescribed. Then there are constants $B>0$, $A\ge 2$, $q>0$ and fixed scale thresholds. For every sufficiently large $n$ there is a pair of grouped levels $j\le i\le n$ that works for every $m\ge n$. Write $x=\log(L/a_n)$, $y=\log(L/a_i)$, $z=\log(L/a_j)$ and $H=A(1+A)^{10^6}+1$.

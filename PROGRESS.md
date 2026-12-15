@@ -18,6 +18,8 @@ The publication revision is in progress. It retains the archived manuscript, the
 
 The [separate typeset revision](paper/KS_spatial_refinement.pdf) includes the fixed-lattice proof, short-slab expansion, Gaussian comparison, conditional integration, reconstruction and coercivity, closing comparison and discussion. The [interim correspondence](docs/Correspondence.md) checks 139 labels against 444 distinct compiled declarations. Sections 6–9 still need detailed review. The [build instructions](paper/README.md) distinguish the two manuscripts.
 
+[The physical first-failure estimate (R4)](docs/Comparison.md#uniform-first-failure-through-every-tested-level) retains the power $1/50$ in the exponential, uniformly in all microscopic levels down to the terminal mesh. It tests the actual raw plaquettes and includes the zero-step case.
+
 The [Gaussian interpolation](docs/Gaussian.md#localization-composition-and-cutoff-comparison) now gives (G3) for every Hölder exponent strictly between zero and one on each enlarged cell. Exact composition (G4) holds on all bounded inputs, with absolute convergence on the cover.
 
 [The uniform logarithmic kernel estimate (K1)](docs/Microscopic.md#every-finite-transport-order) now holds at any prescribed finite order. The 4.19.0 build and replay include these new results. The cross-version report records the precise earlier snapshot that was checked.

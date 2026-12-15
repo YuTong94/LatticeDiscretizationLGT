@@ -21,3 +21,4 @@ KS.Slab.G3_exponent
 KS.Slab.G3_cell
 KS.Block.G3_cell
 KS.Block.G4_field
+KS.Paper.R4

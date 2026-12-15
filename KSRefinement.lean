@@ -787,6 +787,7 @@ import KSRefinement.PaperAction
 import KSRefinement.PaperFlow
 import KSRefinement.PaperFrame
 import KSRefinement.PaperHamiltonian
+import KSRefinement.PaperHistory
 import KSRefinement.PaperMinimum
 import KSRefinement.PaperPauli
 import KSRefinement.PaperSlab
@@ -1104,6 +1105,7 @@ import KSRefinement.SeparateGerm
 import KSRefinement.SeriesLimit
 import KSRefinement.SeriesPower
 import KSRefinement.SharpBlock
+import KSRefinement.SharpHistory
 import KSRefinement.SharpRegion
 import KSRefinement.ShellAlignment
 import KSRefinement.ShellBoxes

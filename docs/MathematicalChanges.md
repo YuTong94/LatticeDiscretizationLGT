@@ -85,6 +85,10 @@ The trial history starts with the actual conditioned terminal law. The ratio com
 
 The proof tracks the factor in front of the fine curl sum from the tent weights to the positive assigned energy. The two ordered strips give an even smaller polynomial loss in the change of root in (F). Both powers are summable with the stated exponential weight. The normalization argument keeps the conditional law and the stopped subprobability measure separate throughout.
 
+### 18. First failures on the physical histories, §6
+
+[The full bound (R4)](Comparison.md#uniform-first-failure-through-every-tested-level) keeps the power $1/50$ from the chessboard recursion. The new statement identifies the exceptional event by a plaquette inequality on the raw iterates and quantifies the constants before either of the two cutoff levels. It also covers a microscopic level that already equals the terminal one. The paper's prefactor of the cube of the side is absorbed by reducing the positive exponential constant. The exponent and the observable in (P) stay unchanged.
+
 ## Scope of the machine checks
 
 The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. Section 11 remains an optional alternative. No statement from that approach is used to establish (P).

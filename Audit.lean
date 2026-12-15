@@ -1725,6 +1725,12 @@ example {N : ℕ} [NeZero N] (p : KS.PhysicalParameters N) (γ : List KS.Wilson.
 #check KS.Block.interpolate_bounded
 #check KS.Block.G4_field
 #print axioms KS.Block.G4_field
+#check KS.Model.uniform_history_full
+#check KS.PhysicalParameters.Trajectory.failure_full
+#check KS.Paper.historyCut_eq
+#check KS.Paper.historyFailure_eq
+#check KS.Paper.R4
+#print axioms KS.Paper.R4
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3470,6 +3476,11 @@ run_cmd do
       `KS.Block.G3_cell,
       `KS.Block.interpolate_bounded,
       `KS.Block.G4_field,
+      `KS.Model.uniform_history_full,
+      `KS.PhysicalParameters.Trajectory.failure_full,
+      `KS.Paper.historyCut_eq,
+      `KS.Paper.historyFailure_eq,
+      `KS.Paper.R4,
       `KS.Model.trace_refinement,
       `KS.Model.response_trace_refinement,
       `KS.Model.trace_ratio,
@@ -3560,6 +3571,7 @@ run_cmd do
     `KS.Slab.G3_cell,
     `KS.Block.G3_cell,
     `KS.Block.G4_field,
+    `KS.Paper.R4,
     `KS.Model.physical_trace_refinement]
   let mainCheck : CollectAxioms.M Unit := mainProofs.forM CollectAxioms.collect
   let (_, mainState) := (mainCheck.run env).run {}
