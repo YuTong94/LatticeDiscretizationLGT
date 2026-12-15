@@ -1190,6 +1190,7 @@ import KSRefinement.SpatialResponse
 import KSRefinement.SpatialSemigroup
 import KSRefinement.SpatialShift
 import KSRefinement.SpatialSlab
+import KSRefinement.SpatialSlope
 import KSRefinement.SpatialSpread
 import KSRefinement.SpatialSquare
 import KSRefinement.SpatialStencil
@@ -1212,6 +1213,7 @@ import KSRefinement.StationaryOrder
 import KSRefinement.StationaryRate
 import KSRefinement.StationaryRotation
 import KSRefinement.StencilCost
+import KSRefinement.StencilDifference
 import KSRefinement.StencilEvent
 import KSRefinement.StencilPair
 import KSRefinement.StepCost
@@ -1251,6 +1253,7 @@ import KSRefinement.TaperPatch
 import KSRefinement.TaylorBall
 import KSRefinement.TaylorDiagonal
 import KSRefinement.TaylorForm
+import KSRefinement.TaylorFourth
 import KSRefinement.TaylorNatural
 import KSRefinement.TaylorSubstitution
 import KSRefinement.TaylorSymmetry
@@ -1476,6 +1479,7 @@ import KSRefinement.WilsonLinkBounds
 import KSRefinement.WilsonLogLaw
 import KSRefinement.WilsonMaximum
 import KSRefinement.WilsonMotion
+import KSRefinement.WilsonNonlinear
 import KSRefinement.WilsonODE
 import KSRefinement.WilsonPatch
 import KSRefinement.WilsonPatchConstant
@@ -1486,6 +1490,7 @@ import KSRefinement.WilsonPlaquette
 import KSRefinement.WilsonRectangleSplit
 import KSRefinement.WilsonRectangleSum
 import KSRefinement.WilsonRegularity
+import KSRefinement.WilsonResidual
 import KSRefinement.WilsonRestriction
 import KSRefinement.WilsonSideVelocity
 import KSRefinement.WilsonSmoothing

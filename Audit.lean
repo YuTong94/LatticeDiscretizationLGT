@@ -2882,6 +2882,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.SpatialFlow.Local.stencil_bounded
 #check KS.SpatialFlow.Local.stencil_scaled
 #print axioms KS.SpatialFlow.Local.stencil_scaled
+#check KS.Smooth.ball_fourth
+#print axioms KS.Smooth.ball_fourth
+#check KS.SpatialFlow.Local.rate_split
+#print axioms KS.SpatialFlow.Local.rate_split
+#check KS.SpatialFlow.Local.tame_exists
+#print axioms KS.SpatialFlow.Local.tame_exists
+#check KS.SpatialFlow.Local.Tame.tail_third
+#print axioms KS.SpatialFlow.Local.Tame.tail_third
+#check KS.SpatialFlow.Local.Tame.quadratic_compare
+#print axioms KS.SpatialFlow.Local.Tame.quadratic_compare
+#check KS.SpatialFlow.Local.Tame.nonlinear_diff
+#print axioms KS.SpatialFlow.Local.Tame.nonlinear_diff
+#check KS.SpatialFlow.Local.Tame.nonlinear_gradient
+#print axioms KS.SpatialFlow.Local.Tame.nonlinear_gradient
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -4423,6 +4437,13 @@ run_cmd do
       `KS.SpatialFlow.Local.flat_second,
       `KS.SpatialFlow.Local.stencil_bounded,
       `KS.SpatialFlow.Local.stencil_scaled,
+      `KS.Smooth.ball_fourth,
+      `KS.SpatialFlow.Local.rate_split,
+      `KS.SpatialFlow.Local.tame_exists,
+      `KS.SpatialFlow.Local.Tame.tail_third,
+      `KS.SpatialFlow.Local.Tame.quadratic_compare,
+      `KS.SpatialFlow.Local.Tame.nonlinear_diff,
+      `KS.SpatialFlow.Local.Tame.nonlinear_gradient,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

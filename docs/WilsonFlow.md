@@ -146,3 +146,18 @@ The finite family [Local.stencil](../KSRefinement/WilsonStencil.lean) represents
 * [WilsonTelescope](../KSRefinement/WilsonTelescope.lean) subtracts the central constant-array value and writes each resulting increment as at most two directed steps. The factor $h^{-1}$ left after the quadratic scaling supplies the difference denominator. [Local.stencil_scaled](../KSRefinement/WilsonStencil.lean) verifies the resulting identity.
 
 This supplies the stencil required by the [deterministic criterion](../KSRefinement/SpatialRefinementCriterion.lean). The time-dependent gauge, early comparison and late stability still need proofs.
+
+## Uniform local estimates
+
+[Local.rate_split](../KSRefinement/WilsonResidual.lean) gives $\Delta_h A + Q_h(A)+R_h(A)$ for the local vector field. [TaylorFourth](../KSRefinement/TaylorFourth.lean) bounds the variation of the residual after degree two and its error after degree three. A compact ball in the single patch space yields a constant $C$ independent of the mesh. In particular, when $h\|A\|\le 1$,
+$$
+ \|R_h(A)\|\le C\|A\|^3,\qquad
+ |R_h(A)_o(x)-T_o(A|_x)|\le hC\|A\|^4,
+$$
+with $T_o$ the homogeneous cubic on the patch sampled at $x$.
+
+[WilsonNonlinear](../KSRefinement/WilsonNonlinear.lean) proves the gauge-fixed estimates in (H3). Write $S$ for the stencil mass, $N_h=Q_h+R_h$, and let both field norms be at most $A$ with $h A\le 1$. If $\|\nabla_h g\|\le B$ and $\|\nabla_h(f-g)\|\le E$, then
+$$
+ \|N_h(f)-N_h(g)\|\le S(AE+B\|f-g\|)+ C A^2\|f-g\|.
+$$
+The proof also bounds $N_h(f)-Q_h(g)$ for the early Picard argument and $\nabla_h N_h(f)$ in terms of the first two differences. These are estimates on the local formula. Using the formula along a gauge transformation requires chart validity for the transformed links.
