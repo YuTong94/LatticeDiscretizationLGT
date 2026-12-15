@@ -986,6 +986,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Flat.MorseData.log_factor
 #check KS.Flat.classical_coordinates
 #print axioms KS.Flat.classical_coordinates
+#check KS.Decay.log_det_derivative
+#print axioms KS.Decay.log_det_derivative
+#check KS.Decay.PencilRegular.trace_log
+#print axioms KS.Decay.PencilRegular.trace_log
+#check KS.Decay.LogBounds.log
+#print axioms KS.Decay.LogBounds.log
+#check KS.Decay.LogBounds.difference
+#print axioms KS.Decay.LogBounds.difference
+#check KS.Decay.LogBounds.diagonal_local
+#print axioms KS.Decay.LogBounds.diagonal_local
+#check KS.Flat.MorseParameters.Valid.trace_log
+#print axioms KS.Flat.MorseParameters.Valid.trace_log
+#check KS.Flat.MorseParameters.Valid.entry_bound
+#print axioms KS.Flat.MorseParameters.Valid.entry_bound
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1579,6 +1593,13 @@ run_cmd do
       `KS.Flat.MorseData.inverse_on_ball,
       `KS.Flat.MorseData.log_factor,
       `KS.Flat.classical_coordinates,
+      `KS.Decay.log_det_derivative,
+      `KS.Decay.PencilRegular.trace_log,
+      `KS.Decay.LogBounds.log,
+      `KS.Decay.LogBounds.difference,
+      `KS.Decay.LogBounds.diagonal_local,
+      `KS.Flat.MorseParameters.Valid.trace_log,
+      `KS.Flat.MorseParameters.Valid.entry_bound,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

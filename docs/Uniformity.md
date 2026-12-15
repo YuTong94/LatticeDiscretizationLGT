@@ -404,7 +404,16 @@ $$
  \log\det Dw(v)=\tfrac12\log\det H(v)+\log\det(I+S(v)^{-1}B(v)).
 $$
 
-The second matrix differs from identity by at most $1/2$ in both weighted norms. This result concerns the coordinate balls. The shell cutoffs also involve the fine plaquettes and the scale-dependent margin in (7).
+The second matrix differs from identity by at most $1/2$ in both weighted norms. [Jacobi's formula](../KSRefinement/DeterminantSlope.lean) gives [the trace identity](../KSRefinement/TraceLog.lean) for the integral
+
+$$
+ \mathcal L(A)=\int_0^1 (A-I)(I+t(A-I))^{-1}\,dt,\qquad
+ \operatorname{Tr}\mathcal L(A)=\log\det A
+$$
+
+when the segment stays invertible. [Both matrices](../KSRefinement/LogRows.lean) have this property and the logarithms have uniform exponential row and column bounds. The exact [sum of diagonal terms](../KSRefinement/MorseTrace.lean) for the forward log determinant is $\sum_i(\mathcal L(H)_{ii}/2+\mathcal L(I+S^{-1}B)_{ii})$. Each term has a volume-independent absolute bound. [Locality of the logarithm](../KSRefinement/LogLocal.lean) uses a two-matrix resolvent identity. Exact agreement of the input matrices on the radius-$M$ box gives an error at the central diagonal entry bounded by a constant times $e^{-\eta M}$. Applying it to fields that agree on a box also requires estimates on the matrices induced by those fields.
+
+This result concerns the coordinate balls. The shell cutoffs also involve the fine plaquettes and the scale-dependent margin in (7).
 
 **Local changes can have small interior effects even when the matrices do not agree exactly.** Suppose two matrices obey the same inverse estimate and have forward row bounds $C_1,C_2$ at rate $\eta$. Let $\epsilon$ bound the unweighted rows of the difference restricted to both indices inside the radius-$M$ ball about $x$. For $Q=V/(g/2)$, `Controlled.local_change_le` proves
 

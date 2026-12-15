@@ -40,7 +40,7 @@ For a regular interaction, [`KS.Flat.uniform_classical_minimum`](KSRefinement/Re
 
 ## Next mathematical step
 
-Identify the trace logarithms and the transformed measure, then connect the restricted mass to the shell estimate. The scale-dependent plaquette margin in (7) and the derivative estimates for the full perturbation remain open.
+The [trace logarithms](KSRefinement/MorseTrace.lean) have uniformly bounded diagonal contributions. Identify the transformed measure, then connect the restricted mass to the shell estimate. The scale-dependent plaquette margin in (7) and the derivative estimates for the full perturbation remain open.
 
 The conditional theorem [`PhysicalParameters.fiber_trace`](KSRefinement/FiberTrace.lean) still needs microscopic `SeedData`, an interaction satisfying `Interaction.Regular`, the restricted shell expansion and localization in `FiberExpansion`, and the exceptional-set and Wilson-flow estimates in `Model.Success`. See the [uniformity guide](docs/Uniformity.md) for the current bounds.
 

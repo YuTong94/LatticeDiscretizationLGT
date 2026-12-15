@@ -158,6 +158,7 @@ import KSRefinement.DensityReach
 import KSRefinement.DerivativeEnvelope
 import KSRefinement.DerivativeRows
 import KSRefinement.DerivativeSlice
+import KSRefinement.DeterminantSlope
 import KSRefinement.DiagonalProduct
 import KSRefinement.DifferentiatedLimit
 import KSRefinement.DirectionalReach
@@ -351,8 +352,10 @@ import KSRefinement.LocalRule
 import KSRefinement.Locality
 import KSRefinement.Localization
 import KSRefinement.LogIntegral
+import KSRefinement.LogLocal
 import KSRefinement.LogPencil
 import KSRefinement.LogRemainder
+import KSRefinement.LogRows
 import KSRefinement.LoopDegree
 import KSRefinement.Main
 import KSRefinement.MassCalculus
@@ -376,6 +379,7 @@ import KSRefinement.MorseJacobian
 import KSRefinement.MorseRows
 import KSRefinement.MorseSlots
 import KSRefinement.MorseSmooth
+import KSRefinement.MorseTrace
 import KSRefinement.MorseWindow
 import KSRefinement.MovingDensity
 import KSRefinement.MovingHaar
@@ -651,6 +655,7 @@ import KSRefinement.TorusPower
 import KSRefinement.TorusRow
 import KSRefinement.TorusSlices
 import KSRefinement.TorusStencil
+import KSRefinement.TraceLog
 import KSRefinement.Transfer
 import KSRefinement.TransitionEnergy
 import KSRefinement.Transport
