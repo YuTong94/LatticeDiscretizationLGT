@@ -88,3 +88,13 @@ $$
 The negative squares from the scalar heat equation for $|X|^2$ absorb the derivative of $t-a$. For a finite family of sections with norms bounded by $A$, forcing bounded by $B$ and differentiated forcing bounded by $S+C\max\|D_i X\|_\infty$, [CovariantEnvelope](../KSRefinement/CovariantEnvelope.lean) gives $w'\le 2AB+4S^2+(2+4C^2)w$ at a maximum over the whole family and grid. [CovariantSmoothing](../KSRefinement/CovariantSmoothing.lean) controls this maximum on a short interval. [CurvatureSmoothing](../KSRefinement/CurvatureSmoothing.lean) applies the result first to $G$ and then simultaneously to its two first differences.
 
 This proves the curvature regularity estimates needed in a direct lattice approach to long-time propagation. Transferring the estimates to the gauge and comparison used for (P) requires further work.
+
+## Ordinary first differences of the physical links
+
+[WilsonHeat.physical_regularity](../KSRefinement/WilsonRegularity.lean) specializes the estimates to the Wilson flow in the definition of the thermal trace. [WilsonPhysicalTime](../KSRefinement/WilsonPhysicalTime.lean) checks the time change $t_{\rm physical}=L_{\rm physical}^2 t$. The gauge for measuring initial curvature may differ from the gauge fixed at the start of the interval of comparison.
+
+Write $h=1/n$. At time $s\ge a+2r$ suppose that the chord to the identity is at most $hA$ and the chords between parallel links at adjacent sites are at most $h^2 B$. Use the same vertex gauge at every time in $[s,s+T]$. With the curvature bounds $K,L,J$ above, [WilsonLinkBounds](../KSRefinement/WilsonLinkBounds.lean) proves that these chord bounds hold throughout the interval with
+$$
+ A'=A+LT,\qquad B'=B+(J+2KL+2A'L)T.
+$$
+[WilsonVelocity](../KSRefinement/WilsonVelocity.lean) expresses the link derivatives using the covariant first differences and bounds their ordinary variation. [WilsonDistance](../KSRefinement/WilsonDistance.lean) differentiates the relative transport of two links. This gives the distance estimate directly from the difference of their angular velocities.
