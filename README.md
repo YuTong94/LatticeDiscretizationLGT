@@ -20,6 +20,7 @@ This repository contains a research draft and a Lean 4 formalization for the $2+
 | Conditional on single-step comparisons and successful histories | [`replay_trace`](KSRefinement/ReplayLimit.lean) | Specializes the coefficient argument to the actual blocking maps and constructed backward laws. |
 | Conditional on chart data, a regular interaction and successful histories | [`chart_trace`](KSRefinement/ChartTrace.lean) | Derives the single-step comparisons from microscopic and grouped chart estimates at coupling $GL$. |
 | Conditional on microscopic data, a regular interaction, fiber expansions and successful histories | [`fiber_trace`](KSRefinement/FiberTrace.lean) | Uses the exact disintegration of the trial weights, including their tree averages. |
+| Conditional on interaction regularity | [`KS.Tile.uniform_shell`](KSRefinement/UniformPerturbation.lean) | Supplies uniform value and derivative row bounds for all five cutoff coefficients at small curvature. |
 | Conditional on a regular color-invariant interaction, microscopic data, estimates for the explicit minimum and tilt, and successful histories | [`concrete_trace`](KSRefinement/ConcreteTrace.lean) | Proves the shell representation for the sharp grouped integral and chooses common shell scales. |
 | Conditional on `ResponseConstruction` | [`response_trace_refinement`](KSRefinement/PhysicalExistence.lean#L89) | Uses absolute conditional response and the same kind of observable comparison. |
 

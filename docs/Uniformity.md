@@ -485,7 +485,7 @@ $$
 
 for every $w$, with $C,\eta$ from the hard chart and $\rho$ the Morse decay rate.
 
-[The chain rule with exponential columns](../KSRefinement/RootChain.lean) transfers decay of a scalar density to these coordinates. [The reconstructed field](../KSRefinement/ShellReconstruction.lean) stays inside the chart where the clipped and true inherited interactions agree. This proves the required first-derivative decay for [each inherited term](../KSRefinement/InheritedSensitivity.lean). For [each Haar term](../KSRefinement/HaarSensitivity.lean), a compact bound on the single-link logarithm and the three derivatives of one reconstructed link give the same conclusion. The logarithms of the matrix determinants still require spatial estimates.
+[The chain rule with exponential columns](../KSRefinement/RootChain.lean) transfers decay of a scalar density to these coordinates. [The reconstructed field](../KSRefinement/ShellReconstruction.lean) stays inside the chart where the clipped and true inherited interactions agree. This proves the required first-derivative decay for [each inherited term](../KSRefinement/InheritedSensitivity.lean). For [each Haar term](../KSRefinement/HaarSensitivity.lean), a compact bound on the single-link logarithm and the three derivatives of one reconstructed link give the same conclusion. The estimates for the determinant terms are given [below](#locality-of-the-logarithms).
 
 ### Higher derivatives of matrices
 
@@ -545,6 +545,18 @@ The [global derivative bounds](../KSRefinement/DensityJet.lean) follow by compos
 
 For $P=1+t(H-1)$, [the derivative of the integrand](../KSRefinement/LogSensitivity.lean) is $P^{-1}(D H)P^{-1}$. [Left and right multiplication](../KSRefinement/MatrixSensitivity.lean) preserve a bound that decays from the location of the differentiated variable to the output row. The left multiplier uses weighted rows, and the right multiplier uses column sums. For a Jacobian the required bound follows by interchanging the two differentiations. [The hard-coordinate logarithm](../KSRefinement/CorrectionControl.lean) thus satisfies both the finite-order bound and the derivative decay estimate after substitution of the reconstructed links.
 
+### Uniform shell perturbation
+
+For the two remaining logarithms, [the nonsymmetric factor](../KSRefinement/RemainderJet.lean) is $R=S^{-1}J$, with $S$ the positive root and $J$ the Jacobian of $v\mapsto S(v)v$. Differentiation of $S R=J$ gives $D R=S^{-1}(D J-(D S)R)$. The bounds on the three derivative slots of the average and its root, together with symmetry of the two derivative slots of the Morse map, give the row estimates used for the logarithms.
+
+[The resulting theorem](../KSRefinement/UniformPerturbation.lean) is `Tile.uniform_shell`. For a regular interaction and a fixed grouping length it chooses a chart, a positive curvature threshold and a nonnegative constant $M$ independent of the periods and incoming ratio. At every background below the threshold the five cutoff coefficients satisfy
+$$
+  |v_j(w)| \le |J_{\rm coord}| M,\qquad
+  \mathrm{Rows}_9(\partial_i v_j,M)
+  \quad (0\le j<5).
+$$
+Here $J_{\rm coord}$ is the set of scalar fine coordinates. The recursive absolute row estimate uses one budget for all probes $w$. Color symmetry enters separately when identifying this perturbation with the exact integrand.
+
 **Local changes can have small interior effects even when the matrices do not agree exactly.** Suppose two matrices obey the same inverse estimate and have forward row bounds $C_1,C_2$ at rate $\eta$. Let $\epsilon$ bound the unweighted rows of the difference restricted to both indices inside the radius-$M$ ball about $x$. For $Q=V/(g/2)$, `Controlled.local_change_le` proves
 
 $$
@@ -554,4 +566,4 @@ $$
 
 ## Relation to the main theorem
 
-The constraint Gram matrix and orthogonal splitting are controlled at small curvature. The disintegration of the regular trial integrals is proved. The classical minimum and smooth Morse substitution hold under interaction regularity and a uniform small-curvature condition. The sharper plaquette bound in (7), propagation of the weighted derivative estimates through the nonlinear changes of variables and uniform derivative bounds for the extended perturbation remain open. The [status guide](Status.md) separates this problem from the finite-lattice construction and the estimates already available for the averaged tent constraint.
+The constraint Gram matrix and orthogonal splitting are controlled at small curvature. The disintegration of the regular trial integrals is proved. The classical minimum and smooth Morse substitution hold under interaction regularity and a uniform small-curvature condition. The uniform derivative estimates now extend through the nonlinear changes of variables to the full shell perturbation. The sharper plaquette bound in (7) and the localization of the rescaled coefficients remain open. The [status guide](Status.md) separates this problem from the finite-lattice construction and the estimates already available for the averaged tent constraint.

@@ -524,6 +524,7 @@ import KSRefinement.RegularPhase
 import KSRefinement.RegularShell
 import KSRefinement.RegularWindow
 import KSRefinement.RegularWords
+import KSRefinement.RemainderJet
 import KSRefinement.RepeatEnergy
 import KSRefinement.RepeatFields
 import KSRefinement.RepeatedSum
@@ -773,6 +774,7 @@ import KSRefinement.UniformEvaluation
 import KSRefinement.UniformHistory
 import KSRefinement.UniformMinimum
 import KSRefinement.UniformPatch
+import KSRefinement.UniformPerturbation
 import KSRefinement.UniformPulled
 import KSRefinement.UniformRoot
 import KSRefinement.UniformSpan
