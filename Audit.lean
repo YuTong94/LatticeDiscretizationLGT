@@ -1711,6 +1711,20 @@ example {N : ℕ} [NeZero N] (p : KS.PhysicalParameters N) (γ : List KS.Wilson.
 #check KS.Microscopic.Path.FiniteEnergy.unique
 #check KS.Paper.K1_global
 #print axioms KS.Paper.K1_global
+#check KS.Fiber.sum_moment
+#check KS.Strip.moment_estimate
+#check KS.Slab.holder_exponent
+#check KS.Slab.G3_exponent
+#print axioms KS.Slab.G3_exponent
+#check KS.Block.holder_exponent
+#check KS.Slab.shift_mass
+#check KS.Slab.G3_cell
+#print axioms KS.Slab.G3_cell
+#check KS.Block.G3_cell
+#print axioms KS.Block.G3_cell
+#check KS.Block.interpolate_bounded
+#check KS.Block.G4_field
+#print axioms KS.Block.G4_field
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3446,6 +3460,16 @@ run_cmd do
       `KS.Microscopic.Path.FiniteEnergy.minimum,
       `KS.Microscopic.Path.FiniteEnergy.unique,
       `KS.Paper.K1_global,
+      `KS.Fiber.sum_moment,
+      `KS.Strip.moment_estimate,
+      `KS.Slab.holder_exponent,
+      `KS.Slab.G3_exponent,
+      `KS.Block.holder_exponent,
+      `KS.Slab.shift_mass,
+      `KS.Slab.G3_cell,
+      `KS.Block.G3_cell,
+      `KS.Block.interpolate_bounded,
+      `KS.Block.G4_field,
       `KS.Model.trace_refinement,
       `KS.Model.response_trace_refinement,
       `KS.Model.trace_ratio,
@@ -3532,6 +3556,10 @@ run_cmd do
     `KS.Paper.K1,
     `KS.Paper.K1_minimum,
     `KS.Paper.K1_global,
+    `KS.Slab.G3_exponent,
+    `KS.Slab.G3_cell,
+    `KS.Block.G3_cell,
+    `KS.Block.G4_field,
     `KS.Model.physical_trace_refinement]
   let mainCheck : CollectAxioms.M Unit := mainProofs.forM CollectAxioms.collect
   let (_, mainState) := (mainCheck.run env).run {}

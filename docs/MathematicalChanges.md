@@ -55,6 +55,16 @@ The new [uniform kernel proof](Microscopic.md#every-finite-transport-order) uses
 
 [The revised argument](../paper/sections/02-slabs.tex) uses the quaternion boundary problem, the finite-energy gap and a smooth cutoff in a product chart. It compares one link with a free copy by bounded perturbation on the doubled space. Lean proves the same exchange inequality by symmetric splitting. Both methods give a per-link exponential error without multiplying the volume by an exit probability before taking the logarithm. The paper retains the estimates for the killed kernel as a separate consequence. The complex analytic proof of (K2) remains in the paper. The formal comparison uses real derivatives and an estimate for fields that agree in a box, as recorded in the [index](Correspondence.md).
 
+### 12. Full range of gradient exponents, §3
+
+The original bound (G3) allowed every exponent strictly between zero and one. The cutoff proof used only one half. [The additional proof](Gaussian.md#localization-composition-and-cutoff-comparison) uses the two inverse powers of the tent in each coordinate and takes the fractional moment before summation. Neither the domain of momenta nor the exponential decay rate depends on the exponent. The comparison of two cutoffs still uses one half and the same quarter power.
+
+### 13. Gaussian normalization, gauge and composition, §3
+
+The revision gives the magnetic multiplier of the exact slab and its electric coefficient $1/c$ before any multiscale estimates. The longitudinal sector contributes only electric energy. The transverse formula extends through zero spatial momentum by entire series. A principal-mode right inverse and an exact face-average identity give both inequalities for the effective curl, including zero frequency. Testing the homogeneous saddle equation with the gradient of the projected divergence eliminates the auxiliary gauge term directly.
+
+For (G6), averaging the fine solution removes the constraint error. Restriction is recovered by a first-order bound at the end. The physical-space test uses the multilinear interpolation whose adjoint gives the tent factors in the checked alias sum. The proof of the local comparison counts low aliases before estimating the high-frequency tail, yielding the same quarter power. The [operator version of (G4)](../KSRefinement/GaussianFieldComposition.lean) justifies the interchange of the two covering-lattice sums on all bounded fields, including periodic ones. Neither the half-open cell assignment nor its normalization changes.
+
 ## Scope of the machine checks
 
 The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. Section 11 remains an optional alternative. No statement from that approach is used to establish (P).

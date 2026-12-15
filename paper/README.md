@@ -4,7 +4,7 @@
 
 This manuscript has its own sources, build directory and output. The [archived draft](../manuscript/KS_spatial_refinement_revised.tex) is preserved. The proof of (P) ends in §10. The alternative argument in §11 remains separate and is outside the formal verification of (P).
 
-The publication edit is in progress. Sections 1–2, 10 and 12 have been revised. Sections 3–9 are still the starting draft. [The model audit](../docs/ModelAudit.md) explains the connection between the physical formulas and [the paper theorem](../KSRefinement/PaperStatement.lean).
+The publication edit is in progress. Sections 1–3, 10 and 12 have been revised. Sections 4–9 are still the starting draft. [The model audit](../docs/ModelAudit.md) explains the connection between the physical formulas and [the paper theorem](../KSRefinement/PaperStatement.lean).
 
 ## Compile
 

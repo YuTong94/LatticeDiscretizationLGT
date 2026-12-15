@@ -1,155 +1,256 @@
 \section{The constrained Gaussian field}\label{the-constrained-gaussian-field}
 
-\textbf{The Gaussian calculation supplies the only coefficient that can survive repeated blocking without decay.} In this section only, use the output mesh as length unit and \(t\) for the ratio of the microscopic mesh to the output mesh. Use \(U_{x,i}=\exp(tA_i(x))\) for all spacetime orientations, absorbing the fixed aspect ratio into the time component. The quadratic energy in output units is \(t^{-1}\) times the sum of the microscopic principal quadratic energies. The corresponding quadratic form in fine physical fields has an operator \(K_t\) relative to the \(t^3\)-weighted inner product. The principal energy on each time slab is the phase of the preceding section, with the temporal gauge links included at its upper endpoint.
+Repeated integration changes the quadratic energy even for a free field. We need a choice of minimizing representative at every scale for which an arbitrarily long product of linear interpolations has a single bound. The two facts behind this choice are that averaging commutes with the gradient and that the gauge must leave the prescribed averages fixed.
 
-\subsection{Compatible blocking and gauge conventions}\label{compatible-blocking-and-gauge-conventions}
-
-\textbf{A centered average permits an elementary linear gauge choice.} For each coarse vertex \(z\) on one dyadic step, use offsets \(\eta\in\{-1,0,1\}^3\) with product weights \(w_\eta\) from \((1,2,1)/4\). Work in quaternion coordinates on \(SU(2)\), and put \(p(X)=X/\sqrt{X\bar X}\) for nonzero quaternions, using the analytic branch near one (quaternionic conjugation is continued complex-linearly). Write \(T_z(\eta)\) for the transport from \(2z\) to \(2z+\eta\) in a fixed coordinate order, following the indicated signs. Define
-
+In this section the output spacing is one and the input spacing is \(t=1/N\), with \(N\) a dyadic integer, possibly one. Take \(U_{x,\mu}=\exp(tA_\mu(x))\) in all three directions, with the time aspect \(c\) absorbed into \(A_0\). We use the orthonormal coordinates of the Casimir metric. The three colors decouple at second order, so we write the equations for one real component. The total quadratic energy \(\mathcal E_t\) in output units is \(t^{-1}\) times the sum of the quadratic parts of the phases \(E_c\) on the slabs of \eqref{eq:slab-law}. In particular its Hessian \(K_t\) is defined by
 \[
- W_z=p\left(\sum_\eta w_\eta T_z(\eta)\right),\qquad
- J_z(\eta)=W_z^{-1} T_z(\eta).
+  2\mathcal E_t(A)=\langle A,K_t A\rangle_t,\qquad
+  \langle A,B\rangle_t=t^3\sum_{x,\mu}\overline{A_\mu(x)}B_\mu(x).
 \]
+We use complex fields in Fourier calculations. Bounds are uniform in \(N\) and the periods. They may depend on the fixed \(c>0\), chosen small as in \secref{an-exponentially-local-approximation-for-the-exact-slabs}.
 
-The link from \(z\) to \(z+\hat\mu\) is the normalized average
+\subsection{Blocking and gauge conventions}\label{compatible-blocking-and-gauge-conventions}
 
-\[
+\paragraph{One dyadic step.}
+Let \(T_z(\eta)\) transport from the fine vertex \(2z\) to \(2z+\eta\) along the coordinate directions in a fixed order, with the signs of the offsets. The offsets are in \(\{-1,0,1\}^3\) with product weights \(w_\eta\) from \((1,2,1)/4\). Regard \(\SU(2)\) as the unit quaternions. Write \(p(X)=X/(X\bar X)^{1/2}\) for \(X\ne0\). For complex continuation near one use the analytic square root and extend quaternionic conjugation complex linearly.
+
+Use \(J_z(\eta)=T_z(\eta)\) for the actual block map. Its value on the edge from \(z\) in direction \(\mu\) is
+\begin{equation}
  p\left(\sum_\eta w_\eta J_z(\eta)
- U_{2z+\eta,\mu} U_{2z+\eta+\hat\mu,\mu}
+ U_{2z+\eta,\mu}U_{2z+\eta+\hat\mu,\mu}
  J_{z+\hat\mu}(\eta)^{-1}\right).
  \tag{B}\label{eq:B}
-\]
+\end{equation}
+At a zero of the sum use the straight two-edge path from \(2z\). Each summand has the same endpoints. Thus a fine gauge transformation induces the gauge transformation at the anchors \(2z\). A coordinate reflection permutes the offsets and, for an edge whose orientation is reversed, inverts the paths. The fallback has the same properties. The map has finite range, and translating it translates the choice of dyadic sublattice as well.
 
-This is a finite-range map covariant under all coordinate sign changes, including reversal of an oriented coarse edge. A translation transports the origin of its dyadic sublattice. One may instead take \(J_z=T_z\) when defining gauge-invariant observations, since this changes the coarse field by a vertex transformation. Indeed under \(U\mapsto gUg^{-1}\) with the endpoint convention, \(J_z(\eta)\mapsto k_zJ_z(\eta)g_{2z+\eta}^{-1}\), where \(k_z=W_z(gU)^{-1}g_{2z}W_z(U)\). This proves covariance up to a coarse gauge and shows that the two prescriptions remain equivalent on the quotient through iteration. The raw map \(J_z=T_z\) has \(k_z=g_{2z}\). The averaged frame and its quotient identity are used only on the nonsingular chart near identity for linear estimates. For the actual blocking we always use the raw rule. At a zero of the quaternion sum choose the central straight two-edge path. This convention preserves covariance and reflection symmetry.
-
-\textbf{Linearization gives a commuting system of averages.} In common physical units the one-step map of fields at mesh \(s\) is \(A\mapsto(2s)^{-1}\log\mathcal B(e^{s A})=L_{s,2s}A+sN_s(A)\). Here \(N_s\) has a uniform analytic local expansion starting at degree two. The \(W_z\) choice makes the averaged frame derivative vanish. Consequently the field linearization and vertex-gauge linearization are
-
+For the linear calculation there is a convenient second frame. Wherever the denominators are nonzero set
 \[
- (L_{s,2s}A)_\mu(z)=\tfrac12\sum_\eta w_\eta
-   [A_\mu(2z+\eta)+A_\mu(2z+\eta+\hat\mu)],\quad
- (M_{s,2s}\theta)(z)=\sum_\eta w_\eta\theta(2z+\eta).
+ W_z=p\left(\sum_\eta w_\eta T_z(\eta)\right),\qquad
+ J_z(\eta)=W_z^{-1}T_z(\eta).
 \]
+The new coarse field is obtained by the vertex transformation \(W_z^{-1}\). Indeed, for a fine gauge change \(g\), the new connectors transform as
+\[
+ J_z(\eta;gU)=k_z J_z(\eta;U)g_{2z+\eta}^{-1},
+ \qquad k_z=W_z(gU)^{-1}g_{2z}W_z(U).
+\]
+Consequently iterations agree on the quotient as long as both frames are defined. We need the second frame only near the identity.
 
-Write \(L_t,M_t\) for the composed linear maps from \(t\) to 1. With \(d_s\) the forward difference divided by \(s\) and its exterior extension, \(L_t d_t=d_1 M_t\). In mesh-weighted norms, using \(s^3\) per fine site, each linear step is a contraction on every \(\ell^p\). This follows from Jensen's inequality and equal total weights in all parity classes. Composition gives \(M_t\) as the product discrete tent with one-dimensional weights \((N-\lvert j\rvert)_+/N^2\), \(N=1/t\). The link component \(L_{t,\mu}\) adds an average over \(0,\dots,N-1\) in direction \(\mu\).
+\paragraph{The differential.}
+At the unit quaternion, the derivative of \(p\) on imaginary quaternions is the identity. In the second frame the weighted sum of the connector derivatives is zero at each endpoint. For any input spacing \(s\), the physical output \((2s)^{-1}\log\mathcal B(e^{s A})\) is \(L_{s,2s}A+sN_s(A)\), with a uniform analytic local expansion of the remainder starting in degree two. The differential and the corresponding vertex average are
+\begin{align*}
+ (L_{s,2s}A)_\mu(z)
+   &=\tfrac12\sum_\eta w_\eta[A_\mu(2z+\eta)+A_\mu(2z+\eta+\hat\mu)],\\
+ (M_{s,2s}\phi)(z)&=\sum_\eta w_\eta\phi(2z+\eta).
+\end{align*}
+Write \(d_s\) for the forward difference divided by \(s\) and its exterior extension. Telescoping along an edge gives \(L_{s,2s}d_s=d_{2s}M_{s,2s}\). In the volume norm, each average contracts every \(\ell^p\), \(1\le p\le\infty\). Indeed each parity class has weight \(1/8\), so summing Jensen's inequality gives exactly the factor for the change of volume.
+
+Let \(L_t=L_{t,1}\) and \(M_t=M_{t,1}\) denote the compositions. Then
+\[
+ L_t d_t=d_1M_t,\qquad
+ M_t\phi(z)=\sum_{n\in\mathbb Z^3}\prod_{i=0}^2
+ \frac{(N-|n_i|)_+}{N^2}\,\phi(Nz+n).
+\]
+To see the tent formula, take two independent uniform binary digits in each coordinate and subtract them. After composition, the two binary expansions are independent uniform integers from \(0\) to \(N-1\). For \(L_t^{(\mu)}\) there is one further independent average over those integers along \(\mu\).
 
 \subsection{Uniform ellipticity}\label{uniform-ellipticity}
 
-\textbf{One should fix only gauges invisible to the constraint.} Let \(P_t\) denote the orthogonal projection onto \(\ker M_t\), and let \(K_t\) denote the quadratic Hessian specified above. Write \(d_t^*\) for the adjoint on links. The crucial lower bound is
-
-\[
- \lVert A\rVert_{H^1_t}^2\le C\big(
- \lVert d_t A\rVert_2^2+\lVert P_t d_t^* A\rVert_2^2+
- \lVert L_t A\rVert_2^2\big).
+Take \(P_t\) to be the orthogonal projection onto \(\ker M_t\). Use mesh-volume adjoints, and include in \(H^j_t\) the differences of orders zero through \(j\). We first establish
+\begin{equation}
+ \|A\|_{H^1_t}^2\le C\bigl(
+ \|d_t A\|_2^2+\|P_t d_t^* A\|_2^2+\|L_t A\|_2^2\bigr).
  \tag{G1}\label{eq:G1}
-\]
+\end{equation}
+Here \(d_t A\) is the curl and \(d_t^* A\) is the adjoint of the gradient applied to \(A\).
 
-The first \(d_t\) here is the lattice curl. The \(H^j_t\) norms consist of all differences through order \(j\), including order zero. All uniform local versions below are the suprema on unit coarse cubes, enlarged by a fixed collar for differences.
-
-\textbf{A fiber calculation proves \eqref{eq:G1} without discarding physical harmonic modes.} In a coarse Fourier fiber \(\theta\in[-\pi,\pi]^3\) the fine frequencies are \(k=\theta+2\pi m\) modulo \(2\pi/t\). The symbols of \(d_t\) on scalars and of \(d_1\) are \(q_i=(e^{itk_i}-1)/t\) and \(D_i=e^{i\theta_i}-1\). The averaging row of \(M_t\) is \(m(k)=\prod_i[\sin(k_i/2)/(N\sin(k_i/(2N)))]^2\). The row of \(L_{t,\mu}\) multiplies this by \(N^{-1}\sum_{j=0}^{N-1}e^{ijt k_\mu}\). With the volume normalizations above these are rows on the Euclidean alias space, without a volume factor. Both rows have unaliased absolute entry uniformly bounded below. Hence \(M_tM_t^*\) and \(L_tL_t^*\) are bounded above and away from zero.
-
-For \(\theta\ne0\) put \(\Delta=d_t^*d_t\) on scalars and write \(d_t^*A=M_t^*f+g\), \(g=P_t d_t^*A\). The transverse part \(A_T\) satisfies \(\lVert A_T\rVert_2\le C\lVert d_t A\rVert_2/\lvert\theta\rvert\), by the Fourier curl identity. Applying \(L_t\) to the orthogonal decomposition gives
-
+\paragraph{The Fourier fibers.}
+Fix a coarse momentum \(\theta\in[-\pi,\pi]^3\). The fine momenta giving this coarse momentum are \(k=\theta+2\pi m\), with \(0\le m_i<N\), read modulo \(2\pi N\). We call these the aliases. The gradient symbols on this fiber are
 \[
- L_t A=L_t A_T+D M_t\Delta^{-1}(M_t^* f+g).
+ q_i=N(e^{ik_i/N}-1),\qquad D_i=e^{i\theta_i}-1 .
 \]
+In Fourier series normalized by averages, the sum of squared coefficients is the mean square on each grid. Thus both sides have the same volume factor in Parseval's formula. The rows of \(M_t,L_t^{(\mu)}\) are
+\[
+ m_t(k)=\prod_i\left[\frac{\sin(k_i/2)}{N\sin(k_i/(2N))}\right]^2,\qquad
+ l_{t,\mu}(k)=m_t(k)u_\mu(k),\qquad
+ u_\mu(k)=N^{-1}\sum_{j=0}^{N-1}e^{ijk_\mu/N}.
+\]
+All removable values are taken by continuity. On the principal alias \(m=0\), each box factor \(|u_i|\) is at least \(2/\pi\). In particular the two Gram matrices \(M_tM_t^*\) and \(L_tL_t^*\) are bounded above and away from zero.
 
-The scalar \(M_t\Delta^{-1}M_t^*\ge c_1/\lvert\theta\rvert^2\) by its unaliased entry, and \(\lVert\Delta^{-1}\rVert\le C/\lvert\theta\rvert^2\). Thus \(\lvert f\rvert\le C(\lvert\theta\rvert\lVert L_t A\rVert+\lVert d_t A\rVert+\lVert g\rVert)\). At \(\theta=0\) take the unaliased entry of \(d_t^*A=M_t^*f+g\), which gives \(\lvert f\rvert\le\lVert g\rVert\). Now \(\lVert\nabla_t A\rVert_2^2=\lVert d_t A\rVert_2^2+\lVert d_t^* A\rVert_2^2\) controls all nonzero aliases in \(\ell^2\), and the unaliased link is bounded by these aliases and \(L_t A\). This proves \eqref{eq:G1}.
+To prove \eqref{eq:G1}, write \(d_t^* A=M_t^* f+g\), where \(g=P_t d_t^* A\). For \(\theta\ne0\), put \(\Delta=d_t^*d_t\) on scalars and let \(A_T\) be the orthogonal projection of \(A\) off the gradients. Then
+\[
+ L_t A=L_t A_T +D M_t\Delta^{-1}(M_t^*f+g).
+\]
+On this fiber \(|q|\ge c_1|\theta|\), \(|D|\asymp|\theta|\), and
+\(\|A_T\|_2\le C\|d_tA\|_2/|\theta|\) by the curl identity. The principal alias gives \(M_t\Delta^{-1}M_t^*\ge c_2|\theta|^{-2}\), while \(\|\Delta^{-1}\|\le C|\theta|^{-2}\). Solving for the scalar \(f\) gives
+\[
+ |f|\le C\bigl(|\theta|\,|L_t A|+\|d_tA\|_2+\|g\|_2\bigr).
+\]
+At zero momentum the principal component of the divergence vanishes, so \(|f|\le\|g\|_2\) directly. Now \(\|\nabla_t A\|_2^2=\|d_t A\|_2^2+\|d_t^* A\|_2^2\) controls all the nonprincipal aliases in \(\ell^2\). The principal component is bounded by these and \(L_t A\). This proves \eqref{eq:G1}, including the harmonic modes.
 
-\textbf{The quadratic form controls the lattice curl.} For comparison take the Wilson energy per site \(4c q(U_{12})+4c^{-1}\sum_i q(U_{0i})\). Its quadratic form is comparable to curl squared. For the slab, the spatial curl Hessian has eigenvalues \(\omega^2\in[0,8]\) in lattice units. On its eigenmode the endpoint quadratic energy is
-
+\paragraph{The slab Hessian.}\label{sec:gaussian-symbol}
+The phase in \eqref{eq:slab-law} uses the endpoint pulled back by the time links. In linear coordinates its difference from the initial endpoint is the forward time difference of the spatial link minus the spatial difference of the time link, both in angle units. Pullback leaves the spatial curl unchanged. To compute \(K_t\), work first in lattice units. The spatial curl Hessian has eigenvalues \(r=\omega^2\) in \([0,8]\). With endpoints \(x,y\) in such a mode, the minimum of \(\frac12\int_0^c(|\dot X|^2+r|X|^2)\dd s\) is
 \[
  \frac{\omega}{2\sinh(c\omega)}
- \left[(x^2+y^2)\cosh(c\omega)-2xy\right].
+ \bigl[(|x|^2+|y|^2)\cosh(c\omega)-2\operatorname{Re}(\bar x y)\bigr].
 \]
+Indeed the minimizing solution of \(X''=rX\) is the sum of the two endpoint values times \(\sinh(\omega(c-s))/\sinh(c\omega)\) and \(\sinh(\omega s)/\sinh(c\omega)\), respectively. Integrate by parts and take the limit \(|y-x|^2/(2c)\) at \(r=0\).
 
-At zero use the limit \((y-x)^2/(2c)\). Comparing the mean and difference eigenvalues with the trapezoidal form gives comparability by fixed positive constants. Pulling back the second endpoint by temporal links does not alter its linearized spatial curl and produces the correct temporal curl. In particular for the slab Hessian \(K_t d_t=0\), and the translation-invariant operator \(K_t+d_td_t^*\) has symbol bounded above and below by constants times \(\lvert q\rvert^2 I\).
-
-\textbf{The linear constrained equations have a uniform inverse.} Consider
-
+For a spacetime mode put
 \[
- \mathcal D_t =
- \begin{pmatrix}K_t+d_tP_t d_t^*&L_t^*\\L_t&0\end{pmatrix}.
- \tag{G2}\label{eq:G2}
+  p_i=e^{ik_i/N},\quad r=|p_1-1|^2+|p_2-1|^2,\quad
+  u=1-\operatorname{Re}p_0,\quad S_j(w)=\sum_{n\ge0}\frac{w^n}{(2n+j)!}.
 \]
+The longitudinal mode contributes only the squared time-space curl. In the transverse mode the pulled-back endpoint is \(p_0 x\), since the correction is longitudinal. Subtracting the electric term \(u|x|^2/c\) from its energy and using \(S_1(w)-1=wS_3(w)\) gives the following expression in physical differences. With \(F_{ij}=q_iA_j-q_jA_i\), the contribution to the Hessian form, per unit volume, is
+\begin{equation}\label{eq:gaussian-weight}
+ \frac1c\sum_{i=1}^2 |F_{0i}|^2 + b_c(r,u)|F_{12}|^2,\qquad
+ b_c(r,u)=2c\,\frac{S_2(c^2r)-uS_3(c^2r)}{S_1(c^2r)}.
+\end{equation}
+This also holds at zero spatial momentum. Termwise comparison gives \(S_2-2S_3\ge1/6\) and \(S_2\le S_1\) on \([0,\infty)\). Thus
+\[
+ \frac{c}{3S_1(8c^2)}\le b_c(r,u)\le 2c.
+\]
+In particular \(K_td_t=0\), and \(K_t+d_t d_t^*\) is comparable to \(|q|^2 I\) on every mode. The corresponding Wilson Hessian has \(b_c=c\), from the quadratic part of \(4c q(U_{12})+4c^{-1}\sum_i q(U_{0i})\) in lattice units. Here \(q(U)\) denotes the plaquette potential of \secref{sec:hamiltonian}, distinct from the difference symbol.
 
-The maps \(M_t^*,L_t^*\) take coarse \(\ell^2\) boundedly into \(H^1_t\) because the volume-adjusted discrete tent is a Lipschitz function supported on a fixed box and its extra longitudinal average preserves this bound. Therefore \(L_t^*(L_tL_t^*)^{-1}\) is a right inverse into \(H^1_t\). Subtracting that lift of the constraint, solving the resulting coercive variational equation on \(\ker L_t\) by \eqref{eq:G1}, then testing against the lift to bound the multiplier proves a uniform \(H^1_t\times\ell^2\) estimate for \(\ell^2\times\ell^2\) right sides. Moreover,
-
+\paragraph{A fixed gauge for the minimum.}
+Consider the saddle operator
+\begin{equation}
+ \mathcal D_t=\begin{pmatrix}
+ K_t+d_t P_t d_t^*&L_t^*\\ L_t&0
+ \end{pmatrix}.
+ \tag{G2}\label{eq:G2}
+\end{equation}
+There is a right inverse \(R\) to \(L_t\) using just the principal alias, on which \(|q|\) is bounded. Hence \(\|RB\|_{H^1_t}\le C\|B\|_2\). In solving \(\mathcal D_t(A,\lambda)=(f,B)\), subtract \(RB\) from \(A\). The remaining equation on \(\ker L_t\) is coercive by \eqref{eq:G1} and \eqref{eq:gaussian-weight}. Solve there and test the first equation against \(RV\) to recover the multiplier. This gives existence, uniqueness and
+\[
+ \|A\|_{H^1_t}+\|\lambda\|_2\le C(\|f\|_{H^{-1}_t}+\|B\|_2).
+\]
+For \(f\in\ell^2\) one gains a second derivative. Indeed
 \[
  d_t(I-P_t)d_t^*=(d_tM_t^*)(M_tM_t^*)^{-1}(d_tM_t^*)^*
 \]
-
-is bounded on \(\ell^2\). The elliptic Fourier estimate for \(K_t+d_t d_t^*\) upgrades the inverse to \(H^2_t\times\ell^2\). Write \(T_{t,1}B\) for the first component of the inverse applied to \((0,B)\). For the homogeneous first equation and coarse input \(B\) one has \(P_t d_t^*A=0\) by testing with \(d_t\phi\), \(M_t\phi=0\). Indeed \(P_t\Delta\) is onto \(\ker M_t\) there by the scalar Poincaré estimate \(\lVert\phi\rVert_{H^1_t}\le C(\lVert d_t\phi\rVert_2+\lVert M_t\phi\rVert_2)\), proved by the same high/low alias split. In this case a further estimate is needed for pointwise interpolation.
-
-\textbf{The tent's derivative discontinuities require care for the longitudinal component.} Although \(L_t^* B\) is uniformly \(H^1_t\), \(d_t M_t^*f\) need not be. One can either smooth the gauge-fixing weight or estimate the gradient directly. The latter is elementary. At a solution of the homogeneous first equation \((K_t+d_td_t^*)A=-L_t^*\lambda+d_tM_t^*f\), where \(\lVert f\rVert_2\le C\lVert B\rVert_2\). At fine frequencies above 1, each component of \(\nabla_t A\) is obtained by a bounded degree-zero multiplier on \(M_t^*f\), or a degree-minus-one multiplier on \(L_t^*\lambda\). In each coarse fiber \(\sum_m\lvert m(\theta+2\pi m)\rvert\le C\) since the tent decays as \(\prod_i(1+\lvert m_i\rvert)^{-2}\) on the fine Brillouin zone. Together with the low-frequency \(H^2\) estimate this gives the pointwise gradient bound for one localized input. The following argument supplies exponential localization without assuming an \(H^3\) bound.
-
-\textbf{Exponential decay follows by smooth spatial weights.} Conjugate \eqref{eq:G2} by multiplication by \(e^{\lambda v(x)}\) on fine and coarse coordinates, with \(v\) a smooth approximation to the distance to a unit cell, first and second derivatives uniformly bounded, and \(\lambda>0\) small. The constant-coefficient second-order part \(K_t+d_td_t^*\) has an exponentially summable stencil in lattice units times \(t^{-2}\), with vanishing zeroth and first moments. This follows from the linear endpoint equation and the expansion below and its \(O(\lvert q\rvert^2)\) symbol at zero. After conjugation its difference as a map \(H^2_t\to\ell^2\) is \(O(\lambda)\). Indeed split \(A(x+tn)=A(x)+(A(x+tn)-A(x))\), telescope the second summand with cost \(t\lvert n\rvert\lVert\nabla A\rVert_2\), and use the first moment cancellation on the first summand. The other terms have the same property by bounded support, bounded absolute row and column sums in the corresponding volume measures, and the exponential inverse of \(M_tM_t^*\). The latter follows from its gap and a Neumann series after scalar rescaling. Hence \eqref{eq:G2} has an inverse decaying exponentially between input unit cells and output \(H^2_t\) cells, by a Neumann argument. The construction can be made on the periodic cover and periodized, or with smoothed periodic distances. It also gives a uniform inverse in the supremum of the cell norms by summation.
-
-\textbf{A small complex Fourier strip gives exponential decay of the pointwise estimates.} In a coarse fiber continue \(\theta\) to \(\theta+i\zeta\), \(\lvert\zeta\rvert<\kappa_0\), keeping fixed representatives \(-N/2\le m_i<N/2\) for even \(N\), and \(m_i=0\) for \(N=1\). In particular \(\lvert\theta_i+2\pi m_i\rvert\le\pi(N+1)\) on the real domain. Adjoints in the real symbol are continued by the opposite frequency and transpose. This changes \eqref{eq:G2} by \(O(\kappa_0)\) from \(H^2_t\times\ell^2\) into \(\ell^2\times\ell^2\). For the constant-coefficient part use the same first moment cancellation as above, now with a linear exponential. For \(M_t^*,L_t^*\) their symbols and first \(\theta\)-derivatives are bounded by \(C\prod_i(1+\lvert m_i\rvert)^{-2}\) on the strip, by the tent formula with removable singularities and the longitudinal sum. This gives uniform \(H^1_t\) bounds, hence the required estimate on the projected part by the Gram formula. The real inverse bounds hold fiber by fiber, so a smaller strip preserves them. For nonzero aliases \(K_t+d_td_t^*\) remains invertible with bound \(C/\lvert k\rvert^2\), since the perturbation is \(O(\kappa_0(1+\lvert k\rvert))\) and \(\lvert k\rvert\ge\pi\). Therefore for any \(0<\gamma<1\),
-
+is bounded on \(\ell^2\). The volume-adjusted adjoint tent is a piecewise linear hat in each coordinate, supported on a fixed box, with bounded first differences. The estimate for \(K_t+d_t d_t^*\) now gives
 \[
- \sum_m (1+\lvert k\rvert)^{1+\gamma}
-   \lvert A(k)\rvert\le C_\gamma\lvert B(\theta)\rvert
+ \|A\|_{H^2_t}+\|\lambda\|_2\le C(\|f\|_2+\|B\|_2).
 \]
 
-on the strip for the homogeneous first equation, with \(k\) in the weight taken at the real frequency. Indeed the right side of the elliptic equation consists of the tent and its first derivative applied to bounded coarse \(\lambda,f\), and the weighted alias sum converges. At a fixed offset inside a unit cell, reconstruction multiplies by \(e^{ik\cdot x}\) with uniformly bounded modulus. The reconstructed symbol is periodic in the real coarse momentum, by permutation of the aliases. Shifting the Fourier contour and periodizing the resulting exponentially decaying coefficients on the finite torus proves, for the Gaussian constrained lift \(T_{t,1}\),
-
+For \(f=0\) write \(A=T_{t,1}B\). Set \(\phi=P_t d_t^*A\) and test the first equation with \(d_t\phi\). The constraint term disappears since \(M_t\phi=0\), and the remaining identity is \(\|d_t\phi\|_2^2=0\). Hence \(\|\phi\|_2^2=\langle d_t\phi,A\rangle_t=0\). For any \(V\in\ker L_t\) we therefore have
 \[
- \lVert T_{t,1} B\rVert_{\infty,\mathrm{cell}\ z}
- +\lVert\nabla_t T_{t,1} B\rVert_{C^\gamma_t,\mathrm{cell}\ z}
- \le C_\gamma\sum_y e^{-\alpha d(z,y)}\lvert B_y\rvert .
+ \mathcal E_t(A+V)=\mathcal E_t(A)+\mathcal E_t(V).
+\]
+All minimizers have the same curl, and \eqref{eq:G1} gives uniqueness with this gauge. In particular the lift reproduces constant fields.
+
+\paragraph{Size of the effective quadratic form.}\label{sec:effective-curl}
+The curl on a coarse face is the average of the fine curls with row \(m_t(k)u_i(k)u_j(k)\). This follows either by telescoping or from \(q_i u_i=D_i\). The average is a contraction by the parity calculation above. In the other direction, the competitor \(RB\) uses only the principal alias. The same face row there has modulus at least \((2/\pi)^8\). Thus
+\[
+ c_3\|d_1 B\|_2^2\le 2\mathcal E_t(T_{t,1}B)
+ \le 2\mathcal E_t(RB)\le C_3\|d_1 B\|_2^2 .
+\]
+For a real input we may take the real part of the competitor, including at a boundary of the momentum box. This argument also treats constant holonomies.
+
+\paragraph{Localization and first differences.}
+In a cell \(z\) use the sup norm and the discrete Hölder norm with physical distances, on the unit cube and a fixed collar when taking differences. We will show that, for every \(0<\gamma<1\),
+\begin{equation}
+ \|T_{t,1} B\|_{\infty,\mathrm{cell}\ z}
+ +\|\nabla_t T_{t,1}B\|_{C^\gamma_t,\mathrm{cell}\ z}
+ \le C_\gamma\sum_y e^{-\alpha d(z,y)}|B_y|.
  \tag{G3}\label{eq:G3}
-\]
+\end{equation}
+The rate \(\alpha>0\) is independent of \(\gamma\). We give the strip estimate because the adjoint tent has a jump in its first derivative, and an estimate that required three square-integrable derivatives of the lift would lose uniformity.
 
-The discrete Hölder seminorm follows by differencing the reconstruction factors with cost \(C\lvert x-x'\rvert^\gamma(1+\lvert k\rvert)^\gamma\), using enlarged cells. In physical lengths the derivative costs \(1/r\). The lift reproduces constant components because they have zero curl and satisfy both the gauge and the constraint.
+Continue \(\theta\) to \(\theta+i\zeta\) with small \(|\zeta|\), continuing adjoints by transpose at the opposite frequency. Keep the real norms at \(\theta\). Put \(a_i=\min(m_i,N-m_i)\) and \(w(m)=\prod_i(1+a_i)^{-2}\). For real momenta \(1+|q|\asymp 1+\max_i a_i\) by the chord bounds. Each tent entry and its first momentum derivatives are \(O(w(m))\) throughout a fixed strip. Indeed each box factor is a normalized geometric sum, bounded with its derivative for \(a_i=0\), and \(O((1+a_i)^{-1})\) with its derivative otherwise, by the quotient formula. The tent contains two such factors per direction. Thus \(M_t^*,L_t^*\) and their changes divided by \(|\zeta|\) are uniformly bounded into \(H^1_t\), since \(\sum_m (1+|q|)^2w(m)^2\le C\).
 
-\textbf{The linear lifts compose exactly for the induced energies.} With \(t\le u\le1\), the minimizing field induced at \(u\) is \(T^{(t)}_{u,1}=L_{t,u}T_{t,1}\). It minimizes the effective energy by nested minimization. Since \(\ker M_{t,u}\subset\ker M_{t,1}\), the same minimizing fine field satisfies the finer gauge condition and \(T_{t,u}L_{t,u}T_{t,1}=T_{t,1}\). Thus the induced lifts compose without accumulating norms. Formula \eqref{eq:G3} passes to them by convex averaging and telescoping differences. More generally, for a single fixed microscopic spacing \(t\) and \(t\le u\le v\le1\), define \(\mathcal T_{u,v}=L_{t,u}T_{t,v}\) in the same physical units. The identity \(T_{t,v}L_{t,v}T_{t,1}=T_{t,1}\) just proved, followed by \(L_{t,u}\), yields
+The constant-coefficient part \(K_t+d_t d_t^*\) changes by at most \(C|\zeta|(1+|q|)\) on each alias. To see this in \eqref{eq:gaussian-weight}, the changes of the two difference symbols are \(O(|\zeta|)\), and those of \(r,u\) are \(O(|\zeta|/N)\). The analytic denominator stays bounded away from zero by compactness and \(S_1\ge1\) on the real interval. The Gram formula handles the projected part. This proves an \(O(|\zeta|)\) change of \(\mathcal D_t\) as an operator from \(H^2_t\times\ell^2\) to \(\ell^2\times\ell^2\). A Neumann series preserves the inverse bound in a smaller strip.
 
+For \(f=0\), move the projection correction to the right of the elliptic equation. The resulting right side is \(-L_t^*\lambda+d_t M_t^*g\), with \(|\lambda|+|g|\le C|B(\theta)|\) by the inverse and Gram bounds. The constant-coefficient part is invertible on every nonprincipal alias with inverse \(O(|q|^{-2})\), by the same perturbation estimate. For the principal alias use the bound on the full inverse. Consequently, on the strip,
+\begin{equation}\label{eq:alias-moment}
+ (1+|q|)|A(k)|\le Cw(m)|B(\theta)|,\qquad
+ \sum_m(1+|q|)^{1+\gamma}|A(k)|\le C_\gamma |B(\theta)|.
+\end{equation}
+The second inequality uses only the convergence of \(\sum_{n\ge1} n^{-2+\gamma}\).
+
+Reconstruct at any fixed fine offset inside the cell. The plane wave factors are uniformly bounded there. A displacement \(h\) of length at most one changes such a factor by at most \(C\min(1,|h|(1+|q|))\), by telescoping on the grid. Thus \eqref{eq:alias-moment} bounds the differences of the gradient divided by \(|h|^\gamma\). The reconstructed symbols are periodic in the real coarse momentum, since a period shift just permutes the aliases. Shift the Fourier contour along a coordinate of largest separation. This yields an exponentially decaying kernel on the cover. Summing over periodic images proves \eqref{eq:G3}. Enlarging the cell by a fixed collar costs only a fixed factor, by subdivision. The same contour argument with the full \(H^2_t\) inverse bound gives exponential decay between input \(\ell^2\) cells and output \(H^2_t\) cells. Here the finite Fourier transform between the aliases and the offsets, with volume normalization, is unitary on the real box and changes on the strip by bounded diagonal factors. Summation also gives the inverse estimate in the supremum of the cell norms. On returning to an output spacing \(r\), each physical derivative costs \(r^{-1}\).
+
+\paragraph{Exact composition.}
+For \(t\le u\le v\le1\), use the same microscopic energy and express all fields in the same physical units. Set
 \[
+ \mathcal T_{u,v}=L_{t,u}T_{t,v}.
+\]
+The minimizer at spacing \(t\) for a constraint at 1 minimizes also with its own \(v\)-average prescribed. Any competitor with that average is admissible at 1. Moreover \(\ker M_{t,v}\subset\ker M_{t,1}\), so the gauge condition holds at \(v\) too. Uniqueness gives \(T_{t,v}L_{t,v}T_{t,1}=T_{t,1}\), whence
+\begin{equation}
  \mathcal T_{u,v}\mathcal T_{v,1}=\mathcal T_{u,1}.
  \tag{G4}\label{eq:G4}
+\end{equation}
+Bound \eqref{eq:G3} passes to \(\mathcal T_{u,1}\) by averaging and telescoping first differences. Thus neither a field estimate nor a first-difference estimate on a product incurs a factor per intermediate mesh.
+
+\subsection{Comparison of two Gaussian cutoffs}\label{a-quantitative-gaussian-comparison}
+
+We need a rate for the energy assigned to a particular cell. A comparison of total minima alone would allow an uncontrolled redistribution of energy between cells. First we compare the minimizing fields in a weak norm. We then use the extra moments in \eqref{eq:alias-moment} to compare the densities.
+
+\paragraph{Comparison with the Wilson form.}
+Let \(D^+\) denote forward physical differences, with the mesh given by the subscript. Set
+\[
+ \mathcal F(b)=\frac c2|b_{12}-b_{21}|^2+
+ \frac1{2c}\sum_{i=1}^2 |b_{0i}-b_{i0}|^2,\qquad
+ \mathcal W_t(X)=t^3\sum_x\mathcal F(D_t^+ X(x)).
+\]
+In \eqref{eq:gaussian-weight}, \(b_c(0,0)=c\). Bounded first derivatives on the compact parameter box give \(|b_c-c|\le C(r+u)\le Ct|q|\), using \(|p_i-1|\le2\). Pair the error with the curl of the test field \(V\). One derivative stays on \(V\), and the other two are controlled by the \(H^2_t\) norm of \(X\). By Cauchy--Schwarz and Parseval,
+\begin{equation}
+ |(\mathcal E_t'-\mathcal W_t')(X)V|
+ \le Ct\|X\|_{H^2_t}\|V\|_{H^1_t}.
+ \tag{G5}\label{eq:G5}
+\end{equation}
+
+\paragraph{Transfer between two grids.}
+Write \(h=t/2\), \(Y=T_{h,1}B\) and \(X=L_{h,t}Y\). Let \(I\) restrict to the common vertices, and let \(J\) be multilinear interpolation from \(t\) to \(h\) on each component. Averaging the solution gives the exact constraint \(L_t X=B\). The fixed ratio gives
+\begin{align*}
+ \|X\|_{H^2_t}+\|IY\|_{H^2_t}&\le C\|Y\|_{H^2_h},
+ &\qquad \|X-IY\|_{H^1_t}&\le Ct\|Y\|_{H^2_h},\\
+ \|JV\|_{H^1_h}&\le C\|V\|_{H^1_t},
+ &\|L_{h,t}JV-V\|_2&\le Ct\|V\|_{H^1_t}.
+\end{align*}
+Indeed a \(t\)-difference is an average of two \(h\)-differences, and each shift in \(L_{h,t}\) costs a bounded number of \(h\)-steps. Restriction to a parity class has norm at most \(2^{3/2}\). A fine difference of \(JV\) in direction \(i\) repeats the coarse difference in direction \(i\), interpolated only in the transverse coordinates.
+
+For the Wilson form, split the fine sum into the eight parity classes. On each class shift the transverse averages of the test difference onto the difference of \(Y\). Each resulting difference is within a bounded number of \(h\)-shifts of the two terms defining the corresponding difference of \(IY\). The \(\ell^2\) error is at most \(Ct\|Y\|_{H^2_h}\). Each class carries \(1/8\) of the coarse volume. Replacing \(IY\) by \(X\) and applying \eqref{eq:G5} on both grids yields
+\[
+ |\mathcal E_t'(X)V-\mathcal E_h'(Y)JV|
+ \le Ct\|Y\|_{H^2_h}\|V\|_{H^1_t}.
+\]
+The fine Euler equation reads \(K_hY+L_h^*\lambda=0\), with \(\|Y\|_{H^2_h}+\|\lambda\|_2\le C\|B\|_2\). Since \(L_h=L_t L_{h,t}\), the transfer estimate for \(JV\) bounds the multiplier error by \(Ct\|\lambda\|_2\|V\|_{H^1_t}\). Thus
+\[
+ |\langle V,K_t X+L_t^*\lambda\rangle_t|
+ \le Ct\|B\|_2\|V\|_{H^1_t}.
 \]
 
-Each row of \(\mathcal T_{u,1}\) and of its first physical differences has a uniformly summable exponential weight in the distance measured in unit cells. This is the specific gauge lift used below.
-
-\subsection{A quantitative Gaussian comparison}\label{a-quantitative-gaussian-comparison}
-
-\textbf{The density of the quadratic energy has two derivative cancellations.} At mesh \(t\), write its total as \(\mathcal E_t(X)=t^3\sum_x t^{-4} e_x(tX)\), where \(e_x\) denotes just the homogeneous quadratic part at zero. For the KS slab this means the integral along its \emph{quadratic} minimizing path of the kinetic energy of the outgoing spatial edges of \(x\) and the magnetic energy of its spatial plaquette. In the rescaled slab the linear boundary equation uses the spatial matrix \(K=d_{\rm sp}^*d_{\rm sp}\) in lattice units with spectrum in \([0,8]\). Its solution is the endpoint chord plus a convergent Neumann series obtained by applying the scalar Dirichlet inverse times \(-c^2 K\). For \(c\) small, both the path and its time derivative have exponentially summable linear kernels. The assertion follows also by differentiating the short-slab equation. The assigned energies are positive quadratic forms. They vanish on gradients and constant fields since then the endpoint derivative is zero and the spatial curl vanishes. In particular the bilinear form vanishes if either input is constant.
-
-\textbf{The low-momentum normalization is the same at both cutoffs.} Insert the formal log field \(t a_i+t^2\sum_j n_j b_{ji}\) at offset \(n\) into \(e_x\). A pulled-back terminal endpoint differs from its initial value by \(t^2(b_{0i}-b_{i0})\). The spatial curl is constant, so its spatial adjoint difference vanishes, and the affine chord solves the linear equation exactly. The density is therefore \(t^4\) times
-
+For the gauge equation, write \(d_h^*Y=M_h^*f\). At common sites \(I M_h^* f=M_t^* f\) exactly, by the volume-adjusted tent formula. Comparing backward differences at these sites and using the \(H^1_t\) estimate for \(X-IY\) gives
 \[
- \mathcal F(b)=\tfrac c2\lvert b_{12}-b_{21}\rvert^2
-   +\tfrac1{2c}\sum_{i=1}^2\lvert b_{0i}-b_{i0}\rvert^2 .
+ \|P_t d_t^*X\|_2\le\|d_t^* X-I d_h^*Y\|_2\le Ct\|Y\|_{H^2_h}.
 \]
-
-All evaluations on affine fields make sense by exponential localization. This identifies both coefficients of the quadratic energy with their continuum normalizations.
-
-\textbf{A weak first-variation estimate suffices for the rate.} Let \(\mathcal W_t(X)=t^3\sum_x\mathcal F(D_t^+X(x))\), with \(D^+\) the forward physical differences. The two constant-slot cancellations let us subtract the input at the root from every translated input in \(e_x\). Telescope the resulting differences along coordinate paths. After rescaling, the energy is a sum of products of two translated physical differences, with coefficients having all displacement moments. Replacing each translated difference by its base value gives \(\mathcal W_t\) by the affine test. In the variation, shift the entire sum so that the test difference is at the base. The translate error on the other difference has \(L^2\) norm at most \(Ct\lvert n\rvert_1\lVert X\rVert_{H^2_t}\). Hence
-
-\[
- \lvert(\mathcal E_t'-\mathcal W_t')(X)V\rvert
- \le C t\lVert X\rVert_{H^2_t}\lVert V\rVert_{H^1_t}.
-\tag{G5}\label{eq:G5}
-\]
-
-\textbf{Compare neighboring grids by restriction of the solution and interpolation of the test function.} Let \(Y=T_{t/2,1}B\), let \(IY\) be its values on the \(t\)-grid and let \(JV\) be multilinear interpolation of a test field from \(t\) to \(t/2\). Restriction to this fixed ratio is bounded in \(H^2\) by finite telescoping and interpolation is bounded in \(H^1\). Then
-
-\[
- \lvert \mathcal E_{t/2}'(Y)JV-\mathcal E_t'(IY)V\rvert
- \le Ct\lVert Y\rVert_{H^2_{t/2}}\lVert V\rVert_{H^1_t}.
-\]
-
-Indeed use \eqref{eq:G5} on both grids and split the finer \(\mathcal W\) sum into eight parity classes. In each class, the difference of \(JV\) in a direction repeats the coarse difference, interpolated only in the transverse coordinates. Shift that interpolation onto the other factor. Each fine difference of \(Y\) on the class differs from the corresponding difference of \(IY\), the average of two successive fine differences, by shifts of size \(O(t)\). This gives the displayed bound by the same translate estimate.
-
-\textbf{The transferred constrained solution has a small residual in the saddle equations.} For \(X=IY\), the error \(\lVert L_t X-B\rVert_2\) is at most \(Ct\lVert Y\rVert_{H^1}\), since the first averaging step differs from restriction by shifts of order \(t\). The multiplier term has the analogous bound since \(\lVert L_{t/2,t}JV-V\rVert_2\le Ct\lVert V\rVert_{H^1_t}\). For the gauge residual, \(d_{t/2}^*Y=M_{t/2}^* f\) for some coarse \(f\), and \(I M_{t/2}^* f=M_t^* f\) exactly by the volume-adjusted tent. Comparing the backward differences at common sites gives \(\lVert P_t d_t^*X\rVert_2\le Ct\lVert Y\rVert_{H^2}\). The linear variational inverse in \eqref{eq:G2} is bounded from \(H^{-1}_t\times\ell^2\) to \(H^1_t\times\ell^2\) by exactly the same lifting argument as for \(L^2\) data. Consequently
-
-\[
- \lVert T_{t,1}B-I T_{t/2,1}B\rVert_{H^1_t}\le Ct\lVert B\rVert_2.
+Now test with \(V=X-T_{t,1}B\). Its constraint is zero. The coarse minimizing field is stationary on this space and its projected divergence vanishes. The two residual bounds and \eqref{eq:G1} give \(\|V\|_{H^1_t}^2\le Ct\|B\|_2\|V\|_{H^1_t}\). Replacing \(X\) by \(IY\) proves
+\begin{equation}
+ \|T_{t,1}B-I T_{t/2,1}B\|_{H^1_t}\le Ct\|B\|_2 .
  \tag{G6}\label{eq:G6}
+\end{equation}
+
+\paragraph{Pointwise comparison.}
+The preceding estimates hold on each coarse fiber, with the norm of \(B\) on that fiber. To reconstruct on the common sites, add the eight fine aliases over each \(t\)-alias. A folded frequency at mesh \(t\) is bounded by the corresponding frequency at mesh \(h\), since \(q_{t,i}=q_{h,i}(1+e^{ihk_i})/2\). Here and below the frequency size is \(1+|q|\). Put \(R=\sqrt N\). There are at most \(CR^3\) aliases of size at most \(R\). On these, Cauchy--Schwarz and \eqref{eq:G6} bound the sum of the field and first-difference errors by \(CR^{3/2}t|B(\theta)|\). On the remaining aliases use \eqref{eq:alias-moment} with \(\gamma=1/2\) on both grids, at cost \(CR^{-1/2}|B(\theta)|\). Both bounds are \(O(t^{1/4})|B(\theta)|\). Replacing a first difference of \(IY\) by the actual fine difference costs \(O(t^{1/2})\) for each unit source, by \eqref{eq:G3}. Fourier inversion therefore gives a uniform \(O(t^{1/4})\) bound on each matrix entry of the field and gradient errors on the cover and on periodic grids.
+
+\paragraph{The assigned positive density.}\label{sec:assigned-density}
+For each microscopic site \(x\), assign the kinetic energies of the two outgoing spatial edges and the magnetic energy of the spatial plaquette, integrated on the quadratic minimizing path over the outgoing slab. Call the result \(e_x\) as a function of microscopic log links. Thus
+\[
+ \mathcal E_t(X)=t^3\sum_x t^{-4}e_x(tX).
 \]
+These forms are positive semidefinite. Their kernels have exponentially summable rows around \(x\) in lattice units. Indeed in time rescaled to \([0,1]\) the path is the chord corrected by iteration of the scalar Dirichlet inverse times \(-c^2 d_{\rm sp}^*d_{\rm sp}\), with spatial differences in lattice units. The latter spatial matrix has bounded range and row norm. The Dirichlet integral and its first time derivative have bounded row norms. For small \(c\) the series converges even with a fixed exponential spatial weight.
 
-\textbf{The rate holds locally for assigned positive energy densities.} For input supported at one coarse coordinate, \eqref{eq:G3} gives a uniform \(1/2\)-Hölder bound on the gradients. The difference of gradients on common sites, using the actual fine differences on the finer side, has \(L^2\) norm \(O(t)\) by \eqref{eq:G6} and the transfer estimate. A maximum of size \(M\) persists on a ball of radius proportional to \(M^2\). If that radius exceeds the mesh, the \(L^2\) norm is at least \(c M^4\) for small \(M\), while otherwise \(M=O(t^{1/2})\). Hence the pointwise error is \(O(t^{1/4})\). In comparing to the affine curl square at a site, the translated products in \eqref{eq:G5} have pointwise error \(O(t^{1/2})\) by \eqref{eq:G3}. Compare each site with its eight descendants in the next finer grid and sum their volumes in each unit cube. Polarization gives \(O(t^{1/4})\) difference of each coefficient of the assigned quadratic energy. Independently each such coefficient decays exponentially in the distances of both coarse inputs to the unit cube, by the exponential stencil and \eqref{eq:G3}. Interpolate the two bounds, then sum in both inputs. This gives every rate \(t^p\), \(0<p<1/4\), in an exponentially weighted absolute coefficient sum at each root. The proof also holds on the universal cover by taking unit sources there and using the same bounds, or by periodization and passage to increasing tori.
+Both constants and gradients give zero kinetic and magnetic terms. By positivity, the polarized form vanishes if either argument is constant. Subtract the value at \(x\) in each slot and telescope to write \(t^{-4}e_x(tX)\) as a sum of products of translated first physical differences with exponentially summable coefficients. To evaluate the sum of the coefficients, insert log links \(t a_i+t^2\sum_j n_j b_{ji}\) at offsets \(n\) from \(x\). The endpoint displacement is \(t^2(b_{0i}-b_{i0})\) and the spatial curl is constant. Its adjoint difference vanishes, so the chord solves the boundary equation. The density divided by \(t^4\) is exactly \(\mathcal F(b)\). The same calculation is legitimate on the cover because the coefficients have all displacement moments.
 
-\textbf{The quadratic value is uniformly comparable to the coarse curl energy.} The lower bound follows by telescoping the linear constraint around a face. A coarse physical curl is an average of fine curls with the tent weights and a rectangular face average, a contraction in mesh-volume \(L^2\) by the parity identity. For the upper bound the effective symbol on coarse links is positive semidefinite and has uniformly bounded second derivatives by the rooted exponential estimates. It annihilates constants at zero and gradients at every momentum. The first derivative at zero vanishes by positivity, tested on any fixed complex vector at opposite small momenta. The symbol is \(O(\lvert\theta\rvert^2)\), which gives the bound by curl squared on the transverse space. All comparisons are uniform also at the harmonic modes, where the energies vanish.
+For a unit coarse source the translated products therefore give \(\mathcal F(D_t^+ X(x))\) with pointwise error \(O(t^{1/2})\), by \eqref{eq:G3}. The same holds for sums of two unit sources. Compare \(x\) to each of its eight descendants, using the pointwise gradient comparison and \eqref{eq:G3} once more. Their total volume is \(t^3\). Sum within the half-open output cube at \(z\) and polarize. If \(Q_{t,z}(a,b)\) denotes the bilinear coefficient of the energy in this cube on the lift, we obtain
+\[
+ |Q_{t,z}(a,b)-Q_{t/2,z}(a,b)|\le Ct^{1/4}.
+\]
+Independently, \eqref{eq:G3} and the microscopic row estimate give \(|Q_{t,z}(a,b)|\le C e^{-\rho(d(z,a)+d(z,b))}\), where the distance to a link is measured to its initial site. Interpolate the two bounds with powers \(4p\) and \(1-4p\), then sum the dyadic tail. For \(0<p<1/4\) and sufficiently small \(\mu>0\),
+\begin{equation}\label{eq:assigned-rate}
+ \sup_{j\ge0}\sum_{a,b} e^{\mu\max(d(z,a),d(z,b))}
+ |Q_{t,z}(a,b)-Q_{2^{-j}t,z}(a,b)|\le C_p t^p .
+\end{equation}
+This estimate is uniform in the root. It holds directly on the cover, and summing translates gives the periodic statement. The assignment is compatible with \eqref{eq:G4} because the microscopic path is unchanged and the half-open children partition the parent cube.
 
-\textbf{Changing from the averaged frame to the raw constraint affects only the gauge of the linear lift.} For each fixed step the two constraints differ by an endpoint gradient. Their physical minima coincide because a fine gradient can correct an arbitrary coarse gradient. The difference of any two minimizing lifts of the same coarse orbit has zero fine curl, and any harmonic part would give a nonzero harmonic coarse output. Thus it is a periodic gradient. On the cover the same cancellation follows by applying the linear row identities to compactly supported gradients and then by exponential truncation to polynomially growing gauge functions. This permits the use of the composing representatives in \eqref{eq:G4} in all calculations of linearized circulations.
+\paragraph{Returning to the actual constraint.}\label{sec:raw-gaussian}
+In the differential of the raw rule the connectors contribute an endpoint gradient. A fine gradient changes the raw output by the gradient of the potential restricted to the anchors, and the centered output by the gradient of its tent average. Both vertex maps are onto. Thus one can correct any coarse gradient without changing the fine curl or the assigned quadratic energy. The two minima agree. Two minimizing representatives for the same coarse orbit have equal fine curl by the quadratic identity. Their difference is a periodic gradient plus a constant. The latter must vanish since constants pass through the centered constraint. On the cover, first apply the linear gauge identity to compactly supported potentials and then truncate a polynomially growing potential, using the exponential bound to pass to the limit. This justifies using the composing lifts in all linearized circulations.

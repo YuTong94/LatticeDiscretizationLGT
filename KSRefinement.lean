@@ -14,6 +14,7 @@ import KSRefinement.AdjustedSpin
 import KSRefinement.AdjustedTaylor
 import KSRefinement.AffineBarrier
 import KSRefinement.AliasBlock
+import KSRefinement.AliasExponent
 import KSRefinement.AliasGroups
 import KSRefinement.AliasSymmetry
 import KSRefinement.AliasTail
@@ -448,10 +449,12 @@ import KSRefinement.GaugeSelection
 import KSRefinement.GaugeSkeleton
 import KSRefinement.GaugeTriple
 import KSRefinement.Gaussian
+import KSRefinement.GaussianCell
 import KSRefinement.GaussianCoefficient
 import KSRefinement.GaussianComparison
 import KSRefinement.GaussianCubic
 import KSRefinement.GaussianFace
+import KSRefinement.GaussianFieldComposition
 import KSRefinement.GaussianFormTail
 import KSRefinement.GaussianHierarchy
 import KSRefinement.GaussianLifts
@@ -1157,6 +1160,7 @@ import KSRefinement.SlabDelta
 import KSRefinement.SlabEnergy
 import KSRefinement.SlabEstimate
 import KSRefinement.SlabExpansion
+import KSRefinement.SlabExponent
 import KSRefinement.SlabFields
 import KSRefinement.SlabFinite
 import KSRefinement.SlabGauge
@@ -1299,6 +1303,7 @@ import KSRefinement.StrictKernel
 import KSRefinement.StrideAverage
 import KSRefinement.StrideDefect
 import KSRefinement.StrideEvolution
+import KSRefinement.StripExponent
 import KSRefinement.StripInverse
 import KSRefinement.StripMode
 import KSRefinement.StripNorm
