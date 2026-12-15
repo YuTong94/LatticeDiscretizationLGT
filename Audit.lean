@@ -2152,6 +2152,24 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Microscopic.Path.Safe.coeff_time
 #check KS.Microscopic.Path.Safe.transport
 #print axioms KS.Microscopic.Path.Safe.transport
+#check KS.Microscopic.Path.free_action
+#print axioms KS.Microscopic.Path.free_action
+#check KS.Microscopic.Path.Within.integrated
+#print axioms KS.Microscopic.Path.Within.integrated
+#check KS.Microscopic.Path.action_correction
+#print axioms KS.Microscopic.Path.action_correction
+#check KS.Microscopic.Path.Within.faceTerm_jet
+#print axioms KS.Microscopic.Path.Within.faceTerm_jet
+#check KS.Microscopic.Path.Within.correction_sum
+#print axioms KS.Microscopic.Path.Within.correction_sum
+#check KS.Microscopic.Path.TimeSmooth.restriction
+#print axioms KS.Microscopic.Path.TimeSmooth.restriction
+#check KS.Microscopic.Path.admissible
+#print axioms KS.Microscopic.Path.admissible
+#check KS.Microscopic.Path.Interior.transport
+#print axioms KS.Microscopic.Path.Interior.transport
+#check KS.Microscopic.Path.Interior.action_bound
+#print axioms KS.Microscopic.Path.Interior.action_bound
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3328,6 +3346,15 @@ run_cmd do
       `KS.Microscopic.Path.coeff_origin,
       `KS.Microscopic.Path.Safe.coeff_time,
       `KS.Microscopic.Path.Safe.transport,
+      `KS.Microscopic.Path.free_action,
+      `KS.Microscopic.Path.Within.integrated,
+      `KS.Microscopic.Path.action_correction,
+      `KS.Microscopic.Path.Within.faceTerm_jet,
+      `KS.Microscopic.Path.Within.correction_sum,
+      `KS.Microscopic.Path.TimeSmooth.restriction,
+      `KS.Microscopic.Path.admissible,
+      `KS.Microscopic.Path.Interior.transport,
+      `KS.Microscopic.Path.Interior.action_bound,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

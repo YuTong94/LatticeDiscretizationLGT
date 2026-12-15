@@ -84,7 +84,7 @@ D\tau^2+(J+1)DGs
 $$
 when the one-link oscillations of $p$ and $u_j$ are bounded by $D$ and $D\tau^j$ respectively.
 
-[Fields.test](../KSRefinement/SlabTestSeries.lean) combines the results at $J=4$. It assumes `Fields.Bounds`, which includes regularity and initial values, the phase and transport equations on the chart, the derivative bounds and the one-link oscillations. It gives `SlabTest` with a specific positive candidate. The equations for the actual short paths are proved below. Uniform estimates and the extension to the full fields are separate requirements.
+[Fields.test](../KSRefinement/SlabTestSeries.lean) combines the results at $J=4$. It assumes `Fields.Bounds`, which includes regularity and initial values, the phase and transport equations on the chart, the derivative bounds and the one-link oscillations. It gives `SlabTest` with a specific positive candidate. The equations for the actual short paths are proved below. The extension to full fields is also verified below. The uniform bounds for the physical link sums are a separate requirement.
 
 ## Periodic action and choice of aspect
 
@@ -169,4 +169,17 @@ $$
 $$
 [TrackAmplitude](../KSRefinement/TrackAmplitude.lean) restores $u_j=s^jw_j$ and computes the time derivatives, spatial derivatives and pairings. The initial values $u_j(U,U,0)$ are zero. [Safe.transport](../KSRefinement/TrackPhysical.lean) proves the complete predicate `Slab.Transport` with the physical action and these coefficients at every finite order and every positive duration in the short domain.
 
-This result concerns derivatives inside the chart. It does not yet give the global regular extension needed for the cutoff test, bounds uniform in the period for the differentiated link sums, or the spatial Taylor arrays.
+This result concerns derivatives inside the chart. The cutoff test also needs a global regular extension and bounds uniform in the period for the differentiated link sums.
+
+## Extending the solution for the cutoff test
+
+[TrackFreeAction](../KSRefinement/TrackFreeAction.lean) identifies $S(0)$ with half the sum of squares of the angular variables $x$. [TrackCorrection](../KSRefinement/TrackCorrection.lean) integrates the first variation in duration at fixed endpoints. With $q_s$ the path of duration $s$, the result is
+$$
+S(s)-S(0)=s^2 p(s,x),\qquad
+p(s,x)=8\int_0^1 u\int_0^1\operatorname{energy}(q_{us}(t))\,dt\,du.
+$$
+The correction is smooth through zero and splits as a sum of single-plaquette contributions. Each contribution has derivative bounds of every finite order independent of the period.
+
+[TrackClip](../KSRefinement/TrackClip.lean) uses a smooth scalar cutoff on the duration and each angular coordinate before solving the boundary problem. The arguments stay in the short domain. When the absolute values are below $1/16384$ the arguments are unchanged. [TrackGlobal](../KSRefinement/TrackGlobal.lean) and [TrackFields](../KSRefinement/TrackFields.lean) prove all the requirements of `Fields.Admissible` for this extension, at every finite order.
+
+[TrackInterior](../KSRefinement/TrackInterior.lean) and [TrackCutTransport](../KSRefinement/TrackCutTransport.lean) prove agreement of the physical jet with the extended jet in the smaller chart. This gives the transport equations and the bound $|D_{ej}E_s|\le 1/s$ there. The remaining bounds in the cutoff test concern one-link oscillations and derivatives of the summed normalized coefficients.
