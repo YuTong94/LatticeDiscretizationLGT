@@ -2966,6 +2966,16 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.SpatialFlow.Local.Geometry.reference_rate
 #check KS.SpatialFlow.Local.Framed.gap_deriv
 #print axioms KS.SpatialFlow.Local.Framed.gap_deriv
+#check KS.SpatialFlow.duhamel_restart
+#print axioms KS.SpatialFlow.duhamel_restart
+#check KS.SpatialFlow.Local.Window.source
+#print axioms KS.SpatialFlow.Local.Window.source
+#check KS.SpatialFlow.Local.Window.segment
+#print axioms KS.SpatialFlow.Local.Window.segment
+#check KS.SpatialFlow.Local.Window.iterate
+#print axioms KS.SpatialFlow.Local.Window.iterate
+#check KS.SpatialFlow.Local.Window.stability
+#print axioms KS.SpatialFlow.Local.Window.stability
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -4549,6 +4559,11 @@ run_cmd do
       `KS.SpatialFlow.Local.Geometry.relative_bound,
       `KS.SpatialFlow.Local.Geometry.reference_rate,
       `KS.SpatialFlow.Local.Framed.gap_deriv,
+      `KS.SpatialFlow.duhamel_restart,
+      `KS.SpatialFlow.Local.Window.source,
+      `KS.SpatialFlow.Local.Window.segment,
+      `KS.SpatialFlow.Local.Window.iterate,
+      `KS.SpatialFlow.Local.Window.stability,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

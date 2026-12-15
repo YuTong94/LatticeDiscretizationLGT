@@ -1174,6 +1174,7 @@ import KSRefinement.SpatialCoefficients
 import KSRefinement.SpatialComparison
 import KSRefinement.SpatialDecay
 import KSRefinement.SpatialDuhamel
+import KSRefinement.SpatialDuhamelWindow
 import KSRefinement.SpatialFamily
 import KSRefinement.SpatialFlowData
 import KSRefinement.SpatialFlowGain
@@ -1536,6 +1537,11 @@ import KSRefinement.WilsonVariation
 import KSRefinement.WilsonVelocity
 import KSRefinement.WilsonWalkExpansion
 import KSRefinement.WilsonWeight
+import KSRefinement.WilsonWindow
+import KSRefinement.WilsonWindowIteration
+import KSRefinement.WilsonWindowSource
+import KSRefinement.WilsonWindowStability
+import KSRefinement.WilsonWindowStep
 import KSRefinement.WindowEvents
 import KSRefinement.WindowFraction
 import KSRefinement.Windows
