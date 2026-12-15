@@ -83,6 +83,7 @@ import KSRefinement.CellDistance
 import KSRefinement.CellEnergy
 import KSRefinement.CellGrowth
 import KSRefinement.CellTransfer
+import KSRefinement.CenterTransfer
 import KSRefinement.ChannelPower
 import KSRefinement.ChannelTranslation
 import KSRefinement.Chart
@@ -98,6 +99,7 @@ import KSRefinement.CircleUniqueness
 import KSRefinement.ClassicalCoordinates
 import KSRefinement.ClassicalHessian
 import KSRefinement.ClassicalMorse
+import KSRefinement.ClassicalTransfer
 import KSRefinement.ClassicalTrial
 import KSRefinement.ClippedLinks
 import KSRefinement.ClosedFamily
@@ -486,6 +488,7 @@ import KSRefinement.Morse
 import KSRefinement.MorseChange
 import KSRefinement.MorseData
 import KSRefinement.MorseFactor
+import KSRefinement.MorseGradient
 import KSRefinement.MorseInverse
 import KSRefinement.MorseInverseJet
 import KSRefinement.MorseJacobian

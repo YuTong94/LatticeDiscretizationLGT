@@ -69,6 +69,18 @@ The [Gram inverse and normal section](../KSRefinement/BoxProjection.lean) bound 
 
 The [Jacobian difference estimate](../KSRefinement/InteriorJacobian.lean) uses symmetry of the second derivative to move a changing coordinate into the column of a decaying matrix. [Tile.Box.HardControl.tangent](../KSRefinement/BoxTangent.lean) compares the transposed solution derivatives. The same file proves the transfer of the matrix logarithm giving the hard-coordinate contribution to the density.
 
+### Classical output
+
+[Tile.ShellChart.classical_output](../KSRefinement/ClassicalTransfer.lean) establishes the exponential comparison of the complete order-zero output density, including its scale factor $2^k$. This holds at sufficiently small curvature for a regular interaction and an adequate chart. Agreement on a box of radius $R\ge 0$ on the cover suffices when all periods exceed $2R$. The constants are independent of the ratio and both pairs of periods.
+
+The [center estimate](../KSRefinement/CenterTransfer.lean) copies the second stationary point into the first lattice. It lies in the first chart when both curvature bounds are small enough. Its interior gradient is controlled by the constrained gradient comparison and stationarity on the second torus. For a minimum $x$, displacement $v$ and Morse coordinate $w(v)=S(v)v$, differentiating the energy identity gives
+
+$$
+\nabla f(x+v)=Dw(v)^\mathsf{T}S(v)v.
+$$
+
+[Inverse row bounds](../KSRefinement/MorseGradient.lean) on both factors control $v$ in the same interior norm. The constrained lift comparison and the planted density estimate then apply at the two actual minima.
+
 ## Open work
 
-The exact sums specify the functions that need to be localized. The [manuscript](../manuscript/KS_spatial_refinement_revised.tex) also asks for invariance of each root, exponential comparison across periodic boxes, identification of the retained background derivatives with the trial tensors, and uniform Taylor remainders. These are separate estimates. [Tile.physical_local_step](../KSRefinement/RootFormula.lean) shows that providing the [Taylor segments](../KSRefinement/RootTaylor.lean) for these roots suffices for the localization hypothesis of the trace theorem.
+The exact sums specify the functions that need to be localized. The [manuscript](../manuscript/KS_spatial_refinement_revised.tex) also asks for invariance of each root, exponential comparison of the positive loop orders across periodic boxes, identification of the retained background derivatives with the trial tensors, and uniform Taylor remainders. These are separate estimates. [Tile.physical_local_step](../KSRefinement/RootFormula.lean) shows that providing the [Taylor segments](../KSRefinement/RootTaylor.lean) for these roots suffices for the localization hypothesis of the trace theorem.

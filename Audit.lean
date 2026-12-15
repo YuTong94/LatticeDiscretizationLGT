@@ -1466,6 +1466,16 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.Box.HardControl.logarithm
 #check KS.Tile.ShellChart.gradient_transfer
 #print axioms KS.Tile.ShellChart.gradient_transfer
+#check KS.Flat.MorseCoordinates.gradient
+#print axioms KS.Flat.MorseCoordinates.gradient
+#check KS.Tile.ShellChart.displacement_from_gradient
+#print axioms KS.Tile.ShellChart.displacement_from_gradient
+#check KS.Tile.ShellChart.center_transfer
+#print axioms KS.Tile.ShellChart.center_transfer
+#check KS.Tile.ShellChart.classical_comparison
+#print axioms KS.Tile.ShellChart.classical_comparison
+#check KS.Tile.ShellChart.classical_output
+#print axioms KS.Tile.ShellChart.classical_output
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2299,6 +2309,11 @@ run_cmd do
       `KS.Tile.Box.HardControl.tangent,
       `KS.Tile.Box.HardControl.logarithm,
       `KS.Tile.ShellChart.gradient_transfer,
+      `KS.Flat.MorseCoordinates.gradient,
+      `KS.Tile.ShellChart.displacement_from_gradient,
+      `KS.Tile.ShellChart.center_transfer,
+      `KS.Tile.ShellChart.classical_comparison,
+      `KS.Tile.ShellChart.classical_output,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
