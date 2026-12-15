@@ -169,6 +169,12 @@ This includes any fixed polynomial in the volume. Consecutive tori agree on a bo
 
 With $n=13$, [background_bounds](../KSRefinement/BackgroundLimit.lean) supplies the required Taylor remainder hypothesis. [periodic_iff](../KSRefinement/PeriodicIdentification.lean) proves that matching the tensors of the limiting function is equivalent to convergence of the corresponding derivatives at zero on cubic tori. The two finite-period inputs together suffice for **StationaryTensors**.
 
+### Derivatives of the stationary center
+
+[parameter_center](../KSRefinement/PeriodicCenter.lean) applies to the actual point used in the shell integral for any normed Banach parameter space, including the bounded logarithm fields on the cover. A joint bound through order $n+2$ for the constrained energy in the parameter and slice coordinate gives a bound through order $n+1$ for the center. The result uses the verified local uniqueness radius and the inverse Hessian row bound $W/(b/2)$ at the center. The cost [preserves subexponential growth](../KSRefinement/ImplicitBound.lean).
+
+For an equation $P(y,f(y))=0$ the proof [selects the local inverse](../KSRefinement/SelectedGraph.lean) of $(y,z)\mapsto(y,P(y,z))$ by uniqueness. It [holds the inverse of the partial derivative fixed](../KSRefinement/FrozenGraph.lean) at the evaluation point when bounding higher derivatives. The coefficient of the highest derivative in the remaining product vanishes at that point. The [product estimate](../KSRefinement/BoundedApplication.lean) therefore needs bounds only on lower derivatives of the unknown. For the minimum, [the partial gradient](../KSRefinement/ParameterGradient.lean) gives the equation and the verified Hessian supplies its derivative in the slice variable.
+
 ## Open work
 
 Construct the regular physical interaction, establish the finite-period bound through order 14 and prove the normalized tensor identities. In particular, deriving the triangular recurrence in (15) still requires controlling how the stationary points vary with the lower entries and the background. Equality of the total energies before Taylor truncation does not give equality of individual rooted derivatives for different assignments.

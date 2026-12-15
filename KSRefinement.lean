@@ -69,6 +69,7 @@ import KSRefinement.BlockReflection
 import KSRefinement.BlockSupport
 import KSRefinement.BlockSymbol
 import KSRefinement.BondCost
+import KSRefinement.BoundedApplication
 import KSRefinement.Bounds
 import KSRefinement.BoxAlignment
 import KSRefinement.BoxComparison
@@ -321,6 +322,7 @@ import KSRefinement.FreeLocality
 import KSRefinement.FreeRows
 import KSRefinement.FreeSiteTransfer
 import KSRefinement.FreeTransfer
+import KSRefinement.FrozenGraph
 import KSRefinement.Functions
 import KSRefinement.FutureHistory
 import KSRefinement.Gauge
@@ -398,6 +400,7 @@ import KSRefinement.HistoryTail
 import KSRefinement.HolomorphicMatrix
 import KSRefinement.Homogeneous
 import KSRefinement.Identification
+import KSRefinement.ImplicitBound
 import KSRefinement.ImplicitJet
 import KSRefinement.IncrementLocality
 import KSRefinement.InducedComposition
@@ -557,6 +560,8 @@ import KSRefinement.PairComparison
 import KSRefinement.PairDecay
 import KSRefinement.PairLocality
 import KSRefinement.PairedSlopes
+import KSRefinement.ParameterGradient
+import KSRefinement.ParameterMinimum
 import KSRefinement.ParameterRate
 import KSRefinement.ParametricWords
 import KSRefinement.Parseval
@@ -571,6 +576,7 @@ import KSRefinement.PenaltyControl
 import KSRefinement.PenaltyLocality
 import KSRefinement.PeriodicAction
 import KSRefinement.PeriodicAssignment
+import KSRefinement.PeriodicCenter
 import KSRefinement.PeriodicCover
 import KSRefinement.PeriodicDomain
 import KSRefinement.PeriodicIdentification
@@ -706,6 +712,7 @@ import KSRefinement.SectionRange
 import KSRefinement.SectorMoment
 import KSRefinement.SeedComparison
 import KSRefinement.SegmentIntegral
+import KSRefinement.SelectedGraph
 import KSRefinement.SeriesLimit
 import KSRefinement.SeriesPower
 import KSRefinement.SharpBlock

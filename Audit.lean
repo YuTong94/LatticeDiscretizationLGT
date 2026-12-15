@@ -1606,6 +1606,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.CoverControl.periodic_iff
 #check KS.Tile.ShellChart.stationary_tensors
 #print axioms KS.Tile.ShellChart.stationary_tensors
+#check KS.Smooth.AtBound.apply_vanishing
+#print axioms KS.Smooth.AtBound.apply_vanishing
+#check KS.Smooth.implicit_bound
+#print axioms KS.Smooth.implicit_bound
+#check KS.Smooth.selected_bound
+#print axioms KS.Smooth.selected_bound
+#check KS.Smooth.vertical_hessian
+#print axioms KS.Smooth.vertical_hessian
+#check KS.Smooth.minimum_bound
+#print axioms KS.Smooth.minimum_bound
+#check KS.Tile.ShellChart.parameter_center
+#print axioms KS.Tile.ShellChart.parameter_center
+#check KS.Tile.ShellChart.cube_center_bound
+#print axioms KS.Tile.ShellChart.cube_center_bound
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2509,6 +2523,13 @@ run_cmd do
       `KS.Tile.ShellChart.CoverControl.derivative_limit,
       `KS.Tile.ShellChart.CoverControl.periodic_iff,
       `KS.Tile.ShellChart.stationary_tensors,
+      `KS.Smooth.AtBound.apply_vanishing,
+      `KS.Smooth.implicit_bound,
+      `KS.Smooth.selected_bound,
+      `KS.Smooth.vertical_hessian,
+      `KS.Smooth.minimum_bound,
+      `KS.Tile.ShellChart.parameter_center,
+      `KS.Tile.ShellChart.cube_center_bound,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
