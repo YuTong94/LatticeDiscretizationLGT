@@ -35,6 +35,10 @@ The revision separates the alternative conditional response argument from the pr
 
 The new derivation starts with the electric energy on polynomials. It bounds spectral multiplicities and the high-degree tail of every interacting eigenfunction, giving an absolutely convergent heat expansion. The paper uses the standard bounded perturbation and variational theorems at a fixed spacing. The [formal construction](FiniteLattice.md) proves the needed spectral facts using a compact resolvent and finite cutoffs. Both arguments use positivity and composition to show strict positivity and integrate the temporal links exactly. No estimate of this subsection is used as a bound uniform in the spatial cutoff.
 
+### 7. Every finite order of (K1), §2
+
+The new [uniform kernel proof](Microscopic.md#every-finite-transport-order) uses the exact heat semigroup and a free copy of one link to estimate cutoff errors. It gives the separate power and exponential terms of (K1) for all orders, including zero. The constants also precede the coupling and spacing, with the same dimensionless variance. The fourth-order specialization used to prove (P) is definitionally the previous candidate. The new theorem imposes no condition on the product of the volume and the probability of a large fluctuation.
+
 ## Scope of the machine checks
 
 The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. Section 11 remains an optional alternative. No statement from that approach is used to establish (P).

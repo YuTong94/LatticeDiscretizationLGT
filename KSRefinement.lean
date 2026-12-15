@@ -501,6 +501,7 @@ import KSRefinement.HardRows
 import KSRefinement.HardSmooth
 import KSRefinement.HardSolution
 import KSRefinement.HardSupport
+import KSRefinement.HeatAllOrders
 import KSRefinement.HeatAttenuation
 import KSRefinement.HeatBarrier
 import KSRefinement.HeatCollar
@@ -1137,6 +1138,7 @@ import KSRefinement.SingleTensor
 import KSRefinement.SiteJacobian
 import KSRefinement.SiteRotation
 import KSRefinement.Slab
+import KSRefinement.SlabAllOrders
 import KSRefinement.SlabCalculus
 import KSRefinement.SlabCancellation
 import KSRefinement.SlabClock
@@ -1367,6 +1369,7 @@ import KSRefinement.TorusSlices
 import KSRefinement.TorusStencil
 import KSRefinement.TraceLog
 import KSRefinement.TrackAlign
+import KSRefinement.TrackAllOrders
 import KSRefinement.TrackAmplitude
 import KSRefinement.TrackAssignment
 import KSRefinement.TrackAverage
@@ -1402,6 +1405,7 @@ import KSRefinement.TrackIntegral
 import KSRefinement.TrackInterior
 import KSRefinement.TrackInvariant
 import KSRefinement.TrackKernel
+import KSRefinement.TrackKernelOrder
 import KSRefinement.TrackLayerLocal
 import KSRefinement.TrackLinear
 import KSRefinement.TrackLinearPower

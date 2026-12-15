@@ -229,6 +229,21 @@ whenever all the one-link costs are less than $r$. Here $K$ is the physical heat
 
 [TrackTrace](../KSRefinement/TrackTrace.lean) chooses a sufficiently short aspect and supplies the microscopic law comparison from identification of these energies with the rooted array. The following arguments verify that identification and the required compatibility. The successful-history estimate is a separate problem.
 
+## Every finite transport order
+
+[TrackKernelOrder](../KSRefinement/TrackKernelOrder.lean) proves `KS.Microscopic.Path.short_kernel_all_orders`. This is the uniform error estimate (K1) for the explicit short-time fields. Let $u$ be the aspect, $G>0$ the physical coupling, $a>0$ the spacing, $z=Gau$ and $M=2N^2$ the spatial link count. Fix the local chart. For every natural number $J$, including zero, there exist $c,r,\epsilon,C,\gamma>0$ such that
+$$
+ P^{[J]}>0,\qquad
+ \left|\log\frac{K_{au}(U,V)}{P^{[J]}(U,V)}\right|
+ \le C M\left(z^{J+1}+\exp(-\gamma/z)\right)
+$$
+for all periods, couplings and spacings when $0<u\le c$, $z\le\epsilon$ and the relative cost of every link is less than $r$. Since $q=1-\cos(d/2)$ on the injectivity region, shrinking a closed distance threshold puts every pair strictly inside the chart. Taking $c\le1$ makes the separate bound $Ga\le\epsilon$ in §2 sufficient as well.
+
+* [TrackAllOrders](../KSRefinement/TrackAllOrders.lean) combines the first and second derivatives, the equations and the oscillation estimates at every finite truncation. The derivative bound depends on $J$. The width precedes the choice of $J$.
+* [SlabAllOrders](../KSRefinement/SlabAllOrders.lean) gives the actual positive exponential and proves its logarithm formula. The original differential test measures interior error in units of $Gz^4$. The new lemma `scaledError_rate` proves the exact change of units giving $C_J G z^J$ at positive time.
+* [HeatAllOrders](../KSRefinement/HeatAllOrders.lean) bounds the convolution of the residual directly, retaining the exponential. The explicit repair price is proportional to $G$. Integrating it over the physical time $au$ gives an extra factor $z\le1$ and leaves a constant independent of $G$.
+* The identity `parametrix_four` recovers the same fourth-order kernel used in the proof of (P). This result addresses the logarithmic error itself. The interpretation by global action minimization, the Van Vleck formula and the analytic connected-support representation in (K2) are separate arguments in the paper. The checked localization uses real derivatives through any given finite order.
+
 ## Local spacetime densities
 
 [TrackRotate](../KSRefinement/TrackRotate.lean) and [TrackEquivariance](../KSRefinement/TrackEquivariance.lean) show that endpoint frame rotations commute with the polynomial boundary problem, including at nearby nonunit endpoints. This permits differentiation of the identities. [TrackColor](../KSRefinement/TrackColor.lean) and [TrackInvariant](../KSRefinement/TrackInvariant.lean) prove the rotation law for the left derivatives and momentum. The two color matrices cancel in each contracted term, giving gauge invariance at every order of the transport recurrence.

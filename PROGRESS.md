@@ -18,6 +18,8 @@ The publication revision is in progress. It retains the archived manuscript, the
 
 The [separate typeset revision](paper/KS_spatial_refinement.pdf) has an updated model, closing comparison and discussion. The [interim correspondence](docs/Correspondence.md) now includes the fixed-lattice proof and checks 42 labels against 109 distinct compiled declarations. The middle sections still need a detailed review. The [build instructions](paper/README.md) distinguish the two manuscripts.
 
+[The uniform logarithmic kernel estimate (K1)](docs/Microscopic.md#every-finite-transport-order) now holds at any prescribed finite order. The 4.19.0 build and replay include these new results. The cross-version report records the precise earlier snapshot that was checked.
+
 ## How the last estimates fit together
 
 1. **Initial data and blocking.** [The short-slab calculation](docs/Microscopic.md#identifying-the-initial-tensors) identifies the physical Taylor data. The [trajectory](KSRefinement/PhysicalTrajectory.lean) has a matched interaction, all required grouped estimates and the uniform total variation comparison on an intermediate grid.

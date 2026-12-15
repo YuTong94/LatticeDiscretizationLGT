@@ -1681,6 +1681,12 @@ example {N : ℕ} [NeZero N] (p : KS.PhysicalParameters N) (γ : List KS.Wilson.
 #check KS.Paper.gradient
 #check KS.Paper.flow
 #print axioms KS.Paper.flow
+#check KS.Microscopic.Path.uniform_all_orders
+#check KS.Microscopic.WKB.Fields.parametrix_log
+#check KS.Microscopic.WKB.Fields.parametrix_four
+#check KS.Hamiltonian.Poly.Family.log_comparison
+#check KS.Microscopic.Path.short_kernel_all_orders
+#print axioms KS.Microscopic.Path.short_kernel_all_orders
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3391,6 +3397,11 @@ run_cmd do
       `KS.Paper.cost_hasDerivAt,
       `KS.Paper.gradient,
       `KS.Paper.flow,
+      `KS.Microscopic.Path.uniform_all_orders,
+      `KS.Microscopic.WKB.Fields.parametrix_log,
+      `KS.Microscopic.WKB.Fields.parametrix_four,
+      `KS.Hamiltonian.Poly.Family.log_comparison,
+      `KS.Microscopic.Path.short_kernel_all_orders,
       `KS.Model.trace_refinement,
       `KS.Model.response_trace_refinement,
       `KS.Model.trace_ratio,
@@ -3472,6 +3483,7 @@ run_cmd do
     `KS.Paper.hamiltonian,
     `KS.Paper.rotation_matrix,
     `KS.Paper.flow,
+    `KS.Microscopic.Path.short_kernel_all_orders,
     `KS.Model.physical_trace_refinement]
   let mainCheck : CollectAxioms.M Unit := mainProofs.forM CollectAxioms.collect
   let (_, mainState) := (mainCheck.run env).run {}
