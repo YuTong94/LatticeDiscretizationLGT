@@ -197,3 +197,13 @@ $$
  D_bR(t)f=R(s)P_h(s)D_* f+D_bP_b(s)R(s)f.
 $$
 Applying (H4) to each half gives $\|R(t)f\|+\sqrt t\|D_bR(t)f\|\le 25 C b\|\nabla_h f\|$. [convError_bound](../KSRefinement/HeatComparisonIntegral.lean) bounds the corresponding integrated error by $49 C b t$ times a uniform gradient bound on the source. This handles the linear heat mismatch directly without a pointwise consistency estimate for the Laplacian of the nonlinear solution.
+
+## Nonlinear consistency at positive time
+
+[WilsonPatchShift](../KSRefinement/WilsonPatchShift.lean) bounds the separation between the fine and coarse evaluations of a patch entry by $4b\|\nabla_h A\|$. For a differentiated entry it gives $5b\|\nabla_h^2 A\|$. The termwise estimate in [WilsonStencilComparison](../KSRefinement/WilsonStencilComparison.lean) then gives the defect of the quadratic term. [WilsonRemainderComparison](../KSRefinement/WilsonRemainderComparison.lean) separates the change of mesh in the residual from the change of its patch argument using the common cubic polynomial.
+
+For every $b\le t\le T$, [Early.defect](../KSRefinement/WilsonNonlinearDefect.lean) proves
+$$
+ \|N_b(I_b A_h(t))-I_b N_h(A_h(t))\|\le K^{10} b\,t^{-1.53}.
+$$
+This is the nonlinear contribution in (H9). The differentiated heat comparison above takes care of the linear part in the time-integrated equation.

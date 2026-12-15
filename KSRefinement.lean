@@ -1495,9 +1495,11 @@ import KSRefinement.WilsonMaximum
 import KSRefinement.WilsonMotion
 import KSRefinement.WilsonMovingGauge
 import KSRefinement.WilsonNonlinear
+import KSRefinement.WilsonNonlinearDefect
 import KSRefinement.WilsonODE
 import KSRefinement.WilsonPatch
 import KSRefinement.WilsonPatchConstant
+import KSRefinement.WilsonPatchShift
 import KSRefinement.WilsonPatchSpin
 import KSRefinement.WilsonPeak
 import KSRefinement.WilsonPhysicalTime
@@ -1506,6 +1508,7 @@ import KSRefinement.WilsonPlaquette
 import KSRefinement.WilsonRectangleSplit
 import KSRefinement.WilsonRectangleSum
 import KSRefinement.WilsonRegularity
+import KSRefinement.WilsonRemainderComparison
 import KSRefinement.WilsonResidual
 import KSRefinement.WilsonRestriction
 import KSRefinement.WilsonSecond
@@ -1514,6 +1517,7 @@ import KSRefinement.WilsonSideVelocity
 import KSRefinement.WilsonSlopeSource
 import KSRefinement.WilsonSmoothing
 import KSRefinement.WilsonStencil
+import KSRefinement.WilsonStencilComparison
 import KSRefinement.WilsonTelescope
 import KSRefinement.WilsonTileAverage
 import KSRefinement.WilsonVariation
