@@ -12,34 +12,44 @@ git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
 
 The first command fetches cached Mathlib artifacts. The project uses [Lean 4.19.0](../lean-toolchain) and [Mathlib 4.19.0](https://github.com/leanprover-community/mathlib4/tree/c44e0c8ee63ca166450922a373c7409c5d26b00b). [The manifest](../lake-manifest.json) records exact Git revisions for all nine Lake packages. A fresh checkout needs network access for these downloads. The upstream Yang–Mills repositories are independent of this build.
 
-[`verify.sh`](../verify.sh) performs three checks.
+[`verify.sh`](../verify.sh) performs four checks.
 
 1. It compares every file under [`KSRefinement/`](../KSRefinement) with the imports in [the library root](../KSRefinement.lean). It rejects missing or duplicate imports and the tokens `sorry`, `admit`, `axiom` and `native_decide` in the sources, including comments.
 2. It invokes `lake build`. [The Lake configuration](../lakefile.toml) treats warnings in the project as errors.
-3. It runs `lake env lean -DwarningAsError=true Audit.lean`. [The audit](../Audit.lean) prints selected theorem types and axiom lists, checks for the main declarations, then inspects every safe declaration in the imported project modules. It follows transitive dependencies, including imported declarations, and fails if any axiom other than `propext`, `Classical.choice` or `Quot.sound` occurs. The project count includes private and generated declarations. Compiler-generated unsafe runtime specializations are excluded.
+3. It runs `lake env lean -DwarningAsError=true Audit.lean`. [The audit](../Audit.lean) type-checks (P) against an explicit physical statement. This check fails if a proof starts requiring an extra hypothesis. It checks all named milestones and scans all safe project declarations including private and generated helpers. The transitive traversal follows imported dependencies and permits only `propext`, `Classical.choice` and `Quot.sound`. A second traversal checks that the main theorems do not use the optional absolute conditional response argument of §11.
+4. [KernelReplay.lean](../KernelReplay.lean) starts the Lean kernel with only external dependencies, then replays the compiled project declarations in module dependency order. The kernel checks the proof terms again. Each repeated equation lemma must agree in type and universe parameters with the earlier one. Its proof is checked under a fresh name. Compiler-generated partial recursion helpers and unsafe runtime specializations are outside this replay. The script uses Lean 4.19's own kernel, so this is a separate run of the same checker. It does not reprove Mathlib.
+
+The default run prints the types of 1,589 named milestones and individual axiom reports for 14 key results. Use `KS_PRINT_ALL_AXIOMS=1 bash verify.sh` for an additional report for each named declaration. This takes longer because Lean traverses many of the same dependencies repeatedly. Both modes check the entire library.
 
 ### Reading the result
 
 For this snapshot the audit reported **24,018 safe declarations** across **1,583 project modules**, including **17,147 theorem entries**. The only axioms encountered were `propext`, `Quot.sound` and `Classical.choice`. The count covers generated declarations as well as handwritten proofs. The import-only root, the audit program and the dependency libraries are outside the project count.
 
-The verification script also rejected deliberately missing and duplicate imports and all four prohibited tokens in separate test files. In an isolated test of the audit, a private helper used an imported theorem that depended on an extra axiom. The audit rejected that dependency by name. These tests used temporary files outside the project.
+The replay checked **23,984 declarations**, including all **17,147 theorem entries**. It rechecked 48 repeated proofs and excluded 34 partial recursion helpers and 5,356 unsafe runtime entries. The 34 helpers are included in the axiom scan. The separate dependency check found that eight main proofs are independent of the six modules for the optional response argument.
 
-To inspect just the main theorem statements, run this after the build.
+Negative tests used temporary files outside the project.
+
+* The script rejected missing and duplicate imports and each of the four prohibited tokens.
+* The audit rejected a private helper that used an imported theorem depending on an extra axiom. It also rejected adding a hypothesis to the proof of (P) and adding a response theorem to the list of main proofs.
+* In a one-theorem test project, replay accepted a proof of `True`. When given the same proof term with its declared type changed to `False`, the kernel rejected it for a type mismatch.
+
+To inspect the main statements after building, run
 
 ```sh
 lake env lean --stdin <<'LEAN'
 import KSRefinement
-#check KS.PhysicalParameters.exact_trace
-#check KS.PhysicalParameters.trace_refinement
-#check KS.PhysicalParameters.response_trace_refinement
-#check KS.PhysicalParameters.replay_trace
-#print KS.Construction
-#print KS.ResponseConstruction
+#check KS.PhysicalParameters.theorem_P
+#check KS.PhysicalParameters.correlation_refinement
+#check KS.PhysicalParameters.product_refinement
+#check KS.PhysicalParameters.connected_refinement
+#check KS.PhysicalParameters.cumulant_refinement
+#print KS.PhysicalParameters
 #print KS.RefinementBound
+#print axioms KS.PhysicalParameters.theorem_P
 LEAN
 ```
 
-The theorems `trace_refinement` and `response_trace_refinement` take [`Construction`](../KSRefinement/Assembly.lean#L50) and [`ResponseConstruction`](../KSRefinement/ResponseConvergence.lean#L77), respectively. The more specialized `replay_trace` takes the single-step and successful-history estimates. These are ordinary Lean parameters. The audit checks the proofs given those parameters. Their construction for the physical model is [a remaining mathematical obligation](Status.md). This audit does not compare the Lean statements with the text of the manuscript or independently recheck every declaration of Mathlib.
+The [physical statement](FiniteLattice.md#the-limit-in-13) uses the parameters and rectangle list specified in the manuscript. Theorems with names such as `PhysicalParameters.trace_refinement` and `response_trace_refinement` are earlier conditional reductions. They remain available with their original hypotheses. The audit verifies Lean declarations and their dependencies. The [status guide](Status.md) describes how their definitions correspond to the manuscript.
 
 ### Local verification conditions
 

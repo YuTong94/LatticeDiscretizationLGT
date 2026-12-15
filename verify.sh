@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Run in a checkout with the toolchain specified by lean-toolchain.
 set -euo pipefail
+export LEAN_ABORT_ON_PANIC=1
 cd "$(dirname "$0")"
 lean --version
 
@@ -35,3 +36,6 @@ fi
 
 lake build
 lake env lean -DwarningAsError=true Audit.lean
+
+# Recheck the compiled declarations in a fresh kernel environment.
+lake env lean -DwarningAsError=true --run KernelReplay.lean
