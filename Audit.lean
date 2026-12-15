@@ -3008,6 +3008,14 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.SpatialFlow.Local.Restart.cut_gap
 #check KS.SpatialFlow.Local.compare_physical
 #print axioms KS.SpatialFlow.Local.compare_physical
+#check KS.SpatialFlow.Local.AlignedPaths.insertion
+#print axioms KS.SpatialFlow.Local.AlignedPaths.insertion
+#check KS.SpatialFlow.Local.insertion_bound
+#print axioms KS.SpatialFlow.Local.insertion_bound
+#check KS.SpatialFlow.Local.spatial_estimate
+#print axioms KS.SpatialFlow.Local.spatial_estimate
+#check KS.PhysicalParameters.spatial_refinement
+#print axioms KS.PhysicalParameters.spatial_refinement
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -4612,6 +4620,10 @@ run_cmd do
       `KS.SpatialFlow.Local.Early.window,
       `KS.SpatialFlow.Local.Restart.cut_gap,
       `KS.SpatialFlow.Local.compare_physical,
+      `KS.SpatialFlow.Local.AlignedPaths.insertion,
+      `KS.SpatialFlow.Local.insertion_bound,
+      `KS.SpatialFlow.Local.spatial_estimate,
+      `KS.PhysicalParameters.spatial_refinement,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

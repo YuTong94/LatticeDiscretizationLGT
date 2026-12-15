@@ -1,8 +1,8 @@
 # Lean formalization progress on 15 December 2026
 
-**Lean now derives the matched multiscale interaction and the comparison of blocked laws from physical data. The spatial refinement claim (P) remains conditional on the deterministic Wilson-flow comparison.** See [the manuscript](manuscript/KS_spatial_refinement_revised.tex) and [proof status](docs/Status.md).
+**[PhysicalParameters.spatial_refinement](KSRefinement/PhysicalSpatialRefinement.lean) proves (P) from the physical data.** The last step applies [the deterministic Wilson comparison](KSRefinement/WilsonSpatialEstimate.lean) to the finite stencil verified in [WilsonStencil](KSRefinement/WilsonStencil.lean). See [the detailed argument](docs/WilsonFlow.md#physical-comparison-on-aligned-tori).
 
-## Current result
+## Earlier stages
 
 [`PhysicalParameters.blocked_power`](KSRefinement/PhysicalTrajectory.lean) gives the common-grid total variation bound for every sufficiently large initial time count. For every prescribed minimum group length it chooses a sufficient group. At every sufficiently large level $n$ it supplies two grouped levels $i,j$ satisfying the scale conditions. The two laws blocked to $i$ from $n$ and any $m \ge n$ are within $B e^{-\mathrm{level}(N,n)/32}$ in total variation. The constant can depend on the physical parameters and scale choices.
 

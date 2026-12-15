@@ -1,6 +1,6 @@
 # Lattice Wilson flow
 
-The remaining [deterministic comparison](Slice.md#reduction-to-the-deterministic-wilson-comparison) concerns the solution of the lattice equation at fixed positive times. This guide records the direct lattice estimates. They apply to the choice of positive heat speed in [Energy](../KSRefinement/Energy.lean). Write $a$ for the physical spacing. Measuring lengths in units of $L$ replaces $a$ by $1/N$ for a grid with $N$ sites per side and replaces physical time by time divided by $L^2$.
+The [deterministic comparison](Slice.md#reduction-to-the-deterministic-wilson-comparison) concerns the solution of the lattice equation at fixed positive times. This guide records the direct lattice estimates. They apply to the choice of positive heat speed in [Energy](../KSRefinement/Energy.lean). Write $a$ for the physical spacing. Measuring lengths in units of $L$ replaces $a$ by $1/N$ for a grid with $N$ sites per side and replaces physical time by time divided by $L^2$.
 
 ## Wilson gradient and plaquette equation
 
@@ -254,3 +254,15 @@ Write $K\ge10000$ for the early bound. [WilsonCutTime](../KSRefinement/WilsonCut
 [WilsonCutMesh](../KSRefinement/WilsonCutMesh.lean) and [WilsonCutWindow](../KSRefinement/WilsonCutWindow.lean) assemble every late-window hypothesis for the blocked fine path from the early solution. They require $\delta K^{12001}\le1$, where $\delta=b^{1/10}$ and $b$ is the coarse mesh. [WilsonCutGap](../KSRefinement/WilsonCutGap.lean) gives the starting bound $E=K^{80}\delta^{17/100}$, including the exact blocking correction.
 
 [WilsonPhysicalComparison](../KSRefinement/WilsonPhysicalComparison.lean) proves `compare_physical` for any two aligned lattices, prepared data and actual Wilson evolutions. Given $\tau<T\le K$, put $G=\exp(8((T-\tau)(K^{6000})^{12}+1))$. If $GE\le1$, the coarse trajectory admits gauges giving per-link error at most $b K^{6000}GE$ against the exact blocks of the fine trajectory on $[\tau,T]$. A single fixed gauge suffices for the fine reference. All assumptions concerning spatial regularity, stability and consistency have been discharged in this result.
+
+## Completing the deterministic estimate
+
+[WilsonPhysicalLoops](../KSRefinement/WilsonPhysicalLoops.lean) takes the physical flow time of each rectangle divided by $L^2$ and uses exact blocking of its four sides. The link factor $(N2^j)^{-1}$ cancels the $2^j$ from the side lengths. The resulting estimate for the product uses twice the sum of initial perimeters divided by $N$.
+
+[WilsonObservation](../KSRefinement/WilsonObservation.lean) chooses $C\ge1$ large enough for all fixed observation times and the perimeter factor. With $D$ the bound on the prepared data, set $K=C(1+D)$ and take the final rescaled time to be $K$. If $GE>1$, the normalized trace bound by one gives a difference at most two. In either case [WilsonInsertionBound](../KSRefinement/WilsonInsertionBound.lean) bounds the difference by
+$$
+ K^{6001}GE\ \le\ \exp(K^{1000000})\,\delta^{17/100}.
+$$
+[WilsonSpatialEstimate](../KSRefinement/WilsonSpatialEstimate.lean) proves `spatial_estimate`. The constants in the deterministic comparison can be taken to be $C^{1000000}$ and $C^{-12001}$. The nonnegative mismatch and the discretization terms in the budget can be discarded for this bound.
+
+[PhysicalSpatialRefinement](../KSRefinement/PhysicalSpatialRefinement.lean) applies the proved comparison to the constructed Wilson stencil. The theorem `KS.PhysicalParameters.spatial_refinement` takes the physical parameters, rectangle list and arbitrary countable physical Hilbert bases. It proves the two rates and absolute summability in `RefinementBound` with no estimate hypotheses.

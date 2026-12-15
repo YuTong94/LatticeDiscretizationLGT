@@ -809,6 +809,7 @@ import KSRefinement.PhysicalProlongation
 import KSRefinement.PhysicalRay
 import KSRefinement.PhysicalReplay
 import KSRefinement.PhysicalSector
+import KSRefinement.PhysicalSpatialRefinement
 import KSRefinement.PhysicalTrace
 import KSRefinement.PhysicalTracking
 import KSRefinement.PhysicalTrajectory
@@ -1499,6 +1500,7 @@ import KSRefinement.WilsonGaugePath
 import KSRefinement.WilsonGaugeRate
 import KSRefinement.WilsonGeometry
 import KSRefinement.WilsonInitialGap
+import KSRefinement.WilsonInsertionBound
 import KSRefinement.WilsonLinearization
 import KSRefinement.WilsonLinkBounds
 import KSRefinement.WilsonLinkChart
@@ -1511,12 +1513,14 @@ import KSRefinement.WilsonMovingGauge
 import KSRefinement.WilsonNonlinear
 import KSRefinement.WilsonNonlinearDefect
 import KSRefinement.WilsonODE
+import KSRefinement.WilsonObservation
 import KSRefinement.WilsonPatch
 import KSRefinement.WilsonPatchConstant
 import KSRefinement.WilsonPatchShift
 import KSRefinement.WilsonPatchSpin
 import KSRefinement.WilsonPeak
 import KSRefinement.WilsonPhysicalComparison
+import KSRefinement.WilsonPhysicalLoops
 import KSRefinement.WilsonPhysicalTime
 import KSRefinement.WilsonPicardError
 import KSRefinement.WilsonPlaquette
@@ -1538,6 +1542,7 @@ import KSRefinement.WilsonShortTime
 import KSRefinement.WilsonSideVelocity
 import KSRefinement.WilsonSlopeSource
 import KSRefinement.WilsonSmoothing
+import KSRefinement.WilsonSpatialEstimate
 import KSRefinement.WilsonStencil
 import KSRefinement.WilsonStencilComparison
 import KSRefinement.WilsonTelescope

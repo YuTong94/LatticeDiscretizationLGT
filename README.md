@@ -1,15 +1,16 @@
 # Spatial refinement of equal-time thermal Wilson loops
 
-[Manuscript PDF](manuscript/KS_spatial_refinement_revised.pdf) · [TeX source](manuscript/KS_spatial_refinement_revised.tex) · [Proof status](docs/Status.md) · [Progress and next step](PROGRESS.md) · [Lean entry point](KSRefinement/PhysicalExistence.lean) · [Verification](#verification)
+[Manuscript PDF](manuscript/KS_spatial_refinement_revised.pdf) · [TeX source](manuscript/KS_spatial_refinement_revised.tex) · [Proof status](docs/Status.md) · [Progress and next step](PROGRESS.md) · [Lean entry point](KSRefinement/PhysicalSpatialRefinement.lean) · [Verification](#verification)
 
 This repository contains a research draft and a Lean 4 formalization for the $2+1$ dimensional $SU(2)$ Kogut–Susskind Hamiltonian. The problem is to control the change in thermal Wilson loop correlations as the spatial lattice spacing is halved at fixed physical volume, temperature, coupling, rectangular contours and positive flow times.
 
-**Lean proves the common-grid comparison of the physical blocked laws. The Wilson-loop convergence claim (P) remains conditional.** The proof constructs the microscopic Taylor coefficients and their multiscale evolution from the physical data. The remaining input is a deterministic comparison for the Wilson flow on two spatial lattices.
+**Lean proves the spatial refinement bound (P) for the physical thermal trace.** [`KS.PhysicalParameters.spatial_refinement`](KSRefinement/PhysicalSpatialRefinement.lean) takes positive physical data on an integral initial grid, a finite list of rectangles at positive flow times and arbitrary countable physical Hilbert bases. Its hypotheses include no microscopic, multiscale or Wilson comparison estimates.
 
 ## Main results
 
 | Status | Lean declaration | Scope |
 | --- | --- | --- |
+| Verified from physical parameters | [`KS.PhysicalParameters.spatial_refinement`](KSRefinement/PhysicalSpatialRefinement.lean) | Proves convergence, both rates and both absolute summability statements in `RefinementBound`. |
 | Verified from physical parameters | [`KS.PhysicalParameters.model`](KSRefinement/PhysicalExistence.lean#L60) | Constructs the physical spectrum and positive heat kernel at each dyadic spacing. |
 | Verified from physical parameters | [`exact_trace` and `subdivision`](KSRefinement/PhysicalExistence.lean#L73) | The trace denominator is positive. The normalized trace equals a Euclidean expectation. The time-zero law is independent of the positive initial time count. |
 | Verified for periodic backgrounds with small plaquettes | [`KS.Flat.orthogonal_rows`](KSRefinement/OrthogonalBounds.lean) | Gives the Gram gap and exponential bounds for the orthogonal right inverse and projections, uniformly in both periods. |
@@ -25,7 +26,8 @@ This repository contains a research draft and a Lean 4 formalization for the $2+
 | Verified for controlled reconstructions | [`Route.physical_product_uniform`](KSRefinement/HeatPhysicalProduct.lean) and [`Route.match_uniform_power`](KSRefinement/MatchUniform.lean) | [Uniform heat estimates](docs/Slice.md#heat-estimates-for-the-controlled-physical-reconstruction) for a fixed pair of spatial readouts and [the two-grid comparison (T2)](docs/Slice.md#the-full-common-time-estimate-t2). |
 | Verified for every finite stencil of the prescribed form | [`Route.pair_data_uniform`](KSRefinement/StencilPair.lean) | Controls (H1) on both lattices and the mismatch (T2) on a single event, uniformly over controlled reconstructions. |
 | Verified for the lattice Wilson flow | [`WilsonHeat.physical_regularity`](KSRefinement/WilsonRegularity.lean) | [Curvature smoothing and propagation of short-link bounds](docs/WilsonFlow.md) with constants independent of the mesh under the stated initial bounds. |
-| Conditional on [deterministic Wilson comparison](docs/Slice.md#reduction-to-the-deterministic-wilson-comparison) | [`PhysicalParameters.refinement_of_spatial`](KSRefinement/SpatialRefinementCriterion.lean) | Proves (P) given a uniformly bounded choice of stencils and the nonlinear estimate on the resulting spatial data. |
+| Verified for the Wilson stencil | [`SpatialFlow.Local.spatial_estimate`](KSRefinement/WilsonSpatialEstimate.lean) | Completes the [deterministic comparison](docs/WilsonFlow.md#completing-the-deterministic-estimate) on aligned grids. |
+| General reduction using [deterministic Wilson comparison](docs/Slice.md#reduction-to-the-deterministic-wilson-comparison) | [`PhysicalParameters.refinement_of_spatial`](KSRefinement/SpatialRefinementCriterion.lean) | Proves (P) given a uniformly bounded choice of stencils and the nonlinear estimate on the resulting spatial data. |
 | Conditional on the [spatial estimates and Wilson comparison](docs/Slice.md#wilson-comparison-on-explicit-fields) | [`Trajectory.refinement_of_fields`](KSRefinement/FieldComparison.lean) | The remaining estimate concerns explicit fields of independent normals with controlled residuals. |
 | Conditional on a normal event and deterministic tracking | [`Trajectory.refinement_of_normals`](KSRefinement/NormalHistories.lean) | Bounds the clipping and coordinate tails at arbitrary depth. The [slice and flow estimates](docs/Slice.md#passing-to-a-joint-normal-event) are still required. |
 | Conditional on successful histories | [`Trajectory.refinement`](KSRefinement/PhysicalTrajectory.lean) | Proves (P) given the exceptional-set and Wilson-flow estimates on the constructed replay law. |
@@ -50,14 +52,14 @@ This repository contains a research draft and a Lean 4 formalization for the $2+
 | Conditional on a regular color-invariant interaction, sufficient grouping, microscopic data, normalized tensor limits and successful histories | [`periodic_trace`](KSRefinement/PeriodicTrace.lean) | Uses the derived background bounds and the stationary correction to reduce coefficient localization to finite-period tensor identities. |
 | Conditional on `ResponseConstruction` | [`response_trace_refinement`](KSRefinement/PhysicalExistence.lean#L89) | Uses absolute conditional response and the same kind of observable comparison. |
 
-For $a_n=a_0 2^{-n}$ let $R_n$ denote the real part of the thermal trace ratio. The exact trace identity shows the ratio is real. Under the stated trace comparison hypotheses, [`KS.RefinementBound`](KSRefinement/Dyadic.lean#L62-L69) gives a limit $v$, positive constants $C,c$ and an index $n_0$ such that for every $m\ge n\ge n_0$,
+For $a_n=a_0 2^{-n}$ let $R_n$ denote the real part of the thermal trace ratio. The exact trace identity shows the ratio is real. [`KS.RefinementBound`](KSRefinement/Dyadic.lean#L62-L69) gives a limit $v$, positive constants $C,c$ and an index $n_0$ such that for every $m\ge n\ge n_0$,
 
 $$
 \max\{ |R_n-R_m|, |R_n-v| \}
 \le C\exp\!\left(-c\,[\log(L/a_n)]^{10^{-11}}\right).
 $$
 
-It also gives absolute summability of the errors relative to $v$ and of the consecutive differences. See [the exact remaining assumptions](docs/Status.md) before using this result.
+It also gives absolute summability of the errors relative to $v$ and of the consecutive differences. See [proof status](docs/Status.md) for the hypotheses of the intermediate results.
 
 ## Verification
 
@@ -78,7 +80,7 @@ The first run downloads dependencies and cached Mathlib artifacts. [`lean-toolch
 
 | Topic | Guide |
 | --- | --- |
-| Model, user-facing theorems and open assumptions | [Proof status by manuscript section](docs/Status.md) |
+| Model, user-facing theorems and hypotheses | [Proof status by manuscript section](docs/Status.md) |
 | Spectrum, heat kernel and operator domains | [Finite lattices](docs/FiniteLattice.md) |
 | Constrained Gaussian field and coefficient estimates | [Gaussian interpolation](docs/Gaussian.md) |
 | Intrinsic shell coefficients and the site sum in (13) | [Loop coefficients](docs/LoopCoefficients.md) |
