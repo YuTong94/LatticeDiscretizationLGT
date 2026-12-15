@@ -89,6 +89,7 @@ import KSRefinement.Coercivity
 import KSRefinement.ColorMatrix
 import KSRefinement.ColorRows
 import KSRefinement.ColorTransport
+import KSRefinement.ColorVolume
 import KSRefinement.CommonEndpoint
 import KSRefinement.CommonRate
 import KSRefinement.CompactIdentity
@@ -224,6 +225,7 @@ import KSRefinement.GridEnergy
 import KSRefinement.GroupCoordinates
 import KSRefinement.GroupEquations
 import KSRefinement.GroupedRemainder
+import KSRefinement.HaarLinkChart
 import KSRefinement.HaarSplit
 import KSRefinement.HalfLaw
 import KSRefinement.Hamiltonian
@@ -289,10 +291,13 @@ import KSRefinement.LikelihoodMoment
 import KSRefinement.Limit
 import KSRefinement.LineTaylor
 import KSRefinement.LinearBlock
+import KSRefinement.LinkArrayChart
 import KSRefinement.LinkCasimir
 import KSRefinement.LinkChart
 import KSRefinement.LinkDerivative
+import KSRefinement.LinkJacobian
 import KSRefinement.LinkMaximum
+import KSRefinement.LinkOverlap
 import KSRefinement.LinkProbability
 import KSRefinement.LinkReflection
 import KSRefinement.LinkTransport
@@ -302,6 +307,7 @@ import KSRefinement.LocalChange
 import KSRefinement.LocalCharge
 import KSRefinement.LocalGaussian
 import KSRefinement.LocalGaussianError
+import KSRefinement.LocalHaarVolume
 import KSRefinement.LocalRule
 import KSRefinement.Locality
 import KSRefinement.Localization

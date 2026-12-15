@@ -722,6 +722,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Flat.HardChart.coarea
 #check KS.Flat.HardChart.zero_slice
 #print axioms KS.Flat.HardChart.zero_slice
+#check KS.Cube.linkJac_move
+#print axioms KS.Cube.linkJac_move
+#check KS.Cube.LinkBox.invariant
+#print axioms KS.Cube.LinkBox.invariant
+#check KS.Cube.LinkBox.translated
+#print axioms KS.Cube.LinkBox.translated
+#check KS.Cube.LinkBox.log_smooth
+#print axioms KS.Cube.LinkBox.log_smooth
+#check KS.Cube.colors_volume
+#print axioms KS.Cube.colors_volume
+#check KS.Cube.LinkBox.array_integral
+#print axioms KS.Cube.LinkBox.array_integral
+#check KS.Cube.LinkBox.array_log
+#print axioms KS.Cube.LinkBox.array_log
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1183,6 +1197,13 @@ run_cmd do
       `KS.Decay.LevelChart.coarea,
       `KS.Flat.HardChart.coarea,
       `KS.Flat.HardChart.zero_slice,
+      `KS.Cube.linkJac_move,
+      `KS.Cube.LinkBox.invariant,
+      `KS.Cube.LinkBox.translated,
+      `KS.Cube.LinkBox.log_smooth,
+      `KS.Cube.colors_volume,
+      `KS.Cube.LinkBox.array_integral,
+      `KS.Cube.LinkBox.array_log,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

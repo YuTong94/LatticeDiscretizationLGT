@@ -184,6 +184,16 @@ $$
 
 Here $Y_a$ is defined by $DLy\in W$ and $Ky+Ra\in\zeta(S)$, and $z_a(y)=\zeta^{-1}(Ky+Ra)$. The [slice identities](../KSRefinement/LevelCoarea.lean) give $C_B(z_a(y))=a$ and $Kz_a(y)=Ky$. For $a=0$ this is exactly the solution of (5) on the retained set. The integral identity averages over $a$. Getting a density at the particular value $a=0$ when the reference field varies with the output requires additional arguments.
 
+### The Haar factor
+
+[The single-link determinant](../KSRefinement/LinkJacobian.lean) is
+$$
+J(x)=\det D_{v=x}\big[\operatorname{angle}(\operatorname{rotate}(v)\operatorname{rotate}(x)^{-1})\big].
+$$
+It is smooth and $J(0)=1$. On a small box $1/2<J<2$. The chain rule makes $J(x)\,dx$ [invariant on overlaps](../KSRefinement/LinkOverlap.lean). [Averaging over translations](../KSRefinement/LocalHaarVolume.lean) gives the exact positive normalization $j=cJ$ for the project's probability Haar measure. [The same $j$](../KSRefinement/HaarLinkChart.lean) works for every reference link.
+
+[The array theorem](../KSRefinement/LinkArrayChart.lean) uses the [adapted finite product-density lemma](ExternalSources.md) and the [Lebesgue coordinate permutation](../KSRefinement/ColorVolume.lean). For any finite number of links, the product of the translated Haar measures on the patch pulls back to $\prod_e j(x_e)\,dx$. The negative logarithm of this product is smooth there. These results leave the evaluation of the moving-output density to be justified.
+
 ## How the proof avoids circularity
 
 **The flat gap comes from a reconstruction identity.** In [`FlatGap.lean`](../KSRefinement/FlatGap.lean), $L$ is the linearized constraint and $C$ is curl. A right inverse of $L$ gives the orthogonal splitting. The identity $FC+JL=I$ gives $v=FCv$ on $\ker L$. Summing the row and column bounds on $F$ gives $\lVert v\rVert_2^2\le AB\lVert Cv\rVert_2^2$. The auxiliary Gaussian has gap one in the complementary directions. The constructor `FlatGeometry.ofPaths` accepts weighted path fillings and support counts.
