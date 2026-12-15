@@ -1618,6 +1618,25 @@ example {N : ℕ} [NeZero N] (p : KS.PhysicalParameters N) (γ : List KS.Wilson.
 #check KS.SpatialHeat.Decays.iterated
 #check KS.Tile.Route.shellDerivative_covariance
 #check KS.Tile.Route.uniform_T4_mixed
+#check KS.Shell.Chaos.form_expectation
+#check KS.Shell.Chaos.form_covariance
+#check KS.Shell.Chaos.form_covariance_twice
+#check KS.Reconstruction.Spatial.Localized.prolong
+#check KS.Reconstruction.Spatial.PairProfile.response
+#check KS.Reconstruction.Spatial.response_both
+#check KS.Tile.Route.quadratic_covariance_twice
+#check KS.Tile.Route.bothOrders_row
+#check KS.Tile.Route.Kernels.input_profile
+#check KS.Tile.Route.Kernels.pair_inputs
+#check KS.Tile.Route.Kernels.paired_localized
+#check KS.Tile.Route.shellPair_centered
+#check KS.Tile.Route.Kernels.pair_decay
+#check KS.Tile.Route.uniform_pair_decay
+#check KS.Tile.Route.covariance_sum
+#check KS.Tile.Route.covariance_apply
+#check KS.Tile.Route.pairHeat_centered
+#check KS.Tile.Route.Kernels.pairHeat_decay
+#check KS.Tile.Route.uniform_pair_rms
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3269,6 +3288,25 @@ run_cmd do
       `KS.SpatialHeat.Decays.iterated,
       `KS.Tile.Route.shellDerivative_covariance,
       `KS.Tile.Route.uniform_T4_mixed,
+      `KS.Shell.Chaos.form_expectation,
+      `KS.Shell.Chaos.form_covariance,
+      `KS.Shell.Chaos.form_covariance_twice,
+      `KS.Reconstruction.Spatial.Localized.prolong,
+      `KS.Reconstruction.Spatial.PairProfile.response,
+      `KS.Reconstruction.Spatial.response_both,
+      `KS.Tile.Route.quadratic_covariance_twice,
+      `KS.Tile.Route.bothOrders_row,
+      `KS.Tile.Route.Kernels.input_profile,
+      `KS.Tile.Route.Kernels.pair_inputs,
+      `KS.Tile.Route.Kernels.paired_localized,
+      `KS.Tile.Route.shellPair_centered,
+      `KS.Tile.Route.Kernels.pair_decay,
+      `KS.Tile.Route.uniform_pair_decay,
+      `KS.Tile.Route.covariance_sum,
+      `KS.Tile.Route.covariance_apply,
+      `KS.Tile.Route.pairHeat_centered,
+      `KS.Tile.Route.Kernels.pairHeat_decay,
+      `KS.Tile.Route.uniform_pair_rms,
       `KS.Model.trace_refinement,
       `KS.Model.response_trace_refinement,
       `KS.Model.trace_ratio,

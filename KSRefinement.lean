@@ -865,6 +865,7 @@ import KSRefinement.QuadraticConstraint
 import KSRefinement.QuadraticInteraction
 import KSRefinement.QuadraticMoments
 import KSRefinement.QuadraticStein
+import KSRefinement.QuadraticWick
 import KSRefinement.QuaternionChart
 import KSRefinement.QuaternionJet
 import KSRefinement.QuaternionLog
@@ -1013,6 +1014,7 @@ import KSRefinement.RouteCentering
 import KSRefinement.RouteClipping
 import KSRefinement.RouteConnection
 import KSRefinement.RouteCovariance
+import KSRefinement.RouteCovarianceSum
 import KSRefinement.RouteDiagonal
 import KSRefinement.RouteDuhamel
 import KSRefinement.RouteError
@@ -1023,6 +1025,7 @@ import KSRefinement.RouteGeometric
 import KSRefinement.RouteGeometricTail
 import KSRefinement.RouteImpulse
 import KSRefinement.RouteInputFamily
+import KSRefinement.RouteInputProfile
 import KSRefinement.RouteInputs
 import KSRefinement.RouteJoint
 import KSRefinement.RouteKernels
@@ -1031,6 +1034,11 @@ import KSRefinement.RouteLocalization
 import KSRefinement.RouteMixedT4
 import KSRefinement.RouteNormalLaw
 import KSRefinement.RouteOverflow
+import KSRefinement.RoutePairCovariance
+import KSRefinement.RoutePairHeat
+import KSRefinement.RoutePairLocalization
+import KSRefinement.RoutePairProfile
+import KSRefinement.RoutePairRMS
 import KSRefinement.RouteParent
 import KSRefinement.RoutePowers
 import KSRefinement.RouteQuadratic
@@ -1045,6 +1053,7 @@ import KSRefinement.RouteSpin
 import KSRefinement.RouteSplit
 import KSRefinement.RouteT4
 import KSRefinement.RouteTracking
+import KSRefinement.RouteWickPair
 import KSRefinement.RouteWindow
 import KSRefinement.RowControl
 import KSRefinement.RowVelocity
@@ -1209,8 +1218,10 @@ import KSRefinement.SpatialFlowData
 import KSRefinement.SpatialFlowGain
 import KSRefinement.SpatialFlowWeights
 import KSRefinement.SpatialForcingBounds
+import KSRefinement.SpatialInputProfile
 import KSRefinement.SpatialJet
 import KSRefinement.SpatialKernel
+import KSRefinement.SpatialLargerScale
 import KSRefinement.SpatialLinear
 import KSRefinement.SpatialLocalized
 import KSRefinement.SpatialMatrix
@@ -1218,6 +1229,7 @@ import KSRefinement.SpatialMixed
 import KSRefinement.SpatialMode
 import KSRefinement.SpatialNoise
 import KSRefinement.SpatialOverlap
+import KSRefinement.SpatialPairResponse
 import KSRefinement.SpatialParent
 import KSRefinement.SpatialPicard
 import KSRefinement.SpatialPrepared

@@ -16,7 +16,7 @@ The upstream [challenge](https://github.com/yang-mills-group/OpenAI-YM-20261028/
 
 ### Use in the physical proof
 
-The transitive dependencies of [`KS.PhysicalParameters.theorem_P`](../KSRefinement/PhysicalTraceBounds.lean) include `KS.ProductLaw.piDensity`, `KS.Shell.law_density`, `KS.Shell.weighted_stein` and the product derivative lemmas in [YMWick](../KSRefinement/YMWick.lean). In particular the argument uses `KS.Shell.Wick.deriv_mean` in the proof of [`tilted_recursion`](../KSRefinement/TiltedWick.lean). The separate proof of [(T4)](Slice.md#the-full-shell-covariance-estimate-t4) uses the unperturbed `Wick.recursion` in [RouteCovariance](../KSRefinement/RouteCovariance.lean) to compute the mean and covariance of linear observations of one unrestricted Gaussian history. The adapted proofs are compiled as local source files.
+The transitive dependencies of [`KS.PhysicalParameters.theorem_P`](../KSRefinement/PhysicalTraceBounds.lean) include `KS.ProductLaw.piDensity`, `KS.Shell.law_density`, `KS.Shell.weighted_stein` and the product derivative lemmas in [YMWick](../KSRefinement/YMWick.lean). In particular the argument uses `KS.Shell.Wick.deriv_mean` in the proof of [`tilted_recursion`](../KSRefinement/TiltedWick.lean). The separate proof of [(T4)](Slice.md#the-full-shell-covariance-estimate-t4) uses the unperturbed `Wick.recursion` in [RouteCovariance](../KSRefinement/RouteCovariance.lean) to compute the mean and covariance of linear observations of one unrestricted Gaussian history. The [quadratic covariance calculation](../KSRefinement/QuadraticWick.lean) uses `ibp_free` and `Wick.recursion` for the two surviving pairings. The adapted proofs are compiled as local source files.
 
 ## Provenance and reproduction
 

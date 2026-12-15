@@ -337,6 +337,26 @@ The constant is uniform in the mesh, word, sites and time. Time derivatives are 
 
 [HeatIterated](../KSRefinement/HeatIterated.lean) identifies each time derivative with an application of the discrete Laplacian, both for operators and for their entries. Each application costs two spatial differences in [HeatMixedBounds](../KSRefinement/HeatMixedBounds.lean). [`Route.uniform_T4_mixed`](../KSRefinement/RouteMixedT4.lean) applies the result to each factor in (T4), replacing $U^{-2j}$ by $U^{-2(j+2b)}$ for all $j,b\ge0$. It differentiates at fixed normal variables before taking the covariance.
 
+### Covariance of the quadratic reconstruction
+
+[RoutePairCovariance](../KSRefinement/RoutePairCovariance.lean) proves `Route.uniform_pair_decay` for the quadratic shell contribution immediately following (T4). Fix the generation scale $r$, the two input scales $p\ge q\ge r$ and the output mesh $t\le r$. Let $J_{r,p,q}$ denote this ordered contribution including its prolongation to $t$. For any pair of on-site component readouts,
+$$
+ \left|\operatorname{Cov}\big(J_{r,p,q}^e(x),J_{r,p,q}^f(y)\big)\right|
+ \le C\,\frac{r^2}{pq}\exp\!\left(-c\,d(x,y)/p\right).
+$$
+The theorem needs only $p\ge r$. An input finer than $r$ contributes zero. A single pair of constants works for all periods, histories of scales and spatial sites at fixed regular interaction and positive coupling.
+
+* [QuadraticWick](../KSRefinement/QuadraticWick.lean) uses the [adapted Gaussian integration by parts and Wick recursion](ExternalSources.md) for two quadratic forms on the same normal vector. For coefficient matrices $A,B$, twice the covariance is the sum of $(A_{ij}+A_{ji})(B_{ij}+B_{ji})$ over ordered pairs. The internal pairing cancels with the product of expectations. [RouteWickPair](../KSRefinement/RouteWickPair.lean) applies this on the unrestricted history.
+* [RouteInputProfile](../KSRefinement/RouteInputProfile.lean) locates the decay center of a fresh coordinate or a Gaussian background coordinate. [RoutePairProfile](../KSRefinement/RoutePairProfile.lean) uses it in both orders of the bilinear response. For distinct shells the projections kill at least one of the orders. For identical shells either argument can carry the spatial weight by [SpatialInputProfile](../KSRefinement/SpatialInputProfile.lean) and [SpatialPairResponse](../KSRefinement/SpatialPairResponse.lean).
+* [SpatialLargerScale](../KSRefinement/SpatialLargerScale.lean) controls prolongation when the decay length exceeds the input mesh. [RoutePairLocalization](../KSRefinement/RoutePairLocalization.lean) bounds the symmetrized column and absolute row by constants times $r/\sqrt{pq}$. The same separation argument as for the linear shell then gives the covariance estimate.
+
+[RouteCovarianceSum](../KSRefinement/RouteCovarianceSum.lean) verifies integrability before exchanging finite sums and Gaussian integrals. [RoutePairHeat](../KSRefinement/RoutePairHeat.lean) proves exponential covariance decay after heat smoothing. With the color invariance of the interaction, the mean vanishes and [`Route.uniform_pair_rms`](../KSRefinement/RoutePairRMS.lean) gives
+$$
+ \left(\mathbb E\left|\partial_u^b H_l(u)J_{r,p,q}^e(x)\right|^2\right)^{1/2}
+ \le C_{j,b} U^{-j-2b}\frac{r}{\sqrt{pq}}\min(1,p/U).
+$$
+This uses the physical response with its factor of one half and includes the case of coincident input scales.
+
 ## Controlling all sites and times
 
 [MaximalPlane](../KSRefinement/MaximalPlane.lean) and [MaximalTime](../KSRefinement/MaximalTime.lean) provide a direct alternative to the nets in §8. Write $k=2m>0$. If the $k$-th absolute moments at every site of $f,U D_0f,U D_1f,U^2D_0D_1f$ are at most $B$ for $0<U\le2$, the moment of the spatial maximum is at most
