@@ -297,6 +297,8 @@ import KSRefinement.EvenCut
 import KSRefinement.ExactBoard
 import KSRefinement.ExceptionalCell
 import KSRefinement.ExponentialLinks
+import KSRefinement.ExtractedColor
+import KSRefinement.ExtractedJets
 import KSRefinement.FiberBounds
 import KSRefinement.FiberCoercivity
 import KSRefinement.FiberContent
@@ -611,6 +613,7 @@ import KSRefinement.PeriodicMinimum
 import KSRefinement.PeriodicResponse
 import KSRefinement.PeriodicSlabLaw
 import KSRefinement.PeriodicStationary
+import KSRefinement.PeriodicSupport
 import KSRefinement.PeriodicTrace
 import KSRefinement.PeriodicTwist
 import KSRefinement.PeriodicVariations
@@ -640,6 +643,8 @@ import KSRefinement.PositiveRoot
 import KSRefinement.PositiveWeight
 import KSRefinement.PreliminaryMargin
 import KSRefinement.PreliminaryRadius
+import KSRefinement.ProbeArray
+import KSRefinement.ProbeEvaluation
 import KSRefinement.ProductQuantile
 import KSRefinement.ProjectedMass
 import KSRefinement.Projection

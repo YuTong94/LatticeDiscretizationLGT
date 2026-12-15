@@ -219,6 +219,16 @@ For a regular interaction and a fixed grouping, [periodic_derivatives](../KSRefi
 
 [stationary_iff](../KSRefinement/PeriodicDerivatives.lean) reduces the remaining identification precisely to **PeriodicIdentities**. For the short group this tests the first incoming ratio. For the full group it tests every incoming ratio. [periodic_trace](../KSRefinement/PeriodicTrace.lean) takes these tensor limits as the coefficient hypothesis, retaining the microscopic input, the regular color-invariant interaction, sufficient grouping and successful histories.
 
+### Existence of the one-step Taylor arrays
+
+For a regular incoming interaction, fixed grouping and adequate chart, [stationary_output](../KSRefinement/ExtractedColor.lean) constructs arrays for all retained degrees and all incoming ratios. The arrays are symmetric, vanish on every tuple meeting the axial tree and inherit constant color invariance. Their values on all finitely supported independent logarithm fields equal the limiting radial Taylor coefficients. The normalized finite-period tests converge to these values.
+
+The proof uses [finite support](../KSRefinement/PeriodicSupport.lean) of the cubic derivatives. If the farthest coordinate in a tuple has radius $R>0$, the cube of side $R$ does not read that coordinate. The entire derivative on this tuple is therefore bounded by the error in passage to the limit, at most $C e^{-\alpha R}$ with $\alpha>0$ uniform in the ratio. A separate bound handles the origin.
+
+[ProbeDecay.mass](../KSRefinement/ProbeArray.lean) gives an explicit norm bound at every weight $0<\nu<\alpha$. At order $p$ use $\delta=(\alpha-\nu)/(p+1)$ and sum one factor $e^{-\delta r}$ per argument. This costs at most $C(3\,\mathrm{volume}(\delta))^p$. [Finite expansion](../KSRefinement/ProbeEvaluation.lean) in the projected coordinate basis and [symmetrization](../KSRefinement/ExtractedJets.lean) recover the diagonal. For color invariance, the cutoffs commute with conjugation and the density tail tends to zero.
+
+The output weight can be smaller than the input weight. This result alone does not supply a weight valid after arbitrarily many steps or identify the arrays with a prescribed trajectory.
+
 ## Open work
 
 Construct the regular physical interaction and prove the normalized tensor identities. In particular, deriving the triangular recurrence in (15) still requires controlling how the stationary points vary with the lower entries and the background. Equality of the total energies before Taylor truncation does not give equality of individual rooted derivatives for different assignments.

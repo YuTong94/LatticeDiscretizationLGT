@@ -1714,6 +1714,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.matches_of_periodic
 #check KS.PhysicalParameters.periodic_trace
 #print axioms KS.PhysicalParameters.periodic_trace
+#check KS.Tile.ShellChart.CoverControl.leg_decay
+#print axioms KS.Tile.ShellChart.CoverControl.leg_decay
+#check KS.Axial.ProbeDecay.mass
+#print axioms KS.Axial.ProbeDecay.mass
+#check KS.Axial.ProbeDecay.evaluate
+#print axioms KS.Axial.ProbeDecay.evaluate
+#check KS.Tile.ShellChart.Assignment.TaylorDecay.represents
+#print axioms KS.Tile.ShellChart.Assignment.TaylorDecay.represents
+#check KS.Tile.ShellChart.CoverControl.represents_color
+#print axioms KS.Tile.ShellChart.CoverControl.represents_color
+#check KS.Tile.ShellChart.stationary_output
+#print axioms KS.Tile.ShellChart.stationary_output
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2671,6 +2683,12 @@ run_cmd do
       `KS.Tile.ShellChart.stationary_iff,
       `KS.Tile.ShellChart.matches_of_periodic,
       `KS.PhysicalParameters.periodic_trace,
+      `KS.Tile.ShellChart.CoverControl.leg_decay,
+      `KS.Axial.ProbeDecay.mass,
+      `KS.Axial.ProbeDecay.evaluate,
+      `KS.Tile.ShellChart.Assignment.TaylorDecay.represents,
+      `KS.Tile.ShellChart.CoverControl.represents_color,
+      `KS.Tile.ShellChart.stationary_output,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
