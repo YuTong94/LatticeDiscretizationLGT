@@ -2196,6 +2196,22 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Microscopic.Path.Zone.shorter
 #check KS.Microscopic.Path.margin
 #print axioms KS.Microscopic.Path.margin
+#check KS.Microscopic.Path.NearData.adjust
+#print axioms KS.Microscopic.Path.NearData.adjust
+#check KS.Microscopic.Path.Local.approximate
+#print axioms KS.Microscopic.Path.Local.approximate
+#check KS.Microscopic.Path.Local.direction
+#print axioms KS.Microscopic.Path.Local.direction
+#check KS.Microscopic.Path.Local.left
+#print axioms KS.Microscopic.Path.Local.left
+#check KS.Microscopic.Path.seed_local
+#print axioms KS.Microscopic.Path.seed_local
+#check KS.Microscopic.Path.Local.first
+#print axioms KS.Microscopic.Path.Local.first
+#check KS.Microscopic.Path.Local.next
+#print axioms KS.Microscopic.Path.Local.next
+#check KS.Microscopic.Path.first_local
+#print axioms KS.Microscopic.Path.first_local
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3394,6 +3410,14 @@ run_cmd do
       `KS.Microscopic.Path.Match.pull_near,
       `KS.Microscopic.Path.Zone.shorter,
       `KS.Microscopic.Path.margin,
+      `KS.Microscopic.Path.NearData.adjust,
+      `KS.Microscopic.Path.Local.approximate,
+      `KS.Microscopic.Path.Local.direction,
+      `KS.Microscopic.Path.Local.left,
+      `KS.Microscopic.Path.seed_local,
+      `KS.Microscopic.Path.Local.first,
+      `KS.Microscopic.Path.Local.next,
+      `KS.Microscopic.Path.first_local,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

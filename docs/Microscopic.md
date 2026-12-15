@@ -199,3 +199,11 @@ For each of $p,w_0,\ldots,w_4$ considered as a function of both endpoints and du
 [TrackPropagation](../KSRefinement/TrackPropagation.lean) takes $n=\lfloor R/4\rfloor$. By the contraction estimate the exact velocities differ by at most $\exp(-(\log 2)R/4)$ on the neighborhood of radius $R/2$. The same bound holds for positions, shortened data and the directions used in the transport integrals.
 
 [TrackZone](../KSRefinement/TrackZone.lean) defines nested regions by a bound on velocity. They are preserved by restriction. Between two strictly nested regions there is a positive radius for ambient variations independent of the period. This gives room for subsequent derivative estimates.
+
+## Differentiating the spatial comparison
+
+[TrackAlign](../KSRefinement/TrackAlign.lean) aligns neighborhoods on different tori by shortest integer representatives. The same-period case includes arbitrarily large neighborhoods. For distinct periods the comparison radius must be less than half of each period. [TrackLocal](../KSRefinement/TrackLocal.lean) shows that uniform bounds on derivatives and exponential decay for exactly matching data imply a comparison for approximately matching data.
+
+[TrackPerturb](../KSRefinement/TrackPerturb.lean) and [TrackDirectionDecay](../KSRefinement/TrackDirectionDecay.lean) apply scalar interpolation to pairs of affine variations in two possibly different dimensions. Both base data and directions can have small errors. [TrackLocalLeft](../KSRefinement/TrackLocalLeft.lean) specializes this to the left derivative at the marked site and to the divergence source.
+
+[TrackLocalIntegral](../KSRefinement/TrackLocalIntegral.lean) proves that both transport integrals preserve exponential locality, possibly at a smaller positive rate. In particular the contribution at each link to $w_0$ now has uniform bounds in every fixed derivative order and an exponential comparison across spatial periods. Controlling the derivatives of the summed coefficients also needs estimates for the responses to distant links.
