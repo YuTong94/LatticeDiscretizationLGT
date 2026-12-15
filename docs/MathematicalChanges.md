@@ -65,6 +65,22 @@ The revision gives the magnetic multiplier of the exact slab and its electric co
 
 For (G6), averaging the fine solution removes the constraint error. Restriction is recovered by a first-order bound at the end. The physical-space test uses the multilinear interpolation whose adjoint gives the tent factors in the checked alias sum. The proof of the local comparison counts low aliases before estimating the high-frequency tail, yielding the same quarter power. The [operator version of (G4)](../KSRefinement/GaussianFieldComposition.lean) justifies the interchange of the two covering-lattice sums on all bounded fields, including periodic ones. Neither the half-open cell assignment nor its normalization changes.
 
+### 14. Fixed-ratio geometry and coarea, §§4.1–4.3
+
+[The conditional comparison](../paper/sections/04-renormalization.tex) uses $\mathcal N(r)=(L/r)^2\beta/(cr)$ for the number of spacetime vertices, reserving $N_a$ for one spatial side. The regularity threshold remains a plaquette bound of order $(Gr)^{49/100}$. The chord corresponding to a Casimir distance $d$ is $2\sin(d/4)$. A density on the entire rough output image explains the equivalence of strict and closed cutoffs up to null sets.
+
+The dyadic differential has a compact right inverse built from two values on each fine line, followed by a gradient correction. The determinant of the moving-level chart is now computed using fixed tangent coordinates pointwise. Derivatives of the chosen frames enter a triangular block and leave the determinant unchanged. The [formal coarea calculation](Uniformity.md#coarea-in-logarithmic-coordinates) proceeds through an integrated identity, then a continuity argument at the actual output. The paper retains the second-order remainder of (7). Lean proves the slope limit and the same interior margin needed for the actual integral.
+
+### 15. Radial integration and the action recursion, §§4.4–4.7
+
+The [checked recursion](LoopCoefficients.md#connected-contractions) applies (11) to a derivative integrated along a ray. Each operation gains at least one power of the coupling. This gives the same fifth-order remainder, with a bound per site from a single fixed paired coordinate. The explicit correction in (12) stays in the paper as a check on the sign of the forward Jacobian and the first variance term. The stationarity argument in (14) concerns the total energy. No individual site is assumed stationary.
+
+The paper retains all fixed comparison exponents below one quarter in (18). The formal construction uses one eighth. It allows a change of spatial decay weight across the finite list of degrees, with a common positive final weight over all depths. This distinction does not change either estimate in (P).
+
+### 16. Backward sampling, §4.8
+
+The trial history starts with the actual conditioned terminal law. The ratio comparison applies only to the conditional kernels below this terminal field. Thus the error in a nonnegative expectation is multiplicative. The [verified sampling procedure](Slice.md#quantile-coupling-on-a-shrinking-box) uses coordinatewise clipping for this step. The radial version in the paper has the same local slope control. Both retain the fixed smooth cutoff for computation of the density coefficients.
+
 ## Scope of the machine checks
 
 The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. Section 11 remains an optional alternative. No statement from that approach is used to establish (P).
