@@ -2052,6 +2052,26 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Microscopic.WKB.start_of_width
 #check KS.Microscopic.WKB.start
 #print axioms KS.Microscopic.WKB.start
+#check KS.Microscopic.Path.Slope.recover
+#print axioms KS.Microscopic.Path.Slope.recover
+#check KS.Microscopic.Path.Pair.force_bound
+#print axioms KS.Microscopic.Path.Pair.force_bound
+#check KS.Microscopic.Path.step_sub
+#print axioms KS.Microscopic.Path.step_sub
+#check KS.Microscopic.Path.Window.exists
+#print axioms KS.Microscopic.Path.Window.exists
+#check KS.Microscopic.Path.Solves.unique
+#print axioms KS.Microscopic.Path.Solves.unique
+#check KS.Microscopic.Path.Solves.iterate
+#print axioms KS.Microscopic.Path.Solves.iterate
+#check KS.Microscopic.Path.window
+#print axioms KS.Microscopic.Path.window
+#check KS.Microscopic.Path.project
+#print axioms KS.Microscopic.Path.project
+#check KS.Microscopic.Path.Solves.unit
+#print axioms KS.Microscopic.Path.Solves.unit
+#check KS.Microscopic.Path.Solves.endpoints
+#print axioms KS.Microscopic.Path.Solves.endpoints
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3178,6 +3198,16 @@ run_cmd do
       `KS.Microscopic.WKB.Identified.log_error,
       `KS.Microscopic.WKB.start_of_width,
       `KS.Microscopic.WKB.start,
+      `KS.Microscopic.Path.Slope.recover,
+      `KS.Microscopic.Path.Pair.force_bound,
+      `KS.Microscopic.Path.step_sub,
+      `KS.Microscopic.Path.Window.exists,
+      `KS.Microscopic.Path.Solves.unique,
+      `KS.Microscopic.Path.Solves.iterate,
+      `KS.Microscopic.Path.window,
+      `KS.Microscopic.Path.project,
+      `KS.Microscopic.Path.Solves.unit,
+      `KS.Microscopic.Path.Solves.endpoints,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

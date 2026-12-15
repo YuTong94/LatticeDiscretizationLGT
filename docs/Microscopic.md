@@ -96,3 +96,15 @@ when the one-link oscillations of $p$ and $u_j$ are bounded by $D$ and $D\tau^j$
 * `Identified` asks for rooted Taylor segments of the six total energies with a single array of jets. This is where spatial locality and identification of the leading quadratic form enter the argument.
 
 The theorem does not require an estimate on the error in a derivative of the exact heat kernel. It is conditional on these two hypotheses. Compatibility of the resulting jets with the trajectory and the history estimate for the observable must also be established for the trace theorem.
+
+## Short paths in ambient quaternions
+
+Use the unit interval for the path parameter $v$ and write $s$ for dimensionless time. Let $q$ be the quaternion position, $w$ the velocity and $Z(q)$ the sum of the two complementary three-link products for each link. The equation formalized in [TrackForce](../KSRefinement/TrackForce.lean) is
+$$
+q''=-|w|^2q-s^2\big(|q|^2 Z(q)-\langle Z(q),q\rangle q\big).
+$$
+The speed square and the inner product here are taken separately on each link. The formula is polynomial, including off the group.
+
+[TrackIntegral](../KSRefinement/TrackIntegral.lean) and [TrackMotion](../KSRefinement/TrackMotion.lean) integrate the acceleration and subtract the mean of its primitive. Adding this result to the endpoint chord gives the next velocity. [TrackPair](../KSRefinement/TrackPair.lean) bounds the products and their differences in the supremum norm. [TrackSolve](../KSRefinement/TrackSolve.lean) proves that the map preserves the closed velocity ball of radius $1/32$ and contracts by $1/2$ for $|s|<1/128$, endpoint chord less than $1/128$, and initial norm less than $3/2$. This includes all spatial periods and physical endpoints with relative angular sup norm less than $1/384$. The solution is unique in this ball, with a geometric iteration error.
+
+[TrackRadial](../KSRefinement/TrackRadial.lean) proves the equation for the scalar defect $f=|q|^2-1$ on each link, namely $f''=-2|w|^2 f$. For unit endpoints it has zero boundary values. [TrackUnit](../KSRefinement/TrackUnit.lean) bounds $\|f\|_\infty$ by $4\|w\|_\infty^2\|f\|_\infty$, so the entire curve lies on SU(2). This solves the stated boundary equation. The variational identity with the physical action and the transport estimates require further proofs.
