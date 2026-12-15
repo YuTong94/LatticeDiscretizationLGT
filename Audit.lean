@@ -2100,6 +2100,22 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Microscopic.Path.Within.location
 #check KS.Microscopic.Path.magnetic_deriv
 #print axioms KS.Microscopic.Path.magnetic_deriv
+#check KS.Microscopic.Path.magnetic_base
+#print axioms KS.Microscopic.Path.magnetic_base
+#check KS.Microscopic.Path.Critical.conservation
+#print axioms KS.Microscopic.Path.Critical.conservation
+#check KS.Microscopic.Path.Critical.first_variation
+#print axioms KS.Microscopic.Path.Critical.first_variation
+#check KS.Microscopic.Path.terminal_deriv
+#print axioms KS.Microscopic.Path.terminal_deriv
+#check KS.Microscopic.Path.action_time
+#print axioms KS.Microscopic.Path.action_time
+#check KS.Microscopic.Path.action_endpoint
+#print axioms KS.Microscopic.Path.action_endpoint
+#check KS.Microscopic.Path.Within.hamilton
+#print axioms KS.Microscopic.Path.Within.hamilton
+#check KS.Microscopic.Path.Within.drive_bound
+#print axioms KS.Microscopic.Path.Within.drive_bound
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3250,6 +3266,14 @@ run_cmd do
       `KS.Microscopic.Path.Within.run_jet,
       `KS.Microscopic.Path.Within.location,
       `KS.Microscopic.Path.magnetic_deriv,
+      `KS.Microscopic.Path.magnetic_base,
+      `KS.Microscopic.Path.Critical.conservation,
+      `KS.Microscopic.Path.Critical.first_variation,
+      `KS.Microscopic.Path.terminal_deriv,
+      `KS.Microscopic.Path.action_time,
+      `KS.Microscopic.Path.action_endpoint,
+      `KS.Microscopic.Path.Within.hamilton,
+      `KS.Microscopic.Path.Within.drive_bound,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

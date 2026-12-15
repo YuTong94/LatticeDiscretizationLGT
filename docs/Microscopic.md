@@ -118,3 +118,20 @@ The speed square and the inner product here are taken separately on each link. T
 [HalfInverse](../KSRefinement/HalfInverse.lean) proves a general quantitative implicit theorem for these fixed points. The inverse of the linearized equation has norm at most two. [TrackPolynomial](../KSRefinement/TrackPolynomial.lean) bounds the polynomial update in the Banach space of continuous paths. [TrackSmooth](../KSRefinement/TrackSmooth.lean) gives joint derivative bounds of each finite order for position and velocity, with respect to both ambient endpoints and time. The constants depend only on the order. These estimates are in the maximum norm and do not by themselves imply the spatial decay of all coefficient tensors.
 
 [TrackMagnetic](../KSRefinement/TrackMagnetic.lean) identifies the magnetic polynomial with the physical Wilson energy and proves its derivative is minus the sum of the inner products of the staples with the link variations. Four differentiated entries per square contribute after changing the base vertex in two of the sums.
+
+## Physical Hamilton–Jacobi identity
+
+Let $S$ denote the scaled action of the solution,
+$$
+S=2\int_0^1\sum_e |w_e(v)|^2\,dv+4s^2\int_0^1\operatorname{energy}(q(v))\,dv,
+\qquad E_s=S/s.
+$$
+[TrackEnergy](../KSRefinement/TrackEnergy.lean) uses continuous scalar paths for both terms. [TrackTangent](../KSRefinement/TrackTangent.lean) identifies tangent variations up to both endpoints. [TrackStationary](../KSRefinement/TrackStationary.lean) proves conservation of the difference of the two integrands and integrates the first variation by parts.
+
+[TrackDifferentiate](../KSRefinement/TrackDifferentiate.lean) differentiates the action in a family of paths. [TrackBoundary](../KSRefinement/TrackBoundary.lean) specializes this to a fixed initial endpoint and variable duration and terminal endpoint. At fixed duration the derivative of $S$ is four times the inner product of terminal quaternion velocity with the endpoint variation. At fixed endpoints the derivative of $E_s$ is $4\operatorname{energy}(W)-2\sum_e|w_e(1)|^2/s^2$.
+
+[Within.hamilton](../KSRefinement/TrackHamilton.lean) converts these formulas to the physical left generators. On the short endpoint window and for positive duration it proves
+$$
+\partial_s E_s + \frac12\sum_{e,j}(D_{ej}E_s)^2=4\operatorname{energy}(W).
+$$
+Each component $sD_{ej}E_s$ has absolute value at most one. The action is evaluated on the unique small solution of the verified boundary problem. The identity does not use global minimality or a heat-kernel asymptotic assumption. The higher transport coefficients and their locality remain to be constructed.

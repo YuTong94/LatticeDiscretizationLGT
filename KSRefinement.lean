@@ -1031,9 +1031,13 @@ import KSRefinement.TorusRow
 import KSRefinement.TorusSlices
 import KSRefinement.TorusStencil
 import KSRefinement.TraceLog
+import KSRefinement.TrackBoundary
+import KSRefinement.TrackDifferentiate
+import KSRefinement.TrackEnergy
 import KSRefinement.TrackFlow
 import KSRefinement.TrackForce
 import KSRefinement.TrackFree
+import KSRefinement.TrackHamilton
 import KSRefinement.TrackIntegral
 import KSRefinement.TrackMagnetic
 import KSRefinement.TrackMotion
@@ -1046,6 +1050,8 @@ import KSRefinement.TrackSegment
 import KSRefinement.TrackShort
 import KSRefinement.TrackSmooth
 import KSRefinement.TrackSolve
+import KSRefinement.TrackStationary
+import KSRefinement.TrackTangent
 import KSRefinement.TrackUnit
 import KSRefinement.Transfer
 import KSRefinement.TransitionEnergy
