@@ -2676,6 +2676,22 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.Route.bracket_moment
 #check KS.Tile.Route.Moment.tail
 #print axioms KS.Tile.Route.Moment.tail
+#check KS.Reconstruction.Walk.forward_contract
+#print axioms KS.Reconstruction.Walk.forward_contract
+#check KS.Reconstruction.Walk.forward_gradient
+#print axioms KS.Reconstruction.Walk.forward_gradient
+#check KS.SpatialHeat.heat_add
+#print axioms KS.SpatialHeat.heat_add
+#check KS.SpatialHeat.heat_deriv
+#print axioms KS.SpatialHeat.heat_deriv
+#check KS.SpatialHeat.heat_contract
+#print axioms KS.SpatialHeat.heat_contract
+#check KS.SpatialHeat.word_heat
+#print axioms KS.SpatialHeat.word_heat
+#check KS.SpatialHeat.torus_est
+#print axioms KS.SpatialHeat.torus_est
+#check KS.SpatialHeat.heat_kernel
+#print axioms KS.SpatialHeat.heat_kernel
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -4114,6 +4130,14 @@ run_cmd do
       `KS.Tile.Route.pair_moment,
       `KS.Tile.Route.bracket_moment,
       `KS.Tile.Route.Moment.tail,
+      `KS.Reconstruction.Walk.forward_contract,
+      `KS.Reconstruction.Walk.forward_gradient,
+      `KS.SpatialHeat.heat_add,
+      `KS.SpatialHeat.heat_deriv,
+      `KS.SpatialHeat.heat_contract,
+      `KS.SpatialHeat.word_heat,
+      `KS.SpatialHeat.torus_est,
+      `KS.SpatialHeat.heat_kernel,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
