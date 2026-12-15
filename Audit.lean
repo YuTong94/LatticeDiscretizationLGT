@@ -1646,6 +1646,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.splitting_bounds
 #check KS.Tile.ShellChart.penalty_bound
 #print axioms KS.Tile.ShellChart.penalty_bound
+#check KS.Tile.ShellChart.solve_chart
+#print axioms KS.Tile.ShellChart.solve_chart
+#check KS.Tile.ShellChart.equation_bound
+#print axioms KS.Tile.ShellChart.equation_bound
+#check KS.Tile.ShellChart.solve_bound
+#print axioms KS.Tile.ShellChart.solve_bound
+#check KS.Tile.ShellChart.cube_energy
+#print axioms KS.Tile.ShellChart.cube_energy
+#check KS.Tile.ShellChart.joint_classical
+#print axioms KS.Tile.ShellChart.joint_classical
+#check KS.Tile.ShellChart.center_derivatives
+#print axioms KS.Tile.ShellChart.center_derivatives
+#check KS.Tile.ShellChart.classical_derivatives
+#print axioms KS.Tile.ShellChart.classical_derivatives
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2569,6 +2583,13 @@ run_cmd do
       `KS.Smooth.EntryBound.inverse,
       `KS.Tile.ShellChart.splitting_bounds,
       `KS.Tile.ShellChart.penalty_bound,
+      `KS.Tile.ShellChart.solve_chart,
+      `KS.Tile.ShellChart.equation_bound,
+      `KS.Tile.ShellChart.solve_bound,
+      `KS.Tile.ShellChart.cube_energy,
+      `KS.Tile.ShellChart.joint_classical,
+      `KS.Tile.ShellChart.center_derivatives,
+      `KS.Tile.ShellChart.classical_derivatives,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
