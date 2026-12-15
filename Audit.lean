@@ -1244,6 +1244,16 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.SlabTime.plane_magnetic
 #check KS.SlabTime.assigned_spectral
 #print axioms KS.SlabTime.assigned_spectral
+#check KS.Modes.alias_orthogonal
+#print axioms KS.Modes.alias_orthogonal
+#check KS.Modes.parseval_weight
+#print axioms KS.Modes.parseval_weight
+#check KS.SlabTime.SlabLaw.unique
+#print axioms KS.SlabTime.SlabLaw.unique
+#check KS.SlabTime.normalized
+#print axioms KS.SlabTime.normalized
+#check KS.SlabTime.power_curl
+#print axioms KS.SlabTime.power_curl
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1966,6 +1976,11 @@ run_cmd do
       `KS.SlabTime.signal_magnetic,
       `KS.SlabTime.plane_magnetic,
       `KS.SlabTime.assigned_spectral,
+      `KS.Modes.alias_orthogonal,
+      `KS.Modes.parseval_weight,
+      `KS.SlabTime.SlabLaw.unique,
+      `KS.SlabTime.normalized,
+      `KS.SlabTime.power_curl,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

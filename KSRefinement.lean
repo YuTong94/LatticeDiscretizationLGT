@@ -181,6 +181,7 @@ import KSRefinement.DiagonalProduct
 import KSRefinement.DifferentiatedLimit
 import KSRefinement.DirectionalReach
 import KSRefinement.DiskBounds
+import KSRefinement.DistinctAliases
 import KSRefinement.Dyadic
 import KSRefinement.DyadicCount
 import KSRefinement.DyadicEstimate
@@ -239,8 +240,10 @@ import KSRefinement.FiberSplit
 import KSRefinement.FiberTrace
 import KSRefinement.FieldLift
 import KSRefinement.FiniteHeat
+import KSRefinement.FiniteMomentum
 import KSRefinement.FiniteRayleigh
 import KSRefinement.FiniteStencil
+import KSRefinement.FiniteSynthesis
 import KSRefinement.FlatCovariance
 import KSRefinement.FlatEnergy
 import KSRefinement.FlatFilling
@@ -465,6 +468,7 @@ import KSRefinement.PenaltyLocality
 import KSRefinement.PeriodicAssignment
 import KSRefinement.PeriodicCover
 import KSRefinement.PeriodicDomain
+import KSRefinement.PeriodicSlabLaw
 import KSRefinement.PeriodicStationary
 import KSRefinement.PeriodicTwist
 import KSRefinement.Phase
@@ -633,6 +637,7 @@ import KSRefinement.SlabMaxwell
 import KSRefinement.SlabMinimum
 import KSRefinement.SlabModes
 import KSRefinement.SlabMoment
+import KSRefinement.SlabNormalization
 import KSRefinement.SlabPairing
 import KSRefinement.SlabParametrix
 import KSRefinement.SlabPath
