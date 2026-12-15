@@ -629,6 +629,7 @@ import KSRefinement.Near
 import KSRefinement.NearFlat
 import KSRefinement.NearIdentity
 import KSRefinement.NonlinearMargin
+import KSRefinement.NormalBilinear
 import KSRefinement.NormalCell
 import KSRefinement.NormalEnergy
 import KSRefinement.NormalGaussian
@@ -782,10 +783,13 @@ import KSRefinement.Reconstruction
 import KSRefinement.ReconstructionAngles
 import KSRefinement.ReconstructionBasis
 import KSRefinement.ReconstructionBound
+import KSRefinement.ReconstructionCentering
+import KSRefinement.ReconstructionColor
 import KSRefinement.ReconstructionCubes
 import KSRefinement.ReconstructionCut
 import KSRefinement.ReconstructionDecay
 import KSRefinement.ReconstructionEntries
+import KSRefinement.ReconstructionEquivariance
 import KSRefinement.ReconstructionKernel
 import KSRefinement.ReconstructionLocal
 import KSRefinement.ReconstructionNoise
@@ -794,6 +798,7 @@ import KSRefinement.ReconstructionPull
 import KSRefinement.ReconstructionRectangle
 import KSRefinement.ReconstructionReference
 import KSRefinement.ReconstructionRows
+import KSRefinement.ReconstructionSpin
 import KSRefinement.ReconstructionTaylor
 import KSRefinement.RecoveryBounds
 import KSRefinement.RecoveryRoute
@@ -886,6 +891,7 @@ import KSRefinement.SelectedGauge
 import KSRefinement.SelectedGraph
 import KSRefinement.SelectedLawGauge
 import KSRefinement.SelectedReadout
+import KSRefinement.SeparateGerm
 import KSRefinement.SeriesLimit
 import KSRefinement.SeriesPower
 import KSRefinement.SharpBlock
@@ -1061,6 +1067,7 @@ import KSRefinement.TaylorBall
 import KSRefinement.TaylorDiagonal
 import KSRefinement.TaylorForm
 import KSRefinement.TaylorNatural
+import KSRefinement.TaylorSymmetry
 import KSRefinement.TaylorTail
 import KSRefinement.TemperedInput
 import KSRefinement.TensorCompose

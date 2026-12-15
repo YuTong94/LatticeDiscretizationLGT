@@ -132,3 +132,9 @@ $$
 $$
 
 These results apply to one step. An interpolating gauge with bounds for products of the linear maps, the probabilistic slice estimates, and the nonlinear flow comparison are still required.
+
+## Centering the quadratic term
+
+[ReconstructionColor](../KSRefinement/ReconstructionColor.lean) proves simultaneous color equivariance of both derivatives under color invariance at the chosen ratio. [ReconstructionSpin](../KSRefinement/ReconstructionSpin.lean) uses the local inverse and reinserts the reference link. The fluctuation neighborhood can depend on the background. [SeparateGerm](../KSRefinement/SeparateGerm.lean) proves that equality on each such neighborhood still determines both derivatives jointly. It first establishes equality of the full gradients along the zero section, then uses symmetry for the mixed terms.
+
+[ReconstructionCentering](../KSRefinement/ReconstructionCentering.lean) proves that $H_i(LX,MX)$ has mean zero in each output coordinate whenever $X$ is a finite product of unrestricted standard normal color triples and $L,M$ are linear maps commuting with the coordinate half-turns. The inputs can be correlated. [NormalBilinear](../KSRefinement/NormalBilinear.lean) proves integrability by finite expansion. This step establishes the cancellation for the tree-frame Hessian. The variance bounds and the passage to the flowed observable still require separate estimates.
