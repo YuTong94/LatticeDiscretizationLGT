@@ -9,6 +9,7 @@ import KSRefinement.AliasTail
 import KSRefinement.AliasWeight
 import KSRefinement.AlternatingCopy
 import KSRefinement.AnalyticHeat
+import KSRefinement.AnalyticStart
 import KSRefinement.AnchorBlock
 import KSRefinement.AnchoredDerivative
 import KSRefinement.AnchoredSum
@@ -862,6 +863,9 @@ import KSRefinement.SiteJacobian
 import KSRefinement.SiteRotation
 import KSRefinement.Slab
 import KSRefinement.SlabCancellation
+import KSRefinement.SlabConcentration
+import KSRefinement.SlabCoordinates
+import KSRefinement.SlabDelta
 import KSRefinement.SlabEnergy
 import KSRefinement.SlabEstimate
 import KSRefinement.SlabFinite

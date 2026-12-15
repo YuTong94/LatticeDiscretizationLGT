@@ -1984,6 +1984,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Hamiltonian.Poly.Family.compare_parametrix
 #check KS.Hamiltonian.Poly.Family.fifth_profile
 #print axioms KS.Hamiltonian.Poly.Family.fifth_profile
+#check KS.Microscopic.SlabTest.onChart
+#print axioms KS.Microscopic.SlabTest.onChart
+#check KS.Microscopic.physical_chart
+#print axioms KS.Microscopic.physical_chart
+#check KS.Microscopic.Start.of_local
+#print axioms KS.Microscopic.Start.of_local
+#check KS.Microscopic.terminal_integral
+#print axioms KS.Microscopic.terminal_integral
+#check KS.Microscopic.concentrate
+#print axioms KS.Microscopic.concentrate
+#check KS.Microscopic.starts_of_chart
+#print axioms KS.Microscopic.starts_of_chart
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3076,6 +3088,12 @@ run_cmd do
       `KS.Hamiltonian.Poly.Family.integrated_error,
       `KS.Hamiltonian.Poly.Family.compare_parametrix,
       `KS.Hamiltonian.Poly.Family.fifth_profile,
+      `KS.Microscopic.SlabTest.onChart,
+      `KS.Microscopic.physical_chart,
+      `KS.Microscopic.Start.of_local,
+      `KS.Microscopic.terminal_integral,
+      `KS.Microscopic.concentrate,
+      `KS.Microscopic.starts_of_chart,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

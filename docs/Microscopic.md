@@ -41,3 +41,9 @@ M\left(C+\frac{240A}{G\delta^5}\right)(Gt)^5.
 $$
 
 The formal conclusion is the same slab profile used by the microscopic comparison. In that numerical profile the intermediate kernel can be set to the true kernel and both auxiliary losses to zero because the full ratio has already been bounded. This argument does not identify a killed process. The hypothesis `Approximation` still requires the initial limit, a terminal value, and differential and cutoff estimates for a concrete candidate.
+
+## Initial concentration and the periodic law
+
+[SlabCoordinates](../KSRefinement/SlabCoordinates.lean) computes the integral in the product exponential chart based at the initial configuration. It uses normalized Haar measure and the same half-angle coordinates as the Hamiltonian. [SlabConcentration](../KSRefinement/SlabConcentration.lean) rescales a product normal of variance $Gs$ to variance one, using the adapted [density identity](../KSRefinement/YMStein.lean). Dominated convergence then gives [`starts_of_chart`](../KSRefinement/SlabDelta.lean). The amplitude multiplying the normal density must be continuous and equal to the inverse Haar Jacobian at $(0,0)$. No volume-independent bound is required for that limit.
+
+[AnalyticStart](../KSRefinement/AnalyticStart.lean) proves the implication from a one-slab test to the restricted physical law. The identity for the temporal plaquette cost holds also at the periodic seam. Kernel uniqueness and symmetry put the terminal test in the correct orientation. A single small-mesh threshold suffices for each cutoff width. The terminal candidate may use any field-independent normalization. Its logarithm, after summation over the time circle, must agree with the chosen trial action up to a constant and the indicated error.
