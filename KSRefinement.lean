@@ -295,6 +295,11 @@ import KSRefinement.DifferentiatedLimit
 import KSRefinement.DirectionalReach
 import KSRefinement.DiskBounds
 import KSRefinement.DistinctAliases
+import KSRefinement.DoubleData
+import KSRefinement.DoubleFirst
+import KSRefinement.DoubleProduct
+import KSRefinement.DoubleSlack
+import KSRefinement.DoubleTime
 import KSRefinement.DrawScale
 import KSRefinement.DriftStability
 import KSRefinement.Dyadic
@@ -475,6 +480,7 @@ import KSRefinement.HardRows
 import KSRefinement.HardSmooth
 import KSRefinement.HardSolution
 import KSRefinement.HardSupport
+import KSRefinement.HeatAttenuation
 import KSRefinement.HeatCollar
 import KSRefinement.HeatComposition
 import KSRefinement.HeatContraction
@@ -491,6 +497,7 @@ import KSRefinement.HeatMaximum
 import KSRefinement.HeatOrder
 import KSRefinement.HeatOscillation
 import KSRefinement.HeatProduct
+import KSRefinement.HeatProducts
 import KSRefinement.HeatProfile
 import KSRefinement.HeatRatio
 import KSRefinement.HeatReadout
@@ -504,6 +511,7 @@ import KSRefinement.HeatTrace
 import KSRefinement.HeatTrotter
 import KSRefinement.HeatUniform
 import KSRefinement.HeatUniformBands
+import KSRefinement.HeatUniformBracket
 import KSRefinement.HeatVariation
 import KSRefinement.HessianJet
 import KSRefinement.HessianLipschitz
@@ -1127,6 +1135,7 @@ import KSRefinement.SpatialJet
 import KSRefinement.SpatialKernel
 import KSRefinement.SpatialLinear
 import KSRefinement.SpatialMatrix
+import KSRefinement.SpatialMixed
 import KSRefinement.SpatialMode
 import KSRefinement.SpatialNoise
 import KSRefinement.SpatialParent

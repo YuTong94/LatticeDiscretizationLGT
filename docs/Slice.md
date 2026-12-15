@@ -310,3 +310,14 @@ These two general bounds still require the pointwise estimates to be supplied at
 | Quadratic band below $P$ | $C_\eta m P^\eta U^{-\eta-0.01-d}$ for $0<\eta\le1/2$ |
 
 The quadratic result assumes color invariance of the interactions, as in the physical trajectory. Taking $\eta=1/50$ gives the reconstruction exponent $0.03$ and taking $\eta=1/2$ gives the cutoff estimate. These bounds concern the polynomial terms of the field split. The deterministic remainder and the comparison of the retained fields still have to be included in the flow estimates.
+
+## Two heat times and the bracket
+
+[HeatUniformBracket](../KSRefinement/HeatUniformBracket.lean) now proves the estimate for each ordered product of Gaussian readouts of distinct colors with one signed spatial difference on either factor. The two offsets may be chosen independently. For $m\ge300$, outside one measurable set of probability at most $11e^{-m}$, the estimate holds for every site and both times $u,v\in[0,1]$,
+$$
+ U^{2.06}\left\|P_v\left[(\nabla^{d_1}P_u Z_1)(\nabla^{d_2}P_u Z_2)\right]\right\|_\infty
+ \le (C_1m^2+C_2m)\min(1,(U/V)^{2/5}),\qquad d_1+d_2=1 .
+$$
+Here $V=\sqrt{v+t^2}$. [DoubleSlack](../KSRefinement/DoubleSlack.lean) checks that the weighted moments with weight $U^{1.66}V^{0.4}$ pay for the spatial maximum at scale $V$ and one derivative in each time. [DoubleTime](../KSRefinement/DoubleTime.lean) then takes the two interval maxima in succession. Heat contraction and the one-field estimates give the other branch of the minimum.
+
+This proves the probabilistic input for a fixed quadratic stencil term. Identifying and summing the terms in the gauge-adjusted Wilson vector field, controlling the other terms and comparing the two flows are separate tasks.
