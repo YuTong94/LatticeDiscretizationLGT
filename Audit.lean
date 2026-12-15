@@ -1874,6 +1874,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.density_limit
 #check KS.Tile.ShellChart.higher_limit
 #print axioms KS.Tile.ShellChart.higher_limit
+#check KS.Smooth.polynomial_dir
+#print axioms KS.Smooth.polynomial_dir
+#check KS.Smooth.Vanishes.corrected
+#print axioms KS.Smooth.Vanishes.corrected
+#check KS.Tile.ShellChart.solve_germ
+#print axioms KS.Tile.ShellChart.solve_germ
+#check KS.Tile.ShellChart.density_order
+#print axioms KS.Tile.ShellChart.density_order
+#check KS.Tile.ShellChart.site_gradient_difference
+#print axioms KS.Tile.ShellChart.site_gradient_difference
+#check KS.Tile.ShellChart.center_difference
+#print axioms KS.Tile.ShellChart.center_difference
+#check KS.Tile.ShellChart.same_center
+#print axioms KS.Tile.ShellChart.same_center
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2911,6 +2925,13 @@ run_cmd do
       `KS.Smooth.leading_difference,
       `KS.Tile.ShellChart.density_limit,
       `KS.Tile.ShellChart.higher_limit,
+      `KS.Smooth.polynomial_dir,
+      `KS.Smooth.Vanishes.corrected,
+      `KS.Tile.ShellChart.solve_germ,
+      `KS.Tile.ShellChart.density_order,
+      `KS.Tile.ShellChart.site_gradient_difference,
+      `KS.Tile.ShellChart.center_difference,
+      `KS.Tile.ShellChart.same_center,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

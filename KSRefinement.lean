@@ -94,6 +94,7 @@ import KSRefinement.CellEnergy
 import KSRefinement.CellGrowth
 import KSRefinement.CellTransfer
 import KSRefinement.CenterGap
+import KSRefinement.CenterOrder
 import KSRefinement.CenterTransfer
 import KSRefinement.ChangeWeight
 import KSRefinement.ChannelPower
@@ -112,6 +113,7 @@ import KSRefinement.ClassicalAssignment
 import KSRefinement.ClassicalCoordinates
 import KSRefinement.ClassicalHessian
 import KSRefinement.ClassicalMorse
+import KSRefinement.ClassicalOrder
 import KSRefinement.ClassicalSlope
 import KSRefinement.ClassicalTransfer
 import KSRefinement.ClassicalTrial
@@ -209,6 +211,7 @@ import KSRefinement.CubeDeviation
 import KSRefinement.CubeEquation
 import KSRefinement.CubeGauge
 import KSRefinement.CubeGeometry
+import KSRefinement.CubeGerm
 import KSRefinement.CubeHardLog
 import KSRefinement.CubeMorse
 import KSRefinement.CubeMorseLog
@@ -477,6 +480,7 @@ import KSRefinement.LiftBound
 import KSRefinement.LiftedDerivative
 import KSRefinement.LikelihoodMoment
 import KSRefinement.Limit
+import KSRefinement.LineGrowth
 import KSRefinement.LineTaylor
 import KSRefinement.LinearBlock
 import KSRefinement.LinearEquilibrium
@@ -499,6 +503,7 @@ import KSRefinement.LocalGaussianError
 import KSRefinement.LocalGradient
 import KSRefinement.LocalHaarVolume
 import KSRefinement.LocalMultiplier
+import KSRefinement.LocalOrder
 import KSRefinement.LocalRule
 import KSRefinement.LocalSeries
 import KSRefinement.Locality
