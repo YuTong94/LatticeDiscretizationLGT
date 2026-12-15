@@ -1538,6 +1538,26 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.output_gauge
 #check KS.Tile.ShellChart.gauge_locality
 #print axioms KS.Tile.ShellChart.gauge_locality
+#check KS.Tile.Box.periodic_read
+#print axioms KS.Tile.Box.periodic_read
+#check KS.Tile.Box.frame_read
+#print axioms KS.Tile.Box.frame_read
+#check KS.Tile.Box.tree_small
+#print axioms KS.Tile.Box.tree_small
+#check KS.Tile.ShellChart.cover_control
+#print axioms KS.Tile.ShellChart.cover_control
+#check KS.Tile.ShellChart.CoverControl.limit
+#print axioms KS.Tile.ShellChart.CoverControl.limit
+#check KS.Tile.ShellChart.CoverControl.locality
+#print axioms KS.Tile.ShellChart.CoverControl.locality
+#check KS.Tile.ShellChart.CoverControl.color
+#print axioms KS.Tile.ShellChart.CoverControl.color
+#check KS.Tile.ShellChart.CoverControl.tree_compare
+#print axioms KS.Tile.ShellChart.CoverControl.tree_compare
+#check KS.Tile.logBox_fits
+#print axioms KS.Tile.logBox_fits
+#check KS.Tile.ShellChart.CoverControl.physical_ray
+#print axioms KS.Tile.ShellChart.CoverControl.physical_ray
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2407,6 +2427,16 @@ run_cmd do
       `KS.Tile.ShellChart.FrameComparison.site_jacobian,
       `KS.Tile.ShellChart.output_gauge,
       `KS.Tile.ShellChart.gauge_locality,
+      `KS.Tile.Box.periodic_read,
+      `KS.Tile.Box.frame_read,
+      `KS.Tile.Box.tree_small,
+      `KS.Tile.ShellChart.cover_control,
+      `KS.Tile.ShellChart.CoverControl.limit,
+      `KS.Tile.ShellChart.CoverControl.locality,
+      `KS.Tile.ShellChart.CoverControl.color,
+      `KS.Tile.ShellChart.CoverControl.tree_compare,
+      `KS.Tile.logBox_fits,
+      `KS.Tile.ShellChart.CoverControl.physical_ray,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

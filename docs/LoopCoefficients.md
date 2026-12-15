@@ -121,6 +121,20 @@ A [partial trace identity](../KSRefinement/SiteRotation.lean) cancels the rotati
 
 The [constraint comparison](../KSRefinement/FrameComparison.lean) uses uniqueness of the small solution. The [stationary point](../KSRefinement/StationaryRotation.lean) is then identified by uniqueness of the stationary point in the other chart. The averaged Hessian, positive square root and [forward Morse map](../KSRefinement/MorseRotation.lean) transform by orthogonal conjugation. The [inverse maps](../KSRefinement/InputRotation.lean) agree in the transported coordinates near the origin. The [Haar density](../KSRefinement/HaarRotation.lean) is invariant on each individual link. The [potentials](../KSRefinement/TiltRotation.lean) therefore meet the rotation hypothesis for the connected contractions. Separate [diagonal traces](../KSRefinement/SiteJacobian.lean) at the minimum account for the first loop.
 
+## Localization on the covering lattice
+
+[Tile.ShellChart.coverRoot](../KSRefinement/CoverCoefficient.lean) evaluates a rooted coefficient on small link angles on the cover. It is defined by a limit on cubic tori. The existence proof uses the Cauchy criterion and exponential comparison. The same estimate bounds the discrepancy from any periodic field with a common box. A common color rotation preserves the limit under the input symmetry assumption.
+
+For a physical field $U$, [treeInput](../KSRefinement/TreeBox.lean) uses $\chi_{z,e}(U)$ when the initial vertex of the oriented edge has distance at most $R$ from the root and zero elsewhere. This convention agrees with the stored tensor radius. The frame is constructed on one additional layer of vertices so that both endpoints have the correct gauge. The [Taylor ray](../KSRefinement/CoverRay.lean) is the limiting function on $u$ times this array, for $0\le u\le1$.
+
+For comparison exponent $\nu$, the [physical localization theorem](../KSRefinement/PhysicalRay.lean) chooses
+
+$$
+R=\frac{6}{\min(\mu,\nu)}(1+|\log t|).
+$$
+
+[The box fits](../KSRefinement/LogBoxScale.lean) at sufficiently large coarse levels, uniformly in the time period. Each input has norm bounded by a constant times $(1+|\log t|)^2t^{49/100}$ and can be made smaller than any fixed positive threshold. The periodic coefficient differs from the endpoint of the ray by at most $C e^{-\nu R}$. The value of the ray at zero depends only on the chart, ratio and loop order.
+
 ## Open work
 
 The exact sums specify the functions that need to be localized. The [manuscript](../manuscript/KS_spatial_refinement_revised.tex) also asks for identification of the retained background derivatives with the trial tensors and uniform Taylor remainders. In particular the classical site assignment in (13) must be related to the assignment in (14) before using the triangular coefficient recursion. Stationarity of the total energy does not imply stationarity of each individual site term. These are separate estimates. [Tile.physical_local_step](../KSRefinement/RootFormula.lean) shows that providing the [Taylor segments](../KSRefinement/RootTaylor.lean) for these roots suffices for the localization hypothesis of the trace theorem.

@@ -184,9 +184,11 @@ import KSRefinement.CoordinateRows
 import KSRefinement.CopyIndex
 import KSRefinement.CopyPeriod
 import KSRefinement.CorrectionControl
+import KSRefinement.CoverCoefficient
 import KSRefinement.CoverDecay
 import KSRefinement.CoverFilling
 import KSRefinement.CoverJacobian
+import KSRefinement.CoverRay
 import KSRefinement.CriticalShift
 import KSRefinement.CubeChart
 import KSRefinement.CubeDeviation
@@ -460,6 +462,7 @@ import KSRefinement.LocalRule
 import KSRefinement.Locality
 import KSRefinement.Localization
 import KSRefinement.LocalizedTrace
+import KSRefinement.LogBoxScale
 import KSRefinement.LogIntegral
 import KSRefinement.LogJet
 import KSRefinement.LogLocal
@@ -567,6 +570,7 @@ import KSRefinement.Phase
 import KSRefinement.Physical
 import KSRefinement.PhysicalExistence
 import KSRefinement.PhysicalGrid
+import KSRefinement.PhysicalRay
 import KSRefinement.PhysicalReplay
 import KSRefinement.PhysicalSector
 import KSRefinement.PhysicalTrace
@@ -869,6 +873,7 @@ import KSRefinement.TraceLog
 import KSRefinement.Transfer
 import KSRefinement.TransitionEnergy
 import KSRefinement.Transport
+import KSRefinement.TreeBox
 import KSRefinement.TreeCoordinates
 import KSRefinement.TreeGrid
 import KSRefinement.TreeHaar
