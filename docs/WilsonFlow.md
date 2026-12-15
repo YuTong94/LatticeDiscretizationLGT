@@ -131,4 +131,10 @@ Here $V_{b,i}(W)$ is the velocity in physical connection units computed from the
 
 [WilsonWalkExpansion](../KSRefinement/WilsonWalkExpansion.lean) expands a transported section along two and three successive coordinate segments. Subtracting these expansions cancels the first-order terms from the two common segments. [WilsonTileAverage](../KSRefinement/WilsonTileAverage.lean) sums the bound, and [WilsonRestriction](../KSRefinement/WilsonRestriction.lean) proves that the coarse forward and backward differences of normalized curvature agree with the restricted fine differences to within $b(2K^2+9J)$ and $b(2K^2+11J)$, respectively. Taking imaginary parts and using the blocked-side estimate gives the stated defect.
 
-The remaining nonlinear work includes the local gauge-fixed equation, comparison up to the first positive time and stability against this forcing at later times.
+## Divergence gauge in physical logarithms
+
+[WilsonPatch](../KSRefinement/WilsonPatch.lean) defines a single smooth scalar function $F_o$ of the dimensionless logarithms on a fixed neighborhood, for each oriented color $o$. Each input is read at $x+e_i-e_j$ where either step may be omitted. This convention also covers coinciding sites. [Local.rate_apply](../KSRefinement/WilsonLogLaw.lean) computes $h^{-3} F_o(h A)$ from the exact Wilson velocity with the two endpoint terms of the divergence gauge. The function uses the ambient differential of the cutoff logarithm at the exponential of the central link.
+
+[WilsonLinearization](../KSRefinement/WilsonLinearization.lean) differentiates this function at zero. The moving transports multiply fluxes which vanish there. The derivative of the log differential multiplies a vanishing velocity. What remains is the curl contribution and the difference of the endpoint divergences. [Local.laplace_apply](../KSRefinement/WilsonLogLaw.lean) checks the cancellation of all mixed terms and gives exactly $\Delta_h$ with speed one.
+
+This calculation identifies the local vector field. The time-dependent gauge, quadratic stencil, early comparison and late stability still need proofs.

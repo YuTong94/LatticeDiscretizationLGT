@@ -1470,10 +1470,13 @@ import KSRefinement.WilsonDeviation
 import KSRefinement.WilsonDistance
 import KSRefinement.WilsonFlux
 import KSRefinement.WilsonForce
+import KSRefinement.WilsonLinearization
 import KSRefinement.WilsonLinkBounds
+import KSRefinement.WilsonLogLaw
 import KSRefinement.WilsonMaximum
 import KSRefinement.WilsonMotion
 import KSRefinement.WilsonODE
+import KSRefinement.WilsonPatch
 import KSRefinement.WilsonPeak
 import KSRefinement.WilsonPhysicalTime
 import KSRefinement.WilsonPlaquette
