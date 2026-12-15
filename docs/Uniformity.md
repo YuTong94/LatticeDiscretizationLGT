@@ -171,6 +171,17 @@ where two specified slots are coordinate vectors at $i,j$ and may coincide. The 
 
 [The higher tensor theorem](../KSRefinement/TrialTensorRows.lean) pins one slot of $D^{n+1}F_B$. It gives a majorant chosen before the evaluation point whose sum over the remaining $n$ slots, weighted by $\exp(\eta\sum_l d(i,j_l))$, is bounded uniformly for $\eta=\mu/(12(n+1))$. [The Hessian and its differences](../KSRefinement/FreeRows.lean) have row bounds at exponent $\mu/12$. The [mean value proof](../KSRefinement/HessianLipschitz.lean) leaves the displacement as an arbitrary direction, giving a bound proportional to its supremum norm. These results concern the free variables before solving the nonlinear equation.
 
+### Local changes of the free energy
+
+[`Flat.free_locality`](../KSRefinement/FreeLocality.lean) gives the following estimate for every finite $n\ge1$ and every $\varepsilon>0$. Fix one direction in the derivative to a coordinate unit vector at $i$. If two backgrounds are sufficiently close on a sufficiently large coarse box about $i$, then
+$$
+ \big|D^n F_B(0)[v_1,\ldots,v_n]-D^n F_{B'}(0)[v_1,\ldots,v_n]\big|
+ \le\varepsilon\prod_j\|v_j\|_\infty .
+$$
+The box and tolerance are independent of the periods, the ratio, $|t|\le1$ and the chosen directions. The backgrounds can differ arbitrarily outside that box.
+
+For a single root, [interpolation](../KSRefinement/RootInterpolation.lean) uses an extra scalar coordinate to rotate the links by small relative angles. [A derivative of order $n+1$](../KSRefinement/DerivativeSlice.lean) bounds the change of the order $n$ derivative between the two slices. [The exterior comparison](../KSRefinement/RootLocality.lean) uses exact agreement of short words and spends half of the weight on the tail. To sum over all roots, the proof keeps an exponential factor of rate $\mu/4$ in the distance to $i$.
+
 ### The small gradient
 
 [The root bound](../KSRefinement/RootCurvature.lean) is quadratic in the plaquette bound $\delta$ because each monomial has at least two loop factors. [Changing one coordinate](../KSRefinement/CoordinateCost.lean) affects a root at distance $R$ only through the long-loop array. Combining the two estimates and summing over the roots gives an energy change at most $C\delta^2$ for a displacement $\delta e_i$ from the reference field.

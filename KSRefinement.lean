@@ -155,6 +155,7 @@ import KSRefinement.DecayRows
 import KSRefinement.DensityReach
 import KSRefinement.DerivativeEnvelope
 import KSRefinement.DerivativeRows
+import KSRefinement.DerivativeSlice
 import KSRefinement.DiagonalProduct
 import KSRefinement.DifferentiatedLimit
 import KSRefinement.DirectionalReach
@@ -231,6 +232,7 @@ import KSRefinement.FrameRotation
 import KSRefinement.FrameVariation
 import KSRefinement.FreeCoordinates
 import KSRefinement.FreeGradient
+import KSRefinement.FreeLocality
 import KSRefinement.FreeRows
 import KSRefinement.Functions
 import KSRefinement.FutureHistory
@@ -471,6 +473,8 @@ import KSRefinement.RootAssignment
 import KSRefinement.RootCurvature
 import KSRefinement.RootDecay
 import KSRefinement.RootEnergy
+import KSRefinement.RootInterpolation
+import KSRefinement.RootLocality
 import KSRefinement.RootPlaquette
 import KSRefinement.RootTaylor
 import KSRefinement.RootTransition
