@@ -211,6 +211,15 @@ $$
 $$
 [The short part of each rooted energy increment cancels](../KSRefinement/IncrementLocality.lean). The tail costs at most $C\delta^2\exp(-\mu R/2)$, so taking a step $\delta\exp(-\mu R/4)$ gives the stated derivative bound. For the [constraint force](../KSRefinement/LocalMultiplier.lean), sufficiently small displacement and curvature together with local closeness of $B$ to the identity give $|((J_B(x)-L_1)^\top p)_i|\le\varepsilon\|p\|_\infty$. The patch radius and tolerances are independent of the periods.
 
+### Linearized equations on a patch
+
+Let $(x,p)$ be a constrained equilibrium on $B$. Choose a periodic cutoff field $V$ agreeing with $B$ on the patch, and let $d$ bound the two coarse curvatures, the chord of each link of $V$, and both $\|x\|_\infty$ and $\|p\|_\infty$. Define $F$ by the [absolute logarithms](../KSRefinement/AbsoluteField.lean) of the fine field with reference $V$ and displacement $x$, and $a=\log V$. Write $H$ for the Gaussian matrix and $L$ for the hard differential at the identity. For any $\varepsilon>0$, [the two residual estimates](../KSRefinement/PatchEquations.lean) give, at interior coordinates,
+$$
+ |(LF-a)_j|\le\varepsilon d,\qquad
+ |(HF-L^\top p)_i|\le(\varepsilon+C e^{-\mu R/4})d.
+$$
+The first estimate uses agreement to distance five. The second needs agreement to distance $R_0+2R$ for $R\ge0$. The constants $R_0$ and the upper bound on $d$ may depend on $\varepsilon$. The coefficient $C$ is fixed before $\varepsilon$. The proof combines [quadratic Taylor bounds](../KSRefinement/EulerTaylor.lean) with a [change of coordinates](../KSRefinement/ChartTranslation.lean) whose derivative is block diagonal on links. The [force estimate in absolute coordinates](../KSRefinement/AbsoluteGradient.lean) accounts for that derivative.
+
 ### The small gradient
 
 [The root bound](../KSRefinement/RootCurvature.lean) is quadratic in the plaquette bound $\delta$ because each monomial has at least two loop factors. [Changing one coordinate](../KSRefinement/CoordinateCost.lean) affects a root at distance $R$ only through the long-loop array. Combining the two estimates and summing over the roots gives an energy change at most $C\delta^2$ for a displacement $\delta e_i$ from the reference field.
