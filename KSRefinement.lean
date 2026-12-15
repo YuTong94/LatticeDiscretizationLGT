@@ -134,6 +134,7 @@ import KSRefinement.ContourMean
 import KSRefinement.ContractRows
 import KSRefinement.Convergence
 import KSRefinement.CoordinateCost
+import KSRefinement.CoordinateCut
 import KSRefinement.CoordinateMirror
 import KSRefinement.CopyIndex
 import KSRefinement.CopyPeriod
@@ -252,6 +253,7 @@ import KSRefinement.GaussianMatrix
 import KSRefinement.GaussianMoments
 import KSRefinement.GibbsTrace
 import KSRefinement.GlobalODE
+import KSRefinement.GlobalTilt
 import KSRefinement.Graded
 import KSRefinement.GradientBox
 import KSRefinement.GradientMatrix
@@ -360,6 +362,7 @@ import KSRefinement.LogPencil
 import KSRefinement.LogRemainder
 import KSRefinement.LogRows
 import KSRefinement.LoopDegree
+import KSRefinement.LoopProjection
 import KSRefinement.Main
 import KSRefinement.MassCalculus
 import KSRefinement.MatrixEntries
@@ -592,6 +595,7 @@ import KSRefinement.SliceGaussian
 import KSRefinement.SliceIdentity
 import KSRefinement.SliceInterior
 import KSRefinement.SliceLaw
+import KSRefinement.SlicePolynomial
 import KSRefinement.SliceTransfer
 import KSRefinement.SlopeLocality
 import KSRefinement.SmallPlaquetteGram
@@ -702,11 +706,15 @@ import KSRefinement.TrialPeak
 import KSRefinement.TrialRegion
 import KSRefinement.TrialRepresentation
 import KSRefinement.TrialSlice
+import KSRefinement.TrialSymmetry
 import KSRefinement.TrialTensorRows
 import KSRefinement.TrialTrace
 import KSRefinement.TrialTransfer
 import KSRefinement.TrialVolume
 import KSRefinement.TriangularMap
+import KSRefinement.TrimBounds
+import KSRefinement.TrimRegularity
+import KSRefinement.TrimSolution
 import KSRefinement.TwistedIdentity
 import KSRefinement.TwistedSection
 import KSRefinement.UniformChart

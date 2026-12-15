@@ -444,7 +444,15 @@ $$
        -\left(\log V(z)+(E(y)-n(y))/t\right).
 $$
 
-[This identity](../KSRefinement/SliceIdentity.lean) uses positivity of every factor. [The trial specialization](../KSRefinement/TrialSlice.lean) proves positivity of the Haar average and handles the change of indices between factored and original periods. [The resulting shell statement](../KSRefinement/TrialRepresentation.lean) applies to the exact normalized mass in the trace theorem and bounds both coordinate counts by nine times the fine volume. It still requires the central margin, radius conditions and a global polynomial perturbation with bounded derivatives that agrees with $W$ on the retained image.
+[This identity](../KSRefinement/SliceIdentity.lean) uses positivity of every factor. [The trial specialization](../KSRefinement/TrialSlice.lean) proves positivity of the Haar average and handles the change of indices between factored and original periods. [The resulting shell statement](../KSRefinement/TrialRepresentation.lean) applies to the exact normalized mass in the trace theorem and bounds both coordinate counts by nine times the fine volume. The next construction supplies a matching smooth perturbation under a color symmetry hypothesis.
+
+### A smooth polynomial on the whole shell
+
+[Common color conjugation](../KSRefinement/TrialSymmetry.lean) of a rooted density suffices for arbitrary local gauge invariance. Every loop based at a fixed root transforms by the same conjugation. Assuming this symmetry for the retained tensors, restoring and integrating the tree links leaves the weight of the tree-fixed configuration unchanged. This hypothesis is separate from the decay estimates on the coefficients.
+
+[Projection to a single loop order](../KSRefinement/LoopProjection.lean) preserves the coefficient norm bound. The action at order zero cancels the classical contribution to $W$. [The remaining powers](../KSRefinement/SlicePolynomial.lean) are $t^j$ for $0\le j<5$, with coefficient the inherited order $j+1$ evaluated on the hard solution. The three logarithms also enter at $j=0$.
+
+Apply a [smooth scalar cutoff](../KSRefinement/CoordinateCut.lean) to each Morse coordinate, then the true inverse Morse map, then these five coefficients. The [choice of radii](../KSRefinement/TrimBounds.lean) is independent of the periods. The cutoff is the identity on the entire retained image, so the polynomial [agrees exactly](../KSRefinement/GlobalTilt.lean) there. The [inverse charts agree in a neighborhood](../KSRefinement/TrimSolution.lean) of each argument used by the extension. Thus [each global coefficient is smooth](../KSRefinement/TrimRegularity.lean) to any prescribed finite order. The uniform absolute derivative row bounds needed for the shell estimate require additional work.
 
 **Local changes can have small interior effects even when the matrices do not agree exactly.** Suppose two matrices obey the same inverse estimate and have forward row bounds $C_1,C_2$ at rate $\eta$. Let $\epsilon$ bound the unweighted rows of the difference restricted to both indices inside the radius-$M$ ball about $x$. For $Q=V/(g/2)$, `Controlled.local_change_le` proves
 
@@ -455,4 +463,4 @@ $$
 
 ## Relation to the main theorem
 
-The constraint Gram matrix and orthogonal splitting are controlled at small curvature. The disintegration of the regular trial integrals is proved. The classical minimum and smooth Morse substitution hold under interaction regularity and a uniform small-curvature condition. The sharper plaquette bound in (7), propagation of the weighted derivative estimates through the nonlinear changes of variables and construction of a uniformly controlled perturbation for the exact residual remain open. The [status guide](Status.md) separates this problem from the finite-lattice construction and the estimates already available for the averaged tent constraint.
+The constraint Gram matrix and orthogonal splitting are controlled at small curvature. The disintegration of the regular trial integrals is proved. The classical minimum and smooth Morse substitution hold under interaction regularity and a uniform small-curvature condition. The sharper plaquette bound in (7), propagation of the weighted derivative estimates through the nonlinear changes of variables and uniform derivative bounds for the extended perturbation remain open. The [status guide](Status.md) separates this problem from the finite-lattice construction and the estimates already available for the averaged tent constraint.

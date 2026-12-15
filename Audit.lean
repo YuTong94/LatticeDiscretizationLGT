@@ -1046,6 +1046,26 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.sliceMass_eq
 #check KS.Tile.slice_represents
 #print axioms KS.Tile.slice_represents
+#check KS.Flat.rooted_by_power
+#print axioms KS.Flat.rooted_by_power
+#check KS.Flat.rooted_remainder
+#print axioms KS.Flat.rooted_remainder
+#check KS.Trial.ColorInvariant.action
+#print axioms KS.Trial.ColorInvariant.action
+#check KS.Trial.ColorInvariant.log_tree
+#print axioms KS.Trial.ColorInvariant.log_tree
+#check KS.Flat.Radii.classical_polynomial
+#print axioms KS.Flat.Radii.classical_polynomial
+#check KS.Flat.trim.bound
+#print axioms KS.Flat.trim.bound
+#check KS.Flat.trim_bounds
+#print axioms KS.Flat.trim_bounds
+#check KS.Flat.TrimBounds.exact
+#print axioms KS.Flat.TrimBounds.exact
+#check KS.Flat.TrimBounds.derivative
+#print axioms KS.Flat.TrimBounds.derivative
+#check KS.Flat.TrimBounds.global_smooth
+#print axioms KS.Flat.TrimBounds.global_smooth
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1669,6 +1689,16 @@ run_cmd do
       `KS.Flat.trial_card,
       `KS.Tile.sliceMass_eq,
       `KS.Tile.slice_represents,
+      `KS.Flat.rooted_by_power,
+      `KS.Flat.rooted_remainder,
+      `KS.Trial.ColorInvariant.action,
+      `KS.Trial.ColorInvariant.log_tree,
+      `KS.Flat.Radii.classical_polynomial,
+      `KS.Flat.trim.bound,
+      `KS.Flat.trim_bounds,
+      `KS.Flat.TrimBounds.exact,
+      `KS.Flat.TrimBounds.derivative,
+      `KS.Flat.TrimBounds.global_smooth,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
