@@ -2026,6 +2026,24 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Microscopic.Collar.gain
 #check KS.Microscopic.Collar.slab
 #print axioms KS.Microscopic.Collar.slab
+#check KS.Microscopic.WKB.square_series
+#print axioms KS.Microscopic.WKB.square_series
+#check KS.Microscopic.WKB.dimensionless
+#print axioms KS.Microscopic.WKB.dimensionless
+#check KS.Microscopic.WKB.interior
+#print axioms KS.Microscopic.WKB.interior
+#check KS.Microscopic.WKB.Pointwise.localBounds
+#print axioms KS.Microscopic.WKB.Pointwise.localBounds
+#check KS.Microscopic.WKB.Pointwise.gradient
+#print axioms KS.Microscopic.WKB.Pointwise.gradient
+#check KS.Microscopic.WKB.log_time
+#print axioms KS.Microscopic.WKB.log_time
+#check KS.Microscopic.WKB.Fields.Bounds.correction
+#print axioms KS.Microscopic.WKB.Fields.Bounds.correction
+#check KS.Microscopic.WKB.Fields.test
+#print axioms KS.Microscopic.WKB.Fields.test
+#check KS.Microscopic.WKB.Fields.kernel_log
+#print axioms KS.Microscopic.WKB.Fields.kernel_log
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3139,6 +3157,15 @@ run_cmd do
       `KS.Microscopic.Collar.initial,
       `KS.Microscopic.Collar.gain,
       `KS.Microscopic.Collar.slab,
+      `KS.Microscopic.WKB.square_series,
+      `KS.Microscopic.WKB.dimensionless,
+      `KS.Microscopic.WKB.interior,
+      `KS.Microscopic.WKB.Pointwise.localBounds,
+      `KS.Microscopic.WKB.Pointwise.gradient,
+      `KS.Microscopic.WKB.log_time,
+      `KS.Microscopic.WKB.Fields.Bounds.correction,
+      `KS.Microscopic.WKB.Fields.test,
+      `KS.Microscopic.WKB.Fields.kernel_log,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

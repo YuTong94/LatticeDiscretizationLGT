@@ -68,3 +68,20 @@ $$
 Given the chart radius, [CollarWidth](../KSRefinement/CollarWidth.lean) chooses positive $b,r,\delta$ independent of the period. When the cutoff derivative at link $e$ contributes, the relative cost there lies in $[b,2b]$. If the terminal endpoint has relative cost at most $r$ and the replacement has cost at most $r$ from that endpoint, its relative cost is at most $4r$. The loss of free action $\sigma=\sum_e |X_e|^2/2$ is at least $4\delta$.
 
 [CollarDensity](../KSRefinement/CollarDensity.lean) writes the logarithm as the Gaussian normalization including the Haar constant, minus $\sigma/(Gs)$, plus a correction $B$. It proves the initial limit when $B$ is continuous with $B(0,0)=0$. A change of $B$ of at most $\delta/(Gs)$ leaves a gain of $3\delta/(Gs)$. [CollarError](../KSRefinement/CollarError.lean) spends one third of this gain on the gradient prefactor. [CollarTest](../KSRefinement/CollarTest.lean) proves the single-slab test from these estimates. The remaining hypotheses in `Collar.Correction` concern regularity, the interior differential residual, the first derivatives of the logarithm and the change of $B$ under one replacement. The cutoff and the initial point mass now follow from explicit formulas.
+
+## Interior estimate from the transport equations
+
+[SlabLinear](../KSRefinement/SlabLinear.lean) and [SlabQuadratic](../KSRefinement/SlabQuadratic.lean) compute the link derivatives of the finite series in §2 at arbitrary order $J$. Write $s$ for physical time here, $\tau=s/a$ and $h=Ga$. [SlabExpansion](../KSRefinement/SlabExpansion.lean) proves the identity
+$$
+\partial_s L_s + V_{\rm phys} - \frac G2(\Delta L_s+|\nabla L_s|^2)
+= a^{-1}\operatorname{residual}(\text{jet},J,M,h,\tau)
+$$
+using the data of the actual gradients, Laplacians and time derivatives. The [transport calculation](../KSRefinement/Slab.lean) therefore gives the interior estimate. [SlabPointwise](../KSRefinement/SlabPointwise.lean) derives all the extensive bounds from a constant $D$ for the individual derivatives, including $D/\tau$ for the phase and $D\tau^j$ for the amplitudes.
+
+[SlabFields](../KSRefinement/SlabFields.lean) gives the candidate with $E=\sigma/\tau+\tau p$. [SlabClock](../KSRefinement/SlabClock.lean) differentiates it at physical time. [SlabOscillation](../KSRefinement/SlabOscillation.lean) bounds the change of $B$ times $Gs$ by
+$$
+D\tau^2+(J+1)DGs
+$$
+when the one-link oscillations of $p$ and $u_j$ are bounded by $D$ and $D\tau^j$ respectively.
+
+[Fields.test](../KSRefinement/SlabTestSeries.lean) combines the results at $J=4$. It assumes `Fields.Bounds`, which includes regularity and initial values, the phase and transport equations on the chart, the derivative bounds and the one-link oscillations. It gives `SlabTest` with a specific positive candidate. The equations and estimates for an actual family of characteristics are still required.
