@@ -1582,6 +1582,17 @@ example {N : ℕ} [NeZero N] (p : KS.PhysicalParameters N) (γ : List KS.Wilson.
 #check KS.PhysicalParameters.sharper_pair
 #check KS.PhysicalParameters.theorem_P_sharper
 #print axioms KS.PhysicalParameters.theorem_P_sharper
+#check KS.Reconstruction.Walk.tilt_sum
+#check KS.Reconstruction.Walk.exponential_bound
+#check KS.SpatialHeat.step.opposite
+#check KS.SpatialHeat.Envelope.line_gradient
+#check KS.SpatialHeat.exponential_row
+#check KS.SpatialHeat.profile_sum
+#check KS.SpatialHeat.RowMass.bound
+#check KS.SpatialHeat.heat_mass
+#check KS.SpatialHeat.profile_transfer
+#check KS.SpatialHeat.Decays.smoothed
+#check KS.SpatialHeat.Decays.T4
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3197,6 +3208,17 @@ run_cmd do
       `KS.TerminalScale.estimate,
       `KS.PhysicalParameters.sharper_pair,
       `KS.PhysicalParameters.theorem_P_sharper,
+      `KS.Reconstruction.Walk.tilt_sum,
+      `KS.Reconstruction.Walk.exponential_bound,
+      `KS.SpatialHeat.step.opposite,
+      `KS.SpatialHeat.Envelope.line_gradient,
+      `KS.SpatialHeat.exponential_row,
+      `KS.SpatialHeat.profile_sum,
+      `KS.SpatialHeat.RowMass.bound,
+      `KS.SpatialHeat.heat_mass,
+      `KS.SpatialHeat.profile_transfer,
+      `KS.SpatialHeat.Decays.smoothed,
+      `KS.SpatialHeat.Decays.T4,
       `KS.Model.trace_refinement,
       `KS.Model.response_trace_refinement,
       `KS.Model.trace_ratio,

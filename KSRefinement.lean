@@ -514,6 +514,7 @@ import KSRefinement.HeatCoordinates
 import KSRefinement.HeatCorrection
 import KSRefinement.HeatEvents
 import KSRefinement.HeatExchange
+import KSRefinement.HeatExponential
 import KSRefinement.HeatGauge
 import KSRefinement.HeatGenerator
 import KSRefinement.HeatHistory
@@ -533,6 +534,7 @@ import KSRefinement.HeatRatio
 import KSRefinement.HeatReadout
 import KSRefinement.HeatResidual
 import KSRefinement.HeatRestriction
+import KSRefinement.HeatRowMass
 import KSRefinement.HeatRows
 import KSRefinement.HeatSeries
 import KSRefinement.HeatStep
@@ -1177,12 +1179,15 @@ import KSRefinement.SolutionJet
 import KSRefinement.SourceAssembly
 import KSRefinement.SourceDiagram
 import KSRefinement.SpaceTimeDensity
+import KSRefinement.SpatialArea
 import KSRefinement.SpatialAverage
 import KSRefinement.SpatialAxes
 import KSRefinement.SpatialBootstrapNorm
 import KSRefinement.SpatialCoefficients
 import KSRefinement.SpatialComparison
+import KSRefinement.SpatialCovariance
 import KSRefinement.SpatialDecay
+import KSRefinement.SpatialDistance
 import KSRefinement.SpatialDuhamel
 import KSRefinement.SpatialDuhamelWindow
 import KSRefinement.SpatialFamily
@@ -1197,6 +1202,7 @@ import KSRefinement.SpatialMatrix
 import KSRefinement.SpatialMixed
 import KSRefinement.SpatialMode
 import KSRefinement.SpatialNoise
+import KSRefinement.SpatialOverlap
 import KSRefinement.SpatialParent
 import KSRefinement.SpatialPicard
 import KSRefinement.SpatialPrepared
@@ -1476,6 +1482,8 @@ import KSRefinement.VanishingJet
 import KSRefinement.VertexPlane
 import KSRefinement.VertexSide
 import KSRefinement.WalkAverage
+import KSRefinement.WalkEnvelope
+import KSRefinement.WalkExponential
 import KSRefinement.WalkWeights
 import KSRefinement.WeightDiagonal
 import KSRefinement.WeightOrbit

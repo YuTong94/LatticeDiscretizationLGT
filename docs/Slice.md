@@ -255,7 +255,7 @@ The proof uses the coefficient matrices directly. [SpatialParent](../KSRefinemen
 
 [SpatialFamily](../KSRefinement/SpatialFamily.lean) tracks a row sum $C$ and a spatial area $\beta$. On a slice of spacing $t$, each absolute column sum is at most $C\beta/t^2$. [SpatialLinear](../KSRefinement/SpatialLinear.lean) proves the bounds for the linear draw and for direct interpolation across any number of levels. [SpatialQuadratic](../KSRefinement/SpatialQuadratic.lean) proves them for ordered pairs of input axes in the quadratic response. The first argument supplies the area. The second needs only a uniform row bound.
 
-[AveragingRows](../KSRefinement/AveragingRows.lean) bounds the squared Euclidean norm of a row by the product of its absolute sum and its largest absolute entry. For a composition the latter entry can be estimated in two ways, using either the maximum of the inner kernel or the maximum of the outer kernel. [AveragingProduct](../KSRefinement/AveragingProduct.lean) handles an additional average following the product of two linear forms. These estimates target the variance gains used after (T4). They do not assert the pointwise covariance decay in (T4).
+[AveragingRows](../KSRefinement/AveragingRows.lean) bounds the squared Euclidean norm of a row by the product of its absolute sum and its largest absolute entry. For a composition the latter entry can be estimated in two ways, using either the maximum of the inner kernel or the maximum of the outer kernel. [AveragingProduct](../KSRefinement/AveragingProduct.lean) handles an additional average following the product of two linear forms. These are the variance estimates used by the proof of (P). A separate [covariance calculation](#spatial-decay-in-the-covariance-convolution) also retains the separation of the two sites.
 
 ## Gaussian shells on the physical grids
 
@@ -286,6 +286,26 @@ Here $H,G$ are the two inner kernel bounds and $B$ is the outer bound at scale $
 [WalkWeights](../KSRefinement/WalkWeights.lean) computes the variance of the Poisson weights. [WalkAverage](../KSRefinement/WalkAverage.lean) uses that identity to bound a directed difference of the exponential of a contraction minus the identity. Factoring the square-grid semigroup into four such averages gives sup norm contraction and a gradient bound, including at time zero.
 
 For mesh $t=1/N$, write $U=\sqrt{u+t^2}$. [SpatialWord](../KSRefinement/SpatialWord.lean) estimates every composition of $d$ forward or backward differences divided by $t$. [SpatialKernel](../KSRefinement/SpatialKernel.lean) proves the full matrix hypotheses of the preceding moment estimates for $\nabla_t^d P_u$ at $0\le u\le1$ with $H=C_d U^{-d}$. The constants are explicit and independent of $N$. Translation invariance gives the column bound. The maximum entry follows by telescoping around each cyclic direction and applying the column bounds with up to two additional differences. This argument uses neither Fourier asymptotics nor a continuum heat kernel.
+
+### Spatial decay in the covariance convolution
+
+The [periodic spatial distance](../KSRefinement/SpatialDistance.lean) is $d(x,y)=t$ times the maximum of the two cyclic distances in cell units. Write $H_j$ for the heat kernel at time $u$ with $j=0,1$ signed differences, each divided by $t$, and $U=\sqrt{u+t^2}$.
+
+[WalkExponential](../KSRefinement/WalkExponential.lean) computes the exponential moment of a centered Poisson count. In [WalkEnvelope](../KSRefinement/WalkEnvelope.lean) the displacement of two opposite walks is bounded by the sum of their deviations from the common mean $u/t^2$. The exponential moment bound leaves room for one extra factor of the centered count. This gives the differentiated estimate for $u\ge t^2$. Below $t^2$, differencing two undifferentiated estimates suffices.
+
+[HeatExponential](../KSRefinement/HeatExponential.lean) proves
+$$
+ \sum_y |H_j(x,y)|\exp(d(x,y)/(2U)) \le C U^{-j}.
+$$
+[HeatRowMass](../KSRefinement/HeatRowMass.lean) combines this bound with the maximum entry estimate above. The row with exponent $d(x,y)/(4U)$ has squared norm bounded by $C U^{-2j}(t/U)^2$.
+
+Suppose an unsmoothed covariance matrix $V$ satisfies $|V(z,w)|\le D\exp(-r d(z,w)/p)$ with $p\ge t$ and $r>0$. For $0\le u\le 1$, set $s=\min(1/4,r/2)$. [SpatialCovariance](../KSRefinement/SpatialCovariance.lean) proves
+$$
+ |(H_j V H_j^\mathsf{T})(x,y)|\le
+ C_{r,j} D\, U^{-2j}\min(1,p/U)^2
+ \exp\!\left(-s\,d(x,y)/\max(p,U)\right).
+$$
+By the triangle inequality one can transfer the output weight to both heat rows and use at most half the covariance exponent. The [remaining profile](../KSRefinement/SpatialArea.lean) has total at most $C_s(p/t)^2$ on the spatial slice. [SpatialOverlap](../KSRefinement/SpatialOverlap.lean) takes the smaller of the absolute row bound and the product of this profile mass with the squared row bound. The theorem `SpatialHeat.Decays.T4` weakens the remaining exponential to every fixed inverse polynomial. The input covariance estimate is a hypothesis of this convolution theorem.
 
 ## Controlling all sites and times
 
