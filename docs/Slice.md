@@ -98,7 +98,7 @@ The [tracking condition](../KSRefinement/RouteTracking.lean) is a relation betwe
 * [RefreshCoordinate](../KSRefinement/RefreshCoordinate.lean) and [RemainingScore](../KSRefinement/RemainingScore.lean) integrate out the unrevealed normal inputs. [ReplayScore](../KSRefinement/ReplayScore.lean) does the same with the physical reverse kernels. Both operations preserve the respective means.
 * [TrackingStep](../KSRefinement/TrackingStep.lean) compares these scores for each fixed past and adds twice the one-step total variation error. [TrackingTransfer](../KSRefinement/TrackingTransfer.lean) iterates this comparison. This avoids any assumption of joint measurability of the frame and quantile choices. It does not construct a jointly measurable coupling of the whole path.
 
-[Trajectory.histories_of_normals](../KSRefinement/NormalHistories.lean) applies the comparison to failure of the actual flowed-loop estimate. Its premise remains open. It requires a small normal exceptional event and a tracking relation for that event. Remaining estimates include propagation of the reconstruction, spatial smoothing of the linear and quadratic fields and the deterministic nonlinear flow comparison.
+[Trajectory.histories_of_normals](../KSRefinement/NormalHistories.lean) applies the comparison to failure of the actual flowed-loop estimate. The [reduction to explicit fields](#wilson-comparison-on-explicit-fields) below supplies the relation under a comparison on the normal product.
 
 ## Derivatives at nonzero fluctuation
 
@@ -223,3 +223,11 @@ $$
  \|e_i\|_\infty \le C S^{-12/5} r_i^{47/100}
 $$
 for each complete such path starting sufficiently fine. Here $r_i$ is the fine spacing of step $i$. The hypotheses are deterministic. This proves the error estimate in (T3), independently of the spatial heat and probability estimates in (T1) and (T2).
+
+## Wilson comparison on explicit fields
+
+[SegmentStart](../KSRefinement/SegmentStart.lean) initializes a partial path from the selected periodic gauge. [SegmentExtension](../KSRefinement/SegmentExtension.lean) keeps the logarithms of all the previous endpoints. [SegmentAdvance](../KSRefinement/SegmentAdvance.lean) chooses the next frame and gap before the draw. Every admissible draw with a possible successful completion satisfies the cutoff and extends the path. The proof applies the induction above at each parent.
+
+[SegmentObservable](../KSRefinement/SegmentObservable.lean) proves the route visits the grouped comparison level, even with an initial short group. It identifies the two Wilson products with those computed on the reconstructed fields by separate gauge invariance at each scale.
+
+[Trajectory.refinement_of_fields](../KSRefinement/FieldComparison.lean) proves (P) given `FieldComparison`. For any fixed initial and residual costs, this hypothesis asks for one measurable exceptional set in the independent normals for each route and comparison level. Its probability must be bounded by the stated rare tail. Off this set [Good](../KSRefinement/Observe.lean) must hold simultaneously for all initial connections and residuals satisfying the bounds in (T3). This leaves the stochastic spatial estimates and nonlinear flow comparison open. The hypothesis involves no conditional draw, frame choice or tracking relation.

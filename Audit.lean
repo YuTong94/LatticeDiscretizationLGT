@@ -2594,6 +2594,14 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.Route.Segment.stable
 #check KS.Tile.Route.Segment.t3
 #print axioms KS.Tile.Route.Segment.t3
+#check KS.Tile.Route.segment_tracking
+#print axioms KS.Tile.Route.segment_tracking
+#check KS.Tile.Route.RepresentsSegment.discrepancy
+#print axioms KS.Tile.Route.RepresentsSegment.discrepancy
+#check KS.PhysicalParameters.Trajectory.normals_of_fields
+#print axioms KS.PhysicalParameters.Trajectory.normals_of_fields
+#check KS.PhysicalParameters.Trajectory.refinement_of_fields
+#print axioms KS.PhysicalParameters.Trajectory.refinement_of_fields
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3991,6 +3999,10 @@ run_cmd do
       `KS.Tile.Route.budget_exists,
       `KS.Tile.Route.Segment.stable,
       `KS.Tile.Route.Segment.t3,
+      `KS.Tile.Route.segment_tracking,
+      `KS.Tile.Route.RepresentsSegment.discrepancy,
+      `KS.PhysicalParameters.Trajectory.normals_of_fields,
+      `KS.PhysicalParameters.Trajectory.refinement_of_fields,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

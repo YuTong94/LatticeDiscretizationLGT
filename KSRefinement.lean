@@ -360,6 +360,7 @@ import KSRefinement.FiberQuadratic
 import KSRefinement.FiberSelection
 import KSRefinement.FiberSplit
 import KSRefinement.FiberTrace
+import KSRefinement.FieldComparison
 import KSRefinement.FieldLift
 import KSRefinement.FiniteHeat
 import KSRefinement.FiniteMomentum
@@ -931,7 +932,11 @@ import KSRefinement.Scales
 import KSRefinement.SectionRange
 import KSRefinement.SectorMoment
 import KSRefinement.SeedComparison
+import KSRefinement.SegmentAdvance
+import KSRefinement.SegmentExtension
 import KSRefinement.SegmentIntegral
+import KSRefinement.SegmentObservable
+import KSRefinement.SegmentStart
 import KSRefinement.SelectedDensityGauge
 import KSRefinement.SelectedEvent
 import KSRefinement.SelectedGauge
