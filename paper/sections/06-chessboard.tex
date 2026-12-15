@@ -1,139 +1,209 @@
-\section{A mixed-scale chessboard estimate for exact KS slabs}\label{a-mixed-scale-chessboard-estimate-for-exact-ks-slabs}
+\section{Removing the regularity restrictions by reflection}\label{a-mixed-scale-chessboard-estimate-for-exact-ks-slabs}
 
-\textbf{A second use of reflection positivity handles the earliest exceptional configurations.} The proof applies reflection positivity before any restriction. The regular exponential bound \eqref{eq:R} has already been proved in Section~\ref{coercivity-on-the-entire-regular-set}. The only additional input is an unconditional microscopic version, proved here.
+A regular history gives a moment bound at its last scale. A bound for the probability of leaving that history must also deal with fields for which the conditional calculation has already stopped. The key estimate below is \eqref{eq:R3}. When a tile fails at an earlier scale, we can keep all but eight factors of the chessboard estimate at the present scale. Both reflections are taken in the \emph{original} measure.
+
+Use the slab law \eqref{eq:slab-law} at spacing \(h\) with time step \(ch\). List the spacings tested in \secref{parameters-and-gaussian-inputs} as \(h=r_0<\cdots<r_{j_*}\), allowing \(j_*=0\). Write
+\[
+  n_j=L/r_j,\qquad
+  \mathcal N_j=\mathcal N(r_j)=n_j^2\beta/(cr_j),\qquad
+  \xi=1/50 .
+\]
+Thus \(2\le n_j/n_{j+1}\le s\). The counts in each direction are divisible by \(32\) as soon as the terminal level has at least five dyadic refinements. Write \(V_j\) for the corresponding raw iterate of \eqref{eq:B} and set
+\[
+ G_j=\bigcap_{0\le i\le j}\left\{\max_p q((V_i)_p)<d_i\right\},
+ \qquad G_{-1}=\Omega .
+\]
+For the chord cutoff take \(d_i=\alpha n_i^{-1+\xi}\), increasing \(\alpha>0\) by a fixed factor at the input of a shorter preliminary step only. The distance cutoff also gives \(d_i\asymp n_i^{-1+\xi}\) by the sine formula in \secref{coercivity-on-the-entire-regular-set}. In both cases the thresholds are those used in the regular comparison.
+
+\begin{proposition}[Uniform removal of the restrictions]\label{prop:removal}
+There are constants \(q_*>0\) and \(n_*\) independent of the number of levels and both endpoint meshes such that, for \(n_{j_*}\ge n_*\),
+\[
+  \Prob(G_j^c)\le \exp(-q_* n_j^\xi),\qquad 0\le j\le j_* .
+\]
+The constants may depend on the physical data, the aspect ratio, the grouping ratio and the fixed cutoff coefficients.
+\end{proposition}
 
 \subsection{Geometry and reflection positivity}\label{geometry-and-reflection-positivity}
 
-\textbf{The time sampling is exact.} Use fine spatial mesh \(h\), temporal step \(ch\) with \(c>0\) fixed, and \(L/h,\beta/(ch)\) integers. Write \(U_m\) for the spatial links at time \(mch\) and \(v_m\) for temporal links to the next slice. Let \(K\) be the kernel of the unprojected KS semigroup over one step. With periodic indices the law relative to product probability Haar measure is proportional to
+\paragraph{The exact law.}
+Reflect in a coordinate vertex plane and its opposite. Denote the reflection by \(\theta\), with inversion on reversed links. For every bounded measurable function \(f\) of the links in one closed half, including the links in its two boundary planes,
+\begin{equation}\label{eq:reflection}
+ \E\big[\overline{f(U)}f(\theta U)\big]\ \ge\ 0 .
+\end{equation}
+Indeed, in the time direction the two half products of slab kernels agree upon reflection, by symmetry and simultaneous gauge invariance. Integrating the interiors, with the two boundary slices fixed, gives the squared modulus of one half integral times a positive measure on the boundary.
 
-\[
-\prod_m K(U_m,v_m\cdot U_{m+1}).
-\]
+For a spatial reflection, subdivide each time step into equal intervals and use symmetric splitting of the electric and magnetic semigroups. Insert gauge variables at every substep. Each factor is a positive function of one plaquette, either a magnetic weight or a central electric heat kernel invariant under inversion. Every plaquette lies in one closed half. Split any factors in the boundary planes into equal square roots. Conditional integration of the interiors gives the same squared modulus as before.
 
-Here \((v\cdot U)_{xy}=v_x U_{xy}v_y^{-1}\). Haar integration gives the Gauss projection and this projection commutes with the Hamiltonian.
+Retain the original time slices and multiply the temporal links along each retained interval. This projection commutes with reflection. Changing gauge on the intermediate slices and using Haar invariance leaves the split kernel evaluated at the composite gauge transform of the final slice. At fixed mesh the split kernel tends in \(L^1\) to the exact kernel. For example, under the free bridges the trapezoidal sums converge on continuous paths and the magnetic weights are at most one. Products over the finitely many retained intervals are dominated by the product of free kernels at positive time. The normalizers converge to a positive number, so \eqref{eq:reflection} follows even for discontinuous tests.
 
-\textbf{The original law obeys reflection positivity across vertex planes in all three directions.} Split each time step into equal Trotter intervals and insert temporal links on every subinterval. The joint density is a product of spatial Wilson weights and temporal heat kernels, all central and invariant under inversion. For a pair of opposite vertex planes every plaquette lies in one closed half or on the separating planes. Given links in the planes, the two interiors are conditionally independent reflected copies. This proves reflection positivity for bounded measurable functions of all links in a closed half, including boundary links. Project to the retained spatial slices and multiply temporal links along each retained interval. The projection commutes with the reflections, including reversal of temporal products. Integrating intermediate gauges gives the unprojected split kernel with the composite gauge at the upper endpoint, by Haar invariance and a change of spatial gauges at the internal times. At fixed mesh the split kernels converge in \(L^1\) to the exact kernels. Indeed, conditional on endpoints the magnetic weights are bounded by one and converge along continuous Brownian bridges by Riemann summation. Products are dominated by products of fixed-time electric kernels. This passes the reflection inequality to the exact law. Only spatial and temporal \emph{coordinate} reflections are required, so the time anisotropy is harmless.
+\paragraph{Even numbers of tiles.}
+Tile the torus by closed rectangular boxes with integer sides and even counts in all three directions. Copy functions of the links of a reference tile to tile \(D\) by alternating reflections in each coordinate, writing \(\theta_D f\) for the copy. If \(R\) is the number of tiles and \(f_D\) are nonnegative bounded measurable functions on the reference tile, then
+\begin{equation}\label{eq:chessboard}
+ \E\prod_D \theta_D f_D
+   \le \prod_D \left(\E\prod_C \theta_C f_D\right)^{1/R}.
+\end{equation}
+To see this, give each label \(f\) the positive weight \(w_f=\varepsilon+\E\prod_C\theta_C f\). Among all assignments of the finite set of labels to the tiles, maximize the left side raised to \(R\) and divided by \(\prod_D w_{f_D}\). Among maximizers minimize the number of shared faces with different labels on the two sides.
 
-\textbf{The chessboard inequality works for arbitrary even tile counts.} Tile the fine torus by closed rectangular boxes with integer side lengths, sharing their faces. Assume an even number of tiles in each direction, and orient the copies of a reference tile by alternating reflections in each coordinate. For nonnegative bounded functions \(f_D\) on the reference tile, write \(\theta_D f\) for their oriented copies and \(R\) for the number of tiles. Then
+If there is such a face, cut in its plane and the opposite plane. Copy first one half of the labeling and then the other by reflection. The two new weight products multiply to the square of the old one. By Cauchy--Schwarz for \eqref{eq:reflection}, both new assignments also maximize the ratio. Their mean number of disagreements equals the previous number less all disagreements across the cuts. This contradicts minimality. A constant assignment has ratio at most one. Letting \(\varepsilon\downarrow0\) proves \eqref{eq:chessboard}, even if some constant assignments have expectation zero. In particular, no power-of-two hypothesis on a tile count has entered.
 
-\[
-\mathbb E\prod_D\theta_D f_D
-\ \leq\ \prod_D
-\left(\mathbb E\prod_C\theta_C f_D\right)^{1/R}.
-\]
+\paragraph{Which links does a tile see?}\label{sec:tile-dependence}
+Under a reflection through retained vertices the sign of one offset in \eqref{eq:B} changes. Its weight and the order of the coordinate paths remain unchanged. For a reversed edge the word becomes the inverse of the reflected word. Normalization commutes with quaternionic conjugation, and the straight fallback also transforms correctly. This proves covariance at every depth, including singular averages.
 
-For a proof, add a positive constant to each function and normalize it so the expectation of its full disseminated product equals one. Among all labelings of tiles by this finite family, maximize the expectation, then minimize the number of unequal adjacent labels on the periodic grid. If labels differ across a face, take the reflection in that face's plane and its opposite plane. Cauchy--Schwarz from reflection positivity shows that both configurations obtained by copying either half into the other are maximizers. The average number of disagreements after these two operations equals the old number minus all disagreements across the two cuts. This contradicts minimality. The maximizing labeling is constant and has expectation one. Undo the normalization and pass the additive constant to zero. This proof handles even counts with odd factors.
-
-\textbf{The chosen block map commutes with the required reflections.} To halve each lattice side, use centered offsets \(\delta\in\{-1,0,1\}^3\), with product weights from \((1,2,1)/4\). Let \(T_z(\delta)\) be the transporter from \(2z\) to \(2z+\delta\) in fixed coordinate order. For a positive unit vector \(e\) the coarse link is the unit-quaternion normalization of
-
-\[
-\sum_\delta w(\delta) T_z(\delta)
- U_{2z+\delta,e} U_{2z+\delta+e,e}
- T_{z+e}(\delta)^{-1}.
-\]
-
-Use the central straight transporter when the sum vanishes. Gauge covariance follows by cancellation at path endpoints. A reflection flips one offset sign, leaving its weight and the coordinate order intact. For a reversed coarse edge the entire word becomes the corresponding inverse, and normalization commutes with inversion. The same facts hold at a singular sum. Thus reflections through planes of retained vertices commute with every iterate. In fine lattice units, each coarse link at dyadic depth \(d\) depends only on the box of its straight span enlarged in all directions by \(1+2+\cdots+2^{d-1}=2^d-1\). The claim follows by induction using the one-step word. In particular, a plaquette depends only on its bounding box enlarged by at most one unit of its own lattice, uniformly in depth.
+After \(l\) halvings the links needed for one coarse link lie in the box of its straight span enlarged in each direction by at most \(1+2+\cdots+2^{l-1}=2^l-1\) fine units. Indeed each further application adds one layer of the previous lattice. The corresponding enlargement for a plaquette is strictly less than one unit of its own lattice. This leaves room to reflect a tile test without using links outside the tile.
 
 \subsection{Regular action bound and first failures}\label{regular-action-bound-and-first-failures}
 
-\textbf{Set the geometry of the regularity tests.} Write \(V_j\) for the raw field at the \(j\)-th retained scale \(r_j\), starting at \(r_0=h\). Let \(n_j=L/r_j\) and \(N_j=n_j^2\beta/(c r_j)\). The successive ratios are dyadic, at least two and at most the fixed \(s\) of Section~\ref{finite-taylor-expansions-for-conditional-spatial-comparison}. Stop while all side counts are divisible by 32. We use
+\paragraph{Cost of a fixed number of blockings.}
+There is a deterministic estimate valid on every field,
+\begin{equation}\tag{R1}\label{eq:R1}
+ W(V_j)\le C_s W(V_{j-1}) .
+\end{equation}
+Here is a direct proof including the singular case. Use the chord \(\|g-1\|=(2q(g))^{1/2}\) and work on the cover. For one dyadic step the four output links around \(z\) use only input links based within sup distance five of \(2z\). Let \(D\) be the largest input plaquette chord there. Take the coordinate tree rooted at \(2z\). Moving one edge past the two other coordinate segments of the tree path requires at most ten elementary squares. Backtracking cancels, so in this gauge each needed input link has chord at most \(10D\).
 
+Each word in \eqref{eq:B} has at most eight factors. Its chord is at most \(80D\), by the product triangle inequality. The same bound holds for the displacement of the weighted average \(X\) from \(1\). When \(X\ne0\), the displacement of \(X/\|X\|\) is at most \(2\|X-1\|\), by the reverse triangle inequality. If \(X=0\), use the bound for the straight word itself. Thus the output plaquette chord is at most \(640D\). This argument requires a tree gauge only for estimating one plaquette at a time.
+
+Square and bound the maximum by the local sum of squares. For each displacement in the box the map \(z\mapsto 2z+\text{displacement}\) is injective from the coarse torus into the fine one. The sum over \(z\) therefore has bounded overlap, also across the periodic seam. Iterating through at most \(\log_2 s\) halvings gives \eqref{eq:R1}.
+
+\paragraph{Tile events.}
+In level-\(j\) units take closed cubes of side \(H=8\), with the eight offsets in \(\{0,4\}^3\). Let \(A_{j,D}\) be the event that some plaquette entirely contained in the inner cube \(D_{\rm in}\) has cost at least \(d_j\). The inner cube is \([2,6]^3\) relative to the corner. The margin proved in \secref{sec:tile-dependence} confines the dependence of the event to links of the corresponding closed fine cube.
+
+Every plaquette is tested. In each coordinate the interval it spans has integral endpoints and length at most one. It fits into a translate of \([2,6]\) by a multiple of four. In a single tiling the inner cubes are disjoint. Let \(A_j\) denote the intersection of all tile events in a specified tiling, and put
 \[
- G_j=\{\max_p q((V_i)_p)<d_i\text{ for all }0\le i\le j\},\qquad G_{-1}=\Omega.
+ R_j=\mathcal N_j/8^3,\qquad
+ u_j=\max_{\text{eight offsets}}\Prob(A_j)^{1/R_j}.
 \]
+Each tiling consists of reflected copies of the test. Putting the label \(1\) on the other tiles in \eqref{eq:chessboard} shows that any \(k\) specified distinct tiles of that tiling fail together with probability at most \(u_j^k\).
 
-Here \(d_i\) corresponds to the angle cutoff at level \(i\), so \(d_i\ge c' n_i^{-1+\xi}\), \(\xi=0.02\). We use open regular sets in all the shell integrals. The regular moment bound is
-
+\paragraph{A test with a gap in the history.}
+Fix \(K=200\), so \(2^{K\xi}=16\). Set \(m=\max(0,j-K)\), and let \(B_m=G_m\) if \(m>0\), \(B_0=\Omega\). By \eqref{eq:R} for \(m>0\) and the unconditional estimate \eqref{eq:initial-moment} below for \(m=0\), there is a fixed \(\lambda>0\) such that
 \[
- \mathbb E[{\bf1}_{G_j}\exp(\lambda n_j W(V_j))]
-                 \le \exp(C N_j\log(2+n_j))
+ \E\left[{\bf1}_{B_m}e^{\lambda n_m W(V_m)}\right]
+ \le e^{C\mathcal N_m\log(2+n_m)} .
 \]
+For \(m=0\) this also implies the bound with \(G_0\). On \(A_j\) there are \(R_j\) distinct expensive plaquettes. By \eqref{eq:R1},
+\(d_jR_j\le W(V_j)\le C_s^K W(V_m)\), including when intervening tests fail. Hence for some fixed \(q_*>0\),
+\begin{equation}\tag{R2}\label{eq:R2}
+\begin{aligned}
+ \Prob(A_j\cap B_m)
+ &\le \exp\!\left[-\lambda n_m d_j R_j/C_s^K+
+                       C\mathcal N_m\log(2+n_m)\right]\\
+ &\le \exp(-4q_* n_j^\xi R_j).
+\end{aligned}
+\end{equation}
+Indeed \(1\le n_m/n_j\le s^K\), \(\mathcal N_m/R_j\le 8^3s^{3K}\), and \(n_m d_j\ge c' n_j^\xi\). The power pays for the logarithm per tile once the smallest side count is sufficiently large. The gap of \(K\) scales in \eqref{eq:R2} is what will pay for the loss of eight tiles below.
 
-for small fixed \(\lambda>0\).
+\paragraph{One earlier failure.}
+For \(i<j\), one tile \(D\) at level \(i\), and any choices of the two offsets, we claim
+\begin{equation}\tag{R3}\label{eq:R3}
+  \Prob(A_j\cap A_{i,D})\le u_j^{R_j-8}u_i .
+\end{equation}
+Group the level-\(j\) tiles into cubes of \(2\times2\times2\) tiles. Each count of these larger cubes is even. In level-\(j\) units the earlier tile has side \(8r_i/r_j<8\). In each coordinate one of the two choices of grouping, shifted by one tile, contains its whole interval in a single double interval. Thus all links on which \(A_{i,D}\) depends lie in one larger cube.
 
-\textbf{A fixed number of blockings has a uniform deterministic curvature bound.} For a finite box around one output plaquette, gauge fix a coordinate tree. Each remaining link is a loop formed by the tree paths and one edge. Commuting adjacent coordinate steps and removing backtracking expresses it as a product of a bounded number of conjugated fine plaquettes or their inverses. The number is bounded in terms of \(s\) since all paths are confined to a box of fixed size in the input lattice and the torus is sufficiently large. The geodesic distance of each fixed link to identity is therefore bounded by a fixed multiple of the largest input plaquette distance in the box. In this gauge the composite map is smooth in a neighborhood of identity with nonzero normalizing denominators, and equals identity on the identity input. Since \(q\) is comparable to squared distance, the output plaquette energy is bounded by \(C_s\) times the sum of the input plaquette energies there. Outside the small neighborhood, enlarge the constant by using \(q\le2\) and the presence of an input plaquette of energy above a fixed threshold. Bounded overlap gives
+In this exceptional cube discard the eight level-\(j\) tests and keep the earlier test only. Label each other cube by the intersection of its eight level-\(j\) tests. The enlarged event bounds the left side of \eqref{eq:R3}. Apply \eqref{eq:chessboard} to these \(R_j/8\) cubes. Copying the ordinary label everywhere gives \(A_j\), so the ordinary factors together cost at most \(u_j^{R_j-8}\).
 
+Copying the exceptional label gives \(R_j/8\) distinct earlier tile tests on \emph{one} level-\(i\) tiling. In fact each reflecting plane has coordinate a multiple of four in level-\(i\) units. Reflection preserves the corner class modulo eight for either earlier offset. The image tiles have positive side and lie in distinct larger cubes with disjoint interiors, so no two coincide, even modulo the periods. Covariance of the raw map identifies the events. The subset bound at level \(i\) now gives at most \(u_i^{R_j/8}\) for this copied event. Its \(8/R_j\)-th power is the remaining factor in \eqref{eq:R3}. Neither application uses a conditioned measure.
+
+\paragraph{Closing the induction.}
+Put \(x_j=q_*n_j^\xi\) and \(M_j=\sum_{i=0}^j8R_i u_i\), with \(M_j=0\) for negative \(j\). Choose a maximizing tiling at level \(j\). Use \eqref{eq:R2} on \(B_m\) and cover \(B_m^c\) by earlier tile events, applying \eqref{eq:R3} to each before summing. This gives
 \[
-W(V_j)\le C_s W(V_{j-1}).
-\tag{R1}\label{eq:R1}
+ u_j^{R_j}
+ \le e^{-4x_jR_j}+u_j^{R_j-8}M_{j-K}.
 \]
+For \(j\le K\) the first term alone suffices. In particular the displayed recurrence holds also at \(j=K\).
 
-\textbf{The events used in the chessboard argument have a margin.} At level \(j\), tile by closed cubes of side \(H=8\) in its own lattice units, with offset in \(\{0,H/2\}^3\). A tile event \(A_{j,D}\) says that some plaquette lying entirely in its inner cube at distance at least two from all faces has energy at least \(d_j\). Its dependence is confined to the closed fine preimage of that tile. These inner cubes over the eight tilings cover every plaquette. In each coordinate the needed integer interval has length at most one and fits in one of the intervals \([8k+2,8k+6]\) or \([8k+6,8k+10]\). Write \(R_j=N_j/H^3\), and put
-
+Increase the lower bound on \(n_{j_*}\) so that \(x_j\ge1\), \(32R_j\le e^{x_j}\), and \(x_{j-1}\ge x_j+1\) for \(j>0\). This is possible since \(R_j=O(n_j^3)\) and \(n_{j-1}\ge2n_j\). We prove simultaneously
 \[
-u_j=\max_{\text{eight offsets}}
-\mathbb P\!\left(\bigcap_D A_{j,D}\right)^{1/R_j}.
+ u_j\le e^{-2x_j},\qquad M_j\le\tfrac12 e^{-x_j}.
 \]
+By induction \(M_{j-K}\le \tfrac12 e^{-16x_j}\), since \(x_{j-K}\ge16x_j\) when \(j\ge K\). If \(u_j>e^{-2x_j}\), division by \(u_j^{R_j}\) yields \(1\le e^{-2x_jR_j}+1/2<1\). Thus the new contribution \(8R_j u_j\) is at most \(e^{-x_j}/4\). The previous sum \(M_{j-1}\) is also at most \(e^{-x_j}/4\), proving the induction from the empty sum.
 
-The events are reflected copies within each tiling. For any subset of \(k\) tiles of one tiling, the probability all \(k\) events occur is at most \(u_j^k\), by the chessboard inequality with label one elsewhere.
+The covering by eight tilings gives
+\begin{equation}\tag{R4}\label{eq:R4}
+ \Prob(G_j^c)\le M_j\le\tfrac12e^{-q_*n_j^\xi}
+       \le C n_j^3 e^{-q_*n_j^\xi}.
+\end{equation}
+This proves Proposition~\ref{prop:removal} subject only to the initial estimate.
 
-\textbf{A configuration bad in every tile is expensive if a sufficiently early level is regular.} Let \(A_j\) be the intersection of all tile events in one tiling. On \(A_j\) the selected plaquettes are distinct, so \(W(V_j)\ge d_j R_j\). Fix an integer \(K\) with \(2^{K\xi}>8\), and take \(m=\max(0,j-K)\). The deterministic curvature estimate through at most \(K\) steps gives \(W(V_j)\le C_K W(V_m)\), with \(C_K\) fixed. Since \(n_m/n_j\) is bounded by a fixed constant, \eqref{eq:R} at \(m\) gives
+\subsection{The microscopic estimate for the KS measure}\label{microscopic-estimate-for-the-ks-measure}
 
+We prove
+\begin{equation}\label{eq:initial-moment}
+ \E e^{\lambda n_0 W(V_0)}
+ \le \exp\!\big(C\mathcal N_0\log(2+n_0)\big)
+\end{equation}
+for fixed \(\lambda>0\), without any plaquette restriction. The two ingredients are a pointwise estimate on one slab and a lower bound for the full partition function. In particular we do not need a lower bound on a conditional normalizer.
+
+Write \(E=2n_0^2\) for the number of spatial links, \(t=ch\), \(W_s\) for the spatial plaquette sum on a slice, and
 \[
- \mathbb P(A_j\cap G_m)\le
- \exp\left[-\lambda n_m d_j R_j/C_K+C N_m\log(2+n_m)\right]
- \le e^{-c_{\rm tail} n_j^\xi R_j}.
- \tag{R2}\label{eq:R2}
+ D(X,Y)=\sum_e q(X_e^{-1}Y_e).
 \]
-
-For \(m=0\) use the unconditional microscopic estimate below, so \(G_0\) can be omitted. The inequality holds once the minimum side is sufficiently large. The omission of the intervening \(K-1\) restrictions is intentional.
-
-\textbf{A second chessboard inequality absorbs earlier failures without an estimate on irregular densities.} Fix an earlier level \(i<j\), any of its eight tilings, and one tile event \(A_{i,D}\). Group the chosen level-\(j\) tiling into supercells of \(2\times2\times2\) tiles. There are eight choices of grouping, obtained by shifting the supercell origin by zero or one tile per coordinate. Because the earlier tile has side \(H r_i/r_j<H\) in level-\(j\) units, one choice places its whole support inside a single supercell. Call that supercell exceptional. Discard the eight level-\(j\) events there, keep only \(A_{i,D}\) there, and keep the intersection of the eight level-\(j\) events in every other supercell. Apply the chessboard inequality at supercell size.
-
-The normal supercell label disseminates exactly \(A_j\), giving a factor at most \(u_j^{R_j-8}\) from the \(R_j/8-1\) normal supercells. The exceptional label disseminates \(R_j/8\) distinct earlier tile events on \emph{one common earlier tiling}. Indeed, every supercell reflection plane has coordinate an integer multiple of \(H/2\) in level-\(i\) units. Reflection in such a plane preserves the earlier tiling of offset zero or \(H/2\) in that coordinate. The images lie in distinct supercells and the block map is reflection covariant. A second application of the earlier-level chessboard bound therefore gives a factor at most \((u_i^{R_j/8})^{8/R_j}=u_i\). Thus
-
+By the chord triangle inequality and two incidences per link,
 \[
-\mathbb P(A_j\cap A_{i,D})\le u_j^{R_j-8}u_i.
-\tag{R3}\label{eq:R3}
+ D(X,Y)\le 2D(X,Z)+2D(Y,Z),\qquad
+ W_s(X)\le2W_s(Z)+16D(X,Z).
 \]
+For the second bound compare the products around each plaquette, square, and use Cauchy--Schwarz on the four displacements. The temporal plaquettes between adjacent slices contribute exactly \(D(U_m,v_m\cdot U_{m+1})\), including at the time seam.
 
-No independence assumption is involved. Replacing \eqref{eq:R3} by a plain union bound on earlier failures before extracting the \(R_j\)-th root would lose the estimate.
-
-\textbf{The recurrence closes with the growing threshold exponent.} Taking the maximizing tiling at level \(j\), \eqref{eq:R2} and \eqref{eq:R3} imply for \(j>K\)
-
+\paragraph{A one-link estimate.}\label{sec:radial-moment}
+Let \(P_u\) denote the free semigroup, with generator \(\mathcal L=-GC_e/2\) on one link. Put \(y=\frac12\Tr X\), \(q=1-y\). On radial functions \(\mathcal L=(G/8)((1-y^2)\partial_y^2-3y\partial_y)\). For \(k\ge1\),
 \[
- u_j^{R_j}\le e^{-c_{\rm tail} n_j^\xi R_j}
- +u_j^{R_j-8}\sum_{0\le i\le j-K}8R_i u_i .
+ \mathcal L q^k
+   =\frac{Gk}{8}q^{k-1}\big[3y+(k-1)(1+y)\big]
+   \le Gk^2 q^{k-1}.
 \]
-
-Every failure through \(m\) is covered by one of these earlier tile events. The first \(K+1\) levels use just \eqref{eq:R2} without a regularity condition. Suppose inductively \(u_i\le e^{-c_1 n_i^\xi}\) for all earlier levels, where \(0<c_1<c_{\rm tail}\). If \(u_j>e^{-c_1 n_j^\xi}\), division by \(u_j^{R_j}\) gives
-
+Starting at the identity and integrating the generator identity gives \(P_u q^k(I)\le k!(Gu)^k\) by induction. Independence and translation now give, for the product process,
 \[
- 1\le e^{-(c_{\rm tail}-c_1)n_j^\xi R_j}
-   + C\sum_{i\le j-K} n_i^3 e^{-c_1(n_i^\xi-8n_j^\xi)} .
+ \E_X^{\,0} e^{b D(X,X_u)}\le 2^E
+       \quad\text{if}\quad b\ge0,\quad bGu\le1/2 .
 \]
+The free kernel at \(t/2\) is bounded by \((Ch^{-3/2})^E\), by summing \(n^2 e^{-(n^2-1)Gt/16}\) per link in \eqref{eq:free-kernel}.
 
-The right side tends to zero since \(n_i^\xi-8n_j^\xi\ge(1-8\cdot2^{-K\xi})n_i^\xi\) and the side counts grow at least geometrically backwards. This proves the induction. A union bound over the eight coverings and all levels gives
-
+\paragraph{Suppression at the endpoints.}\label{sec:slab-suppression}
+Choose \(\rho=h^{-1}\min\{c/(2G),1/(32Gc)\}\). Split the free kernel at \(t/2\). In the integral over \(Z\), use
 \[
- \mathbb P(G_j^c)\le C n_j^3 e^{-c_1 n_j^\xi}.
- \tag{R4}\label{eq:R4}
+ 2 e^{2\rho D(X,Y)}
+ \le e^{8\rho D(X,Z)}+e^{8\rho D(Y,Z)} .
 \]
-
-\subsection{Microscopic estimate for the KS measure}\label{microscopic-estimate-for-the-ks-measure}
-
-\textbf{A short-time kernel bound starts the induction without any small-field assumption.} Use the bi-invariant distance \(d\) in the Casimir normalization, so \(q(g)\asymp d(g,I)^2\). Write \(E\) for the number of spatial links in a slice and \(W_s(X)\) for the spatial plaquette sum. With \(t=ch\), the Feynman--Kac weight is \(\exp[-4(Gh^2)^{-1}\int_0^t W_s(X_u)\,du]\) under independent link Brownian motion of generator \(-GC_e/2\). The fixed compact-group heat kernel has the usual small-time Gaussian upper bound and a lower bound of order \(h^{-3/2}\) for endpoints within a fixed multiple of \(\sqrt h\). Dropping the potential gives
-
+In each term integrate the weighted half kernel by the one-link estimate and bound the other half by its supremum. Since the potential is nonnegative, this gives
 \[
-K(X,Y)\le (C h^{-3/2})^E
-  \exp\bigg[-\frac{c'}h\sum_e d(X_e,Y_e)^2\bigg].
+ K_h(t;X,Y)\le P_t(X,Y)
+ \le (Ch^{-3/2})^E e^{-2\rho D(X,Y)} .
 \]
+In particular this is a Gaussian upper bound in the sum of the squared link distances.
 
-To also retain spatial suppression, keep the potential only up to \(t/2\), and bound the remaining transition density by its free supremum. Set \(D_e=\sup_{u\le t/2}d(X_{u,e},X_e)\). The product triangle inequality around a plaquette and bounded edge incidence give \(W_s(X)\le C_1 W_s(X_u)+C_2\sum_e D_e^2\). After reducing the coefficient retained in the nonnegative potential, this gives
-
+For spatial suppression split the interacting kernel at \(t/2\) and bound its second half by the same free supremum. Put \(V=4W_s/(Gh^2)\). By convexity of the exponential, the total mass of the first half satisfies
 \[
-K(X,Y)\le (C h^{-3/2})^E e^{-c'' W_s(X)/h}
-             \mathbb E_X e^{\lambda\sum_e D_e^2/h}
-\le (C' h^{-3/2})^E e^{-c'' W_s(X)/h}.
+\begin{aligned}
+ (e^{-tH_h/2}1)(X)
+ &=\E_X^{\,0}\exp\!\left[-\int_0^{t/2} V(X_u)\dd u\right]\\
+ &\le\frac2t\int_0^{t/2}\E_X^{\,0}e^{-t V(X_u)/2}\dd u
+ \le 2^E e^{-2\rho W_s(X)} .
+\end{aligned}
 \]
+Indeed \(4\rho\le (t/2)4/(Gh^2)\), and the comparison of spatial costs leaves a factor \(e^{32\rho D(X,X_u)}\) with \(32\rho Gu\le1/2\). This use of a single intermediate time avoids a maximal estimate on paths. Taking the geometric mean gives
+\begin{equation}\label{eq:joint-suppression}
+ K_h(t;X,Y)
+ \le (Ch^{-3/2})^E e^{-\rho(W_s(X)+D(X,Y))}.
+\end{equation}
 
-Here \(\lambda\) can be made arbitrarily small by reducing \(c''>0\). Each factor has a bounded exponential moment by the maximal Gaussian tail for a single compact-group Brownian path. For instance, embed \(SU(2)\) as the unit sphere in four real coordinates. Each coordinate has bounded drift and quadratic-variation rate, so the exponential martingale bound and a union bound over coordinates give this tail, using comparability of chordal and geodesic distance. Taking the geometric mean of the two kernel bounds and multiplying over slabs gives \((C h^{-3/2})^{E\beta/t}\exp[-c'''W(V_0)/h]\).
-
-\textbf{A crude lower bound on the normalizing integral suffices.} Restrict all spatial and temporal links to a ball of radius \(\sqrt h\) about identity, with Haar cost at most \(C N_0\log(2+n_0)\) in the negative logarithm. Both endpoints of each link kernel are then within \(C\sqrt h\) of identity. The free density is at least \((c' h^{-3/2})^E\). Under the free bridge, each link at every intermediate time has mean squared distance from identity at most \(C h\). For the first half of the interval this follows by bounding the remaining heat kernel by its supremum and dividing by the endpoint lower bound. For the second half, reverse time. Consequently \(\mathbb E W_s(X_u)\le C E h\) on the bridge. Jensen's inequality bounds its expected Feynman--Kac weight from below by \(e^{-CE}\). Combining the bounds, for some fixed \(s>0\),
-
+\paragraph{A positive trial function for the normalization.}\label{sec:partition-floor}
+Choose an integer \(m\asymp h^{-1}\) with \(m\ge2\) and \(m\ge32/(Gh)\). Set \(b(X)=1-q(X)/2\) on one link and \(F(U)=\prod_e b(U_e)^m\). Differentiation by the same radial formula gives
 \[
-\mathbb E e^{s n_0 W(V_0)}
- \le \exp\{C N_0\log(2+n_0)\}.
+ \frac G2 C_e b^m
+ =\frac{Gm}{16} b^{m-1}\big[3-(m+2)q\big]
+ \le\frac{Gm}{16}(3-mq)b^m .
 \]
+The inequality holds even at \(b=0\). Summing over links supplies a negative term \(-Gm^2D(I,U)F/16\), which pays for \(V(U)F\) since \(W_s(U)\le16D(I,U)\). Thus \(H_hF\le A F\) for \(A=3GmE/16\). Positivity of the semigroup, applied to the derivative of \(e^{Au}e^{-uH_h}F\), gives \(e^{-uH_h}F\ge e^{-Au}F\).
 
-This proves the unconditional initial estimate used in \eqref{eq:R2}.
+The function \(F\) need not be gauge invariant. Use the invariant unit vector \(1\) and \(0\le F\le1\) to obtain
+\[
+ Z_h=\Tr_{\mathcal H_h^{\rm phys}}e^{-\beta H_h}
+ \ge \|e^{-\beta H_h/2}1\|_2^2
+ \ge e^{-\beta A}\|F\|_2^2 .
+\]
+Restricting all spatial links to a ball of radius \(m^{-1/2}\) gives \(b^m\ge c'>0\) there and Haar mass at least \(c''m^{-3/2}\) per link. Since \(\beta A=O(\mathcal N_0)\), we get
+\(\log Z_h\ge-C\mathcal N_0\log(2+n_0)\).
+
+For comparison the local kernel lower bound gives the same conclusion. If all slice and gauge links have distance \(O(\sqrt h)\) to the identity, the free density is at least \((c'h^{-3/2})^E\) by \eqref{eq:free-kernel}. For a single link under the free bridge, the marginal on the first half is dominated by a constant times the free marginal from the initial endpoint. This follows by dividing the supremum of the remaining kernel by the endpoint lower bound. Reverse time on the second half. The first radial moment gives mean squared distance \(O(h)\) from the identity throughout. Thus the bridge mean of \(W_s\) is \(O(Eh)\), and Jensen's inequality bounds its mean Feynman--Kac weight from below by \(e^{-CE}\). The cost of the link restrictions in the negative logarithm is \(O(\mathcal N_0\log(2+n_0))\).
+
+Finally multiply \eqref{eq:joint-suppression} over the \(\beta/t\) slabs. The exponential is \(e^{-\rho W(V_0)}\) and \(\rho/n_0>0\) is independent of the mesh. Integrating against product probability Haar measure and using the lower bound for \(Z_h\) proves \eqref{eq:initial-moment} for \(\lambda\le\rho/n_0\). This completes the proof of Proposition~\ref{prop:removal}.

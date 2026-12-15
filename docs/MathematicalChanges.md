@@ -93,6 +93,12 @@ The proof tracks the factor in front of the fine curl sum from the tent weights 
 
 The [operator inequality](Comparison.md#reflection-with-bounded-functions) now includes complex half-space observables. The proof of the chessboard inequality permits an arbitrary finite label set and three independent even tile counts. It regularizes the positive weights in the maximization, leaving the tests and measure unchanged. This also proves the inequality when some constant assignments have zero probability. Reflection positivity is invoked only for the unrestricted exact measure.
 
+### 20. The gap between tested scales and the initial moment, §6
+
+[The revised removal argument](../paper/sections/06-chessboard.tex) gives the deterministic chord loss even at singular averages. It applies both chessboard inequalities before restricting the original measure. With a gap of 200 steps the cutoff exponent gives a factor 16, enough to cover the eight missing factors. Simultaneous induction on the current failure probability and the cumulative sum absorbs the polynomial count.
+
+The microscopic proof now averages one magnetic insertion time and uses the exact radial generator. A positive product polynomial controls the full partition function by comparison with the invariant constant function. The product polynomial itself need not be gauge invariant. The bridge lower estimate is retained as a separate calculation.
+
 ## Scope of the machine checks
 
 The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. Section 11 remains an optional alternative. No statement from that approach is used to establish (P).
