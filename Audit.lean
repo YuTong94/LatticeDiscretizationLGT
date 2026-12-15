@@ -2408,6 +2408,34 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.Route.Steps.forward_ac
 #check KS.Tile.Route.Steps.reverse_law
 #print axioms KS.Tile.Route.Steps.reverse_law
+#check KS.Decay.Rotation.lintegral_op
+#print axioms KS.Decay.Rotation.lintegral_op
+#check KS.Tile.ShellChart.FrameComparison.selected
+#print axioms KS.Tile.ShellChart.FrameComparison.selected
+#check KS.Tile.ShellChart.GaugePair.links
+#print axioms KS.Tile.ShellChart.GaugePair.links
+#check KS.Tile.ShellChart.GaugePair.density
+#print axioms KS.Tile.ShellChart.GaugePair.density
+#check KS.Tile.ShellChart.GaugePair.free_map
+#print axioms KS.Tile.ShellChart.GaugePair.free_map
+#check KS.Tile.ShellChart.GaugePair.normalized
+#print axioms KS.Tile.ShellChart.GaugePair.normalized
+#check KS.Tile.ShellChart.GaugePair.transfer
+#print axioms KS.Tile.ShellChart.GaugePair.transfer
+#check KS.Tile.ShellChart.gauge_pair_radius
+#print axioms KS.Tile.ShellChart.gauge_pair_radius
+#check KS.Tile.ShellChart.step_bound
+#print axioms KS.Tile.ShellChart.step_bound
+#check KS.Tile.drawCost_le
+#print axioms KS.Tile.drawCost_le
+#check KS.Tile.common_recovery
+#print axioms KS.Tile.common_recovery
+#check KS.Tile.recovery_bounds
+#print axioms KS.Tile.recovery_bounds
+#check KS.Tile.Route.Steps.recovered
+#print axioms KS.Tile.Route.Steps.recovered
+#check KS.PhysicalParameters.Trajectory.replay_draws
+#print axioms KS.PhysicalParameters.Trajectory.replay_draws
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3712,6 +3740,20 @@ run_cmd do
       `KS.Trial.backward_law,
       `KS.Tile.Route.Steps.forward_ac,
       `KS.Tile.Route.Steps.reverse_law,
+      `KS.Decay.Rotation.lintegral_op,
+      `KS.Tile.ShellChart.FrameComparison.selected,
+      `KS.Tile.ShellChart.GaugePair.links,
+      `KS.Tile.ShellChart.GaugePair.density,
+      `KS.Tile.ShellChart.GaugePair.free_map,
+      `KS.Tile.ShellChart.GaugePair.normalized,
+      `KS.Tile.ShellChart.GaugePair.transfer,
+      `KS.Tile.ShellChart.gauge_pair_radius,
+      `KS.Tile.ShellChart.step_bound,
+      `KS.Tile.drawCost_le,
+      `KS.Tile.common_recovery,
+      `KS.Tile.recovery_bounds,
+      `KS.Tile.Route.Steps.recovered,
+      `KS.PhysicalParameters.Trajectory.replay_draws,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

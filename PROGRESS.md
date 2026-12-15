@@ -8,6 +8,7 @@
 
 [`Trajectory.refinement`](KSRefinement/PhysicalTrajectory.lean) uses one remaining input, `Trajectory.Histories`. The latter requires an exceptional-set bound and a uniform comparison for the nonlinear Wilson flow under the actual replayed law. The next mathematical work is in §§8–9.
 
+* [Trajectory.replay_draws](KSRefinement/PhysicalDraws.lean) provides the one-step Gaussian comparison in every admissible small frame on a common set of full replay measure. The [precise scope](docs/Slice.md#conditional-draws-along-the-physical-replay) separates this conditional statement from bounds for the composition of the draws.
 * [The conditional law](docs/Slice.md#identifying-the-backward-kernel) of the free links is identified on the replay marginal. The one-step chart applies at positive finite mass and the required support margins.
 * [The clipped quantile draw](docs/Slice.md#the-first-derivative-for-the-physical-chart) has a uniform displacement bound for the physical shell. The proof uses exponential locality and half-turn symmetries of the determinant and interaction terms.
 * [The replay initial field](docs/Slice.md#initial-field-under-the-physical-replay) is now constructed with a measurable frame and the required bound, uniformly in the finer cutoff.

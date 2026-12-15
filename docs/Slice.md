@@ -69,4 +69,19 @@ The constants are chosen before the periods, the incoming ratio and the backgrou
 3. [CountableConditional](../KSRefinement/CountableConditional.lean) tests the conditional distribution on finite intersections of a countable topological basis. One null set suffices for all Borel events and all normalizing factors. [TrialConditional](../KSRefinement/TrialConditional.lean) applies this result to the restricted trial pushforward.
 4. The comparison of stopped and reconstructed measures gives absolute continuity of the replay marginal with respect to this pushforward, including the later cutoffs.
 
-The identity uses the given coarse field. Applying the draw in a newly chosen small gauge, composing the reconstructions across scales and proving the slice bounds remain necessary.
+## Conditional draws along the physical replay
+
+[Trajectory.replay_draws](../KSRefinement/PhysicalDraws.lean) combines the measurable initial choice with all the one-step statements. For every positive coarse cutoff there are common $z,d_0>0$, $L\ge0$ and a threshold for the terminal level. For every finer cutoff, on a set of full replay measure, at **every** step and for **every** periodic gauge giving coarse link distances at most $d\le d_0$, the following hold.
+
+* Fix the internal tree of the sampled fine field. Extend the chosen coarse gauge to the fine vertices by keeping its value constant in each cell. The law of this representative under the backward kernel differs by at most $4|J|\exp(-(z^2/8)t^{-1/50})$ in total variation from the law of the smooth reconstruction evaluated at $F(\xi)$.
+* Here $t$ is the physical incoming variance, $J$ is the source index set, $\xi$ is a vector of independent standard normals and $F$ is measurable in $\xi$. For all $\xi$,
+  $$
+    \|F(\xi)-\sqrt t\,\xi\|_\infty\le L(d+t^{49/100})t.
+  $$
+  On the smaller normal box $F(\xi)$ lies in the shrinking shell box.
+
+[SelectedGauge](../KSRefinement/SelectedGauge.lean) transports the exact constraint solution throughout the retained set, using the sharp bound only on its physical coordinate. [SelectedReadout](../KSRefinement/SelectedReadout.lean) identifies the effect on spacetime links. [SelectedDensityGauge](../KSRefinement/SelectedDensityGauge.lean) and [SelectedLawGauge](../KSRefinement/SelectedLawGauge.lean) prove the pointwise density identity and then the equality of the normalized laws after a change of variables with absolute determinant one. Thus rotation of the input frame needs no new exceptional set or error term.
+
+[DrawScale](../KSRefinement/DrawScale.lean) absorbs the finite-volume error into the bound using $t=\rho/(N2^i)$ and the upper bound on the stride. [RecoveryBounds](../KSRefinement/RecoveryBounds.lean) uses both the preliminary and repeated central margins. [RecoveryRoute](../KSRefinement/RecoveryRoute.lean) transfers the estimates to one full-measure set for the entire route.
+
+The map $F$ may be chosen separately at each input. The result compares conditional laws. To deduce the successful-history estimate one must still control the composition of the reconstructions, the contributions of the linear and quadratic random fields on the slice, and the nonlinear Wilson flow.

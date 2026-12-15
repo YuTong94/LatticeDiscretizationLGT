@@ -92,6 +92,7 @@ import KSRefinement.BoxSolution
 import KSRefinement.BoxTangent
 import KSRefinement.CanonicalArray
 import KSRefinement.CanonicalSchedule
+import KSRefinement.CarriedDraw
 import KSRefinement.CasimirPower
 import KSRefinement.CauchyIntegral
 import KSRefinement.CellDistance
@@ -268,6 +269,7 @@ import KSRefinement.DifferentiatedLimit
 import KSRefinement.DirectionalReach
 import KSRefinement.DiskBounds
 import KSRefinement.DistinctAliases
+import KSRefinement.DrawScale
 import KSRefinement.Dyadic
 import KSRefinement.DyadicCount
 import KSRefinement.DyadicEstimate
@@ -383,6 +385,7 @@ import KSRefinement.GaugeCell
 import KSRefinement.GaugeInitial
 import KSRefinement.GaugeIntervals
 import KSRefinement.GaugePacking
+import KSRefinement.GaugePairRadius
 import KSRefinement.GaugePasting
 import KSRefinement.GaugePeriodic
 import KSRefinement.GaugeRoutes
@@ -694,6 +697,7 @@ import KSRefinement.PeriodicTwist
 import KSRefinement.PeriodicVariations
 import KSRefinement.Phase
 import KSRefinement.Physical
+import KSRefinement.PhysicalDraws
 import KSRefinement.PhysicalExistence
 import KSRefinement.PhysicalGrid
 import KSRefinement.PhysicalRay
@@ -772,6 +776,9 @@ import KSRefinement.Realization
 import KSRefinement.Reconstructed
 import KSRefinement.Reconstruction
 import KSRefinement.ReconstructionBound
+import KSRefinement.RecoveryBounds
+import KSRefinement.RecoveryRoute
+import KSRefinement.RecoveryStep
 import KSRefinement.RectangularDecay
 import KSRefinement.RectifiedIntegral
 import KSRefinement.RectifiedRows
@@ -832,6 +839,7 @@ import KSRefinement.RotatedContraction
 import KSRefinement.RotatedFunctions
 import KSRefinement.RotatedMatrix
 import KSRefinement.RotatedTrial
+import KSRefinement.RotationVolume
 import KSRefinement.RoundedResponse
 import KSRefinement.RowControl
 import KSRefinement.RowVelocity
@@ -845,8 +853,12 @@ import KSRefinement.SectionRange
 import KSRefinement.SectorMoment
 import KSRefinement.SeedComparison
 import KSRefinement.SegmentIntegral
+import KSRefinement.SelectedDensityGauge
 import KSRefinement.SelectedEvent
+import KSRefinement.SelectedGauge
 import KSRefinement.SelectedGraph
+import KSRefinement.SelectedLawGauge
+import KSRefinement.SelectedReadout
 import KSRefinement.SeriesLimit
 import KSRefinement.SeriesPower
 import KSRefinement.SharpBlock
@@ -1202,6 +1214,7 @@ import KSRefinement.UniformMinimum
 import KSRefinement.UniformPatch
 import KSRefinement.UniformPerturbation
 import KSRefinement.UniformPulled
+import KSRefinement.UniformRecovery
 import KSRefinement.UniformRoot
 import KSRefinement.UniformSpan
 import KSRefinement.UniformStep
