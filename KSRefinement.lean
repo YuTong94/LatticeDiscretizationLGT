@@ -221,6 +221,9 @@ import KSRefinement.EnergySpectrum
 import KSRefinement.EnergyWeight
 import KSRefinement.EnergyWell
 import KSRefinement.Envelope
+import KSRefinement.EquilibriumAction
+import KSRefinement.EquilibriumGauge
+import KSRefinement.EquilibriumRepeat
 import KSRefinement.Euclidean
 import KSRefinement.EvenCut
 import KSRefinement.ExactBoard
@@ -482,6 +485,7 @@ import KSRefinement.PeriodicResponse
 import KSRefinement.PeriodicSlabLaw
 import KSRefinement.PeriodicStationary
 import KSRefinement.PeriodicTwist
+import KSRefinement.PeriodicVariations
 import KSRefinement.Phase
 import KSRefinement.Physical
 import KSRefinement.PhysicalExistence
@@ -623,6 +627,7 @@ import KSRefinement.ShellWord
 import KSRefinement.ShiftOrder
 import KSRefinement.ShiftSandwich
 import KSRefinement.ShiftTail
+import KSRefinement.ShiftedMultiplier
 import KSRefinement.ShiftedRows
 import KSRefinement.SideTransport
 import KSRefinement.SignalEquation
