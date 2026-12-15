@@ -127,6 +127,14 @@ For (P) only the phase and five signed transport terms enter the initial action.
 
 The proof of the exchange bound uses the splitting from §6.1. That splitting depends only on the fixed-lattice kernel construction in §1.4. Thus the forward reference creates no circular dependence.
 
+### 25. Gaussian comparison on the actual grids, §§3–4 and 10
+
+The first variations of the short stationary path give two link velocities and a spatial flux. Section 3 takes their [integrated quadratic energy](../KSRefinement/EndpointPower.lean) and uses the [two endpoint moments](../KSRefinement/PinnedOscillator.lean) without division by the spatial frequency. The factor in the coefficient at a microscopic site is $t^3$ in output units. Each angle contributes $t^2$ and the action contributes $t^{-1}$. The bilinear coefficient includes the factor $1/2$.
+
+* The inverse estimate uses square-summable data. The analytic strip argument uses [persistence of a lower bound](../KSRefinement/StripInverse.lean) and the [half-derivative moment](../KSRefinement/StripSummation.lean). The comparison only needs Hölder exponent $1/2$.
+* (G5r) bounds the magnetic weight. For (G6) the [vertex-weighted sum](../KSRefinement/DyadicResidual.lean) pays for one fine difference. The [gauge estimate](../KSRefinement/DyadicGauge.lean) uses the exact sum of the vertex weights. This removes the multilinear interpolation argument.
+* The [assigned energy](../KSRefinement/RootEnergy.lean) compares the three channels on a parent and its eight children. With weight sufficiently small, the [array bound](../KSRefinement/GaussianCoefficient.lean) has exponent $3/16$ uniformly over both initial dyadic depths. This is the exponent chosen by [the orbit construction](../KSRefinement/OrbitConstruction.lean). The working exponent in §§4 and 10 is $1/8$. Neither specialization changes (P).
+
 ## Scope of the machine checks
 
 The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. The alternative in Section 11 of the archive is omitted from the revision. The dependency audit checks independence of that approach.

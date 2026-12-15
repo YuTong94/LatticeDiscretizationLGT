@@ -1,6 +1,6 @@
 # Gaussian interpolation and the diagonal Taylor operator
 
-The formulas below use the output spacing as length unit, as in §§3 and 4 of the [manuscript](../manuscript/KS_spatial_refinement_revised.tex). Names are relative to the namespace `KS`. The first question concerns the constrained quadratic problem. The second concerns the nonlinear Taylor recursion. The latter uses the [local interaction bounds](LoopCoefficients.md) and [one-step integral estimates](Uniformity.md) proved separately for the physical construction.
+The formulas below use the output spacing as length unit, as in §§3 and 4 of the [revised paper](../paper/KS_spatial_refinement.pdf). Names are relative to the namespace `KS`. The first question concerns the constrained quadratic problem. The second concerns the nonlinear Taylor recursion. The latter uses the [local interaction bounds](LoopCoefficients.md) and [one-step integral estimates](Uniformity.md) proved separately for the physical construction.
 
 ## Differential of the SU(2) block map
 
@@ -53,7 +53,7 @@ For a second identity, subtract from the tree-fixed field the reference lift of 
 [The actual spaces and symbols](../KSRefinement/FiberMaps.lean) include all $N^3$ fine aliases, the three directions of every link and the coarse momentum $\theta\in[-\pi,\pi]^3$. The positive integer $N$ is the ratio of spacings. The aliases $m_i=0,\ldots,N-1$ give the phases at $(\theta_i+2\pi m_i)/N$. The real norm on each array is its complex Euclidean norm. Origin aliases and harmonic components are included, also for $N=1$.
 
 * [Fiber.G1](../KSRefinement/FiberProjection.lean) proves the bound on the sum of the squared link norm and squared physical gradient norm. It uses the explicit orthogonal projection $P=I-M^*(MM^*)^{-1}M$. [Fiber.estimate](../KSRefinement/FiberCoercivity.lean) instantiates the abstract proof in [Gaussian.lean](../KSRefinement/Gaussian.lean) with the [tent symbols](../KSRefinement/Tent.lean). [Fiber.G1_sum](../KSRefinement/FiberProjection.lean) sums the result over arbitrary finite sets of fibers.
-* [Slab.hessian_action](../KSRefinement/SlabModes.lean) identifies the Hessian with twice the sum of the pulled-back endpoint energies times $N^2$. This starts with the quadratic oscillator endpoint formula of §3. The [longitudinal and transverse decomposition](../KSRefinement/SlabPlane.lean) also covers zero spatial momentum.
+* The [two moments of the pinned equation](../KSRefinement/PinnedOscillator.lean) and [summation of the endpoint energies](../KSRefinement/EndpointPower.lean) in §3 give the actual face weights at all frequencies. [The physical Taylor coefficient](../KSRefinement/TrackQuadratic.lean) is computed from the first variations of the short solution. An additional [oscillator calculation](../KSRefinement/SlabModes.lean) in the library checks the expression from the archived §3.
 * [Slab.G2](../KSRefinement/SlabHessian.lean) gives existence and uniqueness of the inverse and a uniform bound on the $H^2$ norm of the field and the Euclidean norm of the multiplier. Its only parameter restrictions are $c>0$, $N>0$, and the real momentum box. The constant depends on $c$.
 
 For a time phase $p$, spatial lattice eigenvalue $r\in[0,8]$, and aspect ratio $c$, put $u=1-\operatorname{Re}p$ and $S_j(x)=\sum_{n\ge0}x^n/(2n+j)!$. The [oscillator calculation](../KSRefinement/OscillatorForm.lean) yields electric weight $1/c$ and magnetic weight
@@ -80,7 +80,7 @@ The proof first continues the [saddle operator](../KSRefinement/ContinuedSystem.
 
 [Slab.G3_cell and Block.G3_cell](../KSRefinement/GaussianCell.lean) give the bounds with the mass taken at a single prescribed center for the entire enlarged cell. The input is any bounded field. The price of $D$ neighboring layers is a factor $e^{D\alpha}$ in the constant. Pairs more than a unit apart are covered by the size bound on the two gradients. [Block.G4_field](../KSRefinement/GaussianFieldComposition.lean) then proves the identity directly as equality of operators on such inputs. The proof sums absolute values over both the final and the intermediate coordinates before interchanging the two series.
 
-[Slab.G5](../KSRefinement/WilsonVariation.lean) compares the slab and Wilson forms directly on each Fourier fiber. It uses the [oscillator series error](../KSRefinement/WilsonWeight.lean) and moves one curl onto the test function. [Dyadic.G6](../KSRefinement/DyadicEstimate.lean) proves
+The revised (G5r) is the [face weight comparison](../KSRefinement/WilsonWeight.lean) used in [the doubled grid estimate](../KSRefinement/DyadicSymbol.lean). The library also proves the archived first variation [Slab.G5](../KSRefinement/WilsonVariation.lean). [Dyadic.G6](../KSRefinement/DyadicEstimate.lean) proves
 
 $$
   \|T_{1/N,1}v - I T_{1/(2N),1}v\|_{H^1_{1/N}}

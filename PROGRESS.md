@@ -1,12 +1,8 @@
 # Lean formalization progress
 
-## Paused on 15 December 2026
+## Publication revision
 
-The physical theorem (P) is proved unconditionally. The remaining task is to make every result retained in the paper correspond to a machine-checked statement, using only the strength needed in the proof. The [revised paper](paper/KS_spatial_refinement.pdf) at `a4bb0e0` preserves the archived wording of (P), its physical model, quantifiers and rate. The original sources and PDF are unchanged.
-
-* `59a99d7` added the contour checks and a direct test of the full physical statement. Lean 4.19.0 replayed 24,858 declarations, including 17,812 theorem entries in 1,667 modules.
-* `a80a03d`, `5204139` and `a4bb0e0` revised §§1, 6–7 and 2, respectively. The PDF was built twice and the changed pages were reviewed. The [correspondence](docs/Correspondence.md) maps 151 of 176 labels to 655 distinct declarations. This count includes definitions and entries whose scope still needs review.
-* Resume with §3. A preliminary local draft of the slab moments and constrained inverse is separate from the checked paper. Finish the half-Hölder bound, the weighted Fourier comparison of adjacent grids and the assigned energy estimate. Then reconcile §§4–5 and 8–10, finish the correspondence and repeat the full build and independent checks. The earlier external replay covers `5dedd91` only.
+The central result is proved. The current pass matches each retained step of the paper to the proof used for (P). The latest [Gaussian section](paper/sections/03-gaussian.tex) uses the pinned moments and the weighted sum over eight aliases. It fixes the uniform coefficient exponent at $3/16$, with $1/8$ used in the comparison of laws. The changed pages were inspected and independent TeX builds gave identical PDFs. The next checks concern the finite expansion, coercivity, the slice estimates, Wilson flow and the final comparison.
 
 ## Verification status
 
@@ -28,7 +24,7 @@ The publication revision is in progress. It retains the archived manuscript, the
 
 [The paper statement](KSRefinement/PaperStatement.lean) now quantifies directly over the physical inputs and arbitrary numerator and denominator bases. [The model audit](docs/ModelAudit.md) and [mathematical change log](docs/MathematicalChanges.md) record the Pauli, trace, Hamiltonian and Wilson flow calculations and the distinction between machine checks and interpretation.
 
-The [separate typeset revision](paper/KS_spatial_refinement.pdf) retains the archived wording and display of (P). The [interim correspondence](docs/Correspondence.md) checks 151 labels against 655 distinct compiled declarations. Sections 2, 6 and 7 now follow the checked real-variable and finite-grid arguments. The estimates in §§3–5 and 8–9 are under review. The [build instructions](paper/README.md) distinguish the two manuscripts.
+The [separate typeset revision](paper/KS_spatial_refinement.pdf) retains the archived wording and display of (P). The [interim correspondence](docs/Correspondence.md) checks 152 labels against 751 distinct compiled declarations. Sections 2, 3, 6 and 7 follow the verified arguments. The remaining entries in §§4–5 and 8–10 are under review. The [build instructions](paper/README.md) distinguish the two manuscripts.
 
 [The reflection argument](docs/Comparison.md#reflection-with-bounded-functions) now covers bounded complex observables and finite families of labels on rectangular boards with three arbitrary even tile counts.
 
