@@ -50,6 +50,10 @@ The criterion [`PhysicalParameters.concrete_trace`](KSRefinement/ConcreteTrace.l
 * Microscopic `SeedData` and the exceptional-set and Wilson-flow estimates in `Model.Success`.
 * [`Tile.StepEstimates`](KSRefinement/ConcreteStep.lean) for the prescribed steps. These require the fine plaquette margin at the minimum, volume-independent derivative row bounds for the five explicit coefficients and localization of the rescaled energy. See the [uniformity guide](docs/Uniformity.md) for the current bounds.
 
+## Derivative estimates
+
+At `c791d8d` the [full value estimate](KSRefinement/TiltValues.lean) for the coefficients is uniform in the lattice dimensions and incoming depth at small curvature. At `bc3a9b5` the [interpolation theorem](KSRefinement/TiltInterpolation.lean) reduces the remaining derivative bound to first-derivative decay for individual roots and unweighted coordinate bounds through order eleven. The [Jacobian of the reconstructed free variables](KSRefinement/GlobalJacobian.lean) has uniform exponential rows and columns on the entire extended domain. Extending these estimates to each logarithm and inherited density is still necessary.
+
 ## Verification
 
-The project-wide audit including `concrete_trace` examined **13,842 safe declarations** in **756 modules**, including **9,620 theorem entries**. It found only `propext`, `Quot.sound` and `Classical.choice`. The [verification guide](docs/Verification.md) explains how to reproduce the checks and how to read conditional results.
+The project-wide audit including `concrete_trace` and `TrimBounds.link_decay` examined **13,967 safe declarations** in **773 modules**, including **9,716 theorem entries**. It found only `propext`, `Quot.sound` and `Classical.choice`. The [verification guide](docs/Verification.md) explains how to reproduce the checks and how to read conditional results.

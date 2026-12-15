@@ -477,6 +477,14 @@ For the derivative condition it suffices to bound the entries of orders one thro
 
 Suppose a summand at $z$ has a first derivative in coordinate $i$ bounded by $A\exp(-\theta d(i,z))$, and all its coordinate derivatives through order eleven have unweighted bound $B$. [Two applications of the mean value theorem](../KSRefinement/CoordinateInterpolation.lean) with step $s=\exp(-\theta d(i,z)/2)$ bound a further derivative by $(2A+B)s$. [Iteration and symmetry](../KSRefinement/AnchoredDerivative.lean) give decay in any one chosen index through order ten. [Splitting and summing](../KSRefinement/AnchoredSum.lean) then give a two-coordinate bound for the full sum. [The resulting criterion](../KSRefinement/TiltInterpolation.lean) is uniform in the periods. Proving these first-derivative and unweighted higher derivative estimates for all actual summands remains necessary.
 
+[The componentwise cutoff](../KSRefinement/TrimJacobian.lean) has a diagonal Jacobian. For the [reconstruction maps](../KSRefinement/GlobalJacobian.lean) from the full Gaussian variable to $y$ and then $z$, Lean proves global smoothness and uniform exponential rows and columns of both Jacobians. In particular, if $C_u$ bounds the derivative of the scalar cutoff and $D$ is the inverse root bound, the [response of a fine link coordinate](../KSRefinement/JacobianDecay.lean) satisfies
+
+$$
+ |\partial_i z_j(w)|\le (2C)(2D C_u)e^{-\min(\eta,\rho)d(i,j)}
+$$
+
+for every $w$, with $C,\eta$ from the hard chart and $\rho$ the Morse decay rate.
+
 **Local changes can have small interior effects even when the matrices do not agree exactly.** Suppose two matrices obey the same inverse estimate and have forward row bounds $C_1,C_2$ at rate $\eta$. Let $\epsilon$ bound the unweighted rows of the difference restricted to both indices inside the radius-$M$ ball about $x$. For $Q=V/(g/2)$, `Controlled.local_change_le` proves
 
 $$

@@ -259,6 +259,7 @@ import KSRefinement.GaussianLifts
 import KSRefinement.GaussianMatrix
 import KSRefinement.GaussianMoments
 import KSRefinement.GibbsTrace
+import KSRefinement.GlobalJacobian
 import KSRefinement.GlobalODE
 import KSRefinement.GlobalTilt
 import KSRefinement.Graded
@@ -325,6 +326,7 @@ import KSRefinement.InverseConsequences
 import KSRefinement.InverseDecay
 import KSRefinement.Invertible
 import KSRefinement.Iteration
+import KSRefinement.JacobianDecay
 import KSRefinement.JetBound
 import KSRefinement.JetPair
 import KSRefinement.KSReflection
@@ -732,6 +734,7 @@ import KSRefinement.TrialTransfer
 import KSRefinement.TrialVolume
 import KSRefinement.TriangularMap
 import KSRefinement.TrimBounds
+import KSRefinement.TrimJacobian
 import KSRefinement.TrimRegularity
 import KSRefinement.TrimSolution
 import KSRefinement.TwistedIdentity
