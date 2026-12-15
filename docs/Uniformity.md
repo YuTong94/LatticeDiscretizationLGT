@@ -167,6 +167,8 @@ $$
 $$
 [The solution at $x$](../KSRefinement/EnergyWell.lean) blocks exactly to $B$ and satisfies $\|z(x)\|_\infty\le 2C(L+\mathrm{originCost}(k))\delta$. This bound depends on the grouping depth and does not give the improved plaquette factor in (7).
 
+[The multiplier equation](../KSRefinement/MinimumEquations.lean) holds at this very solution. For the free energy $E$ and the Jacobian $J$ of the hard equation, $\nabla E(z)=J(z)^\top p$ with $\max(\|z\|_\infty,\|p\|_\infty)\le D\delta$. The constant is chosen before the periods, incoming ratio and coarse field. [The proof](../KSRefinement/ChartMultiplier.lean) applies the transpose of the inverse chart derivative to the gradient. Stationarity and the vanishing normal term put the result in the range of the linear constraint transpose. The right inverse then recovers $p$ with a uniform norm bound.
+
 For $\|v\|_\infty\le a$, the average $H(v)=2\int_0^1(1-u)E''(x+uv)\,du$ also has gap $b/4$. [Taking the directional derivative of a whole row](../KSRefinement/RowVelocity.lean) provides the weighted bounds along these segments. `EnergyWell.morse` supplies a positive square root $S$ with weighted bounds on both $S$ and $S^{-1}$, and proves $E(x+v)-E(x)=\|Sv\|_2^2/2$. The spectral logarithm is controlled at the same rate. The [smooth substitution](#the-smooth-morse-substitution) below uses the same minimum and a smaller uniform radius.
 
 For the classical energy ($t=0$), [`Flat.uniform_classical_minimum`](../KSRefinement/ReferenceGap.lean) supplies the reference gap and proves the full `EnergyWell` conclusion on all positive periods. At zero curvature the size estimate gives $x=0$. The regularity of the interaction is still required.

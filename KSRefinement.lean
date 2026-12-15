@@ -69,6 +69,7 @@ import KSRefinement.CellGrowth
 import KSRefinement.ChannelPower
 import KSRefinement.ChannelTranslation
 import KSRefinement.Chart
+import KSRefinement.ChartMultiplier
 import KSRefinement.ChartRules
 import KSRefinement.ChartSmoothBox
 import KSRefinement.ChartTrace
@@ -420,6 +421,7 @@ import KSRefinement.MeshProduct
 import KSRefinement.Microscopic
 import KSRefinement.MicroscopicMultiplier
 import KSRefinement.Minimum
+import KSRefinement.MinimumEquations
 import KSRefinement.MinimumScale
 import KSRefinement.MirrorFace
 import KSRefinement.MixedBoard
