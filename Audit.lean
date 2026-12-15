@@ -944,6 +944,14 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Flat.classical_reference_gap
 #check KS.Flat.uniform_classical_minimum
 #print axioms KS.Flat.uniform_classical_minimum
+#check KS.Decay.sylvester_gap
+#print axioms KS.Decay.sylvester_gap
+#check KS.Decay.Functions.root
+#print axioms KS.Decay.Functions.root
+#check KS.Decay.RootControl.difference
+#print axioms KS.Decay.RootControl.difference
+#check KS.Flat.fine_root_control
+#print axioms KS.Flat.fine_root_control
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1516,6 +1524,10 @@ run_cmd do
       `KS.Flat.uniform_penalty,
       `KS.Flat.classical_reference_gap,
       `KS.Flat.uniform_classical_minimum,
+      `KS.Decay.sylvester_gap,
+      `KS.Decay.Functions.root,
+      `KS.Decay.RootControl.difference,
+      `KS.Flat.fine_root_control,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

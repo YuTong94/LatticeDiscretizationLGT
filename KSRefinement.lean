@@ -383,6 +383,7 @@ import KSRefinement.OpenApproximation
 import KSRefinement.OrthogonalBounds
 import KSRefinement.OscillatorForm
 import KSRefinement.OscillatorSeries
+import KSRefinement.PairDecay
 import KSRefinement.ParameterRate
 import KSRefinement.ParametricWords
 import KSRefinement.Parseval
@@ -416,6 +417,7 @@ import KSRefinement.PolarHessian
 import KSRefinement.PolarMatrix
 import KSRefinement.PolynomialCore
 import KSRefinement.PolynomialEnergy
+import KSRefinement.PositiveRoot
 import KSRefinement.PositiveWeight
 import KSRefinement.ProductQuantile
 import KSRefinement.ProjectedMass
@@ -598,6 +600,7 @@ import KSRefinement.SupercellPattern
 import KSRefinement.SurfaceAverage
 import KSRefinement.SurfaceBox
 import KSRefinement.SurfaceInequality
+import KSRefinement.Sylvester
 import KSRefinement.SymmetricArray
 import KSRefinement.SystemAnalytic
 import KSRefinement.SystemSymmetry
@@ -677,6 +680,7 @@ import KSRefinement.UniformHistory
 import KSRefinement.UniformMinimum
 import KSRefinement.UniformPatch
 import KSRefinement.UniformPulled
+import KSRefinement.UniformRoot
 import KSRefinement.UniformSpan
 import KSRefinement.UniformVariation
 import KSRefinement.VertexPlane

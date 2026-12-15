@@ -384,7 +384,9 @@ $$
  E(m+v)-E(m)=\tfrac12\lVert S(v)v\rVert_2^2.
 $$
 
-The proof of this identity does not establish the Jacobian formula or the required bounds on all derivatives of the nonlinear substitution.
+**The positive square root has a uniform perturbation estimate.** For positive roots $S,T$ with weighted row bounds $U$ and inverse bounds $D$, the [Sylvester operator](../KSRefinement/Sylvester.lean) $Z\mapsto SZ+ZT$ has gap $2/D$ and weighted row bound $2U$ in the max metric on pairs of coordinates. The [paired inverse](../KSRefinement/UniformRoot.lean) is exponentially summable with constants independent of the periods. Applying it to $S^2-T^2$ gives [a bound on $S-T$](../KSRefinement/PairDecay.lean) in the same type of row norm at a smaller positive exponent. The proof uses the triangle inequality to transfer the exponential weight on the separation of the two indices through the inverse.
+
+The Jacobian formula and the higher derivative bounds of the nonlinear substitution require further arguments.
 
 **Local changes can have small interior effects even when the matrices do not agree exactly.** Suppose two matrices obey the same inverse estimate and have forward row bounds $C_1,C_2$ at rate $\eta$. Let $\epsilon$ bound the unweighted rows of the difference restricted to both indices inside the radius-$M$ ball about $x$. For $Q=V/(g/2)$, `Controlled.local_change_le` proves
 
