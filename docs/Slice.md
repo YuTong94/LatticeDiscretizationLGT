@@ -99,3 +99,12 @@ The [tracking condition](../KSRefinement/RouteTracking.lean) is a relation betwe
 * [TrackingStep](../KSRefinement/TrackingStep.lean) compares these scores for each fixed past and adds twice the one-step total variation error. [TrackingTransfer](../KSRefinement/TrackingTransfer.lean) iterates this comparison. This avoids any assumption of joint measurability of the frame and quantile choices. It does not construct a jointly measurable coupling of the whole path.
 
 [Trajectory.histories_of_normals](../KSRefinement/NormalHistories.lean) applies the comparison to failure of the actual flowed-loop estimate. Its premise remains open. It requires a small normal exceptional event and a tracking relation for that event. The Taylor reconstruction, the spatially smoothed linear and quadratic fields and the deterministic nonlinear flow comparison are the main outstanding estimates.
+
+## Derivatives at nonzero fluctuation
+
+[CubeExpansion](../KSRefinement/CubeExpansion.lean) works with background logarithms on the cover and independent Morse coordinates on a cubic torus of side $i+1$. For every finite $n$, under regularity of the input interaction, there is a fixed product ball and a subexponential sequence $u(i)$ bounding the joint derivatives of the reconstructed free variables and their absolute angles through order $n$. The radius and majorant are independent of the incoming ratio. The radius can depend on $n$.
+
+* [EntryAverage](../KSRefinement/EntryAverage.lean) differentiates the weighted Hessian integral along the entire displaced segment with a moving center. [CubeMorse](../KSRefinement/CubeMorse.lean) uses the smallness of the center and the displacement to keep that segment inside the energy chart, then controls the positive square root by the Sylvester equation.
+* [CubeBackward](../KSRefinement/CubeBackward.lean) differentiates the actual inverse on a product ball. The cutoff is inactive there. The inverse size estimate places the graph inside the forward chart, and injectivity selects the branch at every point. The final hard constraint uses the existing joint implicit estimate.
+
+These direct estimates still contain dimension factors. A Taylor estimate uniform in the side length needs further control.

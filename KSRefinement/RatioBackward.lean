@@ -20,22 +20,6 @@ variable {p q : ℝ}
 
 open Decay
 
-theorem shift_small (hr : 0 < s) :
-    ∃ r : ℝ, 0 < r ∧ ∀ m i y, ‖y‖ < r → ‖Q.cubeShift m i y‖ < s := by
-  have hd := mul_pos zero_lt_two Q.d.inverse_pos
-  refine ⟨min (Q.P.σ/2/12) (min (Q.P.u/2) (s/(2*Q.d.inverse))),
-    lt_min Q.small_cube (lt_min (half_pos Q.P.cutoff) (div_pos hr hd)),?_⟩
-  intro m i y hy
-  obtain ⟨h₁,h₂⟩ := lt_min_iff.mp hy
-  have hu := Q.cube_near i ((norm_fst_le y).trans h₁.le)
-  have hv := (norm_snd_le y).trans_lt h₂
-  letI := fineMetric (i+1) (i+1) k
-  have he := (Q.center_control hu m).2.inverse_size Q.d.window
-    ((trimBox_strict Q.P.cutoff y.2).trans Q.P.top.room)
-  apply he.trans_lt
-  rw [trimBox_inside Q.P.cutoff (lt_min_iff.mp hv).1.le,mul_comm]
-  exact (lt_div_iff₀ hd).mp (lt_min_iff.mp hv).2
-
 theorem shift_comparison (hA : A.Regular) (h : A.ComparedAt p) :
     ∃ s : ℝ, 0 < s ∧ ∃ u : ℕ → ℝ, Subexponential u ∧
     ∀ i j l n y, ‖y‖ < s →
@@ -62,14 +46,6 @@ theorem shift_comparison (hA : A.Regular) (h : A.ComparedAt p) :
     (Q.forward J U _) (Q.forward I U _)] at hb
   rw [mul_assoc (2*Q.d.inverse)]
   exact hb.trans (mul_le_mul_of_nonneg_left (hh i j l n y.1 hx _ (he J i y hy₂)) hd)
-
-theorem argument_small (ha : 0 < s) :
-    ∃ r : ℝ, 0 < r ∧ ∀ m i y, ‖y‖ < r → ‖(y.1,Q.cubeArgument m i y)‖ < s := by
-  obtain ⟨a,h₁,_,hh⟩ := Q.shifted_ball ha
-  obtain ⟨b,h₂,hb⟩ := Q.shift_small (half_pos ha)
-  refine ⟨min a b,lt_min h₁ h₂,fun m i y hy => ?_⟩
-  obtain ⟨ha',hb'⟩ := lt_min_iff.mp hy
-  exact hh i m y.1 ((norm_fst_le y).trans_lt ha') _ (hb m i y hb')
 
 theorem argument_comparison (hA : A.Regular) (h : A.ComparedAt p) :
     ∃ s : ℝ, 0 < s ∧ ∃ u : ℕ → ℝ, Subexponential u ∧

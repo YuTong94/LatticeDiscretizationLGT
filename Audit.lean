@@ -2466,6 +2466,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.PhysicalParameters.Trajectory.histories_of_normals
 #check KS.PhysicalParameters.Trajectory.refinement_of_normals
 #print axioms KS.PhysicalParameters.Trajectory.refinement_of_normals
+#check KS.Smooth.displaced_bound
+#print axioms KS.Smooth.displaced_bound
+#check KS.Tile.ShellChart.displaced_average
+#print axioms KS.Tile.ShellChart.displaced_average
+#check KS.Tile.ShellChart.displaced_forward
+#print axioms KS.Tile.ShellChart.displaced_forward
+#check KS.Tile.ShellChart.displaced_shift
+#print axioms KS.Tile.ShellChart.displaced_shift
+#check KS.Tile.ShellChart.displaced_free_graph
+#print axioms KS.Tile.ShellChart.displaced_free_graph
+#check KS.Tile.ShellChart.displaced_angles
+#print axioms KS.Tile.ShellChart.displaced_angles
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3799,6 +3811,12 @@ run_cmd do
       `KS.PhysicalParameters.Trajectory.tracking_bound,
       `KS.PhysicalParameters.Trajectory.histories_of_normals,
       `KS.PhysicalParameters.Trajectory.refinement_of_normals,
+      `KS.Smooth.displaced_bound,
+      `KS.Tile.ShellChart.displaced_average,
+      `KS.Tile.ShellChart.displaced_forward,
+      `KS.Tile.ShellChart.displaced_shift,
+      `KS.Tile.ShellChart.displaced_free_graph,
+      `KS.Tile.ShellChart.displaced_angles,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

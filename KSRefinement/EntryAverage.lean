@@ -5,7 +5,7 @@ import KSRefinement.IntervalJet
 # Joint derivatives of a centered, segment-averaged Hessian
 
 The center varies with the background. The displacement is kept as
-an independent parameter until its derivatives are taken at zero.
+an independent parameter, including at nonzero displacement.
 -/
 noncomputable section
 namespace KS.Smooth
@@ -51,35 +51,39 @@ theorem Subexponential.centeredCost {u v : ℕ → ℝ} (hu : Subexponential u)
   exact (Subexponential.const zero_le_two).mul (hu.compose
     (h₁.max ((hv.compose h₁ n).add h₁)) n)
 
-theorem centered_bound (hP : AtBound (n+3) P (x,c x) C)
-    (hc : AtBound (n+1) c x D) (hx : ‖x‖ ≤ 1) :
-    EntryBound n (centeredAverage P c) (x,0) (centeredCost n C D) := by
-  refine ⟨mul_nonneg zero_le_two (AtBound.compCost_nonneg n hP.nonneg _),fun i j => ?_⟩
-  let z : E × (I → ℝ) := (x,0)
+theorem displaced_bound {v : I → ℝ}
+    (hP : ∀ t ∈ Icc (0:ℝ) 1, AtBound (n+3) P (x,c x + t • v) C)
+    (hc : AtBound (n+1) c x D) (hx : ‖(x,v)‖ ≤ 1) :
+    EntryBound n (centeredAverage P c) (x,v) (centeredCost n C D) := by
+  have hC := (hP 0 (left_mem_Icc.mpr zero_le_one)).nonneg
+  refine ⟨mul_nonneg zero_le_two (AtBound.compCost_nonneg n hC _),fun i j => ?_⟩
+  let z : E × (I → ℝ) := (x,v)
   let F (p : (E × (I → ℝ)) × ℝ) := (p.1.1,c p.1.1 + p.2 • p.1.2)
-  have hF (t) : F (z,t) = (x,c x) := by simp [F,z]
   let G (p : (E × (I → ℝ)) × ℝ) := 2*(1-p.2) * verticalHessian P (F p) i j
-  have hH := (hP.hessian.entry i j)
   have hs : OnFiber (n+1) G z := by
-    intro t _
+    intro t ht
     have hl : ContDiffAt ℝ (↑(n+1:ℕ)) F (z,t) :=
       (contDiffAt_fst.comp _ contDiffAt_fst).prodMk
         ((hc.smooth.comp _ (contDiffAt_fst.comp _ contDiffAt_fst)).add
           (contDiffAt_snd.smul (contDiffAt_snd.comp _ contDiffAt_fst)))
-    have hb := hH.smooth
-    rw [← hF t] at hb
+    have hb : ContDiffAt ℝ (↑(n+1:ℕ)) (fun q => verticalHessian P q i j) (F (z,t)) :=
+      ((hP t ht).hessian.entry i j).smooth
     exact (contDiffAt_const.mul (contDiffAt_const.sub contDiffAt_snd)).mul (hb.comp _ hl)
   refine hs.mean_bound ?_
   intro t ht
-  have hid := AtBound.unitBall (x := z)
-    (norm_prod_le_iff.mpr ⟨hx,by simp [z]⟩) n
+  have hid := AtBound.unitBall (x := z) hx n
   have hg := AtBound.comp (f := Prod.fst) (x := z) (hc.lower (Nat.le_succ n)) hid.fst
   have hv := (hid.snd.smul t).mono (show |t| * 1 ≤ 1 by rw [mul_one,abs_of_nonneg ht.1]; exact ht.2)
   have hu := hid.fst.prod (hg.add hv)
-  have hh := hH.lower (Nat.le_succ n)
-  rw [← hF t] at hh
+  have hh : AtBound n (fun q => verticalHessian P q i j) (F (z,t)) C :=
+    ((hP t ht).hessian.entry i j).lower (Nat.le_succ n)
   have hw : |2*(1-t)| ≤ 2 := abs_le.mpr (by constructor <;> linarith [ht.1,ht.2])
   exact ((AtBound.comp (f := fun y => F (y,t)) (x := z) hh hu).smul (2*(1-t))).mono
-    (mul_le_mul_of_nonneg_right hw (AtBound.compCost_nonneg n hP.nonneg _))
+    (mul_le_mul_of_nonneg_right hw (AtBound.compCost_nonneg n hC _))
+
+theorem centered_bound (hP : AtBound (n+3) P (x,c x) C)
+    (hc : AtBound (n+1) c x D) (hx : ‖x‖ ≤ 1) :
+    EntryBound n (centeredAverage P c) (x,0) (centeredCost n C D) :=
+  displaced_bound (fun _ _ => by simpa using hP) hc (norm_prod_le_iff.mpr ⟨hx,by simp⟩)
 
 end KS.Smooth

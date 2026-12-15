@@ -230,6 +230,7 @@ import KSRefinement.CubeChart
 import KSRefinement.CubeClassical
 import KSRefinement.CubeDeviation
 import KSRefinement.CubeEquation
+import KSRefinement.CubeExpansion
 import KSRefinement.CubeGauge
 import KSRefinement.CubeGeometry
 import KSRefinement.CubeGerm

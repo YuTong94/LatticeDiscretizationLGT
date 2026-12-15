@@ -37,18 +37,6 @@ variable {S : Schedule} {A : Interaction S} {k m n N T : ℕ} [NeZero N] [NeZero
 open Finset Real
 variable {p q : ℝ}
 
-theorem shifted_ball {a : ℝ} (ha : 0 < a) :
-    ∃ s : ℝ, 0 < s ∧ s ≤ Q.P.σ/2/12 ∧ ∀ i m x, ‖x‖ < s →
-      ∀ v : CubeSlice i k, ‖v‖ < a/2 → ‖(x,Q.cubeCenter m i x + v)‖ < a := by
-  obtain ⟨s,hs,hh,hy⟩ := Q.small_center_graph (half_pos ha)
-  refine ⟨s,hs,hh,fun i m x hx v hv => ?_⟩
-  have he := hy m i x hx
-  have h₁ := (norm_fst_le _).trans_lt he
-  have h₂ := (norm_snd_le _).trans_lt he
-  rw [Prod.norm_def]
-  exact max_lt (h₁.trans (half_lt_self ha)) ((norm_add_le ..).trans_lt
-    ((add_lt_add h₂ hv).trans_eq (add_halves a)))
-
 theorem shifted_hessian (hA : A.Regular) (h : A.ComparedAt p) :
     ∃ s r : ℝ, 0 < s ∧ 0 < r ∧ ∃ u : ℕ → ℝ, Subexponential u ∧
     ∀ i j l n x, ‖x‖ < s → ∀ v : CubeSlice i k, ‖v‖ < r → ∀ a b,
