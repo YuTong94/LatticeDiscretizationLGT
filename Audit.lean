@@ -2838,6 +2838,16 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.WilsonHeat.physical_motion
 #check KS.WilsonHeat.physical_regularity
 #print axioms KS.WilsonHeat.physical_regularity
+#check KS.WilsonHeat.exact_block
+#print axioms KS.WilsonHeat.exact_block
+#check KS.WilsonHeat.LinkSlope.block
+#print axioms KS.WilsonHeat.LinkSlope.block
+#check KS.WilsonHeat.walk_taylor
+#print axioms KS.WilsonHeat.walk_taylor
+#check KS.WilsonHeat.Second.blockRate
+#print axioms KS.WilsonHeat.Second.blockRate
+#check KS.WilsonHeat.Motion.block_deriv
+#print axioms KS.WilsonHeat.Motion.block_deriv
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -4357,6 +4367,11 @@ run_cmd do
       `KS.WilsonHeat.Evolves.window,
       `KS.WilsonHeat.physical_motion,
       `KS.WilsonHeat.physical_regularity,
+      `KS.WilsonHeat.exact_block,
+      `KS.WilsonHeat.LinkSlope.block,
+      `KS.WilsonHeat.walk_taylor,
+      `KS.WilsonHeat.Second.blockRate,
+      `KS.WilsonHeat.Motion.block_deriv,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

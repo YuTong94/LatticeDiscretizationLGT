@@ -1460,6 +1460,9 @@ import KSRefinement.WeightedTensor
 import KSRefinement.WeightedTests
 import KSRefinement.WeightedTransport
 import KSRefinement.Wilson
+import KSRefinement.WilsonBlockSlope
+import KSRefinement.WilsonBlockVelocity
+import KSRefinement.WilsonBlocking
 import KSRefinement.WilsonCarry
 import KSRefinement.WilsonCell
 import KSRefinement.WilsonDistance
@@ -1473,6 +1476,7 @@ import KSRefinement.WilsonPeak
 import KSRefinement.WilsonPhysicalTime
 import KSRefinement.WilsonPlaquette
 import KSRefinement.WilsonRegularity
+import KSRefinement.WilsonSideVelocity
 import KSRefinement.WilsonSmoothing
 import KSRefinement.WilsonVariation
 import KSRefinement.WilsonVelocity

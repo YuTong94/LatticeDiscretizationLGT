@@ -98,3 +98,13 @@ $$
  A'=A+LT,\qquad B'=B+(J+2KL+2A'L)T.
 $$
 [WilsonVelocity](../KSRefinement/WilsonVelocity.lean) expresses the link derivatives using the covariant first differences and bounds their ordinary variation. [WilsonDistance](../KSRefinement/WilsonDistance.lean) differentiates the relative transport of two links. This gives the distance estimate directly from the difference of their angular velocities.
+
+## Blocking the fine trajectory
+
+For $n=M m$, [WilsonBlocking](../KSRefinement/WilsonBlocking.lean) takes the ordered product of $m$ fine links along each aligned coarse edge. The four sides of a rectangle agree exactly after subdivision, including repeated traversals of the torus. [WilsonBlockSlope](../KSRefinement/WilsonBlockSlope.lean) proves that length and slope bounds with constants $A,B$ pass to these products with the same constants at the new spacing $b=1/M$.
+
+[WilsonSideVelocity](../KSRefinement/WilsonSideVelocity.lean) differentiates the product and writes the result as a sum of parallel-transported velocities. With $V_i=n\,U_i'U_i^*$ as above and $W_i$ a blocked link starting at the fine vertex $x$, [WilsonBlockVelocity](../KSRefinement/WilsonBlockVelocity.lean) gives
+$$
+ \|W_i' W_i^*- b V_i(x)\|\le b^2(J+2KL).
+$$
+To establish consistency with the coarse equation, one also needs the velocity computed by the coarse Wilson stencil on these same products.
