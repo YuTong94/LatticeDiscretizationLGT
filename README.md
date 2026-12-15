@@ -25,6 +25,7 @@ This repository contains a research draft and a Lean 4 formalization for the $2+
 | Conditional on a regular color-invariant interaction, microscopic data, full-group curvature gain, coefficient localization and successful histories | [`grouped_trace`](KSRefinement/GroupedTrace.lean) | Chooses the microscopic tolerance and proves all preliminary margins. |
 | Verified on all positive periods | [`KS.Flat.gaussLift_minimum`](KSRefinement/GaussianMinimum.lean) | Identifies the periodic Gaussian minimizer and its value at every positive incoming ratio on short slabs. |
 | Conditional on a regular color-invariant interaction | [`KS.Tile.ShellChart.curvature_gain`](KSRefinement/NonlinearMargin.lean) | Proves the full-group interior margin required by (7) for every sufficiently large grouping length. |
+| Conditional on interaction regularity and positive scale parameters | [`KS.Tile.physical_formula`](KSRefinement/RootFormula.lean) | Proves the site sum and scale factors in (13) before the local Taylor expansion. |
 | Conditional on a regular color-invariant interaction at a sufficient grouping length, microscopic data, coefficient localization and successful histories | [`localized_trace`](KSRefinement/LocalizedTrace.lean) | Supplies the preliminary and full-group margins and the uniform derivative estimates. |
 | Conditional on `ResponseConstruction` | [`response_trace_refinement`](KSRefinement/PhysicalExistence.lean#L89) | Uses absolute conditional response and the same kind of observable comparison. |
 
@@ -59,6 +60,7 @@ The first run downloads dependencies and cached Mathlib artifacts. [`lean-toolch
 | Model, user-facing theorems and open assumptions | [Proof status by manuscript section](docs/Status.md) |
 | Spectrum, heat kernel and operator domains | [Finite lattices](docs/FiniteLattice.md) |
 | Constrained Gaussian field and coefficient estimates | [Gaussian interpolation](docs/Gaussian.md) |
+| Intrinsic shell coefficients and the site sum in (13) | [Loop coefficients](docs/LoopCoefficients.md) |
 | Inverse bounds, local changes of variables and the Morse identity | [Uniform exponential estimates](docs/Uniformity.md) |
 | Common lattice, choice of scales and response comparison | [From traces to the conditional limit](docs/Comparison.md) |
 | Adapted proofs and archive checks | [External Lean sources](docs/ExternalSources.md) |

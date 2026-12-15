@@ -66,6 +66,10 @@ At `c791d8d` the [full value estimate](KSRefinement/TiltValues.lean) for the coe
 
 At `07f4ee7` [`Tile.uniform_shell`](KSRefinement/UniformPerturbation.lean) supplies the full derivative estimate. The proof controls each finite order of the Jacobians, Hessians, positive root, inverse coordinates and matrix logarithms. It uses column and row estimates to preserve spatial decay in each differentiated summand. A [common threshold](KSRefinement/UniformStep.lean) applies throughout the physical support for all grouping lengths up to the chosen maximum.
 
+## Intrinsic shell coefficients
+
+The [connected contraction formula](docs/LoopCoefficients.md) identifies all five coefficients of the logarithm at positive variance. Each nonempty word is rooted at its first paired coordinate and depends on gradients of strictly lower-order potentials near zero. [`Tile.physical_formula`](KSRefinement/RootFormula.lean) gives the classical and all five loop sums on the physical support with the rescaling of (13). [`Tile.physical_local_step`](KSRefinement/RootFormula.lean) now allows the remaining localization proof to work directly with these roots. Gauge invariance of the individual roots, exponential localization, interaction matching and Taylor estimates are still needed.
+
 ## Verification
 
-The project-wide audit through `localized_trace` examined **14,997 safe declarations** in **869 modules**, including **10,505 theorem entries**. It found only `propext`, `Quot.sound` and `Classical.choice`. The [verification guide](docs/Verification.md) explains how to reproduce the checks and how to read conditional results.
+The project-wide audit through `physical_local_step` examined **15,162 safe declarations** in **877 modules**, including **10,630 theorem entries**. It found only `propext`, `Quot.sound` and `Classical.choice`. The [verification guide](docs/Verification.md) explains how to reproduce the checks and how to read conditional results.

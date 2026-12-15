@@ -1352,6 +1352,34 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Block.Schedule.sufficient
 #check KS.PhysicalParameters.localized_trace
 #print axioms KS.PhysicalParameters.localized_trace
+#check KS.Shell.RegularTest.ray_part
+#print axioms KS.Shell.RegularTest.ray_part
+#check KS.Shell.Contraction.step
+#print axioms KS.Shell.Contraction.step
+#check KS.Shell.PairWord.expand
+#print axioms KS.Shell.PairWord.expand
+#check KS.Shell.PairWord.vertex_le
+#print axioms KS.Shell.PairWord.vertex_le
+#check KS.Shell.Perturbation.formula
+#print axioms KS.Shell.Perturbation.formula
+#check KS.Shell.Perturbation.loop_formula
+#print axioms KS.Shell.Perturbation.loop_formula
+#check KS.Shell.loopSource_congr
+#print axioms KS.Shell.loopSource_congr
+#check KS.Shell.Perturbation.triangular
+#print axioms KS.Shell.Perturbation.triangular
+#check KS.Tile.ShellChart.minimum_sum
+#print axioms KS.Tile.ShellChart.minimum_sum
+#check KS.Tile.ShellChart.jacobian_sum
+#print axioms KS.Tile.ShellChart.jacobian_sum
+#check KS.Tile.ShellChart.root_formula
+#print axioms KS.Tile.ShellChart.root_formula
+#check KS.Tile.ShellChart.uniform_formula
+#print axioms KS.Tile.ShellChart.uniform_formula
+#check KS.Tile.physical_formula
+#print axioms KS.Tile.physical_formula
+#check KS.Tile.physical_local_step
+#print axioms KS.Tile.physical_local_step
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2128,6 +2156,20 @@ run_cmd do
       `KS.Tile.eventual_margin,
       `KS.Block.Schedule.sufficient,
       `KS.PhysicalParameters.localized_trace,
+      `KS.Shell.RegularTest.ray_part,
+      `KS.Shell.Contraction.step,
+      `KS.Shell.PairWord.expand,
+      `KS.Shell.PairWord.vertex_le,
+      `KS.Shell.Perturbation.formula,
+      `KS.Shell.Perturbation.loop_formula,
+      `KS.Shell.loopSource_congr,
+      `KS.Shell.Perturbation.triangular,
+      `KS.Tile.ShellChart.minimum_sum,
+      `KS.Tile.ShellChart.jacobian_sum,
+      `KS.Tile.ShellChart.root_formula,
+      `KS.Tile.ShellChart.uniform_formula,
+      `KS.Tile.physical_formula,
+      `KS.Tile.physical_local_step,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

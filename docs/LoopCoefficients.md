@@ -1,0 +1,32 @@
+# Rooted coefficients of the grouped shell
+
+[Tile.physical_formula](../KSRefinement/RootFormula.lean) proves the site sum in (13) for the actual grouped chart. It assumes a regular interaction, a positive coupling parameter and a positive width parameter. One lower threshold on the coarse level works for every time period, every ratio, every allowed grouping length and all fields in the retained coarse support. The functions are evaluated before the local Taylor expansion in the background.
+
+## Connected contractions
+
+Let $V_t=\sum_{m=0}^4 t^m v_m$ and use $\langle\cdot\rangle$ for expectation in the normalized tilt by $\exp(-uV_t)$ of the Gaussian with variance $t>0$. For a bounded smooth insertion $F$ write
+
+$$
+B_iF(w)=\int_0^1\partial_iF(sw)\,ds.
+$$
+
+[Radial differentiation](../KSRefinement/RegularTest.lean) and [integration by parts](../KSRefinement/ShellContraction.lean) give the exact recursion
+
+$$
+\langle F\rangle=F(0)+t\sum_i\langle\partial_i B_i F\rangle
+-u\sum_{m=0}^4t^{m+1}\sum_i\langle (B_iF)\partial_i v_m\rangle.
+$$
+
+Each application either pairs two derivatives of the current insertion or joins it to a new differentiated vertex. A [word](../KSRefinement/ContractionWord.lean) $w$ records the ordered coordinates and which vertices are attached. Write $n$ for the word length and $q$ for its number of attachments. Starting from $v_m$, the total power is $d=m+n+\sum j$, with the last sum over the orders of the attached vertices. In particular $q\le n$. If $n>0$, both $m$ and every attached $j$ are strictly below $d$.
+
+[Shell.Perturbation.formula](../KSRefinement/LoopFormula.lean) extracts the intrinsic coefficient at degree $d$ by summing the values at zero of exactly those words of total power $d$. Integration over $u$ contributes $(-1)^q/(q+1)$. The length-five residual has a bound of order $t^5$ for each finite shell. This identification can use volume-dependent bounds because uniqueness at positive variance identifies the coefficients with those in the [uniform fifth-order estimate](../KSRefinement/RegularShell.lean).
+
+## Site assignment
+
+The empty word contributes $v_d(0)$. [Shell.Perturbation.triangular](../KSRefinement/LoopRoots.lean) groups each remaining word at the anchor of the first paired coordinate. The result at each site is unchanged if the gradients of all lower-order potentials agree near zero. In particular the source is independent of the additive constants of the input potentials.
+
+The [zero-coordinate identities](../KSRefinement/ChartRoots.lean) recover the constrained minimum and eliminate the normal penalty. The first loop includes diagonal entries of the Gram, hard correction and Morse logarithms and the scalar Haar terms. Each old fine root and each fine coordinate is assigned to the coarse cell containing its site. For $s=2^{i-j}$ the classical root receives the factor $s$ and the root at order $d+1$ receives $s^{-d}$. Lean verifies the coupling ratio giving these factors.
+
+## Open work
+
+The exact sums specify the functions that need to be localized. The [manuscript](../manuscript/KS_spatial_refinement_revised.tex) also asks for invariance of each root, exponential comparison across periodic boxes, identification of the retained background derivatives with the trial tensors, and uniform Taylor remainders. These are separate estimates. [Tile.physical_local_step](../KSRefinement/RootFormula.lean) shows that providing the [Taylor segments](../KSRefinement/RootTaylor.lean) for these roots suffices for the localization hypothesis of the trace theorem.

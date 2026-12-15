@@ -73,6 +73,7 @@ import KSRefinement.ChannelPower
 import KSRefinement.ChannelTranslation
 import KSRefinement.Chart
 import KSRefinement.ChartMultiplier
+import KSRefinement.ChartRoots
 import KSRefinement.ChartRules
 import KSRefinement.ChartSmoothBox
 import KSRefinement.ChartTrace
@@ -149,6 +150,7 @@ import KSRefinement.ContinuousQuantile
 import KSRefinement.ContourDecay
 import KSRefinement.ContourMean
 import KSRefinement.ContractRows
+import KSRefinement.ContractionWord
 import KSRefinement.Convergence
 import KSRefinement.CoordinateCost
 import KSRefinement.CoordinateCut
@@ -426,7 +428,9 @@ import KSRefinement.LogRemainder
 import KSRefinement.LogRows
 import KSRefinement.LogSensitivity
 import KSRefinement.LoopDegree
+import KSRefinement.LoopFormula
 import KSRefinement.LoopProjection
+import KSRefinement.LoopRoots
 import KSRefinement.MagneticPlane
 import KSRefinement.MagneticSynthesis
 import KSRefinement.MagneticWeight
@@ -576,6 +580,7 @@ import KSRefinement.RegularEndpoint
 import KSRefinement.RegularPatch
 import KSRefinement.RegularPhase
 import KSRefinement.RegularShell
+import KSRefinement.RegularTest
 import KSRefinement.RegularWindow
 import KSRefinement.RegularWords
 import KSRefinement.RemainderJet
@@ -597,6 +602,7 @@ import KSRefinement.RootChain
 import KSRefinement.RootCurvature
 import KSRefinement.RootDecay
 import KSRefinement.RootEnergy
+import KSRefinement.RootFormula
 import KSRefinement.RootInterpolation
 import KSRefinement.RootJet
 import KSRefinement.RootLocality
@@ -627,10 +633,12 @@ import KSRefinement.SharpRegion
 import KSRefinement.ShellBoxes
 import KSRefinement.ShellChart
 import KSRefinement.ShellCoefficients
+import KSRefinement.ShellContraction
 import KSRefinement.ShellCoupling
 import KSRefinement.ShellDecoding
 import KSRefinement.ShellDomain
 import KSRefinement.ShellFreeEnergy
+import KSRefinement.ShellIdentification
 import KSRefinement.ShellIntegral
 import KSRefinement.ShellParts
 import KSRefinement.ShellPolynomial
