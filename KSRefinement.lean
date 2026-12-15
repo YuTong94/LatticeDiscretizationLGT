@@ -205,8 +205,10 @@ import KSRefinement.CubeClassical
 import KSRefinement.CubeDeviation
 import KSRefinement.CubeGauge
 import KSRefinement.CubeGeometry
+import KSRefinement.CubeNormal
 import KSRefinement.CubePeriod
 import KSRefinement.CubeSites
+import KSRefinement.CubeSplitting
 import KSRefinement.CubeTree
 import KSRefinement.CubeVariation
 import KSRefinement.CurlEstimate
@@ -267,6 +269,8 @@ import KSRefinement.EnergyOverlap
 import KSRefinement.EnergySpectrum
 import KSRefinement.EnergyWeight
 import KSRefinement.EnergyWell
+import KSRefinement.EntryBound
+import KSRefinement.EntryInverse
 import KSRefinement.Envelope
 import KSRefinement.EquilibriumAction
 import KSRefinement.EquilibriumCurvature

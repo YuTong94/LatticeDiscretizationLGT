@@ -1640,6 +1640,12 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.joint_root
 #check KS.Tile.ShellChart.base_bound
 #print axioms KS.Tile.ShellChart.base_bound
+#check KS.Smooth.EntryBound.inverse
+#print axioms KS.Smooth.EntryBound.inverse
+#check KS.Tile.ShellChart.splitting_bounds
+#print axioms KS.Tile.ShellChart.splitting_bounds
+#check KS.Tile.ShellChart.penalty_bound
+#print axioms KS.Tile.ShellChart.penalty_bound
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2560,6 +2566,9 @@ run_cmd do
       `KS.Tile.ShellChart.joint_hard,
       `KS.Tile.ShellChart.joint_root,
       `KS.Tile.ShellChart.base_bound,
+      `KS.Smooth.EntryBound.inverse,
+      `KS.Tile.ShellChart.splitting_bounds,
+      `KS.Tile.ShellChart.penalty_bound,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

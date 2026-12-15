@@ -183,6 +183,10 @@ The independent variables are a bounded field of logarithms $X$ on the cover and
 
 On a ball independent of the period, the absolute field realizes exactly the same fine links. [joint_hard](../KSRefinement/ParameterHard.lean) expresses the constraint as the identity-background constraint in absolute coordinates followed by a link quotient. The radius accounts for the $16^k$ bound on grouped link deviations. This gives common bounds at every fixed derivative order. [joint_root and base_bound](../KSRefinement/ParameterSites.lean) give the same conclusion for a rooted polynomial in the free field and each entry of the constraint matrix at zero. The matrix estimate uses one additional derivative, in a direction with zero background component.
 
+[EntryBound.inverse](../KSRefinement/EntryInverse.lean) controls each derivative of a matrix inverse from an entry bound for the original matrix and a bound on the inverse at the evaluation point. At every step the identity $D(M^{-1})=-M^{-1}(DM)M^{-1}$ costs two matrix products. Each contracted index contributes at most its cardinality. The resulting majorant remains subexponential at every fixed order.
+
+For the constraint matrix $L$, [splitting_bounds](../KSRefinement/CubeSplitting.lean) uses the verified Gram gap and inverse row sums to bound the section $R=L^\top(LL^\top)^{-1}$ on a common ball. Both index sets grow at most cubically. [penalty_bound](../KSRefinement/CubeNormal.lean) then bounds the joint derivatives of the auxiliary normal energy $\|RLy\|_2^2/2$ on a ball around zero. No derivative estimate for the center is used.
+
 ### Classical output on cubic tori
 
 [center_of_sites](../KSRefinement/CubeSites.lean) sums joint site bounds and adds the auxiliary normal energy. Each term is evaluated at the stationary point, with both arguments kept independent while differentiating. The number of fine sites is a cubic polynomial in the period for fixed grouping length.
