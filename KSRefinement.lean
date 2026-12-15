@@ -118,6 +118,7 @@ import KSRefinement.ConstraintCovariance
 import KSRefinement.ConstraintDisintegration
 import KSRefinement.ConstraintExchange
 import KSRefinement.ConstraintMaps
+import KSRefinement.ConstraintMixed
 import KSRefinement.ConstraintRange
 import KSRefinement.ConstraintVariation
 import KSRefinement.ContinuedSystem
@@ -250,11 +251,13 @@ import KSRefinement.Hamiltonian
 import KSRefinement.HardChart
 import KSRefinement.HardCoarea
 import KSRefinement.HardConstraint
+import KSRefinement.HardDerivatives
 import KSRefinement.HardJacobian
 import KSRefinement.HardRate
 import KSRefinement.HardRows
 import KSRefinement.HardSmooth
 import KSRefinement.HardSolution
+import KSRefinement.HardSupport
 import KSRefinement.HeatComposition
 import KSRefinement.HeatContraction
 import KSRefinement.HeatCoordinates
@@ -343,7 +346,9 @@ import KSRefinement.Microscopic
 import KSRefinement.Minimum
 import KSRefinement.MirrorFace
 import KSRefinement.MixedBoard
+import KSRefinement.MixedBounds
 import KSRefinement.MixedHistory
+import KSRefinement.MixedParameters
 import KSRefinement.MomentTransport
 import KSRefinement.MomentumStrip
 import KSRefinement.Morse
@@ -364,6 +369,7 @@ import KSRefinement.OrthogonalBounds
 import KSRefinement.OscillatorForm
 import KSRefinement.OscillatorSeries
 import KSRefinement.ParameterRate
+import KSRefinement.ParametricWords
 import KSRefinement.Parseval
 import KSRefinement.PartitionFloor
 import KSRefinement.Parts

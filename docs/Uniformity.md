@@ -70,7 +70,7 @@ The proof [splits fine sites into anchors and offsets](../KSRefinement/ResidueEn
 
 [The logarithmic maps](../KSRefinement/ConstraintMaps.lean) use exactly these source and target indices. [The connector calculation](../KSRefinement/ConnectorRate.lean) identifies each color of the derivative, including the vertex terms for the raw convention. [`Flat.hard_derivative` and `Flat.plaquette_derivative`](../KSRefinement/SmoothConstraint.lean) prove that the Fréchet derivatives at identity are $L$ and $C$ respectively.
 
-[Small curvature excludes zeros of the quaternion denominators](../KSRefinement/RegularWords.lean) by putting each dependency box in its own tree gauge. The actual group map is [smooth there](../KSRefinement/SmoothWords.lean). In particular, [`Flat.smooth_box`](../KSRefinement/ChartSmoothBox.lean) gives one radius for the coarse curvature and the sup norm of the free coordinates on which the hard map is smooth to every finite order. This yields differentiability, with quantitative estimates on the sizes of derivatives away from identity still needed.
+[Small curvature excludes zeros of the quaternion denominators](../KSRefinement/RegularWords.lean) by putting each dependency box in its own tree gauge. The actual group map is [smooth there](../KSRefinement/SmoothWords.lean). In particular, [`Flat.smooth_box`](../KSRefinement/ChartSmoothBox.lean) gives one radius for the coarse curvature and the sup norm of the free coordinates on which the hard map is smooth to every finite order. [The higher derivative estimates](#higher-derivatives-of-the-constraint) are uniform on a small-curvature box.
 
 Consequently, if the quadratic form $H$ dominates $\gamma\|Cx\|_2^2$, then `Flat.uniform_hessian` gives gap $\min(1,\gamma/D)$ for the projected form plus the auxiliary Gaussian. For the actual periodic Gaussian assignment this input is now proved. [`Flat.curl_total`](../KSRefinement/TorusPower.lean) sums the extraction inequality over the periodic roots with both orientations of every plaquette. [Polarization](../KSRefinement/PolarMatrix.lean) on pairs of basis vectors identifies the matrix $H$ with $x^THx=2Q(x)$ where $Q$ is the assigned Gaussian energy. [`Flat.gaussian_gap`](../KSRefinement/GaussianMatrix.lean) has a single positive lower bound for all positive input ratios and both periods at fixed grouping and short slab aspect.
 
@@ -144,6 +144,17 @@ $$
 \|L_B(X)S_B-I\|_\infty\le\epsilon.
 $$
 Here the inequalities mean bounds on every direction in the unit box. The last estimate concerns a local lift. The orthogonal splitting in (5) uses the [inverse Gram estimate](#orthogonal-right-inverse-for-the-hard-equation) below.
+
+### Higher derivatives of the constraint
+
+[Parameter continuity](../KSRefinement/MixedParameters.lean) uses a local representation by a smooth function of the finite differentiation variables and continuously varying data. [The normalized words](../KSRefinement/ParametricWords.lean) have such a representation near every point where the denominators are nonzero. [The mixed derivatives](../KSRefinement/ConstraintMixed.lean) are obtained by replacing $X$ by $X+\sum t_i Y_i$ and differentiating at zero with respect to each variable once.
+
+[Compactness](../KSRefinement/MixedBounds.lean) of the set of small-curvature backgrounds, base points and unit directions on the cover gives a common bound at one origin. Translation yields it at every output. [The finite-period theorem](../KSRefinement/HardDerivatives.lean) proves, for every grouping $k$, a single $r>0$ such that for every $n$ there is $M_n$ with
+$$
+  \|D^n C_B(x)\|_{\infty\to\infty}\le M_n,\qquad
+  \max_p d(B_p,I)\le r,\quad \|x\|_\infty\le r .
+$$
+The norm is the multilinear operator norm for the supremum norm in every argument. The constants precede both periods. [Every derivative slot](../KSRefinement/HardSupport.lean) is local. An entry vanishes if any coordinate argument is more than four coarse cells from the output.
 
 ### Gram gap on the small-curvature box
 

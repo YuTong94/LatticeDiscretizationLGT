@@ -832,6 +832,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Flat.gradient_origin
 #check KS.Flat.uniform_gradient
 #print axioms KS.Flat.uniform_gradient
+#check KS.Smooth.Parametric.higher
+#print axioms KS.Smooth.Parametric.higher
+#check KS.Flat.mixed_continuous
+#print axioms KS.Flat.mixed_continuous
+#check KS.Flat.mixed_bound
+#print axioms KS.Flat.mixed_bound
+#check KS.Flat.hard_mixed
+#print axioms KS.Flat.hard_mixed
+#check KS.Flat.hard_derivatives
+#print axioms KS.Flat.hard_derivatives
+#check KS.Flat.hard_slot
+#print axioms KS.Flat.hard_slot
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1348,6 +1360,12 @@ run_cmd do
       `KS.Flat.HardChart.critical_kernel,
       `KS.Flat.gradient_origin,
       `KS.Flat.uniform_gradient,
+      `KS.Smooth.Parametric.higher,
+      `KS.Flat.mixed_continuous,
+      `KS.Flat.mixed_bound,
+      `KS.Flat.hard_mixed,
+      `KS.Flat.hard_derivatives,
+      `KS.Flat.hard_slot,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
