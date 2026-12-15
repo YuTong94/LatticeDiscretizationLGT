@@ -171,6 +171,7 @@ import KSRefinement.ContinuousQuantile
 import KSRefinement.ContourDecay
 import KSRefinement.ContourMean
 import KSRefinement.ContractRows
+import KSRefinement.ContractionBatch
 import KSRefinement.ContractionDecay
 import KSRefinement.ContractionSum
 import KSRefinement.ContractionWord
@@ -468,6 +469,7 @@ import KSRefinement.LoopDegree
 import KSRefinement.LoopFormula
 import KSRefinement.LoopProjection
 import KSRefinement.LoopRoots
+import KSRefinement.LoopRotation
 import KSRefinement.MagneticPlane
 import KSRefinement.MagneticSynthesis
 import KSRefinement.MagneticWeight
@@ -662,6 +664,7 @@ import KSRefinement.RootTransfer
 import KSRefinement.RootTransition
 import KSRefinement.RootVariation
 import KSRefinement.RootedJets
+import KSRefinement.RotatedContraction
 import KSRefinement.RotatedTrial
 import KSRefinement.RoundedResponse
 import KSRefinement.RowControl
@@ -720,6 +723,7 @@ import KSRefinement.SingleGenerator
 import KSRefinement.SingleKernel
 import KSRefinement.SingleStep
 import KSRefinement.SingleTensor
+import KSRefinement.SiteRotation
 import KSRefinement.Slab
 import KSRefinement.SlabCancellation
 import KSRefinement.SlabEnergy
@@ -912,6 +916,7 @@ import KSRefinement.VanishingJet
 import KSRefinement.VertexPlane
 import KSRefinement.VertexSide
 import KSRefinement.WeightedTensor
+import KSRefinement.WeightedTests
 import KSRefinement.WeightedTransport
 import KSRefinement.Wilson
 import KSRefinement.WilsonODE

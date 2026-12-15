@@ -1506,6 +1506,16 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.matched_data
 #check KS.Tile.ShellChart.output_locality
 #print axioms KS.Tile.ShellChart.output_locality
+#check KS.Decay.Rotation.partial_trace
+#print axioms KS.Decay.Rotation.partial_trace
+#check KS.Decay.Rotation.color_preserves
+#print axioms KS.Decay.Rotation.color_preserves
+#check KS.Shell.rotate_act
+#print axioms KS.Shell.rotate_act
+#check KS.Shell.PairWord.rotate_batch
+#print axioms KS.Shell.PairWord.rotate_batch
+#check KS.Shell.loopSource_rotate
+#print axioms KS.Shell.loopSource_rotate
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2359,6 +2369,11 @@ run_cmd do
       `KS.Tile.ShellChart.term_transfer,
       `KS.Tile.ShellChart.matched_data,
       `KS.Tile.ShellChart.output_locality,
+      `KS.Decay.Rotation.partial_trace,
+      `KS.Decay.Rotation.color_preserves,
+      `KS.Shell.rotate_act,
+      `KS.Shell.PairWord.rotate_batch,
+      `KS.Shell.loopSource_rotate,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

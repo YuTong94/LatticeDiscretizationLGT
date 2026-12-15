@@ -109,6 +109,12 @@ The two tori can have different dimensions. A [rectangular Sylvester equation](.
 
 [Tile.ShellChart.matched_data](../KSRefinement/BoxComparison.lean) takes the paired coordinates within $R/3$ and the scalar summands within $2R/3$. The remaining distance to the boundary is at least $R/3$ for every summand. This supplies all hypotheses of the comparison across tori, including those used in interpolation of the mixed derivatives.
 
+## Rotation of a rooted source
+
+[Shell.loopSource_rotate](../KSRefinement/LoopRotation.lean) proves invariance of the rooted contraction sum under any orthogonal linear map that preserves the first-pair site. The two families must have the shell regularity bounds and agree after the change of variables on a neighborhood of zero. This last condition lets each side use its own global extension.
+
+A [partial trace identity](../KSRefinement/SiteRotation.lean) cancels the rotation within a fixed site. It applies to each of the [two possible contractions](../KSRefinement/RotatedContraction.lean). The [recursion](../KSRefinement/ContractionBatch.lean) removes the last pair, updating the numerical weight for the degree and the number of attachments. The first pair alone keeps the site restriction.
+
 ## Open work
 
 The exact sums specify the functions that need to be localized. The [manuscript](../manuscript/KS_spatial_refinement_revised.tex) also asks for invariance of each root, identification of the retained background derivatives with the trial tensors, and uniform Taylor remainders. These are separate estimates. [Tile.physical_local_step](../KSRefinement/RootFormula.lean) shows that providing the [Taylor segments](../KSRefinement/RootTaylor.lean) for these roots suffices for the localization hypothesis of the trace theorem.
