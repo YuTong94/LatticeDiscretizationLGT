@@ -1465,6 +1465,7 @@ import KSRefinement.WilsonBlockVelocity
 import KSRefinement.WilsonBlocking
 import KSRefinement.WilsonCarry
 import KSRefinement.WilsonCell
+import KSRefinement.WilsonConsistency
 import KSRefinement.WilsonDeviation
 import KSRefinement.WilsonDistance
 import KSRefinement.WilsonFlux
@@ -1479,10 +1480,13 @@ import KSRefinement.WilsonPlaquette
 import KSRefinement.WilsonRectangleSplit
 import KSRefinement.WilsonRectangleSum
 import KSRefinement.WilsonRegularity
+import KSRefinement.WilsonRestriction
 import KSRefinement.WilsonSideVelocity
 import KSRefinement.WilsonSmoothing
+import KSRefinement.WilsonTileAverage
 import KSRefinement.WilsonVariation
 import KSRefinement.WilsonVelocity
+import KSRefinement.WilsonWalkExpansion
 import KSRefinement.WilsonWeight
 import KSRefinement.WindowEvents
 import KSRefinement.WindowFraction

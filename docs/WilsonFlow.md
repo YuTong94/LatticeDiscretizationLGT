@@ -107,7 +107,7 @@ For $n=M m$, [WilsonBlocking](../KSRefinement/WilsonBlocking.lean) takes the ord
 $$
  \|W_i' W_i^*- b V_i(x)\|\le b^2(J+2KL).
 $$
-To establish consistency with the coarse equation, one also needs the velocity computed by the coarse Wilson stencil on these same products.
+The coarse stencil on the same products is treated below.
 
 ## Rectangular curvature average
 
@@ -119,3 +119,16 @@ $$
  \le b^2 K^2.
 $$
 The sum uses transport along the horizontal segment followed by the vertical one. The estimate allows arbitrary integer ratios and wrap-around.
+
+## Consistency on the coarse lattice
+
+[WilsonHeat.Evolves.consistency](../KSRefinement/WilsonConsistency.lean) proves a direct lattice version of the consistency estimate needed for long-time propagation. Under the initial curvature and waiting-time hypotheses above, the blocked fine path $W$ satisfies
+$$
+ \left|W_i'-b\,V_{b,i}(W)W_i\right|
+ \le b^2(2K^2+12J+2KL).
+$$
+Here $V_{b,i}(W)$ is the velocity in physical connection units computed from the coarse Wilson force at the blocked links. This gives an $O(b)$ error after dividing by the coarse link length. No continuum solution is used.
+
+[WilsonWalkExpansion](../KSRefinement/WilsonWalkExpansion.lean) expands a transported section along two and three successive coordinate segments. Subtracting these expansions cancels the first-order terms from the two common segments. [WilsonTileAverage](../KSRefinement/WilsonTileAverage.lean) sums the bound, and [WilsonRestriction](../KSRefinement/WilsonRestriction.lean) proves that the coarse forward and backward differences of normalized curvature agree with the restricted fine differences to within $b(2K^2+9J)$ and $b(2K^2+11J)$, respectively. Taking imaginary parts and using the blocked-side estimate gives the stated defect.
+
+The remaining nonlinear work includes the local gauge-fixed equation, comparison up to the first positive time and stability against this forcing at later times.
