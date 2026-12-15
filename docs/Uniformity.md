@@ -146,7 +146,28 @@ Q^{[k]}(U_B(z))=B,\qquad Kz=Ky,
 \|z\|_\infty\le 2C(\|y\|_\infty+c_k\delta).
 $$
 
-Here $Q^{[k]}$ is the actual iterated binary map, $c_k$ comes from the [reference forcing](../KSRefinement/ReferenceBlock.lean), and uniqueness uses just the two equalities. For a flat background, $y=0$ gives $z=0$ even if $B$ has nontrivial holonomy. The solution is $2C$-Lipschitz in the input $y$. The transformation of the measure requires a separate proof.
+Here $Q^{[k]}$ is the actual iterated binary map, $c_k$ comes from the [reference forcing](../KSRefinement/ReferenceBlock.lean), and uniqueness uses just the two equalities. For a flat background, $y=0$ gives $z=0$ even if $B$ has nontrivial holonomy. The solution is $2C$-Lipschitz in the input $y$.
+
+### The smooth inverse and determinants
+
+[The inverse function theorem](../KSRefinement/LevelSmooth.lean) gives a smooth inverse of $\zeta$ near the image of every interior point. Uniqueness identifies it with the inverse chosen on the closed box. [The periodic solution](../KSRefinement/HardSmooth.lean) therefore has differential
+
+$$
+D_y z=(I+DF(z))^{-1}K .
+$$
+
+Both its weighted rows and columns have bound $2C$. At $y=0$ on any flat background this derivative is $K$. [The Gram determinant and the determinant of $I+DF$](../KSRefinement/LevelDeterminant.lean) are positive. For the latter, the path $I+tDF$ stays invertible for $0\le t\le1$. The negative logarithm of the product of the two determinant factors in (6) is smooth in $y$.
+
+For any measurable subset $S$ of the box, [the full change of variables](../KSRefinement/RectifiedIntegral.lean) gives
+
+$$
+\int_S U(C_B(z),z)\,dz
+=\int_{\zeta(S)}
+   \frac{U(Lu,\zeta^{-1}(u))}
+        {\det(I+DF(\zeta^{-1}(u)))}\,du .
+$$
+
+There are separate statements for real and extended nonnegative integrands. The latter handles integrability questions without a convention for divergent real integrals. The formula is for fixed $B$. Disintegration in the linear coordinate and the group measure still need to be addressed.
 
 ## How the proof avoids circularity
 

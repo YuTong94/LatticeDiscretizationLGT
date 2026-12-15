@@ -230,6 +230,7 @@ import KSRefinement.HardConstraint
 import KSRefinement.HardJacobian
 import KSRefinement.HardRate
 import KSRefinement.HardRows
+import KSRefinement.HardSmooth
 import KSRefinement.HardSolution
 import KSRefinement.HeatComposition
 import KSRefinement.HeatContraction
@@ -276,6 +277,8 @@ import KSRefinement.KernelOperator
 import KSRefinement.LatticeOperator
 import KSRefinement.LeadingDegree
 import KSRefinement.LevelChart
+import KSRefinement.LevelDeterminant
+import KSRefinement.LevelSmooth
 import KSRefinement.LiftBound
 import KSRefinement.LiftedDerivative
 import KSRefinement.LikelihoodMoment
@@ -375,6 +378,7 @@ import KSRefinement.Reconstructed
 import KSRefinement.Reconstruction
 import KSRefinement.ReconstructionBound
 import KSRefinement.RectangularDecay
+import KSRefinement.RectifiedIntegral
 import KSRefinement.ReferenceBlock
 import KSRefinement.Refinement
 import KSRefinement.Reflection

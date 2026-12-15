@@ -690,6 +690,24 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Flat.HardChart.solution_lipschitz
 #check KS.Flat.hard_solution
 #print axioms KS.Flat.hard_solution
+#check KS.Decay.LevelChart.smooth_inverse
+#print axioms KS.Decay.LevelChart.smooth_inverse
+#check KS.Decay.LevelChart.level_smooth
+#print axioms KS.Decay.LevelChart.level_smooth
+#check KS.Decay.ExpRows.det_pos
+#print axioms KS.Decay.ExpRows.det_pos
+#check KS.Decay.LevelChart.weight_pos
+#print axioms KS.Decay.LevelChart.weight_pos
+#check KS.Flat.HardChart.derivative_rows
+#print axioms KS.Flat.HardChart.derivative_rows
+#check KS.Flat.HardChart.derivative_zero
+#print axioms KS.Flat.HardChart.derivative_zero
+#check KS.Flat.HardChart.weight_in_y
+#print axioms KS.Flat.HardChart.weight_in_y
+#check KS.Decay.LevelChart.rectified_integral
+#print axioms KS.Decay.LevelChart.rectified_integral
+#check KS.Decay.LevelChart.rectified_lintegral
+#print axioms KS.Decay.LevelChart.rectified_lintegral
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1135,6 +1153,15 @@ run_cmd do
       `KS.Flat.hard_chart,
       `KS.Flat.HardChart.solution_lipschitz,
       `KS.Flat.hard_solution,
+      `KS.Decay.LevelChart.smooth_inverse,
+      `KS.Decay.LevelChart.level_smooth,
+      `KS.Decay.ExpRows.det_pos,
+      `KS.Decay.LevelChart.weight_pos,
+      `KS.Flat.HardChart.derivative_rows,
+      `KS.Flat.HardChart.derivative_zero,
+      `KS.Flat.HardChart.weight_in_y,
+      `KS.Decay.LevelChart.rectified_integral,
+      `KS.Decay.LevelChart.rectified_lintegral,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
