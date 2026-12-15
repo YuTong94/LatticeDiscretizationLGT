@@ -2998,6 +2998,16 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.SpatialFlow.Local.Early.cut_links
 #check KS.SpatialFlow.Local.Early.cut_curvature
 #print axioms KS.SpatialFlow.Local.Early.cut_curvature
+#check KS.SpatialFlow.Local.fine_enough
+#print axioms KS.SpatialFlow.Local.fine_enough
+#check KS.SpatialFlow.Local.controls_threshold
+#print axioms KS.SpatialFlow.Local.controls_threshold
+#check KS.SpatialFlow.Local.Early.window
+#print axioms KS.SpatialFlow.Local.Early.window
+#check KS.SpatialFlow.Local.Restart.cut_gap
+#print axioms KS.SpatialFlow.Local.Restart.cut_gap
+#check KS.SpatialFlow.Local.compare_physical
+#print axioms KS.SpatialFlow.Local.compare_physical
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -4597,6 +4607,11 @@ run_cmd do
       `KS.SpatialFlow.Local.Scale.waiting,
       `KS.SpatialFlow.Local.Early.cut_links,
       `KS.SpatialFlow.Local.Early.cut_curvature,
+      `KS.SpatialFlow.Local.fine_enough,
+      `KS.SpatialFlow.Local.controls_threshold,
+      `KS.SpatialFlow.Local.Early.window,
+      `KS.SpatialFlow.Local.Restart.cut_gap,
+      `KS.SpatialFlow.Local.compare_physical,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

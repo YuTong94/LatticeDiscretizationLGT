@@ -1481,8 +1481,11 @@ import KSRefinement.WilsonCarry
 import KSRefinement.WilsonCell
 import KSRefinement.WilsonCoefficients
 import KSRefinement.WilsonConsistency
+import KSRefinement.WilsonCutGap
+import KSRefinement.WilsonCutMesh
 import KSRefinement.WilsonCutRegularity
 import KSRefinement.WilsonCutTime
+import KSRefinement.WilsonCutWindow
 import KSRefinement.WilsonDeviation
 import KSRefinement.WilsonDistance
 import KSRefinement.WilsonEarly
@@ -1513,6 +1516,7 @@ import KSRefinement.WilsonPatchConstant
 import KSRefinement.WilsonPatchShift
 import KSRefinement.WilsonPatchSpin
 import KSRefinement.WilsonPeak
+import KSRefinement.WilsonPhysicalComparison
 import KSRefinement.WilsonPhysicalTime
 import KSRefinement.WilsonPicardError
 import KSRefinement.WilsonPlaquette
