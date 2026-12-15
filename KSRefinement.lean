@@ -225,10 +225,12 @@ import KSRefinement.GroupedRemainder
 import KSRefinement.HaarSplit
 import KSRefinement.HalfLaw
 import KSRefinement.Hamiltonian
+import KSRefinement.HardChart
 import KSRefinement.HardConstraint
 import KSRefinement.HardJacobian
 import KSRefinement.HardRate
 import KSRefinement.HardRows
+import KSRefinement.HardSolution
 import KSRefinement.HeatComposition
 import KSRefinement.HeatContraction
 import KSRefinement.HeatCoordinates
@@ -273,7 +275,9 @@ import KSRefinement.KernelCycle
 import KSRefinement.KernelOperator
 import KSRefinement.LatticeOperator
 import KSRefinement.LeadingDegree
+import KSRefinement.LevelChart
 import KSRefinement.LiftBound
+import KSRefinement.LiftedDerivative
 import KSRefinement.LikelihoodMoment
 import KSRefinement.Limit
 import KSRefinement.LineTaylor

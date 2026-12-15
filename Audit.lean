@@ -674,6 +674,22 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Decay.normal_projection
 #check KS.Flat.orthogonal_rows
 #print axioms KS.Flat.orthogonal_rows
+#check KS.Decay.lifted_derivative
+#print axioms KS.Decay.lifted_derivative
+#check KS.Decay.rectify_constraint
+#print axioms KS.Decay.rectify_constraint
+#check KS.Decay.LevelChart.inverse
+#print axioms KS.Decay.LevelChart.inverse
+#check KS.Decay.LevelChart.solve
+#print axioms KS.Decay.LevelChart.solve
+#check KS.Flat.hard_exact
+#print axioms KS.Flat.hard_exact
+#check KS.Flat.hard_chart
+#print axioms KS.Flat.hard_chart
+#check KS.Flat.HardChart.solution_lipschitz
+#print axioms KS.Flat.HardChart.solution_lipschitz
+#check KS.Flat.hard_solution
+#print axioms KS.Flat.hard_solution
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1111,6 +1127,14 @@ run_cmd do
       `KS.Decay.normal_right,
       `KS.Decay.normal_projection,
       `KS.Flat.orthogonal_rows,
+      `KS.Decay.lifted_derivative,
+      `KS.Decay.rectify_constraint,
+      `KS.Decay.LevelChart.inverse,
+      `KS.Decay.LevelChart.solve,
+      `KS.Flat.hard_exact,
+      `KS.Flat.hard_chart,
+      `KS.Flat.HardChart.solution_lipschitz,
+      `KS.Flat.hard_solution,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

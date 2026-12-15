@@ -121,7 +121,7 @@ The proof [restores the tree zeros](../KSRefinement/PeriodicTwist.lean) and [ide
 Write $L=L_B(X)$ and define
 
 $$
-G=LL^\top,\qquad R=L^\topG^{-1},\qquad P=RL,\qquad K=I-P .
+G=LL^\top,\qquad R=L^\top G^{-1},\qquad P=RL,\qquad K=I-P .
 $$
 
 [`Flat.orthogonal_rows`](../KSRefinement/OrthogonalBounds.lean) gives $r,g,C>0$ and $0<\eta\le 1$ for each fixed grouping $k$. The constants work for every positive pair of periods and every periodic background with plaquette gaps at most $r$, throughout $\|X\|_\infty\le r$. The result includes differentiability of the actual hard equation, $G\ge gI$, $LR=I$, $LKv=0$ and $\|v\|_2^2=\|Kv\|_2^2+\|Pv\|_2^2$. For each of $G^{-1},R,R^\top,P,K$ it gives
@@ -132,7 +132,21 @@ $$
 
 Both index sets use [the coarse cell distance](../KSRefinement/CellDistance.lean). [The forward bounds](../KSRefinement/HardRows.lean) give exponent one for $L$ and $L^\top$ with common cost $M$. [The conjugation argument](../KSRefinement/NormalSection.lean) applies at zero shift with $\theta=\min(1,g/(2M^2))$ and $\eta=\theta/2$. Multiplication of the rectangular matrices preserves that exponent. At $X=0$ these are the operators $R_B,P_B,K_B$ of (5).
 
-For any prescribed tolerance, `Flat.difference_rows` gives a smaller box where $L_B(X)-L_B(0)$ and its transpose obey that tolerance at exponent one. The application to the nonlinear fixed point and the transformation of the reference measure remain open.
+For any prescribed tolerance, `Flat.difference_rows` gives a smaller box where $L_B(X)-L_B(0)$ and its transpose obey that tolerance at exponent one. This also controls the nonlinear fixed point.
+
+### The nonlinear constraint
+
+[The uniform chart](../KSRefinement/HardChart.lean) fixes $L=L_B(0)$ and $R,K$ as above. Write $F(z)=R(C_B(z)-Lz)$ and $\zeta(z)=z+F(z)$. [Differentiation](../KSRefinement/LiftedDerivative.lean) gives $DF=R(DC_B-L)$ and the exact identity $L\zeta=C_B$. Small curvature and small $\|z\|_\infty$ make the weighted rows of $DF$ and its transpose at most $1/2$. [The inverse estimates](../KSRefinement/LevelChart.lean) give the bound $2$ for both rows and columns of $(I+DF)^{-1}$ at the same exponent. The inverse of $\zeta$ on its image is $2$-Lipschitz.
+
+[Theorem `Flat.hard_solution`](../KSRefinement/HardSolution.lean) chooses $0<d\le r$ before the periods or the background. Suppose $B$ is periodic with plaquette gaps at most $\delta\le d$ and $\|y\|_\infty\le d$. The iteration $z_{n+1}=Ky-F(z_n)$ from $z_0=0$ converges to an interior solution. Among $\|z\|_\infty\le r$ it is uniquely characterized by
+
+$$
+Q^{[k]}(U_B(z))=B,\qquad Kz=Ky,
+\qquad
+\|z\|_\infty\le 2C(\|y\|_\infty+c_k\delta).
+$$
+
+Here $Q^{[k]}$ is the actual iterated binary map, $c_k$ comes from the [reference forcing](../KSRefinement/ReferenceBlock.lean), and uniqueness uses just the two equalities. For a flat background, $y=0$ gives $z=0$ even if $B$ has nontrivial holonomy. The solution is $2C$-Lipschitz in the input $y$. The transformation of the measure requires a separate proof.
 
 ## How the proof avoids circularity
 
