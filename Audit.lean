@@ -1436,6 +1436,16 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.Box.Agrees.transfer
 #check KS.Tile.ShellChart.gram_comparison
 #print axioms KS.Tile.ShellChart.gram_comparison
+#check KS.Tile.Box.Agrees.section_transfer
+#print axioms KS.Tile.Box.Agrees.section_transfer
+#check KS.Tile.Box.Agrees.kernel_transfer
+#print axioms KS.Tile.Box.Agrees.kernel_transfer
+#check KS.Decay.LevelChart.interior
+#print axioms KS.Decay.LevelChart.interior
+#check KS.Tile.Box.Agrees.solve
+#print axioms KS.Tile.Box.Agrees.solve
+#check KS.Tile.ShellChart.solution_transfer
+#print axioms KS.Tile.ShellChart.solution_transfer
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2254,6 +2264,11 @@ run_cmd do
       `KS.Tile.Box.Agrees.constraint,
       `KS.Tile.Box.Agrees.transfer,
       `KS.Tile.ShellChart.gram_comparison,
+      `KS.Tile.Box.Agrees.section_transfer,
+      `KS.Tile.Box.Agrees.kernel_transfer,
+      `KS.Decay.LevelChart.interior,
+      `KS.Tile.Box.Agrees.solve,
+      `KS.Tile.ShellChart.solution_transfer,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

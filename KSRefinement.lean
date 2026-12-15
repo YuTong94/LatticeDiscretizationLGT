@@ -70,6 +70,8 @@ import KSRefinement.BoxFields
 import KSRefinement.BoxGram
 import KSRefinement.BoxMatrix
 import KSRefinement.BoxPair
+import KSRefinement.BoxProjection
+import KSRefinement.BoxSolution
 import KSRefinement.CanonicalSchedule
 import KSRefinement.CasimirPower
 import KSRefinement.CauchyIntegral
@@ -379,6 +381,7 @@ import KSRefinement.IntegratedRows
 import KSRefinement.InteractingEnvelope
 import KSRefinement.InteriorError
 import KSRefinement.InteriorJet
+import KSRefinement.InteriorLipschitz
 import KSRefinement.InteriorPlaquette
 import KSRefinement.Interpolation
 import KSRefinement.IntervalJet
@@ -671,6 +674,7 @@ import KSRefinement.ShellRestriction
 import KSRefinement.ShellRows
 import KSRefinement.ShellScale
 import KSRefinement.ShellSeries
+import KSRefinement.ShellSolutionTransfer
 import KSRefinement.ShellTail
 import KSRefinement.ShellTilt
 import KSRefinement.ShellWord

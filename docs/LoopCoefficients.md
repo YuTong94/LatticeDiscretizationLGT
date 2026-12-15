@@ -51,6 +51,12 @@ The proof uses [interpolation](../KSRefinement/MatchedInterpolation.lean) to com
 
 For matrices $A,B$ on two tori let $E,F$ be the [partial permutations](../KSRefinement/BoxMatrix.lean) identifying row and column labels in the common box. The [comparison](../KSRefinement/MatrixTransfer.lean) controls the absolute row sum of $AF-EB$, multiplied by the exponential of the distance to the boundary. It passes through products and inverses. The [constraint entries](../KSRefinement/BoxConstraint.lean) agree exactly four cells inside the common box at matching inputs. Applying this to both orientations gives the Gram matrix comparison. Integrating the [resolvent identity](../KSRefinement/LogTransfer.lean) for the matrix logarithm then controls each of the nine diagonal terms at the center.
 
+### The constrained lift
+
+[Tile.ShellChart.solution_transfer](../KSRefinement/ShellSolutionTransfer.lean) controls the solutions of (5) for approximate matching of the input coordinates throughout the domain used for the shell. This estimate also takes two fields with matching links and uniform bounds on their base constraint matrices. The latter bounds hold at small curvature by [base_rows](../KSRefinement/BoxGram.lean).
+
+The [Gram inverse and normal section](../KSRefinement/BoxProjection.lean) bound the discrepancy of the orthogonal kernel projections. Copy a solution by setting it equal to zero outside the box. The nonlinear residual is [zero four cells inside](../KSRefinement/BoxSolution.lean) and bounded everywhere by the cutoff logarithm estimate. A [weighted inverse estimate](../KSRefinement/InteriorLipschitz.lean) with factor two now bounds the difference of the solutions using both the residual and the kernel coordinates.
+
 ## Open work
 
 The exact sums specify the functions that need to be localized. The [manuscript](../manuscript/KS_spatial_refinement_revised.tex) also asks for invariance of each root, exponential comparison across periodic boxes, identification of the retained background derivatives with the trial tensors, and uniform Taylor remainders. These are separate estimates. [Tile.physical_local_step](../KSRefinement/RootFormula.lean) shows that providing the [Taylor segments](../KSRefinement/RootTaylor.lean) for these roots suffices for the localization hypothesis of the trace theorem.
