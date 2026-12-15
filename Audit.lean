@@ -2692,6 +2692,14 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.SpatialHeat.torus_est
 #check KS.SpatialHeat.heat_kernel
 #print axioms KS.SpatialHeat.heat_kernel
+#check KS.Maximal.plane_bound
+#print axioms KS.Maximal.plane_bound
+#check KS.Maximal.MeanBound.integral
+#print axioms KS.Maximal.MeanBound.integral
+#check KS.Maximal.weighted_path
+#print axioms KS.Maximal.weighted_path
+#check KS.Maximal.time_bound
+#print axioms KS.Maximal.time_bound
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -4138,6 +4146,10 @@ run_cmd do
       `KS.SpatialHeat.word_heat,
       `KS.SpatialHeat.torus_est,
       `KS.SpatialHeat.heat_kernel,
+      `KS.Maximal.plane_bound,
+      `KS.Maximal.MeanBound.integral,
+      `KS.Maximal.weighted_path,
+      `KS.Maximal.time_bound,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

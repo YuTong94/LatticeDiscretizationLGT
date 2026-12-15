@@ -286,3 +286,13 @@ Here $H,G$ are the two inner kernel bounds and $B$ is the outer bound at scale $
 [WalkWeights](../KSRefinement/WalkWeights.lean) computes the variance of the Poisson weights. [WalkAverage](../KSRefinement/WalkAverage.lean) uses that identity to bound a directed difference of the exponential of a contraction minus the identity. Factoring the square-grid semigroup into four such averages gives sup norm contraction and a gradient bound, including at time zero.
 
 For mesh $t=1/N$, write $U=\sqrt{u+t^2}$. [SpatialWord](../KSRefinement/SpatialWord.lean) estimates every composition of $d$ forward or backward differences divided by $t$. [SpatialKernel](../KSRefinement/SpatialKernel.lean) proves the full matrix hypotheses of the preceding moment estimates for $\nabla_t^d P_u$ at $0\le u\le1$ with $H=C_d U^{-d}$. The constants are explicit and independent of $N$. Translation invariance gives the column bound. The maximum entry follows by telescoping around each cyclic direction and applying the column bounds with up to two additional differences. This argument uses neither Fourier asymptotics nor a continuum heat kernel.
+
+## Controlling all sites and times
+
+[MaximalPlane](../KSRefinement/MaximalPlane.lean) and [MaximalTime](../KSRefinement/MaximalTime.lean) provide a direct alternative to the nets in §8. Write $k=2m>0$. If the $k$-th absolute moments at every site of $f,U D_0f,U D_1f,U^2D_0D_1f$ are at most $B$ for $0<U\le2$, the moment of the spatial maximum is at most
+$$
+  ((2+2k)/U)^2 B .
+$$
+The proof telescopes powers around each periodic row. In time, let $A$ and $D$ be the maxima of the absolute values of a differentiable family and its derivative over a common index set. If the $k$-th moments of $U^p A$ and $U^{p+2}D$ are each at most $B U^2$ throughout $0\le u\le1$, then the moment of $\max_u U^p A$ is at most $(4+4k)B$ for $0\le p\le4$. Here $U=\sqrt{u+t^2}$. The theorem states the continuity and attainment requirements explicitly. It applies the fundamental theorem of calculus to each indexed path and checks integrability before exchanging the probability and time integrals.
+
+These two general bounds still require the pointwise estimates to be supplied at the indicated derivative orders. The Wilson flow comparison remains open.

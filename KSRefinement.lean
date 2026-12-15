@@ -623,6 +623,15 @@ import KSRefinement.MatrixEntries
 import KSRefinement.MatrixJet
 import KSRefinement.MatrixSensitivity
 import KSRefinement.MatrixTransfer
+import KSRefinement.MaximalBudget
+import KSRefinement.MaximalCycle
+import KSRefinement.MaximalFubini
+import KSRefinement.MaximalGrowth
+import KSRefinement.MaximalInterval
+import KSRefinement.MaximalPath
+import KSRefinement.MaximalPlane
+import KSRefinement.MaximalPower
+import KSRefinement.MaximalTime
 import KSRefinement.MeasureRatio
 import KSRefinement.MeshInterpolation
 import KSRefinement.MeshProduct
