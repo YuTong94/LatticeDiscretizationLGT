@@ -1497,6 +1497,7 @@ import KSRefinement.WilsonInitialGap
 import KSRefinement.WilsonLinearization
 import KSRefinement.WilsonLinkBounds
 import KSRefinement.WilsonLinkChart
+import KSRefinement.WilsonLinkCurvature
 import KSRefinement.WilsonLogChart
 import KSRefinement.WilsonLogLaw
 import KSRefinement.WilsonMaximum
@@ -1523,6 +1524,7 @@ import KSRefinement.WilsonResidual
 import KSRefinement.WilsonRestart
 import KSRefinement.WilsonRestartSmoothing
 import KSRefinement.WilsonRestriction
+import KSRefinement.WilsonSampleSide
 import KSRefinement.WilsonSecond
 import KSRefinement.WilsonShortTime
 import KSRefinement.WilsonSideVelocity
