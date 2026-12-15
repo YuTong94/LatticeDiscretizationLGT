@@ -486,6 +486,7 @@ import KSRefinement.IntegratedRows
 import KSRefinement.InteractingEnvelope
 import KSRefinement.InteriorEnvelope
 import KSRefinement.InteriorError
+import KSRefinement.InteriorFamily
 import KSRefinement.InteriorJacobian
 import KSRefinement.InteriorJet
 import KSRefinement.InteriorLimit
@@ -1030,11 +1031,16 @@ import KSRefinement.TileMoment
 import KSRefinement.TileRoute
 import KSRefinement.TileSchedule
 import KSRefinement.Tilt
+import KSRefinement.TiltCubeSlope
+import KSRefinement.TiltFirstZero
 import KSRefinement.TiltInterpolation
+import KSRefinement.TiltPotentialSlope
 import KSRefinement.TiltRoot
 import KSRefinement.TiltRootSum
 import KSRefinement.TiltRotation
 import KSRefinement.TiltRows
+import KSRefinement.TiltSlopeLocality
+import KSRefinement.TiltSmallSlope
 import KSRefinement.TiltValues
 import KSRefinement.TiltedMoments
 import KSRefinement.TiltedWick

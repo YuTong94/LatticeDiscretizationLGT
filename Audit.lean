@@ -2368,6 +2368,22 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Shell.Perturbation.slope_change
 #check KS.Shell.uniform_draw
 #print axioms KS.Shell.uniform_draw
+#check KS.Smooth.interior_family
+#print axioms KS.Smooth.interior_family
+#check KS.Tile.ShellChart.tilt_first_zero
+#print axioms KS.Tile.ShellChart.tilt_first_zero
+#check KS.Tile.ShellChart.potential_first_zero
+#print axioms KS.Tile.ShellChart.potential_first_zero
+#check KS.Tile.ShellChart.axis_slope_locality
+#print axioms KS.Tile.ShellChart.axis_slope_locality
+#check KS.Tile.ShellChart.cube_slope_bounds
+#print axioms KS.Tile.ShellChart.cube_slope_bounds
+#check KS.Tile.ShellChart.small_slope
+#print axioms KS.Tile.ShellChart.small_slope
+#check KS.Tile.ShellChart.potential_slope
+#print axioms KS.Tile.ShellChart.potential_slope
+#check KS.Tile.ShellChart.chart_draw
+#print axioms KS.Tile.ShellChart.chart_draw
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3652,6 +3668,14 @@ run_cmd do
       `KS.Shell.Overlap.shrinking_draw,
       `KS.Shell.Perturbation.slope_change,
       `KS.Shell.uniform_draw,
+      `KS.Smooth.interior_family,
+      `KS.Tile.ShellChart.tilt_first_zero,
+      `KS.Tile.ShellChart.potential_first_zero,
+      `KS.Tile.ShellChart.axis_slope_locality,
+      `KS.Tile.ShellChart.cube_slope_bounds,
+      `KS.Tile.ShellChart.small_slope,
+      `KS.Tile.ShellChart.potential_slope,
+      `KS.Tile.ShellChart.chart_draw,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

@@ -45,4 +45,17 @@ The decoded law differs from the normalized original measure in total variation 
 * [ClippedOverlap](../KSRefinement/ClippedOverlap.lean) uses equality of the weights on the interior. Of the two normalized tilted measures, the one with the larger partition function has smaller density there. Its restriction to the box, after decoding, is dominated by both probability laws.
 * [ClippedDraw](../KSRefinement/ClippedDraw.lean) charges the lost Gaussian mass. The absolute derivative rows then control the change of the slope with the fluctuation coordinate without a factor of the dimension.
 
-Application to the physical replay still requires the small-background estimate for the initial slope and the transfer through the conditional kernels.
+### The first derivative for the physical chart
+
+[ShellChart.chart_draw](../KSRefinement/TiltPotentialSlope.lean) now gives this draw for the actual five coefficients of a regular color-invariant interaction and an adequate chart. If every coarse link has chordal distance at most $d$ from the identity and a box of radius $R$ fits in the torus, the deviation is at most
+$$
+ L\left(d+e^{-\eta R}+c t^{49/100}\right)t .
+$$
+The constants are chosen before the periods, the incoming ratio and the background. Here the overlap and box inclusions remain hypotheses on the measure being decoded.
+
+* [TiltFirstZero](../KSRefinement/TiltFirstZero.lean) differentiates the local invariance of each coefficient under simultaneous color rotations. The identity and the three half-turns sum to zero on the source space, so every first derivative vanishes at the trivial field.
+* [TiltSlopeLocality](../KSRefinement/TiltSlopeLocality.lean) compares one coordinate derivative on two tori by pairing the terms near that coordinate and bounding the tails. It includes the differentiated logarithmic determinants and Haar correction.
+* [InteriorFamily](../KSRefinement/InteriorFamily.lean) proves a volume-independent interior derivative bound for families of scalar functions. It uses subexponential bounds on one more derivative and exponentially accurate approximations from the preceding volume. Each function may choose its own approximation.
+* [TiltCubeSlope](../KSRefinement/TiltCubeSlope.lean) applies the estimate to periodic cubes. [TiltSmallSlope](../KSRefinement/TiltSmallSlope.lean) integrates the derivative from the identity and compares the given background to a centered periodic copy of its link logarithms. This last comparison accounts for the exponentially small term.
+
+Transferring the draw to the conditional laws of whole histories remains necessary.
