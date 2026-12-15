@@ -2,6 +2,26 @@
 
 The [ordinary build](Verification.md) still uses Lean 4.19.0 and the pinned mathlib. The additional check sends proof terms, types and their dependencies to separate checkers. The later compiler runs in a temporary directory, without a newer mathlib or a change to the project's toolchain.
 
+## Short slabs and finite-energy minima
+
+All mathematical sources at `5dedd91e1f040e706d226691e62dfe0678b6e5fd` are covered by the following run. This snapshot includes the exact Haar prefactor, all finite transport orders, and the comparison of the phase with every absolutely continuous, finite-energy path. The list of 19 named roots includes `KS.Paper.theorem_P` and `KS.Paper.K1_global`.
+
+| Check | Result |
+| --- | --- |
+| Lean 4.19.0 | The audit checked 24,725 safe declarations in 1,652 modules, including 17,693 theorem entries |
+| Fresh 4.19 project replay | 24,690 entries passed, with 52 repeated proofs rechecked |
+| Lean 4.36.0 | From an empty kernel environment, 89,133 declarations passed, including 67,046 theorems. The manifest matched all 24,690 project entries |
+| Lean 4.36.0 bundled `leanchecker-paranoid` | Accepted the same export |
+| Nanoda 0.4.17 | Accepted all 89,133 declarations. The axiom list was `propext`, `Quot.sound`, `Classical.choice` |
+
+All three external checks accepted the valid control and rejected the substituted proof of `Nat.add_comm`. An interrupted 4.36 process was restarted from the beginning. The independent runs used the following files.
+
+```text
+e612a549b681db1c3cebcc2aa17b5326ed92657dbae0e2e55ce446066f5e375e  proof.jsonl
+24bcbbbb1270800e4e5b3cf51e4df880ee4ec635c1e00a3735d95b18145f6101  manifest.tsv
+782190a7bbc5a91af8eedaecf5e48e416d162b5ca4ea2f636e062e1369e160bf  sources.sha256
+```
+
 ## First check of the manuscript interface
 
 The snapshot containing [PaperStatement](../KSRefinement/PaperStatement.lean) and the Pauli, Hamiltonian and flow identities was checked independently after the first full run. The [requested results](../tools/cross-check/roots.txt) then numbered 14. The two additional checks used the same file and both negative controls ran again.
