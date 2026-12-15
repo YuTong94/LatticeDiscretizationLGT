@@ -1826,6 +1826,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.origin_comparison
 #check KS.Tile.ShellChart.tilt_comparison
 #print axioms KS.Tile.ShellChart.tilt_comparison
+#check KS.Shell.loop_change
+#print axioms KS.Shell.loop_change
+#check KS.Tile.ShellChart.pair_ratio_comparison
+#print axioms KS.Tile.ShellChart.pair_ratio_comparison
+#check KS.Tile.ShellChart.positive_rate
+#print axioms KS.Tile.ShellChart.positive_rate
+#check KS.Tile.ShellChart.output_array_rate
+#print axioms KS.Tile.ShellChart.output_array_rate
+#check KS.Tile.ShellChart.compared_output
+#print axioms KS.Tile.ShellChart.compared_output
+#check KS.Tile.ShellChart.charts_compared
+#print axioms KS.Tile.ShellChart.charts_compared
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2839,6 +2851,12 @@ run_cmd do
       `KS.Tile.ShellChart.term_comparison,
       `KS.Tile.ShellChart.origin_comparison,
       `KS.Tile.ShellChart.tilt_comparison,
+      `KS.Shell.loop_change,
+      `KS.Tile.ShellChart.pair_ratio_comparison,
+      `KS.Tile.ShellChart.positive_rate,
+      `KS.Tile.ShellChart.output_array_rate,
+      `KS.Tile.ShellChart.compared_output,
+      `KS.Tile.ShellChart.charts_compared,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

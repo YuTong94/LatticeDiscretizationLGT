@@ -247,7 +247,7 @@ For the reverse implication, take the first $k$ arrays as seed values. At each o
 
 [RatioReserve](../KSRefinement/RatioReserve.lean) proves comparison at any exponent $0<p<1/4$ for the Gaussian coefficient and the one-step Gaussian lift, provided $\mu<\mathrm{exponent}(c)(1-4p)$. Reducing the spatial weight can always achieve this. [RatioTransport](../KSRefinement/RatioTransport.lean) passes the estimate to the diagonal operators on each tensor order.
 
-For a non-Gaussian degree, [Schedule.solve](../KSRefinement/RatioSolution.lean) constructs the unique solution of $x_{r+k}=D_r x_r+F_r$ with any prescribed values at $0\le r<k$. If the source has comparison exponent $p$ then **MeshRate.solution** proves the same exponent for the solution. Uniform boundedness follows first from the product estimate. The difference equation then has two forcing terms, the source difference and the diagonal difference applied to a bounded trajectory. The solution respects canonical normalization and commutes with lowering the spatial weight. Thus the linear recurrence costs no comparison exponent, regardless of depth. Estimating the nonlinear source is still required.
+For a non-Gaussian degree, [Schedule.solve](../KSRefinement/RatioSolution.lean) constructs the unique solution of $x_{r+k}=D_r x_r+F_r$ with any prescribed values at $0\le r<k$. If the source has comparison exponent $p$ then **MeshRate.solution** proves the same exponent for the solution. Uniform boundedness follows first from the product estimate. The difference equation then has two forcing terms, the source difference and the diagonal difference applied to a bounded trajectory. The solution respects canonical normalization and commutes with lowering the spatial weight. Thus the linear recurrence costs no comparison exponent, regardless of depth. The sections below prove comparison of the one-step nonlinear output on a prescribed incoming family.
 
 ### Passing a cutoff estimate through extraction
 
@@ -276,6 +276,14 @@ For a non-Gaussian degree, [Schedule.solve](../KSRefinement/RatioSolution.lean) 
 [RatioJacobian](../KSRefinement/RatioJacobian.lean) interpolates one component of the forward map at a time. [RatioLog](../KSRefinement/RatioLog.lean) bounds the change in each diagonal entry of both matrix logarithms at common displacement. The comparison uses the exact factorization of the forward Jacobian and the resolvent bounds for the two matrix pencils. [RatioAxis](../KSRefinement/RatioAxis.lean) moves the displacement and includes the logarithm from the hard constraint. [RatioTerm](../KSRefinement/RatioTerm.lean) controls the Haar factor and the inherited interaction.
 
 For any $0<q<p$, [RatioTilt](../KSRefinement/RatioTilt.lean) proves a bound at exponent $q$ for the uncontracted value and any fixed number of displacement derivatives of the difference of the two tilts at zero. It uses a regular interaction with comparison at $p$ and the adequacy of the chart radii. A first interpolation controls the Jacobian at an exponent strictly between $q$ and $p$. A second interpolation controls the derivatives of the tilt. The Gram contribution cancels before summation.
+
+### All six outputs with a common weight
+
+[RatioPairs](../KSRefinement/RatioPairs.lean) compares two contraction sums by putting the tilts at the ends of an affine segment of length $\delta=(s^{-q})^n$. Division of the tilt difference by $\delta$ gives bounded derivatives through order 13. The parameter estimate for the connected formula then bounds its first derivative along the segment. The mean value estimate recovers the full factor $\delta$.
+
+[RatioPositive](../KSRefinement/RatioPositive.lean) combines the contraction sums with the origin values. [charts_compared](../KSRefinement/RatioOutput.lean) now gives simultaneous output arrays for all six orders and all grouping lengths up to the chosen maximum. For a regular interaction satisfying **ComparedAt** and **Allows** at $p$, these canonical arrays satisfy **MeshRate** at every $0<q<p$ for all sufficiently small positive weights, with a threshold depending on $q$. They represent the derivatives of the stationary assignment on local fields, satisfy the normalized periodic tests, and inherit color invariance at each incoming ratio.
+
+This proves a one-step estimate for an entire given family of inputs. It does not assert that the output is the next member of that family.
 
 ## Open work
 

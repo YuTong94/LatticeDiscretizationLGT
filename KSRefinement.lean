@@ -684,6 +684,9 @@ import KSRefinement.RatioHessian
 import KSRefinement.RatioJacobian
 import KSRefinement.RatioLog
 import KSRefinement.RatioOrbit
+import KSRefinement.RatioOutput
+import KSRefinement.RatioPairs
+import KSRefinement.RatioPositive
 import KSRefinement.RatioReserve
 import KSRefinement.RatioShift
 import KSRefinement.RatioSlope
