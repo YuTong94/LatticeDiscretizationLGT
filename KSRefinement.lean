@@ -245,6 +245,7 @@ import KSRefinement.Flow
 import KSRefinement.FlowGauge
 import KSRefinement.FlowTransfer
 import KSRefinement.FormPolarization
+import KSRefinement.ForwardJet
 import KSRefinement.FrameRotation
 import KSRefinement.FrameVariation
 import KSRefinement.FreeCoordinates
@@ -531,6 +532,7 @@ import KSRefinement.RootCurvature
 import KSRefinement.RootDecay
 import KSRefinement.RootEnergy
 import KSRefinement.RootInterpolation
+import KSRefinement.RootJet
 import KSRefinement.RootLocality
 import KSRefinement.RootPlaquette
 import KSRefinement.RootSmooth
@@ -668,6 +670,7 @@ import KSRefinement.SurfaceAverage
 import KSRefinement.SurfaceBox
 import KSRefinement.SurfaceInequality
 import KSRefinement.Sylvester
+import KSRefinement.SylvesterJet
 import KSRefinement.SymmetricArray
 import KSRefinement.SystemAnalytic
 import KSRefinement.SystemSymmetry
@@ -763,6 +766,7 @@ import KSRefinement.UniformPulled
 import KSRefinement.UniformRoot
 import KSRefinement.UniformSpan
 import KSRefinement.UniformVariation
+import KSRefinement.VanishingJet
 import KSRefinement.VertexPlane
 import KSRefinement.VertexSide
 import KSRefinement.WeightedTensor

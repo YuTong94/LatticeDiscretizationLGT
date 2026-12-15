@@ -519,6 +519,14 @@ $$
 $$
 Each derivative inserts a further power of $t$, bounded by one on the unit interval. At each fixed order, both the Hessian and $H$ have exponential entry estimates uniform over all periods, incoming ratios and sufficiently regular backgrounds.
 
+### Higher derivatives of the positive square root
+
+Fix a point $v$, set $T=S(v)$ for $S=\sqrt H$, and let $M(w)=S(w)-T$. Then
+$$
+ T M(w)+ M(w) T = H(w)-H(v)-M(w)^2.
+$$
+[The two end terms in the Leibniz formula](../KSRefinement/VanishingJet.lean) vanish at $w=v$. Bounds through order $n$ for $M$ therefore control order $n+1$ of the square. The [fixed Sylvester inverse](../KSRefinement/SylvesterJet.lean) transfers the estimate to $M$, using its exponential rows on pairs of labels. The result gives [exponential entry estimates for $S$](../KSRefinement/RootJet.lean) and [maximum-norm estimates for $v\mapsto S(v)v$](../KSRefinement/ForwardJet.lean) on the same ball, uniform for every fixed finite order.
+
 **Local changes can have small interior effects even when the matrices do not agree exactly.** Suppose two matrices obey the same inverse estimate and have forward row bounds $C_1,C_2$ at rate $\eta$. Let $\epsilon$ bound the unweighted rows of the difference restricted to both indices inside the radius-$M$ ball about $x$. For $Q=V/(g/2)$, `Controlled.local_change_le` proves
 
 $$
