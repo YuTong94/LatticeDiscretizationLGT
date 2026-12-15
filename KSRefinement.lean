@@ -27,6 +27,7 @@ import KSRefinement.AssignedGauge
 import KSRefinement.AtBound
 import KSRefinement.AverageJet
 import KSRefinement.AverageRemainder
+import KSRefinement.AverageTransfer
 import KSRefinement.AxialCalculus
 import KSRefinement.AxialControl
 import KSRefinement.AxialCurvature
@@ -205,6 +206,7 @@ import KSRefinement.DensityTransfer
 import KSRefinement.DerivativeEnvelope
 import KSRefinement.DerivativeRows
 import KSRefinement.DerivativeSlice
+import KSRefinement.DerivativeTransfer
 import KSRefinement.DeterminantSlope
 import KSRefinement.DiagonalProduct
 import KSRefinement.DifferentiatedLimit
@@ -373,6 +375,7 @@ import KSRefinement.HeatTrotter
 import KSRefinement.HessianJet
 import KSRefinement.HessianLipschitz
 import KSRefinement.HessianPullback
+import KSRefinement.HessianTransfer
 import KSRefinement.HistoryTail
 import KSRefinement.HolomorphicMatrix
 import KSRefinement.Homogeneous
@@ -394,6 +397,7 @@ import KSRefinement.InteriorJacobian
 import KSRefinement.InteriorJet
 import KSRefinement.InteriorLipschitz
 import KSRefinement.InteriorPlaquette
+import KSRefinement.InteriorSlope
 import KSRefinement.InteriorSum
 import KSRefinement.Interpolation
 import KSRefinement.IntervalJet

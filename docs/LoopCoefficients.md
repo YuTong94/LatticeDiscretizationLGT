@@ -81,6 +81,12 @@ $$
 
 [Inverse row bounds](../KSRefinement/MorseGradient.lean) on both factors control $v$ in the same interior norm. The constrained lift comparison and the planted density estimate then apply at the two actual minima.
 
+### The Morse average
+
+[Tile.ShellChart.hessian_transfer](../KSRefinement/HessianTransfer.lean) compares the Hessians at any two displacements in an interior ball that strictly contains the trimmed inverse coordinates. An [interpolation estimate](../KSRefinement/DerivativeTransfer.lean) along matched directions halves the exponent. Choosing the direction given by the signs in a single row controls the absolute row sum. This avoids counting all coordinates.
+
+[Tile.ShellChart.average_transfer](../KSRefinement/AverageTransfer.lean) then integrates the discrepancy along the segments from the two minima. The same prefactor works throughout each segment because multiplying a displacement error by a number in $[0,1]$ preserves its bound.
+
 ## Open work
 
 The exact sums specify the functions that need to be localized. The [manuscript](../manuscript/KS_spatial_refinement_revised.tex) also asks for invariance of each root, exponential comparison of the positive loop orders across periodic boxes, identification of the retained background derivatives with the trial tensors, and uniform Taylor remainders. These are separate estimates. [Tile.physical_local_step](../KSRefinement/RootFormula.lean) shows that providing the [Taylor segments](../KSRefinement/RootTaylor.lean) for these roots suffices for the localization hypothesis of the trace theorem.
