@@ -1254,6 +1254,22 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.SlabTime.normalized
 #check KS.SlabTime.power_curl
 #print axioms KS.SlabTime.power_curl
+#check KS.Modes.full_expansion
+#print axioms KS.Modes.full_expansion
+#check KS.Modes.Expansion.micro_action
+#print axioms KS.Modes.Expansion.micro_action
+#check KS.Modes.micro_minimum
+#print axioms KS.Modes.micro_minimum
+#check KS.Modes.angular_action
+#print axioms KS.Modes.angular_action
+#check KS.Flat.power_down
+#print axioms KS.Flat.power_down
+#check KS.Flat.gaussLift_value
+#print axioms KS.Flat.gaussLift_value
+#check KS.Flat.gaussLift_minimum
+#print axioms KS.Flat.gaussLift_minimum
+#check KS.Flat.gaussLift_quad
+#print axioms KS.Flat.gaussLift_quad
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1981,6 +1997,14 @@ run_cmd do
       `KS.SlabTime.SlabLaw.unique,
       `KS.SlabTime.normalized,
       `KS.SlabTime.power_curl,
+      `KS.Modes.full_expansion,
+      `KS.Modes.Expansion.micro_action,
+      `KS.Modes.micro_minimum,
+      `KS.Modes.angular_action,
+      `KS.Flat.power_down,
+      `KS.Flat.gaussLift_value,
+      `KS.Flat.gaussLift_minimum,
+      `KS.Flat.gaussLift_quad,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

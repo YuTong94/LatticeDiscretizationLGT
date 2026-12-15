@@ -111,6 +111,7 @@ import KSRefinement.CompactIdentity
 import KSRefinement.CompactLift
 import KSRefinement.CompactSpectrum
 import KSRefinement.Comparison
+import KSRefinement.CompleteAliases
 import KSRefinement.ComplexFace
 import KSRefinement.ComplexGram
 import KSRefinement.ComplexOscillator
@@ -273,6 +274,7 @@ import KSRefinement.GaussianCubic
 import KSRefinement.GaussianHierarchy
 import KSRefinement.GaussianLifts
 import KSRefinement.GaussianMatrix
+import KSRefinement.GaussianMinimum
 import KSRefinement.GaussianMoments
 import KSRefinement.GibbsTrace
 import KSRefinement.GlobalJacobian
@@ -286,6 +288,7 @@ import KSRefinement.GramLog
 import KSRefinement.GramRows
 import KSRefinement.GramUniform
 import KSRefinement.GridEnergy
+import KSRefinement.GridExpansion
 import KSRefinement.GroupCoordinates
 import KSRefinement.GroupEquations
 import KSRefinement.GroupedRemainder
@@ -412,7 +415,9 @@ import KSRefinement.MatrixEntries
 import KSRefinement.MatrixJet
 import KSRefinement.MatrixSensitivity
 import KSRefinement.MeasureRatio
+import KSRefinement.MeshProduct
 import KSRefinement.Microscopic
+import KSRefinement.MicroscopicMultiplier
 import KSRefinement.Minimum
 import KSRefinement.MinimumScale
 import KSRefinement.MirrorFace
@@ -465,9 +470,12 @@ import KSRefinement.PatchRows
 import KSRefinement.PenalizedGap
 import KSRefinement.PenaltyControl
 import KSRefinement.PenaltyLocality
+import KSRefinement.PeriodicAction
 import KSRefinement.PeriodicAssignment
 import KSRefinement.PeriodicCover
 import KSRefinement.PeriodicDomain
+import KSRefinement.PeriodicMinimum
+import KSRefinement.PeriodicResponse
 import KSRefinement.PeriodicSlabLaw
 import KSRefinement.PeriodicStationary
 import KSRefinement.PeriodicTwist
