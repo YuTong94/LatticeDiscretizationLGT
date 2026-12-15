@@ -1754,6 +1754,14 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Block.Schedule.solve_canonical
 #check KS.Block.Schedule.solve_change
 #print axioms KS.Block.Schedule.solve_change
+#check KS.Smooth.Subexponential.choose_period
+#print axioms KS.Smooth.Subexponential.choose_period
+#check KS.Tile.ShellChart.CoverControl.cubic_error
+#print axioms KS.Tile.ShellChart.CoverControl.cubic_error
+#check KS.Tile.ShellChart.CoverControl.normalized_rate
+#print axioms KS.Tile.ShellChart.CoverControl.normalized_rate
+#check KS.Tile.ShellChart.CoverControl.extracted_rate
+#print axioms KS.Tile.ShellChart.CoverControl.extracted_rate
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2731,6 +2739,10 @@ run_cmd do
       `KS.Block.Schedule.solve_unique,
       `KS.Block.Schedule.solve_canonical,
       `KS.Block.Schedule.solve_change,
+      `KS.Smooth.Subexponential.choose_period,
+      `KS.Tile.ShellChart.CoverControl.cubic_error,
+      `KS.Tile.ShellChart.CoverControl.normalized_rate,
+      `KS.Tile.ShellChart.CoverControl.extracted_rate,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

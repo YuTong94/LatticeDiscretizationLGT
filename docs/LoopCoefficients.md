@@ -249,6 +249,12 @@ For the reverse implication, take the first $k$ arrays as seed values. At each o
 
 For a non-Gaussian degree, [Schedule.solve](../KSRefinement/RatioSolution.lean) constructs the unique solution of $x_{r+k}=D_r x_r+F_r$ with any prescribed values at $0\le r<k$. If the source has comparison exponent $p$ then **MeshRate.solution** proves the same exponent for the solution. Uniform boundedness follows first from the product estimate. The difference equation then has two forcing terms, the source difference and the diagonal difference applied to a bounded trajectory. The solution respects canonical normalization and commutes with lowering the spatial weight. Thus the linear recurrence costs no comparison exponent, regardless of depth. Estimating the nonlinear source is still required.
 
+### Passing a cutoff estimate through extraction
+
+[PeriodicRate](../KSRefinement/PeriodicRate.lean) asks only for a bound on the difference of two finite-torus derivatives at zero. At common depth $n$ and cube side $i+1$, allow cost $u(i)(s^{-p})^n$ for any subexponential $u$. [Subexponential.choose_period](../KSRefinement/MeshInterpolation.lean) uses $i$ equal to a sufficiently large fixed integer times $n$. The cover approximation error and the amplified cost are then bounded by a constant times $(s^{-q})^n$ for any $0<q<p$.
+
+[CoverControl.extracted_rate](../KSRefinement/ExtractedRate.lean) proves this conclusion for the weighted array norm at any sufficiently small positive weight. It combines the estimate on the derivative with exponential decay in the farthest argument before summing the entries. The result is conditional on the finite-period comparison at the chosen degree.
+
 ## Open work
 
 Construct the regular physical interaction and prove the normalized tensor identities. In particular, deriving the triangular recurrence in (15) still requires controlling how the stationary points vary with the lower entries and the background. Equality of the total energies before Taylor truncation does not give equality of individual rooted derivatives for different assignments.

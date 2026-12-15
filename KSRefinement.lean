@@ -301,6 +301,7 @@ import KSRefinement.ExceptionalCell
 import KSRefinement.ExponentialLinks
 import KSRefinement.ExtractedColor
 import KSRefinement.ExtractedJets
+import KSRefinement.ExtractedRate
 import KSRefinement.FiberBounds
 import KSRefinement.FiberCoercivity
 import KSRefinement.FiberContent
@@ -525,6 +526,7 @@ import KSRefinement.MatrixJet
 import KSRefinement.MatrixSensitivity
 import KSRefinement.MatrixTransfer
 import KSRefinement.MeasureRatio
+import KSRefinement.MeshInterpolation
 import KSRefinement.MeshProduct
 import KSRefinement.Microscopic
 import KSRefinement.MicroscopicMultiplier
@@ -612,6 +614,7 @@ import KSRefinement.PeriodicDerivatives
 import KSRefinement.PeriodicDomain
 import KSRefinement.PeriodicIdentification
 import KSRefinement.PeriodicMinimum
+import KSRefinement.PeriodicRate
 import KSRefinement.PeriodicResponse
 import KSRefinement.PeriodicSlabLaw
 import KSRefinement.PeriodicStationary
