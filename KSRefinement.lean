@@ -64,7 +64,12 @@ import KSRefinement.BlockSymbol
 import KSRefinement.BondCost
 import KSRefinement.Bounds
 import KSRefinement.BoxAlignment
+import KSRefinement.BoxConstraint
 import KSRefinement.BoxCoordinates
+import KSRefinement.BoxFields
+import KSRefinement.BoxGram
+import KSRefinement.BoxMatrix
+import KSRefinement.BoxPair
 import KSRefinement.CanonicalSchedule
 import KSRefinement.CasimirPower
 import KSRefinement.CauchyIntegral
@@ -372,6 +377,7 @@ import KSRefinement.InitialHistory
 import KSRefinement.InitialMoment
 import KSRefinement.IntegratedRows
 import KSRefinement.InteractingEnvelope
+import KSRefinement.InteriorError
 import KSRefinement.InteriorJet
 import KSRefinement.InteriorPlaquette
 import KSRefinement.Interpolation
@@ -434,6 +440,7 @@ import KSRefinement.LogPencil
 import KSRefinement.LogRemainder
 import KSRefinement.LogRows
 import KSRefinement.LogSensitivity
+import KSRefinement.LogTransfer
 import KSRefinement.LoopDegree
 import KSRefinement.LoopFormula
 import KSRefinement.LoopProjection
@@ -447,6 +454,7 @@ import KSRefinement.MatchedInterpolation
 import KSRefinement.MatrixEntries
 import KSRefinement.MatrixJet
 import KSRefinement.MatrixSensitivity
+import KSRefinement.MatrixTransfer
 import KSRefinement.MeasureRatio
 import KSRefinement.MeshProduct
 import KSRefinement.Microscopic

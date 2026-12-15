@@ -40,10 +40,16 @@ This truncates the **summed coordinates**. The dependence of the remaining deriv
 [Tile.ShellChart.output_comparison](../KSRefinement/OutputComparison.lean) gives exponential control of all six output roots from the following data.
 
 * Match shell axes within $R$ and scalar roots within $2R$ by bijections preserving the distinguished site. [Tile.Box.alignment](../KSRefinement/BoxAlignment.lean) supplies these maps when all periods exceed $4R$. The [coordinate identities](../KSRefinement/BoxCoordinates.lean) include equality after trimming common increments.
-* Compare the classical density and Gram diagonal at the center.
+* Compare the classical density and Gram diagonal at the center. The Gram comparison is proved below.
 * Compare the scalar summands of the tilt at common increments on the matched axes.
 
 The proof uses [interpolation](../KSRefinement/MatchedInterpolation.lean) to compare mixed derivatives, with an [exponential tail](../KSRefinement/RootComparison.lean) for unmatched roots. A [termwise estimate](../KSRefinement/PairComparison.lean) requires at most $2(d-m)$ shell derivatives of an input of power $m$ in the coefficient of power $d$. [Counting the retained coordinates](../KSRefinement/PairLocality.lean) costs only a fraction of the available exponential rate. The two tori need not have the same periods.
+
+### The Gram contribution
+
+[Tile.ShellChart.gram_comparison](../KSRefinement/BoxGram.lean) proves an error at most $C e^{-\eta R}$ for the full Gram logarithm assigned to the center. Fix a grouped chart. Both coarse fields must have sufficiently small curvature and coincide on the translated box of radius $R$ on the cover. All four periods must exceed $2R$. The threshold, rate and prefactor are independent of the periods.
+
+For matrices $A,B$ on two tori let $E,F$ be the [partial permutations](../KSRefinement/BoxMatrix.lean) identifying row and column labels in the common box. The [comparison](../KSRefinement/MatrixTransfer.lean) controls the absolute row sum of $AF-EB$, multiplied by the exponential of the distance to the boundary. It passes through products and inverses. The [constraint entries](../KSRefinement/BoxConstraint.lean) agree exactly four cells inside the common box at matching inputs. Applying this to both orientations gives the Gram matrix comparison. Integrating the [resolvent identity](../KSRefinement/LogTransfer.lean) for the matrix logarithm then controls each of the nine diagonal terms at the center.
 
 ## Open work
 
