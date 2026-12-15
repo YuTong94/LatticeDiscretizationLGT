@@ -1996,6 +1996,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Microscopic.concentrate
 #check KS.Microscopic.starts_of_chart
 #print axioms KS.Microscopic.starts_of_chart
+#check KS.Microscopic.Regular.lap_exp
+#print axioms KS.Microscopic.Regular.lap_exp
+#check KS.Microscopic.Regular.graph
+#print axioms KS.Microscopic.Regular.graph
+#check KS.Microscopic.cutoff_operator
+#print axioms KS.Microscopic.cutoff_operator
+#check KS.Microscopic.uniform_time_derivative
+#print axioms KS.Microscopic.uniform_time_derivative
+#check KS.Microscopic.LogTime.wave_deriv
+#print axioms KS.Microscopic.LogTime.wave_deriv
+#check KS.Microscopic.LogTime.build
+#print axioms KS.Microscopic.LogTime.build
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3094,6 +3106,12 @@ run_cmd do
       `KS.Microscopic.terminal_integral,
       `KS.Microscopic.concentrate,
       `KS.Microscopic.starts_of_chart,
+      `KS.Microscopic.Regular.lap_exp,
+      `KS.Microscopic.Regular.graph,
+      `KS.Microscopic.cutoff_operator,
+      `KS.Microscopic.uniform_time_derivative,
+      `KS.Microscopic.LogTime.wave_deriv,
+      `KS.Microscopic.LogTime.build,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

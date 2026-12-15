@@ -47,3 +47,16 @@ The formal conclusion is the same slab profile used by the microscopic compariso
 [SlabCoordinates](../KSRefinement/SlabCoordinates.lean) computes the integral in the product exponential chart based at the initial configuration. It uses normalized Haar measure and the same half-angle coordinates as the Hamiltonian. [SlabConcentration](../KSRefinement/SlabConcentration.lean) rescales a product normal of variance $Gs$ to variance one, using the adapted [density identity](../KSRefinement/YMStein.lean). Dominated convergence then gives [`starts_of_chart`](../KSRefinement/SlabDelta.lean). The amplitude multiplying the normal density must be continuous and equal to the inverse Haar Jacobian at $(0,0)$. No volume-independent bound is required for that limit.
 
 [AnalyticStart](../KSRefinement/AnalyticStart.lean) proves the implication from a one-slab test to the restricted physical law. The identity for the temporal plaquette cost holds also at the periodic seam. Kernel uniqueness and symmetry put the terminal test in the correct orientation. A single small-mesh threshold suffices for each cutoff width. The terminal candidate may use any field-independent normalization. Its logarithm, after summation over the time circle, must agree with the chosen trial action up to a constant and the indicated error.
+
+## Computing the residual
+
+For a real logarithm $L_s$ and a nonnegative spatial cutoff $\chi$, set $F_s=\chi\exp L_s$. [SlabCalculus](../KSRefinement/SlabCalculus.lean) takes its first and second derivatives along the Hamiltonian's half-angle circles. [SlabOperator](../KSRefinement/SlabOperator.lean) proves membership in the Hamiltonian graph and gives the residual inside the chart,
+$$
+\partial_s L_s + V - \frac G2\left(\Delta L_s + \sum_{e,j}(D_{ej}L_s)^2\right).
+$$
+The remaining terms are indexed by links. The contribution of $e$ is
+$$
+-\frac G2 e^{L_s}\sum_j\left(D_{ej}^2\chi+2 D_{ej}\chi D_{ej} L_s\right).
+$$
+
+[UniformTime](../KSRefinement/UniformTime.lean) promotes the pointwise time derivative to the continuous-function norm using joint continuity and compactness. [SlabCutError](../KSRefinement/SlabCutError.lean) combines these facts. Its theorem `LogTime.build` reduces `Approximation` to the initial limit, the cutoff values, the interior bound where $\chi\ne0$ and a one-link estimate on each displayed cutoff term. There is no division by $\chi$.

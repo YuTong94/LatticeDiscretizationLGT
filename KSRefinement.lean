@@ -862,9 +862,11 @@ import KSRefinement.SingleTensor
 import KSRefinement.SiteJacobian
 import KSRefinement.SiteRotation
 import KSRefinement.Slab
+import KSRefinement.SlabCalculus
 import KSRefinement.SlabCancellation
 import KSRefinement.SlabConcentration
 import KSRefinement.SlabCoordinates
+import KSRefinement.SlabCutError
 import KSRefinement.SlabDelta
 import KSRefinement.SlabEnergy
 import KSRefinement.SlabEstimate
@@ -880,6 +882,7 @@ import KSRefinement.SlabMinimum
 import KSRefinement.SlabModes
 import KSRefinement.SlabMoment
 import KSRefinement.SlabNormalization
+import KSRefinement.SlabOperator
 import KSRefinement.SlabPairing
 import KSRefinement.SlabParametrix
 import KSRefinement.SlabPath
@@ -1069,6 +1072,7 @@ import KSRefinement.UniformPulled
 import KSRefinement.UniformRoot
 import KSRefinement.UniformSpan
 import KSRefinement.UniformStep
+import KSRefinement.UniformTime
 import KSRefinement.UniformTrace
 import KSRefinement.UniformVariation
 import KSRefinement.VanishingJet
