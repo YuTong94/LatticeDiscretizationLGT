@@ -1332,6 +1332,26 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Flat.tree_patch
 #check KS.Flat.TreePatch.cutoff
 #print axioms KS.Flat.TreePatch.cutoff
+#check KS.Flat.patch_plaquette
+#print axioms KS.Flat.patch_plaquette
+#check KS.Flat.comparison_radius
+#print axioms KS.Flat.comparison_radius
+#check KS.Flat.interior_plaquette
+#print axioms KS.Flat.interior_plaquette
+#check KS.Flat.equilibrium_curvature
+#print axioms KS.Flat.equilibrium_curvature
+#check KS.Tile.ShellChart.minimum_curvature
+#print axioms KS.Tile.ShellChart.minimum_curvature
+#check KS.Tile.sufficient_group
+#print axioms KS.Tile.sufficient_group
+#check KS.Tile.ShellChart.curvature_gain
+#print axioms KS.Tile.ShellChart.curvature_gain
+#check KS.Tile.eventual_margin
+#print axioms KS.Tile.eventual_margin
+#check KS.Block.Schedule.sufficient
+#print axioms KS.Block.Schedule.sufficient
+#check KS.PhysicalParameters.localized_trace
+#print axioms KS.PhysicalParameters.localized_trace
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2098,6 +2118,16 @@ run_cmd do
       `KS.Flat.TreePatch.linear_input,
       `KS.Flat.tree_patch,
       `KS.Flat.TreePatch.cutoff,
+      `KS.Flat.patch_plaquette,
+      `KS.Flat.comparison_radius,
+      `KS.Flat.interior_plaquette,
+      `KS.Flat.equilibrium_curvature,
+      `KS.Tile.ShellChart.minimum_curvature,
+      `KS.Tile.sufficient_group,
+      `KS.Tile.ShellChart.curvature_gain,
+      `KS.Tile.eventual_margin,
+      `KS.Block.Schedule.sufficient,
+      `KS.PhysicalParameters.localized_trace,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

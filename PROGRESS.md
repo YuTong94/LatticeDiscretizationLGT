@@ -1,6 +1,6 @@
 # Lean formalization progress on 15 December 2026
 
-**Lean proves uniform derivative bounds for the five explicit shell coefficients from interaction regularity. The exact normalized trial fiber integral agrees with a restricted Gaussian shell under the symmetry and central plaquette margin hypotheses. The spatial refinement claim (P) remains conditional.** See [the manuscript](manuscript/KS_spatial_refinement_revised.tex) and the [proof status](docs/Status.md).
+**Lean proves the nonlinear interior margin required by (7) for sufficiently large groups, assuming a regular color-invariant interaction. The spatial refinement claim (P) remains conditional.** See [the manuscript](manuscript/KS_spatial_refinement_revised.tex) and the [proof status](docs/Status.md).
 
 ## Where the proof stands
 
@@ -16,7 +16,7 @@ Lean verifies $LKv=0$ and $\|v\|_2^2=\|Kv\|_2^2+\|Pv\|_2^2$. Each of $G^{-1},R,R
 
 The [nonlinear constraint](KSRefinement/HardSolution.lean) has a unique solution in the specified ball, with a convergent iteration and a derivative estimate. The [fiber formula](KSRefinement/FiberTrace.lean) connects the exact slice mass to the trace comparison. It retains the tree average for general trial actions.
 
-For a regular interaction, [`KS.Flat.uniform_classical_minimum`](KSRefinement/ReferenceGap.lean) at `22e65af` gives a single choice of constants for all periods, all incoming ratios and every periodic background of sufficiently small plaquette curvature. The [conclusions](KSRefinement/EnergyWell.lean) include a Newton iteration, a stationary point $x$ in the kernel of $P$, uniqueness and quadratic growth on the stated ball, a gap and exponential row bounds for both the Hessian and its Morse average, and the exact energy identity in (8). The constants can depend on $k$. The bound $O_k(\delta)$ for the free coordinates alone does not establish the improved $s^{-2}$ curvature estimate (7).
+For a regular interaction, [`KS.Flat.uniform_classical_minimum`](KSRefinement/ReferenceGap.lean) at `22e65af` gives a single choice of constants for all periods, all incoming ratios and every periodic background of sufficiently small plaquette curvature. The [conclusions](KSRefinement/EnergyWell.lean) include a Newton iteration, a stationary point $x$ in the kernel of $P$, uniqueness and quadratic growth on the stated ball, a gap and exponential row bounds for both the Hessian and its Morse average, and the exact energy identity in (8). The constants can depend on $k$. The [sharper curvature theorem](KSRefinement/NonlinearMargin.lean) uses a separate local comparison with the Gaussian minimizer.
 
 ## Verified milestones
 
@@ -35,6 +35,14 @@ For a regular interaction, [`KS.Flat.uniform_classical_minimum`](KSRefinement/Re
 | `c53b46a`, `1206b69` | Square-root estimates via the Sylvester equation on pairs, smoothness of the Morse average and differential of its positive square root. |
 | `91ff67a`, `bda5574`, `e09ea72` | Smooth Morse coordinates, trace logarithms, Gaussian substitution and exact auxiliary probability for events. |
 | `0c58eb5`, `7021656`, `a8b8bcd` | Sharp support comparison, exact residual identity and global smooth extension under color symmetry. |
+| `07f4ee7`, `db2b226`, `e673564` | Uniform derivative rows for the full perturbation, the trace criterion and the preliminary plaquette margins. |
+| `cc55104`, `908ed47`, `2610586`, `35ef7b8`, `2c8697f`, `d63e8f7` | Periodic Gaussian lift, magnetic multiplier, complete Fourier synthesis, exact minimum, uniqueness and stationary equations. |
+| `a4b1d77`, `9a92e43`, `de4c316`, `798e069` | Nonlinear multiplier, transport to larger periods, local gradients and the two linearized equations. |
+| `4c9666b`, `777d41f` | Exponential comparison with the Gaussian lift and a periodic cutoff preserving a uniform curl bound. |
+
+## The nonlinear interior estimate
+
+For fixed $s=2^k$ and every $\varepsilon>0$, [the maximum fine chord](KSRefinement/EquilibriumCurvature.lean) is bounded by $(C(c)s^{-2}+\varepsilon)\delta$ for all sufficiently small coarse curvatures $\delta$, uniformly in the periods and incoming ratio. The leading constant depends on the slab aspect ratio. The threshold may depend on the grouping length, the interaction, and the tolerance. This proves the [margin needed from (7)](docs/Uniformity.md#preliminary-and-repeated-plaquette-margins). The proof uses an arbitrarily small relative error and does not quantify the remainder with the precise logarithmic power in the manuscript.
 
 ## The smooth substitution
 
@@ -48,9 +56,9 @@ The criterion [`PhysicalParameters.uniform_trace`](KSRefinement/UniformTrace.lea
 
 * A regular interaction with common color conjugation symmetry for its rooted coefficients.
 * Microscopic `SeedData` and the exceptional-set and Wilson-flow estimates in `Model.Success`.
-* [`Tile.MarginAndLocalization`](KSRefinement/UniformStep.lean) for the prescribed steps. This requires the fine plaquette margin at the minimum and localization of the rescaled energy. See the [uniformity guide](docs/Uniformity.md) for the current bounds.
+* [`Tile.MarginAndLocalization`](KSRefinement/UniformStep.lean) for the prescribed steps. This general formulation allows arbitrary ordered widths.
 
-The more specialized [`PhysicalParameters.grouped_trace`](KSRefinement/GroupedTrace.lean) chooses the microscopic threshold and proves the preliminary margins uniformly. The remaining margin requirement is now a [single full-group curvature gain](KSRefinement/PreliminaryMargin.lean). Localization is still required at every grouped step.
+The more specialized [`PhysicalParameters.localized_trace`](KSRefinement/LocalizedTrace.lean) supplies all margins and derivative estimates for a sufficiently large grouping length. The remaining one-step hypothesis is `Tile.LocalStep`, which asks for localization of the rescaled energy at the next ratio. The regular color-invariant interaction must still be constructed together with that localization. The microscopic estimates and `Model.Success` are also required.
 
 ## Derivative estimates
 
@@ -60,4 +68,4 @@ At `07f4ee7` [`Tile.uniform_shell`](KSRefinement/UniformPerturbation.lean) suppl
 
 ## Verification
 
-The project-wide audit including `uniform_shell` and `grouped_trace` examined **14,423 safe declarations** in **810 modules**, including **10,054 theorem entries**. It found only `propext`, `Quot.sound` and `Classical.choice`. The [verification guide](docs/Verification.md) explains how to reproduce the checks and how to read conditional results.
+The project-wide audit through `localized_trace` examined **14,997 safe declarations** in **869 modules**, including **10,505 theorem entries**. It found only `propext`, `Quot.sound` and `Classical.choice`. The [verification guide](docs/Verification.md) explains how to reproduce the checks and how to read conditional results.

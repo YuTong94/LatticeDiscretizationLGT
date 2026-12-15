@@ -226,6 +226,7 @@ import KSRefinement.EnergyWeight
 import KSRefinement.EnergyWell
 import KSRefinement.Envelope
 import KSRefinement.EquilibriumAction
+import KSRefinement.EquilibriumCurvature
 import KSRefinement.EquilibriumGauge
 import KSRefinement.EquilibriumRepeat
 import KSRefinement.Euclidean
@@ -284,6 +285,7 @@ import KSRefinement.Gaussian
 import KSRefinement.GaussianCoefficient
 import KSRefinement.GaussianComparison
 import KSRefinement.GaussianCubic
+import KSRefinement.GaussianFace
 import KSRefinement.GaussianHierarchy
 import KSRefinement.GaussianLifts
 import KSRefinement.GaussianMatrix
@@ -363,6 +365,7 @@ import KSRefinement.InitialMoment
 import KSRefinement.IntegratedRows
 import KSRefinement.InteractingEnvelope
 import KSRefinement.InteriorJet
+import KSRefinement.InteriorPlaquette
 import KSRefinement.Interpolation
 import KSRefinement.IntervalJet
 import KSRefinement.InverseConsequences
@@ -414,6 +417,7 @@ import KSRefinement.LocalMultiplier
 import KSRefinement.LocalRule
 import KSRefinement.Locality
 import KSRefinement.Localization
+import KSRefinement.LocalizedTrace
 import KSRefinement.LogIntegral
 import KSRefinement.LogJet
 import KSRefinement.LogLocal
@@ -464,6 +468,7 @@ import KSRefinement.MovingHaar
 import KSRefinement.Near
 import KSRefinement.NearFlat
 import KSRefinement.NearIdentity
+import KSRefinement.NonlinearMargin
 import KSRefinement.NormalCell
 import KSRefinement.NormalEnergy
 import KSRefinement.NormalGaussian
@@ -514,6 +519,7 @@ import KSRefinement.PlaneCharacter
 import KSRefinement.PlaneGauge
 import KSRefinement.PlaneHolder
 import KSRefinement.PlaquetteCost
+import KSRefinement.PlaquetteScale
 import KSRefinement.PointControl
 import KSRefinement.PolarHessian
 import KSRefinement.PolarMatrix

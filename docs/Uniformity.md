@@ -165,7 +165,7 @@ Choose $L$ large enough and cancel the common factor. [`Flat.classical_reference
 $$
  E(x)+\tfrac{b}{8}\|y-x\|_2^2\le E(y).
 $$
-[The solution at $x$](../KSRefinement/EnergyWell.lean) blocks exactly to $B$ and satisfies $\|z(x)\|_\infty\le 2C(L+\mathrm{originCost}(k))\delta$. This bound depends on the grouping depth and does not give the improved plaquette factor in (7).
+[The solution at $x$](../KSRefinement/EnergyWell.lean) blocks exactly to $B$ and satisfies $\|z(x)\|_\infty\le 2C(L+\mathrm{originCost}(k))\delta$. This bound depends on the grouping depth. The [comparison with the exact Gaussian minimizer](#linearized-equations-on-a-patch) supplies the sharper plaquette factor.
 
 [The multiplier equation](../KSRefinement/MinimumEquations.lean) holds at this very solution. For the free energy $E$ and the Jacobian $J$ of the hard equation, $\nabla E(z)=J(z)^\top p$ with $\max(\|z\|_\infty,\|p\|_\infty)\le D\delta$. The constant is chosen before the periods, incoming ratio and coarse field. [The proof](../KSRefinement/ChartMultiplier.lean) applies the transpose of the inverse chart derivative to the gradient. Stationarity and the vanishing normal term put the result in the range of the linear constraint transpose. The right inverse then recovers $p$ with a uniform norm bound.
 
@@ -502,7 +502,15 @@ $$
 
 The [exact ratio of chord scales](../KSRefinement/PreliminaryRadius.lean) is $\delta_j(c)/\delta_{j+k}(c)=(2^k)^{49/100}$. At the minimum the direct bound for the fine plaquette distance is $L_k\delta_j(c)$, where $L_k$ is `ShellChart.roughCost`. Choose one $M\ge1$ dominating $2 L_k(2^k)^{49/100}$ for the finitely many preliminary lengths, and set the microscopic cost threshold to $b=M^2c$. Then the [preliminary margin](../KSRefinement/PreliminaryMargin.lean) follows for every short group at sufficiently fine levels, uniformly over time periods and incoming depths.
 
-A repeated full group of length $k$ has the same cost threshold at both ends. The sufficient gain at small curvature $\delta$ is then a fine plaquette distance at most $\delta/(2(2^k)^{49/100})$. `ShellChart.CurvatureGain` records this open estimate. The [linear grouped lift](Gaussian.md#periodic-curvature-gain) meets the scale requirement on every torus and minimizes the [actual periodic Gaussian form](Gaussian.md#periodic-slab-energy). [The grouped trace theorem](../KSRefinement/GroupedTrace.lean) uses it only at the full length. It also needs the local Taylor estimates for all applicable steps, microscopic data at both thresholds, symmetry, interaction regularity and the successful-history estimates.
+For a repeated group put $s=2^k$. For a regular interaction with color symmetry, [the minimum curvature theorem](../KSRefinement/NonlinearMargin.lean) gives, for every $\varepsilon>0$, a threshold $\delta_0>0$ such that
+$$
+  \max_f \mathrm{gap}(U_f)\le
+  \bigl(3\,\mathrm{patchCurlCost}\,\mathrm{curlCost}(c)\,s^{-2}+\varepsilon\bigr)\delta
+  \qquad (0<\delta\le\delta_0).
+$$
+Here $c$ is the slab aspect ratio. The threshold is uniform over both periods and all incoming ratios at fixed grouping length. [First choose the radius](../KSRefinement/PlaquetteScale.lean) so the exponential tail times the radius is small. The Taylor tolerance is then chosen at that radius. [The interior proof](../KSRefinement/InteriorPlaquette.lean) combines the patch comparison with the [exact periodic Gaussian minimizer](Gaussian.md#periodic-slab-energy). [Repetition and gauge covariance](../KSRefinement/EquilibriumCurvature.lean) remove the period threshold.
+
+This proves the margin needed from (7) without assigning the manuscript's particular logarithmic rate to the nonlinear remainder. `Tile.SufficientGroup` is the scalar inequality that the leading coefficient above is at most $1/(4s^{49/100})$. It holds for all sufficiently large $k$. Choosing $\varepsilon=1/(4s^{49/100})$ gives the required $\delta/(2s^{49/100})$ fine chord bound. [The resulting trace theorem](../KSRefinement/LocalizedTrace.lean) still requires localization of the rescaled energy, microscopic data at both thresholds, symmetry, interaction regularity and the successful-history estimates.
 
 ### Size and derivative rows of the global tilt
 
@@ -605,4 +613,4 @@ $$
 
 ## Relation to the main theorem
 
-The constraint Gram matrix and orthogonal splitting are controlled at small curvature. The disintegration of the regular trial integrals is proved. The classical minimum and smooth Morse substitution hold under interaction regularity and a uniform small-curvature condition. The uniform derivative estimates now extend through the nonlinear changes of variables to the full shell perturbation. The sharper plaquette bound in (7) and the localization of the rescaled coefficients remain open. The [status guide](Status.md) separates this problem from the finite-lattice construction and the estimates already available for the averaged tent constraint.
+The constraint Gram matrix and orthogonal splitting are controlled at small curvature. The disintegration of the regular trial integrals is proved. The classical minimum and smooth Morse substitution hold under interaction regularity and a uniform small-curvature condition. The uniform derivative estimates now extend through the nonlinear changes of variables to the full shell perturbation. The interior margin required by (7) holds for sufficiently large groups under root color symmetry. Localization of the rescaled coefficients remains open. The [status guide](Status.md) separates this problem from the finite-lattice construction and the estimates already available for the averaged tent constraint.
