@@ -145,6 +145,18 @@ For a given assignment [BackgroundBounds](../KSRefinement/AssignedTaylor.lean) a
 
 [PhysicalParameters.assigned_trace](../KSRefinement/AssignedTrace.lean) uses these results in place of the preliminary and repeated localization hypotheses. The assignment, its comparison and gauge estimates, and the two derivative properties are bundled in **ShellChart.Matches**. Matching for the shorter groups is required only at incoming ratio one.
 
+## A stationary correction for the classical energy
+
+The formalization uses an alternative to the distribution of terms among sites in [equation (14)](../manuscript/KS_spatial_refinement_revised.tex). The [reference interaction](../KSRefinement/QuadraticInteraction.lean) keeps just the microscopic Gaussian entry at the incoming ratio. It is regular and inherits color symmetry. Write $x$ for the center of the full chart and $x_0$ for that of this reference chart, both in the ambient real slice coordinates. If $E_i$ and $E_{2,i}$ are the two planted energies at fine site $i$, the corrected contribution there, before multiplication by $2^k$, is
+
+$$
+ E_i(x) - D E_{2,i}(x_0)[x-x_0].
+$$
+
+[The sum of the subtracted terms is zero](../KSRefinement/ClassicalSlope.lean). The derivative of the total reference energy is zero at the reference center, as is the derivative of its normal penalty. This argument needs no stationarity statement about an individual site. [The corrected assignment](../KSRefinement/ClassicalAssignment.lean) has exactly the original total classical energy. The higher loop densities are unchanged.
+
+[Gauge invariance](../KSRefinement/SlopeRotation.lean) follows by transporting the first variation under the common source rotation. [The paired segments](../KSRefinement/CenterGap.lean) joining each reference center to its physical center stay in the reference chart at sufficiently small curvature. Their discrepancy has the same exponential interior estimate as the two pairs of centers, with the smaller of their two rates. [Interpolation at parameter zero](../KSRefinement/SlopeTransfer.lean) gives an exponential bound on the difference between the first variations. [Collecting fine sites](../KSRefinement/CompensationTransfer.lean) preserves this estimate, so [stationary_control](../KSRefinement/StationaryCover.lean) supplies all covering-lattice hypotheses for this assignment.
+
 ## Open work
 
-Construct the physical interaction and prove the background derivative bounds and tensor identities for a compatible choice of roots. In particular, applying the triangular recurrence in (15) to the classical output requires accounting for the variation of the minimizer. Stationarity of the total energy does not imply stationarity of each site term. The [manuscript](../manuscript/KS_spatial_refinement_revised.tex) uses (14) for this purpose.
+Construct the regular physical interaction and prove the background bounds and normalized tensor identities in **StationaryTensors**. In particular, deriving the triangular recurrence in (15) still requires controlling how the stationary points vary with the lower entries and the background. Equality of the total energies before Taylor truncation does not give equality of individual rooted derivatives for different assignments.

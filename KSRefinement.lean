@@ -90,6 +90,7 @@ import KSRefinement.CellDistance
 import KSRefinement.CellEnergy
 import KSRefinement.CellGrowth
 import KSRefinement.CellTransfer
+import KSRefinement.CenterGap
 import KSRefinement.CenterTransfer
 import KSRefinement.ChannelPower
 import KSRefinement.ChannelTranslation
@@ -103,9 +104,11 @@ import KSRefinement.ChartTranslation
 import KSRefinement.Chessboard
 import KSRefinement.ChildPaths
 import KSRefinement.CircleUniqueness
+import KSRefinement.ClassicalAssignment
 import KSRefinement.ClassicalCoordinates
 import KSRefinement.ClassicalHessian
 import KSRefinement.ClassicalMorse
+import KSRefinement.ClassicalSlope
 import KSRefinement.ClassicalTransfer
 import KSRefinement.ClassicalTrial
 import KSRefinement.ClippedLinks
@@ -141,6 +144,7 @@ import KSRefinement.CompactIdentity
 import KSRefinement.CompactLift
 import KSRefinement.CompactSpectrum
 import KSRefinement.Comparison
+import KSRefinement.CompensationTransfer
 import KSRefinement.CompleteAliases
 import KSRefinement.ComplexFace
 import KSRefinement.ComplexGram
@@ -548,6 +552,7 @@ import KSRefinement.PairBox
 import KSRefinement.PairComparison
 import KSRefinement.PairDecay
 import KSRefinement.PairLocality
+import KSRefinement.PairedSlopes
 import KSRefinement.ParameterRate
 import KSRefinement.ParametricWords
 import KSRefinement.Parseval
@@ -605,6 +610,7 @@ import KSRefinement.PureExpansion
 import KSRefinement.PureGaugeGap
 import KSRefinement.QuadraticCoercivity
 import KSRefinement.QuadraticConstraint
+import KSRefinement.QuadraticInteraction
 import KSRefinement.QuaternionChart
 import KSRefinement.QuaternionJet
 import KSRefinement.QuaternionLog
@@ -782,6 +788,8 @@ import KSRefinement.SlicePolynomial
 import KSRefinement.SliceScales
 import KSRefinement.SliceTransfer
 import KSRefinement.SlopeLocality
+import KSRefinement.SlopeRotation
+import KSRefinement.SlopeTransfer
 import KSRefinement.SlotJet
 import KSRefinement.SmallPlaquetteGram
 import KSRefinement.SmoothConstraint
@@ -809,6 +817,7 @@ import KSRefinement.SquareChart
 import KSRefinement.SquareSmooth
 import KSRefinement.SquareTransfer
 import KSRefinement.Stability
+import KSRefinement.StationaryCover
 import KSRefinement.StationaryRotation
 import KSRefinement.StepCost
 import KSRefinement.StepIntegral

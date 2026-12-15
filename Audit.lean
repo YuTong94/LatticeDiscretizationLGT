@@ -1574,6 +1574,24 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.assigned_steps
 #check KS.PhysicalParameters.assigned_trace
 #print axioms KS.PhysicalParameters.assigned_trace
+#check KS.Block.Schedule.quadratic_at
+#print axioms KS.Block.Schedule.quadratic_at
+#check KS.Tile.ShellChart.sum_slope
+#print axioms KS.Tile.ShellChart.sum_slope
+#check KS.Tile.ShellChart.compensated_zero
+#print axioms KS.Tile.ShellChart.compensated_zero
+#check KS.Tile.ShellChart.compensated_succ
+#print axioms KS.Tile.ShellChart.compensated_succ
+#check KS.Tile.ShellChart.stationary_gauge
+#print axioms KS.Tile.ShellChart.stationary_gauge
+#check KS.Tile.ShellChart.slope_transfer
+#print axioms KS.Tile.ShellChart.slope_transfer
+#check KS.Tile.ShellChart.compensation_locality
+#print axioms KS.Tile.ShellChart.compensation_locality
+#check KS.Tile.ShellChart.stationary_control
+#print axioms KS.Tile.ShellChart.stationary_control
+#check KS.Tile.ShellChart.matches_of_stationary
+#print axioms KS.Tile.ShellChart.matches_of_stationary
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2461,6 +2479,15 @@ run_cmd do
       `KS.Tile.ShellChart.BackgroundBounds.localized,
       `KS.Tile.assigned_steps,
       `KS.PhysicalParameters.assigned_trace,
+      `KS.Block.Schedule.quadratic_at,
+      `KS.Tile.ShellChart.sum_slope,
+      `KS.Tile.ShellChart.compensated_zero,
+      `KS.Tile.ShellChart.compensated_succ,
+      `KS.Tile.ShellChart.stationary_gauge,
+      `KS.Tile.ShellChart.slope_transfer,
+      `KS.Tile.ShellChart.compensation_locality,
+      `KS.Tile.ShellChart.stationary_control,
+      `KS.Tile.ShellChart.matches_of_stationary,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
