@@ -1,6 +1,14 @@
 # Lean formalization progress
 
-## Active revision
+## Paused on 15 December 2026
+
+The physical theorem (P) is proved unconditionally. The remaining task is to make every result retained in the paper correspond to a machine-checked statement, using only the strength needed in the proof. The [revised paper](paper/KS_spatial_refinement.pdf) at `a4bb0e0` preserves the archived wording of (P), its physical model, quantifiers and rate. The original sources and PDF are unchanged.
+
+* `59a99d7` added the contour checks and a direct test of the full physical statement. Lean 4.19.0 replayed 24,858 declarations, including 17,812 theorem entries in 1,667 modules.
+* `a80a03d`, `5204139` and `a4bb0e0` revised §§1, 6–7 and 2, respectively. The PDF was built twice and the changed pages were reviewed. The [correspondence](docs/Correspondence.md) maps 151 of 176 labels to 655 distinct declarations. This count includes definitions and entries whose scope still needs review.
+* Resume with §3. A preliminary local draft of the slab moments and constrained inverse is separate from the checked paper. Finish the half-Hölder bound, the weighted Fourier comparison of adjacent grids and the assigned energy estimate. Then reconcile §§4–5 and 8–10, finish the correspondence and repeat the full build and independent checks. The earlier external replay covers `5dedd91` only.
+
+## Verification status
 
 The latest [pinned build, audit and replay](docs/Verification.md) cover the [rectangle geometry and contour identities](KSRefinement/PaperContour.lean). The audit also checks the two physical trace sums and demands both inequalities with the original exponent from the physical hypotheses alone. The 28 selected main proofs are independent of the response argument in Section 11 of the archive. The external checks below apply to an earlier snapshot.
 
