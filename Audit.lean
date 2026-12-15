@@ -2584,6 +2584,16 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.Route.step_expansion
 #check KS.Tile.Route.duhamel
 #print axioms KS.Tile.Route.duhamel
+#check KS.Tile.Route.gaussian_size
+#print axioms KS.Tile.Route.gaussian_size
+#check KS.Tile.Route.JointSize.residual_step
+#print axioms KS.Tile.Route.JointSize.residual_step
+#check KS.Tile.Route.budget_exists
+#print axioms KS.Tile.Route.budget_exists
+#check KS.Tile.Route.Segment.stable
+#print axioms KS.Tile.Route.Segment.stable
+#check KS.Tile.Route.Segment.t3
+#print axioms KS.Tile.Route.Segment.t3
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3976,6 +3986,11 @@ run_cmd do
       `KS.Tile.Route.successor_represents,
       `KS.Tile.Route.step_expansion,
       `KS.Tile.Route.duhamel,
+      `KS.Tile.Route.gaussian_size,
+      `KS.Tile.Route.JointSize.residual_step,
+      `KS.Tile.Route.budget_exists,
+      `KS.Tile.Route.Segment.stable,
+      `KS.Tile.Route.Segment.t3,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

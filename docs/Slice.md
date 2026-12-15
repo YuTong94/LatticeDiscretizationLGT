@@ -206,3 +206,20 @@ $$
  A_j-Z_j=P_{jJ}A_J+\sum_{i=j}^{J-1}P_{ji}J_i+\sum_{i=j}^{J-1}P_{ji}e_i.
 $$
 The identity itself is valid for arbitrary fields with the residual defined by subtraction. Quantitative control of these residuals requires the small-field estimates along the orbit.
+
+## Small fields and quantitative reconstruction
+
+[RoutePowers](../KSRefinement/RoutePowers.lean) writes $X=r^{-1/200}$ at the current spacing and $U=S^{-1/200}$ at the coarsest spacing. [GaussianSize](../KSRefinement/GaussianSize.lean) bounds the Gaussian field by $B X^{101}$ whenever all the normal coordinates used so far are below their cutoffs. The estimate includes every further direct interpolation.
+
+[RouteWindow](../KSRefinement/RouteWindow.lean) controls the finite-period correction. [RouteJoint](../KSRefinement/RouteJoint.lean) and [RouteError](../KSRefinement/RouteError.lean) compare the actual and Gaussian chart inputs. For the non-Gaussian field the cost per step is a constant times $U^{160}/X+X^2$. [DriftStability](../KSRefinement/DriftStability.lean) absorbs this cost by proving the stronger induction bound
+$$
+ \|P_{ij}(A_j-Z_j)\|_\infty + U^{161}/X
+ \le B(U^{160}+X^3), \qquad i\le j.
+$$
+[RouteBudget](../KSRefinement/RouteBudget.lean) chooses the constants before fixing the starting mesh. [RouteSegment](../KSRefinement/RouteSegment.lean) proves the induction for every partial path that obeys the coupling, the coordinate cutoffs and the initial connection bound. No estimate depends on the number of steps.
+
+[RouteResidual](../KSRefinement/RouteResidual.lean), theorem `KS.Tile.Route.Segment.t3`, proves the identity above and
+$$
+ \|e_i\|_\infty \le C S^{-12/5} r_i^{47/100}
+$$
+for each complete such path starting sufficiently fine. Here $r_i$ is the fine spacing of step $i$. The hypotheses are deterministic. This proves the error estimate in (T3), independently of the spatial heat and probability estimates in (T1) and (T2).
