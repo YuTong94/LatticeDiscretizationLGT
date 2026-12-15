@@ -110,6 +110,8 @@ import KSRefinement.ConditionalSupport
 import KSRefinement.Conjugation
 import KSRefinement.ConnectorRate
 import KSRefinement.ConstantMode
+import KSRefinement.ConstrainedEnergy
+import KSRefinement.ConstrainedGap
 import KSRefinement.Constraint
 import KSRefinement.ConstraintBox
 import KSRefinement.ConstraintCovariance
@@ -263,6 +265,7 @@ import KSRefinement.HeatSupremum
 import KSRefinement.HeatSurvival
 import KSRefinement.HeatTrace
 import KSRefinement.HeatTrotter
+import KSRefinement.HessianPullback
 import KSRefinement.HistoryTail
 import KSRefinement.HolomorphicMatrix
 import KSRefinement.Homogeneous
@@ -340,6 +343,7 @@ import KSRefinement.Near
 import KSRefinement.NearFlat
 import KSRefinement.NearIdentity
 import KSRefinement.NormalCell
+import KSRefinement.NormalEnergy
 import KSRefinement.NormalGaussian
 import KSRefinement.NormalSection
 import KSRefinement.NormalWindow

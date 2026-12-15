@@ -86,6 +86,21 @@ $$
 
 Here $V$ is the number of fine sites. The bound holds for $t\ge 0$, $t+12\|x\|_\infty\le 1$ and $\|x\|_\infty$ below a fixed logarithm radius. The constant precedes the periods, grouping and microscopic ratio. [The one-dimensional Taylor limit](../KSRefinement/LineTaylor.lean) and [polarization](../KSRefinement/PolarHessian.lean) identify this quadratic term with half the second Fréchet derivative. [`Flat.classical_hessian`](../KSRefinement/ClassicalHessian.lean) proves that the energy and its first derivative vanish at identity, and its Hessian is the Gaussian matrix. `Flat.derivative_gaps` proves both gaps directly for the derivatives of the hard equation and the classical trial energy. The Gram constant depends on the grouping. The projected Hessian constant also uses the short aspect parameter. Extending the gap to nonflat backgrounds and a full neighborhood of a constrained minimum is a separate estimate.
 
+### The constrained Hessian
+
+[The constrained energy](../KSRefinement/ConstrainedEnergy.lean) on the full space of Gaussian coordinates is
+$$
+ E(y)=F_B(z(y))+\tfrac12\|P_By\|_2^2 .
+$$
+Here $F_B$ is the rooted trial polynomial evaluated at the translated free links and $z$ is the actual solution of (5). The [normal energy](../KSRefinement/NormalEnergy.lean) is the one in the coarea theorem. The [second derivative chain rule](../KSRefinement/HessianPullback.lean) gives the matrix of
+$$
+ D^2 E(y)[u,v]=D^2F_B(z)[Dz\,u,Dz\,v]+DF_B(z)[D^2z[u,v]]
+                  +\langle P_Bu,P_Bv\rangle .
+$$
+This holds everywhere the solution estimate applies and $\|z\|_\infty<1/3$, for $|t|\le1$.
+
+[At $B=I,y=0,t=0$](../KSRefinement/ConstrainedGap.lean), $z=0$, $Dz=K_I$ and $DF_I(0)=0$. Thus the classical energy and its gradient vanish, and its Hessian is exactly $K_I^* H K_I+P_I^*P_I$, where $H$ is the Gaussian matrix. `Flat.constrained_gap` proves the positive lower bound before choosing the two periods and the incoming ratio. The second derivative term involving $DF_B$ must still be estimated away from this base point.
+
 ### Differentiation of the infinite density
 
 [`Smooth.density_bound`](../KSRefinement/SmoothDensity.lean) controls a rooted density in any real normed parameter space. If the derivative of each link at order $j\le n$ has operator norm at most $a^j$, a tuple of length $k$ and radius $R$ costs at most a constant times $(6ka(1+R))^j$. The estimate counts repeated traversals of a periodic link. The exponential weight absorbs $(1+R)^n$, so the original coefficient norm controls the differentiated series. The bound is uniform over the root and the two periods.

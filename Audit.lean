@@ -788,6 +788,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.width_radius
 #check KS.PhysicalParameters.fiber_trace
 #print axioms KS.PhysicalParameters.fiber_trace
+#check KS.Flat.hessian_comp
+#print axioms KS.Flat.hessian_comp
+#check KS.Flat.normalEnergy_hessian
+#print axioms KS.Flat.normalEnergy_hessian
+#check KS.Flat.HardChart.energy_smooth
+#print axioms KS.Flat.HardChart.energy_smooth
+#check KS.Flat.HardChart.energy_hessian
+#print axioms KS.Flat.HardChart.energy_hessian
+#check KS.Flat.HardChart.identity_hessian
+#print axioms KS.Flat.HardChart.identity_hessian
+#check KS.Flat.constrained_gap
+#print axioms KS.Flat.constrained_gap
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1282,6 +1294,12 @@ run_cmd do
       `KS.Tile.FiberExpansion.step,
       `KS.Tile.width_radius,
       `KS.PhysicalParameters.fiber_trace,
+      `KS.Flat.hessian_comp,
+      `KS.Flat.normalEnergy_hessian,
+      `KS.Flat.HardChart.energy_smooth,
+      `KS.Flat.HardChart.energy_hessian,
+      `KS.Flat.HardChart.identity_hessian,
+      `KS.Flat.constrained_gap,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
