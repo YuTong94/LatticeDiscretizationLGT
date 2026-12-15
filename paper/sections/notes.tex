@@ -1,0 +1,15 @@
+\clearpage
+\phantomsection
+\section*{Verification and context}\label{context-and-priority-checks}
+\markboth{Notes}{Notes}
+\addcontentsline{toc}{section}{Verification and context}
+
+\paragraph{Related work.}\label{sec:context}
+The spatial lattice, electric energy and gauge constraint are those of Hamiltonian lattice gauge theory \cite{KS}. Wilson flow gives a gauge-covariant way to hold the smoothing length fixed \cite{Luscher}. The distinction between the linear heat evolution of rough data and its first nonlinear contribution is also important in stochastic Yang--Mills theory \cite{CCHS}.
+
+The four manuscripts in \cite{AL} describe a multiscale construction for the three-dimensional Euclidean Wilson measure on a periodic torus. Their refinement classes use a fixed odd multiplier and their flow acts on the three-dimensional gauge field. Hexagon lists the texts as primarily AI-generated. Here the temporal weights are exact kernels of the interacting Hamiltonian. The spatial refinements are dyadic, and the observable uses a flow in two dimensions on a single slice. These features enter the short-slab analysis, the geometry of reflection and the covariance estimates after restriction to the slice. We use no continuum theorem from \cite{AL}.
+
+\paragraph{Verification.}\label{where-to-check-the-argument}
+The accompanying proof in Lean starts with the positive physical parameters, the integral initial side count and the rectangles with positive flow times. The declaration \texttt{KS.Paper.theorem\_P} gives the two trace sums in \eqref{eq:correlation}, their basis independence and both estimates of Theorem~\ref{thm:main}. It quantifies over the numerator and denominator bases independently. No analytic estimate occurs among its hypotheses. The statement index relates the steps of the argument to the corresponding formal results.
+
+The proofs of product densities, Gaussian integration by parts and the pairing recursion adapt arguments from \cite{YM}. The proofs are checked with the dependencies of this project. The source distribution records the original files, revisions, modifications and licenses. The project was elaborated with Lean 4.19.0. The dependencies of the main theorem were rechecked using Lean 4.36.0 and the independent Rust checker Nanoda. The verification report gives the scope of each run, the permitted axioms and the checks on the exported statements.

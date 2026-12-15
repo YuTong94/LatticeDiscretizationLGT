@@ -18,8 +18,6 @@ STATUS = {
     "Alternative": "Lean proves the needed conclusion by a different argument. The listed result specifies its scope.",
     "Paper": "The manuscript supplies this argument. Any linked formal results cover only the explicitly indicated ingredients.",
     "Context": "Definition, explanatory calculation or literature context.",
-    "Optional": "Part of the other approach in Section 11. The absolute response proof is outside the formal result.",
-    "Open": "An additional hypothesis suggested for future work. It is not an input to (P).",
 }
 ARCHIVED = {
     "tex": "77c3644f278855c2ebebbefdb23b54c5fc04395594cff75047541047fd8fa601",
@@ -32,12 +30,40 @@ def require(ok, message):
         raise SystemExit(message)
 
 
+# Covers the physical definitions, the insertion, the original (P),
+# the limit bound and the exponent. Review any change against ModelAudit.
+MODEL = "27d0606575cbe14a48cf7aa84215bfd3abb4a057968d1a5f86abe58c12ae6660"
+
+
+def check_statement(archive):
+    model = (PAPER / "sections/01-model.tex").read_text()
+    statement = archive.split(r"\noindent\textbf{Theorem (proposed).}\quad" + "\n", 1)[1]
+    statement = statement.split(r"\]", 1)[0] + r"\]"
+    require(model.count(statement) == 1, "The original theorem and (P) must appear verbatim")
+    begin = model.index(r"\subsection{Hamiltonian and physical trace}")
+    end = model.index(r"\end{theorem}", begin)
+    require(hashlib.sha256(model[begin:end].encode()).hexdigest() == MODEL,
+            "Review the physical definitions, quantifiers, limit and rate against the model audit")
+
+
+def omitted():
+    result = {}
+    for line in (PAPER / "omissions.tsv").read_text().splitlines():
+        if not line or line.startswith("#"):
+            continue
+        label, reason = line.split("\t")
+        require(label not in result and reason.strip(), f"Invalid archive entry {label}")
+        result[label] = reason
+    return result
+
+
 def locations():
     labels = {}
     original = REPO / "manuscript/KS_spatial_refinement_revised.tex"
     for ext, digest in ARCHIVED.items():
         path = original.with_suffix("." + ext)
         require(hashlib.sha256(path.read_bytes()).hexdigest() == digest, f"Archive changed at {path}")
+    check_statement(original.read_text())
     used = re.findall(r"\\input\{(sections/[^}]+)\}", SOURCE.read_text())
     paths = [PAPER / (key + ".tex") for key in used]
     require(paths == sorted((PAPER / "sections").glob("*.tex")), "Check section files and input order")
@@ -48,7 +74,8 @@ def locations():
                 labels[key] = (path, n)
     before = set(re.findall(r"\\label\{([^}]+)\}", original.read_text()))
     missing = before.difference(labels)
-    require(not missing, f"Missing archival anchors {sorted(missing)}")
+    exc = set(omitted())
+    require(missing == exc, f"Review changed archival coverage {sorted(missing ^ exc)}")
     return labels
 
 
@@ -102,13 +129,25 @@ def render(manifest, partial):
         if key not in data:
             continue
         if previous != source:
-            title = re.search(r"\\section\{([^}]+)\}", source.read_text())[1]
-            out += ["", f"## {int(source.stem[:2])}. {title}", "",
+            title = re.search(r"\\section\*?\{([^}]+)\}", source.read_text())[1]
+            prefix = f"{int(source.stem[:2])}. " if source.stem[:2].isdigit() else ""
+            out += ["", f"## {prefix}{title}", "",
                     "| Source | Status | Scope | Lean |", "| --- | --- | --- | --- |"]
             previous = source
         state, desc, links = data[key]
         short = "(" + key[3:] + ")" if key.startswith("eq:") else key
         out.append(f"| [{short}](../{source.relative_to(REPO)}#L{line}) | {state} | {desc} | {links} |")
+    out += ["", "## Scope of the revision", "",
+            "The [archived manuscript](../manuscript/KS_spatial_refinement_revised.tex) is unchanged. "
+            "The checker compares the text of (P) with the original and checks the block of reviewed physical definitions. "
+            "The following archival labels have no counterpart in the revised argument.", "",
+            "| Archived labels | Reason |", "| --- | --- |"]
+    groups = {}
+    for label, reason in omitted().items():
+        groups.setdefault(reason, []).append(label)
+    for reason, keys in groups.items():
+        names = ", ".join(f"`{k}`" for k in keys)
+        out.append(f"| {names} | {reason} |")
     print(f"Checked {len(data)} labels and {len(cited)} distinct names. {len(missing)} labels left.")
     return "\n".join(out) + "\n"
 

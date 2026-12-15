@@ -2,9 +2,9 @@
 
 [Read the revision](KS_spatial_refinement.pdf) · [Start with the TeX source](KS_spatial_refinement.tex) · [View the statement index](../docs/Correspondence.md) · [See mathematical changes](../docs/MathematicalChanges.md)
 
-This manuscript has its own sources, build directory and output. The [archived draft](../manuscript/KS_spatial_refinement_revised.tex) is preserved. The proof of (P) ends in §10. The alternative argument in §11 remains separate and is outside the formal verification of (P).
+This manuscript has its own sources, build directory and output. The [archived draft](../manuscript/KS_spatial_refinement_revised.tex) is preserved. The proof of (P) ends in §10. The revision omits the alternative response argument in §11 of the archive.
 
-The publication edit is in progress. Sections 1–6, 10 and 12 have been revised. Sections 7–9 are still the starting draft. [The model audit](../docs/ModelAudit.md) explains the connection between the physical formulas and [the paper theorem](../KSRefinement/PaperStatement.lean).
+The publication edit is in progress. The revision follows the checked proof of (P). Sections 2–9 are being reviewed for precise agreement with the declarations used in that proof. [The model audit](../docs/ModelAudit.md) explains the connection between the physical formulas and [the paper theorem](../KSRefinement/PaperStatement.lean).
 
 ## Compile
 
@@ -27,4 +27,4 @@ python3 paper/check.py "$manifest" --partial
 rm -- "$manifest"
 ```
 
-[The source table](statements.tsv) gives the label, scope category, mathematical interpretation and exact declaration names. To regenerate the Markdown after an edit, add `--write` to the Python command. The interim `--partial` flag permits the remaining labels in the middle sections. Omitting it requires every label to have an entry. The script also checks the original source hash, preservation of the original labels, and the names and declaration kinds in the compiled environment. The index is a reading aid. It cannot establish equivalence between prose and a formal statement.
+[The source table](statements.tsv) gives the label, scope category, mathematical interpretation and exact declaration names. To regenerate the Markdown after an edit, add `--write` to the Python command. The interim `--partial` flag permits the remaining labels in the middle sections. Omitting it requires every label to have an entry. The script also checks both archive hashes, the verbatim statement of (P), the reviewed physical definitions and the names and declaration kinds in the compiled environment. Every archived label must appear either in the revision or in the [list of omissions](omissions.tsv) with a reason. The index is a reading aid. It cannot establish equivalence between prose and a formal statement.

@@ -6,7 +6,7 @@ The reference text is the [archived TeX manuscript](../manuscript/KS_spatial_ref
 
 * The physical data, periodic square, Gauss law, full link Hilbert spaces, coupling and both Hamiltonian coefficients remain as in §1.1. The same plaquette potential generates the flow in the Casimir metric.
 * The observable is the normalized physical thermal trace of the product of flowed Wilson multipliers in §1.2. A single initial spatial slice is used at each level. Contours lie on the initial grid and each flow time is positive and fixed.
-* Both bounds in §1.3 hold with the same constants for all finer dyadic levels and for the limit. The statement retains the exponent $10^{-11}$. Improved estimates are given separately.
+* Both bounds in §1.3 hold with the same constants for all finer dyadic levels and for the limit. The statement retains the exponent $10^{-11}$. The library also contains a separate sharper bound.
 * The [model audit](ModelAudit.md) explains how the formal definitions realize these conventions. No estimate on the renormalization, reconstruction or flow is a hypothesis of the physical theorem. No revision of the main statement has been required.
 
 ## Physical statement and normalization
@@ -105,6 +105,12 @@ The microscopic proof now averages one magnetic insertion time and uses the exac
 
 Two independent type checks in [Audit.lean](../Audit.lean) now expand the numerator and denominator in the physical Hilbert space and require the estimate with all four basis choices from just the original data. They fix the real exponent to $1/100000000000$ and the common constants and limit before either cutoff. The proofs of existence, convergence of the sums and positivity of the denominator remain in [PaperTrace](../KSRefinement/PaperTrace.lean).
 
+### 22. The main argument and its statement, §§1 and 10–12
+
+The publication revision now reproduces the statement of (P) and its boxed inequality verbatim from the archive. It keeps the positive-time insertion and the same limit bound with $\kappa=10^{-11}$. The [checker](../paper/check.py) compares that text, fingerprints the physical definitions through the rate, and requires an explicit [reason](../paper/omissions.tsv) for every archived label removed. In a separate copy, changes to the finer-level quantifier, exponent, flow time, half trace, magnetic coefficient and flow coefficient each failed the check. Changing an omitted label and citing a nonexistent theorem also failed.
+
+The paper now ends the proof at the stated rate. It omits the connected-correlation and stronger-rate corollaries, a variable-rate discussion, the conditional response approach and the speculative power-law argument. The separate Lean results for cumulants and the larger exponent remain in the library. Section 1 uses the coordinate product rule for the Casimir and the verified electric lower bound $Gd/8$ outside degree $d$. No decomposition into spins or formal passage of a heat multiplier to the continuum enters the proof.
+
 ## Scope of the machine checks
 
-The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. Section 11 remains an optional alternative. No statement from that approach is used to establish (P).
+The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. The alternative in Section 11 of the archive is omitted from the revision. The dependency audit checks independence of that approach.

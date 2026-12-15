@@ -20,7 +20,7 @@ The publication revision is in progress. It retains the archived manuscript, the
 
 [The paper statement](KSRefinement/PaperStatement.lean) now quantifies directly over the physical inputs and arbitrary numerator and denominator bases. [The model audit](docs/ModelAudit.md) and [mathematical change log](docs/MathematicalChanges.md) record the Pauli, trace, Hamiltonian and Wilson flow calculations and the distinction between machine checks and interpretation.
 
-The [separate typeset revision](paper/KS_spatial_refinement.pdf) includes the fixed-lattice proof, short-slab expansion, Gaussian comparison, conditional integration, coercivity, mixed-scale reflection argument, closing comparison and discussion. The [interim correspondence](docs/Correspondence.md) checks 156 labels against 537 distinct compiled declarations. Sections 7–9 still need detailed review. The [build instructions](paper/README.md) distinguish the two manuscripts.
+The [separate typeset revision](paper/KS_spatial_refinement.pdf) retains the archived wording and display of (P). The [interim correspondence](docs/Correspondence.md) checks 144 labels against 540 distinct compiled declarations. The revision omits the alternative proof and supplementary rate claims. Work continues on aligning the intermediate estimates with their checked specializations. The [build instructions](paper/README.md) distinguish the two manuscripts.
 
 [The reflection argument](docs/Comparison.md#reflection-with-bounded-functions) now covers bounded complex observables and finite families of labels on rectangular boards with three arbitrary even tile counts.
 

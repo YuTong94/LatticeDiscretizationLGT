@@ -78,23 +78,3 @@ Here too the terminal level tends to infinity and is independent of the finer en
 \]
 The second expression is bounded above by \(-c_1x\) for large \(x\), with \(c_1>0\). Substitution of \eqref{eq:L1} and both instances of \eqref{eq:L2} into \eqref{eq:A} proves \eqref{eq:P} with \(\kappa=10^{-11}\), since \(x=\log(L/a)\) in physical units. The Cauchy and limit arguments of \secref{spatial-convergence} give \eqref{eq:Plimit}.
 \end{proof}
-
-More generally, if the stability exponent in \eqref{eq:L2} has the form \(C S^{-C_2}\), the choice \(S\asymp(\log(1/b))^{-\zeta}\) works for \(0<\zeta<1/(1+C_2)\) and gives \(\kappa=0.005\zeta\). Only a logarithmic modulus follows from the same balance if the exceptional probability is bounded by a fixed positive power of \(S\).
-
-\begin{corollary}[A second choice of terminal mesh]\label{cor:sharper}
-For the same correlations and limit, \eqref{eq:P} and \eqref{eq:Plimit} also hold with \(\kappa=5\cdot10^{-10}\), with possibly different constants and threshold.
-\end{corollary}
-\begin{proof}
-Keep \(y\) and round \emph{downwards} on the same progression to obtain \(z\) with
-\[
-  z_* - d\le z\le z_*,\qquad
-  z_*=\frac{\log x-\log(10^4 H)}{10^7}.
-\]
-The regularity and time restrictions still hold because \(z\to\infty\) and \(z=O(\log x)\). Now \(H e^{10^7z}\le x/10^4\), whereas \(17y/1000\ge17x/64000>x/10^4\). The probability exponent satisfies
-\[
- q e^{z/200}\ge
- q\exp\!\left[-\frac{d+10^{-7}\log(10^4 H)}{200}\right]\,
- x^{1/2000000000}.
-\]
-The coefficient of this power is positive and independent of both cutoffs. Apply \eqref{eq:A} once more and pass to the same limit.
-\end{proof}

@@ -24,7 +24,7 @@ With \(U^{e,\alpha}(t)\) obtained from \(U\) by replacing \(U_e\) by \(e^{tT_\al
    D_{e,\alpha} f(U)=\left.\frac{d}{dt} f(U^{e,\alpha}(t))\right|_{t=0},
    \qquad C_e=-\sum_{\alpha=1}^3D_{e,\alpha}^2 .
 \]
-Thus the positive link Casimir has eigenvalue \(j(j+1)\) in spin \(j\), for every \(j=0,\frac12,1,\ldots\). No spin cutoff is imposed.
+In particular \(C_e\) acts by \(3/4\) on the fundamental matrix coefficients of link \(e\). We impose no spin cutoff.
 
 The trace \(\tr_2\) is the ordinary two-dimensional matrix trace. In formulas involving group elements only, we also write \(\Tr\) for this trace. Define
 \[
@@ -80,17 +80,10 @@ Identify a unit quaternion \(q_0+q_1\mathbf i+q_2\mathbf j+q_3\mathbf k\) with
 \]
 Its half trace is \(q_0\). The imaginary axes correspond, in order, to \(i\sigma_3,i\sigma_2,i\sigma_1\). Thus the three rotations of half angle about those axes give the Pauli rotations with their order reversed and the parameter negated. Each sign occurs twice in \(C_e\). Each \(T_\alpha\) has length \(1/2\) in the unit round metric, so the Casimir metric is four times the round metric. The gradient in \eqref{eq:flow} is one quarter of the round gradient. In round coordinates the equation is consequently negative gradient flow at lattice time \(s/a^2\).
 
-To see the physical scale, write \(U_{x,i}=\exp(aA_i(x))\) near the identity. Since
-\(q(\exp X)=\|X\|_{\rm Cas}^2/8+O(\|X\|_{\rm Cas}^4)\),
-the quadratic term of \(W_a\) is the sum of squared discrete curls of the link logarithms divided by eight. Differentiation and the factor four in \eqref{eq:flow} give unit heat speed on divergence-free fields. The transverse multiplier at wave vector \(k\) is
-\[
- \exp\!\left[-\frac{4s}{a^2}\sum_{i=1}^2\sin^2(ak_i/2)\right]
-       \ \longrightarrow\ e^{-s|k|^2}.
-\]
-The longitudinal multiplier is one. This linearization explains the smoothing length of order \(\sqrt s\). The comparison in \secref{a-deterministic-comparison-for-the-original-spatial-wilson-flow} uses the full nonlinear flow.
+The spatial comparison in \secref{a-deterministic-comparison-for-the-original-spatial-wilson-flow} uses this full nonlinear flow.
 
-\paragraph{The insertion.}
-Fix a finite list of closed rectangles \(\gamma_i\) on the initial grid and flow times \(s_i>0\). At level \(n\), multiply the integer base coordinates and the two side lengths in initial grid units by \(2^n\). This subdivides each side without moving the physical contour. One can start at the lower left and traverse the bottom and right sides, followed by the top and left in reverse. Cyclic reordering and reversal preserve the trace. The contours may overlap, and entries of the list may repeat.
+\paragraph{The insertion.}\label{sec:insertion}
+Fix a finite list of closed rectangular contours \(\gamma_i\) on the initial grid and flow times \(s_i>0\). At level \(n\), multiply the integer base coordinates and the two side lengths in initial grid units by \(2^n\). This subdivides each side without moving the physical contour. One can start at the lower left and traverse the bottom and right sides, followed by the top and left in reverse. Cyclic reordering and reversal preserve the trace. The contours may overlap, and entries of the list may repeat.
 
 For the ordered product \(\Hol_\gamma\) along a contour set
 \[
@@ -109,11 +102,15 @@ All factors depend on the same initial configuration. The \(s_i\) are spatial sm
 \subsection{Quantitative convergence along dyadic refinements}\label{spatial-convergence}
 
 \begin{theorem}[Spatial refinement]\label{thm:main}
-Consider the \(2+1\)-dimensional pure \(\SU(2)\) Kogut--Susskind theory and the correlation \eqref{eq:correlation}. Fix \(G,L,\beta,a_0\), the finite collection of rectangular contours \(\gamma_i\) aligned with the initial grid, and the flow times \(s_i>0\). There are constants \(C,c,\kappa>0\) and an integer \(n_0\), independent of the refinement levels, such that for all \(n'\ge n\ge n_0\), with \(a=a_n\) and \(h=a_{n'}\),
-\begin{equation}\tag{P}\label{eq:P}
+{\upshape
+\emph{Consider the \(2+1\)-dimensional pure \(SU(2)\) Kogut--Susskind theory and the equal-time thermal correlation \(C_a\) defined above. Fix \(G,L,\beta,a_0\), the finite collection of rectangular contours \(\gamma_i\) aligned with the initial grid, and the flow times \(s_i>0\). There exist constants \(C,c,\kappa>0\) and an integer \(n_0\), independent of the refinement levels, such that for all \(n'\ge n\ge n_0\), with \(a=a_n\) and \(h=a_{n'}\),}
+\[
  \boxed{\displaystyle
- |C_a-C_h|\le C\exp\!\left[-c\{\log(L/a)\}^{\kappa}\right].}
-\end{equation}
+ \lvert C_a-C_h\rvert
+ \le C\exp\!\left[-c\{\log(L/a)\}^{\kappa}\right].}
+ \tag{P}\label{eq:P}
+\]
+}
 The correlations converge to a real number \(C_\infty\), with
 \begin{equation}\tag{P$'$}\label{eq:Plimit}
  |C_{a_n}-C_\infty|\le C\exp\!\left[-c\{\log(L/a_n)\}^{\kappa}\right]
@@ -123,25 +120,7 @@ One may take \(\kappa=10^{-11}\).
 \end{theorem}
 
 The decisive quantifier in \eqref{eq:P} is the one over all \(n'\ge n\).
-Indeed, \(\log(L/a_n)=\log N_0+n\log 2\) tends to infinity, so the uniform estimate gives the Cauchy property. Letting \(n'\to\infty\) at fixed \(n\) gives \eqref{eq:Plimit} with the same constants. For any \(c,\kappa>0\), \(c\,n^\kappa/\log n\to\infty\). Hence the errors are summable in \(n\). For the stated exponent the bound decays faster than every inverse power of \(\log(L/a)\) and more slowly than any positive power of \(a/L\). The proof gives no practical numerical threshold for a prescribed error.
-
-\begin{corollary}\label{cor:connected}
-Connected correlations of the specified loops obey both estimates with the same exponent, allowing different constants.
-\end{corollary}
-\begin{proof}
-For two loops the connected correlation is \(C_a^{(12)}-C_a^{(1)}C_a^{(2)}\).
-The error relative to its limit is bounded by
-\[
- |C_a^{(12)}-C_\infty^{(12)}|
-   +|C_a^{(1)}-C_\infty^{(1)}|
-   +|C_a^{(2)}-C_\infty^{(2)}|,
-\]
-because each factor has absolute value at most one. For a list of \(m\) loops the joint cumulant is
-\[
- \sum_{\pi}(-1)^{|\pi|-1}(|\pi|-1)!\prod_{B\in\pi} C_a^{(B)},
-\]
-where \(\pi\) runs over partitions of the \(m\) positions. Telescope each product and apply \eqref{eq:P} or \eqref{eq:Plimit} to each block. Only finitely many constants occur.
-\end{proof}
+Indeed, \(\log(L/a_n)=\log N_0+n\log 2\) tends to infinity, so the uniform estimate gives the Cauchy property. Letting \(n'\to\infty\) at fixed \(n\) gives \eqref{eq:Plimit} with the same constants. The proof gives no numerical threshold for a prescribed error.
 
 The limit concerns the prescribed equal-time scalars along this dyadic sequence. We leave open the construction of a continuum Gibbs operator, independence of the regulator or refinement sequence, the case of zero flow time and convergence of dynamical correlations.
 
@@ -157,21 +136,26 @@ The closure of \eqref{eq:hamiltonian} on polynomials in the real quaternion coor
 Let \(p=|\mathcal L_r|\), let \(\mathcal F_d\) be the space of polynomials of total degree at most \(d\) on the product of spheres, and let \(P_d\) be its orthogonal projection. The union is uniformly dense in the continuous functions, since the coordinates separate points and the algebra is closed under conjugation. Counting monomials gives \(\dim\mathcal F_d\le(d+1)^{4p}\).
 
 \paragraph{The electric spectrum.}\label{sec:electric-spectrum}
-Haar invariance makes the derivatives skew-symmetric. They preserve degree. On a unit three-sphere the fields \(2T_\alpha U_e\) form an orthonormal tangent frame for the round metric, with great circles as integral curves. Thus \(C_e=-\tfrac14\Delta_{S^3,e}\). The polar-coordinate formula for the Euclidean Laplacian gives, on a monomial of degrees \(n_e\) in the individual links,
+The link derivatives preserve degree and are skew-symmetric by Haar invariance. The electric energy can therefore be diagonalized on each difference \(\mathcal F_d\ominus\mathcal F_{d-1}\). For a real linear coordinate \(X_v(u)=v\cdot u\) of one quaternion, the tangent frame gives
 \[
- E m=\frac G8\sum_e n_e(n_e+2)m
-            \pmod{\mathcal F_{\sum n_e-2}},
+ C_e X_v=\tfrac34 X_v,\qquad
+ \sum_\alpha D_{e,\alpha} X_v\,D_{e,\alpha} X_w
+    =\tfrac14(v\cdot w-X_vX_w).
 \]
-where a negative cutoff denotes the zero space. This also gives the spin normalization by taking degree \(2j\) spherical harmonics on one factor. Diagonalize \(E\) on each difference \(\mathcal F_d\ominus\mathcal F_{d-1}\). Pair an eigenvector with a degree \(d\) monomial for which the pairing is nonzero. The lower-degree terms vanish, so the eigenvalue lies between \(Gd/4\) and \(Gd(d+2)/8\). In particular this orthogonal direct sum gives the self-adjoint closure of \(E\) and a polynomial bound on the number of eigenvalues below any energy.
+In a monomial \(m\) with \(n_e\) factors on link \(e\), the first identity contributes \(3n_e/4\) to the leading coefficient of \(C_e\). Each pair of those factors contributes \(1/2\) by the second identity and the product rule. Thus, for \(d=\sum_e n_e>0\),
+\[
+ E m=\frac G8\sum_e n_e(n_e+2)m\pmod{\mathcal F_{d-1}} .
+\]
+Pair an eigenvector in the degree \(d\) difference with a degree \(d\) monomial for which the pairing is nonzero. The lower-degree terms vanish, so the eigenvalue lies between \(Gd/8\) and \(Gd(d+2)/8\). Constants have eigenvalue zero. This orthogonal sum gives the self-adjoint closure of \(E\) and a polynomial bound on the eigenvalue count.
 
-Now \(0\le V\le 8|\mathcal P_r|/(Gr^2)\). Bounded perturbation preserves self-adjointness and the core. The resolvent is compact by the resolvent identity, and the variational principle carries the counting bound over to \(H_r\). Each vertex gauge transformation preserves the core and commutes with both terms. Thus gauge averaging is an orthogonal projection commuting with the resolvent. Restricting to its range only decreases multiplicities. This range contains the constant function. The trace assertions follow by summing the exponentials of the eigenvalues.
+Now \(0\le V\le 8|\mathcal P_r|/(Gr^2)\). Bounded perturbation preserves self-adjointness and the core. The resolvent is compact by the resolvent identity. For a spectral subspace with energies at most \(R\), projection onto \(\mathcal F_d\) is injective when \(Gd/8>R\). Indeed any vector in its kernel would have electric energy at least \(Gd/8\) times its squared norm, and \(V\ge0\). This gives a polynomial counting bound for \(H_r\). Each vertex gauge transformation preserves the core and commutes with both terms. Thus gauge averaging is an orthogonal projection commuting with the resolvent. Restricting to its range only decreases multiplicities. This range contains the constant function. The trace assertions follow by summing the exponentials of the eigenvalues.
 
 \paragraph{The heat series.}\label{sec:heat-series}
-For a normalized eigenpair \((\lambda,\psi)\) of \(H_r\), put \(u_d=\|(1-P_d)\psi\|_2\). The multiplier \(V\) raises degree by at most four. Projecting \(E\psi=\lambda\psi-V\psi\) above degree \(d\) gives
+For a normalized eigenpair \((\lambda,\psi)\) of \(H_r\), put \(u_d=\|(1-P_d)\psi\|_2\). The multiplier \(V\) raises degree by at most four. Project \((1+E)\psi=(1+\lambda)\psi-V\psi\) above degree \(d\). The term \(V P_{d-4}\psi\) disappears, giving
 \[
- \tfrac G4(d+1)u_d\le(\lambda+\|V\|)u_{d-4},\qquad d\ge4 .
+ (1+Gd/8)u_d\le(1+\lambda+\|V\|)u_{d-4},\qquad d\ge4 .
 \]
-For each fixed \(k\), iteration gives \(u_d\le C_k(1+\lambda)^k(1+d)^{-k}\), using \(u_d\le1\) at small \(d\). Translation invariance of \(\mathcal F_d\) makes the sum of squares of an orthonormal basis constant, hence equal to its dimension by integration. Thus the norm of point evaluation is at most \((d+1)^{2p}\) on this space. Each link derivative has norm at most \(C(1+d)\) in \(L^2\) there by the electric upper bound. Summing the differences of successive projections, with \(k>2p+4\), bounds the sup norms of \(\psi\) and its first two link derivatives by a polynomial in \(1+\lambda\).
+For each fixed \(k\), iteration gives \(u_d\le C_k(1+\lambda)^k(1+d)^{-k}\), using \(u_d\le1\) at small \(d\). Translation invariance of \(\mathcal F_d\) makes the sum of squares of an orthonormal basis constant, hence equal to its dimension by integration. Thus the norm of point evaluation is at most \((d+1)^{2p}\) on this space. Each link derivative has operator norm at most \(C(1+d)\) there in \(L^2\) by the electric upper bound. Summing the differences of successive projections, with \(k\) sufficiently large, bounds the sup norms of \(\psi\) and its first two link derivatives by a polynomial in \(1+\lambda\).
 
 It follows that for any orthonormal eigenbasis the series
 \[
