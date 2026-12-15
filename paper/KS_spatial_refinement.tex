@@ -1,3 +1,5 @@
+% Keep the trailer independent of the temporary output path.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
 \documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -9,6 +11,7 @@
 \usepackage[colorlinks=true,linkcolor=ink,citecolor=cite,urlcolor=cite,bookmarksnumbered=true]{hyperref}
 \hypersetup{pdftitle={Spatial refinement of equal-time thermal Wilson loops},
  pdfsubject={The SU(2) Kogut--Susskind Hamiltonian in two spatial dimensions}}
+\numberwithin{equation}{section}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}

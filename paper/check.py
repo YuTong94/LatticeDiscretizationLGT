@@ -16,6 +16,7 @@ STATUS = {
     "Derived": "The text deduces the assertion from the listed checked results.",
     "Special case": "The proof used for (P) checks the stated specialization only.",
     "Alternative": "Lean proves the needed conclusion by a different argument. The listed result specifies its scope.",
+    "Paper": "The manuscript supplies this argument. Any linked formal results cover only the explicitly indicated ingredients.",
     "Context": "Definition, explanatory calculation or literature context.",
     "Optional": "Part of the other approach in Section 11. The absolute response proof is outside the formal result.",
     "Open": "An additional hypothesis suggested for future work. It is not an input to (P).",

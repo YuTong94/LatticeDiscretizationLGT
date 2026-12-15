@@ -16,7 +16,7 @@ The publication revision is in progress. It retains the archived manuscript, the
 
 [The paper statement](KSRefinement/PaperStatement.lean) now quantifies directly over the physical inputs and arbitrary numerator and denominator bases. [The model audit](docs/ModelAudit.md) and [mathematical change log](docs/MathematicalChanges.md) record the Pauli, trace, Hamiltonian and Wilson flow calculations and the distinction between machine checks and interpretation.
 
-The [separate typeset revision](paper/KS_spatial_refinement.pdf) has an updated model, closing comparison and discussion. The [interim correspondence](docs/Correspondence.md) now includes the fixed-lattice proof and checks 42 labels against 109 distinct compiled declarations. The middle sections still need a detailed review. The [build instructions](paper/README.md) distinguish the two manuscripts.
+The [separate typeset revision](paper/KS_spatial_refinement.pdf) includes the fixed-lattice proof, short-slab expansion, closing comparison and discussion. The [interim correspondence](docs/Correspondence.md) checks 70 labels against 187 distinct compiled declarations. Sections 3–9 still need detailed review. The [build instructions](paper/README.md) distinguish the two manuscripts.
 
 [The uniform logarithmic kernel estimate (K1)](docs/Microscopic.md#every-finite-transport-order) now holds at any prescribed finite order. The 4.19.0 build and replay include these new results. The cross-version report records the precise earlier snapshot that was checked.
 

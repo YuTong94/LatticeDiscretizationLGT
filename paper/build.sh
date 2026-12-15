@@ -8,8 +8,8 @@ trap 'rm -rf -- "$out"' EXIT
 name=KS_spatial_refinement
 latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir="$out" "$name.tex"
 test -s "$out/$name.pdf"
-if grep -E 'LaTeX Warning: (There were undefined references|.*multiply defined|Reference .* undefined|Citation .* undefined)|Missing character:' "$out/$name.log"; then
-  echo "Unresolved references, duplicate labels or missing glyphs" >&2
+if grep -E 'Overfull|LaTeX Warning: (There were undefined references|.*multiply defined|Reference .* undefined|Citation .* undefined)|Missing character:' "$out/$name.log"; then
+  echo "Overfull lines, unresolved references, duplicate labels or missing glyphs" >&2
   exit 1
 fi
 cp "$out/$name.pdf" "$name.pdf"

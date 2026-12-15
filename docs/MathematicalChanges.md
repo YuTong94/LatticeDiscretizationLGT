@@ -51,6 +51,10 @@ The new [uniform kernel proof](Microscopic.md#every-finite-transport-order) uses
 
 [The finite-energy extension](Microscopic.md#finite-energy-paths) removes the need to choose a smooth approximation of a competitor. Integration by parts follows by Fubini on the time triangle. The proof checks the same gap against every integral representative with square-integrable velocity. It identifies the phase on the very endpoint window used in (K1). This includes any path that might lower the finite action in the original variational formula.
 
+### 11. A semigroup proof of the short-slab expansion, §2
+
+[The revised argument](../paper/sections/02-slabs.tex) uses the quaternion boundary problem, the finite-energy gap and a smooth cutoff in a product chart. It compares one link with a free copy by bounded perturbation on the doubled space. Lean proves the same exchange inequality by symmetric splitting. Both methods give a per-link exponential error without multiplying the volume by an exit probability before taking the logarithm. The paper retains the estimates for the killed kernel as a separate consequence. The complex analytic proof of (K2) remains in the paper. The formal comparison uses real derivatives and an estimate for fields that agree in a box, as recorded in the [index](Correspondence.md).
+
 ## Scope of the machine checks
 
 The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. Section 11 remains an optional alternative. No statement from that approach is used to establish (P).
