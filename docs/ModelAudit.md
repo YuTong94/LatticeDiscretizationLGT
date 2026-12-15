@@ -30,6 +30,17 @@ The [configuration space](../KSRefinement/Wilson.lean) uses vertices in $({\math
 * [`Paper.traces`](../KSRefinement/PaperTrace.lean) supplies a basis witness and real numerator and denominator sums in every basis, with strictly positive denominator. Thus totalized infinite sums and division cannot create a spurious zero answer. `Paper.thermal_eq` allows independently chosen numerator and denominator bases. `Paper.empty` checks the partition-function normalization with the empty product. `Paper.thermal_unit` checks the absolute bound.
 * [`PhysicalParameters.exact_trace` and `subdivision`](../KSRefinement/PhysicalExistence.lean) use the exact transfer kernel and arbitrary positive initial time count. The auxiliary time subdivision, grouped scales and terminal scale do not occur in the physical input list or in the trace definition.
 
+## Haar probability and short-time units
+
+The full kinematic kernel is taken relative to Haar probability on each link. On the unit quaternion sphere a generator has Euclidean length $1/2$ at the identity. In radial and generator coordinates the four-dimensional determinant there is $1/8$. An independent calculation gives the radial factor $2\pi^2r^3$, by differentiating the four-ball volume $\pi^2r^4/2$. Thus the Haar density at zero is $1/(16\pi^2)$.
+
+Lean checks the comparison of the two measures, including the numerical constant.
+
+1. [HaarPolar](../KSRefinement/HaarPolar.lean) uses real and imaginary coordinates preserving volume and computes the determinant of $(r,x)\mapsto r\exp(\sum_i x_i T_i)$ at $(1,0)$ in the quaternion frame.
+2. [HaarCone](../KSRefinement/HaarCone.lean) averages over unit right multiplications to factor the volume of a sector. [HaarAnnulus](../KSRefinement/HaarAnnulus.lean) computes both factors with the chart used by the physical kernel.
+3. [HaarPolarMass](../KSRefinement/HaarPolarMass.lean) equates the two integrals on arbitrarily small boxes. [HaarScale](../KSRefinement/HaarScale.lean) uses continuity to prove `KS.Cube.LinkBox.scale_exact` for every admissible chart.
+4. [PaperSlab](../KSRefinement/PaperSlab.lean) identifies the full prefactor $(16\pi^2)^M(2\pi hs)^{-3M/2}$ with the one in the kernel proof, with $M=2N^2$, $h=Ga$ and physical time $as$. This fixes both the sign and the power of the Haar factor even in estimates before normalization.
+
 ## Uniformity and interpretation
 
 [The law and observable comparison](../KSRefinement/PhysicalComparisonBounds.lean) chooses common levels before quantifying over the finer cutoff. For either fine level the endpoint map in the pushed-forward law is the map used inside the absolute discrepancy. The observable is bounded by one, so with total variation defined by a supremum over events the change in expectation is bounded by twice that distance. [The scale computation](Comparison.md) explains the rounding and the balance of the stability and probability terms. The [dependency audit](../Audit.lean) checks that the main proof uses none of the six modules of the optional response approach.

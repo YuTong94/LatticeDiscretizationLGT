@@ -480,10 +480,15 @@ import KSRefinement.GroupEquations
 import KSRefinement.GroupedAdjustment
 import KSRefinement.GroupedRemainder
 import KSRefinement.GroupedTrace
+import KSRefinement.HaarAnnulus
+import KSRefinement.HaarCone
 import KSRefinement.HaarLinkChart
 import KSRefinement.HaarLogBound
 import KSRefinement.HaarNormalization
+import KSRefinement.HaarPolar
+import KSRefinement.HaarPolarMass
 import KSRefinement.HaarRotation
+import KSRefinement.HaarScale
 import KSRefinement.HaarSensitivity
 import KSRefinement.HaarSplit
 import KSRefinement.HalfInverse
@@ -779,6 +784,7 @@ import KSRefinement.PaperFlow
 import KSRefinement.PaperFrame
 import KSRefinement.PaperHamiltonian
 import KSRefinement.PaperPauli
+import KSRefinement.PaperSlab
 import KSRefinement.PaperStatement
 import KSRefinement.PaperTrace
 import KSRefinement.ParameterContraction

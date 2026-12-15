@@ -1687,6 +1687,15 @@ example {N : ℕ} [NeZero N] (p : KS.PhysicalParameters N) (γ : List KS.Wilson.
 #check KS.Hamiltonian.Poly.Family.log_comparison
 #check KS.Microscopic.Path.short_kernel_all_orders
 #print axioms KS.Microscopic.Path.short_kernel_all_orders
+#check KS.Cube.Polar.jac_center
+#check KS.Cube.Polar.wedge_volume
+#check KS.Cube.Polar.box_integrals
+#check KS.Cube.LinkBox.scale_exact
+#print axioms KS.Cube.LinkBox.scale_exact
+#check KS.Paper.prefactor
+#check KS.Paper.slab_eq
+#check KS.Paper.K1
+#print axioms KS.Paper.K1
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3402,6 +3411,13 @@ run_cmd do
       `KS.Microscopic.WKB.Fields.parametrix_four,
       `KS.Hamiltonian.Poly.Family.log_comparison,
       `KS.Microscopic.Path.short_kernel_all_orders,
+      `KS.Cube.Polar.jac_center,
+      `KS.Cube.Polar.wedge_volume,
+      `KS.Cube.Polar.box_integrals,
+      `KS.Cube.LinkBox.scale_exact,
+      `KS.Paper.prefactor,
+      `KS.Paper.slab_eq,
+      `KS.Paper.K1,
       `KS.Model.trace_refinement,
       `KS.Model.response_trace_refinement,
       `KS.Model.trace_ratio,
@@ -3484,6 +3500,8 @@ run_cmd do
     `KS.Paper.rotation_matrix,
     `KS.Paper.flow,
     `KS.Microscopic.Path.short_kernel_all_orders,
+    `KS.Cube.LinkBox.scale_exact,
+    `KS.Paper.K1,
     `KS.Model.physical_trace_refinement]
   let mainCheck : CollectAxioms.M Unit := mainProofs.forM CollectAxioms.collect
   let (_, mainState) := (mainCheck.run env).run {}

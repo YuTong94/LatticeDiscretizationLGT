@@ -20,6 +20,8 @@ The [separate typeset revision](paper/KS_spatial_refinement.pdf) has an updated 
 
 [The uniform logarithmic kernel estimate (K1)](docs/Microscopic.md#every-finite-transport-order) now holds at any prescribed finite order. The 4.19.0 build and replay include these new results. The cross-version report records the precise earlier snapshot that was checked.
 
+The [Haar calculation](docs/ModelAudit.md#haar-probability-and-short-time-units) proves the numerical factor $16\pi^2$ on every link. [Paper.K1](KSRefinement/PaperSlab.lean) gives the kernel estimate with the explicit prefactor and a closed endpoint bound.
+
 ## How the last estimates fit together
 
 1. **Initial data and blocking.** [The short-slab calculation](docs/Microscopic.md#identifying-the-initial-tensors) identifies the physical Taylor data. The [trajectory](KSRefinement/PhysicalTrajectory.lean) has a matched interaction, all required grouped estimates and the uniform total variation comparison on an intermediate grid.

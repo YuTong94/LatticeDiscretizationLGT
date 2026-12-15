@@ -39,6 +39,10 @@ The new derivation starts with the electric energy on polynomials. It bounds spe
 
 The new [uniform kernel proof](Microscopic.md#every-finite-transport-order) uses the exact heat semigroup and a free copy of one link to estimate cutoff errors. It gives the separate power and exponential terms of (K1) for all orders, including zero. The constants also precede the coupling and spacing, with the same dimensionless variance. The fourth-order specialization used to prove (P) is definitionally the previous candidate. The new theorem imposes no condition on the product of the volume and the probability of a large fluctuation.
 
+### 8. The factor of 16π², §2
+
+[The chart calculation](ModelAudit.md#haar-probability-and-short-time-units) determines the absolute constant in the probability density at the identity. Earlier proofs needed only that the constant was positive and independent of chart width. The direct statement [Paper.K1](../KSRefinement/PaperSlab.lean) now includes the same numerical prefactor as the paper for every finite order. The result agrees with the original normalization.
+
 ## Scope of the machine checks
 
 The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. Section 11 remains an optional alternative. No statement from that approach is used to establish (P).
