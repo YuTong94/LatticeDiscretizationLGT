@@ -845,6 +845,9 @@ import KSRefinement.Response
 import KSRefinement.ResponseConvergence
 import KSRefinement.ResponseTV
 import KSRefinement.RestoreTree
+import KSRefinement.RestoredAngles
+import KSRefinement.RestoredInverse
+import KSRefinement.RestoredPerturbation
 import KSRefinement.RootAssignment
 import KSRefinement.RootChain
 import KSRefinement.RootComparison

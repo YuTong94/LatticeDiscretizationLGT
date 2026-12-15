@@ -138,3 +138,17 @@ These results apply to one step. An interpolating gauge with bounds for products
 [ReconstructionColor](../KSRefinement/ReconstructionColor.lean) proves simultaneous color equivariance of both derivatives under color invariance at the chosen ratio. [ReconstructionSpin](../KSRefinement/ReconstructionSpin.lean) uses the local inverse and reinserts the reference link. The fluctuation neighborhood can depend on the background. [SeparateGerm](../KSRefinement/SeparateGerm.lean) proves that equality on each such neighborhood still determines both derivatives jointly. It first establishes equality of the full gradients along the zero section, then uses symmetry for the mixed terms.
 
 [ReconstructionCentering](../KSRefinement/ReconstructionCentering.lean) proves that $H_i(LX,MX)$ has mean zero in each output coordinate whenever $X$ is a finite product of unrestricted standard normal color triples and $L,M$ are linear maps commuting with the coordinate half-turns. The inputs can be correlated. [NormalBilinear](../KSRefinement/NormalBilinear.lean) proves integrability by finite expansion. This step establishes the cancellation for the tree-frame Hessian. The variance bounds and the passage to the flowed observable still require separate estimates.
+
+## Applying the expansion to an actual replay step
+
+[RestoredAngles](../KSRefinement/RestoredAngles.lean) identifies the full array of logarithms of the restored field in the replay condition. Write $F$ for the linear insertion of zeros on the tree bonds. Then the full array is $F\Psi(B,w)$, and $\|F\|\le1$. [RestoredInverse](../KSRefinement/RestoredInverse.lean) proves that these logarithms recover the exact links on a common small neighborhood of the identity. This uses the uniform size estimates for the stationary point and both inverse substitutions.
+
+[RestoredPerturbation](../KSRefinement/RestoredPerturbation.lean) permits the expansion to use a different input in each term. For the actual angle inputs $p=(B,w)$, a proposed fluctuation $y$ and any proposed joint input $q$, replacing the polynomial by
+$$
+ F L_i(B,y)+\tfrac12 F H_i(q,q)
+$$
+adds at most
+$$
+ C\|w-y\|_\infty+C\|p-q\|_\infty(\|p\|_\infty+\|q\|_\infty)
+$$
+to the one-step remainder above. In particular $y$ can be the scaled independent normal draw and $q$ can drop the non-Gaussian background. This result does not yet bound the accumulation of those errors over a history.
