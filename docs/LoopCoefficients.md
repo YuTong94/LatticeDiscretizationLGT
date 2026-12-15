@@ -63,6 +63,12 @@ The [Gram inverse and normal section](../KSRefinement/BoxProjection.lean) bound 
 
 [Tile.Box.free_transfer](../KSRefinement/FreeTransfer.lean) compares the **full incoming gradient** with constants uniform in both periods and the ratio. It sums the two [decaying envelopes](../KSRefinement/InteriorEnvelope.lean) on their respective lattices and uses the free Hessian estimate for the displacement error. This controls the gradient before imposing the nonlinear constraint.
 
+### The constrained gradient
+
+[Tile.ShellChart.gradient_transfer](../KSRefinement/ConstrainedTransfer.lean) proves an interior estimate at pairs of points inside the two shell domains for any regular interaction. The additional [hard derivative control](../KSRefinement/BoxDerivative.lean) is constructed for every adequate chart. The exponent can be any positive rate bounded by the hard control rate and $\mu/12$. The constant may depend on the chosen bound for the weighted coordinate discrepancy.
+
+The [Jacobian difference estimate](../KSRefinement/InteriorJacobian.lean) uses symmetry of the second derivative to move a changing coordinate into the column of a decaying matrix. [Tile.Box.HardControl.tangent](../KSRefinement/BoxTangent.lean) compares the transposed solution derivatives. The same file proves the transfer of the matrix logarithm giving the hard-coordinate contribution to the density.
+
 ## Open work
 
 The exact sums specify the functions that need to be localized. The [manuscript](../manuscript/KS_spatial_refinement_revised.tex) also asks for invariance of each root, exponential comparison across periodic boxes, identification of the retained background derivatives with the trial tensors, and uniform Taylor remainders. These are separate estimates. [Tile.physical_local_step](../KSRefinement/RootFormula.lean) shows that providing the [Taylor segments](../KSRefinement/RootTaylor.lean) for these roots suffices for the localization hypothesis of the trace theorem.

@@ -14,18 +14,26 @@ open scoped Classical Matrix
 variable {I Z : Type} [Fintype I] [DecidableEq I] [PseudoMetricSpace Z]
   {p : I → Z} {z b : Z} {R η θ C D G : ℝ} {x w : I → ℝ} {f : (I → ℝ) → ℝ}
 
-theorem InteriorError.scalar (h : InteriorError p z R η D (x-w))
-    (hf : Differentiable ℝ f) (hd : 0 ≤ D) (hc : 0 ≤ C)
+theorem InteriorError.scalar_on {s : Set (I → ℝ)} (hs : Convex ℝ s) (hx : x ∈ s) (hw : w ∈ s)
+    (h : InteriorError p z R η D (x-w))
+    (hf : ∀ v ∈ s, DifferentiableAt ℝ f v) (hd : 0 ≤ D) (hc : 0 ≤ C)
     (hg : GrowthAt p θ G) (hη : 0 ≤ η) (ht : η ≤ θ)
-    (ha : ∀ v i, |gradVec f v i| ≤ C*exp (-(2*θ)*dist (p i) b)) :
+    (ha : ∀ v ∈ s, ∀ i, |gradVec f v i| ≤ C*exp (-(2*θ)*dist (p i) b)) :
     innerWeight z R η b * |f x-f w| ≤ C*G*D := by
   let L := fun t : ℝ => w + t • (x-w)
-  have he (t : ℝ) : HasDerivAt (f ∘ L) (fderiv ℝ f (L t) (x-w)) t := by
-    apply (hf (L t)).hasFDerivAt.comp_hasDerivAt
+  have hl (t : ℝ) (ht : t ∈ Set.Icc (0:ℝ) 1) : L t ∈ s := by
+    have he : L t = (1-t) • w + t • x := by
+      simp only [L,smul_sub,sub_smul,one_smul]
+      abel
+    rw [he]
+    exact hs hw hx (sub_nonneg.mpr ht.2) ht.1 (sub_add_cancel ..)
+  have he (t : ℝ) (ht : t ∈ Set.Icc (0:ℝ) 1) : HasDerivAt (f ∘ L) (fderiv ℝ f (L t) (x-w)) t := by
+    apply (hf (L t) (hl t ht)).hasFDerivAt.comp_hasDerivAt
     simpa [L] using ((hasDerivAt_id' t).smul_const (x-w)).const_add w
-  obtain ⟨t,_,he'⟩ := exists_hasDerivAt_eq_slope (f ∘ L)
+  obtain ⟨t,ht',he'⟩ := exists_hasDerivAt_eq_slope (f ∘ L)
     (fun t => fderiv ℝ f (L t) (x-w)) zero_lt_one
-    (fun u _ => (he u).continuousAt.continuousWithinAt) (fun u _ => he u)
+    (fun u hu => (he u hu).continuousAt.continuousWithinAt)
+    (fun u hu => he u (Set.Ioo_subset_Icc_self hu))
   rw [Function.comp_apply,Function.comp_apply,show L 1 = x by simp [L],
     show L 0 = w by simp [L],sub_zero,div_one] at he'
   let A : Matrix Unit I ℝ := Matrix.of fun _ i => gradVec f (L t) i
@@ -33,7 +41,7 @@ theorem InteriorError.scalar (h : InteriorError p z R η D (x-w))
     intro _
     refine (sum_le_sum (g := fun i => C * exp (-θ*dist b (p i))) ?_).trans ?_
     · intro i _
-      refine (mul_le_mul_of_nonneg_left (ha _ i) (exp_pos _).le).trans_eq ?_
+      refine (mul_le_mul_of_nonneg_left (ha _ (hl t (Set.Ioo_subset_Icc_self ht')) i) (exp_pos _).le).trans_eq ?_
       rw [mul_left_comm,dist_comm (p i) b,← exp_add]
       congr 2
       ring
@@ -41,6 +49,14 @@ theorem InteriorError.scalar (h : InteriorError p z R η D (x-w))
     exact mul_le_mul_of_nonneg_left (hg _) hc
   rw [← he',fderiv_grad,dotProduct_comm]
   exact h.mulVec hs hη ht hd ()
+
+theorem InteriorError.scalar (h : InteriorError p z R η D (x-w))
+    (hf : Differentiable ℝ f) (hd : 0 ≤ D) (hc : 0 ≤ C)
+    (hg : GrowthAt p θ G) (hη : 0 ≤ η) (ht : η ≤ θ)
+    (ha : ∀ v i, |gradVec f v i| ≤ C*exp (-(2*θ)*dist (p i) b)) :
+    innerWeight z R η b * |f x-f w| ≤ C*G*D :=
+  h.scalar_on (convex_univ) (Set.mem_univ _) (Set.mem_univ _)
+    (fun v _ => hf v) hd hc hg hη ht fun v _ => ha v
 
 end KS.Decay
 

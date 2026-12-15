@@ -67,12 +67,15 @@ import KSRefinement.BoxAlignment
 import KSRefinement.BoxConstraint
 import KSRefinement.BoxCoordinates
 import KSRefinement.BoxDensity
+import KSRefinement.BoxDerivative
 import KSRefinement.BoxFields
 import KSRefinement.BoxGram
 import KSRefinement.BoxMatrix
+import KSRefinement.BoxNormal
 import KSRefinement.BoxPair
 import KSRefinement.BoxProjection
 import KSRefinement.BoxSolution
+import KSRefinement.BoxTangent
 import KSRefinement.CanonicalSchedule
 import KSRefinement.CasimirPower
 import KSRefinement.CauchyIntegral
@@ -146,6 +149,7 @@ import KSRefinement.ConstantMode
 import KSRefinement.ConstrainedEnergy
 import KSRefinement.ConstrainedGap
 import KSRefinement.ConstrainedRows
+import KSRefinement.ConstrainedTransfer
 import KSRefinement.Constraint
 import KSRefinement.ConstraintBox
 import KSRefinement.ConstraintCovariance
@@ -384,6 +388,7 @@ import KSRefinement.IntegratedRows
 import KSRefinement.InteractingEnvelope
 import KSRefinement.InteriorEnvelope
 import KSRefinement.InteriorError
+import KSRefinement.InteriorJacobian
 import KSRefinement.InteriorJet
 import KSRefinement.InteriorLipschitz
 import KSRefinement.InteriorPlaquette

@@ -1456,6 +1456,16 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.Box.free_transfer
 #check KS.Tile.Box.rooted_transfer
 #print axioms KS.Tile.Box.rooted_transfer
+#check KS.Decay.InteriorError.jacobian
+#print axioms KS.Decay.InteriorError.jacobian
+#check KS.Tile.Box.hard_control
+#print axioms KS.Tile.Box.hard_control
+#check KS.Tile.Box.HardControl.tangent
+#print axioms KS.Tile.Box.HardControl.tangent
+#check KS.Tile.Box.HardControl.logarithm
+#print axioms KS.Tile.Box.HardControl.logarithm
+#check KS.Tile.ShellChart.gradient_transfer
+#print axioms KS.Tile.ShellChart.gradient_transfer
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2284,6 +2294,11 @@ run_cmd do
       `KS.Decay.BoxMap.decay_sum,
       `KS.Tile.Box.free_transfer,
       `KS.Tile.Box.rooted_transfer,
+      `KS.Decay.InteriorError.jacobian,
+      `KS.Tile.Box.hard_control,
+      `KS.Tile.Box.HardControl.tangent,
+      `KS.Tile.Box.HardControl.logarithm,
+      `KS.Tile.ShellChart.gradient_transfer,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
