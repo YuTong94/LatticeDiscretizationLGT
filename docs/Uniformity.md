@@ -537,6 +537,10 @@ A second application of the matrix inverse and implicit derivative estimates giv
 
 The [global derivative bounds](../KSRefinement/DensityJet.lean) follow by composing the reconstruction with the Haar logarithm on a compact subchart and with each clipped inherited density. Together with first-derivative decay, they give the [complete summand estimates](../KSRefinement/DensityControl.lean) for these two families at every fixed order. Thus `Tile.ShellChart.uniform_of_diagonal` needs only the corresponding estimates for the diagonal logarithms.
 
+### Derivatives of the matrix logarithm
+
+[The parameter integral theorem](../KSRefinement/IntervalJet.lean) uses joint smoothness near the integration interval to differentiate under the integral. Compactness supplies local domination for each finite lattice. The quantitative bound uses only the derivatives in the lattice variable at the point under consideration. [Applied to the logarithm](../KSRefinement/LogJet.lean), it gives exponential entry bounds through order $n$ from the matrix estimates through order $n+1$ and the zero-order inverse rows along the entire pencil $1+t(H-1)$.
+
 **Local changes can have small interior effects even when the matrices do not agree exactly.** Suppose two matrices obey the same inverse estimate and have forward row bounds $C_1,C_2$ at rate $\eta$. Let $\epsilon$ bound the unweighted rows of the difference restricted to both indices inside the radius-$M$ ball about $x$. For $Q=V/(g/2)$, `Controlled.local_change_le` proves
 
 $$

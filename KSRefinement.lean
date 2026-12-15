@@ -335,6 +335,7 @@ import KSRefinement.IntegratedRows
 import KSRefinement.InteractingEnvelope
 import KSRefinement.InteriorJet
 import KSRefinement.Interpolation
+import KSRefinement.IntervalJet
 import KSRefinement.InverseConsequences
 import KSRefinement.InverseDecay
 import KSRefinement.InverseJet
@@ -383,6 +384,7 @@ import KSRefinement.LocalRule
 import KSRefinement.Locality
 import KSRefinement.Localization
 import KSRefinement.LogIntegral
+import KSRefinement.LogJet
 import KSRefinement.LogLocal
 import KSRefinement.LogPencil
 import KSRefinement.LogRemainder
