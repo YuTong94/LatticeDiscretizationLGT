@@ -2170,6 +2170,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Microscopic.Path.Interior.transport
 #check KS.Microscopic.Path.Interior.action_bound
 #print axioms KS.Microscopic.Path.Interior.action_bound
+#check KS.Microscopic.Path.column_jet
+#print axioms KS.Microscopic.Path.column_jet
+#check KS.Microscopic.Path.physical_second
+#print axioms KS.Microscopic.Path.physical_second
+#check KS.Microscopic.Path.Columns.change
+#print axioms KS.Microscopic.Path.Columns.change
+#check KS.Microscopic.Path.Estimates.test
+#print axioms KS.Microscopic.Path.Estimates.test
+#check KS.Microscopic.Path.AllPeriods.uniform
+#print axioms KS.Microscopic.Path.AllPeriods.uniform
+#check KS.Microscopic.Path.AllPeriods.start
+#print axioms KS.Microscopic.Path.AllPeriods.start
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3355,6 +3367,12 @@ run_cmd do
       `KS.Microscopic.Path.admissible,
       `KS.Microscopic.Path.Interior.transport,
       `KS.Microscopic.Path.Interior.action_bound,
+      `KS.Microscopic.Path.column_jet,
+      `KS.Microscopic.Path.physical_second,
+      `KS.Microscopic.Path.Columns.change,
+      `KS.Microscopic.Path.Estimates.test,
+      `KS.Microscopic.Path.AllPeriods.uniform,
+      `KS.Microscopic.Path.AllPeriods.start,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

@@ -183,3 +183,11 @@ The correction is smooth through zero and splits as a sum of single-plaquette co
 [TrackClip](../KSRefinement/TrackClip.lean) uses a smooth scalar cutoff on the duration and each angular coordinate before solving the boundary problem. The arguments stay in the short domain. When the absolute values are below $1/16384$ the arguments are unchanged. [TrackGlobal](../KSRefinement/TrackGlobal.lean) and [TrackFields](../KSRefinement/TrackFields.lean) prove all the requirements of `Fields.Admissible` for this extension, at every finite order.
 
 [TrackInterior](../KSRefinement/TrackInterior.lean) and [TrackCutTransport](../KSRefinement/TrackCutTransport.lean) prove agreement of the physical jet with the extended jet in the smaller chart. This gives the transport equations and the bound $|D_{ej}E_s|\le 1/s$ there. The remaining bounds in the cutoff test concern one-link oscillations and derivatives of the summed normalized coefficients.
+
+## Remaining uniform estimate
+
+For each of $p,w_0,\ldots,w_4$ considered as a function of both endpoints and duration, take the partial derivative in the terminal quaternion at one specified link. The [column estimate](../KSRefinement/TrackColumn.lean) asks for a uniform bound on this linear functional and its first derivative in the ambient product norm. The domain has initial norm at most one, chord norm less than $1/4096$, and absolute duration less than $1/4096$.
+
+[TrackOscillation](../KSRefinement/TrackOscillation.lean) varies a single terminal link along an ambient straight segment. The whole segment stays in this domain. The mean value inequality gives the required oscillation, including when the two physical endpoints differ by a large fraction of the chart width. The first variation of the same column controls the iterated left derivative, including the variation of the left generator.
+
+[Estimates.test](../KSRefinement/TrackBounds.lean) proves the complete test for the explicit fields with constant $8C$ from column bounds with $C\ge 1$. The theorem `AllPeriods.start` reduces the microscopic comparison, for sufficiently short aspect, to the period-independent column bounds and identification of the six rooted arrays. No unspecified family of transport solutions remains in that statement.
