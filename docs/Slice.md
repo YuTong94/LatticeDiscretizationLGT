@@ -194,3 +194,15 @@ $$
 [AdjustedSpin](../KSRefinement/AdjustedSpin.lean) and [AdjustedCentering](../KSRefinement/AdjustedCentering.lean) prove covariance of the new noise map and the full second coefficient under simultaneous color rotations for color-invariant inputs. In particular $H'(LX,MX)$ is centered, coordinate by coordinate, for color-equivariant linear images of the same unrestricted normal vector.
 
 [InsertedRows](../KSRefinement/InsertedRows.lean), [TripleRows](../KSRefinement/TripleRows.lean) and [AdjustedRows](../KSRefinement/AdjustedRows.lean) prove the exponential absolute row estimates for the adjusted linear and bilinear maps. Moving from the output tail to its head costs at most one coarse cell. The new Hessian term is bounded by the product of two weighted linear sums. The estimates include all fine outputs and both kinds of input axes. The kernel expansions are finite equalities on the physical periods. The probabilistic estimates after composition with the spatial heat kernels remain open.
+
+## Propagation along the physical hierarchy
+
+[GroupedAdjustment](../KSRefinement/GroupedAdjustment.lean) takes a common radius, cost and decay rate over all allowed group lengths. [LevelConnection](../KSRefinement/LevelConnection.lean) returns the output coordinates to the exact physical periods. [LevelInterpolation](../KSRefinement/LevelInterpolation.lean) and [RouteConnection](../KSRefinement/RouteConnection.lean) give continuous linear interpolation maps on these finite fields, exact composition, and a uniform maximum-norm estimate independent of depth.
+
+Use route indices $0,\ldots,J$, with $0$ the finest level. Write $P_{ji}$ for propagation to index $j$ from $i\ge j$. [RouteGaussian](../KSRefinement/RouteGaussian.lean) defines $Z_j$ on the joint normal vector as the sum of propagated fresh draws. [RouteQuadratic](../KSRefinement/RouteQuadratic.lean) defines each quadratic source $J_i$ using the Gaussian background and fresh normal and propagates them by the same maps. Both constructions depend only on the input coordinates at indices at least $j$.
+
+[RouteExpansion](../KSRefinement/RouteExpansion.lean) verifies the angle-to-physical rescaling of the actual replay step, its orbit identity and its local error estimate. [RouteDuhamel](../KSRefinement/RouteDuhamel.lean) proves the algebraic identity in (T3), writing $e_i$ for each remaining step error.
+$$
+ A_j-Z_j=P_{jJ}A_J+\sum_{i=j}^{J-1}P_{ji}J_i+\sum_{i=j}^{J-1}P_{ji}e_i.
+$$
+The identity itself is valid for arbitrary fields with the residual defined by subtraction. Quantitative control of these residuals requires the small-field estimates along the orbit.

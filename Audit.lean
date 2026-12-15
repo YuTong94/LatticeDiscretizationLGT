@@ -2568,6 +2568,22 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.AdjustedRows.noise
 #check KS.Tile.ShellChart.adjustedSecond_sum
 #print axioms KS.Tile.ShellChart.adjustedSecond_sum
+#check KS.Tile.grouped_adjustment
+#print axioms KS.Tile.grouped_adjustment
+#check KS.Reconstruction.interpolate_comp
+#print axioms KS.Reconstruction.interpolate_comp
+#check KS.Reconstruction.interpolate_le
+#print axioms KS.Reconstruction.interpolate_le
+#check KS.Tile.Route.gaussian_update
+#print axioms KS.Tile.Route.gaussian_update
+#check KS.Tile.Route.quadratic_step
+#print axioms KS.Tile.Route.quadratic_step
+#check KS.Tile.Route.successor_represents
+#print axioms KS.Tile.Route.successor_represents
+#check KS.Tile.Route.step_expansion
+#print axioms KS.Tile.Route.step_expansion
+#check KS.Tile.Route.duhamel
+#print axioms KS.Tile.Route.duhamel
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3952,6 +3968,14 @@ run_cmd do
       `KS.Tile.ShellChart.adjusted_rows,
       `KS.Tile.ShellChart.AdjustedRows.noise,
       `KS.Tile.ShellChart.adjustedSecond_sum,
+      `KS.Tile.grouped_adjustment,
+      `KS.Reconstruction.interpolate_comp,
+      `KS.Reconstruction.interpolate_le,
+      `KS.Tile.Route.gaussian_update,
+      `KS.Tile.Route.quadratic_step,
+      `KS.Tile.Route.successor_represents,
+      `KS.Tile.Route.step_expansion,
+      `KS.Tile.Route.duhamel,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
