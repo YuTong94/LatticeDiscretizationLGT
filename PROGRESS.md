@@ -6,7 +6,9 @@
 
 [`PhysicalParameters.blocked_power`](KSRefinement/PhysicalTrajectory.lean) gives the common-grid total variation bound for every sufficiently large initial time count. For every prescribed minimum group length it chooses a sufficient group. At every sufficiently large level $n$ it supplies two grouped levels $i,j$ satisfying the scale conditions. The two laws blocked to $i$ from $n$ and any $m \ge n$ are within $B e^{-\mathrm{level}(N,n)/32}$ in total variation. The constant can depend on the physical parameters and scale choices.
 
-[`Trajectory.refinement`](KSRefinement/PhysicalTrajectory.lean) uses one remaining input, `Trajectory.Histories`. The latter requires an exceptional-set bound and a uniform comparison for the nonlinear Wilson flow under the actual replayed law. The next mathematical work is in §§7–9.
+[`Trajectory.refinement`](KSRefinement/PhysicalTrajectory.lean) uses one remaining input, `Trajectory.Histories`. The latter requires an exceptional-set bound and a uniform comparison for the nonlinear Wilson flow under the actual replayed law. The next mathematical work is in §§8–9.
+
+* [The global small gauge](docs/Slice.md#the-global-small-gauge) is proved for arbitrary periods. The proof gives the round-distance bound of §7 and a chordal form on the physical grids.
 
 * [`Path.short_kernel`](KSRefinement/TrackKernel.lean) proves the uniform short-time expansion of the true physical kernel with a log error bounded by $C(2N^2)(Gau)^5$. It uses the one-link exchange estimate, the solved short characteristic and the period-independent transport bounds. The [microscopic guide](docs/Microscopic.md) gives the derivation and its scope.
 * `81ffd1a` proves the transport hierarchy at arbitrary finite order and `f219bbe` extends the solution for the cutoff test. `d8ed849`, `1e527a6` and `12fb83a` prove spatial locality and bounds for the derivatives of the summed amplitudes.
@@ -15,7 +17,7 @@
 * `3d35309` constructs the trajectory from two local laws and the seed.
 * `4be554d` through `dcb8aab` prove the one-step response by comparing classical orders, stationary corrections and the five fluctuation coefficients.
 * `da3d8f7` and `5fa0dcc` prove the principal Gaussian identity by signal nesting and periodization. This discharges both local laws.
-* [OrbitSteps](KSRefinement/OrbitSteps.lean) and [OrbitStart](KSRefinement/OrbitStart.lean) prove the grouped measure tests and transfer the initial law across weights. The remaining observable estimates are in §§7–9.
+* [OrbitSteps](KSRefinement/OrbitSteps.lean) and [OrbitStart](KSRefinement/OrbitStart.lean) prove the grouped measure tests and transfer the initial law across weights. The remaining observable estimates are in §§8–9.
 
 ## Earlier estimates
 

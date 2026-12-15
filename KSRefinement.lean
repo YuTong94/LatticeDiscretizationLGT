@@ -369,6 +369,15 @@ import KSRefinement.FrozenGraph
 import KSRefinement.Functions
 import KSRefinement.FutureHistory
 import KSRefinement.Gauge
+import KSRefinement.GaugeAngle
+import KSRefinement.GaugeBoundary
+import KSRefinement.GaugeCell
+import KSRefinement.GaugeIntervals
+import KSRefinement.GaugePacking
+import KSRefinement.GaugePasting
+import KSRefinement.GaugePeriodic
+import KSRefinement.GaugeRoutes
+import KSRefinement.GaugeSkeleton
 import KSRefinement.Gaussian
 import KSRefinement.GaussianCoefficient
 import KSRefinement.GaussianComparison

@@ -2306,6 +2306,36 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.PhysicalParameters.Trajectory.refinement
 #check KS.PhysicalParameters.blocked_power
 #print axioms KS.PhysicalParameters.blocked_power
+#check KS.Gauge.sample_separated
+#print axioms KS.Gauge.sample_separated
+#check KS.Gauge.boundary_pole
+#print axioms KS.Gauge.boundary_pole
+#check KS.Gauge.extend_rim
+#print axioms KS.Gauge.extend_rim
+#check KS.Gauge.extend_edges
+#print axioms KS.Gauge.extend_edges
+#check KS.Gauge.axial_cell
+#print axioms KS.Gauge.axial_cell
+#check KS.Gauge.fill_cell
+#print axioms KS.Gauge.fill_cell
+#check KS.Gauge.Row.on_side
+#print axioms KS.Gauge.Row.on_side
+#check KS.Gauge.Tiling.contains_edge
+#print axioms KS.Gauge.Tiling.contains_edge
+#check KS.Gauge.Tiling.advance_small
+#print axioms KS.Gauge.Tiling.advance_small
+#check KS.Gauge.skeleton_bound
+#print axioms KS.Gauge.skeleton_bound
+#check KS.Gauge.periodic_cells
+#print axioms KS.Gauge.periodic_cells
+#check KS.Gauge.small_box
+#print axioms KS.Gauge.small_box
+#check KS.Gauge.small_gauge
+#print axioms KS.Gauge.small_gauge
+#check KS.Gauge.chord_angle
+#print axioms KS.Gauge.chord_angle
+#check KS.Gauge.global_small_gauge
+#print axioms KS.Gauge.global_small_gauge
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3559,6 +3589,21 @@ run_cmd do
       `KS.PhysicalParameters.Trajectory.failure,
       `KS.PhysicalParameters.Trajectory.refinement,
       `KS.PhysicalParameters.blocked_power,
+      `KS.Gauge.sample_separated,
+      `KS.Gauge.boundary_pole,
+      `KS.Gauge.extend_rim,
+      `KS.Gauge.extend_edges,
+      `KS.Gauge.axial_cell,
+      `KS.Gauge.fill_cell,
+      `KS.Gauge.Row.on_side,
+      `KS.Gauge.Tiling.contains_edge,
+      `KS.Gauge.Tiling.advance_small,
+      `KS.Gauge.skeleton_bound,
+      `KS.Gauge.periodic_cells,
+      `KS.Gauge.small_box,
+      `KS.Gauge.small_gauge,
+      `KS.Gauge.chord_angle,
+      `KS.Gauge.global_small_gauge,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

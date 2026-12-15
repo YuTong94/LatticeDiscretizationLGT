@@ -1,0 +1,23 @@
+# From the periodic gauge to slice estimates
+
+## The global small gauge
+
+[Gauge.global_small_gauge](../KSRefinement/GaugeAngle.lean) proves the lemma of §7 for three independent periods. If every plaquette has class angle at most $\delta$ and the three periods are at least $n>0$, a periodic gauge makes every transformed link have class angle at most
+$$
+ C\big(\sqrt{\delta}+1/n\big)
+$$
+for an absolute $C$. The conclusion includes zero curvature and arbitrary winding holonomies. The theorem provides existence for each field. It gives no regularity or equivariance of the selection as the field varies.
+
+[GaugePeriodic](../KSRefinement/GaugePeriodic.lean) first gives the chordal estimate and its specialization to spatial periods $N,N$ and time period $T$. The chord is $2\sin(\theta/2)$ for class angle $\theta$. The proof uses both $2\theta/\pi\le 2\sin(\theta/2)$ and $2\sin(\theta/2)\le\theta$.
+
+### Quantitative extension
+
+[GaugePacking](../KSRefinement/GaugePacking.lean) samples the upper hemisphere above a cube in the three imaginary coordinates. An $m$ by $m$ by $m$ grid gives $m^3$ points separated by $1/(2m)$. [GaugeBoundary](../KSRefinement/GaugeBoundary.lean) bins two coordinates on each face. For a boundary map with Lipschitz constant $A/s$ on a cell of side lengths between $s$ and $2s$, at most $6(K+1)^2$ bins suffice at image radius $2A/K$. Take $K=(\lceil16A\rceil+1)m$ and then choose $m$ large enough in terms of $A$. The packing has more points than bins, so the image omits a ball of radius $1/(8m)$. The [inversion and extension argument](../KSRefinement/Gauge.lean) now applies directly to the vertex data. Collapsed coordinates are permitted.
+
+[GaugeRoutes](../KSRefinement/GaugeRoutes.lean) derives the required boundary Lipschitz estimate from neighboring pairs. On one face use monotone paths through the coordinatewise minimum. On two intersecting faces pass through a common vertex. On opposite faces the separation is at least $s$. [GaugeCell](../KSRefinement/GaugeCell.lean) uses the axial plaquette strips in [AxialCurvature](../KSRefinement/AxialCurvature.lean) to bound the link error in the local frame by $4/s$ whenever $s^2\delta\le1$. It transports the boundary data into this frame, extends them and restores the original frame.
+
+### Consistency across the periodic grid
+
+[GaugeIntervals](../KSRefinement/GaugeIntervals.lean) puts any integer remainder into the last interval. [GaugeSkeleton](../KSRefinement/GaugeSkeleton.lean) assigns each vertex its minimal cell, whose relative interior contains it. Every boundary vertex has lower dimension, and each fine edge lies in the minimal cell of one endpoint because successive cuts are at least two units apart. [GaugePasting](../KSRefinement/GaugePasting.lean) uses a single choice of extension for translated cell data. Periodic copies therefore agree. Filling one dimension at a time preserves all values from the previous stage.
+
+After three stages, take $s=\lfloor1/(\sqrt\delta+1/n)\rfloor$ when this is at least two. For larger curvatures or smaller periods the diameter bound suffices. The constants in all three extensions are independent of the periods.
