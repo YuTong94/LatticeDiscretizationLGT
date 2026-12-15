@@ -98,6 +98,12 @@ Here restriction sums the eight fine aliases of each coarse mode. The proof firs
 3. Coefficients store $e^{\mu D}F$ in a real $\ell^1$ space over ordered lists of links. [TensorRows.lean](../KSRefinement/TensorRows.lean) applies the maximum-radius penalty to one leg at a time. [TensorCompose.lean](../KSRefinement/TensorCompose.lean) proves exact cancellation of the intermediate weights. [DiagonalProduct.lean](../KSRefinement/DiagonalProduct.lean) composes along each descendant path before taking a norm. The resulting bound in (17) is $C_k n^{4-\ell-2k}$ with one prefactor for the whole product.
 4. [RootedJets.lean](../KSRefinement/RootedJets.lean) derives the diagonal comparison by replacing one leg at a time. The constructors for the existing jet induction still need bounds on the Gaussian coefficient, the initial data, the triangular source and its Lipschitz dependence, as well as the one-step identity.
 
+## Periodic curvature gain
+
+For $M$ microscopic cells per intermediate spacing and $s=2^k$, [the angular lift](../KSRefinement/AngularLift.lean) averages the microscopic slab solution at ratio $Ms$ over blocks of size $M$ and divides by $s$. It agrees with the kernel used for the hierarchy. Its straight block is exactly the input. [Restoring the endpoint paths](../KSRefinement/AngularConstraint.lean) copies a gradient to the cell walls, then fixes the fine trees. Both changes preserve curl. [The finite periodic construction](../KSRefinement/AngularGrid.lean) allows arbitrary positive periods.
+
+[The three-color lift](../KSRefinement/AngularMargin.lean) is a right inverse of the actual constraint matrix. If every component of the input curl is bounded by $K$, every component of the output curl is bounded by $C(c)s^{-2}K$. For any fixed $D>0$ the latter is at most $K/(D s^{49/100})$ for all sufficiently large groups, uniformly in $M$ and the periods. These statements concern the explicit linear lift. Identifying it with the periodic constrained minimizer of the assigned quadratic density and controlling the nonlinear remainder are still needed for (7).
+
 ## Why the classical assignment is triangular
 
 [Envelope.assignment](../KSRefinement/Envelope.lean) proves (14) by squeezing each difference quotient between the two perturbation values at minimizers on a common feasible set. It uses minimization of the sum only. Continuity of the perturbation values along the segment suffices.

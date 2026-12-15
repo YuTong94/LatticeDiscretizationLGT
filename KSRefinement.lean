@@ -10,6 +10,10 @@ import KSRefinement.AnalyticHeat
 import KSRefinement.AnchorBlock
 import KSRefinement.AnchoredDerivative
 import KSRefinement.AnchoredSum
+import KSRefinement.AngularConstraint
+import KSRefinement.AngularGrid
+import KSRefinement.AngularLift
+import KSRefinement.AngularMargin
 import KSRefinement.ApproximateGram
 import KSRefinement.Assembly
 import KSRefinement.AssignedBounds
