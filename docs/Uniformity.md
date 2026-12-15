@@ -99,7 +99,7 @@ $$
 $$
 This holds everywhere the solution estimate applies and $\|z\|_\infty<1/3$, for $|t|\le1$.
 
-[At $B=I,y=0,t=0$](../KSRefinement/ConstrainedGap.lean), $z=0$, $Dz=K_I$ and $DF_I(0)=0$. Thus the classical energy and its gradient vanish, and its Hessian is exactly $K_I^* H K_I+P_I^*P_I$, where $H$ is the Gaussian matrix. `Flat.constrained_gap` proves the positive lower bound before choosing the two periods and the incoming ratio. The second derivative term involving $DF_B$ must still be estimated away from this base point.
+[At $B=I,y=0,t=0$](../KSRefinement/ConstrainedGap.lean), $z=0$, $Dz=K_I$ and $DF_I(0)=0$. Thus the classical energy and its gradient vanish, and its Hessian is exactly $K_I^* H K_I+P_I^*P_I$, where $H$ is the Gaussian matrix. `Flat.constrained_gap` proves the positive lower bound before choosing the two periods and the incoming ratio. The estimates below control the second derivative term involving $DF_B$ throughout a uniform box.
 
 ### The local constraint correction
 
@@ -108,6 +108,25 @@ $$
  E''(y)=D^*\left(F_B''(z)-\sum_a w_a C_{B,a}''(z)\right)D+P_B.
 $$
 [The hard-map derivatives](../KSRefinement/HardLipschitz.lean) are uniformly Lipschitz on a common box. [Each contracted second derivative](../KSRefinement/ContractRows.lean) has range at most eight coarse cells. [The correction](../KSRefinement/ConstraintRows.lean) has weighted row norm bounded by $H\|w\|_\infty$. Changing $(z,w)$ to $(z',w')$ changes it by at most $H\|w'-w\|_\infty+L\|z'-z\|_\infty\|w\|_\infty$ in the same norm, uniformly in both periods.
+
+### The uniform energy box
+
+[The product and inverse estimates](../KSRefinement/RowControl.lean) control a matrix and its Lipschitz variation in the same exponentially weighted row norm. Applied to [the two factors $D$ and $W$](../KSRefinement/RectifiedRows.lean) and their transposes, these estimates control [the full expression above](../KSRefinement/PulledRows.lean), including the variation of the multiplier. The [reference Hessian](../KSRefinement/ReferenceCorrection.lean) is
+$$
+ H_{\rm ref}(B)=K_B^* F_B''(0) K_B+P_B^*P_B .
+$$
+At zero free coordinates $J=I$. The correction there is of order $\delta$ by the small gradient estimate. Moving to $z(0)$ costs another term of order $\delta$ by the size bound for (5).
+
+For a regular interaction and a fixed grouping depth, [`Flat.uniform_energy_bounds`](../KSRefinement/EnergyBox.lean) chooses the chart, a radius $d>0$, a rate $\theta>0$ and finite constants before either period, the repeating background, the incoming ratio and $|t|\le1$. On $\|y\|_\infty,\|y'\|_\infty,\delta\le d$, with all coarse face gaps at most $\delta$, it gives
+$$
+\begin{aligned}
+ \|E''(y)\|_\theta &\le U, &
+ \|E''(y)-E''(y')\|_\theta &\le V\|y-y'\|_\infty,\\
+ \|\nabla E(0)\|_\infty &\le M\delta, &
+ \|E''(y)-H_{\rm ref}(B)\|_\theta &\le V\|y\|_\infty+D_0\delta.
+\end{aligned}
+$$
+The reference retains the actual background and its holonomy. Its uniform positive lower bound at small curvature requires a further argument.
 
 ### Differentiation of the infinite density
 
@@ -322,4 +341,4 @@ $$
 
 ## Relation to the main theorem
 
-The constraint Gram matrix and orthogonal splitting are controlled at small curvature. The disintegration of the regular trial integrals is proved. The constrained energy Hessian away from identity, the propagation of the weighted derivative estimates through the nonlinear changes of variables and the transformation of the residual mass to the estimated shell integral remain open. The Morse identity gives the energy along the change of variables. The determinant and the transformed measure require further arguments. The [status guide](Status.md) separates this problem from the finite-lattice construction and the estimates already available for the averaged tent constraint.
+The constraint Gram matrix and orthogonal splitting are controlled at small curvature. The disintegration of the regular trial integrals is proved. Positivity of the reference Hessian away from identity, the propagation of the weighted derivative estimates through the nonlinear changes of variables and the transformation of the residual mass to the estimated shell integral remain open. The Morse identity gives the energy along the change of variables. The determinant and the transformed measure require further arguments. The [status guide](Status.md) separates this problem from the finite-lattice construction and the estimates already available for the averaged tent constraint.

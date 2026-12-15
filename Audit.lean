@@ -854,6 +854,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Flat.jacobian_change_rows
 #check KS.Flat.form_control
 #print axioms KS.Flat.form_control
+#check KS.Decay.RowControl.inverse
+#print axioms KS.Decay.RowControl.inverse
+#check KS.Flat.HardChart.tangent_control
+#print axioms KS.Flat.HardChart.tangent_control
+#check KS.Flat.uniform_pulled
+#print axioms KS.Flat.uniform_pulled
+#check KS.Flat.constrained_rows
+#print axioms KS.Flat.constrained_rows
+#check KS.Flat.EnergyBounds.hessian_close
+#print axioms KS.Flat.EnergyBounds.hessian_close
+#check KS.Flat.uniform_energy_bounds
+#print axioms KS.Flat.uniform_energy_bounds
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1381,6 +1393,12 @@ run_cmd do
       `KS.Flat.hard_lipschitz,
       `KS.Flat.jacobian_change_rows,
       `KS.Flat.form_control,
+      `KS.Decay.RowControl.inverse,
+      `KS.Flat.HardChart.tangent_control,
+      `KS.Flat.uniform_pulled,
+      `KS.Flat.constrained_rows,
+      `KS.Flat.EnergyBounds.hessian_close,
+      `KS.Flat.uniform_energy_bounds,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
