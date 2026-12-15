@@ -128,6 +128,16 @@ $$
 $$
 The reference retains the actual background and its holonomy. Its uniform positive lower bound at small curvature requires a further argument.
 
+### A local penalty and the pure-gauge gap
+
+For the classical energy ($t=0$), set $H_B=F_B''(0)$ and $L_B=C_B'(0)$. Instead of localizing the projection, [the comparison uses the free matrix](../KSRefinement/PenalizedGap.lean)
+$$
+ A_B=H_B+w L_B^*L_B .
+$$
+The penalty has finite range. Suppose the flat bounds on $H_I$ and $R_I$ are $U$ and $C$ in both row and column norms. Positivity of the unconstrained Gaussian gives $\langle K_Iv,H_I K_Iv\rangle\le 2\langle v,H_Iv\rangle+2U\|P_Iv\|_2^2$. Since $\|P_Iv\|_2\le C\|L_Iv\|_2$, the choice $w=(U+1/2)C^2$ transfers a projected gap $b$ to a gap $b/2$ for $A_I$. Conversely, a gap $e$ for $A_B$ gives a gap $\min(e,1)$ for $H_{\rm ref}(B)$ by restriction to the kernel and the unit normal term. [The penalty and the forward row bounds](../KSRefinement/PenaltyControl.lean) are uniform in both periods and the incoming ratio.
+
+[The finite frame rotations](../KSRefinement/FrameRotation.lean) preserve squared mass. [The linearized constraint](../KSRefinement/SpinVariation.lean) intertwines the two rotations. For [the energy Hessian](../KSRefinement/RotatedTrial.lean), only the quadratic density must be gauge invariant. The higher terms have a cubic error at a pure gauge. [`Flat.pure_reference`](../KSRefinement/PureGaugeGap.lean) proves a uniform projected gap for every periodic gauge transform of the identity. A flat field with nontrivial holonomy may require a nonperiodic frame on the cover.
+
 ### Minimization on the Gaussian chart
 
 [`Flat.uniform_minimum`](../KSRefinement/UniformMinimum.lean) assumes $H_{\rm ref}(B)\ge bI$ for $b>0$. It chooses the radii, costs and decay rate before the periods, the field, the incoming ratio and $|t|\le1$. [The radius selection](../KSRefinement/MinimumScale.lean) ensures that $V a<b/4$ and $D_0\delta\le b/4$. Thus the gap is at least $b/2$ on the ball of radius $a$ and $b/4$ on the doubled ball. [The choice of exponential rate](../KSRefinement/EnergySpectrum.lean) uses the growth bound for the fine coordinates, with the same rate on every torus.
@@ -355,4 +365,4 @@ $$
 
 ## Relation to the main theorem
 
-The constraint Gram matrix and orthogonal splitting are controlled at small curvature. The disintegration of the regular trial integrals is proved. Positivity of the reference Hessian away from identity, the propagation of the weighted derivative estimates through the nonlinear changes of variables and the transformation of the residual mass to the estimated shell integral remain open. The minimum on the full Gaussian chart and the Morse energy identity now use only the reference gap in addition to interaction regularity and the small-curvature box. The determinant and the transformed measure require further arguments. The [status guide](Status.md) separates this problem from the finite-lattice construction and the estimates already available for the averaged tent constraint.
+The constraint Gram matrix and orthogonal splitting are controlled at small curvature. The disintegration of the regular trial integrals is proved. Positivity of the reference Hessian outside the periodic orbit of the identity, the propagation of the weighted derivative estimates through the nonlinear changes of variables and the transformation of the residual mass to the estimated shell integral remain open. The minimum on the full Gaussian chart and the Morse energy identity now use only the reference gap in addition to interaction regularity and the small-curvature box. The determinant and the transformed measure require further arguments. The [status guide](Status.md) separates this problem from the finite-lattice construction and the estimates already available for the averaged tent constraint.

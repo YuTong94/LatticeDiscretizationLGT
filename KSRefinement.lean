@@ -227,6 +227,7 @@ import KSRefinement.Flow
 import KSRefinement.FlowGauge
 import KSRefinement.FlowTransfer
 import KSRefinement.FormPolarization
+import KSRefinement.FrameRotation
 import KSRefinement.FrameVariation
 import KSRefinement.FreeCoordinates
 import KSRefinement.FreeGradient
@@ -385,6 +386,8 @@ import KSRefinement.Parseval
 import KSRefinement.PartitionFloor
 import KSRefinement.Parts
 import KSRefinement.PatchCoordinates
+import KSRefinement.PenalizedGap
+import KSRefinement.PenaltyControl
 import KSRefinement.PeriodicAssignment
 import KSRefinement.PeriodicCover
 import KSRefinement.PeriodicDomain
@@ -413,6 +416,7 @@ import KSRefinement.ProjectedMass
 import KSRefinement.Projection
 import KSRefinement.PulledRows
 import KSRefinement.PureExpansion
+import KSRefinement.PureGaugeGap
 import KSRefinement.QuadraticCoercivity
 import KSRefinement.QuaternionChart
 import KSRefinement.QuaternionJet
@@ -472,6 +476,7 @@ import KSRefinement.RootTaylor
 import KSRefinement.RootTransition
 import KSRefinement.RootVariation
 import KSRefinement.RootedJets
+import KSRefinement.RotatedTrial
 import KSRefinement.RoundedResponse
 import KSRefinement.RowControl
 import KSRefinement.RowVelocity
@@ -562,6 +567,7 @@ import KSRefinement.SpatialWeights
 import KSRefinement.Spectral
 import KSRefinement.SpectralExistence
 import KSRefinement.SpectralSum
+import KSRefinement.SpinVariation
 import KSRefinement.Stability
 import KSRefinement.StepCost
 import KSRefinement.StepIntegral

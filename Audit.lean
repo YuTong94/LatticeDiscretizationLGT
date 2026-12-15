@@ -886,6 +886,24 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Flat.uniform_minimum
 #check KS.Flat.identity_minimum
 #print axioms KS.Flat.identity_minimum
+#check KS.Decay.penalized_gap
+#print axioms KS.Decay.penalized_gap
+#check KS.Decay.projected_gap
+#print axioms KS.Decay.projected_gap
+#check KS.Flat.penalty_rows
+#print axioms KS.Flat.penalty_rows
+#check KS.Flat.penalty_gap
+#print axioms KS.Flat.penalty_gap
+#check KS.Cube.transport_square
+#print axioms KS.Cube.transport_square
+#check KS.Flat.base_spin
+#print axioms KS.Flat.base_spin
+#check KS.Flat.rotated_hessian
+#print axioms KS.Flat.rotated_hessian
+#check KS.Flat.pure_penalty
+#print axioms KS.Flat.pure_penalty
+#check KS.Flat.pure_reference
+#print axioms KS.Flat.pure_reference
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1429,6 +1447,15 @@ run_cmd do
       `KS.Flat.EnergyWell.morse,
       `KS.Flat.uniform_minimum,
       `KS.Flat.identity_minimum,
+      `KS.Decay.penalized_gap,
+      `KS.Decay.projected_gap,
+      `KS.Flat.penalty_rows,
+      `KS.Flat.penalty_gap,
+      `KS.Cube.transport_square,
+      `KS.Flat.base_spin,
+      `KS.Flat.rotated_hessian,
+      `KS.Flat.pure_penalty,
+      `KS.Flat.pure_reference,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
