@@ -2602,6 +2602,18 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.PhysicalParameters.Trajectory.normals_of_fields
 #check KS.PhysicalParameters.Trajectory.refinement_of_fields
 #print axioms KS.PhysicalParameters.Trajectory.refinement_of_fields
+#check KS.Tile.Route.flatten_preserves
+#print axioms KS.Tile.Route.flatten_preserves
+#check KS.Tile.Route.gaussian_rotate
+#print axioms KS.Tile.Route.gaussian_rotate
+#check KS.Tile.Route.source_centered
+#print axioms KS.Tile.Route.source_centered
+#check KS.Tile.Route.quadratic_centered
+#print axioms KS.Tile.Route.quadratic_centered
+#check KS.Tile.Route.ColorForm.same_color
+#print axioms KS.Tile.Route.ColorForm.same_color
+#check KS.Tile.Route.coeff_sum
+#print axioms KS.Tile.Route.coeff_sum
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -4003,6 +4015,12 @@ run_cmd do
       `KS.Tile.Route.RepresentsSegment.discrepancy,
       `KS.PhysicalParameters.Trajectory.normals_of_fields,
       `KS.PhysicalParameters.Trajectory.refinement_of_fields,
+      `KS.Tile.Route.flatten_preserves,
+      `KS.Tile.Route.gaussian_rotate,
+      `KS.Tile.Route.source_centered,
+      `KS.Tile.Route.quadratic_centered,
+      `KS.Tile.Route.ColorForm.same_color,
+      `KS.Tile.Route.coeff_sum,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
