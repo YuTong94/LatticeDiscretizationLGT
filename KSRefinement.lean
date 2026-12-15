@@ -123,7 +123,11 @@ import KSRefinement.ClassicalRay
 import KSRefinement.ClassicalSlope
 import KSRefinement.ClassicalTransfer
 import KSRefinement.ClassicalTrial
+import KSRefinement.ClippedDraw
 import KSRefinement.ClippedLinks
+import KSRefinement.ClippedOverlap
+import KSRefinement.ClippedPolynomial
+import KSRefinement.ClippedQuantile
 import KSRefinement.ClosedFamily
 import KSRefinement.ClusterBox
 import KSRefinement.ClusterComplete

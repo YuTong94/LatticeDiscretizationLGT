@@ -2352,6 +2352,22 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.PhysicalParameters.Trajectory.replay_support
 #check KS.PhysicalParameters.Trajectory.replay_initial
 #print axioms KS.PhysicalParameters.Trajectory.replay_initial
+#check KS.Shell.common_tv
+#print axioms KS.Shell.common_tv
+#check KS.Shell.Overlap.clip_tv
+#print axioms KS.Shell.Overlap.clip_tv
+#check KS.Shell.LocalSlope.bound
+#print axioms KS.Shell.LocalSlope.bound
+#check KS.Shell.clipped_coupling
+#print axioms KS.Shell.clipped_coupling
+#check KS.Shell.Overlap.clipped_draw
+#print axioms KS.Shell.Overlap.clipped_draw
+#check KS.Shell.Overlap.shrinking_draw
+#print axioms KS.Shell.Overlap.shrinking_draw
+#check KS.Shell.Perturbation.slope_change
+#print axioms KS.Shell.Perturbation.slope_change
+#check KS.Shell.uniform_draw
+#print axioms KS.Shell.uniform_draw
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3628,6 +3644,14 @@ run_cmd do
       `KS.Model.replay_kept,
       `KS.PhysicalParameters.Trajectory.replay_support,
       `KS.PhysicalParameters.Trajectory.replay_initial,
+      `KS.Shell.common_tv,
+      `KS.Shell.Overlap.clip_tv,
+      `KS.Shell.LocalSlope.bound,
+      `KS.Shell.clipped_coupling,
+      `KS.Shell.Overlap.clipped_draw,
+      `KS.Shell.Overlap.shrinking_draw,
+      `KS.Shell.Perturbation.slope_change,
+      `KS.Shell.uniform_draw,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

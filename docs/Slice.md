@@ -31,3 +31,18 @@ For $S=1/(N2^i)$, the terminal cutoff in Wilson cost is $cS^{49/50}$. Passing fr
 [Trajectory.replay_initial](../KSRefinement/ReplayInitial.lean) proves this initial-field hypothesis of §8 for the constructed trajectory. The reverse direction of the likelihood comparison implies absolute continuity with respect to the conditioned physical law, so the entire retained history holds almost surely. The terminal frame is chosen once for all finer cutoffs. No additional exceptional probability is charged for selecting it.
 
 The distribution of the fine fluctuations, their products after spatial evolution and the nonlinear flow comparison still have to be controlled.
+
+## Quantile coupling on a shrinking box
+
+[Shell.uniform_draw](../KSRefinement/ClippedPolynomial.lean) is a one-step statement with a variance threshold independent of the coordinate counts. It applies to the five-term shell perturbation with row bound $D$, an overlap identity and the regular-box inclusions. Suppose the absolute coordinate derivatives of the full potential at zero fluctuation are at most $Hd$. For variance $t$, it supplies a measurable map $F$ of a vector of independent standard normals, with
+$$
+ \|F(z)-\sqrt{t}\,z\|_\infty
+ \le (H+5D)(d+c t^{49/100})t.
+$$
+The decoded law differs from the normalized original measure in total variation by at most $4|J|\exp(-(c^2/8)t^{-1/50})$, where $|J|$ is the dimension of the tilted Gaussian. The quantile map sends the smaller input box into the actual overlap.
+
+* [ClippedQuantile](../KSRefinement/ClippedQuantile.lean) projects the argument of the potential onto the closed box by clipping individual coordinates. The projection is nonexpansive in the sum of coordinate distances. The local slope therefore suffices for the global weight-ratio inequality used in the conditional quantile construction.
+* [ClippedOverlap](../KSRefinement/ClippedOverlap.lean) uses equality of the weights on the interior. Of the two normalized tilted measures, the one with the larger partition function has smaller density there. Its restriction to the box, after decoding, is dominated by both probability laws.
+* [ClippedDraw](../KSRefinement/ClippedDraw.lean) charges the lost Gaussian mass. The absolute derivative rows then control the change of the slope with the fluctuation coordinate without a factor of the dimension.
+
+Application to the physical replay still requires the small-background estimate for the initial slope and the transfer through the conditional kernels.
