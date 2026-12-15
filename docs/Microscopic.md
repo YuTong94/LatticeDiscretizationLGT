@@ -191,3 +191,11 @@ For each of $p,w_0,\ldots,w_4$ considered as a function of both endpoints and du
 [TrackOscillation](../KSRefinement/TrackOscillation.lean) varies a single terminal link along an ambient straight segment. The whole segment stays in this domain. The mean value inequality gives the required oscillation, including when the two physical endpoints differ by a large fraction of the chart width. The first variation of the same column controls the iterated left derivative, including the variation of the left generator.
 
 [Estimates.test](../KSRefinement/TrackBounds.lean) proves the complete test for the explicit fields with constant $8C$ from column bounds with $C\ge 1$. The theorem `AllPeriods.start` reduces the microscopic comparison, for sufficiently short aspect, to the period-independent column bounds and identification of the six rooted arrays. No unspecified family of transport solutions remains in that statement.
+
+## Locality of the characteristic
+
+[TrackPlane](../KSRefinement/TrackPlane.lean) compares spatial neighborhoods by lifting integer offsets from a marked vertex in each period. Suppose the initial and terminal quaternion data match at all offsets of maximum norm at most $R$, and durations coincide. [TrackNeighborhood](../KSRefinement/TrackNeighborhood.lean) proves equality of the velocity approximations after $n$ iterations on the smaller neighborhood of radius $R-2n$. This part permits arbitrary positive periods, including wraparound.
+
+[TrackPropagation](../KSRefinement/TrackPropagation.lean) takes $n=\lfloor R/4\rfloor$. By the contraction estimate the exact velocities differ by at most $\exp(-(\log 2)R/4)$ on the neighborhood of radius $R/2$. The same bound holds for positions, shortened data and the directions used in the transport integrals.
+
+[TrackZone](../KSRefinement/TrackZone.lean) defines nested regions by a bound on velocity. They are preserved by restriction. Between two strictly nested regions there is a positive radius for ambient variations independent of the period. This gives room for subsequent derivative estimates.

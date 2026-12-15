@@ -2182,6 +2182,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Microscopic.Path.AllPeriods.uniform
 #check KS.Microscopic.Path.AllPeriods.start
 #print axioms KS.Microscopic.Path.AllPeriods.start
+#check KS.Microscopic.Path.Fits.equal
+#print axioms KS.Microscopic.Path.Fits.equal
+#check KS.Microscopic.Path.Match.iterates
+#print axioms KS.Microscopic.Path.Match.iterates
+#check KS.Microscopic.Path.Match.velocity
+#print axioms KS.Microscopic.Path.Match.velocity
+#check KS.Microscopic.Path.Match.location
+#print axioms KS.Microscopic.Path.Match.location
+#check KS.Microscopic.Path.Match.pull_near
+#print axioms KS.Microscopic.Path.Match.pull_near
+#check KS.Microscopic.Path.Zone.shorter
+#print axioms KS.Microscopic.Path.Zone.shorter
+#check KS.Microscopic.Path.margin
+#print axioms KS.Microscopic.Path.margin
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3373,6 +3387,13 @@ run_cmd do
       `KS.Microscopic.Path.Estimates.test,
       `KS.Microscopic.Path.AllPeriods.uniform,
       `KS.Microscopic.Path.AllPeriods.start,
+      `KS.Microscopic.Path.Fits.equal,
+      `KS.Microscopic.Path.Match.iterates,
+      `KS.Microscopic.Path.Match.velocity,
+      `KS.Microscopic.Path.Match.location,
+      `KS.Microscopic.Path.Match.pull_near,
+      `KS.Microscopic.Path.Zone.shorter,
+      `KS.Microscopic.Path.margin,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
