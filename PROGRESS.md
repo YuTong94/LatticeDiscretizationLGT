@@ -1,5 +1,9 @@
 # Lean formalization progress
 
+## Active revision
+
+The latest complete verification is recorded in [Verification.md](docs/Verification.md). The new [reflection theorem](KSRefinement/HalfSpaceObservable.lean) and [rectangular chessboard inequality](KSRefinement/RectangularBoard.lean) have passed the Lean 4.19.0 build, axiom audit and kernel replay. The axiom audit found 26 selected proofs independent of Section 11. The external checks below apply to an earlier snapshot.
+
 ## Result on 15 December 2026
 
 **The dyadic spatial refinement estimate (P) is proved from the physical data.** [`KS.PhysicalParameters.theorem_P`](KSRefinement/PhysicalTraceBounds.lean) states the two inequalities of §1.3 in complex norm with exponent $10^{-11}$. Its constants precede the two cutoff levels and the two basis choices. [`correlation_refinement`](KSRefinement/PhysicalCorrelations.lean) gives the Cauchy property, both bounds and absolute summability without a basis argument.
@@ -17,6 +21,8 @@ The publication revision is in progress. It retains the archived manuscript, the
 [The paper statement](KSRefinement/PaperStatement.lean) now quantifies directly over the physical inputs and arbitrary numerator and denominator bases. [The model audit](docs/ModelAudit.md) and [mathematical change log](docs/MathematicalChanges.md) record the Pauli, trace, Hamiltonian and Wilson flow calculations and the distinction between machine checks and interpretation.
 
 The [separate typeset revision](paper/KS_spatial_refinement.pdf) includes the fixed-lattice proof, short-slab expansion, Gaussian comparison, conditional integration, reconstruction and coercivity, closing comparison and discussion. The [interim correspondence](docs/Correspondence.md) checks 139 labels against 444 distinct compiled declarations. Sections 6–9 still need detailed review. The [build instructions](paper/README.md) distinguish the two manuscripts.
+
+[The reflection argument](docs/Comparison.md#reflection-with-bounded-functions) now covers bounded complex observables and finite families of labels on rectangular boards with three arbitrary even tile counts.
 
 [The physical first-failure estimate (R4)](docs/Comparison.md#uniform-first-failure-through-every-tested-level) retains the power $1/50$ in the exponential, uniformly in all microscopic levels down to the terminal mesh. It tests the actual raw plaquettes and includes the zero-step case.
 

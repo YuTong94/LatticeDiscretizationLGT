@@ -89,6 +89,10 @@ The proof tracks the factor in front of the fine curl sum from the tent weights 
 
 [The full bound (R4)](Comparison.md#uniform-first-failure-through-every-tested-level) keeps the power $1/50$ from the chessboard recursion. The new statement identifies the exceptional event by a plaquette inequality on the raw iterates and quantifies the constants before either of the two cutoff levels. It also covers a microscopic level that already equals the terminal one. The paper's prefactor of the cube of the side is absorbed by reducing the positive exponential constant. The exponent and the observable in (P) stay unchanged.
 
+### 19. Bounded labels on the periodic board, §6
+
+The [operator inequality](Comparison.md#reflection-with-bounded-functions) now includes complex half-space observables. The proof of the chessboard inequality permits an arbitrary finite label set and three independent even tile counts. It regularizes the positive weights in the maximization, leaving the tests and measure unchanged. This also proves the inequality when some constant assignments have zero probability. Reflection positivity is invoked only for the unrestricted exact measure.
+
 ## Scope of the machine checks
 
 The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. Section 11 remains an optional alternative. No statement from that approach is used to establish (P).

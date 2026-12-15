@@ -1731,6 +1731,17 @@ example {N : ℕ} [NeZero N] (p : KS.PhysicalParameters N) (γ : List KS.Wilson.
 #check KS.Paper.historyFailure_eq
 #check KS.Paper.R4
 #print axioms KS.Paper.R4
+#check KS.Plane.Gram.quadratic
+#check KS.Plane.Positive.observable
+#check KS.Model.reflection_observable
+#print axioms KS.Model.reflection_observable
+#check KS.Plane.Positive.schwarz
+#check KS.Reflection.Faces.label_step
+#check KS.Reflection.chessboard_of_cuts
+#check KS.Reflection.even_chessboard
+#check KS.Reflection.Shape.chessboard
+#check KS.Reflection.Shape.physical
+#print axioms KS.Reflection.Shape.physical
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3481,6 +3492,15 @@ run_cmd do
       `KS.Paper.historyCut_eq,
       `KS.Paper.historyFailure_eq,
       `KS.Paper.R4,
+      `KS.Plane.Gram.quadratic,
+      `KS.Plane.Positive.observable,
+      `KS.Model.reflection_observable,
+      `KS.Plane.Positive.schwarz,
+      `KS.Reflection.Faces.label_step,
+      `KS.Reflection.chessboard_of_cuts,
+      `KS.Reflection.even_chessboard,
+      `KS.Reflection.Shape.chessboard,
+      `KS.Reflection.Shape.physical,
       `KS.Model.trace_refinement,
       `KS.Model.response_trace_refinement,
       `KS.Model.trace_ratio,
@@ -3572,6 +3592,8 @@ run_cmd do
     `KS.Block.G3_cell,
     `KS.Block.G4_field,
     `KS.Paper.R4,
+    `KS.Model.reflection_observable,
+    `KS.Reflection.Shape.physical,
     `KS.Model.physical_trace_refinement]
   let mainCheck : CollectAxioms.M Unit := mainProofs.forM CollectAxioms.collect
   let (_, mainState) := (mainCheck.run env).run {}

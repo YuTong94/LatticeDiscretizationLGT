@@ -22,3 +22,5 @@ KS.Slab.G3_cell
 KS.Block.G3_cell
 KS.Block.G4_field
 KS.Paper.R4
+KS.Model.reflection_observable
+KS.Reflection.Shape.physical

@@ -95,6 +95,7 @@ import KSRefinement.BlockReflection
 import KSRefinement.BlockSampling
 import KSRefinement.BlockSupport
 import KSRefinement.BlockSymbol
+import KSRefinement.BoardLabels
 import KSRefinement.BondCost
 import KSRefinement.BondExchange
 import KSRefinement.BondTransfer
@@ -496,6 +497,10 @@ import KSRefinement.HaarSensitivity
 import KSRefinement.HaarSplit
 import KSRefinement.HalfInverse
 import KSRefinement.HalfLaw
+import KSRefinement.HalfSpaceBoard
+import KSRefinement.HalfSpaceGram
+import KSRefinement.HalfSpaceObservable
+import KSRefinement.HalfSpaceSchwarz
 import KSRefinement.Hamiltonian
 import KSRefinement.HardChart
 import KSRefinement.HardCoarea
@@ -952,7 +957,9 @@ import KSRefinement.ReconstructionTaylor
 import KSRefinement.RecoveryBounds
 import KSRefinement.RecoveryRoute
 import KSRefinement.RecoveryStep
+import KSRefinement.RectangularBoard
 import KSRefinement.RectangularDecay
+import KSRefinement.RectangularFaces
 import KSRefinement.RectifiedIntegral
 import KSRefinement.RectifiedRows
 import KSRefinement.ReferenceBlock
