@@ -1740,6 +1740,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Block.AxialOrbit.change
 #check KS.Block.Interaction.change_density
 #print axioms KS.Block.Interaction.change_density
+#check KS.Block.Schedule.make_room
+#print axioms KS.Block.Schedule.make_room
+#check KS.Block.Schedule.Allows.quadratic_rate
+#print axioms KS.Block.Schedule.Allows.quadratic_rate
+#check KS.Block.Schedule.Allows.diagonal_rate
+#print axioms KS.Block.Schedule.Allows.diagonal_rate
+#check KS.Block.MeshRate.solution
+#print axioms KS.Block.MeshRate.solution
+#check KS.Block.Schedule.solve_unique
+#print axioms KS.Block.Schedule.solve_unique
+#check KS.Block.Schedule.solve_canonical
+#print axioms KS.Block.Schedule.solve_canonical
+#check KS.Block.Schedule.solve_change
+#print axioms KS.Block.Schedule.solve_change
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2710,6 +2724,13 @@ run_cmd do
       `KS.Block.Schedule.axial_gaussian,
       `KS.Block.AxialOrbit.change,
       `KS.Block.Interaction.change_density,
+      `KS.Block.Schedule.make_room,
+      `KS.Block.Schedule.Allows.quadratic_rate,
+      `KS.Block.Schedule.Allows.diagonal_rate,
+      `KS.Block.MeshRate.solution,
+      `KS.Block.Schedule.solve_unique,
+      `KS.Block.Schedule.solve_canonical,
+      `KS.Block.Schedule.solve_change,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

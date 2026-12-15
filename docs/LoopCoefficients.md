@@ -243,6 +243,12 @@ For the reverse implication, take the first $k$ arrays as seed values. At each o
 
 [AxialOrbit.change](../KSRefinement/WeightOrbit.lean) applies the construction after decreasing the weight of the entire family. It retains color invariance and canonical arrays. The same file supplies the Gaussian starting orbit with these properties.
 
+### A margin in the comparison exponent
+
+[RatioReserve](../KSRefinement/RatioReserve.lean) proves comparison at any exponent $0<p<1/4$ for the Gaussian coefficient and the one-step Gaussian lift, provided $\mu<\mathrm{exponent}(c)(1-4p)$. Reducing the spatial weight can always achieve this. [RatioTransport](../KSRefinement/RatioTransport.lean) passes the estimate to the diagonal operators on each tensor order.
+
+For a non-Gaussian degree, [Schedule.solve](../KSRefinement/RatioSolution.lean) constructs the unique solution of $x_{r+k}=D_r x_r+F_r$ with any prescribed values at $0\le r<k$. If the source has comparison exponent $p$ then **MeshRate.solution** proves the same exponent for the solution. Uniform boundedness follows first from the product estimate. The difference equation then has two forcing terms, the source difference and the diagonal difference applied to a bounded trajectory. The solution respects canonical normalization and commutes with lowering the spatial weight. Thus the linear recurrence costs no comparison exponent, regardless of depth. Estimating the nonlinear source is still required.
+
 ## Open work
 
 Construct the regular physical interaction and prove the normalized tensor identities. In particular, deriving the triangular recurrence in (15) still requires controlling how the stationary points vary with the lower entries and the background. Equality of the total energies before Taylor truncation does not give equality of individual rooted derivatives for different assignments.
