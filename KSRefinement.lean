@@ -12,6 +12,7 @@ import KSRefinement.AnalyticHeat
 import KSRefinement.AnchorBlock
 import KSRefinement.AnchoredDerivative
 import KSRefinement.AnchoredSum
+import KSRefinement.AngleFace
 import KSRefinement.AngularConstraint
 import KSRefinement.AngularGrid
 import KSRefinement.AngularLift
@@ -738,6 +739,9 @@ import KSRefinement.SylvesterJet
 import KSRefinement.SymmetricArray
 import KSRefinement.SystemAnalytic
 import KSRefinement.SystemSymmetry
+import KSRefinement.TaperCurl
+import KSRefinement.TaperField
+import KSRefinement.TaperPatch
 import KSRefinement.TaylorDiagonal
 import KSRefinement.TaylorForm
 import KSRefinement.TemperedInput

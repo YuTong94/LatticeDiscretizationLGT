@@ -226,6 +226,14 @@ $$
 $$
 when the backgrounds agree to distance $9+3R$ at $i$. Crucially, $C,\eta$ and the nine-cell offset precede $\varepsilon$. The only smallness threshold depending on $\varepsilon$ is the upper bound on $d$.
 
+### Cutoff for the Gaussian input
+
+[In the periodic tree frame](../KSRefinement/TaperPatch.lean) with periods larger than $2(4K+1)$, links within distance $4K$ have chord at most $8K\delta$. [Multiply their angles](../KSRefinement/TaperField.lean) by $\min(1,\max(0,2-r/K))$ at distance $r$ from the chosen cell and exponentiate to obtain $V$. A step changes this factor by at most $1/K$. For $K\ge1$ and $\delta$ sufficiently small at that radius, [the input curl estimate](../KSRefinement/TaperCurl.lean) is
+$$
+ \|\mathrm{curl}(\log V)\|_\infty \le (1+17\,\mathrm{coordCost})\delta .
+$$
+This constant is independent of $K$ and the grouping depth. The estimate includes plaquettes that meet the taper. [The four-link remainder](../KSRefinement/AngleFace.lean) controls both the logarithm of a product and the conversion back to chord distance.
+
 ### The small gradient
 
 [The root bound](../KSRefinement/RootCurvature.lean) is quadratic in the plaquette bound $\delta$ because each monomial has at least two loop factors. [Changing one coordinate](../KSRefinement/CoordinateCost.lean) affects a root at distance $R$ only through the long-loop array. Combining the two estimates and summing over the roots gives an energy change at most $C\delta^2$ for a displacement $\delta e_i$ from the reference field.
