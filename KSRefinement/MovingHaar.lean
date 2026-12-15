@@ -12,7 +12,8 @@ namespace KS.Cube
 open Wilson MeasureTheory Set Metric Decay
 open scoped ENNReal NNReal Matrix Classical
 
-variable {I J Z : Type} [Fintype I] [Fintype J] [PseudoMetricSpace Z]
+variable {I J Z : Type} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J]
+  [PseudoMetricSpace Z]
   {p : I × Fin 3 → Z}
   {Q : (I → SU2) → J → SU2} {A : I → SU2} {B : J → SU2}
   {H : Set (I → SU2)} {O E : Set (J → SU2)} {V : (I → SU2) → ℝ}

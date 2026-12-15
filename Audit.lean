@@ -752,6 +752,22 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Cube.RegularPatch.density
 #check KS.Cube.moving_density
 #print axioms KS.Cube.moving_density
+#check KS.Flat.planted_field
+#print axioms KS.Flat.planted_field
+#check KS.Flat.free_deviation
+#print axioms KS.Flat.free_deviation
+#check KS.Flat.PatchSize.reach_inner
+#print axioms KS.Flat.PatchSize.reach_inner
+#check KS.Flat.block_radius
+#print axioms KS.Flat.block_radius
+#check KS.Cube.fiber_center
+#print axioms KS.Cube.fiber_center
+#check KS.Cube.fiberContent_limit
+#print axioms KS.Cube.fiberContent_limit
+#check KS.Flat.BlockRadius.density
+#print axioms KS.Flat.BlockRadius.density
+#check KS.Flat.BlockRadius.sharp
+#print axioms KS.Flat.BlockRadius.sharp
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1228,6 +1244,14 @@ run_cmd do
       `KS.Cube.LinkBox.transfer,
       `KS.Cube.RegularPatch.density,
       `KS.Cube.moving_density,
+      `KS.Flat.planted_field,
+      `KS.Flat.free_deviation,
+      `KS.Flat.PatchSize.reach_inner,
+      `KS.Flat.block_radius,
+      `KS.Cube.fiber_center,
+      `KS.Cube.fiberContent_limit,
+      `KS.Flat.BlockRadius.density,
+      `KS.Flat.BlockRadius.sharp,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

@@ -37,8 +37,10 @@ import KSRefinement.BinaryVariation
 import KSRefinement.Block
 import KSRefinement.BlockComparison
 import KSRefinement.BlockConstraint
+import KSRefinement.BlockCoordinates
 import KSRefinement.BlockCurvature
 import KSRefinement.BlockCutoffs
+import KSRefinement.BlockDensity
 import KSRefinement.BlockDerivative
 import KSRefinement.BlockGauge
 import KSRefinement.BlockLocalization
@@ -183,8 +185,10 @@ import KSRefinement.ExceptionalCell
 import KSRefinement.ExponentialLinks
 import KSRefinement.FiberBounds
 import KSRefinement.FiberCoercivity
+import KSRefinement.FiberContent
 import KSRefinement.FiberIdentities
 import KSRefinement.FiberLift
+import KSRefinement.FiberLimit
 import KSRefinement.FiberMaps
 import KSRefinement.FiberMinimum
 import KSRefinement.FiberProjection
@@ -339,6 +343,7 @@ import KSRefinement.NormalSection
 import KSRefinement.NormalWindow
 import KSRefinement.Observe
 import KSRefinement.OmittedPower
+import KSRefinement.OpenApproximation
 import KSRefinement.OrthogonalBounds
 import KSRefinement.OscillatorForm
 import KSRefinement.OscillatorSeries
@@ -441,6 +446,7 @@ import KSRefinement.SectorMoment
 import KSRefinement.SeedComparison
 import KSRefinement.SeriesLimit
 import KSRefinement.SeriesPower
+import KSRefinement.SharpBlock
 import KSRefinement.ShellBoxes
 import KSRefinement.ShellCoefficients
 import KSRefinement.ShellCoupling
@@ -603,6 +609,7 @@ import KSRefinement.TwistedSection
 import KSRefinement.UniformChart
 import KSRefinement.UniformEvaluation
 import KSRefinement.UniformHistory
+import KSRefinement.UniformPatch
 import KSRefinement.UniformSpan
 import KSRefinement.UniformVariation
 import KSRefinement.VertexPlane

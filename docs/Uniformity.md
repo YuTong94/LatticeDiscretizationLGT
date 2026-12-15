@@ -201,6 +201,12 @@ An identity integrated over $a$ determines a density only almost everywhere. To 
 
 [The moving-center formula](../KSRefinement/MovingHaar.lean) takes a [geometric patch](../KSRefinement/RegularPatch.lean) at every output, including the condition that all retained preimages of nearby outputs lie in the inner input box. It gives the density for a continuous nonnegative weight vanishing off the retained domain. At the center it divides the slice value at zero by $j(0)$ to the number of coarse bonds. The proof uses no background derivative.
 
+### The regular plaquette cutoffs
+
+[The exact free-link map](../KSRefinement/BlockCoordinates.lean) sends the links left after tree fixing to the actual raw grouped output. [The patch estimates](../KSRefinement/UniformPatch.lean) give radii before both periods. Given a center of small plaquette curvature, every retained input mapping sufficiently close to that center has norm at most one quarter of the input chart radius in the fixed reference coordinates. The proof uses the chord estimate relative to the actual output and then compares the two references. The cutoff introduced to extend the inverse is therefore exactly one on those inputs.
+
+[The continuous case](../KSRefinement/BlockDensity.lean) and [monotone approximation inside the open event](../KSRefinement/OpenApproximation.lean) give [the sharp-cutoff theorem](../KSRefinement/SharpBlock.lean). It states equality of the restricted pushforward and a measure with a measurable [zero-slice density](../KSRefinement/FiberContent.lean) for every nonnegative continuous free-link weight restricted to the fine plaquette event. Both fine and coarse Wilson-cost cutoffs must be small enough for the fixed grouping. The auxiliary variance is arbitrary and positive.
+
 ## How the proof avoids circularity
 
 **The flat gap comes from a reconstruction identity.** In [`FlatGap.lean`](../KSRefinement/FlatGap.lean), $L$ is the linearized constraint and $C$ is curl. A right inverse of $L$ gives the orthogonal splitting. The identity $FC+JL=I$ gives $v=FCv$ on $\ker L$. Summing the row and column bounds on $F$ gives $\lVert v\rVert_2^2\le AB\lVert Cv\rVert_2^2$. The auxiliary Gaussian has gap one in the complementary directions. The constructor `FlatGeometry.ofPaths` accepts weighted path fillings and support counts.
