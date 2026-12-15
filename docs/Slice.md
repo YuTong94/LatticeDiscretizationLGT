@@ -162,3 +162,14 @@ $$
  F L_i(v,0)=B+\nabla g(v).
 $$
 [AngularPrimitive](../KSRefinement/AngularPrimitive.lean) constructs $g$ directly from the difference between the straight and raw blocking rules and the final tree paths. Its rows are [finite stencils on $B$](../KSRefinement/AngularPotential.lean) repeated over cells. [AngularMove](../KSRefinement/AngularMove.lean) proves periodicity, including across the seam of the physical torus. Under the convention $U_{xy}\mapsto h_x U_{xy}h_y^{-1}$ the derivative of $h=\exp g$ contributes $-\nabla g$.
+
+## Physical interpolation through arbitrary depths
+
+[PhysicalProlongation](../KSRefinement/PhysicalProlongation.lean) defines $P_{M,s}=s\,\mathrm{angular}(M,s,c)$ in physical units. For positive ratios and every periodic input [ProlongationLaw](../KSRefinement/ProlongationLaw.lean) proves
+$$
+ P_{M,1}=I,\qquad P_{M,s}P_{Ms,r}=P_{M,sr},\qquad P_{M,s}v=v
+ \ \text{for directionwise constant }v .
+$$
+The composition proof uses the exact intermediate projection identity for the slab, and constant reproduction uses the harmonic mode. [ProlongationRows](../KSRefinement/ProlongationRows.lean) bounds the exponentially weighted absolute sums of the periodic rows of $P_{M,s}$ and of $s$ times its forward differences. The bound depends only on $c$ and the chosen rate below the slab decay rate. In particular it is independent of both ratios. Distances use the coarse parent of the output tail. [WeightedStencil](../KSRefinement/WeightedStencil.lean) obtains absolute sums by testing the signed weights directly on the torus.
+
+[PrimitiveGrowth](../KSRefinement/PrimitiveGrowth.lean) transfers the estimate to the finite stencil for $g$. [LinearGaugeBounds](../KSRefinement/LinearGaugeBounds.lean) proves both a maximum-norm estimate and an exponential absolute row bound for $g$ with constants allowed to depend on the grouping length $k$. This dependence is for the one-step gauge correction only. These are linear estimates. The expansion of the exponentiated gauge and control over the complete coupled history require additional arguments.

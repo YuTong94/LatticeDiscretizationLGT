@@ -542,6 +542,7 @@ import KSRefinement.LineGrowth
 import KSRefinement.LineTaylor
 import KSRefinement.LinearBlock
 import KSRefinement.LinearEquilibrium
+import KSRefinement.LinearGaugeBounds
 import KSRefinement.LinkArrayChart
 import KSRefinement.LinkCasimir
 import KSRefinement.LinkChart
@@ -709,6 +710,7 @@ import KSRefinement.Physical
 import KSRefinement.PhysicalDraws
 import KSRefinement.PhysicalExistence
 import KSRefinement.PhysicalGrid
+import KSRefinement.PhysicalProlongation
 import KSRefinement.PhysicalRay
 import KSRefinement.PhysicalReplay
 import KSRefinement.PhysicalSector
@@ -733,12 +735,15 @@ import KSRefinement.PositiveRoot
 import KSRefinement.PositiveWeight
 import KSRefinement.PreliminaryMargin
 import KSRefinement.PreliminaryRadius
+import KSRefinement.PrimitiveGrowth
 import KSRefinement.ProbeArray
 import KSRefinement.ProbeEvaluation
 import KSRefinement.ProductQuantile
 import KSRefinement.ProjectedMass
 import KSRefinement.Projection
 import KSRefinement.ProjectionSwap
+import KSRefinement.ProlongationLaw
+import KSRefinement.ProlongationRows
 import KSRefinement.PulledRows
 import KSRefinement.PureExpansion
 import KSRefinement.PureGaugeGap
@@ -1275,6 +1280,7 @@ import KSRefinement.VertexPlane
 import KSRefinement.VertexSide
 import KSRefinement.WeightDiagonal
 import KSRefinement.WeightOrbit
+import KSRefinement.WeightedStencil
 import KSRefinement.WeightedTensor
 import KSRefinement.WeightedTests
 import KSRefinement.WeightedTransport
