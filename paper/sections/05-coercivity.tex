@@ -1,0 +1,68 @@
+\section{Coercivity on the entire regular set}\label{coercivity-on-the-entire-regular-set}
+
+\textbf{The positive local assignment of the quadratic energy gives a lower bound for the nonlinear trial action.} Let \(W(U)=\sum_p q(U_p)\), now summed over spacetime. The following argument checks the bound also when the torus has nontrivial winding holonomy. All axial coordinates below use unwrapped distances on the periodic cover.
+
+\textbf{Use the order-zero, degree-two terms from Section~\ref{finite-taylor-expansions-for-conditional-spatial-comparison}.} In particular, let \(n\) be the overall refinement factor down to the microscopic mesh. For each output site \(y\), take all microscopic quadratic kinetic and magnetic energies assigned to the half-open cube of side \(n\) based at \(ny\), evaluated at the linear constrained minimizer, and multiply by \(n\). Write the result as \(\lVert H_y A\rVert^2\) on a linear coarse one-form \(A\). We require the following properties, which pertain only to the Gaussian calculation.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Each vector-valued map \(H_y\) is linear and color equivariant and annihilates gradients. These assertions include gradients of potentials of at most polynomial growth on the universal cover. They hold when the localized solution is extended by exponential rows, since a gradient costs zero energy and one can approximate polynomially growing gauge potentials by truncations.
+\item
+  There are positive semidefinite bilinear forms \(F_y\) in the axial coordinates, with uniformly bounded weighted coefficient sums at exponent \(\mu>0\), such that \(\lVert H_y A\rVert^2=F_y(\pi_y A,\pi_y A)\). Here \(\pi_y A\) denotes the \emph{linear} circulation along the coordinate-ordered tree loop based at \(y\) for each edge. Positivity holds for the exact assignment of the local positive energies described above.
+\end{enumerate}
+
+For an actual group field \(U\), let \(\chi_y\) denote the logarithms of those same tree loops, with an equivariant bounded cutoff away from identity. Write \(\delta=\sup_p d(U_p,I)\), assumed sufficiently small. We prove
+
+\[
+ W(U)\le C \sum_y F_y(\chi_y,\chi_y).
+\tag{D}\label{eq:D}
+\]
+
+\textbf{A local inequality extracts the coarse curl from the microscopic minimizer.} For a coarse plaquette \(P\) based at \(x\), the linearized constraint implies that \((dA)_P\) is the weighted average of the sums of fine circulations over its translated \(n\)-by-\(n\) squares. The longitudinal averaging along edges forms the square boundary, and the endpoint gradients cancel. The translation weights are the product of the three discrete tents \((n-\lvert j\rvert)_+/n^2\) by composition. Each microscopic circulation has coefficient at most \(1/n\), from the transverse direction, and the sum of coefficients is \(n^2\). Hence Cauchy--Schwarz gives a bound by \(n\) times the sum of squared microscopic circulations on a box of radius \(C n\). For a temporal circulation the endpoint difference squared is at most \(c\) times the integrated squared speed along that link in the quadratic slab. For a spatial circulation at the initial time, compare it with the circulation at any intermediate time by the triangle inequality on its four edges and the same speed estimate. Square and average over the slab. This bounds the sum of squared microscopic circulations by the corresponding kinetic and magnetic energies in a slightly enlarged box, retaining the factor \(n\). It follows that
+
+\[
+ \lVert(dA)_P\rVert^2\le C\sum_{y:\ d(x,y)\le C_*}
+          F_y(\pi_y A,\pi_y A),
+\tag{E}\label{eq:E}
+\]
+
+with fixed \(C_*\) independent of depth. This uses the Gaussian constrained minimizer for the chosen \(A\). Bounded nonperiodic input on the universal cover is permitted by localization.
+
+\textbf{The comparison of rooted gauges costs a quadratic local error.} Set \(A=\chi_x\) separately for each plaquette \(P\) in \eqref{eq:E}. Three of the four links at a unit plaquette based at the axial root belong to its tree. Therefore \(\lVert(d\chi_x)_P\rVert=d(U_P,I)\) for sufficiently small \(\delta\). For \(d(x,y)\le C_*\), let \(O_{xy}\) be the adjoint rotation of the path from \(x\) to \(y\) in the axial tree at \(x\). For an edge \(e\) at distance \(D\) from \(y\), put \(m_{x,D}=\max_{p:\ d(x,p)\le C(1+D)}d(U_p,I)\). Then
+
+\[
+ \lVert(\pi_y\chi_x)_e - O_{xy}(\chi_y)_e\rVert
+ \le C(1+D)^6 m_{x,D}^2.
+\tag{F}\label{eq:F}
+\]
+
+Indeed each \(x\)-rooted link angle along the \(y\)-based loop is at most \(C(1+D)^2m_{x,D}\) by filling its tree loop. If \(C(1+D)^3m_{x,D}\) is small, all cutoffs are inactive. The two sides being compared are the sum of the logarithms and the logarithm of their product in the same frame. The error is bounded by a constant times the square of the sum of their lengths by the product and logarithm series. When the upper bound \(C(1+D)^3m_{x,D}\) is large, the bounded logarithm extension and the same tree estimate bound the difference by a constant multiple of this quantity, hence by a constant multiple of its square. This proves \eqref{eq:F}.
+
+\textbf{The coercivity follows by summing an error that is small relative to the energy.} Write \(J_{xy}=\pi_y\chi_x-O_{xy}\chi_y\). The uniform exponential kernel bound on \(F_y\) and \eqref{eq:F} give
+
+\[
+ \lvert F_y(J_{xy},J_{xy})\rvert
+ \le C\delta^2\sum_{D\ge0} e^{-\mu D}(1+D)^{12}
+                   \sum_{p:\ d(x,p)\le C(1+D)}d(U_p,I)^2.
+\]
+
+Sum over \(x\) and its boundedly many neighbors \(y\) on the periodic torus. Even for the lifted fields, the multiplicity of a plaquette in the inner sum over roots is \(O((1+D)^3)\). The total is bounded by \(C\delta^2 W(U)\). By positivity of \(F_y\) and color invariance,
+
+\[
+ F_y(\pi_y\chi_x,\pi_y\chi_x)
+ \le 2 F_y(\chi_y,\chi_y)+2 F_y(J_{xy},J_{xy}).
+\]
+
+Sum \eqref{eq:E} and absorb the error to obtain \eqref{eq:D}. The same exponential summation for each bounded higher tensor of degree \(k\ge3\) bounds its total magnitude by \(C_k\delta^{k-2}W(U)\), using the tree estimate directly. Thus the whole finite classical polynomial obeys the same coercivity up to a constant for small fixed \(\delta\). This derivation does not replace a general transverse matrix by a plaquette form. It uses the positive rooted assignment of the known Gaussian action.
+
+\textbf{The opposite bound needed for normalization uses a small trial set.} On links of angle at most \(c'\sqrt{Gr}\), all tree coordinates at distance \(D\) are \(O((1+D)^2\sqrt{Gr})\). Every retained scalar tensor has degree at least two. The exponential coefficient bounds therefore give a total action bounded above by \(C N_r\) on this set after subtraction of the same constants. Its product Haar measure is at least \(\exp[-C N_r\log(2+1/r)]\). For all sufficiently small \(r\) the set is regular. On the entire regular region the classical contribution is bounded below by \(c'W/(Gr)\), and the remaining terms are bounded in absolute value by \(CN_r\). In particular, if \(p_r\) is the actual submeasure of regular histories, the two-sided comparison of Section~\ref{finite-taylor-expansions-for-conditional-spatial-comparison} implies
+
+\[
+  \int e^{c'' W(V)/r}\,p_r(dV)\le
+  \exp[C N_r\log(2+1/r)]
+  \tag{R}\label{eq:R}
+\]
+
+for sufficiently small fixed \(c''>0\). To check the normalization, first apply the trial-set lower bound to the normalized trial measure and use the lower bound on its action for the numerator. Transfer the resulting expectation to the normalized actual regular law by the two-sided likelihood ratio. Finally multiply by the probability of regularity, at most one. Thus \eqref{eq:R} requires no prior lower bound on that probability.

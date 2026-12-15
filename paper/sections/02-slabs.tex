@@ -1,0 +1,127 @@
+\section{An exponentially local approximation for the exact slabs}\label{an-exponentially-local-approximation-for-the-exact-slabs}
+
+\textbf{Main consequence.} The analytic regularity of the exact log-kernel remainder can be bypassed. On a fixed temporal-plaquette chart of a short slab, one may replace the exact kernel by a positive weight whose \emph{logarithm} is an exponentially local analytic interaction. We keep indices zero through four. On the microscopic regular region this costs \(O(a^2)\) uniformly in the logarithm of the full spacetime weight, since the error per cell is \(O(a^5)\). This step retains nonlinear SU(2) and does not require any derivative of the discarded error. The regular-history argument below uses the pointwise multiplicative estimate before any normalization.
+
+\subsection{Statement}\label{statement}
+
+In this section only, \(h=Ga\) denotes the small dimensionless coupling. Let \(M\) be the number of spatial links, and let \(K_{h,s}(A,B)\) be the kernel of the evolution with generator \(h\Delta/2-V/h\), relative to normalized product Haar, with \(V=4\sum_p q(U_p)\), \(q(U)=1-\operatorname{Tr}(U)/2\). The metric has orthonormal generators \(-i\sigma_\alpha/2\), and \(s\) is physical Euclidean time divided by \(a\). For every fixed integer \(J\ge 0\) and prescribed exponential rate \(\kappa>0\), there are fixed positive constants \(r,c_0,h_0,C,\gamma\) independent of volume, with the following property. For \(0<s\le c_0\), \(0<h\le h_0\), and \(\max_e d(A_e,B_e)\le r\), set
+
+\[
+P^{[J]}_{h,s}=(16\pi^2)^M(2\pi h s)^{-3M/2}
+\exp\left(-E_s/h+\sum_{j=0}^J h^j u_{j,s}\right).
+\]
+
+Here \(E_s\) is the actual minimum of \(\int_0^s (\lVert \dot U\rVert^2/2+V(U))\,dt\) with endpoints \(A,B\), and \(u_{0,s}\) is the log geometric Van Vleck amplitude with the \(s^{-3M/2}\) prefactor removed. Then
+
+\[
+\left\lvert\log(K_{h,s}/P^{[J]}_{h,s})\right\rvert
+\le CM\left[(hs)^{J+1}+e^{-\gamma/(hs)}\right].
+\tag{K1}\label{eq:K1}
+\]
+
+The functions \((E_s-\sigma_A/s)/s\), \(u_{0,s}\), and \(s^{-j}u_{j,s}\) for \(1\le j\le J\) have decompositions \(\sum_X f_X\), where \(\sigma_A(B)=\sum_e d(A_e,B_e)^2/2\), and \(X\) consists of a single link or the union of the links of a connected spatial plaquette set. The individual functions are invariant under simultaneous vertex gauge transformations at the two endpoints, depend only on the indicated endpoints, and satisfy
+
+\[
+\sup_e\sum_{X\ni e} e^{\kappa\lvert X\rvert}\sup_{\mathcal D_X}\lvert f_X\rvert\le C.
+\tag{K2}\label{eq:K2}
+\]
+
+Here \(\mathcal D_X\) is a fixed complex product neighborhood of the real endpoints satisfying the relative-link bound, with uniform width in local charts. Fixed-order derivatives on a smaller domain satisfy the same estimates. The normalized coefficient of order \(k\) summed over all endpoint inputs with one input fixed has a bound \(C_0 C_1^k\) with exponential tree weights on a smaller domain. Pulling the second endpoint back by the temporal links implements Gauss projection, enlarging the supports only by the adjacent temporal links, with the same conclusions after adjustment of constants.
+
+\subsection{Construction and proof}\label{construction-and-proof}
+
+\textbf{Independent spatial couplings make exponential locality transparent.} Insert a separate variable \(z_p\) multiplying each term \(4q(U_p)\) in \(V\), and use a large fixed complex polydisc \(\max_p\lvert z_p\rvert\le D\). The choice of \(D\) below depends only on the requested decay rate and local incidence. Then choose \(c_0\) sufficiently small depending on \(D\) and \(J\). The analytic calculations before setting \(z_p=1\) refer to classical solutions and transport equations only. They require no bound for complex quantum probabilities.
+
+\textbf{The short-time critical path is analytic uniformly over this polydisc.} Write \(U_e(sv)=A_e\exp X_e(v)\) and \(Y_e=\log(A_e^{-1}B_e)\). The boundary data are \(X(0)=0\), \(X(1)=Y\). Allow each \(A_e\) to vary in a uniform small complex neighborhood of its real value and take \(\max_e\lvert Y_e\rvert<R_0\) for a small fixed \(R_0\). In product normal coordinates the equation is
+
+\[
+-X''=\Gamma(X)[X',X']-s^2 g(X)^{-1}\partial_X V_z(Ae^X).
+\]
+
+After subtracting \(vY\), apply the scalar Dirichlet inverse to the right side in linkwise \(C^1\) supremum norm. The nonlinear kinetic term has Lipschitz constant \(O(R_0^2)\) in a ball of radius \(2R_0\) in the maximum of the function and derivative norms. The potential term and its derivative are \(O(s^2 D)\) by bounded incidence and compactness. Since \(vY\) is the exact free geodesic, contraction gives a holomorphic solution with
+
+\[
+\lVert X-vY\rVert_{C^1,\infty}\le C s^2D,
+\qquad
+\lVert X(v)-vY\rVert_\infty\le C s^2D v(1-v).
+\tag{K3}\label{eq:K3}
+\]
+
+The second assertion uses both endpoint values of the difference. Thus any of a finite list of nested radii between \(R_0/4\) and \(R_0\) is preserved along these characteristics by choosing \(c_0\) smaller. For physical couplings every global minimizer lies in this contraction domain. Indeed, replacing a single link by its geodesic costs at most \(16s\) in potential action, which implies \(\int_0^1\lvert U'_e\rvert^2\,dv\le d(A_e,B_e)^2+32s^2\). The covariant acceleration bound \(\lvert D_v U'_e\rvert\le 4s^2\) then ensures uniformly small speed and displacement, after shrinking the real endpoint radius and \(c_0\). Existence follows from compactness and the direct method at finite volume.
+
+\textbf{The phase has only one explicit short-time singularity.} Write \(E_s\) for the action along the analytic critical path and use the analytic quadratic continuation of \(\sigma_A\). Equation \eqref{eq:K3} and bounded incidence give \(\lvert E_s-\sigma_A/s\rvert\le C_D M s\). Differentiation by terminal momentum gives the sharper per-link estimate \(\lvert\nabla_{B,e}(E_s-\sigma_A/s)\rvert\le C_D s\). A Cauchy estimate in one link gives the same bound on its second derivative on a smaller domain. The Hamilton--Jacobi equation is \(\partial_s E_s+\lVert\nabla_B E_s\rVert^2/2=V_z(B)\), with the complex bilinear extension of the real metric. The characteristic through \((s,B)\) is \(U(t)\), \(0\le t\le s\), because each restricted path solves the shorter critical boundary problem in the same analytic domain. Define \(T=\partial_s+\nabla_B E_s\cdot\nabla_B\).
+
+\textbf{Logarithmic transport produces additive quantum coefficients.} Integrate each right side from zero along the characteristic, imposing zero incoming data along it, in the order
+
+\[
+\begin{aligned}
+T u_{0,s}&=-\tfrac12(\Delta_B E_s-3M/s),\\
+T u_{j,s}&=\tfrac12\left(\Delta_B u_{j-1,s}
++\sum_{i+k=j-1}\nabla_B u_{i,s}\cdot\nabla_B u_{k,s}\right),
+\qquad 1\le j\le J .
+\end{aligned}
+\tag{K4}\label{eq:K4}
+\]
+
+For the first line, \(\Delta_B\sigma_A-3M=O(\sum_e\lvert Y_e\rvert^2)\) and along the characteristic \(\max_e\lvert X_e(t/s)\rvert\le C t/s\). Thus the singularity is integrable, with a uniform \(O(M)\) bound on \(u_{0,s}\). This line also characterizes the log of the normalized Van Vleck amplitude. Indeed the Jacobian of the initial momentum to terminal position obeys the divergence equation with right side \(\Delta E_s\) for its logarithm and leading normalization \(s^{3M}\) along a characteristic. By induction, for fixed \(j\) there exist finite constants \(C_j,d_j\) such that
+
+\[
+\sup\lvert u_{j,s}\rvert\le C_j M^{d_j}s^j.
+\tag{K5}\label{eq:K5}
+\]
+
+To check this, use Cauchy in each of the three individual coordinates of a link on a smaller nested domain for the derivatives in \eqref{eq:K4}. The sum over links costs one factor \(M\) and the product costs at worst the product of two polynomials in \(M\). Integration gives \(s^j\) from \(t^{j-1}\). Equation \eqref{eq:K3} keeps the path in the chosen smaller domain. Uniform bounds on the time integrals give holomorphy by integration of holomorphic functions. Only finitely many domain losses are used for fixed \(J\).
+
+\textbf{The polynomial volume bounds become uniform local bounds by connectedness.} For any one of the scaled functions in \eqref{eq:K2}, expand in the variables \(z_p\) about zero. Its constant term is a sum of single-link functions, since uncoupled links are independent in the critical problem and all transport equations are additive across disjoint link sets. If the nonzero plaquette couplings split into disjoint components without any shared links, the same additivity follows inductively from \eqref{eq:K4}. In particular no cross term in the gradient product connects disjoint sets, since the metric is a product. Therefore a Taylor monomial of total degree \(n\ge 1\) vanishes unless its support is a connected set of plaquettes in the link-sharing graph. If it does not vanish, it is exactly the coefficient calculated using only the at most \(4n\) links in that support, by setting all other couplings to zero. Equations \eqref{eq:K3}--\eqref{eq:K5} and Cauchy in the coupling variables now bound this coefficient by \(C_J (4n)^{d}D^{-n}\), where \(d\) is fixed independently of \(n\) and volume.
+
+The number of connected plaquette sets of size \(k\le n\) meeting one specified link is at most \(2\Delta_*^{2k}\) by depth-first traversal of a spanning tree in the bounded-degree adjacency graph, with \(\Delta_*\) any upper bound on its degree, at least two. Positive multiplicities totaling \(n\) cost another \(\binom{n-1}{k-1}\). It suffices to choose \(D\) larger than the resulting exponential growth constant times \(e^{4\kappa}\). At \(z_p=1\), summing these bounds establishes \eqref{eq:K2}. Each coefficient is separately gauge invariant since the coupling variables multiply gauge-invariant plaquette functions. For analytic tensor bounds one can either apply Cauchy for a fixed degree or sum the Taylor majorants on a smaller polydisc. With \(O(\lvert X\rvert)\) complex variables on the support, the latter costs at most \((1-\delta)^{-C\lvert X\rvert}\) at relative radius \(\delta\). This is absorbed by choosing \(\delta\) small and reserving some decay in \(\kappa\), including a factor for the tree length within the support. The usual symmetric coefficient tensors sum at each degree to the absolute monomial sum when all ordered inputs are counted. The same bounds apply with one input fixed by restricting to sets containing that link.
+
+\textbf{The residual is extensive with a sufficiently high power of the cutoff.} Put \(U^{[J]}=\sum_{j=0}^J h^j u_{j,s}\). The exact residual of the proposed parametrix divided by itself is
+
+\[
+\frac{(\partial_s-h\Delta_B/2+V/h)P^{[J]}}{P^{[J]}}
+=-\frac{h^{J+1}}{2}\Delta_B u_{J,s}
+-\frac12\sum_{\substack{0\le i,k\le J\\i+k\ge J}}
+ h^{i+k+1}\nabla_B u_{i,s}\cdot\nabla_B u_{k,s}.
+\tag{K6}\label{eq:K6}
+\]
+
+This follows by substituting \eqref{eq:K4} into the product rule for the exponential. On a real product ball of fixed radius \(R\) inside the analytic domain, \eqref{eq:K2} gives \(\lvert\nabla_{B,e}u_{j,s}\rvert+\lvert\Delta_{B,e}u_{j,s}\rvert\le C_Js^j\). Hence \eqref{eq:K6} has magnitude at most \(C_J M h^{J+1}s^J\). In particular no volume-squared loss comes from the gradient products.
+
+\textbf{An inward diffusion converts the residual to a log-kernel estimate.} Kill the true kernel on leaving the product of balls \(d(A_e,\cdot)<R\). Its ratio to \(P^{[J]}\) has the generator \(h\Delta/2+b_s\cdot\nabla\) with killing equal to \eqref{eq:K6}. Here
+
+\[
+b_{s,e}=-s^{-1}\nabla_{B,e}\sigma_A+v_{s,e},
+\qquad \lvert v_{s,e}\rvert\le C_J(s+h)
+\]
+
+by \eqref{eq:K2} and the terminal momentum estimate. To justify the singular initial data, start the ratio with value one at \(\epsilon>0\), kill at the boundary, and let \(\epsilon\downarrow0\). At fixed finite volume and fixed \(h\), \(P^{[J]}_{h,\epsilon}\) tends weakly to \(\delta_A\) by the Gaussian normalization, \(E_\epsilon=\sigma_A/\epsilon+O(M\epsilon)\), and \(u_{0,\epsilon}=O(\sum_e\lvert Y_e\rvert^2+M\epsilon^2)\) near the diagonal from \eqref{eq:K3}--\eqref{eq:K4}. Higher terms vanish by \eqref{eq:K5}. Thus multiplication by the parametrix and uniqueness of Dirichlet parabolic evolution give the stated ratio.
+
+For clarity, the survival bound is uniform in the number of links. In the reversed time \(0\le t\le s-\epsilon\), the radial processes relative to \(A_e\) have independent Brownian drivers up to the first exit, extended by independent orthogonal noise components afterwards. Their drift at radius \(x\) is bounded above by \(h/x-x/(s-t)+C_J(s-t+h)\) since \(\tfrac12\cot(x/2)\le 1/x\). Comparison with the independent scalar processes with this upper drift and noise coefficient \(\sqrt h\), started at a common \(r<R/2\), bounds all radii from above until exit. For fixed \(\epsilon>0\) the drift on the killed chart is bounded. Absolute continuity with respect to product Brownian motion implies that the radii do not hit zero at positive times since the single-link manifold has dimension three. This statement includes starts at zero. Project the Brownian drivers onto the adapted unit radial vectors, extending by fixed unit vectors after exit. The resulting vector martingale has bracket \(tI\), hence is a joint Brownian motion. Each upper comparison process stays positive by comparison with the radius of the three-dimensional Ornstein--Uhlenbeck process of radial drift \(h/x-x/\epsilon\). Comparison is valid by localization away from zero, first with the upper radius strictly larger than the starting radii. Continuity covers zero starting radii. For a scalar process stopped at \(R\), its square has positive drift integral bounded above by \(3hs+C_J R(s^2+hs)\) and martingale quadratic variation bounded by \(4hR^2s\). Shrinking \(c_0,h_0\) makes the drift integral at most \(R^2/4\), so the exponential martingale inequality bounds single-link exit by \(e^{-\gamma/(hs)}\). Independence gives survival at least \((1-e^{-\gamma/(hs)})^M\) for the coupled ratio diffusion.
+
+For the true interacting bridge, condition instead on all paths except one. Its weight relative to the single-link free bridge has log oscillation at most \(16s/h\). The free-bridge exit probability is bounded by \(C e^{-\gamma_0/(hs)}\) for sufficiently small \(r/R\). This follows by splitting at the midpoint, applying the single-link Brownian exponential martingale maximal bound on each half with time reversal on the second, and using the heat kernel ratio bound \(\sup p_{hs/2}/p_{hs}(A_e^{-1}B_e)\le C e^{C r^2/(hs)}\). The latter is immediate from the short-time SU(2) heat kernel formula on the injectivity ball. Shrinking \(c_0\) absorbs the weight oscillation. Successive conditioning gives survival at least \((1-Ce^{-\gamma_1/(hs)})^M\). Writing \(K_{\rm D}\) for the killed kernel and \(\eta=C_J(hs)^{J+1}\), we have proved
+
+\[
+\begin{aligned}
+ e^{-M\eta}(1-e^{-\gamma/(hs)})^M
+ &\le K_{\rm D}/P^{[J]}\le e^{M\eta},\\
+ (1-Ce^{-\gamma_1/(hs)})^M
+ &\le K_{\rm D}/K_{h,s}\le 1.
+\end{aligned}
+\]
+
+Taking logarithms gives \eqref{eq:K1} by \(-\log(1-x)\le2x\) for \(0\le x\le1/2\). This step imposes no smallness assumption on the product of the volume and the exit probability.
+
+\subsection{Free check}\label{free-check}
+
+\textbf{The free group kernel fixes the sign and the normalization of the first transport correction.} For one link, set \(r_e=d(A_e,B_e)\). The radial Laplacian is \(\partial_{r_e}^2+\cot(r_e/2)\partial_{r_e}\), hence \eqref{eq:K4} gives \(u_0=\log((r_e/2)/\sin(r_e/2))\). Direct differentiation gives \(\Delta e^{u_0}=e^{u_0}/4\), so \(u_1=s/8\) and every subsequent \(u_j\) vanishes. This agrees with the identity-image term of the exact SU(2) heat kernel. For all links the logarithms add.
+
+\textbf{The single-link heat bounds can also be read from the character expansion.} For heat time \(u\) with generator \(\Delta/2\), the density \(p_u\) relative to Haar probability has supremum at the identity, with \(p_u(I)=\sum_{n\ge1}n^2e^{-(n^2-1)u/8}\le C u^{-3/2}\) for \(u\le1\). For \(x=d(I,g)\) Poisson summation of the differentiated Gaussian Fourier series gives
+
+\[
+ p_u(g)=\frac{16\pi^2 e^{u/8}}{(2\pi u)^{3/2}}
+ \sum_{k\in\mathbb Z}\frac{x+4\pi k}{2\sin(x/2)}
+                 e^{-(x+4\pi k)^2/(2u)} .
+\]
+
+Pair \(k\) with \(-k\) before taking \(x\) to zero. On \(0\le x\le R<2\pi\) the mean value theorem for each pair bounds the relative error after retaining \(k=0\) by \(Ce^{-c/u}\). This supplies the lower bound used in the bridge estimate. For \(x\in[R,2\pi]\), the same pairing about \(2\pi\), now of \(k\) with \(-1-k\), gives the Gaussian upper bound \(C u^{-3/2}e^{-c x^2/u}\) after absorbing a fixed power of \(u^{-1}\) into the exponential.

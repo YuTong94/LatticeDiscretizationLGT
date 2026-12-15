@@ -48,6 +48,8 @@ jobs:
       - name: Install LaTeX
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-extra texlive-fonts-recommended
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-extra texlive-fonts-recommended lmodern
       - name: Build the draft and check references
         run: bash manuscript/build.sh
+      - name: Compile the publication revision independently
+        run: bash paper/build.sh

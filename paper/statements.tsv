@@ -1,0 +1,37 @@
+# label	status	scope	Lean declarations
+the-result-and-the-two-comparisons	Context	Physical data and two sources of error.	KS.PhysicalParameters KS.Model.compare_blocked
+sec:hamiltonian	Checked	Construction of the physical sector and self-adjoint operator, including the test domain and eigenvectors.	KS.Paper.physical_space KS.Hamiltonian.Poly.physical_selfadjoint KS.Hamiltonian.Poly.Graph.in_operator KS.Hamiltonian.Spectrum.physical_eigen
+eq:hamiltonian	Checked	The Pauli basis, left translations, negative Casimir and the two equivalent magnetic coefficients.	KS.Paper.rotation_matrix KS.Paper.rotate_matrix KS.Paper.derivatives KS.Paper.electric KS.Paper.magnetic KS.Paper.hamiltonian KS.Hamiltonian.bare_coupling
+spatial-flow-observable	Checked	The exact spatial flow and the scaled rectangles. The Fourier interpretation is explanatory.	KS.Wilson.Rectangle.onMesh KS.Wilson.fundamentalEquiv KS.Wilson.holonomy_gauge KS.Energy.exists_continuous_flow KS.Energy.Solves.equivariant
+eq:flow	Checked	Product metric, directional derivative on one bond, exact gradient, coefficient and right derivative at zero.	KS.Paper.metric KS.Paper.frame KS.Paper.cost_hasDerivAt KS.Paper.gradient KS.Paper.flow KS.Energy.energy_hasDerivWithinAt
+eq:correlation	Checked	Two convergent diagonal sums, a positive denominator, half traces and product on the same physical configuration.	KS.Paper.inserted KS.Paper.uninserted KS.Paper.traces KS.Model.loop_multiplier KS.Model.insertionOperator_prod KS.Paper.thermal_eq KS.Paper.empty
+spatial-convergence	Checked	All initial periods, a positive physical mesh, arbitrary finer cutoffs and absolute summability of the errors.	KS.Paper.parameters KS.Paper.level KS.PhysicalParameters.trace_summable
+thm:main	Checked	Explicit statement in physical units with all four basis choices, the limit and both bounds.	KS.Paper.theorem_P KS.PhysicalParameters.theorem_P
+eq:P	Checked	The constants precede the finer level. The version without a basis uses the same Gibbs trace.	KS.PhysicalParameters.theorem_P KS.PhysicalParameters.correlation_refinement
+eq:Plimit	Checked	A single real limit with the same constants as in the pair estimate.	KS.PhysicalParameters.tendsto_correlation KS.PhysicalParameters.limit_unit KS.Paper.theorem_P
+cor:connected	Checked	Covariance of two products and finite joint cumulants with the same exponent.	KS.PhysicalParameters.connected_refinement KS.PhysicalParameters.cumulant_refinement
+why-a-common-intermediate-scale-helps	Context	The two laws and the observable errors use the same blocking maps.	KS.Model.blocked KS.Model.meanDiscrepancy KS.PhysicalParameters.comparison_bounds
+exact-spacetime-representation	Checked	Arbitrary positive temporal subdivision, no Trotter limit and uniqueness of the law at each fixed set of parameters.	KS.PhysicalParameters.exact_trace KS.PhysicalParameters.subdivision KS.Model.laws_eq KS.Model.trace_independent
+eq:A	Checked	Comparison on a common lattice with total variation defined by events and the factor two for bounded insertions.	KS.Comparison.tv KS.Model.compare_blocked
+the-quantitative-cauchy-bound	Checked	Both rates for the spatial Wilson loops with no comparison estimates assumed.	KS.PhysicalParameters.spatial_refinement KS.Paper.theorem_P
+sec:common-grid	Checked	Choose the short aspect and grouping, then align an arbitrary finer level by division with remainder.	KS.PhysicalParameters.short_eventually KS.PhysicalParameters.trajectory_exists KS.preliminary_step
+eq:L0	Checked	Integer rounding using the prescribed congruence class, with the logarithmic grid bounds.	KS.level_physical KS.round_level KS.choose_scales_rounded
+eq:L1	Checked	The physical bound is uniform in every finer level. The intermediate regular estimate and removal of the restriction are separate.	KS.Model.grid_tv_regular KS.Model.grid_power KS.PhysicalParameters.blocked_power KS.PhysicalParameters.comparison_bounds
+sec:common-observable	Checked	Reconstruction, joint heat comparison and stability for the actual fixed stencil.	KS.PhysicalParameters.Trajectory.replay_draws KS.Tile.Route.pair_data_uniform KS.SpatialFlow.Local.spatial_estimate
+eq:L2	Checked	The error in the unrestricted law after coupling, before and after rounding the two cutoffs.	KS.Stability.reduce KS.PhysicalParameters.Trajectory.observable_cost KS.PhysicalParameters.comparison_bounds
+sec:balance	Checked	Uniform small-time condition, the terminal scale interval and the stated exponent.	KS.time_window KS.choose_scales_rounded KS.PhysicalParameters.theorem_P
+cor:sharper	Checked	A second terminal mesh yields a stronger exponent with the same limit.	KS.TerminalScale.rounded KS.TerminalScale.estimate KS.PhysicalParameters.theorem_P_sharper
+absolute-conditional-response-on-a-common-regular-history	Optional	The conditional interpolation route is absent from the dependency closure of the main theorem.	KS.Response.Interpolation.tv
+the-common-interpolation-domain	Optional	Abstract law and normalization assuming the specified common domain.	KS.Response.Interpolation.prob KS.Response.Interpolation.equivalent
+eq:Q1	Optional	Conditional response to total variation and rounding, given the interpolation hypotheses.	KS.Response.q1 KS.Response.tv_from_response KS.Response.Interpolation.tv
+the-quadratic-action-throughout-the-interpolation	Optional	Uniform estimates along the interpolated quadratic actions are outside the checked endpoint argument.	-
+eq:Q2	Optional	Mixed-action approximation along the interpolating family.	-
+eq:Q3	Optional	Uniform comparison along the interpolation. Endpoint results alone do not imply this.	-
+conditional-integration-to-higher-fixed-order	Optional	The higher-order comparison belongs to the optional response estimate.	-
+eq:Q4	Optional	Uniform slope bound required for this alternative.	-
+turning-a-log-estimate-into-an-absolute-response-estimate	Optional	The abstract tilt calculations are checked with hypotheses on the log integrals.	KS.Response.of_bounded_tilt KS.Response.response_lipschitz
+eq:Q5	Optional	Abstract secant bound with supplied error and derivative budgets.	KS.Response.q5
+context-and-priority-checks	Context	Scope of the physical result and its conditional alternatives.	KS.Paper.theorem_P
+sec:context	Context	Bibliographic context. The cited continuum results are independent of this proof.	-
+where-to-check-the-argument	Context	Cell stationarity, reflection on the original law, and Gaussian estimates under the unrestricted law.	KS.Tile.ShellChart.sum_slope KS.Model.R3 KS.Tile.Route.Segment.t3 KS.Tile.Route.uniform_T4
+what-would-give-a-power-law	Open	A moment estimate on the amplification is unproved. The established result uses deterministic stability.	-

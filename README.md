@@ -1,8 +1,10 @@
 # Spatial refinement of equal-time thermal Wilson loops
 
-[Manuscript PDF](manuscript/KS_spatial_refinement_revised.pdf) · [TeX source](manuscript/KS_spatial_refinement_revised.tex) · [Main theorem](KSRefinement/PhysicalTraceBounds.lean) · [Proof guide](docs/Status.md) · [Verification](docs/Verification.md)
+[Revision in progress](paper/KS_spatial_refinement.pdf) · [Paper sources](paper/README.md) · [Archived draft](manuscript/KS_spatial_refinement_revised.pdf) · [Main theorem](KSRefinement/PhysicalTraceBounds.lean) · [Proof guide](docs/Status.md) · [Verification](docs/Verification.md)
 
 **Lean proves the dyadic comparison (P) from the physical parameters.** The result concerns the $2+1$ dimensional $SU(2)$ Kogut–Susskind Hamiltonian on a periodic square. It covers finite products of rectangular Wilson loops evaluated on the same initial configuration. The rectangles may overlap, repeat or have different positive flow times.
+
+[The direct paper statement](KSRefinement/PaperStatement.lean) makes the physical inputs and the two operator traces explicit. [Model audit](docs/ModelAudit.md) · [Statement index](docs/Correspondence.md) · [Mathematical changes](docs/MathematicalChanges.md) · [Independent kernel checks](docs/KernelChecks.md)
 
 ## Statement
 

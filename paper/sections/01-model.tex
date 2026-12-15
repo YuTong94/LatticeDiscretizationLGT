@@ -1,0 +1,172 @@
+\section{The model and the refinement theorem}\label{the-result-and-the-two-comparisons}
+
+What happens to a thermal Wilson loop when each spatial link is replaced by two links of half the length?
+Two effects enter the answer. Refinement changes the Gibbs measure, even on variables that describe large distances. It also introduces fluctuations on which the loop depends through the nonlinear smoothing of its sides. We compare the measures on a common lattice and estimate the effect of the fluctuations separately. The estimates are uniform in the number of refinements between the two lattices.
+
+\subsection{Hamiltonian and physical trace}\label{sec:hamiltonian}
+
+Fix a square torus of side \(L>0\), inverse temperature \(\beta>0\), coupling \(G=g_3^2>0\) and initial spacing \(a_0>0\) with \(N_0=L/a_0\in\mathbb N\). At level \(n\ge0\) put
+\[
+   a=a_n=a_0\,2^{-n},\qquad N_a=L/a=N_0\,2^n,
+   \qquad \Lambda_a=(\mathbb Z/N_a\mathbb Z)^2.
+\]
+A vertex \(x\) represents the physical point \(ax\) modulo \(L\). We use the positive links \((x,i)\) from \(x\) to \(x+\hat\imath\), \(i=1,2\), and one positively oriented elementary square based at each vertex. Denote these sets by \(\mathcal L_a\) and \(\mathcal P_a\). A link retains its direction and base point even when the period is one or two. Passing along it backwards uses the inverse matrix.
+
+A configuration \(U\in\mathcal U_a=\SU(2)^{\mathcal L_a}\) assigns a matrix \(U_e\) to every positive link. Products along a path are ordered from its initial vertex to its final vertex. Write \(U_p\) for the product around \(p\). We use product probability Haar measure \(dU\), the full kinematic space
+\[
+   \mathcal H_a=L^2(\mathcal U_a,dU)
+       \simeq\bigotimes_{e\in\mathcal L_a} L^2(\SU(2)),
+\]
+and multiplication operators \(M_f\psi=f\psi\).
+For the Pauli matrices \(\sigma_\alpha\), let \(T_\alpha=-i\sigma_\alpha/2\).
+With \(U^{e,\alpha}(t)\) obtained from \(U\) by replacing \(U_e\) by \(e^{tT_\alpha}U_e\), set
+\[
+   D_{e,\alpha} f(U)=\left.\frac{d}{dt} f(U^{e,\alpha}(t))\right|_{t=0},
+   \qquad C_e=-\sum_{\alpha=1}^3D_{e,\alpha}^2 .
+\]
+Thus the positive link Casimir has eigenvalue \(j(j+1)\) in spin \(j\), for every \(j=0,\frac12,1,\ldots\). No spin cutoff is imposed.
+
+The trace \(\tr_2\) is the ordinary two-dimensional matrix trace. In formulas involving group elements only, we also write \(\Tr\) for this trace. Define
+\[
+   q(u)=1-\tfrac12\tr_2 u,\qquad W_a(U)=\sum_{p\in\mathcal P_a} q(U_p).
+\]
+Our Kogut--Susskind Hamiltonian \cite{KS} has dimensionless bare coupling \(g_a^2=Ga\) and acts by
+\begin{equation}\tag{H}\label{eq:hamiltonian}
+\begin{aligned}
+ H_a&=\frac{g_a^2}{2a}\sum_{e\in\mathcal L_a} C_e+
+       \frac{2}{g_a^2a}\sum_{p\in\mathcal P_a}M_{2-\tr_2 U_p}\\
+    &=\frac G2\sum_{e\in\mathcal L_a} C_e + \frac4{Ga^2}M_{W_a}.
+\end{aligned}
+\end{equation}
+The electric coefficient stays fixed. The magnetic coefficient grows as \(a^{-2}\).
+
+A vertex gauge transformation \(g=(g_x)_{x\in\Lambda_a}\) sends \(U_{xy}\) to \(g_xU_{xy}g_y^{-1}\). Write \(\mathcal H_a^{\rm phys}\) for the closed subspace of \(\psi\) such that \(\psi(g\cdot U)=\psi(U)\) in \(L^2\) for every \(g\). Both terms of \eqref{eq:hamiltonian} commute with this action. We use the self-adjoint realization on that subspace. At fixed \(a\) the Gibbs operator is trace class and its trace is positive. We give the finite-lattice argument below, before making any estimates uniform in \(a\).
+
+For bounded measurable gauge-invariant \(f\), the physical expectation is
+\[
+   \langle M_f\rangle_{\beta,a}
+    =\frac{\Tr_{\mathcal H_a^{\rm phys}}(e^{-\beta H_a}M_f)}
+            {\Tr_{\mathcal H_a^{\rm phys}}(e^{-\beta H_a})}.
+\]
+Comparing these scalars requires no identification of physical Hilbert spaces at different cutoffs.
+
+\subsection{Spatial Wilson flow and the observable}\label{spatial-flow-observable}
+
+Equip the Lie algebra with the inner product
+\(\langle X,Y\rangle_{\rm Cas}=-2\tr_2(XY)\).
+The three \(T_\alpha\) are orthonormal. Extend the metric by translation to the group and take the product metric on \(\mathcal U_a\). It is bi-invariant on each factor. With respect to this metric the spatial Wilson flow is the solution \(V(s)=\Phi_s^a(U)\) of
+\begin{equation}\tag{W}\label{eq:flow}
+\begin{aligned}
+ V(0)&=U,\qquad
+ \dot V_e(s)=-\frac4{a^2}\grad_e W_a(V(s)),\\
+ \grad_e W_a(V)&=\sum_{\alpha=1}^3
+        (D_{e,\alpha}W_a)(V)\,T_\alpha V_e .
+\end{aligned}
+\end{equation}
+The smooth vector field on the compact product of groups gives a unique global flow, continuous in its initial data. Its derivative pairs with the gradient to give
+\[
+ \frac{d}{ds}W_a(V(s))=-\frac4{a^2}
+   \sum_{e\in\mathcal L_a}\|\grad_e W_a(V(s))\|_{\rm Cas}^2 .
+\]
+Gauge transformations are isometries preserving \(W_a\). Uniqueness therefore gives \(\Phi_s^a(g\cdot U)=g\cdot\Phi_s^a(U)\).
+
+\paragraph{Normalization.}
+Identify a unit quaternion \(q_0+q_1\mathbf i+q_2\mathbf j+q_3\mathbf k\) with
+\[
+ \begin{pmatrix}
+ q_0+iq_1 & q_2+iq_3\\
+ -q_2+iq_3 & q_0-iq_1
+ \end{pmatrix}.
+\]
+Its half trace is \(q_0\). The imaginary axes correspond, in order, to \(i\sigma_3,i\sigma_2,i\sigma_1\). Thus the three rotations of half angle about those axes give the Pauli rotations with their order reversed and the parameter negated. Each sign occurs twice in \(C_e\). Each \(T_\alpha\) has length \(1/2\) in the unit round metric, so the Casimir metric is four times the round metric. The gradient in \eqref{eq:flow} is one quarter of the round gradient. In round coordinates the equation is consequently negative gradient flow at lattice time \(s/a^2\).
+
+To see the physical scale, write \(U_{x,i}=\exp(aA_i(x))\) near the identity. Since
+\(q(\exp X)=\|X\|_{\rm Cas}^2/8+O(\|X\|_{\rm Cas}^4)\),
+the quadratic term of \(W_a\) is the sum of squared discrete curls of the link logarithms divided by eight. Differentiation and the factor four in \eqref{eq:flow} give unit heat speed on divergence-free fields. The transverse multiplier at wave vector \(k\) is
+\[
+ \exp\!\left[-\frac{4s}{a^2}\sum_{i=1}^2\sin^2(ak_i/2)\right]
+       \ \longrightarrow\ e^{-s|k|^2}.
+\]
+The longitudinal multiplier is one. This linearization explains the smoothing length of order \(\sqrt s\). The comparison in \secref{a-deterministic-comparison-for-the-original-spatial-wilson-flow} uses the full nonlinear flow.
+
+\paragraph{The insertion.}
+Fix a finite list of closed rectangles \(\gamma_i\) on the initial grid and flow times \(s_i>0\). At level \(n\), multiply the integer base coordinates and the two side lengths in initial grid units by \(2^n\). This subdivides each side without moving the physical contour. One can start at the lower left and traverse the bottom and right sides, followed by the top and left in reverse. Cyclic reordering and reversal preserve the trace. The contours may overlap, and entries of the list may repeat.
+
+For the ordered product \(\Hol_\gamma\) along a contour set
+\[
+ \mathcal W_{\gamma,s}^a(U)=\tfrac12\tr_2\Hol_\gamma(\Phi_s^a(U)),
+ \qquad F_a(U)=\prod_{i=1}^m\mathcal W_{\gamma_i,s_i}^a(U).
+\]
+Under a gauge transformation each closed product changes by conjugation at its base point. Each loop is real, gauge invariant and bounded in absolute value by one. The flowed link operator on \(\mathcal H_a\otimes\mathbb C^2\) multiplies a vector-valued wave function by \([\Phi_s^a(U)]_e\). Taking the indicated products and traces gives scalar multipliers on \(\mathcal H_a^{\rm phys}\). Our observable is
+\begin{equation}\tag{C}\label{eq:correlation}
+ C_a=\langle M_{F_a}\rangle_{\beta,a}
+   =\frac{\Tr_{\mathcal H_a^{\rm phys}}\!
+       \left(e^{-\beta H_a}\prod_{i=1}^m M_{\mathcal W^a_{\gamma_i,s_i}}\right)}
+      {\Tr_{\mathcal H_a^{\rm phys}}(e^{-\beta H_a})}.
+\end{equation}
+All factors depend on the same initial configuration. The \(s_i\) are spatial smoothing times \cite{Luscher}. The correlation is equal-time even when they differ.
+
+\subsection{Quantitative convergence along dyadic refinements}\label{spatial-convergence}
+
+\begin{theorem}[Spatial refinement]\label{thm:main}
+Consider the \(2+1\)-dimensional pure \(\SU(2)\) Kogut--Susskind theory and the correlation \eqref{eq:correlation}. Fix \(G,L,\beta,a_0\), the finite collection of rectangular contours \(\gamma_i\) aligned with the initial grid, and the flow times \(s_i>0\). There are constants \(C,c,\kappa>0\) and an integer \(n_0\), independent of the refinement levels, such that for all \(n'\ge n\ge n_0\), with \(a=a_n\) and \(h=a_{n'}\),
+\begin{equation}\tag{P}\label{eq:P}
+ \boxed{\displaystyle
+ |C_a-C_h|\le C\exp\!\left[-c\{\log(L/a)\}^{\kappa}\right].}
+\end{equation}
+The correlations converge to a real number \(C_\infty\), with
+\begin{equation}\tag{P$'$}\label{eq:Plimit}
+ |C_{a_n}-C_\infty|\le C\exp\!\left[-c\{\log(L/a_n)\}^{\kappa}\right]
+ \qquad(n\ge n_0).
+\end{equation}
+One may take \(\kappa=10^{-11}\).
+\end{theorem}
+
+The decisive quantifier in \eqref{eq:P} is the one over all \(n'\ge n\).
+Indeed, \(\log(L/a_n)=\log N_0+n\log 2\) tends to infinity, so the uniform estimate gives the Cauchy property. Letting \(n'\to\infty\) at fixed \(n\) gives \eqref{eq:Plimit} with the same constants. For any \(c,\kappa>0\), \(c\,n^\kappa/\log n\to\infty\). Hence the errors are summable in \(n\). For the stated exponent the bound decays faster than every inverse power of \(\log(L/a)\) and more slowly than any positive power of \(a/L\). The proof gives no practical numerical threshold for a prescribed error.
+
+\begin{corollary}\label{cor:connected}
+Connected correlations of the specified loops obey both estimates with the same exponent, allowing different constants.
+\end{corollary}
+\begin{proof}
+For two loops the connected correlation is \(C_a^{(12)}-C_a^{(1)}C_a^{(2)}\).
+The error relative to its limit is bounded by
+\[
+ |C_a^{(12)}-C_\infty^{(12)}|
+   +|C_a^{(1)}-C_\infty^{(1)}|
+   +|C_a^{(2)}-C_\infty^{(2)}|,
+\]
+because each factor has absolute value at most one. For a list of \(m\) loops the joint cumulant is
+\[
+ \sum_{\pi}(-1)^{|\pi|-1}(|\pi|-1)!\prod_{B\in\pi} C_a^{(B)},
+\]
+where \(\pi\) runs over partitions of the \(m\) positions. Telescope each product and apply \eqref{eq:P} or \eqref{eq:Plimit} to each block. Only finitely many constants occur.
+\end{proof}
+
+The limit concerns the prescribed equal-time scalars along this dyadic sequence. We leave open the construction of a continuum Gibbs operator, independence of the regulator or refinement sequence, the case of zero flow time and convergence of dynamical correlations.
+
+\subsection{Two comparisons on one lattice}\label{why-a-common-intermediate-scale-helps}
+\label{exact-spacetime-representation}
+For \(r=a,h\), divide the Euclidean time circle into \(\beta/(c_0r)\) intervals of length \(c_0 r\). Choose \(c_0>0\) small with \(\beta/(c_0a_0)\) integral. The kernel \(K_r\) of \(e^{-c_0r H_r}\) on the full kinematic space gives the spacetime density
+\[
+   \frac1{Z_r}\prod_{\ell=0}^{\beta/(c_0r)-1}
+       K_r(U_\ell,v_\ell\cdot U_{\ell+1}),\qquad U_{\beta/(c_0r)}=U_0,
+\]
+relative to product Haar measure, with one temporal link \(v_{\ell,x}\) per vertex in each slab. Integrating in \(v_\ell\) projects onto the physical subspace. This projection commutes with the Hamiltonian, so \(C_r=\E_r F_r(U_0)\) exactly. In particular increasing the number of slabs introduces no time discretization error.
+
+Choose an aligned intermediate spacing \(b\) with \(h\le a\ll b\ll L\). Let \(B_{r,b}\) be the successive gauge-covariant blocking maps to this lattice and \(\mu_{r,b}\) the law of the resulting links. Write \(F_b(B_{r,b})\) for the flowed insertion on their spatial slice at Euclidean time zero. Inserting these two coarse expectations between \(C_a\) and \(C_h\) gives
+\begin{equation}\tag{A}\label{eq:A}
+\begin{aligned}
+ |C_a-C_h| \le {}&2d_{\TV}(\mu_{a,b},\mu_{h,b})\\
+   &+\E_a|F_a-F_b(B_{a,b})|+\E_h|F_h-F_b(B_{h,b})| .
+\end{aligned}
+\end{equation}
+Here \(d_{\TV}(\mu,\nu)=\sup_D|\mu(D)-\nu(D)|\) over measurable events. The factor two comes from \(|F_b|\le1\). Each expectation couples the fine configuration to its own image, using the very map that defines the corresponding law in the first term.
+
+\paragraph{The change of law.}
+Sections~2--6 compare the effective actions on configurations with small plaquettes. They use finite Taylor coefficients, control the remainders per cell and bound the probability of the first failure of regularity by reflection positivity for the original measure. At \(b/L\asymp(a/L)^{1/64}\) the total variation error is \(O((a/L)^{1/32})\).
+
+\paragraph{The change of observable.}
+Small plaquettes alone do not control the commutators of the modes eliminated below \(b\). Sections~7--9 reconstruct the discarded fields from a coarser mesh \(S\), separate their linear and quadratic parts, and compare their heat averages on the spatial slice. A short-time estimate followed by stability for the nonlinear flow gives an error small outside an exceptional set. The choice of \(S\) in \secref{the-quantitative-cauchy-bound} balances the stability factor against the probability of this set.
+
+After the short-time calculation we use \(L\) as the unit of length. The dimensionless coupling, inverse temperature and flow times are \(GL,\beta/L,s_i/L^2\). Constants may depend on the fixed physical data and the finite list of observables. We identify other dependencies when parameters are chosen. In the slab and Gaussian calculations \(c\) denotes the fixed aspect ratio \(c_0\). Distances are periodic unless lifted to the universal cover for a local expansion.

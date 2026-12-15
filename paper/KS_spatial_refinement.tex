@@ -1,0 +1,85 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[width=6.58in,height=8.95in,headheight=14pt,headsep=19pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,array}
+\usepackage{xcolor,microtype,fancyhdr}
+\definecolor{ink}{HTML}{163F56}
+\definecolor{cite}{HTML}{115852}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=cite,urlcolor=cite,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Spatial refinement of equal-time thermal Wilson loops},
+ pdfsubject={The SU(2) Kogut--Susskind Hamiltonian in two spatial dimensions}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Hol}{\operatorname{Hol}}
+\newcommand{\grad}{\operatorname{grad}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\secref}[1]{Section~\ref{#1}}
+\setlength{\parindent}{1.18em}
+\setlength{\parskip}{1.2pt plus .5pt minus .25pt}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\clubpenalty=9500
+\widowpenalty=9500
+\displaywidowpenalty=9500
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Spatial refinement of thermal Wilson loops}
+\fancyhead[R]{\small\scshape\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.26pt}
+\renewcommand{\sectionmark}[1]{\markboth{Section~\thesection}{}}
+\begin{document}
+\thispagestyle{empty}
+
+\begin{center}
+  {\LARGE\bfseries Spatial refinement of equal-time\\[4pt] thermal Wilson loops\par}
+  \vspace{.9em}
+  {\large The \(\SU(2)\) Kogut--Susskind Hamiltonian in two spatial dimensions\par}
+\end{center}
+\vspace{.6em}
+\begin{abstract}
+We prove convergence of equal-time thermal correlations of rectangular Wilson loops on a periodic square under dyadic spatial refinement. The side length, coupling, inverse temperature, contours and positive spatial flow times are fixed. For a lattice of spacing \(a\), the difference from the correlation on \emph{every} finer dyadic lattice is at most \(C\exp[-c\{\log(L/a)\}^{\kappa}]\) with \(\kappa=10^{-11}\). The same bound holds for the error relative to the limit. We use the exact transfer kernel of the interacting Hamiltonian to compare the two Gibbs laws on a common lattice. We then estimate how the discarded fluctuations change the flowed observables. This second comparison uses spatial averaging of the linear and quadratic parts of a conditional reconstruction and stability of the nonlinear Wilson flow after a short initial interval. The proof in Lean constructs the finite-lattice operators and derives both estimates from the physical parameters.
+\end{abstract}
+\begingroup
+\small
+\tableofcontents
+\endgroup
+\vfill
+\noindent\small
+The proof of \eqref{eq:P} concludes in \secref{the-quantitative-cauchy-bound}.
+\secref{absolute-conditional-response-on-a-common-regular-history} is an optional alternative.
+\secref{context-and-priority-checks} describes the scope of the formal proof.
+\normalsize
+\clearpage
+
+\input{sections/01-model}
+\input{sections/02-slabs}
+\input{sections/03-gaussian}
+\input{sections/04-renormalization}
+\input{sections/05-coercivity}
+\input{sections/06-chessboard}
+\input{sections/07-gauge}
+\input{sections/08-reconstruction}
+\input{sections/09-flow}
+\input{sections/10-comparison}
+\input{sections/11-response}
+\input{sections/12-discussion}
+\input{references}
+\end{document}

@@ -23,6 +23,14 @@ The new proof evaluates the quaternion representation on the three axes and comp
 
 The two-loop estimate extends to all joint cumulants by the finite partition formula and telescoping. Positions in the list are distinguishable even for repeated observables. This consequence uses the same exponent and permits different constants. See [PhysicalConnected](../KSRefinement/PhysicalConnected.lean) and [PhysicalCumulants](../KSRefinement/PhysicalCumulants.lean).
 
+### 4. The common scale and the final estimate, §10
+
+The [new proof](../paper/sections/10-comparison.tex) chooses the common comparison lattice using a floor before selecting the finer cutoff. Writing the difference of the two levels as a remainder plus full groups gives uniform constants even when the finer cutoff is arbitrarily small. The proof accounts for the spatial number of links in the stability estimate and separately bounds the expected discrepancy and the probability of leaving the good set. It restores the side length in the logarithm. The optional improvement of the exponent is stated separately and leaves the original conclusion (P) intact. The [comparison guide](Comparison.md) gives the corresponding Lean estimates.
+
+### 5. Scope and references, §§11–12
+
+The revision separates the alternative conditional response argument from the proof of (P). The closing discussion explains which arguments were formalized and which stronger estimate for the stability factor could give a different rate. That estimate is a question for further work. It is never imposed on the physical data.
+
 ## Scope of the machine checks
 
 The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. Section 11 remains an optional alternative. No statement from that approach is used to establish (P).

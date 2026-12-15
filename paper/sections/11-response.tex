@@ -1,0 +1,162 @@
+\section{An alternative argument by conditional response}\label{absolute-conditional-response-on-a-common-regular-history}
+
+The proof of Theorem~\ref{thm:main} is complete. This section presents the optional interpolation argument of the original manuscript. Its absolute response estimate is stronger than the endpoint control required in \eqref{eq:A}. Parts of the reduction are formalized, but a complete machine check of this alternative is outside the scope of the proof.
+
+\paragraph{A bound before cancellation.} Interpolate only after imposing a common set of regularity constraints through the intermediate mesh. This changes the two endpoint expectations by the small probabilities already controlled for the actual laws. It makes the integration domain independent of the interpolation parameter. Uniform estimates for a mixed quadratic action and convexity of conditional log integrals then give an absolute response bound. It can be combined with \eqref{eq:L2} in place of \eqref{eq:L1}. The proof shares the local shell estimates with the first route and does not assume the endpoint total variation comparison.
+
+\subsection{The common interpolation domain}\label{the-common-interpolation-domain}
+
+\textbf{Compare arbitrary dyadic cutoffs \(h\le a\) in units \(L=1\).} Let \(n_0=a/h\). All constants can depend on the fixed physical data and are uniform in \(n_0\). Put \(b\asymp a^{1/64}\) on the grouped hierarchy with step ratio \(s\). To reach \(a\) from \(h\), take a preliminary dyadic step of ratio \(d<s\) if necessary, followed by grouped steps of ratio \(s\), so \(n_0=d s^j\). Use the angle thresholds \(\delta_r=(Gr)^{0.49}\), with a fixed enlargement at \(h\) for any preliminary step. A regularity condition at one level always concerns all spacetime plaquettes there.
+
+\textbf{Both endpoint measures are defined on the \(a\)-grid.} The first measure is the \(a\)-grid law restricted to regularity at \(a\). The second is the law blocked from \(h\) to \(a\), restricted to regularity at every level of its history through \(a\). Write their unnormalized densities as \(e^{-S_0}\) and \(e^{-S_1}\) on the regular \(a\)-grid. They are strictly positive there by the interior margin in the conditional integration argument. Arbitrary field-independent constants in the actions have no effect.
+
+For an \(a\)-grid input \(U\), let \(B_r(U)\) denote its successive raw blocks, \(B_a(U)=U\). Set
+
+\[
+ \Omega=\{U:\ B_r(U)\ \text{is regular for all grouped levels }
+                    a\le r\le b\},\qquad D=S_1-S_0 .
+\]
+
+For \(0\le\lambda\le1\) use the probability on this common set
+
+\[
+ dP_\lambda=Z_\lambda^{-1}\mathbf 1_{\Omega}
+          e^{-S_0-\lambda D}\,dU,\qquad
+ \nu_\lambda=(B_b)_*P_\lambda .
+\]
+
+Here \(dU\) is product Haar measure. In this formula the parameters 0 and 1 denote the endpoints with the additional restriction to \(\Omega\) and normalization. Define the centered response
+
+\[
+ R_\lambda(B)=\mathbb E_\lambda[D\mid B_b=B]-\mathbb E_\lambda D .
+\]
+
+\textbf{The claim is uniform in the coarse background after integration over \(\lambda\).} For sufficiently small \(a\),
+
+\[
+ \boxed{\displaystyle
+ \int_0^1\lVert R_\lambda\rVert_{L^\infty(\nu_\lambda)}\,d\lambda
+       \le C a^{31/512}.}
+ \tag{Q1}\label{eq:Q1}
+\]
+
+Consequently \(\int_0^1\sqrt{\operatorname{Var}_\lambda(\mathbb E_\lambda[D\mid B_b])}\,d\lambda\) has the same bound. Differentiating the normalized density gives \(\partial_\lambda\nu_\lambda=-R_\lambda\nu_\lambda\), so \(d_{\rm TV}(\nu_0,\nu_1)\) is at most half the left hand side. Removing the history restrictions at the two endpoints costs \(C e^{-c b^{-0.02}}\) by the mixed-scale chessboard estimate. In physical units replace \(a\) by \(a/L\) in \eqref{eq:Q1}. No assertion about the absolute response under an interpolation of the \emph{unrestricted} laws is needed or made.
+
+\textbf{The first correction explains what is being controlled.} Formula \eqref{eq:12} gives the non-Gaussian correction to the conditional logarithm. The preceding determinant term already changes when the constrained minimizer moves. The next coefficient contains a negative Gaussian variance. Estimating the direct derivative and the conditional covariance separately before taking the logarithm would lose this combination. We will use convexity to control derivatives of the remaining small error.
+
+\subsection{The quadratic action throughout the interpolation}\label{the-quadratic-action-throughout-the-interpolation}
+
+\textbf{The mixed seed retains its principal coefficients.} Let \(e_0\) be the rooted quadratic density of the exact \(a\)-grid slab in lattice units. Let \(e_1\) be the sum of the corresponding fine rooted quadratic densities over the \(n_0^3\) descendants of a unit cell, evaluated on the linear constrained minimum from mesh \(1/n_0\) to 1 and multiplied by \(n_0\). These are ordinary quadratic forms of the input link angles before writing the result in tree coordinates. Their sum over translates is the respective quadratic action. The mixed seed is
+
+\[
+ e_\lambda=(1-\lambda)e_0+\lambda e_1 .
+\]
+
+Both endpoints have exponentially summable displacement kernels, annihilate constant arrays and gradients in each slot, and have total quadratic form comparable to squared lattice curl. For \(e_1\) these facts follow from the uniform Gaussian lift and the estimates on the assigned kinetic and magnetic energies over a unit cell. In particular all these bounds are independent of \(n_0\). The bounds extend to inputs of polynomial growth on the covering lattice by truncation and exponential decay.
+
+\textbf{On an affine input the two rooted energies agree exactly.} Write an affine physical field as \(A_i(x)=c_i+\sum_j b_{ji}x_j\). In the corrected frames, which change the raw linear constraint only by a gradient, a minimizing physical lift to spacing \(1/n_0\) is
+
+\[
+ A_i^{\rm fine}(x)=A_i(x)-\tfrac12(1-1/n_0)b_{ii}.
+\]
+
+Indeed the centered average has mean displacement zero and the extra \(n_0\)-site longitudinal average has mean displacement \((1-1/n_0)/2\). The fine Hessian kills affine fields, by its vanishing zeroth and first moments. The divergence is constant and hence in the range of the adjoint vertex averaging, so the projected divergence vanishes. The constrained Euler equations hold with zero multiplier. This identifies the lift on the cover by the exponentially localized inverse, which applies to polynomially growing arrays by truncation. A different choice of pure gradient has no effect on any of the assigned quadratic energies. The density of each descendant is \(n_0^{-4}\) times the unit-mesh affine curl square with its prescribed electric and magnetic weights. The combined normalization is \(n_0\cdot n_0^3\cdot n_0^{-4}=1\). In particular no term proportional to a difference in the leading kinetic coefficients occurs in the interpolation.
+
+\textbf{All linear estimates used here hold in a common complex neighborhood of the segment.} Use \(\tau=a/r\) for the initial mesh in units of the current output \(r\). Build the Gaussian constrained lift from the seed \(\tau^{-1}\sum_x e_\lambda(\tau A)\), in the notation of physical fields on the \(\tau\)-grid. For real \(\lambda\in[0,1]\) its total Hessian has the same two-sided curl estimates, by convexity. The uniform constrained inverse and the pointwise, exponentially local gradient bounds of the Gaussian calculation apply to these seeds. The details that ensure uniformity in \(\lambda\) are as follows.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The constrained gap uses only the two-sided curl bounds and the tent constraint. The upgrade to \(H^2_\tau\) uses the Fourier ellipticity of the Hessian plus the longitudinal term, and the bounded difference between the projected and unprojected longitudinal operators. Both are uniform on the segment.
+\item
+  The change of the Hessian with \(\lambda\) is bounded as a map from \(H^2_\tau\) to \(L^2\) and from \(H^1_\tau\) to \(H^{-1}_\tau\). The latter follows from the two-sided bounds separately at the endpoints. The former follows either from the symbol bounds or by telescoping the stencil twice using its vanishing moments. In units of the \(a\)-grid both endpoint stencils have uniformly bounded exponential tails, including all fixed displacement moments. The same \(H^2_\tau\) bound holds on the small complex momentum strip of the Gaussian proof. Indeed the symbol is a stencil times \(\tau^{-2}\), with zero constant and linear moments, so its perturbation under a shift by \(i\eta\) in physical momentum is \(O(\lvert\eta\rvert(1+\lvert k\rvert))\) there.
+\item
+  A uniform Neumann perturbation therefore gives the same constrained inverse on \(\operatorname{dist}(\lambda,[0,1])<\eta_0\) for fixed \(\eta_0>0\), after decreasing the momentum strip if needed. The large-alias inverse bound \(C/\lvert k\rvert^2\) persists there. The summable tent alias estimate for the reconstructed gradient, its \(1/2\)-Hölder bound and the contour shift use these same bounds. Thus \eqref{eq:1} of the finite Taylor argument holds on this tube, including for the induced intermediate lifts. Composition of the lifts follows first for real parameters from constrained minimization and then by analyticity, or directly from the linear Euler systems.
+\end{enumerate}
+
+\textbf{The quadratic comparison costs a positive power of \(\tau\).} Let \(\mathcal E_{\lambda,\tau}\) be the seed energy in output units used above. For \(\lambda\) in the tube, the equal affine test implies
+
+\[
+ \left\lvert
+    (\mathcal E_{\lambda,\tau}'-\mathcal E_{0,\tau}')(X)V
+ \right\rvert
+ \le C\tau\lVert X\rVert_{H^2_\tau}\lVert V\rVert_{H^1_\tau}.
+ \tag{Q2}\label{eq:Q2}
+\]
+
+To verify this directly, subtract the value of each input at the root in the two slots of each quadratic density. Both constant-slot cancellations apply. Telescope each displaced input along coordinate edges. In physical units this expresses the variation as a sum of products of translated first differences with uniformly summable displacement moments. Moving the translated test difference to the base point leaves the other difference translated. Replacing that difference by its base value costs at most \(C\tau\lvert n\rvert_1\lVert X\rVert_{H^2_\tau}\) in \(L^2\) for displacement \(n\). The unshifted products cancel exactly by the affine test. This proves \eqref{eq:Q2}.
+
+The two constraints and projected gauge equations coincide. By \eqref{eq:Q2}, applying the weak constrained inverse to the equation for the difference of the lifts of the same coarse input \(B\) gives \(H^1_\tau\) error at most \(C\tau\lVert B\rVert_2\). For a unit source the uniform \(1/2\)-Hölder bound on both gradients converts this to a pointwise gradient error \(C\tau^{1/4}\). A maximum of size \(m\) persists on a ball of radius proportional to \(m^2\), giving \(L^2\) norm at least \(c m^4\) unless that radius is smaller than the mesh, in which case \(m=O(\tau^{1/2})\). Comparing each rooted density to its affine product at the root costs \(O(\tau^{1/2})\) by the translated-product formula and the same Hölder estimate. Summing with volume weights over descendants in a unit cell and polarizing unit sources gives coefficient error \(O(\tau^{1/4})\) for the assigned quadratic energy. Independently each coefficient is exponentially small in both input distances to the root. Interpolation of these bounds and summation in the two inputs show for the rooted quadratic tensors that
+
+\[
+ \sup_{\operatorname{dist}(\lambda,[0,1])<\eta_0}
+ \lVert F_{0,2;r}(\lambda)-F_{0,2;r}(0)\rVert_\mu
+ \le C(a/r)^{3/16}.
+ \tag{Q3}\label{eq:Q3}
+\]
+
+Here \(\mu\) is sufficiently small, and passing to independent tree inputs is just restricting to arrays zero on the tree edges. The choice \(3/16<1/4\) leaves a positive exponential weight. Cauchy's estimate on a smaller tube gives the same bound on the \(\lambda\) derivative.
+
+\subsection{Conditional integration to higher fixed order}\label{conditional-integration-to-higher-fixed-order}
+
+\textbf{A high but fixed order makes the sensitivity to small log errors controllable.} Use the same shell construction, keeping orders \(0\le\ell\le J_*\) with \(J_*=512\) and degrees \(2\le k\le 2J_*+2-2\ell\). This value is chosen for a simple numerical margin. Choose the temporal aspect ratio \(c_0\) small enough for the exact slab transport through index \(J_*-1\), maintaining the integer period condition. It is a parameter of the exact time representation. The KS thermal law of interest is unchanged. All constants in this proof may depend on \(J_*,c_0,s\). None depends on the number of refinement steps.
+
+For clarity, the following checks give the needed high-order version of the local bounds.
+
+\textbf{The logarithmic slab approximation} through \(J_*-1\) costs \(O(N_r t^{J_*})\) on its initial mesh, with \(t=Gr\). In the conditional Gaussian integral discard total weighted degrees at least \(2J_*\), assigning degree one to \(w\) and degree two to \(t\). Integration by parts still terminates because each added differentiated vertex increases the degree and a degree-preserving contraction removes two coordinates. The error is \(O(N_r t^{J_*})\) by the fixed moments and the connected derivative sums, now at finitely many larger orders.
+
+\textbf{A retained coefficient} of order \(\ell\) and field degree \(k\) can use at most \(k+2(\ell-j)\) derivatives of an order-\(j\) input. In particular the largest input field degree is \(2J_*+2\). This is the count from the Gaussian change of variables, including the two derivatives for the classical Hessian. Taylor remainders of the smooth trial interactions can use any larger fixed number of derivatives. They are finite sums of products of the smooth transported-coordinate functions with exponentially weighted kernels. No derivative of a discarded remainder is used.
+
+\textbf{At a regular field}, the first omitted term from the background expansion is bounded per root by
+
+\[
+ C t^{\,\ell-1+0.49(2J_*+3-2\ell)}
+ (1+\lvert\log t\rvert)^{2(2J_*+3-2\ell)} \le C' t^{496}.
+\]
+
+The smallest uncorrected power, at \(\ell=0\), is \(502.23\). Choosing a sufficiently large fixed multiple of \(\log(1/t)\) for the comparison box absorbs the distant tails. All gauge and inverse estimates require finitely many derivative orders only.
+
+\textbf{For the finer endpoint}, first apply the single-family finite induction at this larger order from \(h\) through \(a\). At \(a\) the coefficients are bounded uniformly and the accumulated log error is \(O(a^{493})\), since \(\sum_{h\le r\le a} N_r(Gr)^{496}\le C a^{493}\) on the geometric hierarchy. The same estimates hold for the seed \(S_0\). At mesh \(a\), the trial Taylor coefficients for \(S_0+\lambda D\) are the corresponding linear combinations of the two endpoint trial coefficients. For real \(\lambda\) their log error is bounded by the sum of the endpoint errors up to a constant. From then on, the regular positivity, local constraint and cutoff-margin estimates apply uniformly for real \(\lambda\), as the mixed Gaussian input has the same gaps and smoothing. The initial high-order estimates and successive positive fiber integrations give a total error at most \(C\sum_{a\le r\le b} N_r(Gr)^{496}\le C' b^{493}\), including the entire history through \(a\) in the constant.
+
+\textbf{Only the coefficients at the flat field need analytic continuation in \(\lambda\).} Their formulas involve a finite number of derivatives of fixed smooth coordinates at zero, and the inverses, square roots and logarithmic derivatives of the flat constrained Hessians. These latter matrices have uniform real gaps and exponential rows, including the projected auxiliary Gaussian directions. By \eqref{eq:Q3} and Cauchy on the tube their perturbations near any real \(\lambda\) are \(O(\lvert\Delta\lambda\rvert)\) in a fixed exponential row and column norm. Thus one smaller common tube suffices for the holomorphic resolvents at all steps. The real adjoints are continued as transposes, without conjugating \(\lambda\). There is no requirement to continue the cutoff function on links, the hard regular set, or the true probability law.
+
+At each degree the diagonal product estimate of the finite Taylor proof holds on the smaller tube by \eqref{eq:1} there. The remaining operations on the flat jets are finite polynomial contractions with the Gaussian inverse kernels. The envelope integral for assigning classical roots can use its own real parameter in \([0,1]\), independent of \(\lambda\). At zero this integral uses the same flat Hessian throughout. The boundedness and difference induction therefore applies over the whole tube without a further radius loss per scale. Concretely, the diagonal product has size \(C n^{4-\ell-2k}\), and after \eqref{eq:Q3} the slowest remaining decay is \(n^{-1}\). Once earlier entries have differences \(O((a/r)^{1/8})\) from their values at \(\lambda=0\), the sum for the next entry at mesh \(R\) is bounded by a constant times
+
+\[
+ (a/R)^{\ell+2k-4}+
+ \sum_{a\le r<R}(r/R)^{\ell+2k-4}(a/r)^{1/8}
+ \le C_{\ell,k}(a/R)^{1/8}.
+\]
+
+The sum runs over the grouped steps. The input difference at \(a\) is bounded, and the finite induction proves the claimed estimate for every higher entry. Cauchy's estimate now gives the same derivative bound on the real segment. In particular, writing \(\Phi_\lambda(B)\) for the resulting trial negative log density at \(b\) with its field-independent terms removed,
+
+\[
+ \sup_{\lambda,B}\lvert\partial_\lambda\Phi_\lambda(B)\rvert
+ \le C b^{-4}(a/b)^{1/8}=:M .
+ \tag{Q4}\label{eq:Q4}
+\]
+
+The estimate follows by summing the rooted bounds over \(O(b^{-3})\) cells and using at most one factor \(1/(Gb)\). All coordinates used in evaluating the tensors at a fixed \(B\) are independent of \(\lambda\).
+
+\newpage
+\subsection{Turning a log estimate into an absolute response estimate}\label{turning-a-log-estimate-into-an-absolute-response-estimate}
+
+\textbf{Convexity replaces differentiation of the discarded remainder.} Choose the two field-independent constants in \(S_i\) so \(\sup_\Omega\lvert D\rvert\le C a^{-4}=:D_*\). This is possible by the initial trial expansions and bounded local tensors on the common regular set, including the factor \(1/(Ga)\). Write \(g_\lambda(B)\) for the logarithm of the unnormalized pushforward density and \(z_\lambda=\log Z_\lambda\). A fixed coarea measure on each fiber suffices since \(Q\), \(\Omega\) and the reference Haar measure are independent of \(\lambda\). Both functions are convex in \(\lambda\), with slopes bounded in absolute value by \(D_*\). This follows by differentiating the exponential integral twice, giving the conditional or unconditional variance of \(D\). The derivative \(g'_\lambda(B)-z'_\lambda\) equals \(-R_\lambda(B)\). One may choose common versions of these functions for almost every \(B\) by disintegrating at \(\lambda=0\) and using the bounded exponential tilt. All the measures have equivalent support. The normalized log-increment inequalities below can be checked first for rational pairs of parameters on a common full-measure set, then extended by continuity of the true log integrals.
+
+The preceding positive density estimate gives \(g_\lambda(B)=c_\lambda-\Phi_\lambda(B)+e_\lambda(B)\) for a field-independent scalar \(c_\lambda\) and \(\lvert e_\lambda(B)\rvert\le E_*:=C b^{493}\). By \eqref{eq:Q4}, for \(v>0\) and \(0\le\lambda\le1-v\), the increment \(g_{\lambda+v}(B)-g_\lambda(B)\) is within \(Mv+2E_*\) of \(c_{\lambda+v}-c_\lambda\). Integrating the ratio of the unnormalized densities gives the same bound for \(z_{\lambda+v}-z_\lambda\). Thus the two increments differ by at most \(2Mv+4E_*\). For \(v\le\lambda\le1-v\) bracket \(g'_\lambda(B)\) between its backward and forward secants. Monotonicity of \(z'_\lambda\) yields
+
+\[
+ \lvert g'_\lambda(B)-z'_\lambda\rvert
+ \le 2M+4E_*/v+z'_{\lambda+v}-z'_{\lambda-v}.
+\]
+
+The last term is independent of \(B\). Its integral is at most \(4vD_*\), and the two boundary intervals contribute at most \(4vD_*\) by the trivial slope bound. This proves
+
+\[
+ \int_0^1\lVert R_\lambda\rVert_\infty\,d\lambda
+       \le 2M+4E_*/v+8vD_* .
+ \tag{Q5}\label{eq:Q5}
+\]
+
+With \(v=a^5\) and \(b\asymp a^{1/64}\), the three terms are respectively \(O(a^{31/512})\), \(O(a^{173/64})\) and \(O(a)\). This proves \eqref{eq:Q1}. In particular the bound comes from an integrable envelope uniform in the coarse background. A bound on a signed integral alone would not give this conclusion.

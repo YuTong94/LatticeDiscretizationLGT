@@ -1,0 +1,100 @@
+\section{Proof of the refinement theorem}\label{the-quantitative-cauchy-bound}
+
+We return to \eqref{eq:A}. The proof uses two different coarse lengths. The laws are compared at \(b\). We continue the blocking from \(b\) to \(S\) only to control the fluctuations that enter the observable. In particular no loop at spacing \(S\) enters the comparison.
+
+\subsection{One common lattice for all finer cutoffs}\label{sec:common-grid}
+
+Use units \(L=1\) until the end of the proof. Fix a sufficiently short aspect with integral initial time count. Choose the grouping \(s=2^k\) large enough for the estimates of Sections~3--6. Put \(d=k\log 2\). For any \(n'\ge n\) write
+\[
+ n'-n=\ell+kj,\qquad 0\le\ell<k,\qquad a/h=2^\ell s^j .
+\]
+If \(\ell>0\), the fine trajectory starts with a step of ratio \(2^\ell\). After that step, \(j\) full groups take it to \(a\). The bounds for the finitely many possible preliminary steps admit common constants. From \(a\) onwards both trajectories use exactly the same grids and blocking maps.
+
+Write \(x=\log(1/a)\) and \(y=\log(1/b)\). Choose \(b\) by full groups from \(a\), with
+\begin{equation}\tag{L0}\label{eq:L0}
+      x/64\le y<x/64+d\le x/48 .
+\end{equation}
+For large \(n\), subtracting \(d\lfloor(x-x/64)/d\rfloor\) from \(x\) gives such a \(y\). This directly constructs an allowed level \(i\) with \(n-i\) divisible by \(k\). Since \(i\to\infty\), the side counts are eventually divisible by 32 in all three directions, whatever the initial counts. In particular, the choice of \(b\) precedes the choice of \(n'\).
+
+The rooted quadratic coefficients at any common spacing \(r\ge a\) differ by at most \(C(a/r)^{3/16}\). To see uniformity in \(j\), sum the adjacent Gaussian estimates over the cutoffs \(a2^{-u}\) between \(h\) and \(a\), bounding the finite sum by \((a/r)^{3/16}\sum_{u\ge0}2^{-3u/16}\). The other coefficients are bounded when the fine trajectory reaches \(a\). The triangular comparison of Section~4 consequently applies with exponent \(1/8\).
+
+The two endpoint remainders each cost \(O(b^2)\) in the logarithm. The coefficient difference costs \(O(b^{-4}(a/b)^{1/8})\). A constant independent of the retained field cancels on normalization. In detail, if two positive densities on the common regular set have log ratio within \(D\) of a constant, their normalized ratio lies in \([e^{-2D},e^{2D}]\). Thus their total variation distance is at most \(e^{2D}-1=O(D)\) for \(D\le1\). Removing the restrictions adds at most the sum of the two failure probabilities from \eqref{eq:R4}. Absorbing polynomial factors into the exponential gives
+\begin{equation}\tag{L1}\label{eq:L1}
+\begin{aligned}
+ d_{\TV}(\mu_{a,b},\mu_{h,b})
+ &\le C\left(b^2+b^{-4}(a/b)^{1/8}+e^{-c b^{-0.02}}\right)\\
+ &\le B e^{-x/32}.
+\end{aligned}
+\end{equation}
+Indeed \(2y\ge x/32\) and \(4y-(x-y)/8\le-5x/128\) by \eqref{eq:L0}. The last term is smaller than either exponential in \(x\) for large \(x\). The estimate holds for every \(h\le a\) on the dyadic sequence.
+
+\subsection{Comparison of the observables}\label{sec:common-observable}
+
+Continue by full groups from \(b\) to \(S\) and put \(z=\log(1/S)\). We will take \(z\to\infty\) and \(z=O(\log x)\), so \(y\ge Kz\) eventually for every fixed \(K\), in particular \(b^{2/5}\ll S\). The following argument applies to either microscopic spacing \(r=a,h\). Write \(D_r=|F_r-F_b(B_{r,b})|\), so \(0\le D_r\le2\).
+
+First condition on regularity through \(S\). The change in the expectation of \(D_r\) costs at most twice the failure probability, bounded by \(Ce^{-c S^{-0.02}}\) by \eqref{eq:R4}. Keep the exact conditional terminal marginal at \(S\) and replace the successive conditional laws below \(S\) by the restricted trial transitions of Section~4. The density of the true conditional history relative to this trial history is at most \(e^{C S^2}\). We apply this multiplicative bound to a nonnegative error. In particular, it contributes no additive \(O(S^2)\) to the comparison.
+
+In the periodic gauge of \eqref{eq:U1} the initial physical connection is bounded by \(C S^{-0.755}\), which is at most \(C S^{-0.8}\) for \(S\le1\). Rescale the fluctuation coordinate by \(1/\sqrt G\) so that its Gaussian variance is the current mesh. All powers of the fixed coupling enter the constants. The linear response in link angles from \(R\) to \(r'\) is \((r'/R)T_{r',R}\) in the gauge of Section~8. The simultaneous color symmetry cancels the linear term of the scalar potential. The bounds on the Taylor coefficients and the local change of variables are uniform in the microscopic starting level.
+
+The reconstruction need only agree with the local charts up to the first unsuccessful transition. On a stopped history continue to draw fresh independent standard normals. At each stage their conditional distribution given the past is the same product law, so their joint law is unrestricted. We may apply the polynomial estimates under that law and then intersect the resulting event with success of the couplings. The coupling loss, including the cost of leaving the restricted fiber, enters additively through \(D_r\le2\).
+
+Consequently on one event of trial probability at least \(1-Ce^{-c e^{z/200}}\), the two lattice fields meet \eqref{eq:H1} for the actual Wilson stencil, and \eqref{eq:T2} holds with \(1\le M\le A e^{10z}\). Set
+\[
+ \delta=b^{1/10},\qquad k_{\rm f}=10^6,\qquad
+ H=A(1+A)^{k_{\rm f}}+1,
+\]
+taking \(A\ge2\) large enough for the deterministic estimate. The time restriction in \eqref{eq:H2} holds uniformly. Indeed, \(b^2\le\delta\) and
+\[
+ \log\!\left(\delta(1+M)^{k_{\rm f}}\right)
+ \le -y/10+k_{\rm f}\log(1+A)+10k_{\rm f}z\longrightarrow-\infty .
+\]
+At this \(\delta\), the four errors in \eqref{eq:H2} are bounded in sum by
+\[
+ M e^{-0.09y}+e^{-0.017y}+e^{-0.947y}+e^{-1.8735y}
+ \ \le\ (A+3)e^{10z-0.017y}.
+\]
+The stability factor is absorbed using
+\(A(1+M)^{k_{\rm f}}+10z\le H e^{10^7 z}\).
+On the complementary event use \(D_r\le2\). After multiplying by the bounded likelihood ratio and adding the regularity loss, we obtain, with fixed \(A\) enlarged and \(q>0\) decreased if necessary,
+\begin{equation}\tag{L2}\label{eq:L2}
+ \E_r D_r\le
+ (A+3)\exp\!\left(H e^{10^7z}-\tfrac{17}{1000}y\right)
+ +2(1+A^2)\exp\!\left(-q e^{z/200}\right).
+\end{equation}
+This is the bound \(C\{b^{0.017}e^{C S^{-10^7}}+e^{-c S^{-0.005}}\}\) in mesh variables. The same fixed constants work at both endpoints and for every depth of the finer trajectory.
+
+\subsection{Balancing stability and probability}\label{sec:balance}
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+Round \(10^{-8}\log x\) upwards to the first allowed \(z\) on the hierarchy through \(y\). More explicitly, subtract \(d\lfloor(y-10^{-8}\log x)/d\rfloor\) from \(y\). For all sufficiently large \(x\),
+\[
+ 10^{-8}\log x\le z<10^{-8}\log x+d\le2\cdot10^{-8}\log x .
+\]
+Here too the terminal level tends to infinity and is independent of the finer endpoint. The lower and upper bounds on \(z\) have different purposes. They give, respectively,
+\[
+ e^{z/200}\ge x^{5\cdot10^{-11}},
+ \qquad
+ H e^{10^7z}-17y/1000
+     \le Hx^{1/5}-17x/64000 .
+\]
+The second expression is bounded above by \(-c_1x\) for large \(x\), with \(c_1>0\). Substitution of \eqref{eq:L1} and both instances of \eqref{eq:L2} into \eqref{eq:A} proves \eqref{eq:P} with \(\kappa=10^{-11}\), since \(x=\log(L/a)\) in physical units. The Cauchy and limit arguments of \secref{spatial-convergence} give \eqref{eq:Plimit}.
+\end{proof}
+
+More generally, if the stability exponent in \eqref{eq:L2} has the form \(C S^{-C_2}\), the choice \(S\asymp(\log(1/b))^{-\zeta}\) works for \(0<\zeta<1/(1+C_2)\) and gives \(\kappa=0.005\zeta\). Only a logarithmic modulus follows from the same balance if the exceptional probability is bounded by a fixed positive power of \(S\).
+
+\begin{corollary}[A second choice of terminal mesh]\label{cor:sharper}
+For the same correlations and limit, \eqref{eq:P} and \eqref{eq:Plimit} also hold with \(\kappa=5\cdot10^{-10}\), with possibly different constants and threshold.
+\end{corollary}
+\begin{proof}
+Keep \(y\) and round \emph{downwards} on the same progression to obtain \(z\) with
+\[
+  z_* - d\le z\le z_*,\qquad
+  z_*=\frac{\log x-\log(10^4 H)}{10^7}.
+\]
+The regularity and time restrictions still hold because \(z\to\infty\) and \(z=O(\log x)\). Now \(H e^{10^7z}\le x/10^4\), whereas \(17y/1000\ge17x/64000>x/10^4\). The probability exponent satisfies
+\[
+ q e^{z/200}\ge
+ q\exp\!\left[-\frac{d+10^{-7}\log(10^4 H)}{200}\right]\,
+ x^{1/2000000000}.
+\]
+The coefficient of this power is positive and independent of both cutoffs. Apply \eqref{eq:A} once more and pass to the same limit.
+\end{proof}

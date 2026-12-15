@@ -1,0 +1,30 @@
+\section{A global small gauge on the three-dimensional SU(2) torus}\label{a-global-small-gauge-on-the-three-dimensional-su2-torus}
+
+\textbf{Lemma.} Let the periodic cubical lattice have three side counts \(n_i\ge4\) and \(n=\min_i n_i\). Suppose every plaquette has class angle at most \(\delta\). There is a periodic vertex gauge \(g\) such that every link obeys
+
+\[
+ d(I,g(x)U_{xy}g(y)^{-1})\le C(\sqrt\delta+n^{-1}).
+\]
+
+Here \(d\) is the round distance on \(SU(2)=S^3\), with diameter \(\pi\). The constant is absolute. No restriction on the three winding holonomies is needed. The same conclusion on a fixed-shape torus follows with any comparable side parameter.
+
+\textbf{Choose a coarse skeleton at the curvature scale.} Put \(\ell=\lfloor\min(\delta^{-1/2},n/4)\rfloor\), interpreting the first term as infinity at zero curvature. If \(\ell\) is below a fixed absolute threshold, the diameter bound suffices after increasing \(C\). Otherwise split each cyclic coordinate into consecutive intervals of integer lengths between \(\ell\) and \(2\ell\), by absorbing the remainder in the last of \(\lfloor n_i/\ell\rfloor\) intervals. This gives embedded rectangular cells with common faces. We have \(\ell\delta\le1/\ell\) and \(1/\ell\le C(\sqrt\delta+n^{-1})\).
+
+\textbf{Each closed coarse cube has a small axial gauge.} For a cube \(Q\), let \(T_Q(x)\) be the transporter from its lower corner to \(x\), following the coordinate directions in fixed order. For a positive edge \(x y\) inside \(Q\), commute the final step of the path \(T_Q(x)U_{xy}\) left past the steps in later directions until obtaining \(T_Q(y)\). Each interchange changes the product by at most \(\delta\) in the bi-invariant distance. At most \(4\ell\) interchanges are required. Consequently
+
+\[
+ d(I,T_Q(x)U_{xy}T_Q(y)^{-1})\le4\ell\delta\le4/\ell .
+ \tag{U1}\label{eq:U1}
+\]
+
+The argument includes tangential edges on the boundary and the reversed orientations. Adjacent cubes need not have compatible axial gauges.
+
+\textbf{The required extension is quantitative in dimensions two and three.} On a coarse \(k\)-cell, \(k=2,3\), assume values in \(S^3\) are prescribed at the boundary grid vertices with distance at most \(A/\ell\) on boundary grid edges. They extend to all grid vertices with distance at most \(C(A)/\ell\) along every edge. To prove this, divide all coordinates by \(\ell\), obtaining a box with side lengths in \([1,2]\). Multilinearly interpolate in \(\mathbb R^4\) on each boundary grid cell and normalize back to \(S^3\). When \(\ell\ge4k(A+1)\), the convex combinations have norm at least \(1/2\), and the interpolation is \(C_k(A+1)\)-Lipschitz. This holds on each face by the derivative bound on each grid cell, and globally because boundary path distance on these boxes is bounded by a constant times Euclidean distance. For adjacent faces one can pass through their common face, and opposite faces are separated by at least one. For smaller \(\ell\) the assertion follows by arbitrary extension and the diameter bound.
+
+The interpolated boundary omits a ball of radius bounded below in terms of \(A\). Cover each of its finitely many domain faces by \(O_A(\varepsilon^{-(k-1)})\) sets whose images have diameter at most \(\varepsilon\). Their spherical \(2\varepsilon\)-balls have total volume \(O_A(\varepsilon^{4-k})\), strictly below the volume of \(S^3\) for a sufficiently small fixed \(\varepsilon(A)>0\). Choose a point outside these balls. Stereographic projection from that point is Lipschitz with constant depending only on \(A\) on the image, as follows directly from the denominator \(1-\langle x,p\rangle\) in its formula. Extend each projected real coordinate into the box by \(\inf_{y\in\partial Q}(f(y)+K\lvert x-y\rvert)\), with \(K\) its Lipschitz constant. Inverse stereographic projection is globally Lipschitz for the round metric, by its conformal factor \(2/(1+\lvert z\rvert^2)\). Restricting back to grid vertices proves the extension. This gives uniform control of the extensions corresponding to \(\pi_1(S^3)=\pi_2(S^3)=0\).
+
+\textbf{Construct the periodic gauge by increasing cell dimension.} Fix \(g=I\) at the coarse vertices. For each coarse edge select one incident cube \(Q\), and express the prescribed endpoint values in its frame as \(f(x)=g(x)T_Q(x)^{-1}\). Join the endpoint values by a shortest geodesic traversed in equal steps along the coarse edge. Then \(d(f(x),f(y))\le\pi/\ell\) for neighbor vertices. Set \(g=fT_Q\) at the newly filled vertices. By \eqref{eq:U1} each transformed edge has angle at most \((\pi+4)/\ell\).
+
+Next process each coarse face once, using any incident cube \(Q\). Suppose already constructed boundary edges have transformed angle at most \(A/\ell\). In this cube's frame the prescribed \(f=gT_Q^{-1}\) on the boundary then has neighboring distances at most \((A+4)/\ell\) by \eqref{eq:U1} and the triangle inequality. Extend \(f\) by the preceding result and set \(g=fT_Q\) on the face interior. Every new transformed edge has angle at most \((C(A+4)+4)/\ell\). The same step fills each cube from its boundary. There are only three stages, and the constants remain absolute. Each common cell is processed once on the periodic quotient and all later extensions preserve its values. This proves the lemma.
+
+\textbf{Scope.} The construction supplies existence, and a Borel choice is possible by using the first admissible point of a countable dense set in the omitted-ball argument and a fixed tie-breaking rule at antipodal endpoints. The bound does not provide a smooth, Lipschitz, local or gauge-equivariant selection as a function of the original links.

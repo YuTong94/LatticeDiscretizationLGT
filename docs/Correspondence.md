@@ -1,0 +1,69 @@
+# Manuscript and Lean correspondence
+
+The table links [the paper](../paper/KS_spatial_refinement.tex) to declarations in the compiled Lean environment. The scope column records what the named declarations cover. Existence and declaration kind are checked by [the index tool](../paper/check.py). The mathematical interpretation requires reading the statements. See also the [model audit](ModelAudit.md) and the [change log](MathematicalChanges.md).
+
+This is an interim index with 36 of 124 labels mapped.
+
+* **Checked** — Lean proves the indicated statement, possibly with different notation.
+* **Derived** — The text deduces the assertion from the listed checked results.
+* **Special case** — The proof used for (P) checks the stated specialization only.
+* **Alternative** — Lean proves the needed conclusion by a different argument. The listed result specifies its scope.
+* **Context** — Definition, explanatory calculation or literature context.
+* **Optional** — Part of the other approach in Section 11. The absolute response proof is outside the formal result.
+* **Open** — An additional hypothesis suggested for future work. It is not an input to (P).
+
+## 1. The model and the refinement theorem
+
+| Source | Status | Scope | Lean |
+| --- | --- | --- | --- |
+| [the-result-and-the-two-comparisons](../paper/sections/01-model.tex#L1) | Context | Physical data and two sources of error. | [`KS.PhysicalParameters`](../KSRefinement/PhysicalExistence.lean)<br>[`KS.Model.compare_blocked`](../KSRefinement/ReplayBalance.lean) |
+| [sec:hamiltonian](../paper/sections/01-model.tex#L6) | Checked | Construction of the physical sector and self-adjoint operator, including the test domain and eigenvectors. | [`KS.Paper.physical_space`](../KSRefinement/PaperTrace.lean)<br>[`KS.Hamiltonian.Poly.physical_selfadjoint`](../KSRefinement/PhysicalSector.lean)<br>[`KS.Hamiltonian.Poly.Graph.in_operator`](../KSRefinement/Identification.lean)<br>[`KS.Hamiltonian.Spectrum.physical_eigen`](../KSRefinement/Identification.lean) |
+| [(hamiltonian)](../paper/sections/01-model.tex#L34) | Checked | The Pauli basis, left translations, negative Casimir and the two equivalent magnetic coefficients. | [`KS.Paper.rotation_matrix`](../KSRefinement/PaperPauli.lean)<br>[`KS.Paper.rotate_matrix`](../KSRefinement/PaperHamiltonian.lean)<br>[`KS.Paper.derivatives`](../KSRefinement/PaperHamiltonian.lean)<br>[`KS.Paper.electric`](../KSRefinement/PaperHamiltonian.lean)<br>[`KS.Paper.magnetic`](../KSRefinement/PaperHamiltonian.lean)<br>[`KS.Paper.hamiltonian`](../KSRefinement/PaperHamiltonian.lean)<br>[`KS.Hamiltonian.bare_coupling`](../KSRefinement/Hamiltonian.lean) |
+| [spatial-flow-observable](../paper/sections/01-model.tex#L53) | Checked | The exact spatial flow and the scaled rectangles. The Fourier interpretation is explanatory. | [`KS.Wilson.Rectangle.onMesh`](../KSRefinement/Wilson.lean)<br>[`KS.Wilson.fundamentalEquiv`](../KSRefinement/Wilson.lean)<br>[`KS.Wilson.holonomy_gauge`](../KSRefinement/Wilson.lean)<br>[`KS.Energy.exists_continuous_flow`](../KSRefinement/WilsonODE.lean)<br>[`KS.Energy.Solves.equivariant`](../KSRefinement/FlowGauge.lean) |
+| [(flow)](../paper/sections/01-model.tex#L58) | Checked | Product metric, directional derivative on one bond, exact gradient, coefficient and right derivative at zero. | [`KS.Paper.metric`](../KSRefinement/PaperPauli.lean)<br>[`KS.Paper.frame`](../KSRefinement/PaperFrame.lean)<br>[`KS.Paper.cost_hasDerivAt`](../KSRefinement/PaperFlow.lean)<br>[`KS.Paper.gradient`](../KSRefinement/PaperFlow.lean)<br>[`KS.Paper.flow`](../KSRefinement/PaperFlow.lean)<br>[`KS.Energy.energy_hasDerivWithinAt`](../KSRefinement/Energy.lean) |
+| [(correlation)](../paper/sections/01-model.tex#L101) | Checked | Two convergent diagonal sums, a positive denominator, half traces and product on the same physical configuration. | [`KS.Paper.inserted`](../KSRefinement/PaperTrace.lean)<br>[`KS.Paper.uninserted`](../KSRefinement/PaperTrace.lean)<br>[`KS.Paper.traces`](../KSRefinement/PaperTrace.lean)<br>[`KS.Model.loop_multiplier`](../KSRefinement/WilsonLoopOperators.lean)<br>[`KS.Model.insertionOperator_prod`](../KSRefinement/WilsonLoopOperators.lean)<br>[`KS.Paper.thermal_eq`](../KSRefinement/PaperTrace.lean)<br>[`KS.Paper.empty`](../KSRefinement/PaperTrace.lean) |
+| [spatial-convergence](../paper/sections/01-model.tex#L109) | Checked | All initial periods, a positive physical mesh, arbitrary finer cutoffs and absolute summability of the errors. | [`KS.Paper.parameters`](../KSRefinement/PaperStatement.lean)<br>[`KS.Paper.level`](../KSRefinement/PaperStatement.lean)<br>[`KS.PhysicalParameters.trace_summable`](../KSRefinement/PhysicalTraceBounds.lean) |
+| [thm:main](../paper/sections/01-model.tex#L111) | Checked | Explicit statement in physical units with all four basis choices, the limit and both bounds. | [`KS.Paper.theorem_P`](../KSRefinement/PaperStatement.lean)<br>[`KS.PhysicalParameters.theorem_P`](../KSRefinement/PhysicalTraceBounds.lean) |
+| [(P)](../paper/sections/01-model.tex#L113) | Checked | The constants precede the finer level. The version without a basis uses the same Gibbs trace. | [`KS.PhysicalParameters.theorem_P`](../KSRefinement/PhysicalTraceBounds.lean)<br>[`KS.PhysicalParameters.correlation_refinement`](../KSRefinement/PhysicalCorrelations.lean) |
+| [(Plimit)](../paper/sections/01-model.tex#L118) | Checked | A single real limit with the same constants as in the pair estimate. | [`KS.PhysicalParameters.tendsto_correlation`](../KSRefinement/PhysicalCorrelations.lean)<br>[`KS.PhysicalParameters.limit_unit`](../KSRefinement/PhysicalCorrelations.lean)<br>[`KS.Paper.theorem_P`](../KSRefinement/PaperStatement.lean) |
+| [cor:connected](../paper/sections/01-model.tex#L128) | Checked | Covariance of two products and finite joint cumulants with the same exponent. | [`KS.PhysicalParameters.connected_refinement`](../KSRefinement/PhysicalConnected.lean)<br>[`KS.PhysicalParameters.cumulant_refinement`](../KSRefinement/PhysicalCumulants.lean) |
+| [why-a-common-intermediate-scale-helps](../paper/sections/01-model.tex#L148) | Context | The two laws and the observable errors use the same blocking maps. | [`KS.Model.blocked`](../KSRefinement/PhysicalGrid.lean)<br>[`KS.Model.meanDiscrepancy`](../KSRefinement/PhysicalComparisonBounds.lean)<br>[`KS.PhysicalParameters.comparison_bounds`](../KSRefinement/PhysicalComparisonBounds.lean) |
+| [exact-spacetime-representation](../paper/sections/01-model.tex#L149) | Checked | Arbitrary positive temporal subdivision, no Trotter limit and uniqueness of the law at each fixed set of parameters. | [`KS.PhysicalParameters.exact_trace`](../KSRefinement/PhysicalExistence.lean)<br>[`KS.PhysicalParameters.subdivision`](../KSRefinement/PhysicalExistence.lean)<br>[`KS.Model.laws_eq`](../KSRefinement/Identification.lean)<br>[`KS.Model.trace_independent`](../KSRefinement/Identification.lean) |
+| [(A)](../paper/sections/01-model.tex#L158) | Checked | Comparison on a common lattice with total variation defined by events and the factor two for bounded insertions. | [`KS.Comparison.tv`](../KSRefinement/Comparison.lean)<br>[`KS.Model.compare_blocked`](../KSRefinement/ReplayBalance.lean) |
+
+## 10. Proof of the refinement theorem
+
+| Source | Status | Scope | Lean |
+| --- | --- | --- | --- |
+| [the-quantitative-cauchy-bound](../paper/sections/10-comparison.tex#L1) | Checked | Both rates for the spatial Wilson loops with no comparison estimates assumed. | [`KS.PhysicalParameters.spatial_refinement`](../KSRefinement/PhysicalSpatialRefinement.lean)<br>[`KS.Paper.theorem_P`](../KSRefinement/PaperStatement.lean) |
+| [sec:common-grid](../paper/sections/10-comparison.tex#L5) | Checked | Choose the short aspect and grouping, then align an arbitrary finer level by division with remainder. | [`KS.PhysicalParameters.short_eventually`](../KSRefinement/PhysicalTrajectory.lean)<br>[`KS.PhysicalParameters.trajectory_exists`](../KSRefinement/PhysicalTrajectory.lean)<br>[`KS.preliminary_step`](../KSRefinement/Scales.lean) |
+| [(L0)](../paper/sections/10-comparison.tex#L14) | Checked | Integer rounding using the prescribed congruence class, with the logarithmic grid bounds. | [`KS.level_physical`](../KSRefinement/Scales.lean)<br>[`KS.round_level`](../KSRefinement/Scales.lean)<br>[`KS.choose_scales_rounded`](../KSRefinement/Scales.lean) |
+| [(L1)](../paper/sections/10-comparison.tex#L22) | Checked | The physical bound is uniform in every finer level. The intermediate regular estimate and removal of the restriction are separate. | [`KS.Model.grid_tv_regular`](../KSRefinement/PhysicalGrid.lean)<br>[`KS.Model.grid_power`](../KSRefinement/PhysicalGrid.lean)<br>[`KS.PhysicalParameters.blocked_power`](../KSRefinement/PhysicalTrajectory.lean)<br>[`KS.PhysicalParameters.comparison_bounds`](../KSRefinement/PhysicalComparisonBounds.lean) |
+| [sec:common-observable](../paper/sections/10-comparison.tex#L31) | Checked | Reconstruction, joint heat comparison and stability for the actual fixed stencil. | [`KS.PhysicalParameters.Trajectory.replay_draws`](../KSRefinement/PhysicalDraws.lean)<br>[`KS.Tile.Route.pair_data_uniform`](../KSRefinement/StencilPair.lean)<br>[`KS.SpatialFlow.Local.spatial_estimate`](../KSRefinement/WilsonSpatialEstimate.lean) |
+| [(L2)](../paper/sections/10-comparison.tex#L59) | Checked | The error in the unrestricted law after coupling, before and after rounding the two cutoffs. | [`KS.Stability.reduce`](../KSRefinement/Stability.lean)<br>[`KS.PhysicalParameters.Trajectory.observable_cost`](../KSRefinement/PhysicalComparisonBounds.lean)<br>[`KS.PhysicalParameters.comparison_bounds`](../KSRefinement/PhysicalComparisonBounds.lean) |
+| [sec:balance](../paper/sections/10-comparison.tex#L66) | Checked | Uniform small-time condition, the terminal scale interval and the stated exponent. | [`KS.time_window`](../KSRefinement/Cutoffs.lean)<br>[`KS.choose_scales_rounded`](../KSRefinement/Scales.lean)<br>[`KS.PhysicalParameters.theorem_P`](../KSRefinement/PhysicalTraceBounds.lean) |
+| [cor:sharper](../paper/sections/10-comparison.tex#L84) | Checked | A second terminal mesh yields a stronger exponent with the same limit. | [`KS.TerminalScale.rounded`](../KSRefinement/TerminalScale.lean)<br>[`KS.TerminalScale.estimate`](../KSRefinement/TerminalScale.lean)<br>[`KS.PhysicalParameters.theorem_P_sharper`](../KSRefinement/PhysicalSharperRate.lean) |
+
+## 11. An alternative argument by conditional response
+
+| Source | Status | Scope | Lean |
+| --- | --- | --- | --- |
+| [absolute-conditional-response-on-a-common-regular-history](../paper/sections/11-response.tex#L1) | Optional | The conditional interpolation route is absent from the dependency closure of the main theorem. | [`KS.Response.Interpolation.tv`](../KSRefinement/Interpolation.lean) |
+| [the-common-interpolation-domain](../paper/sections/11-response.tex#L7) | Optional | Abstract law and normalization assuming the specified common domain. | [`KS.Response.Interpolation.prob`](../KSRefinement/Interpolation.lean)<br>[`KS.Response.Interpolation.equivalent`](../KSRefinement/Interpolation.lean) |
+| [(Q1)](../paper/sections/11-response.tex#L40) | Optional | Conditional response to total variation and rounding, given the interpolation hypotheses. | [`KS.Response.q1`](../KSRefinement/RoundedResponse.lean)<br>[`KS.Response.tv_from_response`](../KSRefinement/ResponseTV.lean)<br>[`KS.Response.Interpolation.tv`](../KSRefinement/Interpolation.lean) |
+| [the-quadratic-action-throughout-the-interpolation](../paper/sections/11-response.tex#L47) | Optional | Uniform estimates along the interpolated quadratic actions are outside the checked endpoint argument. | — |
+| [(Q2)](../paper/sections/11-response.tex#L85) | Optional | Mixed-action approximation along the interpolating family. | — |
+| [(Q3)](../paper/sections/11-response.tex#L96) | Optional | Uniform comparison along the interpolation. Endpoint results alone do not imply this. | — |
+| [conditional-integration-to-higher-fixed-order](../paper/sections/11-response.tex#L101) | Optional | The higher-order comparison belongs to the optional response estimate. | — |
+| [(Q4)](../paper/sections/11-response.tex#L137) | Optional | Uniform slope bound required for this alternative. | — |
+| [turning-a-log-estimate-into-an-absolute-response-estimate](../paper/sections/11-response.tex#L143) | Optional | The abstract tilt calculations are checked with hypotheses on the log integrals. | [`KS.Response.of_bounded_tilt`](../KSRefinement/Tilt.lean)<br>[`KS.Response.response_lipschitz`](../KSRefinement/Tilt.lean) |
+| [(Q5)](../paper/sections/11-response.tex#L159) | Optional | Abstract secant bound with supplied error and derivative budgets. | [`KS.Response.q5`](../KSRefinement/Tilt.lean) |
+
+## 12. Scope, verification and an open estimate
+
+| Source | Status | Scope | Lean |
+| --- | --- | --- | --- |
+| [context-and-priority-checks](../paper/sections/12-discussion.tex#L1) | Context | Scope of the physical result and its conditional alternatives. | [`KS.Paper.theorem_P`](../KSRefinement/PaperStatement.lean) |
+| [sec:context](../paper/sections/12-discussion.tex#L3) | Context | Bibliographic context. The cited continuum results are independent of this proof. | — |
+| [where-to-check-the-argument](../paper/sections/12-discussion.tex#L9) | Context | Cell stationarity, reflection on the original law, and Gaussian estimates under the unrestricted law. | [`KS.Tile.ShellChart.sum_slope`](../KSRefinement/ClassicalSlope.lean)<br>[`KS.Model.R3`](../KSRefinement/ExactBoard.lean)<br>[`KS.Tile.Route.Segment.t3`](../KSRefinement/RouteResidual.lean)<br>[`KS.Tile.Route.uniform_T4`](../KSRefinement/RouteT4.lean) |
+| [what-would-give-a-power-law](../paper/sections/12-discussion.tex#L24) | Open | A moment estimate on the amplification is unproved. The established result uses deterministic stability. | — |
