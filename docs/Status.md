@@ -5,6 +5,7 @@
 ## Final statements
 
 * [`PhysicalParameters.theorem_P`](../KSRefinement/PhysicalTraceBounds.lean) gives both estimates of §1.3 in complex norm with a single choice of constants preceding both refinement levels and basis choices. The exponent is $10^{-11}$.
+* [`PhysicalParameters.theorem_P_sharper`](../KSRefinement/PhysicalSharperRate.lean) proves both bounds with exponent $5\cdot 10^{-10}$ by [changing the terminal scale](Comparison.md#a-sharper-logarithmic-exponent). The limit is unchanged.
 * [`PhysicalParameters.correlation_refinement`](../KSRefinement/PhysicalCorrelations.lean) requires only the physical data and rectangle list. [`Model.physical_trace_refinement`](../KSRefinement/ModelRefinement.lean) transfers the same result to all choices of finite-lattice spectral and heat data satisfying their defining equations.
 * [`PhysicalParameters.product_refinement`](../KSRefinement/PhysicalTraceBounds.lean) uses the product of physical multiplication operators. [Two-loop covariance](../KSRefinement/PhysicalConnected.lean) and [finite joint cumulants](../KSRefinement/PhysicalCumulants.lean) inherit the quantitative bound.
 

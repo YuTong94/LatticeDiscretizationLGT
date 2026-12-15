@@ -17,6 +17,8 @@ $$
 
 The constants are independent of both cutoff levels and of the Hilbert bases used to compute the traces. The series of errors against $v$ and the series of consecutive absolute differences are summable. The comparison gives no numerical cutoff for a given accuracy.
 
+[An additional Lean result](KSRefinement/PhysicalSharperRate.lean) proves the same bounds with the larger exponent $5\cdot 10^{-10}$. The [scale calculation](docs/Comparison.md#a-sharper-logarithmic-exponent) uses the two error estimates from §10. The limit is unchanged.
+
 | Lean theorem in `KS.PhysicalParameters` | What it proves |
 | --- | --- |
 | [`spatial_refinement`](KSRefinement/PhysicalSpatialRefinement.lean) | Cauchy convergence, both rates and absolute summability for the real part of the normalized trace. |

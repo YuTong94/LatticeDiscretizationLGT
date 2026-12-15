@@ -4,6 +4,8 @@
 
 **The dyadic spatial refinement estimate (P) is proved from the physical data.** [`KS.PhysicalParameters.theorem_P`](KSRefinement/PhysicalTraceBounds.lean) states the two inequalities of §1.3 in complex norm with exponent $10^{-11}$. Its constants precede the two cutoff levels and the two basis choices. [`correlation_refinement`](KSRefinement/PhysicalCorrelations.lean) gives the Cauchy property, both bounds and absolute summability without a basis argument.
 
+[A sharper choice of terminal grid](docs/Comparison.md#a-sharper-logarithmic-exponent) gives the exponent $5\cdot 10^{-10}$ for the same normalized trace and limit. [The joint comparison](KSRefinement/PhysicalComparisonBounds.lean) verifies both estimates of §10 at once, uniformly in all finer levels.
+
 There are no additional mathematical estimates assumed in these results. Section 11 is outside the main argument. The [theorem index](docs/TheoremIndex.md) retains earlier conditional formulations, including the separate response criterion. The supplied manuscript remains unchanged.
 
 ## How the last estimates fit together
@@ -24,6 +26,7 @@ The proof does not construct a continuum Gibbs operator or give numerical consta
 
 | Revision | Verified result |
 | --- | --- |
+| `b56be2c` | Physical estimates (L1) and (L2) on one common grid, for all finer levels. |
 | `b218265` | Direct type check for (P), dependency check for the eight main proofs and kernel replay. |
 | `9e8e99e` | Arbitrary physical realizations and positive finite orders of connected correlations. |
 | `51fdb55` | Literal product of multiplication operators, complex trace bounds, basis-free correlation and two-loop covariance. |

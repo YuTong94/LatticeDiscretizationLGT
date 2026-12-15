@@ -65,6 +65,24 @@ $$
 
 Here $B_i$ is [the endpoint map](../KSRefinement/BinaryGrid.lean) used to define [the blocked measures](../KSRefinement/PhysicalGrid.lean) and [the observable discrepancy](../KSRefinement/ReplayObservation.lean). The expectation is under the full law at level $m$. Setting $m=n$ gives the other expectation in (A). [`Trajectory.observable_cost`](../KSRefinement/PhysicalComparisonBounds.lean) also states the observable bound before rounding, for any common and terminal levels satisfying the scale conditions and the time window. This permits a new choice of terminal grid while keeping the same common level $i$.
 
+### A sharper logarithmic exponent
+
+The manuscript takes $z$ of order $10^{-8}\log x$. The pre-rounding estimate in [PhysicalComparisonBounds](../KSRefinement/PhysicalComparisonBounds.lean) also permits the following choice. Set $H=A(1+A)^{10^6}+1$ as above and let $d=k\log 2$, the spacing between successive grouped levels. [TerminalScale](../KSRefinement/TerminalScale.lean) rounds on the hierarchy through $i$ to obtain
+
+$$
+ \frac{\log x-\log(10^4 H)}{10^7} - d
+ \le z\le \frac{\log x-\log(10^4 H)}{10^7}.
+$$
+
+The time window still holds for large $x$ because $y\ge x/64$ and $0\le z\le\log x$. Now $H e^{10^7 z}\le x/10^4$ while $17y/1000\ge17x/64000$. Consequently the first term in the observable estimate is exponentially small in $x$. For the second term,
+
+$$
+ q e^{z/200} \ge q \exp\!\left(-\frac{d+\log(10^4 H)/10^7}{200}\right)
+             x^{1/2000000000}.
+$$
+
+The coefficient of this power of $x$ is positive and independent of both cutoffs. [PhysicalSharperRate](../KSRefinement/PhysicalSharperRate.lean) proves both estimates with $\kappa=5\cdot10^{-10}$ and the same limit. This improves the exponent by a factor of 50. The constants and threshold can change. There is no claim of optimality or of a power law in the mesh.
+
 ### The response argument in §11
 
 This earlier conditional alternative is outside the scope of the main proof. [Audit.lean](../Audit.lean) checks the transitive dependencies of the physical theorems to confirm that they do not use it.

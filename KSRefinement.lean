@@ -815,6 +815,7 @@ import KSRefinement.PhysicalProlongation
 import KSRefinement.PhysicalRay
 import KSRefinement.PhysicalReplay
 import KSRefinement.PhysicalSector
+import KSRefinement.PhysicalSharperRate
 import KSRefinement.PhysicalSpatialRefinement
 import KSRefinement.PhysicalTrace
 import KSRefinement.PhysicalTraceBounds
@@ -1284,6 +1285,7 @@ import KSRefinement.TensorRows
 import KSRefinement.Tent
 import KSRefinement.TentMoment
 import KSRefinement.TentWeights
+import KSRefinement.TerminalScale
 import KSRefinement.TestGraph
 import KSRefinement.Thermal
 import KSRefinement.TileBalance

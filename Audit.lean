@@ -1574,6 +1574,14 @@ example {N : ℕ} [NeZero N] (p : KS.PhysicalParameters N) (γ : List KS.Wilson.
 #check KS.PhysicalParameters.Trajectory.observable_cost
 #check KS.PhysicalParameters.comparison_bounds
 #print axioms KS.PhysicalParameters.comparison_bounds
+#check KS.TerminalScale.window
+#check KS.TerminalScale.rare_bound
+#check KS.TerminalScale.stability_bound
+#check KS.TerminalScale.rounded
+#check KS.TerminalScale.estimate
+#check KS.PhysicalParameters.sharper_pair
+#check KS.PhysicalParameters.theorem_P_sharper
+#print axioms KS.PhysicalParameters.theorem_P_sharper
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3182,6 +3190,13 @@ run_cmd do
       `KS.PhysicalParameters.Trajectory.histories,
       `KS.PhysicalParameters.Trajectory.observable_cost,
       `KS.PhysicalParameters.comparison_bounds,
+      `KS.TerminalScale.window,
+      `KS.TerminalScale.rare_bound,
+      `KS.TerminalScale.stability_bound,
+      `KS.TerminalScale.rounded,
+      `KS.TerminalScale.estimate,
+      `KS.PhysicalParameters.sharper_pair,
+      `KS.PhysicalParameters.theorem_P_sharper,
       `KS.Model.trace_refinement,
       `KS.Model.response_trace_refinement,
       `KS.Model.trace_ratio,
@@ -3258,6 +3273,7 @@ run_cmd do
     `KS.PhysicalParameters.correlation_refinement, `KS.PhysicalParameters.product_refinement,
     `KS.PhysicalParameters.connected_refinement, `KS.PhysicalParameters.cumulant_refinement,
     `KS.PhysicalParameters.comparison_bounds,
+    `KS.PhysicalParameters.theorem_P_sharper,
     `KS.Model.physical_trace_refinement]
   let mainCheck : CollectAxioms.M Unit := mainProofs.forM CollectAxioms.collect
   let (_, mainState) := (mainCheck.run env).run {}
