@@ -369,6 +369,7 @@ import KSRefinement.GaussianLifts
 import KSRefinement.GaussianMatrix
 import KSRefinement.GaussianMinimum
 import KSRefinement.GaussianMoments
+import KSRefinement.GaussianProbe
 import KSRefinement.GaussianStationary
 import KSRefinement.GibbsTrace
 import KSRefinement.GlobalJacobian

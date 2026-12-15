@@ -1924,6 +1924,12 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Block.physical_response
 #check KS.Block.InitialJets.construct_of_gaussian
 #print axioms KS.Block.InitialJets.construct_of_gaussian
+#check KS.SlabTime.probe_quadratic
+#print axioms KS.SlabTime.probe_quadratic
+#check KS.Tile.ShellChart.probe_independent
+#print axioms KS.Tile.ShellChart.probe_independent
+#check KS.Tile.ShellChart.quadratic_probe
+#print axioms KS.Tile.ShellChart.quadratic_probe
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2986,6 +2992,9 @@ run_cmd do
       `KS.Tile.ShellChart.transport_limit,
       `KS.Block.physical_response,
       `KS.Block.InitialJets.construct_of_gaussian,
+      `KS.SlabTime.probe_quadratic,
+      `KS.Tile.ShellChart.probe_independent,
+      `KS.Tile.ShellChart.quadratic_probe,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

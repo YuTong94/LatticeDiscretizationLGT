@@ -3,9 +3,9 @@ import KSRefinement.BlockChildren
 /-!
 # Evaluating one unrestricted angular child
 
-Periodization can introduce copies of free links on a distant tree.
-Use all columns on the periodic probes. Only the limiting independent
-test field permits discarding the tree columns.
+Use all columns on periodic probes of arbitrary bounded fields.
+For independent test fields the tree columns can be discarded
+when comparing with the prescribed diagonal operator.
 -/
 noncomputable section
 namespace KS.Tile.ShellChart
