@@ -50,6 +50,21 @@ For every fixed physical input, [PhysicalTrajectory](../KSRefinement/PhysicalTra
 
 [The Wilson estimate](WilsonFlow.md#completing-the-deterministic-estimate) applies to the selected spatial fields. [PhysicalSpatialRefinement](../KSRefinement/PhysicalSpatialRefinement.lean) combines it with the two-grid criterion. [PhysicalTraceBounds](../KSRefinement/PhysicalTraceBounds.lean) identifies the two-sided quantitative statement and the limit for the complex normalized trace. No choice of auxiliary Euclidean time subdivision, comparison law or spatial estimate is required from the caller.
 
+### Both errors at one pair of levels
+
+[`PhysicalParameters.comparison_bounds`](../KSRefinement/PhysicalComparisonBounds.lean) proves the estimates in §10 for the exact Gibbs law. For every sufficiently large initial time count $T$ one can choose the grouping length at least as large as prescribed. Then there are constants $B>0$, $A\ge 2$, $q>0$ and fixed scale thresholds. For every sufficiently large $n$ there is a pair of grouped levels $j\le i\le n$ that works for every $m\ge n$. Write $x=\log(L/a_n)$, $y=\log(L/a_i)$, $z=\log(L/a_j)$ and $H=A(1+A)^{10^6}+1$.
+
+$$
+\begin{aligned}
+ d_{\rm TV}(\mu_{n,i},\mu_{m,i}) &\le B e^{-x/32},\\
+ \mathbb E_m |F_m-F_i\circ B_i|
+ &\le (A+3)\exp(H e^{10^7 z}-17y/1000)
+   + 2(1+A^2)\exp(-q e^{z/200}).
+\end{aligned}
+$$
+
+Here $B_i$ is [the endpoint map](../KSRefinement/BinaryGrid.lean) used to define [the blocked measures](../KSRefinement/PhysicalGrid.lean) and [the observable discrepancy](../KSRefinement/ReplayObservation.lean). The expectation is under the full law at level $m$. Setting $m=n$ gives the other expectation in (A). [`Trajectory.observable_cost`](../KSRefinement/PhysicalComparisonBounds.lean) also states the observable bound before rounding, for any common and terminal levels satisfying the scale conditions and the time window. This permits a new choice of terminal grid while keeping the same common level $i$.
+
 ### The response argument in §11
 
 This earlier conditional alternative is outside the scope of the main proof. [Audit.lean](../Audit.lean) checks the transitive dependencies of the physical theorems to confirm that they do not use it.

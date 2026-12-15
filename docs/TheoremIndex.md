@@ -6,6 +6,7 @@ The [main result](../KSRefinement/PhysicalSpatialRefinement.lean) uses the physi
 
 | Status | Lean declaration | Scope |
 | --- | --- | --- |
+| Verified from physical parameters | [`KS.PhysicalParameters.comparison_bounds`](../KSRefinement/PhysicalComparisonBounds.lean) | Simultaneous law and observable errors of §10 on the physical grids. |
 | Verified from physical parameters | [`KS.PhysicalParameters.spatial_refinement`](../KSRefinement/PhysicalSpatialRefinement.lean) | Proves convergence, both rates and both absolute summability statements in `RefinementBound`. |
 | Verified from physical parameters | [`KS.PhysicalParameters.model`](../KSRefinement/PhysicalExistence.lean#L60) | Constructs the physical spectrum and positive heat kernel at each dyadic spacing. |
 | Verified from physical parameters | [`exact_trace` and `subdivision`](../KSRefinement/PhysicalExistence.lean#L73) | The trace denominator is positive. The normalized trace equals a Euclidean expectation. The time-zero law is independent of the positive initial time count. |

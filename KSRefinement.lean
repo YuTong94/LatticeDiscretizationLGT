@@ -804,6 +804,7 @@ import KSRefinement.PeriodicTwist
 import KSRefinement.PeriodicVariations
 import KSRefinement.Phase
 import KSRefinement.Physical
+import KSRefinement.PhysicalComparisonBounds
 import KSRefinement.PhysicalConnected
 import KSRefinement.PhysicalCorrelations
 import KSRefinement.PhysicalCumulants

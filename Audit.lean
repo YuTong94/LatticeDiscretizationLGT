@@ -1570,6 +1570,10 @@ example {N : ℕ} [NeZero N] (p : KS.PhysicalParameters N) (γ : List KS.Wilson.
 #check KS.jointCumulant_one
 #check KS.jointCumulant_two
 #check KS.PhysicalParameters.cumulant_two
+#check KS.PhysicalParameters.Trajectory.histories
+#check KS.PhysicalParameters.Trajectory.observable_cost
+#check KS.PhysicalParameters.comparison_bounds
+#print axioms KS.PhysicalParameters.comparison_bounds
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3175,6 +3179,9 @@ run_cmd do
       `KS.jointCumulant_one,
       `KS.jointCumulant_two,
       `KS.PhysicalParameters.cumulant_two,
+      `KS.PhysicalParameters.Trajectory.histories,
+      `KS.PhysicalParameters.Trajectory.observable_cost,
+      `KS.PhysicalParameters.comparison_bounds,
       `KS.Model.trace_refinement,
       `KS.Model.response_trace_refinement,
       `KS.Model.trace_ratio,
@@ -3250,6 +3257,7 @@ run_cmd do
     `KS.PhysicalParameters.spatial_refinement, `KS.PhysicalParameters.trace_summable,
     `KS.PhysicalParameters.correlation_refinement, `KS.PhysicalParameters.product_refinement,
     `KS.PhysicalParameters.connected_refinement, `KS.PhysicalParameters.cumulant_refinement,
+    `KS.PhysicalParameters.comparison_bounds,
     `KS.Model.physical_trace_refinement]
   let mainCheck : CollectAxioms.M Unit := mainProofs.forM CollectAxioms.collect
   let (_, mainState) := (mainCheck.run env).run {}
