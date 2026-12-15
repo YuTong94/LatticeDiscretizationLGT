@@ -145,14 +145,57 @@ where \(\pi\) runs over partitions of the \(m\) positions. Telescope each produc
 
 The limit concerns the prescribed equal-time scalars along this dyadic sequence. We leave open the construction of a continuum Gibbs operator, independence of the regulator or refinement sequence, the case of zero flow time and convergence of dynamical correlations.
 
-\subsection{Two comparisons on one lattice}\label{why-a-common-intermediate-scale-helps}
-\label{exact-spacetime-representation}
-For \(r=a,h\), divide the Euclidean time circle into \(\beta/(c_0r)\) intervals of length \(c_0 r\). Choose \(c_0>0\) small with \(\beta/(c_0a_0)\) integral. The kernel \(K_r\) of \(e^{-c_0r H_r}\) on the full kinematic space gives the spacetime density
+\subsection{From the Hamiltonian to an exact spacetime law}\label{exact-spacetime-representation}
+
+We first work at a single spacing \(r\). Constants in this subsection alone need not be uniform in the number of links. Write \(H_r=E+V\), with \(E\) electric and \(V\) the magnetic multiplication operator.
+
+\begin{proposition}[Fixed lattice]\label{prop:fixed}
+The closure of \eqref{eq:hamiltonian} on polynomials in the real quaternion coordinates is nonnegative and self-adjoint. The gauge-invariant subspace reduces this operator. For \(t>0\) its full heat operator has a continuous, symmetric, strictly positive kernel \(K_r(t;U,U')\) with respect to probability Haar measure. The full and the physical heat operators have finite positive trace.
+\end{proposition}
+
+\begin{proof}
+Let \(p=|\mathcal L_r|\), let \(\mathcal F_d\) be the space of polynomials of total degree at most \(d\) on the product of spheres, and let \(P_d\) be its orthogonal projection. The union is uniformly dense in the continuous functions, since the coordinates separate points and the algebra is closed under conjugation. Counting monomials gives \(\dim\mathcal F_d\le(d+1)^{4p}\).
+
+\paragraph{The electric spectrum.}\label{sec:electric-spectrum}
+Haar invariance makes the derivatives skew-symmetric. They preserve degree. On a unit three-sphere the fields \(2T_\alpha U_e\) form an orthonormal tangent frame for the round metric, with great circles as integral curves. Thus \(C_e=-\tfrac14\Delta_{S^3,e}\). The polar-coordinate formula for the Euclidean Laplacian gives, on a monomial of degrees \(n_e\) in the individual links,
 \[
-   \frac1{Z_r}\prod_{\ell=0}^{\beta/(c_0r)-1}
-       K_r(U_\ell,v_\ell\cdot U_{\ell+1}),\qquad U_{\beta/(c_0r)}=U_0,
+ E m=\frac G8\sum_e n_e(n_e+2)m
+            \pmod{\mathcal F_{\sum n_e-2}},
 \]
-relative to product Haar measure, with one temporal link \(v_{\ell,x}\) per vertex in each slab. Integrating in \(v_\ell\) projects onto the physical subspace. This projection commutes with the Hamiltonian, so \(C_r=\E_r F_r(U_0)\) exactly. In particular increasing the number of slabs introduces no time discretization error.
+where a negative cutoff denotes the zero space. This also gives the spin normalization by taking degree \(2j\) spherical harmonics on one factor. Diagonalize \(E\) on each difference \(\mathcal F_d\ominus\mathcal F_{d-1}\). Pair an eigenvector with a degree \(d\) monomial for which the pairing is nonzero. The lower-degree terms vanish, so the eigenvalue lies between \(Gd/4\) and \(Gd(d+2)/8\). In particular this orthogonal direct sum gives the self-adjoint closure of \(E\) and a polynomial bound on the number of eigenvalues below any energy.
+
+Now \(0\le V\le 8|\mathcal P_r|/(Gr^2)\). Bounded perturbation preserves self-adjointness and the core. The resolvent is compact by the resolvent identity, and the variational principle carries the counting bound over to \(H_r\). Each vertex gauge transformation preserves the core and commutes with both terms. Thus gauge averaging is an orthogonal projection commuting with the resolvent. Restricting to its range only decreases multiplicities. This range contains the constant function. The trace assertions follow by summing the exponentials of the eigenvalues.
+
+\paragraph{The heat series.}\label{sec:heat-series}
+For a normalized eigenpair \((\lambda,\psi)\) of \(H_r\), put \(u_d=\|(1-P_d)\psi\|_2\). The multiplier \(V\) raises degree by at most four. Projecting \(E\psi=\lambda\psi-V\psi\) above degree \(d\) gives
+\[
+ \tfrac G4(d+1)u_d\le(\lambda+\|V\|)u_{d-4},\qquad d\ge4 .
+\]
+For each fixed \(k\), iteration gives \(u_d\le C_k(1+\lambda)^k(1+d)^{-k}\), using \(u_d\le1\) at small \(d\). Translation invariance of \(\mathcal F_d\) makes the sum of squares of an orthonormal basis constant, hence equal to its dimension by integration. Thus the norm of point evaluation is at most \((d+1)^{2p}\) on this space. Each link derivative has norm at most \(C(1+d)\) in \(L^2\) there by the electric upper bound. Summing the differences of successive projections, with \(k>2p+4\), bounds the sup norms of \(\psi\) and its first two link derivatives by a polynomial in \(1+\lambda\).
+
+It follows that for any orthonormal eigenbasis the series
+\[
+ K_r(t;U,U')=\sum_j e^{-t\lambda_j}\psi_j(U)\overline{\psi_j(U')}
+\]
+converges absolutely and uniformly for \(t\ge\epsilon>0\), also after two link derivatives or a time derivative. It is analytic in \(t>0\) and invariant under simultaneous gauge transformations. For polynomial initial data the heat evolution converges uniformly at zero too. Indeed the coefficient against \(\psi_j\) is \(O_m((1+\lambda_j)^{-m})\) for every \(m\), by applying \((1+H_r)^m\) to the polynomial. Reality, positivity preservation and sup norm contraction follow from the heat equation with \(V\ge0\) by the maximum principle, then extend to continuous data by uniform approximation. Continuity and full support of Haar measure now give reality and nonnegativity of the kernel everywhere. Hermitian symmetry becomes symmetry.
+
+\paragraph{Strict positivity.}\label{sec:strict-heat}
+The diagonal is positive, since the constant function has a uniformly convergent eigenfunction expansion. If \(K_r(t;U,U')=0\), composition and diagonal positivity at \(U'\) force \(K_r(s;U,U')=0\) for \(0<s<t\). Indeed a positive value would give a positive integrand on a neighborhood of \(U'\). Analyticity then gives a zero at \(2t\) as well. Consequently positivity at time \(t\) is transitive, since two positive entries through a common intermediate point give a positive entry at \(2t\). It defines an equivalence relation with open classes. The product of spheres is connected, so there is just one class.
+\end{proof}
+
+\paragraph{The projection at each slab.}\label{sec:temporal-projection}
+Let \(T\) be any positive integer and \(t=\beta/T\). Take spatial configurations \(U_\ell\) on the slices and one temporal link \(v_{\ell,x}\) per vertex in each slab, with cyclic indices. Relative to product probability Haar measure set
+\begin{equation}\label{eq:slab-law}
+ d\mathbb P_{r,T}
+ =\frac1{Z_r}\prod_{\ell=0}^{T-1}
+  K_r(t;U_\ell,v_\ell\cdot U_{\ell+1})\,dU_\ell\,dv_\ell,
+ \qquad Z_r=\Tr_{\mathcal H_r^{\rm phys}}e^{-\beta H_r}.
+\end{equation}
+Each \(v_\ell\) occurs just once. Integrating it replaces its factor by the kernel of \(e^{-tH_r}\Pi\), with \(\Pi\) the gauge projection. Integrating all spatial configurations except \(U_0\) gives the diagonal of \(e^{-\beta H_r}\Pi\) by composition and \(\Pi^2=\Pi\). Integration against \(1\) or \(F_r\) now gives respectively the denominator or numerator in \eqref{eq:correlation}, before division by \(Z_r\). The trace identity follows term by term from the uniformly convergent physical heat series. Thus \(C_r=\E_{r,T} F_r(U_0)\) and the entire time-zero law is independent of \(T\).
+
+\subsection{Two comparisons on one lattice}\label{why-a-common-intermediate-scale-helps}
+
+For \(r=a,h\), take \(T=\beta/(c_0r)\). Choose \(c_0>0\) small with \(\beta/(c_0a_0)\) integral. Write \(\E_r\) for the resulting expectation and \(K_r(U,U')=K_r(c_0r;U,U')\) for the slab kernel. By \eqref{eq:slab-law} there is no time discretization error.
 
 Choose an aligned intermediate spacing \(b\) with \(h\le a\ll b\ll L\). Let \(B_{r,b}\) be the successive gauge-covariant blocking maps to this lattice and \(\mu_{r,b}\) the law of the resulting links. Write \(F_b(B_{r,b})\) for the flowed insertion on their spatial slice at Euclidean time zero. Inserting these two coarse expectations between \(C_a\) and \(C_h\) gives
 \begin{equation}\tag{A}\label{eq:A}

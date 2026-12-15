@@ -31,6 +31,10 @@ The [new proof](../paper/sections/10-comparison.tex) chooses the common comparis
 
 The revision separates the alternative conditional response argument from the proof of (P). The closing discussion explains which arguments were formalized and which stronger estimate for the stability factor could give a different rate. That estimate is a question for further work. It is never imposed on the physical data.
 
+### 6. A fixed-lattice proof of the spacetime identity, §1.4
+
+The new derivation starts with the electric energy on polynomials. It bounds spectral multiplicities and the high-degree tail of every interacting eigenfunction, giving an absolutely convergent heat expansion. The paper uses the standard bounded perturbation and variational theorems at a fixed spacing. The [formal construction](FiniteLattice.md) proves the needed spectral facts using a compact resolvent and finite cutoffs. Both arguments use positivity and composition to show strict positivity and integrate the temporal links exactly. No estimate of this subsection is used as a bound uniform in the spatial cutoff.
+
 ## Scope of the machine checks
 
 The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. Section 11 remains an optional alternative. No statement from that approach is used to establish (P).

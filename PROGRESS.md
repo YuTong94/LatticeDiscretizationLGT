@@ -16,7 +16,7 @@ The publication revision is in progress. It retains the archived manuscript, the
 
 [The paper statement](KSRefinement/PaperStatement.lean) now quantifies directly over the physical inputs and arbitrary numerator and denominator bases. [The model audit](docs/ModelAudit.md) and [mathematical change log](docs/MathematicalChanges.md) record the Pauli, trace, Hamiltonian and Wilson flow calculations and the distinction between machine checks and interpretation.
 
-The [separate typeset revision](paper/KS_spatial_refinement.pdf) has an updated model, closing comparison and discussion. The [interim correspondence](docs/Correspondence.md) checks the first 36 labels against 80 distinct compiled declarations. The middle sections still need a detailed review. The [build instructions](paper/README.md) distinguish the two manuscripts.
+The [separate typeset revision](paper/KS_spatial_refinement.pdf) has an updated model, closing comparison and discussion. The [interim correspondence](docs/Correspondence.md) now includes the fixed-lattice proof and checks 42 labels against 109 distinct compiled declarations. The middle sections still need a detailed review. The [build instructions](paper/README.md) distinguish the two manuscripts.
 
 ## How the last estimates fit together
 
