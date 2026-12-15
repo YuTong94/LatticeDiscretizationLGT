@@ -425,6 +425,14 @@ For $P$ the normal projection and $K=I-P$, [the linear involution](../KSRefineme
 
 [`MorseCoordinates.overlap`](../KSRefinement/MorseOverlap.lean) gives the measurable recovery map and proves the overlap identity from this splitting, a retained support inclusion, and pointwise equality of the densities. [`MorseData.represents`](../KSRefinement/MorseShell.lean) uses the inverse size estimate and the projection row bound to convert two box inclusions into the hypotheses of the order-five shell comparison. For the physical slice, these premises include the fine plaquette margin in (7) and the global derivative estimates for the extended tilt.
 
+### The sharp slice
+
+For a retained output $B$, [the selected density](../KSRefinement/FiberSelection.lean) reads actual free links in the chart and enforces the strict fine cutoff. [Its normal component](../KSRefinement/FiberSplit.lean) splits off as required by the auxiliary fraction identity, including for sharp input events. The readout has the exact total mass of the normalized Haar fiber, with the coarse chart density at zero divided out.
+
+Write $\delta$ and $\varepsilon$ for bounds on coarse and fine plaquette chord distances. On the entire retained set the [tree comparison](../KSRefinement/SharpRegion.lean) gives $\|z\|_\infty\le C_s\varepsilon$ for the logarithmic free links. Restricting $\|P_By\|_\infty$ to a fixed small window puts $y$ inside the translated Morse domain. [Uniqueness of the hard solution](../KSRefinement/SliceTransfer.lean) identifies the solutions in the Haar and energy charts, even when their radii differ. The artificial inner cutoff in the Haar chart is one there.
+
+For the converse inclusion, suppose all fine plaquettes at the minimum have chord distance at most $\varepsilon/2$. Then a [uniform link Lipschitz estimate](../KSRefinement/BackgroundChange.lean) gives the [inner ball](../KSRefinement/SliceInterior.lean) of radius $\kappa_s\varepsilon$ inside the retained window. [The radii](../KSRefinement/SliceBounds.lean) are chosen before the periods or background. The direct comparison proves the margin if $(12\cdot 2C(L+C_{\rm origin})+1)\delta\le\varepsilon/2$. This condition does not give the gain in (7) when the coarse tolerance is larger. [The shell theorem for this density](../KSRefinement/SliceLaw.lean) still needs a perturbation with its derivative bounds and the pointwise density identity.
+
 **Local changes can have small interior effects even when the matrices do not agree exactly.** Suppose two matrices obey the same inverse estimate and have forward row bounds $C_1,C_2$ at rate $\eta$. Let $\epsilon$ bound the unweighted rows of the difference restricted to both indices inside the radius-$M$ ball about $x$. For $Q=V/(g/2)$, `Controlled.local_change_le` proves
 
 $$

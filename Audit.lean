@@ -1010,6 +1010,28 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Flat.MorseCoordinates.overlap
 #check KS.Flat.MorseData.represents
 #print axioms KS.Flat.MorseData.represents
+#check KS.Cube.selected_split
+#print axioms KS.Cube.selected_split
+#check KS.Cube.selected_mass
+#print axioms KS.Cube.selected_mass
+#check KS.Flat.Radii.outer_bound
+#print axioms KS.Flat.Radii.outer_bound
+#check KS.Flat.background_change
+#print axioms KS.Flat.background_change
+#check KS.Flat.slice_bounds
+#print axioms KS.Flat.slice_bounds
+#check KS.Flat.SliceBounds.transfer
+#print axioms KS.Flat.SliceBounds.transfer
+#check KS.Flat.SliceBounds.inside
+#print axioms KS.Flat.SliceBounds.inside
+#check KS.Flat.SliceBounds.coarse_margin
+#print axioms KS.Flat.SliceBounds.coarse_margin
+#check KS.Flat.SliceBounds.inner
+#print axioms KS.Flat.SliceBounds.inner
+#check KS.Flat.Radii.density_mass
+#print axioms KS.Flat.Radii.density_mass
+#check KS.Flat.SliceBounds.represents
+#print axioms KS.Flat.SliceBounds.represents
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1615,6 +1637,17 @@ run_cmd do
       `KS.Decay.SplitLaw.event,
       `KS.Flat.MorseCoordinates.overlap,
       `KS.Flat.MorseData.represents,
+      `KS.Cube.selected_split,
+      `KS.Cube.selected_mass,
+      `KS.Flat.Radii.outer_bound,
+      `KS.Flat.background_change,
+      `KS.Flat.slice_bounds,
+      `KS.Flat.SliceBounds.transfer,
+      `KS.Flat.SliceBounds.inside,
+      `KS.Flat.SliceBounds.coarse_margin,
+      `KS.Flat.SliceBounds.inner,
+      `KS.Flat.Radii.density_mass,
+      `KS.Flat.SliceBounds.represents,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

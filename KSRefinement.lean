@@ -25,6 +25,7 @@ import KSRefinement.AxialLinks
 import KSRefinement.AxialPath
 import KSRefinement.AxialReach
 import KSRefinement.AxialWalk
+import KSRefinement.BackgroundChange
 import KSRefinement.BackwardKernel
 import KSRefinement.BackwardRoute
 import KSRefinement.BinaryAverage
@@ -214,6 +215,8 @@ import KSRefinement.FiberMaps
 import KSRefinement.FiberMinimum
 import KSRefinement.FiberProjection
 import KSRefinement.FiberQuadratic
+import KSRefinement.FiberSelection
+import KSRefinement.FiberSplit
 import KSRefinement.FiberTrace
 import KSRefinement.FieldLift
 import KSRefinement.FiniteHeat
@@ -526,6 +529,7 @@ import KSRefinement.SegmentIntegral
 import KSRefinement.SeriesLimit
 import KSRefinement.SeriesPower
 import KSRefinement.SharpBlock
+import KSRefinement.SharpRegion
 import KSRefinement.ShellBoxes
 import KSRefinement.ShellCoefficients
 import KSRefinement.ShellCoupling
@@ -580,9 +584,13 @@ import KSRefinement.SlabStationary
 import KSRefinement.SlabTime
 import KSRefinement.SlabTrace
 import KSRefinement.SlabVelocity
+import KSRefinement.SliceBounds
 import KSRefinement.SliceDensity
 import KSRefinement.SliceEntropy
 import KSRefinement.SliceGaussian
+import KSRefinement.SliceInterior
+import KSRefinement.SliceLaw
+import KSRefinement.SliceTransfer
 import KSRefinement.SlopeLocality
 import KSRefinement.SmallPlaquetteGram
 import KSRefinement.SmoothConstraint
