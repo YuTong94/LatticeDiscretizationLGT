@@ -58,7 +58,7 @@ The criterion [`PhysicalParameters.uniform_trace`](KSRefinement/UniformTrace.lea
 * Microscopic `SeedData` and the exceptional-set and Wilson-flow estimates in `Model.Success`.
 * [`Tile.MarginAndLocalization`](KSRefinement/UniformStep.lean) for the prescribed steps. This general formulation allows arbitrary ordered widths.
 
-The more specialized [`PhysicalParameters.localized_trace`](KSRefinement/LocalizedTrace.lean) supplies all margins and derivative estimates for a sufficiently large grouping length. The remaining one-step hypothesis is `Tile.LocalStep`, which asks for localization of the rescaled energy at the next ratio. The regular color-invariant interaction must still be constructed together with that localization. The microscopic estimates and `Model.Success` are also required.
+The more specialized [`PhysicalParameters.localized_trace`](KSRefinement/LocalizedTrace.lean) supplies all margins and derivative estimates for a sufficiently large grouping length. The remaining one-step hypothesis is `Tile.LocalStep`, which asks for localization of the rescaled energy at the next ratio. [`PhysicalParameters.assigned_trace`](KSRefinement/AssignedTrace.lean) derives this from `ShellChart.Matches` for each group length. The regular color-invariant interaction must still be constructed together with the [background estimates and matching](docs/LoopCoefficients.md#from-background-derivatives-to-the-trace-estimate). The microscopic estimates and `Model.Success` are also required.
 
 ## Derivative estimates
 

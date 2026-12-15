@@ -15,10 +15,10 @@ set_option synthInstance.maxSize 1024
 variable {S : Schedule} {A : Interaction S} {N T M P k m l : ℕ}
   [NeZero N] [NeZero T] [NeZero M] [NeZero P]
   {U : SpaceTime N T} {V X : Angles} {z : Point N T} {y : Point M P}
-  {R s δ : ℝ} {Q : ShellChart A k}
+  {R s δ : ℝ} {Q : ShellChart A k} {Y : Q.Assignment}
 
 namespace CoverControl
-variable (H : Q.CoverControl) {ρ c : ℝ}
+variable (H : CoverControl Y) {ρ c : ℝ}
 
 def factor := 6 / min S.μ H.cost.rate
 
@@ -67,7 +67,7 @@ theorem physical_ray (N : ℕ) [NeZero N] (hr : 0 < ρ) (hc : 0 < c) (hs : 0 < s
       6*|log t| ≤ S.μ*R ∧ 6*|log t| ≤ H.cost.rate*R ∧
       Small (H.linkConstant ρ c * Trial.displacement t) V ∧
       H.linkConstant ρ c * Trial.displacement t ≤ min s (H.radius/12) ∧
-      |Q.outputRoot m U z l - Q.coverRay m l V 1| ≤
+      |Y.outputRoot m U z l - Y.coverRay m l V 1| ≤
         H.cost.size * exp (-H.cost.rate*R) := by
   obtain ⟨n,hn⟩ := eventually_atTop.mp (H.cutoff_bounds N hr hc hs)
   refine ⟨n,?_⟩

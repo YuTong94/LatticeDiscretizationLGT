@@ -1558,6 +1558,22 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.logBox_fits
 #check KS.Tile.ShellChart.CoverControl.physical_ray
 #print axioms KS.Tile.ShellChart.CoverControl.physical_ray
+#check KS.Axial.near_form
+#print axioms KS.Axial.near_form
+#check KS.Axial.no_fixed_field
+#print axioms KS.Axial.no_fixed_field
+#check KS.Tile.ShellChart.CoverControl.first_zero
+#print axioms KS.Tile.ShellChart.CoverControl.first_zero
+#check KS.Trial.radial_coefficient
+#print axioms KS.Trial.radial_coefficient
+#check KS.Tile.ShellChart.BackgroundBounds.segment_coefficient
+#print axioms KS.Tile.ShellChart.BackgroundBounds.segment_coefficient
+#check KS.Tile.ShellChart.BackgroundBounds.localized
+#print axioms KS.Tile.ShellChart.BackgroundBounds.localized
+#check KS.Tile.assigned_steps
+#print axioms KS.Tile.assigned_steps
+#check KS.PhysicalParameters.assigned_trace
+#print axioms KS.PhysicalParameters.assigned_trace
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2437,6 +2453,14 @@ run_cmd do
       `KS.Tile.ShellChart.CoverControl.tree_compare,
       `KS.Tile.logBox_fits,
       `KS.Tile.ShellChart.CoverControl.physical_ray,
+      `KS.Axial.near_form,
+      `KS.Axial.no_fixed_field,
+      `KS.Tile.ShellChart.CoverControl.first_zero,
+      `KS.Trial.radial_coefficient,
+      `KS.Tile.ShellChart.BackgroundBounds.segment_coefficient,
+      `KS.Tile.ShellChart.BackgroundBounds.localized,
+      `KS.Tile.assigned_steps,
+      `KS.PhysicalParameters.assigned_trace,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

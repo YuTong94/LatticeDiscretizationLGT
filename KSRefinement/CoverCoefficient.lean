@@ -17,7 +17,25 @@ variable {S : Schedule} {A : Interaction S} {N T M P k m l : ℕ}
   {U : SpaceTime N T} {V X : Angles} {z : Point N T} {y : Point M P}
   {R s δ : ℝ} {Q : ShellChart A k}
 
-structure CoverControl (Q : ShellChart A k) where
+/-- A choice of rooted densities with the same total as the exact
+shell expansion on a common regularity neighborhood. -/
+structure Assignment (Q : ShellChart A k) where
+  outputRoot : {N T : ℕ} → [NeZero N] → [NeZero T] → ℕ → SpaceTime N T → Point N T → ℕ → ℝ
+  radius : ℝ
+  pos : 0 < radius
+  balance : ∀ N T, ∀ [NeZero N] [NeZero T], ∀ m, ∀ U : SpaceTime N T,
+    Axial.Regular radius (lift U) → ∀ l,
+      ∑ z, Q.outputRoot m U z l = ∑ z, outputRoot m U z l
+
+def direct (Q : ShellChart A k) : Q.Assignment where
+  outputRoot := Q.outputRoot
+  radius := 1
+  pos := zero_lt_one
+  balance := by intros; rfl
+
+variable {Y : Q.Assignment}
+
+structure CoverControl (Y : Q.Assignment) where
   radius : ℝ
   small : 0 < radius
   cost : KernelCost
@@ -26,14 +44,14 @@ structure CoverControl (Q : ShellChart A k) where
     Axial.Regular radius (lift U) → Axial.Regular radius (lift V) →
     ∀ (z : Point N T) (y : Point M P) (R : ℝ), 0 ≤ R → Box.Fits N T R → Box.Fits M P R →
     Agrees z y R (lift U) (lift V) → ∀ l ∈ Finset.range 6,
-    |Q.outputRoot m U z l - Q.outputRoot m V y l| ≤ cost.size * exp (-cost.rate*R)
+    |Y.outputRoot m U z l - Y.outputRoot m V y l| ≤ cost.size * exp (-cost.rate*R)
   gauge : ∀ N T, ∀ [NeZero N] [NeZero T], ∀ m, ColorInvariant S.μ (A.atRatio m) →
     ∀ U : SpaceTime N T, Axial.Regular radius (lift U) →
     ∀ W : SpaceTime N T, ∀ g : Frame, Period N T g → lift W = Axial.gauge g (lift U) →
-    ∀ z d, Q.outputRoot m U z d = Q.outputRoot m W z d
+    ∀ z d, Y.outputRoot m U z d = Y.outputRoot m W z d
 
 theorem cover_control (Q : ShellChart A k) (hA : A.Regular) (ha : Q.R.Adequate) :
-    Nonempty Q.CoverControl := by
+    Nonempty (CoverControl Q.direct) := by
   obtain ⟨s,hs,a,h⟩ := Q.output_locality hA ha
   obtain ⟨t,ht,H⟩ := Q.output_gauge hA ha
   refine ⟨⟨min s t,lt_min hs ht,a,?_,?_⟩⟩
@@ -42,12 +60,12 @@ theorem cover_control (Q : ShellChart A k) (hA : A.Regular) (ha : Q.R.Adequate) 
   intro N T _ _ m hc U hu
   exact H N T m hc U (hu.weaken (min_le_right ..))
 
-def periodicRoot (Q : ShellChart A k) (m l : ℕ) (V : Angles) (n : ℕ) :=
+def Assignment.periodicRoot (Y : Q.Assignment) (m l : ℕ) (V : Angles) (n : ℕ) :=
   let z : Point (n+1) (n+1) := 0
-  Q.outputRoot m (Box.periodic z V) z l
+  Y.outputRoot m (Box.periodic z V) z l
 
-def coverRoot (Q : ShellChart A k) (m l : ℕ) (V : Angles) :=
-  limUnder atTop (Q.periodicRoot m l V)
+def Assignment.coverRoot (Y : Q.Assignment) (m l : ℕ) (V : Angles) :=
+  limUnder atTop (Y.periodicRoot m l V)
 
 theorem fits_eventually (R : ℝ) : ∀ᶠ n : ℕ in atTop, Box.Fits (n+1) (n+1) R := by
   filter_upwards [tendsto_natCast_atTop_atTop.eventually (eventually_gt_atTop (2*R))] with n hn
@@ -55,14 +73,14 @@ theorem fits_eventually (R : ℝ) : ∀ᶠ n : ℕ in atTop, Box.Fits (n+1) (n+1
   exact ⟨he,he⟩
 
 namespace CoverControl
-variable (H : Q.CoverControl)
+variable (H : CoverControl Y)
 
 theorem decay : Tendsto (fun r => H.cost.size * exp (-H.cost.rate*r)) atTop (𝓝 0) := by
   simpa only [mul_zero] using (tendsto_exp_atBot.comp
     (tendsto_id.const_mul_atTop_of_neg (neg_lt_zero.mpr H.cost.pos))).const_mul H.cost.size
 
 theorem limit (hv : Small (H.radius/12) V) (m : ℕ) (hl : l ∈ Finset.range 6) :
-    Tendsto (Q.periodicRoot m l V) atTop (𝓝 (Q.coverRoot m l V)) := by
+    Tendsto (Y.periodicRoot m l V) atTop (𝓝 (Y.coverRoot m l V)) := by
   apply CauchySeq.tendsto_limUnder
   rw [Metric.cauchySeq_iff]
   intro ε hε
@@ -80,7 +98,7 @@ theorem compare_cover (hu : Axial.Regular H.radius (lift U)) (hv : Small (H.radi
     (he : ∀ e : Cover.Edge, (Cover.size e.1:ℝ) ≤ R →
       Binary.translate (site z) (lift U) e = rotate (V e))
     (m : ℕ) (hl : l ∈ Finset.range 6) :
-    |Q.outputRoot m U z l - Q.coverRoot m l V| ≤ H.cost.size * exp (-H.cost.rate*R) := by
+    |Y.outputRoot m U z l - Y.coverRoot m l V| ≤ H.cost.size * exp (-H.cost.rate*R) := by
   apply le_of_tendsto (tendsto_const_nhds.sub (H.limit hv m hl)).abs
   filter_upwards [fits_eventually R] with n hn
   refine H.compare N T (n+1) (n+1) m U _ hu (hv.regular 0) z 0 R hr hz hn ?_ l hl
@@ -90,7 +108,7 @@ theorem compare_cover (hu : Axial.Regular H.radius (lift U)) (hv : Small (H.radi
 theorem locality (hv : Small (H.radius/12) V) (hx : Small (H.radius/12) X)
     (hr : 0 ≤ R) (he : ∀ e : Cover.Edge, (Cover.size e.1:ℝ) ≤ R → V e = X e)
     (m : ℕ) (hl : l ∈ Finset.range 6) :
-    |Q.coverRoot m l V - Q.coverRoot m l X| ≤ H.cost.size * exp (-H.cost.rate*R) := by
+    |Y.coverRoot m l V - Y.coverRoot m l X| ≤ H.cost.size * exp (-H.cost.rate*R) := by
   apply le_of_tendsto ((H.limit hv m hl).sub (H.limit hx m hl)).abs
   filter_upwards [fits_eventually R] with n hn
   exact H.compare _ _ _ _ m _ _ (hv.regular 0) (hx.regular 0) 0 0 R hr hn hn

@@ -123,7 +123,7 @@ The [constraint comparison](../KSRefinement/FrameComparison.lean) uses uniquenes
 
 ## Localization on the covering lattice
 
-[Tile.ShellChart.coverRoot](../KSRefinement/CoverCoefficient.lean) evaluates a rooted coefficient on small link angles on the cover. It is defined by a limit on cubic tori. The existence proof uses the Cauchy criterion and exponential comparison. The same estimate bounds the discrepancy from any periodic field with a common box. A common color rotation preserves the limit under the input symmetry assumption.
+[Tile.ShellChart.Assignment.coverRoot](../KSRefinement/CoverCoefficient.lean) evaluates a rooted coefficient on small link angles on the cover. It is defined by a limit on cubic tori. The existence proof uses the Cauchy criterion and exponential comparison. The same estimate bounds the discrepancy from any periodic field with a common box. A common color rotation preserves the limit under the input symmetry assumption.
 
 For a physical field $U$, [treeInput](../KSRefinement/TreeBox.lean) uses $\chi_{z,e}(U)$ when the initial vertex of the oriented edge has distance at most $R$ from the root and zero elsewhere. This convention agrees with the stored tensor radius. The frame is constructed on one additional layer of vertices so that both endpoints have the correct gauge. The [Taylor ray](../KSRefinement/CoverRay.lean) is the limiting function on $u$ times this array, for $0\le u\le1$.
 
@@ -135,6 +135,16 @@ $$
 
 [The box fits](../KSRefinement/LogBoxScale.lean) at sufficiently large coarse levels, uniformly in the time period. Each input has norm bounded by a constant times $(1+|\log t|)^2t^{49/100}$ and can be made smaller than any fixed positive threshold. The periodic coefficient differs from the endpoint of the ray by at most $C e^{-\nu R}$. The value of the ray at zero depends only on the chart, ratio and loop order.
 
+## From background derivatives to the trace estimate
+
+A [site assignment](../KSRefinement/CoverCoefficient.lean) has the same total as the explicit site sum in (13) at each order on a fixed neighborhood. The direct assignment is a verified example with exponential comparison and gauge invariance. This definition allows changing the distribution of the classical energy among the sites.
+
+[Axial.near_form](../KSRefinement/TreeAmbient.lean) evaluates the full tensor on the field truncated in the radius used in (3). Each omitted tuple has a zero argument. The sum of the identity and the three coordinate half turns is zero in the adjoint representation. Consequently [the first derivative](../KSRefinement/TreeSpin.lean) vanishes at zero whenever the limiting coefficient is differentiable and the incoming interaction has color symmetry.
+
+For a given assignment [BackgroundBounds](../KSRefinement/AssignedTaylor.lean) asks for smoothness through $13-2\ell$ and a uniform bound on that derivative on a ball of bounded logarithm fields. [Identifies](../KSRefinement/AssignedTaylor.lean) asks for equality of the retained derivatives divided by $k!$ with the next tensors on finitely supported directions vanishing on the tree. The [radial derivative formula](../KSRefinement/RayDerivative.lean) applies even at the endpoints of the segment. Together with the cutoff estimate this proves [the Taylor segments and localization](../KSRefinement/AssignedSegments.lean). A single threshold and cost cover [all group lengths](../KSRefinement/AssignedSteps.lean).
+
+[PhysicalParameters.assigned_trace](../KSRefinement/AssignedTrace.lean) uses these results in place of the preliminary and repeated localization hypotheses. The assignment, its comparison and gauge estimates, and the two derivative properties are bundled in **ShellChart.Matches**. Matching for the shorter groups is required only at incoming ratio one.
+
 ## Open work
 
-The exact sums specify the functions that need to be localized. The [manuscript](../manuscript/KS_spatial_refinement_revised.tex) also asks for identification of the retained background derivatives with the trial tensors and uniform Taylor remainders. In particular the classical site assignment in (13) must be related to the assignment in (14) before using the triangular coefficient recursion. Stationarity of the total energy does not imply stationarity of each individual site term. These are separate estimates. [Tile.physical_local_step](../KSRefinement/RootFormula.lean) shows that providing the [Taylor segments](../KSRefinement/RootTaylor.lean) for these roots suffices for the localization hypothesis of the trace theorem.
+Construct the physical interaction and prove the background derivative bounds and tensor identities for a compatible choice of roots. In particular, applying the triangular recurrence in (15) to the classical output requires accounting for the variation of the minimizer. Stationarity of the total energy does not imply stationarity of each site term. The [manuscript](../manuscript/KS_spatial_refinement_revised.tex) uses (14) for this purpose.
