@@ -1000,6 +1000,16 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Flat.MorseParameters.Valid.trace_log
 #check KS.Flat.MorseParameters.Valid.entry_bound
 #print axioms KS.Flat.MorseParameters.Valid.entry_bound
+#check KS.Flat.MorseCoordinates.gaussian
+#print axioms KS.Flat.MorseCoordinates.gaussian
+#check KS.Decay.OrthogonalSplit.fraction
+#print axioms KS.Decay.OrthogonalSplit.fraction
+#check KS.Decay.SplitLaw.event
+#print axioms KS.Decay.SplitLaw.event
+#check KS.Flat.MorseCoordinates.overlap
+#print axioms KS.Flat.MorseCoordinates.overlap
+#check KS.Flat.MorseData.represents
+#print axioms KS.Flat.MorseData.represents
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1600,6 +1610,11 @@ run_cmd do
       `KS.Decay.LogBounds.diagonal_local,
       `KS.Flat.MorseParameters.Valid.trace_log,
       `KS.Flat.MorseParameters.Valid.entry_bound,
+      `KS.Flat.MorseCoordinates.gaussian,
+      `KS.Decay.OrthogonalSplit.fraction,
+      `KS.Decay.SplitLaw.event,
+      `KS.Flat.MorseCoordinates.overlap,
+      `KS.Flat.MorseData.represents,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

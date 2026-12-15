@@ -413,7 +413,17 @@ $$
 
 when the segment stays invertible. [Both matrices](../KSRefinement/LogRows.lean) have this property and the logarithms have uniform exponential row and column bounds. The exact [sum of diagonal terms](../KSRefinement/MorseTrace.lean) for the forward log determinant is $\sum_i(\mathcal L(H)_{ii}/2+\mathcal L(I+S^{-1}B)_{ii})$. Each term has a volume-independent absolute bound. [Locality of the logarithm](../KSRefinement/LogLocal.lean) uses a two-matrix resolvent identity. Exact agreement of the input matrices on the radius-$M$ box gives an error at the central diagonal entry bounded by a constant times $e^{-\eta M}$. Applying it to fields that agree on a box also requires estimates on the matrices induced by those fields.
 
-This result concerns the coordinate balls. The shell cutoffs also involve the fine plaquettes and the scale-dependent margin in (7).
+### The Gaussian integral and the auxiliary fraction
+
+[`MorseCoordinates.gaussian`](../KSRefinement/MorseChange.lean) changes variables on any measurable subset of the translated ball. Pulling back the centered product Gaussian of variance $t>0$ gives the Lebesgue density
+
+$$
+ (2\pi t)^{-|I|/2}\exp(-(E(y)-E(x))/t)\det Dw(y-x).
+$$
+
+For $P$ the normal projection and $K=I-P$, [the linear involution](../KSRefinement/ProjectionSwap.lean) sends $(y,z)$ to $(Ky+Pz,Kz+Py)$. It exchanges the two normal components and preserves product Lebesgue measure. When $z$ is an independent Gaussian and the weight of $y$ is a Gaussian in $Py$ times a function of $Ky$, restricting to $\|Py\|_\infty\le r$ retains [exactly the product Gaussian probability](../KSRefinement/WindowFraction.lean) of $\|Pz\|_\infty\le r$. The fraction is the same [in every event](../KSRefinement/WindowEvents.lean) read from the kernel coordinate.
+
+[`MorseCoordinates.overlap`](../KSRefinement/MorseOverlap.lean) gives the measurable recovery map and proves the overlap identity from this splitting, a retained support inclusion, and pointwise equality of the densities. [`MorseData.represents`](../KSRefinement/MorseShell.lean) uses the inverse size estimate and the projection row bound to convert two box inclusions into the hypotheses of the order-five shell comparison. For the physical slice, these premises include the fine plaquette margin in (7) and the global derivative estimates for the extended tilt.
 
 **Local changes can have small interior effects even when the matrices do not agree exactly.** Suppose two matrices obey the same inverse estimate and have forward row bounds $C_1,C_2$ at rate $\eta$. Let $\epsilon$ bound the unweighted rows of the difference restricted to both indices inside the radius-$M$ ball about $x$. For $Q=V/(g/2)$, `Controlled.local_change_le` proves
 

@@ -372,11 +372,14 @@ import KSRefinement.MixedParameters
 import KSRefinement.MomentTransport
 import KSRefinement.MomentumStrip
 import KSRefinement.Morse
+import KSRefinement.MorseChange
 import KSRefinement.MorseData
 import KSRefinement.MorseFactor
 import KSRefinement.MorseInverse
 import KSRefinement.MorseJacobian
+import KSRefinement.MorseOverlap
 import KSRefinement.MorseRows
+import KSRefinement.MorseShell
 import KSRefinement.MorseSlots
 import KSRefinement.MorseSmooth
 import KSRefinement.MorseTrace
@@ -436,6 +439,7 @@ import KSRefinement.PositiveWeight
 import KSRefinement.ProductQuantile
 import KSRefinement.ProjectedMass
 import KSRefinement.Projection
+import KSRefinement.ProjectionSwap
 import KSRefinement.PulledRows
 import KSRefinement.PureExpansion
 import KSRefinement.PureGaugeGap
@@ -710,6 +714,8 @@ import KSRefinement.Wilson
 import KSRefinement.WilsonODE
 import KSRefinement.WilsonVariation
 import KSRefinement.WilsonWeight
+import KSRefinement.WindowEvents
+import KSRefinement.WindowFraction
 import KSRefinement.Windows
 import KSRefinement.WordParameter
 import KSRefinement.WordRank
