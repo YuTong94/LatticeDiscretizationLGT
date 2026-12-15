@@ -579,6 +579,7 @@ import KSRefinement.PairComparison
 import KSRefinement.PairDecay
 import KSRefinement.PairLocality
 import KSRefinement.PairedSlopes
+import KSRefinement.ParameterContraction
 import KSRefinement.ParameterGradient
 import KSRefinement.ParameterHard
 import KSRefinement.ParameterLevel
@@ -586,6 +587,8 @@ import KSRefinement.ParameterLinks
 import KSRefinement.ParameterMinimum
 import KSRefinement.ParameterRate
 import KSRefinement.ParameterSites
+import KSRefinement.ParameterSource
+import KSRefinement.ParameterWords
 import KSRefinement.ParametricWords
 import KSRefinement.Parseval
 import KSRefinement.PartitionFloor
@@ -601,12 +604,14 @@ import KSRefinement.PeriodicAction
 import KSRefinement.PeriodicAssignment
 import KSRefinement.PeriodicCenter
 import KSRefinement.PeriodicCover
+import KSRefinement.PeriodicDerivatives
 import KSRefinement.PeriodicDomain
 import KSRefinement.PeriodicIdentification
 import KSRefinement.PeriodicMinimum
 import KSRefinement.PeriodicResponse
 import KSRefinement.PeriodicSlabLaw
 import KSRefinement.PeriodicStationary
+import KSRefinement.PeriodicTrace
 import KSRefinement.PeriodicTwist
 import KSRefinement.PeriodicVariations
 import KSRefinement.Phase

@@ -211,6 +211,14 @@ For every fixed grouping and every regular incoming interaction, **center_deriva
 
 [tilt_derivatives](../KSRefinement/CubeTilt.lean) bounds all mixed derivatives of the resulting physical tilt at zero Gaussian displacement on a common ball in the incoming logarithms. Here the polynomial volume loss from summing over sites is allowed. The same file treats the uncontracted site contributions separately.
 
+### All six finite-period estimates
+
+[One contraction](../KSRefinement/ParameterContraction.lean) uses at most three extra derivative orders. This includes a spare order for differentiation under the radial integral. [ParameterWords](../KSRefinement/ParameterWords.lean) iterates the bound. A word of length $l$ on $d$ free coordinates has $(6d)^l$ possible choices of pair locations and attached vertices in the five-level expansion. The cutoff at four pairs means that a bound through order $n+12$ on the tilt suffices for order $n$ on the [rooted fluctuation sum](../KSRefinement/ParameterSource.lean).
+
+For a regular interaction and a fixed grouping, [periodic_derivatives](../KSRefinement/PeriodicDerivatives.lean) proves **PeriodicBounds** at every finite order for the stationary assignment, with the radius and majorant uniform in the incoming ratio. In particular, order 14 supplies the cover estimate **background_estimate** for an adequate chart. This includes all six coefficients.
+
+[stationary_iff](../KSRefinement/PeriodicDerivatives.lean) reduces the remaining identification precisely to **PeriodicIdentities**. For the short group this tests the first incoming ratio. For the full group it tests every incoming ratio. [periodic_trace](../KSRefinement/PeriodicTrace.lean) takes these tensor limits as the coefficient hypothesis, retaining the microscopic input, the regular color-invariant interaction, sufficient grouping and successful histories.
+
 ## Open work
 
-Construct the regular physical interaction, establish the finite-period bound through order 14 for the five positive loop orders and prove the normalized tensor identities. In particular, deriving the triangular recurrence in (15) still requires controlling how the stationary points vary with the lower entries and the background. Equality of the total energies before Taylor truncation does not give equality of individual rooted derivatives for different assignments.
+Construct the regular physical interaction and prove the normalized tensor identities. In particular, deriving the triangular recurrence in (15) still requires controlling how the stationary points vary with the lower entries and the background. Equality of the total energies before Taylor truncation does not give equality of individual rooted derivatives for different assignments.

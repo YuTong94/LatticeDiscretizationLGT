@@ -1694,6 +1694,26 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.tilt_derivatives
 #check KS.Tile.ShellChart.origin_derivatives
 #print axioms KS.Tile.ShellChart.origin_derivatives
+#check KS.Shell.ray_bound
+#print axioms KS.Shell.ray_bound
+#check KS.Shell.word_bound
+#print axioms KS.Shell.word_bound
+#check KS.Shell.loop_parameter_bound
+#print axioms KS.Shell.loop_parameter_bound
+#check KS.Tile.ShellChart.source_derivatives
+#print axioms KS.Tile.ShellChart.source_derivatives
+#check KS.Tile.ShellChart.positive_derivatives
+#print axioms KS.Tile.ShellChart.positive_derivatives
+#check KS.Tile.ShellChart.periodic_derivatives
+#print axioms KS.Tile.ShellChart.periodic_derivatives
+#check KS.Tile.ShellChart.background_estimate
+#print axioms KS.Tile.ShellChart.background_estimate
+#check KS.Tile.ShellChart.stationary_iff
+#print axioms KS.Tile.ShellChart.stationary_iff
+#check KS.Tile.ShellChart.matches_of_periodic
+#print axioms KS.Tile.ShellChart.matches_of_periodic
+#check KS.PhysicalParameters.periodic_trace
+#print axioms KS.PhysicalParameters.periodic_trace
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2641,6 +2661,16 @@ run_cmd do
       `KS.Tile.ShellChart.term_derivatives,
       `KS.Tile.ShellChart.tilt_derivatives,
       `KS.Tile.ShellChart.origin_derivatives,
+      `KS.Shell.ray_bound,
+      `KS.Shell.word_bound,
+      `KS.Shell.loop_parameter_bound,
+      `KS.Tile.ShellChart.source_derivatives,
+      `KS.Tile.ShellChart.positive_derivatives,
+      `KS.Tile.ShellChart.periodic_derivatives,
+      `KS.Tile.ShellChart.background_estimate,
+      `KS.Tile.ShellChart.stationary_iff,
+      `KS.Tile.ShellChart.matches_of_periodic,
+      `KS.PhysicalParameters.periodic_trace,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
