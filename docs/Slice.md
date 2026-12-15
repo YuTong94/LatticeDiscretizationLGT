@@ -30,7 +30,7 @@ For $S=1/(N2^i)$, the terminal cutoff in Wilson cost is $cS^{49/50}$. Passing fr
 
 [Trajectory.replay_initial](../KSRefinement/ReplayInitial.lean) proves this initial-field hypothesis of §8 for the constructed trajectory. The reverse direction of the likelihood comparison implies absolute continuity with respect to the conditioned physical law, so the entire retained history holds almost surely. The terminal frame is chosen once for all finer cutoffs. No additional exceptional probability is charged for selecting it.
 
-The distribution of the fine fluctuations, their products after spatial evolution and the nonlinear flow comparison still have to be controlled.
+The later sections treat fine fluctuations and their heat-averaged products. The nonlinear flow comparison remains open.
 
 ## Quantile coupling on a shrinking box
 
@@ -131,7 +131,7 @@ $$
  \sum_{j,l} e^{\theta\max(d_j,d_l)} |(H_i)_{ejl}|\le D.
 $$
 
-These results apply to one step. An interpolating gauge with bounds for products of the linear maps, the probabilistic slice estimates, and the nonlinear flow comparison are still required.
+These results apply to one step. Subsequent sections describe the interpolating gauge, repeated linear maps and probabilistic slice estimates.
 
 ## Centering the quadratic term
 
@@ -230,7 +230,7 @@ for each complete such path starting sufficiently fine. Here $r_i$ is the fine s
 
 [SegmentObservable](../KSRefinement/SegmentObservable.lean) proves the route visits the grouped comparison level, even with an initial short group. It identifies the two Wilson products with those computed on the reconstructed fields by separate gauge invariance at each scale.
 
-[Trajectory.refinement_of_fields](../KSRefinement/FieldComparison.lean) proves (P) given `FieldComparison`. For any fixed initial and residual costs, this hypothesis asks for one measurable exceptional set in the independent normals for each route and comparison level. Its probability must be bounded by the stated rare tail. Off this set [Good](../KSRefinement/Observe.lean) must hold simultaneously for all initial connections and residuals satisfying the bounds in (T3). This leaves the stochastic spatial estimates and nonlinear flow comparison open. The hypothesis involves no conditional draw, frame choice or tracking relation.
+[Trajectory.refinement_of_fields](../KSRefinement/FieldComparison.lean) proves (P) given `FieldComparison`. For any fixed initial and residual costs, this hypothesis asks for one measurable exceptional set in the independent normals for each route and comparison level. Its probability must be bounded by the stated rare tail. Off this set [Good](../KSRefinement/Observe.lean) must hold simultaneously for all initial connections and residuals satisfying the bounds in (T3). The heat estimates below address the stochastic part of this condition. The hypothesis involves no conditional draw, frame choice or tracking relation.
 
 ## Centering along the entire route
 
@@ -247,7 +247,7 @@ $$
 $$
 The constants do not involve the number of coordinates. The zero-diagonal condition follows for the bilinear color maps above.
 
-[GaussianFormTail](../KSRefinement/GaussianFormTail.lean), [RouteFormTail](../KSRefinement/RouteFormTail.lean) and [NormalTests](../KSRefinement/NormalTests.lean) turn these into probability estimates. For $u\ge 1$ and threshold $a>0$, the chance of absolute value at least $a$ is at most $e^{-u}$ if $a^2\ge16u\|w\|_2^2$ in the linear case or $a^2\ge512u^2\|A\|_F^2$ in the quadratic case. A finite family of such tests has a common exceptional set of probability at most the sum of the individual bounds. Applying this to (T1) and (T2) still requires estimates for the spatially smoothed coefficient arrays and control between test times.
+[GaussianFormTail](../KSRefinement/GaussianFormTail.lean), [RouteFormTail](../KSRefinement/RouteFormTail.lean) and [NormalTests](../KSRefinement/NormalTests.lean) turn these into probability estimates. For $u\ge 1$ and threshold $a>0$, the chance of absolute value at least $a$ is at most $e^{-u}$ if $a^2\ge16u\|w\|_2^2$ in the linear case or $a^2\ge512u^2\|A\|_F^2$ in the quadratic case. A finite family of such tests has a common exceptional set of probability at most the sum of the individual bounds. The following results give the spatially smoothed coefficient estimates and control the entire interval of heat times.
 
 ## Absolute sums on a spatial slice
 
@@ -279,7 +279,7 @@ Here $H,G$ are the two inner kernel bounds and $B$ is the outer bound at scale $
 
 [JointMoment](../KSRefinement/JointMoment.lean), [BandMoment](../KSRefinement/BandMoment.lean) and [BracketMoment](../KSRefinement/BracketMoment.lean) transfer the coefficient estimates to the actual joint normal law. If the coefficient bound above is $D$, the $2m$-th moment of the corresponding scalar readout is at most $(6mD)^{2m}$ for any positive integer $m$. In the product estimate the colors must be distinct. [The proof](../KSRefinement/BracketMoment.lean) checks that an individual normal coordinate affects only its own color in the linear reconstruction. Thus the product's diagonal terms vanish even for different spatial offsets.
 
-[JointMomentTail](../KSRefinement/JointMomentTail.lean) gives failure probability at most $e^{-m}$ at any positive threshold at least $12mD$. Simultaneous estimates over space and a continuum of times require further work.
+[JointMomentTail](../KSRefinement/JointMomentTail.lean) gives failure probability at most $e^{-m}$ at any positive threshold at least $12mD$. The next sections pass to simultaneous estimates over sites and a continuum of times.
 
 ## Heat kernels on the spatial lattice
 
@@ -321,3 +321,20 @@ $$
 Here $V=\sqrt{v+t^2}$. [DoubleSlack](../KSRefinement/DoubleSlack.lean) checks that the weighted moments with weight $U^{1.66}V^{0.4}$ pay for the spatial maximum at scale $V$ and one derivative in each time. [DoubleTime](../KSRefinement/DoubleTime.lean) then takes the two interval maxima in succession. Heat contraction and the one-field estimates give the other branch of the minimum.
 
 This proves the probabilistic input for a fixed quadratic stencil term. Identifying and summing the terms in the gauge-adjusted Wilson vector field, controlling the other terms and comparing the two flows are separate tasks.
+
+## Heat estimates for the controlled physical reconstruction
+
+[HeatCorrection](../KSRefinement/HeatCorrection.lean) adds the propagated terminal field and the deterministic residual to the quadratic band. The correction to the Gaussian field is bounded by $D_* U^{-0.03-d}$ for $d=0,1$. The constant $D_*$ is explicit in the terminal data and the residual cost. The same exceptional set works for **all** reconstructions satisfying the two bounds in (T3).
+
+[HeatPhysicalProduct](../KSRefinement/HeatPhysicalProduct.lean) proves the termwise form of (T1). For fixed readouts $e,f$ of distinct colors and one signed difference on either factor, the failure probability is at most $31e^{-m}$. For both full fields the value and gradient estimates have exponent $0.51+d$. Their heat-averaged product with the indicated difference is bounded by
+$$
+ B_* U^{-2.06}\min(1,(U/V)^{2/5}) + E_* U^{-1.54}.
+$$
+The second term comes from [subtracting the pure Gaussian product](../KSRefinement/HeatMixedControl.lean). The constants are explicit in the Lean theorem.
+
+[HeatPhysicalCut](../KSRefinement/HeatPhysicalCut.lean) estimates the heat evolution of the difference from the prolonged retained field. With failure probability at most $10e^{-m}$ for one fixed readout and retained level, it is bounded by
+$$
+ C_1m\sqrt{P}\,U^{-1.01}+C_2m\sqrt{P}\,U^{-0.51}
+ + C_3 S^{-12/5}P^{0.47},
+$$
+where $P$ is the retained mesh and $S$ the terminal mesh. This is the contribution below the cut to (T2). The heat comparison of the prolonged retained fields across two meshes, the assembly of the actual Wilson stencils and the nonlinear flow estimate are still required for (P).

@@ -484,7 +484,9 @@ import KSRefinement.HeatAttenuation
 import KSRefinement.HeatCollar
 import KSRefinement.HeatComposition
 import KSRefinement.HeatContraction
+import KSRefinement.HeatControl
 import KSRefinement.HeatCoordinates
+import KSRefinement.HeatCorrection
 import KSRefinement.HeatEvents
 import KSRefinement.HeatExchange
 import KSRefinement.HeatGauge
@@ -494,8 +496,11 @@ import KSRefinement.HeatInitial
 import KSRefinement.HeatInterpolation
 import KSRefinement.HeatJensen
 import KSRefinement.HeatMaximum
+import KSRefinement.HeatMixedControl
 import KSRefinement.HeatOrder
 import KSRefinement.HeatOscillation
+import KSRefinement.HeatPhysicalCut
+import KSRefinement.HeatPhysicalProduct
 import KSRefinement.HeatProduct
 import KSRefinement.HeatProducts
 import KSRefinement.HeatProfile
