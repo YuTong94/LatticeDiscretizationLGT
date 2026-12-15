@@ -55,6 +55,10 @@ The [physical statement](FiniteLattice.md#the-limit-in-13) uses the parameters a
 
 This snapshot was checked with the Linux x86-64 release of Lean 4.19.0 (`6caaee842e94`). The clean build of the project used locally cached dependencies. For all nine packages, 7,301 Lean, configuration and license files matched archives of the exact revisions in the manifest. The offline run used a temporary `.lake/package-overrides.json` to locate those packages. This file and all compiled artifacts are excluded from the repository. The checked-in manifest uses the upstream Git URLs.
 
+## Cross-checks with other kernels
+
+The [kernel report](KernelChecks.md) records the check of the complete dependency closure with Lean 4.36.0 and Nanoda, the soundness issues considered, results of the negative controls, compatibility limits and reproduction commands. This runs separately from the pinned build.
+
 ## Manuscript
 
 Install pdfLaTeX and `latexmk`. On Ubuntu the workflow installs `latexmk`, `texlive-latex-extra` and `texlive-fonts-recommended`. Then run

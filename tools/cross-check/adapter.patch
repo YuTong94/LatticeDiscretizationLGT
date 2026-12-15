@@ -1,0 +1,86 @@
+--- Basic.lean
++++ Export19.lean
+@@ -6 +5,0 @@
+-module
+@@ -8,3 +7,2 @@
+-prelude
+-public import Lean
+-public import Std.Data.HashMap.Basic
++import Lean
++import Std.Data.HashMap.Basic
+@@ -49 +47 @@
+-public structure Context where
++structure Context where
+@@ -52 +50 @@
+-public structure State where
++structure State where
+@@ -65 +63 @@
+-public abbrev M := ReaderT Context <| StateT State IO
++abbrev M := ReaderT Context <| StateT State IO
+@@ -67 +65 @@
+-public def M.run (env : Environment) (act : M α) : IO α :=
++def M.run (env : Environment) (act : M α) : IO α :=
+@@ -79 +77 @@
+-public def initState (env : Environment) (cliOptions : List String := []) : M Unit := do
++def initState (env : Environment) (cliOptions : List String := []) : M Unit := do
+@@ -84,4 +82,2 @@
+-        recursorMap := recursorMap.alter indName <|
+-          fun
+-          | none => some <| NameSet.empty.insert recVal.name
+-          | some recNames => some <| recNames.insert recVal.name
++        let names := (recursorMap.find? indName).getD NameSet.empty
++        recursorMap := recursorMap.insert indName (names.insert recVal.name)
+@@ -141 +137 @@
+-  pure nameIdxs.toJson
++  pure (toJson nameIdxs)
+@@ -145 +141 @@
+-  return nameIdxs.toJson
++  return toJson nameIdxs
+@@ -147 +143 @@
+-def removeMData (e : Expr) : M Expr := do
++partial def removeMData (e : Expr) : M Expr := do
+@@ -158 +154 @@
+-  | .letE _ d v b _ =>
++  | .letE n d v b _ =>
+@@ -164 +160 @@
+-    pure <| e.updateLet! (← removeMData d) (← removeMData v) (← removeMData b) false
++    pure <| Expr.letE n (← removeMData d) (← removeMData v) (← removeMData b) false
+@@ -174 +170 @@
+-public partial def dumpExprAux (e : Expr) : M Nat := do
++partial def dumpExprAux (e : Expr) : M Nat := do
+@@ -192 +188 @@
+-        ("us", (← us.mapM dumpLevel).toJson)
++        ("us", toJson (← us.mapM dumpLevel))
+@@ -242 +238 @@
+-    let stringOfList := ``String.ofList
++    let stringOfList := ``String.mk
+@@ -246 +242 @@
+-public partial def dumpExpr (e : Expr) : M Nat := do
++partial def dumpExpr (e : Expr) : M Nat := do
+@@ -252,2 +248,2 @@
+-public partial def dumpConstant (c : Name) : M Unit := do
+-  let some declar := (← read).env.find? c
++partial def dumpConstant (c : Name) : M Unit := do
++  let some declar := (← read).env.toKernelEnv.find? c
+@@ -339 +335 @@
+-      if let .some names := (← get).recursorMap.get? baseIndVal.name
++      if let .some names := (← get).recursorMap.find? baseIndVal.name
+@@ -402 +398 @@
+-          ("rules", (← recursorVal.rules.mapM dumpRecRule).toJson),
++          ("rules", toJson (← recursorVal.rules.mapM dumpRecRule)),
+@@ -408,3 +404,3 @@
+-        ("types", inductiveValsJson.toJson),
+-        ("ctors", ctorValsJson.toJson),
+-        ("recs", recursorValsJson.toJson),
++        ("types", toJson inductiveValsJson),
++        ("ctors", toJson ctorValsJson),
++        ("recs", toJson recursorValsJson),
+@@ -439 +435 @@
+-    ("name", "lean4export"),
++    ("name", "KS-backport"),
+@@ -454 +450 @@
+-public def dumpMetadata : M Unit := do
++def dumpMetadata : M Unit := do
+@@ -463 +459 @@
+-public def dumpEnv
++def dumpEnv

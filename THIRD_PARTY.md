@@ -14,6 +14,12 @@ The product-density argument also adapts part of [Mathlib's finite product integ
 
 The upstream [NOTICE](third_party/OpenAI-YM-20261028/NOTICE) and [third-party inventory](third_party/OpenAI-YM-20261028/THIRD_PARTY.md) are reproduced verbatim. They describe the full upstream distribution, including material outside these adaptations. [External sources](docs/ExternalSources.md) records the proof correspondence and the checks of the three inspected archives. Reproducing those checks is optional. Building the KS library does not require a checkout of any Yang–Mills repository.
 
+## Optional kernel check
+
+The [compatibility patch](tools/cross-check/adapter.patch) is based on [LeanExport.Basic from Lean 4.36.0](https://github.com/leanprover/lean4/blob/v4.36.0/src/LeanExport/Basic.lean) by Henrik Böving, copyright 2025 Lean FRO, LLC, under [Apache 2.0](tools/cross-check/LICENSE.lean4). The [export script](tools/cross-check/export.sh) checks the upstream file's SHA-256 and applies the patch in a separate directory. The adaptation uses Lean 4.19 syntax and APIs, maps the dependency of a string literal to the 4.19 constructor, supports fresh copies of repeated proofs and identifies itself as a backport. It preserves the upstream copyright notice.
+
+The [replay driver](tools/cross-check/Strict36.lean) follows the handling of quotient primitives in [LeanChecker](https://github.com/leanprover/lean4/blob/v4.36.0/src/LeanChecker.lean), distributed with the same license. The optional tools use separately installed executables from the 4.36.0 distribution, including Chris Bailey's [Nanoda](https://github.com/ammkrn/nanoda_lib). No compiled checker or exported proof archive is bundled here.
+
 ## Build dependencies
 
 The compiler and dependency sources are fetched separately. [Lean and Lake](https://github.com/leanprover/lean4/blob/v4.19.0/LICENSE) are pinned to 4.19.0. The following links give each package's repository license at the exact revision in the [Lake manifest](lake-manifest.json). File-specific notices remain with the respective projects.
