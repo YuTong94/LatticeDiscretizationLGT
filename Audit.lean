@@ -2086,6 +2086,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Microscopic.Path.quadratic_velocity
 #check KS.Microscopic.Path.quadratic_path
 #print axioms KS.Microscopic.Path.quadratic_path
+#check KS.Microscopic.Path.Window.composition
+#print axioms KS.Microscopic.Path.Window.composition
+#check KS.Microscopic.Path.Window.final_speed
+#print axioms KS.Microscopic.Path.Window.final_speed
+#check KS.Smooth.half_inverse
+#print axioms KS.Smooth.half_inverse
+#check KS.Smooth.contract_bound
+#print axioms KS.Smooth.contract_bound
+#check KS.Microscopic.Path.Within.run_jet
+#print axioms KS.Microscopic.Path.Within.run_jet
+#check KS.Microscopic.Path.Within.location
+#print axioms KS.Microscopic.Path.Within.location
+#check KS.Microscopic.Path.magnetic_deriv
+#print axioms KS.Microscopic.Path.magnetic_deriv
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3229,6 +3243,13 @@ run_cmd do
       `KS.Microscopic.Path.reference_solves,
       `KS.Microscopic.Path.quadratic_velocity,
       `KS.Microscopic.Path.quadratic_path,
+      `KS.Microscopic.Path.Window.composition,
+      `KS.Microscopic.Path.Window.final_speed,
+      `KS.Smooth.half_inverse,
+      `KS.Smooth.contract_bound,
+      `KS.Microscopic.Path.Within.run_jet,
+      `KS.Microscopic.Path.Within.location,
+      `KS.Microscopic.Path.magnetic_deriv,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"
