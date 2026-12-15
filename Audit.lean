@@ -768,6 +768,26 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Flat.BlockRadius.density
 #check KS.Flat.BlockRadius.sharp
 #print axioms KS.Flat.BlockRadius.sharp
+#check KS.Cube.treeWeight_event
+#print axioms KS.Cube.treeWeight_event
+#check KS.Flat.BlockRadius.spacetime
+#print axioms KS.Flat.BlockRadius.spacetime
+#check KS.Trial.disintegrate
+#print axioms KS.Trial.disintegrate
+#check KS.Trial.uniform_disintegration
+#print axioms KS.Trial.uniform_disintegration
+#check KS.Trial.fiberDensity_finite
+#print axioms KS.Trial.fiberDensity_finite
+#check KS.Trial.fiber_real
+#print axioms KS.Trial.fiber_real
+#check KS.Tile.factorized_sliceMass
+#print axioms KS.Tile.factorized_sliceMass
+#check KS.Tile.FiberExpansion.step
+#print axioms KS.Tile.FiberExpansion.step
+#check KS.Tile.width_radius
+#print axioms KS.Tile.width_radius
+#check KS.PhysicalParameters.fiber_trace
+#print axioms KS.PhysicalParameters.fiber_trace
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1252,6 +1272,16 @@ run_cmd do
       `KS.Cube.fiberContent_limit,
       `KS.Flat.BlockRadius.density,
       `KS.Flat.BlockRadius.sharp,
+      `KS.Cube.treeWeight_event,
+      `KS.Flat.BlockRadius.spacetime,
+      `KS.Trial.disintegrate,
+      `KS.Trial.uniform_disintegration,
+      `KS.Trial.fiberDensity_finite,
+      `KS.Trial.fiber_real,
+      `KS.Tile.factorized_sliceMass,
+      `KS.Tile.FiberExpansion.step,
+      `KS.Tile.width_radius,
+      `KS.PhysicalParameters.fiber_trace,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

@@ -186,6 +186,7 @@ import KSRefinement.ExponentialLinks
 import KSRefinement.FiberBounds
 import KSRefinement.FiberCoercivity
 import KSRefinement.FiberContent
+import KSRefinement.FiberExpansion
 import KSRefinement.FiberIdentities
 import KSRefinement.FiberLift
 import KSRefinement.FiberLimit
@@ -193,6 +194,7 @@ import KSRefinement.FiberMaps
 import KSRefinement.FiberMinimum
 import KSRefinement.FiberProjection
 import KSRefinement.FiberQuadratic
+import KSRefinement.FiberTrace
 import KSRefinement.FieldLift
 import KSRefinement.FiniteHeat
 import KSRefinement.FiniteRayleigh
@@ -512,6 +514,7 @@ import KSRefinement.SmoothPolynomial
 import KSRefinement.SmoothWords
 import KSRefinement.SourceAssembly
 import KSRefinement.SourceDiagram
+import KSRefinement.SpaceTimeDensity
 import KSRefinement.SpatialAxes
 import KSRefinement.SpatialRefinement
 import KSRefinement.SpatialSlab
@@ -587,13 +590,16 @@ import KSRefinement.TreeRemainder
 import KSRefinement.TreeSeries
 import KSRefinement.TreeSum
 import KSRefinement.TreeTensors
+import KSRefinement.TreeWeight
 import KSRefinement.TrialAction
 import KSRefinement.TrialBounds
 import KSRefinement.TrialCoefficients
 import KSRefinement.TrialCoercivity
 import KSRefinement.TrialContinuity
 import KSRefinement.TrialDerivatives
+import KSRefinement.TrialDisintegration
 import KSRefinement.TrialExpansion
+import KSRefinement.TrialFiber
 import KSRefinement.TrialHamiltonian
 import KSRefinement.TrialLaw
 import KSRefinement.TrialPair

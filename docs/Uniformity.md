@@ -193,6 +193,7 @@ $$
 It is smooth and $J(0)=1$. On a small box $1/2<J<2$. The chain rule makes $J(x)\,dx$ [invariant on overlaps](../KSRefinement/LinkOverlap.lean). [Averaging over translations](../KSRefinement/LocalHaarVolume.lean) gives the exact positive normalization $j=cJ$ for the project's probability Haar measure. [The same $j$](../KSRefinement/HaarLinkChart.lean) works for every reference link.
 
 [The array theorem](../KSRefinement/LinkArrayChart.lean) uses the [adapted finite product-density lemma](ExternalSources.md) and the [Lebesgue coordinate permutation](../KSRefinement/ColorVolume.lean). For any finite number of links, the product of the translated Haar measures on the patch pulls back to $\prod_e j(x_e)\,dx$. The negative logarithm of this product is smooth there.
+
 ### Evaluation at a moving center
 
 An identity integrated over $a$ determines a density only almost everywhere. To justify evaluating at zero for each choice of the background, [the extension argument](../KSRefinement/CompactChart.lean) uses a continuous test $V$ that vanishes in the outer half of the input box. It multiplies the two determinant factors by $V$ and restores the missing kernel part of the Gaussian with a factor proportional to $\exp(\|Kz\|_2^2/(2t))$. The constant of proportionality is the ratio of the Gaussian normalizations in the output and input dimensions. This function, composed with $\zeta^{-1}$, extends by zero to a bounded continuous function.
@@ -206,6 +207,19 @@ An identity integrated over $a$ determines a density only almost everywhere. To 
 [The exact free-link map](../KSRefinement/BlockCoordinates.lean) sends the links left after tree fixing to the actual raw grouped output. [The patch estimates](../KSRefinement/UniformPatch.lean) give radii before both periods. Given a center of small plaquette curvature, every retained input mapping sufficiently close to that center has norm at most one quarter of the input chart radius in the fixed reference coordinates. The proof uses the chord estimate relative to the actual output and then compares the two references. The cutoff introduced to extend the inverse is therefore exactly one on those inputs.
 
 [The continuous case](../KSRefinement/BlockDensity.lean) and [monotone approximation inside the open event](../KSRefinement/OpenApproximation.lean) give [the sharp-cutoff theorem](../KSRefinement/SharpBlock.lean). It states equality of the restricted pushforward and a measure with a measurable [zero-slice density](../KSRefinement/FiberContent.lean) for every nonnegative continuous free-link weight restricted to the fine plaquette event. Both fine and coarse Wilson-cost cutoffs must be small enough for the fixed grouping. The auxiliary variance is arbitrary and positive.
+
+### The trial pushforward
+
+[The tree average](../KSRefinement/TreeWeight.lean) separates the sharp input event, which is invariant along restored trees, from the continuous weight, which is averaged exactly. This requires no symmetry of the trial jets. [Repacking the coarse links](../KSRefinement/SpaceTimeDensity.lean) returns a density over spacetime product Haar measure. For each group length $k$ there are radii $r,d,\sigma>0$ independent of both periods, the input level and the jets. [The uniform disintegration theorem](../KSRefinement/TrialDisintegration.lean) proves
+$$
+ \operatorname{forward}_{i,j,c}(\operatorname{raw}_{i,b})
+ = \operatorname{base}_j\, W_{i,j,b,c},\qquad k=i-j,
+$$
+for $j\le i$, $2b,2c\le\sigma^2$, positive decay parameter and arbitrary positive auxiliary variance. Here $W$ is the explicit zero-slice density with the averaged trial weight.
+
+[Pointwise finiteness](../KSRefinement/TrialFiber.lean) follows by bounding the sharp integral by the finite continuous-weight slice. Finiteness of the trial measure gives integrability. The real density vanishes off the retained coarse event. For any candidate minimum $E$ and field-independent constant $L$, [the exact residual mass](../KSRefinement/FiberExpansion.lean) is $M(U)=\exp(E(U)/t-L)\,W(U)$ with incoming coupling $t$. This proves the event identity in `Tile.StepData` even before estimating $M$.
+
+[The trace criterion](../KSRefinement/FiberTrace.lean) chooses a common starting level for all the cutoff inequalities over finitely many group lengths. It still needs the shell estimate on the exact $M$, the localization of the coarse Taylor coefficients, the microscopic seed, interaction regularity and control of the observable on successful histories.
 
 ## How the proof avoids circularity
 
@@ -250,4 +264,4 @@ $$
 
 ## Relation to the main theorem
 
-The constraint Gram matrix and orthogonal splitting are controlled at small curvature. The constrained energy Hessian away from identity, the higher spatially weighted interaction derivatives and the change of variables for the regular KS block integrals remain open. The Morse identity gives the energy along the change of variables. The determinant and the transformed measure require further arguments. The [status guide](Status.md) separates this problem from the finite-lattice construction and the estimates already available for the averaged tent constraint.
+The constraint Gram matrix and orthogonal splitting are controlled at small curvature. The disintegration of the regular trial integrals is proved. The constrained energy Hessian away from identity, higher spatially weighted interaction derivatives and the transformation of the residual mass to the estimated shell integral remain open. The Morse identity gives the energy along the change of variables. The determinant and the transformed measure require further arguments. The [status guide](Status.md) separates this problem from the finite-lattice construction and the estimates already available for the averaged tent constraint.
