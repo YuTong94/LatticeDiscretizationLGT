@@ -1703,6 +1703,14 @@ example {N : ℕ} [NeZero N] (p : KS.PhysicalParameters N) (γ : List KS.Wilson.
 #check KS.Microscopic.Path.Interior.unique
 #check KS.Paper.K1_minimum
 #print axioms KS.Paper.K1_minimum
+#check KS.Microscopic.Path.FiniteEnergy.parts
+#check KS.Microscopic.Path.FiniteEnergy.Primitive.bound
+#check KS.Microscopic.Path.FiniteEnergy.HasSpeed.expansion
+#check KS.Microscopic.Path.FiniteEnergy.action_gap
+#check KS.Microscopic.Path.FiniteEnergy.minimum
+#check KS.Microscopic.Path.FiniteEnergy.unique
+#check KS.Paper.K1_global
+#print axioms KS.Paper.K1_global
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3431,6 +3439,13 @@ run_cmd do
       `KS.Microscopic.Path.Interior.minimum,
       `KS.Microscopic.Path.Interior.unique,
       `KS.Paper.K1_minimum,
+      `KS.Microscopic.Path.FiniteEnergy.parts,
+      `KS.Microscopic.Path.FiniteEnergy.Primitive.bound,
+      `KS.Microscopic.Path.FiniteEnergy.HasSpeed.expansion,
+      `KS.Microscopic.Path.FiniteEnergy.action_gap,
+      `KS.Microscopic.Path.FiniteEnergy.minimum,
+      `KS.Microscopic.Path.FiniteEnergy.unique,
+      `KS.Paper.K1_global,
       `KS.Model.trace_refinement,
       `KS.Model.response_trace_refinement,
       `KS.Model.trace_ratio,
@@ -3516,6 +3531,7 @@ run_cmd do
     `KS.Cube.LinkBox.scale_exact,
     `KS.Paper.K1,
     `KS.Paper.K1_minimum,
+    `KS.Paper.K1_global,
     `KS.Model.physical_trace_refinement]
   let mainCheck : CollectAxioms.M Unit := mainProofs.forM CollectAxioms.collect
   let (_, mainState) := (mainCheck.run env).run {}

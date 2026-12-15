@@ -784,6 +784,7 @@ import KSRefinement.PaperAction
 import KSRefinement.PaperFlow
 import KSRefinement.PaperFrame
 import KSRefinement.PaperHamiltonian
+import KSRefinement.PaperMinimum
 import KSRefinement.PaperPauli
 import KSRefinement.PaperSlab
 import KSRefinement.PaperStatement
@@ -1463,6 +1464,10 @@ import KSRefinement.TrackTrace
 import KSRefinement.TrackTransport
 import KSRefinement.TrackUniform
 import KSRefinement.TrackUnit
+import KSRefinement.TrackWeakExpansion
+import KSRefinement.TrackWeakMinimum
+import KSRefinement.TrackWeakParts
+import KSRefinement.TrackWeakSpeed
 import KSRefinement.TrackZone
 import KSRefinement.TrackingStep
 import KSRefinement.TrackingTail

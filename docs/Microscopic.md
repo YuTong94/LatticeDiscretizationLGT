@@ -150,6 +150,16 @@ Write $Q$ for the solution, $P$ for its quaternion velocity, $H$ for a competito
   $$
   The same constants work on every spatial period, including one. This also proves uniqueness.
 
+### Finite-energy paths
+
+[PaperMinimum](../KSRefinement/PaperMinimum.lean) extends this quantifier to every finite-energy path. The definition uses a continuous position $H$, an integrable velocity $v$ with integrable squared norm, and the identity
+$$
+  H_e(t)-H_e(0)=\int_0^t v_e(u)\,du
+$$
+for every link and time. This is the integral representation of an absolutely continuous path. There is no continuity or size restriction on $v$. Its values on null sets are immaterial.
+
+[TrackWeakParts](../KSRefinement/TrackWeakParts.lean) proves integration by parts by changing the order of the two integrals in the time triangle. [TrackWeakSpeed](../KSRefinement/TrackWeakSpeed.lean) obtains the displacement bound from the primitive and integrability. [TrackWeakExpansion](../KSRefinement/TrackWeakExpansion.lean) expands the kinetic term with the true coefficient two. [TrackWeakMinimum](../KSRefinement/TrackWeakMinimum.lean) proves the same quantitative gap, with equality forcing pointwise equality of positions and almost-everywhere equality of velocities. [Paper.K1_global](../KSRefinement/PaperMinimum.lean) combines the least-action assertion and the full kernel comparison on the same closed endpoint box.
+
 ## Transport integrals
 
 Write $p=(X,Y,s)$ and $p_t=(X,q(t),ts)$. [TrackPull](../KSRefinement/TrackPull.lean) proves that the set of short solutions with $\|w\|_\infty<1/128$ is open and closed under restriction, and $(p_u)_t=p_{ut}$. The derivative along $p_t$ at $t=1$ is denoted by $\mathcal R$.

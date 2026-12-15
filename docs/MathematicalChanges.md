@@ -47,6 +47,10 @@ The new [uniform kernel proof](Microscopic.md#every-finite-transport-order) uses
 
 [The chord comparison](Microscopic.md#why-the-phase-is-a-minimum) proves a strict action gap against arbitrary continuously differentiable competitors with fixed endpoints. It replaces the original compactness argument and the speed bound on every hypothetical minimizer. The only small velocity used belongs to the constructed stationary path. The numerical comparison has the same constants in every volume, and gives the requested phase as the actual minimum.
 
+### 10. The natural variational domain, §2
+
+[The finite-energy extension](Microscopic.md#finite-energy-paths) removes the need to choose a smooth approximation of a competitor. Integration by parts follows by Fubini on the time triangle. The proof checks the same gap against every integral representative with square-integrable velocity. It identifies the phase on the very endpoint window used in (K1). This includes any path that might lower the finite action in the original variational formula.
+
 ## Scope of the machine checks
 
 The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. Section 11 remains an optional alternative. No statement from that approach is used to establish (P).

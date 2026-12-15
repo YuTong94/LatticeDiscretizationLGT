@@ -12,3 +12,8 @@ KS.Paper.theorem_P
 KS.Paper.hamiltonian
 KS.Paper.rotation_matrix
 KS.Paper.flow
+KS.Microscopic.Path.short_kernel_all_orders
+KS.Cube.LinkBox.scale_exact
+KS.Paper.K1
+KS.Paper.K1_minimum
+KS.Paper.K1_global
