@@ -487,6 +487,14 @@ for every $w$, with $C,\eta$ from the hard chart and $\rho$ the Morse decay rate
 
 [The chain rule with exponential columns](../KSRefinement/RootChain.lean) transfers decay of a scalar density to these coordinates. [The reconstructed field](../KSRefinement/ShellReconstruction.lean) stays inside the chart where the clipped and true inherited interactions agree. This proves the required first-derivative decay for [each inherited term](../KSRefinement/InheritedSensitivity.lean). For [each Haar term](../KSRefinement/HaarSensitivity.lean), a compact bound on the single-link logarithm and the three derivatives of one reconstructed link give the same conclusion. The logarithms of the matrix determinants still require spatial estimates.
 
+### Higher derivatives of matrices
+
+[Pointwise bounds](../KSRefinement/AtBound.lean) control the Fréchet norms of orders zero through $n$ at a point. The bound for a product of two scalar functions is $2^n A B$. Composition with an inner map bounded by $A$ and an outer map bounded by $B$ costs $n! B\max(1,A)^n$. A maximum-norm target admits the same bound as its individual components.
+
+For [matrix entries](../KSRefinement/MatrixJet.lean), suppose all these norms are bounded by $A e^{-\alpha d(i,j)}$ and $B e^{-\beta d(j,k)}$. Put $\theta=\min(\alpha,\beta)/2$. If $V(\theta)$ bounds the exponential sum over $j$, the product has entry bounds $2^n A B V(\theta)e^{-\theta d(i,k)}$. [A common choice](../KSRefinement/KernelCost.lean) of $V$ works for fine and coarse labels and all periods at fixed grouping length.
+
+[The inverse estimate](../KSRefinement/InverseJet.lean) needs only a nonsingular determinant and exponential rows of the inverse at the base point, in addition to the input matrix bounds. Differentiating $M M^{-1}=1$ gives $D_u M^{-1}=-M^{-1}(D_u M)M^{-1}$. Induction gives positive decay at each fixed finite order, with no uniformity in the derivative order claimed.
+
 **Local changes can have small interior effects even when the matrices do not agree exactly.** Suppose two matrices obey the same inverse estimate and have forward row bounds $C_1,C_2$ at rate $\eta$. Let $\epsilon$ bound the unweighted rows of the difference restricted to both indices inside the radius-$M$ ball about $x$. For $Q=V/(g/2)$, `Controlled.local_change_le` proves
 
 $$
