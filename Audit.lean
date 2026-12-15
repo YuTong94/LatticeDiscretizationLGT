@@ -2116,6 +2116,22 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Microscopic.Path.Within.hamilton
 #check KS.Microscopic.Path.Within.drive_bound
 #print axioms KS.Microscopic.Path.Within.drive_bound
+#check KS.Microscopic.Path.Along.compose
+#print axioms KS.Microscopic.Path.Along.compose
+#check KS.Microscopic.Path.averaging_identity
+#print axioms KS.Microscopic.Path.averaging_identity
+#check KS.Microscopic.Path.Safe.shorter
+#print axioms KS.Microscopic.Path.Safe.shorter
+#check KS.Microscopic.Path.Within.pull_jet
+#print axioms KS.Microscopic.Path.Within.pull_jet
+#check KS.Microscopic.Path.Good.first_bound
+#print axioms KS.Microscopic.Path.Good.first_bound
+#check KS.Microscopic.Path.Good.next_bound
+#print axioms KS.Microscopic.Path.Good.next_bound
+#check KS.Microscopic.Path.Good.first_transport
+#print axioms KS.Microscopic.Path.Good.first_transport
+#check KS.Microscopic.Path.Good.next_transport
+#print axioms KS.Microscopic.Path.Good.next_transport
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3274,6 +3290,14 @@ run_cmd do
       `KS.Microscopic.Path.action_endpoint,
       `KS.Microscopic.Path.Within.hamilton,
       `KS.Microscopic.Path.Within.drive_bound,
+      `KS.Microscopic.Path.Along.compose,
+      `KS.Microscopic.Path.averaging_identity,
+      `KS.Microscopic.Path.Safe.shorter,
+      `KS.Microscopic.Path.Within.pull_jet,
+      `KS.Microscopic.Path.Good.first_bound,
+      `KS.Microscopic.Path.Good.next_bound,
+      `KS.Microscopic.Path.Good.first_transport,
+      `KS.Microscopic.Path.Good.next_transport,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

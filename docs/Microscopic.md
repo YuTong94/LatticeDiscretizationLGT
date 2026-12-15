@@ -135,3 +135,20 @@ $$
 \partial_s E_s + \frac12\sum_{e,j}(D_{ej}E_s)^2=4\operatorname{energy}(W).
 $$
 Each component $sD_{ej}E_s$ has absolute value at most one. The action is evaluated on the unique small solution of the verified boundary problem. The identity does not use global minimality or a heat-kernel asymptotic assumption. The higher transport coefficients and their locality remain to be constructed.
+
+## Transport integrals
+
+Write $p=(X,Y,s)$ and $p_t=(X,q(t),ts)$. [TrackPull](../KSRefinement/TrackPull.lean) proves that the set of short solutions with $\|w\|_\infty<1/128$ is open and closed under restriction, and $(p_u)_t=p_{ut}$. The derivative along $p_t$ at $t=1$ is denoted by $\mathcal R$.
+
+[TrackSuperposition](../KSRefinement/TrackSuperposition.lean) proves smooth dependence of $H(p_t)$ as a continuous function of $t$, with bounds in every finite order from the corresponding bounds for $H$ and $p_t$. Smoothness near the range of the path suffices. [TrackAverage](../KSRefinement/TrackAverage.lean) proves that $I f(t)=\int_0^1 f(tz)\,dz$ is a linear contraction with $t I f(t)=\int_0^t f(z)\,dz$.
+
+For a smooth source $H$, set $h(t)=H(p_t)$. [TrackSources](../KSRefinement/TrackSources.lean) gives derivative estimates for the following two functions of $p$. [TrackTransport](../KSRefinement/TrackTransport.lean) proves their equations,
+$$
+B_0 H=\int_0^1 I h'(t)\,dt,\qquad
+\mathcal R B_0 H=H(p)-H(X,X,0),
+$$
+$$
+B_{j+1}H=\int_0^1 t^j h(t)\,dt,\qquad
+(\mathcal R+j+1)B_{j+1}H=H(p).
+$$
+The first integral vanishes on the diagonal. It needs one extra derivative of the source and has no division by zero. These are general transport identities. Applying them to the physical sources also requires identifying the spatial generator and controlling the sums over links.
