@@ -1838,6 +1838,26 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.ShellChart.compared_output
 #check KS.Tile.ShellChart.charts_compared
 #print axioms KS.Tile.ShellChart.charts_compared
+#check KS.Block.InitialJets.start
+#print axioms KS.Block.InitialJets.start
+#check KS.Block.PartialOrbit.correction
+#print axioms KS.Block.PartialOrbit.correction
+#check KS.Block.fill_realization
+#print axioms KS.Block.fill_realization
+#check KS.Block.preserve_matched
+#print axioms KS.Block.preserve_matched
+#check KS.Block.fill_matched
+#print axioms KS.Block.fill_matched
+#check KS.Block.Interaction.Matched.color
+#print axioms KS.Block.Interaction.Matched.color
+#check KS.Block.PartialOrbit.advance
+#print axioms KS.Block.PartialOrbit.advance
+#check KS.Block.InitialJets.reach
+#print axioms KS.Block.InitialJets.reach
+#check KS.Block.MatchedOrbit.periodic
+#print axioms KS.Block.MatchedOrbit.periodic
+#check KS.Block.InitialJets.construct
+#print axioms KS.Block.InitialJets.construct
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -2857,6 +2877,16 @@ run_cmd do
       `KS.Tile.ShellChart.output_array_rate,
       `KS.Tile.ShellChart.compared_output,
       `KS.Tile.ShellChart.charts_compared,
+      `KS.Block.InitialJets.start,
+      `KS.Block.PartialOrbit.correction,
+      `KS.Block.fill_realization,
+      `KS.Block.preserve_matched,
+      `KS.Block.fill_matched,
+      `KS.Block.Interaction.Matched.color,
+      `KS.Block.PartialOrbit.advance,
+      `KS.Block.InitialJets.reach,
+      `KS.Block.MatchedOrbit.periodic,
+      `KS.Block.InitialJets.construct,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

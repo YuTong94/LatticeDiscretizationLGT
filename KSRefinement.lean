@@ -576,6 +576,13 @@ import KSRefinement.NormalWindow
 import KSRefinement.Observe
 import KSRefinement.OmittedPower
 import KSRefinement.OpenApproximation
+import KSRefinement.OrbitColor
+import KSRefinement.OrbitConstruction
+import KSRefinement.OrbitCorrection
+import KSRefinement.OrbitInduction
+import KSRefinement.OrbitResponse
+import KSRefinement.OrbitStage
+import KSRefinement.OrbitUpdate
 import KSRefinement.OrthogonalBounds
 import KSRefinement.OscillatorForm
 import KSRefinement.OscillatorMoment

@@ -285,6 +285,17 @@ For any $0<q<p$, [RatioTilt](../KSRefinement/RatioTilt.lean) proves a bound at e
 
 This proves a one-step estimate for an entire given family of inputs. It does not assert that the output is the next member of that family.
 
+### Constructing the trajectory from two local laws
+
+[InitialJets.construct](../KSRefinement/OrbitConstruction.lean) is a **conditional** construction. It takes a canonical color-invariant microscopic array with the prescribed principal Gaussian coefficient and two hypotheses from [OrbitResponse](../KSRefinement/OrbitResponse.lean).
+
+* **GaussianLaw** identifies the degree $(0,2)$ of a stationary output with the prescribed Gaussian at the next ratio.
+* **ResponseLaw** compares the stationary Taylor coefficients of two regular interactions on local test fields. Assume their earlier entries at the incoming ratio agree after removing the exponential weights. On a full step a change $y$ in the current non-Gaussian entry must change the output at that degree by $D_m y$. For short steps only $y=0$ is needed. The formula permits lowering the spatial weight.
+
+The [initial family](../KSRefinement/OrbitStage.lean) uses the entire seed at ratio zero and Gaussian entries alone at positive ratios. In lexicographic order on the retained loop orders and tensor degrees, [OrbitCorrection](../KSRefinement/OrbitCorrection.lean) solves for a correction $y$ with $y_0=0$. The initial values for the other residues come from the short groups. The full-group source is the output of the current family, whose entry at this degree is zero at positive ratios. [OrbitUpdate](../KSRefinement/OrbitUpdate.lean) adds the correction and proves regularity independently of the response identity.
+
+Under **ResponseLaw** the update keeps the previous matches and fills the new one. [OrbitColor](../KSRefinement/OrbitColor.lean) recovers color symmetry by induction on the ratio using uniqueness on local tests. [OrbitInduction](../KSRefinement/OrbitInduction.lean) starts with exponent $3/16$ after reducing the weight as necessary. Each update chooses an intermediate exponent strictly above $1/8$. Only finitely many updates occur. The end result has positive spatial weight, unchanged microscopic tensors, regularity and color invariance. With **GaussianLaw** it satisfies every required periodic identity.
+
 ## Open work
 
-Construct the regular physical interaction and prove the normalized tensor identities. In particular, deriving the triangular recurrence in (15) still requires controlling how the stationary points vary with the lower entries and the background. Equality of the total energies before Taylor truncation does not give equality of individual rooted derivatives for different assignments.
+Prove the two local identities and construct the physical microscopic seed. Deriving the triangular recurrence in (15) requires controlling how the stationary points vary with the lower entries and the background. Equality of the total energies before Taylor truncation does not give equality of individual rooted derivatives for different assignments.
