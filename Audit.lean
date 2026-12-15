@@ -816,6 +816,22 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Flat.free_rows
 #check KS.Flat.free_grad_lipschitz
 #print axioms KS.Flat.free_grad_lipschitz
+#check KS.Trial.density_curvature
+#print axioms KS.Trial.density_curvature
+#check KS.Flat.coordinate_cost
+#print axioms KS.Flat.coordinate_cost
+#check KS.Flat.free_gradient
+#print axioms KS.Flat.free_gradient
+#check KS.Flat.gradVec_derivative
+#print axioms KS.Flat.gradVec_derivative
+#check KS.Flat.HardChart.projected_gradient
+#print axioms KS.Flat.HardChart.projected_gradient
+#check KS.Flat.HardChart.critical_kernel
+#print axioms KS.Flat.HardChart.critical_kernel
+#check KS.Flat.gradient_origin
+#print axioms KS.Flat.gradient_origin
+#check KS.Flat.uniform_gradient
+#print axioms KS.Flat.uniform_gradient
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1324,6 +1340,14 @@ run_cmd do
       `KS.Flat.free_tensor_rows,
       `KS.Flat.free_rows,
       `KS.Flat.free_grad_lipschitz,
+      `KS.Trial.density_curvature,
+      `KS.Flat.coordinate_cost,
+      `KS.Flat.free_gradient,
+      `KS.Flat.gradVec_derivative,
+      `KS.Flat.HardChart.projected_gradient,
+      `KS.Flat.HardChart.critical_kernel,
+      `KS.Flat.gradient_origin,
+      `KS.Flat.uniform_gradient,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

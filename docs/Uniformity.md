@@ -120,6 +120,17 @@ where two specified slots are coordinate vectors at $i,j$ and may coincide. The 
 
 [The higher tensor theorem](../KSRefinement/TrialTensorRows.lean) pins one slot of $D^{n+1}F_B$. It gives a majorant chosen before the evaluation point whose sum over the remaining $n$ slots, weighted by $\exp(\eta\sum_l d(i,j_l))$, is bounded uniformly for $\eta=\mu/(12(n+1))$. [The Hessian and its differences](../KSRefinement/FreeRows.lean) have row bounds at exponent $\mu/12$. The [mean value proof](../KSRefinement/HessianLipschitz.lean) leaves the displacement as an arbitrary direction, giving a bound proportional to its supremum norm. These results concern the free variables before solving the nonlinear equation.
 
+### The small gradient
+
+[The root bound](../KSRefinement/RootCurvature.lean) is quadratic in the plaquette bound $\delta$ because each monomial has at least two loop factors. [Changing one coordinate](../KSRefinement/CoordinateCost.lean) affects a root at distance $R$ only through the long-loop array. Combining the two estimates and summing over the roots gives an energy change at most $C\delta^2$ for a displacement $\delta e_i$ from the reference field.
+
+[The one-dimensional mean value estimate](../KSRefinement/FreeGradient.lean) and the uniform gradient Lipschitz bound now yield $\|\nabla F_B(x)\|_\infty\le C(\delta+\|x\|_\infty)$. A right limit includes $\delta=0$. [The chain rule](../KSRefinement/EnergyGradient.lean) gives
+$$
+ \nabla E(y)=Dz(y)^*\nabla F_B(z(y))+P_By,\qquad
+ P_B\nabla E(y)=P_By.
+$$
+In particular every stationary point in the chart is in the kernel of $P_B$. [The uniform estimate](../KSRefinement/GradientBox.lean) proves $\|\nabla E(0)\|_\infty\le M\delta$ for sufficiently small plaquette bound on any periodic background. This includes $t=0$ and holds throughout $|t|\le1$. The radius, smoothness domain and $M$ are chosen before both periods and the incoming ratio. The gradient argument does not by itself prove existence of a stationary point.
+
 ## Small curvature and the linearized constraint
 
 For a coarse connection $B$, let $L_B(X)$ be the derivative of the hard equation in the free variables at $X$. For each fine output, [the transported lift](../KSRefinement/TwistedSection.lean) $S_B$ first carries the coarse inputs to the tail cell by ordered paths and then uses the scalar section separately in each color. Its output on the cube trees vanishes. It respects translations by whole cells.

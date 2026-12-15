@@ -125,6 +125,7 @@ import KSRefinement.ContinuousQuantile
 import KSRefinement.ContourDecay
 import KSRefinement.ContourMean
 import KSRefinement.Convergence
+import KSRefinement.CoordinateCost
 import KSRefinement.CoordinateMirror
 import KSRefinement.CopyIndex
 import KSRefinement.CopyPeriod
@@ -180,6 +181,7 @@ import KSRefinement.EnergyArray
 import KSRefinement.EnergyChannels
 import KSRefinement.EnergyData
 import KSRefinement.EnergyDensity
+import KSRefinement.EnergyGradient
 import KSRefinement.EnergyOverlap
 import KSRefinement.EnergyWeight
 import KSRefinement.Envelope
@@ -218,6 +220,7 @@ import KSRefinement.FlowTransfer
 import KSRefinement.FormPolarization
 import KSRefinement.FrameVariation
 import KSRefinement.FreeCoordinates
+import KSRefinement.FreeGradient
 import KSRefinement.FreeRows
 import KSRefinement.Functions
 import KSRefinement.FutureHistory
@@ -232,6 +235,8 @@ import KSRefinement.GaussianMoments
 import KSRefinement.GibbsTrace
 import KSRefinement.GlobalODE
 import KSRefinement.Graded
+import KSRefinement.GradientBox
+import KSRefinement.GradientMatrix
 import KSRefinement.GramRows
 import KSRefinement.GramUniform
 import KSRefinement.GridEnergy
@@ -439,6 +444,7 @@ import KSRefinement.ResponseConvergence
 import KSRefinement.ResponseTV
 import KSRefinement.RestoreTree
 import KSRefinement.RootAssignment
+import KSRefinement.RootCurvature
 import KSRefinement.RootDecay
 import KSRefinement.RootEnergy
 import KSRefinement.RootPlaquette
