@@ -237,3 +237,14 @@ for each complete such path starting sufficiently fine. Here $r_i$ is the fine s
 [RouteNormalLaw](../KSRefinement/RouteNormalLaw.lean) identifies the joint law with one product of independent real standard normals indexed by the disjoint union of the step axes. [RouteRotation](../KSRefinement/RouteRotation.lean) and [RouteSpin](../KSRefinement/RouteSpin.lean) commute simultaneous half-turns with direct interpolation, the Gaussian field and the bilinear response. The interaction is required to be color invariant at every incoming ratio, as holds along the physical trajectory.
 
 [RouteCentering](../KSRefinement/RouteCentering.lean) gives integrable, mean-zero quadratic terms under the unrestricted product law. This includes the contribution of any ordered pair of shells to any one step and the whole propagated quadratic field. [RouteDiagonal](../KSRefinement/RouteDiagonal.lean) proves the stronger coefficient identity that every pair with the same input color vanishes. In particular every diagonal coefficient is zero, independently of the number of scales.
+
+## Probability bounds from coefficient estimates
+
+[EvenMoments](../KSRefinement/EvenMoments.lean) and [QuadraticStein](../KSRefinement/QuadraticStein.lean) use the [adapted Yang–Mills integration-by-parts identity](../KSRefinement/YMStein.lean) for the independent real normal coordinates. Let $X$ have this full product law and $Q(X)=\sum_{i,j} A_{ij} X_i X_j$, with $A_{ii}=0$ for every $i$. The array can be nonsymmetric. [MixedMoments](../KSRefinement/MixedMoments.lean) and [QuadraticMoments](../KSRefinement/QuadraticMoments.lean) give
+$$
+ {\mathbb E}|w\cdot X|^{2m}\le (2m\|w\|_2^2)^m,\qquad
+ {\mathbb E}|Q(X)|^{2m}\le (32m^2\|A\|_F^2)^m.
+$$
+The constants do not involve the number of coordinates. The zero-diagonal condition follows for the bilinear color maps above.
+
+[GaussianFormTail](../KSRefinement/GaussianFormTail.lean), [RouteFormTail](../KSRefinement/RouteFormTail.lean) and [NormalTests](../KSRefinement/NormalTests.lean) turn these into probability estimates. For $u\ge 1$ and threshold $a>0$, the chance of absolute value at least $a$ is at most $e^{-u}$ if $a^2\ge16u\|w\|_2^2$ in the linear case or $a^2\ge512u^2\|A\|_F^2$ in the quadratic case. A finite family of such tests has a common exceptional set of probability at most the sum of the individual bounds. Applying this to (T1) and (T2) still requires estimates for the spatially smoothed coefficient arrays and control between test times.

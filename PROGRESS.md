@@ -8,6 +8,7 @@
 
 [`Trajectory.refinement`](KSRefinement/PhysicalTrajectory.lean) uses one remaining input, `Trajectory.Histories`. The latter requires an exceptional-set bound and a uniform comparison for the nonlinear Wilson flow under the actual replayed law. The next mathematical work is in §§8–9.
 
+* [NormalTests](KSRefinement/NormalTests.lean) gives exponential probability bounds with constants independent of the number of normal coordinates for linear and quadratic tests on the entire history. The [moment proof](docs/Slice.md#probability-bounds-from-coefficient-estimates) uses the adapted Gaussian integration by parts and [zero diagonal](KSRefinement/RouteDiagonal.lean) at `e1f4c5d`. It remains to estimate their spatially smoothed coefficient arrays.
 * [Trajectory.refinement_of_fields](KSRefinement/FieldComparison.lean) now suffices for (P). Its premise `FieldComparison` asks for a small exceptional set in a product of standard normals and a Wilson estimate on the explicit fields for every allowed initial condition and error sequence. Spatial smoothing, the probability estimate and nonlinear flow comparison remain open.
 * At `1f87280`, [RouteResidual](KSRefinement/RouteResidual.lean) proves (T3) with $\|e_i\|_\infty\le C S^{-12/5}r_i^{47/100}$ and [RouteSegment](KSRefinement/RouteSegment.lean) closes the small-field induction uniformly in the number of draws. [SegmentAdvance](KSRefinement/SegmentAdvance.lean) applies these results to the replay in periodic gauges.
 

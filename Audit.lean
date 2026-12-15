@@ -2614,6 +2614,20 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Tile.Route.ColorForm.same_color
 #check KS.Tile.Route.coeff_sum
 #print axioms KS.Tile.Route.coeff_sum
+#check KS.Shell.Chaos.linear_even
+#print axioms KS.Shell.Chaos.linear_even
+#check KS.Shell.Chaos.form_stein
+#print axioms KS.Shell.Chaos.form_stein
+#check KS.Shell.Chaos.quadratic_even
+#print axioms KS.Shell.Chaos.quadratic_even
+#check KS.Shell.Chaos.quadratic_tail
+#print axioms KS.Shell.Chaos.quadratic_tail
+#check KS.Tile.Route.linear_test
+#print axioms KS.Tile.Route.linear_test
+#check KS.Tile.Route.ColorForm.test
+#print axioms KS.Tile.Route.ColorForm.test
+#check KS.Tile.Route.simultaneous
+#print axioms KS.Tile.Route.simultaneous
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -4021,6 +4035,13 @@ run_cmd do
       `KS.Tile.Route.quadratic_centered,
       `KS.Tile.Route.ColorForm.same_color,
       `KS.Tile.Route.coeff_sum,
+      `KS.Shell.Chaos.linear_even,
+      `KS.Shell.Chaos.form_stein,
+      `KS.Shell.Chaos.quadratic_even,
+      `KS.Shell.Chaos.quadratic_tail,
+      `KS.Tile.Route.linear_test,
+      `KS.Tile.Route.ColorForm.test,
+      `KS.Tile.Route.simultaneous,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

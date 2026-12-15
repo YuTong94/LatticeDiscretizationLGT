@@ -340,6 +340,7 @@ import KSRefinement.EulerRows
 import KSRefinement.EulerStability
 import KSRefinement.EulerTaylor
 import KSRefinement.EvenCut
+import KSRefinement.EvenMoments
 import KSRefinement.ExactBoard
 import KSRefinement.ExceptionalCell
 import KSRefinement.ExponentialLinks
@@ -416,6 +417,7 @@ import KSRefinement.GaussianCoefficient
 import KSRefinement.GaussianComparison
 import KSRefinement.GaussianCubic
 import KSRefinement.GaussianFace
+import KSRefinement.GaussianFormTail
 import KSRefinement.GaussianHierarchy
 import KSRefinement.GaussianLifts
 import KSRefinement.GaussianMatrix
@@ -624,6 +626,7 @@ import KSRefinement.MixedBoard
 import KSRefinement.MixedBounds
 import KSRefinement.MixedHistory
 import KSRefinement.MixedInterior
+import KSRefinement.MixedMoments
 import KSRefinement.MixedParameters
 import KSRefinement.MixedSylvester
 import KSRefinement.MomentTransport
@@ -659,6 +662,7 @@ import KSRefinement.NormalEnergy
 import KSRefinement.NormalGaussian
 import KSRefinement.NormalHistories
 import KSRefinement.NormalSection
+import KSRefinement.NormalTests
 import KSRefinement.NormalWindow
 import KSRefinement.Observe
 import KSRefinement.OmittedPower
@@ -768,6 +772,8 @@ import KSRefinement.PureGaugeGap
 import KSRefinement.QuadraticCoercivity
 import KSRefinement.QuadraticConstraint
 import KSRefinement.QuadraticInteraction
+import KSRefinement.QuadraticMoments
+import KSRefinement.QuadraticStein
 import KSRefinement.QuaternionChart
 import KSRefinement.QuaternionJet
 import KSRefinement.QuaternionLog
@@ -911,6 +917,7 @@ import KSRefinement.RouteDiagonal
 import KSRefinement.RouteDuhamel
 import KSRefinement.RouteError
 import KSRefinement.RouteExpansion
+import KSRefinement.RouteFormTail
 import KSRefinement.RouteGaussian
 import KSRefinement.RouteInputs
 import KSRefinement.RouteJoint

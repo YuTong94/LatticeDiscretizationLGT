@@ -61,18 +61,20 @@ omit [NeZero N] [NeZero T] in
 theorem ColorForm.diagonal (h : R.ColorForm B) (e : I × Fin 3) (a : R.Index) :
     R.coeff B e a a = 0 := h.same_color e rfl
 
+theorem input_expansion (x : R.Inputs) :
+    x = ∑ a : R.Index, R.flatten x a • R.impulse a := by
+  have ha : ∑ a : R.Index, R.flatten x a • Flat.unit a = R.flatten x := by
+    funext e
+    simp [Flat.unit,Pi.single_apply]
+  have h := congrArg R.assemble ha
+  rw [map_sum] at h
+  simpa only [map_smul,impulse,assemble_flatten] using h.symm
+
 theorem coeff_sum (B : R.Inputs →L[ℝ] R.Inputs →L[ℝ] (I × Fin 3 → ℝ))
     (e : I × Fin 3) (x y : R.Inputs) :
     B x y e = ∑ a : R.Index, ∑ b : R.Index,
       R.coeff B e a b * R.flatten x a * R.flatten y b := by
-  have he (z : R.Inputs) : z = ∑ a : R.Index, R.flatten z a • R.impulse a := by
-    have ha : ∑ a : R.Index, R.flatten z a • Flat.unit a = R.flatten z := by
-      funext e
-      simp [Flat.unit,Pi.single_apply]
-    have h := congrArg R.assemble ha
-    rw [map_sum] at h
-    simpa only [map_smul,impulse,assemble_flatten] using h.symm
-  conv_lhs => rw [he x,he y]
+  conv_lhs => rw [input_expansion x,input_expansion y]
   simp only [map_sum,map_smul,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,
     Finset.sum_apply,Pi.smul_apply,smul_eq_mul,Finset.mul_sum,coeff]
   rw [Finset.sum_comm]
