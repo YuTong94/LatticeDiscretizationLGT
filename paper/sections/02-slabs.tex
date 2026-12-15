@@ -9,18 +9,15 @@ In this section \(h=Ga\) is the dimensionless coupling and \(s\) is Euclidean ti
   \frac h2\Delta-\frac1h V,\qquad
   \Delta=\sum_{e,\alpha}D_{e,\alpha}^2,\qquad V=4W_a .
 \]
-Let \(M=2N_a^2\) be the number of spatial links. Write \(d\) for the distance on one link in the Casimir metric. For two configurations \(A,B\) define
+Let \(M=2N_a^2\) be the number of spatial links. For close endpoints \(A,B\) let \(Q(v)\), \(0\le v\le1\), be the short solution of \eqref{eq:short-ode} below. Define its action by
 \[
- \sigma_A(B)=\frac12\sum_e d(A_e,B_e)^2,\qquad
- E_s(A,B)=\min_{U(0)=A,\,U(s)=B}
-    \int_0^s\left(\frac12\|\dot U(t)\|_{\rm Cas}^2+V(U(t))\right)\dd t .
+ E_s(A,B)=\frac{2}{s}\int_0^1\sum_e |Q'_e(v)|^2\dd v
+                  +s\int_0^1 V(Q(v))\dd v .
 \]
-The minimum is taken over absolutely continuous group-valued paths of finite kinetic energy.
+Here \(|\cdot|\) is the Euclidean norm in the quaternion coordinates. The factor two in the kinetic term comes from the Casimir metric.
 
 \begin{proposition}[Short slabs]\label{prop:slabs}
-Fix an integer \(J\ge0\) and a decay rate \(\kappa>0\). There exist \(r,c_0,h_0,C,\gamma>0\), independent of the spatial period, such that the following conclusions hold for \(0<s\le c_0\), \(0<h\le h_0\) and \(\max_e d(A_e,B_e)\le r\).
-
-The minimum defining \(E_s\) is attained by a unique path. With the real transport coefficients of \eqref{eq:K4}, set
+Put \(J=4\). There exist \(r,c_0,h_0,C,\gamma>0\), independent of the spatial period, such that for \(0<s\le c_0\), \(0<h\le h_0\) and \(\max_e q(A_e^{-1}B_e)\le r\), the following estimate holds. With the real transport coefficients of \eqref{eq:K4}, set
 \begin{equation}\label{eq:parametrix}
  P^{[J]}_{h,s}(A,B)=
  (16\pi^2)^M (2\pi hs)^{-3M/2}
@@ -31,112 +28,70 @@ Then
  \left|\log\frac{K_{h,s}(A,B)}{P^{[J]}_{h,s}(A,B)}\right|
  \le CM\left((hs)^{J+1}+e^{-\gamma/(hs)}\right).
 \end{equation}
-The leading amplitude \(e^{u_{0,s}}\) is the geometric Van Vleck amplitude after removing the factor \(s^{-3M/2}\).
 
-Each of
-\[
-     (E_s-\sigma_A/s)/s,\qquad u_{0,s},\qquad
-     s^{-j}u_{j,s}\quad(1\le j\le J)
-\]
-has a decomposition \(\sum_X f_X\) over single links and the link sets of connected families of spatial plaquettes. The functions depend only on the endpoint variables in \(X\), are separately invariant under simultaneous vertex gauge transformations of the two endpoints, and satisfy
-\begin{equation}\tag{K2}\label{eq:K2}
-  \sup_e \sum_{X\ni e} e^{\kappa |X|}
-      \sup_{\mathcal D_X}|f_X|\le C .
+Fix an aspect \(s=c\) in this range. Substitute the two endpoints of each slab of \eqref{eq:slab-law}, including the temporal gauge transform. On a fixed small plaquette neighborhood the six quantities \(E_c,-u_{0,c},\ldots,-u_{4,c}\) are sums of gauge-invariant site contributions \(f_\ell(z,U)\), \(0\le\ell\le5\). These have the following locality property. Suppose the two lifted spacetime fields \(U,\widetilde U\) agree after translation on the outgoing links in the boxes of radius \(R\) about \(z,\tilde z\), in the maximum norm, with \(2R\) less than every period of both lattices. Then for some \(\eta>0\),
+\begin{equation}\tag{K2r}\label{eq:K2}
+ |f_\ell(z,U)-f_\ell(\tilde z,\widetilde U)|\le C_c e^{-\eta R}.
 \end{equation}
-Here \(\mathcal D_X\) is a complex product neighborhood of uniform width in local charts about the real endpoints. On smaller neighborhoods the same estimate holds for each prescribed derivative order. The normalized Taylor coefficients of order \(k\), summed over inputs with one marked input fixed, have a bound \(C_0C_1^k\) with an exponential weight in the tree length. Pulling back the terminal endpoint by temporal links preserves these conclusions after adjustment of constants.
+In logarithmic link coordinates about the identity the contributions have bounded derivatives through order thirteen on a fixed ball in the maximum norm. Constants here may depend on \(c\), and are uniform in the periods.
 \end{proposition}
 
-At \(J=4\), with \(s\) fixed, \eqref{eq:K1} costs \(O(a^5)\) per cell. Summing over \(M=O(a^{-2})\) links and \(\beta/(as)\) slabs costs \(O(a^2)\) in the logarithm of the entire unnormalized weight. This is the estimate we use on the regular region.
+With \(s=c\) fixed, \eqref{eq:K1} costs \(O(a^5)\) per cell. Summing over \(M=O(a^{-2})\) links and \(\beta/(as)\) slabs costs \(O(a^2)\) in the logarithm of the entire unnormalized weight. This is the estimate we use on the regular region.
 
 \subsection{The short classical path}\label{construction-and-proof}
 
-We prove Proposition~\ref{prop:slabs} in stages. First give the plaquettes independent couplings \(z_p\) and put \(V_z=4\sum_p z_p q(U_p)\). We allow \(|z_p|\le D\), for a large fixed \(D\) chosen below. Complex parameters enter only the classical equations and their transports. Estimates on positive heat kernels will use \(z_p=1\).
-
 \paragraph{A boundary problem in quaternions.}\label{sec:short-path}
-Rescale time to \(v=t/s\in[0,1]\). Use unit quaternions \(Q_e\) and write \((\cdot,\cdot)\) for the Euclidean inner product, extended bilinearly. In these coordinates the squared Casimir speed is four times the squared Euclidean speed. With the same extension of quaternion conjugation, define the two-link products
+Rescale time to \(v=t/s\in[0,1]\). Use unit quaternions \(Q_e\) and write \((\cdot,\cdot)\) for the Euclidean inner product. In these coordinates the squared Casimir speed is four times the squared Euclidean speed. Define the two-link products
 \[
     A_x(Q)=Q_{x,1}Q_{x+\hat1,2},\qquad
     B_x(Q)=Q_{x,2}Q_{x+\hat2,1}.
 \]
-Then \(V_z/4=\sum_x z_x(1-(A_x,B_x))\) on the group. Write \(Z_e(Q)\) for the negative ambient derivative of this last sum at link \(e\), using the polynomial on the right. It is a sum of two three-link products with the corresponding weights, counting both occurrences even on a one-site torus.
+Then \(V/4=\sum_x (1-(A_x,B_x))\) on the group. Write \(Z_e(Q)\) for the negative ambient derivative of this last sum at link \(e\), using the polynomial on the right. It is a sum of two three-link products counting both occurrences even on a one-site torus.
 
 For \(P=Q'\), with primes denoting \(v\)-derivatives, solve link by link
 \begin{equation}\label{eq:short-ode}
  Q''=-(P,P)Q-s^2\{(Q,Q)Z-(Z,Q)Q\},
  \qquad Q(0)=A,\quad Q(1)=B .
 \end{equation}
-The coefficients of the second term and their first derivatives are bounded by \(C D\) on any fixed bounded ball, in the maximum over links. Indeed each component contains a bounded number of products of bounded degree.
+The coefficients of the second term and their first derivatives are bounded by \(C\) on any fixed bounded ball, in the maximum over links. Indeed each component contains a bounded number of products of bounded degree.
 
 Given a trial velocity \(P\), substitute \(Q=A+\int_0^v P\) in the right hand side \(R(P)\). The update is
 \[
    P_{\rm new}(v)=B-A+\int_0^v R(P)(u)\dd u
          -\int_0^1 (1-u) R(P)(u)\dd u .
 \]
-This enforces the two endpoints. On \(\|P\|_\infty\le\epsilon\) the Lipschitz constant is at most \(C(\epsilon+s^2 D)\), and the correction to the chord is bounded by \(C(\epsilon^2+s^2 D)\). Choose \(\epsilon\) small, then the endpoint radius and \(c_0\) small. The update preserves the ball and has Lipschitz constant at most one half, including in a fixed complex neighborhood of real data. Its iterates converge uniformly there, giving holomorphic dependence on the endpoints and couplings. For endpoints on the complexified group, the defect \(f=(Q,Q)-1\) satisfies \(f''=-2(P,P)f\) and vanishes at both ends. The Dirichlet inverse on \([0,1]\) is bounded in sup norm, so \(f=0\).
+This enforces the two endpoints. On \(\|P\|_\infty\le\epsilon\) the Lipschitz constant is at most \(C(\epsilon+s^2)\), and the correction to the chord is bounded by \(C(\epsilon^2+s^2)\). Choose \(\epsilon\) small, then the endpoint radius and \(c_0\) small. The update preserves the ball and has Lipschitz constant at most one half. Thus there is a unique short solution in this ball. The scalar defect \(f=|Q_e|^2-1\) satisfies \(f''=-2|P_e|^2f\) with zero boundary values. Integrating twice as above gives \(\|f\|_\infty\le4\epsilon^2\|f\|_\infty\), so \(Q\) is group-valued.
 
-Use \(Y_e=\log(A_e^{-1}B_e)\) and \(Q_e(v)=A_e\exp X_e(v)\). When \(s=0\) the solution is \(X(v)=vY\). Comparing the two fixed point equations bounds the change of velocity by \(Cs^2 D\). Passing to these uniform local coordinates and using both endpoint conditions gives
-\begin{equation}\tag{K3}\label{eq:K3}
-  \|X-vY\|_{C^1,\infty}\le Cs^2D,\qquad
-  \|X(v)-vY\|_\infty\le Cs^2D\,v(1-v).
+The same contraction holds on a slightly larger set of real ambient endpoints. The derivative of the update with respect to \(P\) has norm at most \(1/2\), so the linearized fixed point equation has inverse norm at most two. Differentiating successively gives maximum norm bounds at each required finite order, independent of the number of links. Each new right hand side involves only derivatives of the polynomial update, bounded integration operators and previously bounded derivatives.
+
+Write \(Y_e=\log(B_e A_e^{-1})\) in orthonormal Lie algebra coordinates. At \(s=0\) the solution is \(Q^0_e(v)=\exp(vY_e)A_e\). Comparing the fixed points at \(s\) and at zero gives, uniformly in \(v\),
+\begin{equation}\tag{K3r}\label{eq:K3}
+ \|Q'-(Q^0)'\|_\infty\le Cs^2,\qquad
+ \|Q(v)-Q^0(v)\|_\infty\le Cs^2v .
 \end{equation}
-Here the first norm takes a supremum in \(v\) and over the links. On each of a fixed finite list of nested coordinate balls of radii bounded below by \(R_*>0\), take \(Cc_0^2D<R_*\). Then \(vR+Cs^2D\,v(1-v)\le R\) on each ball of radius \(R\). A restricted path, rescaled to \([0,1]\), solves the shorter boundary problem and stays in the uniqueness ball. It is therefore its short solution.
-
-\paragraph{Global minimality.}\label{sec:action-gap}
-Set \(z_p=1\). For any finite-energy path \(H\) write
-\[
- \mathcal S(H)=2\int_0^1\sum_e |H'_e|^2\dd v
-       +4s^2\int_0^1 W_a(H)\dd v .
-\]
-This is \(s\) times its action. Let \(H\) have the same endpoints as the solution \(Q\), and put \(D_e=H_e-Q_e\). We claim
-\begin{equation}\label{eq:action-gap}
-    \mathcal S(H)-\mathcal S(Q)
-       \ge \tfrac32\int_0^1\sum_e |D'_e|^2\dd v .
-\end{equation}
-
-First, at each \(v\),
-\[
- W_a(Q)-W_a(H)-\sum_e(Z_e(Q),D_e)
-     \le 3\sum_e|D_e|^2 .
-\]
-To see this, expand the inner product of the two routes around a square. If the four chord lengths are \(a_1,a_2\) along one route and \(a_3,a_4\) along the other, each product changes by at most the sum of its two lengths, by unitarity. After removal of the linear term the error is bounded by
-\[
- a_1a_2+a_3a_4+(a_1+a_2)(a_3+a_4)
-     \le \tfrac32\sum_{i=1}^4 a_i^2 .
-\]
-Each link is counted twice. Second, \((Q_e,D_e)=-|D_e|^2/2\). Hence \eqref{eq:short-ode} gives
-\[
-  (Q''_e,D_e)+s^2(Z_e,D_e)
-    =\tfrac12\bigl(|Q'_e|^2-s^2(Z_e,Q_e)\bigr)|D_e|^2
-    \le \tfrac1{64}|D_e|^2 ,
-\]
-using \(|Q'_e|\le 1/32\), \(s\le1/128\) and \(|Z_e|\le2\), ensured by shrinking the short-time window. The two inequalities imply
-\[
- \sum_e(Q''_e,D_e)+s^2(W_a(Q)-W_a(H))
-    \le (1/64+3s^2)\sum_e|D_e|^2
-    \le \tfrac18\sum_e|D_e|^2 .
-\]
-Expand the kinetic energy and integrate the cross term by parts. There is no boundary contribution, and \(|D_e(v)|^2\le\int_0^1 |D'_e(u)|^2\dd u\) by Cauchy--Schwarz. These facts give \eqref{eq:action-gap}. Integration by parts is valid for the integral representative of \(H\), by applying Fubini to \(D(v)=\int_0^v D'(u)\dd u\). In particular the unique minimizing path is the short solution, with no restriction on how far competitors travel on the group.
+Indeed the two updates differ by \(O(s^2)\) on the common ball. Shrink the input window so that the whole path has speed below the allowed chord radius. Restrict the solution to \([0,v]\) and rescale it to \([0,1]\). It is the short solution for the data \(p_v=(A,Q(v),vs)\), by uniqueness. Its final velocity is \(vQ'(v)\). In particular \((p_v)_w=p_{vw}\) for \(p=(A,B,s)\).
 
 \subsection{The phase and transport equations}\label{sec:slab-transport}
 
-Return temporarily to complex couplings. Denote by \(E_s\) the analytic action of the short solution. Varying its terminal point and its duration gives
+Varying the terminal point and the duration of the path gives
 \[
   d_BE_s[\xi]=\frac4s\sum_e(Q'_e(1),\xi_e),\qquad
-  \partial_s E_s=V_z(B)-\frac2{s^2}\sum_e(Q'_e(1),Q'_e(1)).
+  \partial_s E_s=V(B)-\frac2{s^2}\sum_e(Q'_e(1),Q'_e(1)).
 \]
-Indeed the interior variations cancel by \eqref{eq:short-ode}. For the second identity, differentiate the rescaled action at fixed endpoints and use conservation of \(2\sum_e(Q'_e,Q'_e)-s^2V_z(Q)\), obtained by pairing the equation with \(Q'\). Thus
+Indeed the interior variations cancel by \eqref{eq:short-ode}. For the second identity, differentiate the rescaled action at fixed endpoints and use conservation of \(2\sum_e(Q'_e,Q'_e)-s^2V(Q)\), obtained by pairing the equation with \(Q'\). Thus
 \begin{equation}\label{eq:slab-HJ}
-  \partial_s E_s+\tfrac12|\nabla_B E_s|^2=V_z(B),\qquad
+  \partial_s E_s+\tfrac12|\nabla_B E_s|^2=V(B),\qquad
   T=\partial_s+\nabla_B E_s\cdot\nabla_B .
 \end{equation}
-The gradient and Laplacian below use the Casimir metric. For complex data all contractions are bilinear.
+The gradient and Laplacian below use the Casimir metric.
 
-By \eqref{eq:K3}, comparison with the free geodesic gives
+\paragraph{Regular quantities at zero duration.}\label{sec:slab-regular}
+Let \(S(s)=sE_s\) for fixed endpoints and set \(\sigma_A(B)=\frac12\sum_e|Y_e|_{\rm Cas}^2\). The free solution gives \(S(0)=\sigma_A(B)\). In the derivative of \(S\) the variation of the path vanishes by stationarity, leaving \(2s\int_0^1 V(Q(v))\dd v\). Denoting the path of duration \(us\) by \(Q_{us}\), we obtain
 \[
-  |E_s-\sigma_A/s|\le C_D Ms,\qquad
-  |\nabla_{B,e}(E_s-\sigma_A/s)|\le C_D s .
+ E_s=\sigma_A/s+s\,b_s,\qquad
+ b_s=2\int_0^1u\int_0^1 V(Q_{us}(v))\dd v\dd u.
 \]
-The second estimate follows directly from terminal momentum. Cauchy's estimate in one link gives the same bound for two derivatives at that link on a smaller domain. Here \(\sigma_A\) has the analytic continuation obtained by squaring the logarithmic coordinates.
+Thus \(b_s\) is a smooth sum of plaquette contributions even at zero duration. The scaled terminal momentum \(s\nabla_B E_s\) is smooth there as well, by the first variation formula.
 
 The short solutions are the characteristics of \(T\), by the terminal gradient formula and the restriction property. Integrate in increasing order of \(j\) along a characteristic, with zero incoming values, to define
 \begin{equation}\tag{K4}\label{eq:K4}
@@ -147,45 +102,53 @@ The short solutions are the characteristics of \(T\), by the terminal gradient f
        \quad 1\le j\le J .
 \end{aligned}
 \end{equation}
-The apparent singularity in the first integral is removable along any characteristic. In normal coordinates \(\Delta_B\sigma_A=3M+O(\sum_e|Y_e|^2)\). At time \(t=vs\), \eqref{eq:K3} bounds the relative displacement of each link by \(v(|Y_e|+Cs^2D)\). The integrand is bounded by
+To construct the first coefficient let \(F(p)=-s\Delta_BE_s/2\), defined at zero by the divergence of the scaled momentum with the same factor \(-1/2\). At \(p_0=(A,A,0)\) the momentum coordinates are the logarithm coordinates to first order in \(B\). Each link therefore contributes \(3\) to the divergence and \(F(p_0)=-3M/2\). Set
 \[
-  C_D\left(\frac{t}{s^2}\sum_e |Y_e|^2+Mt\right).
+ u_{0,s}=\int_0^1\frac{F(p_v)-F(p_0)}{v}\dd v
+   =\int_0^1\!\int_0^1
+       \left.\frac{d}{dw}F(p_w)\right|_{w=v\theta}\dd\theta\dd v .
 \]
-In particular \(u_{0,s}=O_D(\sum_e |Y_e|^2+Ms^2)\). Equivalently, with \(p=(A,B,s)\), \(p_v=(A,Q(v),vs)\) and \(F(p)=-s\Delta_B E_s/2\), the amplitude is
+For \(j\ge1\), write \(u_{j,s}=s^j w_j(p)\), \(w_0=u_{0,s}\). Let \(H_j\) be the right hand side of the second line of \eqref{eq:K4} with each \(u_i\) replaced by \(w_i\). Then
 \[
-  u_{0,s}=\int_0^1\frac{F(p_v)-F(p_0)}{v}\dd v
-         =\int_0^1\!\int_0^1
-            \left.\frac{d}{dw}F(p_w)\right|_{w=v\theta}\dd\theta\dd v .
+     w_j(p)=\int_0^1 v^{j-1} H_j(p_v)\dd v .
 \]
-The last formula uses only smooth scaled momenta. At higher orders, writing \(u_{j,s}=s^j w_j(p)\) yields integrals of the source in the second line of \eqref{eq:K4} with \(u_i\) replaced by \(w_i\), evaluated at \(p_v\) and weighted by \(v^{j-1}\).
+Indeed \(sT\) is differentiation along \(p_v\) at \(v=1\). Substituting \((p_v)_w=p_{vw}\) and differentiating the integrals gives \eqref{eq:K4}, including the dimension term in the first equation. These formulas use only smooth integrands on compact intervals, and all \(u_j\) vanish at the initial diagonal.
 
-For the geometric interpretation, let \(J_t\) be the volume Jacobian from initial momentum to terminal position at fixed \(A\), along this characteristic. The map is locally invertible for short time. In fact the derivative of the scaled initial momentum in normal terminal coordinates is the identity plus \(O(s^2D)\) by \eqref{eq:K3} and Cauchy's estimate in the direction of a unit input. The divergence formula gives \((\log J_t)'=\Delta E_t\). Also \(J_t/t^{3M}\to1\) along a path with fixed initial momentum. The first line of \eqref{eq:K4} therefore gives \(e^{u_{0,s}}=(J_s/s^{3M})^{-1/2}\).
+\subsection{Locality on the real chart}\label{sec:slab-locality}
 
-Initially we need only crude bounds on a volume of \(M\) links. For some finite \(C_j,d_j\), independent of the volume,
-\begin{equation}\tag{K5}\label{eq:K5}
-       \sup |u_{j,s}|\le C_j M^{d_j}s^j .
+The Laplacians in \eqref{eq:K4} act on sums over all links. To avoid a volume factor at every order, we estimate a derivative of each such sum with its differentiated link fixed. We give the argument since it also explains why agreement of fields in a box suffices for the later Taylor expansions.
+
+Assign a scalar contribution to a vertex or to one of its two outgoing links. Call it local if its derivatives up to the required finite order are uniformly bounded on a short-path domain, in the maximum norm, and its values on data matching through radius \(R\) differ by \(Ce^{-\eta R}\) at corresponding roots. We compare the data on their periodic lifts at the same duration. For distinct spatial periods take \(2R\) smaller than both. Within one period we can also compare at larger radii. All constants may change at each of the finitely many operations below.
+
+\paragraph{The path and its derivatives.}\label{sec:path-local}
+One velocity update uses a spatial neighborhood of radius at most two. Starting the iterations with the same rule, agreement through radius \(R\) implies agreement of the \(k\)th iterates through radius \(R-2k\). Stop at \(k=\lfloor R/4\rfloor\). Contraction bounds the difference of the true velocities on the inner half by \(C2^{-k}\). Integration gives the same comparison for positions, hence for the shortened data \(p_v\) and the velocities that differentiate them, uniformly in \(v\).
+
+All differentiations can be made on successively smaller domains. To see the necessary uniform margin, bound the initial norm, duration and velocity strictly inside the contraction window. Restriction multiplies the velocity by a number in \([0,1]\). The uniform bounds for the first derivatives of the solution then allow a fixed ball of ambient variations between two such domains. We only need finitely many nested domains.
+
+For approximately matching data with error at most \(\delta\) in the box, the comparison for a local function becomes \(C(e^{-\eta R}+\delta)\). Indeed correct the values in one box and use the first derivative bound. The correction is well defined by the period condition, or by translation on the same torus. For large \(\delta\) use the bound on the values. If the variations also match, compare difference quotients with step \(b\). Taylor's formula bounds the difference of the first variations by
+\[
+      C\left(b+\frac{e^{-\eta R}+\delta}{b}\right).
+\]
+For exponentially small \(\delta\), take \(b\) of the order of the square root of the numerator. A uniform bound covers the bounded radii for which this step is too large. This proves locality of derivatives in matched directions with a possibly smaller positive rate. In particular the left generators at corresponding links are admissible directions. Their dependence on the endpoint is linear.
+
+\paragraph{Summing with a link fixed.}\label{sec:slab-sum}
+Let \(f_x\) be local contributions. Vary just link \(e\) at distance \(d\) from \(x\). If \(d>0\), the changed and unchanged data agree on the box of radius \(d/2\) about \(x\). The difference quotient estimate gives \(|D_e f_x|\le Ce^{-\eta' d}\) for a positive \(\eta'\), with the bound at \(d=0\) supplied by regularity. Here \(D_e\) denotes any of the three left derivatives. The same estimate, with a possible loss of rate, holds for any needed number of further derivatives in arbitrary unit directions. Indeed the preceding estimate holds throughout a larger domain. Apply the difference quotient argument there to the small derivative, using a uniform bound two orders higher for the Taylor error, and iterate.
+
+The exponential is summable uniformly on the torus. Thus \(D_e\sum_x f_x\) and its required derivatives are uniformly bounded. This differentiated sum is local at \(e\). For two matching boxes about \(e\), pair the summands whose roots are within \(R/2\), using the matched derivative estimate at each such root. Their number is at most \(C(1+R)^2\). Bound the remaining sums separately by the exponential tails. This proves the comparison with a smaller positive rate and permits a second derivative at the same link.
+
+The scaled momentum and the integrand for \(b_s\) are local by the path estimate. For the first transport integral use the nonsingular formula with the derivative along the shortened path. Approximate matching of these paths and their velocities gives locality uniformly under the integral. For the next source, the preceding summation argument controls the gradient and the second derivative at the source link. Each product in that source has the same marked link in both factors. Integration against \(v^{j-1}\) preserves the bounds. Induction through \(j=4\) now gives, for \(f=b_s,w_0,\ldots,w_4\),
+\begin{equation}\tag{K5r}\label{eq:K5}
+    \max_{e,\alpha}\bigl(|D_{e,\alpha}f|+|D_{e,\alpha}^2 f|
+             +\operatorname{osc}_e f\bigr)\le C .
 \end{equation}
-The estimate for \(j=0\) starts the induction. Cauchy estimates on the nested balls bound each derivative in \eqref{eq:K4} for one link. The sum costs a factor \(3M\). The right hand side for order \(j\) is thus bounded by a polynomial in \(M\) times \(t^{j-1}\). Integrating proves \eqref{eq:K5}. Holomorphy follows by integration with the same majorants.
+Here the oscillation changes only the terminal variable at \(e\) within the smaller chart. For this last estimate use the ambient first derivative in that variable and the straight segment joining the two values. This is why the construction included nearby nonunit data.
 
-\subsection{Locality by independent plaquette couplings}\label{sec:slab-locality}
-
-Expand each scaled quantity in \eqref{eq:K2} about \(z=0\). At zero coupling everything splits into single-link terms. More generally, split the nonzero plaquettes into components joined by shared links. The classical equations then separate, and the action is additive over their link sets and the remaining free links. The same statement holds inductively for every transport equation. The mixed terms in a product of gradients vanish because the two gradients have disjoint link supports.
-
-It follows that a monomial of total degree \(n\ge1\) must have connected plaquette support to have nonzero coefficient. Indeed, set all variables outside its support to zero and use additivity. Its coefficient can then be computed on the subsystem of at most \(4n\) incident links. Neither the contraction nor \eqref{eq:K5} required a lower bound on the number of plaquettes at a link. Applying Cauchy's formula in \(z\) to this subsystem gives the bound
-\[
-          C_J(4n)^d D^{-n}
-\]
-for a fixed \(d\). All radii in this argument are independent of the subsystem. Each coefficient is separately gauge invariant, since the weighted potential has that symmetry for every value of \(z\).
-
-Let \(\Delta_*\ge2\) bound the degree of the link-sharing graph. A connected set of \(k\) plaquettes incident to a specified link can be recorded by choosing one of at most two roots and traversing a spanning tree in at most \(2k\) steps, returning to the root. Thus at most \(2\Delta_*^{2k}\) sets occur. Positive multiplicities summing to \(n\) cost \(\binom{n-1}{k-1}\). Choosing \(D\) larger than the exponential growth constant times \(e^{4\kappa}\), then taking \(c_0\) sufficiently small, gives \eqref{eq:K2} at \(z_p=1\) by absolute summation.
-
-For each prescribed finite derivative order use smaller endpoint neighborhoods. For the all-order coefficient bound choose a relative radius \(\eta\in(0,1)\) in those neighborhoods. Cauchy's bound on the sum of the absolute monomials at this radius costs at most \((1-\eta)^{-C|X|}\) since only \(C|X|\) coordinates are involved. The minimum length of a tree joining any subset of their link positions is at most \(C|X|\). Reserve enough exponential decay in the choice of \(D\) for both factors. A marked input restricts the sum to supports containing its link. For symmetric normalized tensors the sum over ordered inputs gives exactly the absolute monomial sum, by the multinomial formula. This proves the claimed geometric bound in the order.
-
-Finally \(B_e\) at the top of a slab is replaced by \(v_x B_e v_y^{-1}\) for \(e=(x,y)\). Each dependence thus adds at most two neighboring temporal links. The substitutions are analytic on uniform smaller neighborhoods. The same proof works with changed constants, including at the periodic time seam.
+\paragraph{From a slab to spacetime.}\label{sec:site-assignment}
+At a vertex assign the kinetic terms of its outgoing links and the magnetic term of its positive square. Assign the contributions to each \(-u_{j,c}\) by the outgoing links in its transport source. These assignments sum exactly to the indicated coefficients. A simultaneous change of vertex frames at both ends of a slab carries the short solution to the short solution of the transformed problem. At each link the left derivative directions rotate by the same orthogonal matrix in both entries of a contraction. This preserves each source and hence the individual assignments. After substitution of the gauged next slice a spacetime gauge change acts in just this way. Forming that endpoint uses three links and reduces the matching radius by at most one. This proves \eqref{eq:K2}. Composition with the smooth link exponentials gives the stated derivative bounds on the logarithmic ball.
 
 \subsection{An estimate of the error in the logarithm}\label{sec:slab-error}
 
-We now work at real endpoints with the physical couplings. Write \(\mathcal L=h\Delta/2-V/h\) and \(S_v=e^{v\mathcal L}\). We start with the differential error in the interior, then account for the boundary of the coordinate chart.
+Write \(\mathcal L=h\Delta/2-V/h\) and \(S_v=e^{v\mathcal L}\). We start with the differential error in the interior, then account for the boundary of the coordinate chart.
 
 \paragraph{The residual.}
 Write \(P_s=P^{[J]}_{h,s}(A,\cdot)\). Apply the product rule for the exponential to \(\log P_s\). The terms in \(h^{-1}\) cancel by \eqref{eq:slab-HJ}. The time derivative of the Gaussian prefactor contributes \(-3M/(2s)\). Together with \eqref{eq:K4} this leaves
@@ -195,7 +158,7 @@ Write \(P_s=P^{[J]}_{h,s}(A,\cdot)\). Apply the product rule for the exponential
    -\frac12\!\!\sum_{\substack{0\le i,k\le J\\i+k\ge J}}\!
        h^{i+k+1}\nabla u_{i,s}\cdot\nabla u_{k,s}.
 \end{equation}
-On a fixed smaller real chart, \eqref{eq:K2} bounds both \(|\nabla_e u_{j,s}|\) and \(|\Delta_e u_{j,s}|\) by \(C_Js^j\). In the gradient product the two derivatives have the \emph{same} link index. There is just one sum over the volume. The absolute value of \eqref{eq:K6} is therefore at most \(CMh(hs)^J\) for \(hs\le1\).
+On a fixed smaller chart, \eqref{eq:K5} bounds both \(|\nabla_e u_{j,s}|\) and \(|\Delta_e u_{j,s}|\) by \(C_Js^j\). In the gradient product the two derivatives have the \emph{same} link index. There is just one sum over the volume. The absolute value of \eqref{eq:K6} is therefore at most \(CMh(hs)^J\) for \(hs\le1\).
 
 \paragraph{Exchanging one link with a free copy.}\label{sec:slab-exchange}
 Let \(p^{\rm prod}_v\) denote the product kernel with \(V=0\), at the same \(h\). For two configurations \(X,Y\), write \(X^{e\gets Y}\) for \(X\) with its \(e\)th link replaced by \(Y_e\). Let \(X'=X^{e\gets Y}\) and \(Y'=Y^{e\gets X}\). Then
@@ -203,15 +166,11 @@ Let \(p^{\rm prod}_v\) denote the product kernel with \(V=0\), at the same \(h\)
  K_{h,v}(B,X)p^{\rm prod}_v(B,Y)
      \le e^{16v/h}K_{h,v}(B,X')p^{\rm prod}_v(B,Y') .
 \end{equation}
-In fact the exchange on two copies preserves Haar measure and commutes with the free Laplacian. The initial pair \((B,B)\) is fixed. The potential on the first copy changes by at most \(16\), since at most two plaquettes change and each \(4q\) lies in \([0,8]\). To see the kernel inequality directly, let \(\mathcal A\) be the product generator and \(\mathcal B\) its conjugate by exchange plus \(16/h\). Their difference \(\mathcal B-\mathcal A\) is a bounded nonnegative multiplier. The identity
-\[
-   e^{v\mathcal B}-e^{v\mathcal A}
-    =\int_0^v e^{(v-w)\mathcal B}(\mathcal B-\mathcal A)e^{w\mathcal A}\dd w
-\]
-follows by differentiating the product on the common domain and using density. Positivity preservation and continuity of the two kernels give \eqref{eq:slab-swap} pointwise.
+To prove this, split the interacting kernel into a finite product of alternating free steps and magnetic multipliers joined to its transpose, as in \secref{geometry-and-reflection-positivity}. Subdivide the second, free copy at the same times. Exchange the link at every subdivision time, in both the integrated and the terminal variables. The two initial variables are both \(B\). Haar measure and the product of the two free densities are unchanged, by single-link factorization. At most two plaquettes are affected at each magnetic factor. Since \(0\le4q\le8\), the change in \(V\) is at most \(16\). The step durations sum to \(v\), so the price is at most \(e^{16v/h}\). Uniform convergence of the split kernels at this fixed lattice gives \eqref{eq:slab-swap}. The splitting argument uses only the fixed-lattice results of Section~1.
 
-For \(\rho>0\) and \(2hv\le\rho\), the free probability of
-\(q(B_e^{-1}Y_e)\le\rho\) is at least \(1/2\). Indeed the mean of the cost is \(1-e^{-3hv/8}\le hv\), since the normalized trace is a Casimir eigenfunction with eigenvalue \(3/4\). Suppose \(f,g\ge0\) and \(g(X)\le D_* f(X^{e\gets Y})\) for every such \(Y_e\). Multiply the left hand side of \eqref{eq:slab-swap} by \(g(X)\) and integrate on this event. On the right replace \(g\), drop the restriction and exchange the two integration variables at link \(e\). This gives
+Let \(\rho>0\) and \(2hv\le\rho\). Under the free copy from \(B\) the mean of \(q(B_e^{-1}Y_e)\) is at most \(hv\) by the single-link Casimir calculation. Thus
+\(w(Y)=1-q(B_e^{-1}Y_e)/\rho\)
+has mean at least \(1/2\). Suppose \(f,g\) are continuous and nonnegative, \(D_*\ge0\), and \(g(X)\le D_* f(X^{e\gets Y})\) whenever \(q(B_e^{-1}Y_e)\le\rho\). Integrate the product density on the left of \eqref{eq:slab-swap} against \(g(X)w(Y)\). The portion where \(w\le0\) is nonpositive. On the rest, bound \(w\) by one and apply the two comparisons. Dropping the restriction and exchanging the two link variables gives
 \begin{equation}\label{eq:slab-repair}
        S_v g(B)\le 2 D_* e^{16v/h} S_v f(B).
 \end{equation}
@@ -233,9 +192,9 @@ Choose \(\rho\) small compared with \(b\), then \(r\) so that \(q_e(B)\le\rho\).
 \[
       \sigma_A(X)-\sigma_A(X')\ge4\gamma .
 \]
-Indeed \(q(u)=1-\cos(d(1,u)/2)\) is strictly increasing in the radial distance in this chart.
+Indeed the squared logarithm norm of the original link is bounded below away from zero when \(q_e(X)\ge b\), and that of the replacement can be made arbitrarily small by the choice of \(\rho\).
 
-Separate the logarithm into its field-independent normalization, \(-\sigma_A/(hv)\), and a correction \(B_v\). By \eqref{eq:K2} a change at a single link affects only supports containing that link. Hence, for \(hv\le1\),
+Separate the logarithm into its field-independent normalization, \(-\sigma_A/(hv)\), and a correction \(B_v\). The correction is \(-v b_v/h+\sum_{j=0}^J(hv)^jw_j\), with \(b_v\) the action correction at duration \(v\). The one-link bounds \eqref{eq:K5} and the terminal momentum estimate give, for \(hv\le1\),
 \[
   hv\,|B_v(X)-B_v(X')|\le C(v^2+(J+1)hv),\qquad
   |\nabla_e L_v(X)|\le C/(hv).
@@ -255,39 +214,6 @@ For fixed \(s\) and \(0<v\le s\) put \(I(v)=S_{s-v}F_v(B)\). Then \(I(s)=P_s(B)\
 \]
 when \(16s^2\le\gamma\).
 
-To identify \(I(0+)\), keep \(M,h\) fixed. In exponential coordinates the Haar probability density at zero is \(1/(16\pi^2)\) on one link. Indeed the round unit three-sphere has area \(2\pi^2\) by differentiating the four-ball volume \(\pi^2r^4/2\), and each generator has Euclidean length \(1/2\). Equivalently, in \((r,X)\mapsto r\exp X\) the Euclidean Jacobian at \((1,0)\) is \(1/8\). Comparing the volume of small sectors with their Haar probabilities gives the same density. After rescaling the angular variables by \(\sqrt{hv}\), the factors in \eqref{eq:parametrix} therefore give standard normal mass one. The regular part of the exponent tends to zero by the phase and transport bounds and is bounded for fixed \(M,h\) on the cutoff. Gaussian domination gives \(F_v\dd X\to\delta_A\) weakly. The exact kernel at time \(s-v\) converges uniformly to the kernel at time \(s>0\). By symmetry \(I(0+)=K_{h,s}(A,B)\).
+To identify \(I(0+)\), keep \(M,h\) fixed. In exponential coordinates the Haar probability density at zero is \(1/(16\pi^2)\) on one link. Indeed the Euclidean Jacobian of \((r,Y)\mapsto r\exp Y\) at \((1,0)\) is \(1/8\), since the three generators have Euclidean length \(1/2\). Rotation invariance splits the volume of a sector into its Haar probability and the radial factor \(2\pi^2 r^3\dd r\), obtained by differentiating the four-ball volume \(\pi^2r^4/2\). The ratio gives the stated density. After rescaling the angular variables by \(\sqrt{hv}\), the factors in \eqref{eq:parametrix} therefore give standard normal mass one. The remaining exponent tends to zero on approaching the initial diagonal and is bounded on the cutoff for fixed \(M,h\). Gaussian domination gives \(F_v\dd X\to\delta_A\) weakly. The exact kernel at time \(s-v\) converges uniformly to the kernel at time \(s>0\). By symmetry \(I(0+)=K_{h,s}(A,B)\).
 
-Integrate the differential inequality for \(\log I\), using strict positivity. The result is \(CM((hs)^{J+1}+hs\,e^{-\gamma/(hs)})\), which implies \eqref{eq:K1}. This proves Proposition~\ref{prop:slabs} without any smallness restriction on \(M e^{-\gamma/(hs)}\).
-
-\subsection{The free kernel and an absorbing boundary}\label{free-check}
-
-For one free link with \(x=d(A,B)\) the radial Laplacian is \(\partial_x^2+\cot(x/2)\partial_x\). The first line of \eqref{eq:K4} gives
-\[
-    u_{0,s}=\log\frac{x/2}{\sin(x/2)},\qquad
-    \Delta e^{u_{0,s}}=\tfrac14 e^{u_{0,s}} .
-\]
-Consequently \(u_{1,s}=s/8\) and every subsequent coefficient vanishes. For several free links the logarithms add.
-
-As an independent normalization check take heat time \(u\) with generator \(\Delta/2\) on one link. Grouping the spherical harmonics by degree \(n-1\) gives
-\begin{equation}\label{eq:free-kernel}
-\begin{aligned}
- p_u(x)&=\sum_{n\ge1}n\,
-         \frac{\sin(nx/2)}{\sin(x/2)}e^{-(n^2-1)u/8}\\
- &=\frac{16\pi^2e^{u/8}}{(2\pi u)^{3/2}}
-       \sum_{k\in\mathbb Z}\frac{x+4\pi k}{2\sin(x/2)}
-             e^{-(x+4\pi k)^2/(2u)} .
-\end{aligned}
-\end{equation}
-In the first line the radial eigenfunction is fixed by the radial equation and its value \(n^2\) at the identity, the multiplicity of this degree. The second line follows by differentiating the Poisson formula for the Gaussian Fourier series. The values at \(0\) and \(2\pi\) are limits. For \(u\le1\), the first series is bounded by its value at zero, at most \(Cu^{-3/2}\) by Gaussian summation. For \(0\le x\le R<2\pi\), pair \(k\) with \(-k\) in the second series. The mean value theorem cancels the apparent pole at zero and bounds the relative error after keeping \(k=0\) by \(Ce^{-c/u}\). On \([R,2\pi]\) with \(R>0\) pair \(k\) with \(-1-k\) about \(2\pi\). Absorbing a power of \(1/u\) into the Gaussian gives \(p_u(x)\le Cu^{-3/2}e^{-cx^2/u}\) there.
-
-\paragraph{An auxiliary comparison.}\label{sec:killed}
-One can also impose an absorbing boundary at \(d(A_e,X_e)=R\) on each link. Write \(K_{\rm D}\) for that kernel and take the endpoint radius \(r\) much smaller than \(R\). With constants adjusted and \(\eta=C_J(hs)^{J+1}\), the bounds are
-\begin{equation}\label{eq:absorbing}
- \begin{aligned}
-   e^{-M\eta}(1-e^{-\gamma/(hs)})^M
-       &\le K_{\rm D}/P_s \le e^{M\eta},\\
-   (1-Ce^{-\gamma_1/(hs)})^M
-       &\le K_{\rm D}/K_{h,s}\le1 .
- \end{aligned}
-\end{equation}
-The second ratio is the survival probability of the free bridges tilted by \(\exp(-\int V/h)\), by the Feynman--Kac formula for the bounded potential. A single free bridge exits with probability at most \(Ce^{-c/(hs)}\). Indeed, up to the midpoint, its density relative to free motion is bounded by \(\sup p_{hs/2}/p_{hs}(x)\le C e^{r^2/(2hs)}\) by \eqref{eq:free-kernel}. For free motion the four ambient coordinates have drift bounded by \(Ch\) and quadratic variation at most \(Chs\), by the generator applied to each coordinate and its square. Exiting requires one coordinate displacement bounded below by a positive constant depending on \(R\). The exponential martingale inequality and the same argument in reverse time on the second half give the bound after reducing \(r\). Conditioning the tilted bridges on all paths except one costs a likelihood ratio at most \(e^{16s/h}\) for that link, absorbed by decreasing \(c_0\). The conditional lower bound on survival holds for every choice of the other paths. Successive conditioning therefore gives the second line. Combine it with \eqref{eq:K1}, absorbing its exponential term into \(\eta\) and decreasing \(\gamma\) to absorb the constant in the survival loss. This gives the first line. The proof of \eqref{eq:K1} above used only the unrestricted heat semigroup.
+Integrate the differential inequality for \(\log I\), using strict positivity. The result is \(CM((hs)^{J+1}+hs\,e^{-\gamma/(hs)})\), which implies \eqref{eq:K1}. This proves Proposition~\ref{prop:slabs}.

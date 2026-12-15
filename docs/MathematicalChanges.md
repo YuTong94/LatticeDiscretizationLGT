@@ -25,11 +25,11 @@ The two-loop estimate extends to all joint cumulants by the finite partition for
 
 ### 4. The common scale and the final estimate, §10
 
-The [new proof](../paper/sections/10-comparison.tex) chooses the common comparison lattice using a floor before selecting the finer cutoff. Writing the difference of the two levels as a remainder plus full groups gives uniform constants even when the finer cutoff is arbitrarily small. The proof accounts for the spatial number of links in the stability estimate and separately bounds the expected discrepancy and the probability of leaving the good set. It restores the side length in the logarithm. The optional improvement of the exponent is stated separately and leaves the original conclusion (P) intact. The [comparison guide](Comparison.md) gives the corresponding Lean estimates.
+The [new proof](../paper/sections/10-comparison.tex) chooses the common comparison lattice using a floor before selecting the finer cutoff. Writing the difference of the two levels as a remainder plus full groups gives uniform constants even when the finer cutoff is arbitrarily small. The proof accounts for the spatial number of links in the stability estimate and separately bounds the expected discrepancy and the probability of leaving the good set. It restores the side length in the logarithm. The separate Lean improvement of the exponent is omitted from the paper. The [comparison guide](Comparison.md) gives the corresponding Lean estimates.
 
 ### 5. Scope and references, §§11–12
 
-The revision separates the alternative conditional response argument from the proof of (P). The closing discussion explains which arguments were formalized and which stronger estimate for the stability factor could give a different rate. That estimate is a question for further work. It is never imposed on the physical data.
+The alternative proof and the open question in the archived §§11–12 are outside the revision. The closing notes describe the provenance and checking of the main argument.
 
 ### 6. A fixed-lattice proof of the spacetime identity, §1.4
 
@@ -53,7 +53,7 @@ The new [uniform kernel proof](Microscopic.md#every-finite-transport-order) uses
 
 ### 11. A semigroup proof of the short-slab expansion, §2
 
-[The revised argument](../paper/sections/02-slabs.tex) uses the quaternion boundary problem, the finite-energy gap and a smooth cutoff in a product chart. It compares one link with a free copy by bounded perturbation on the doubled space. Lean proves the same exchange inequality by symmetric splitting. Both methods give a per-link exponential error without multiplying the volume by an exit probability before taking the logarithm. The paper retains the estimates for the killed kernel as a separate consequence. The complex analytic proof of (K2) remains in the paper. The formal comparison uses real derivatives and an estimate for fields that agree in a box, as recorded in the [index](Correspondence.md).
+[The revised argument](../paper/sections/02-slabs.tex) uses the quaternion boundary problem and the smooth product cutoff. The symmetric splitting gives the exchange price directly from the change in the two adjacent plaquettes. The argument gives a per-link exponential error before summing over the volume. Item 24 records the real estimates used in the paper.
 
 ### 12. Full range of gradient exponents, §3
 
@@ -116,6 +116,16 @@ The paper now ends the proof at the stated rate. It omits the connected-correlat
 The restriction is the open Wilson cost test with exponent $49/50$, including its boundary in the failure event. Section 6 uses the half-slab product $D_u=e^{-uV}P_u$ and its transpose. The verified [operator estimate](../KSRefinement/HeatStep.lean), [uniform kernel convergence](../KSRefinement/HeatTrotter.lean) and [event limit](../KSRefinement/HeatEvents.lean) give reflection positivity on the original law. Jensen's inequality for a finite product supplies the magnetic suppression. The [fixed two-link spectral estimate](../KSRefinement/HeatSupremum.lean) costs at most a logarithm per link. This suffices for the same initial moment, with no sharp free-density power. Polynomial evaluation at the identity gives the norm bound for the partition function. The bridge alternatives have been removed.
 
 The terminal gauge proof now uses the [chordal gauge](../KSRefinement/GaugePeriodic.lean), including (U1) in chordal distance. It extends the grid data by finite packing and inversion without passing to interpolated boundary maps. The [measurable choice](../KSRefinement/GaugeSelection.lean) uses strict inequalities on the retained physical grid. In §10 the citation is to the [initial connection](../KSRefinement/InitialConnection.lean) satisfying $\|A_S\|_\infty\le C S^{-4/5}$. The local axial frame of (U1) by itself would not give a global logarithm.
+
+### 24. Real estimates at the required transport order, §2
+
+For (P) only the phase and five signed transport terms enter the initial action. The revision takes $J=4$ in [Paper.K1](../KSRefinement/PaperSlab.lean). It uses the stationary short solution directly and drops the global-minimum digression, the Van Vleck interpretation, the free kernel series and the absorbing-boundary comparison. The already verified [finite-energy minimum](Microscopic.md#finite-energy-paths) and [other transport orders](Microscopic.md#every-finite-transport-order) remain in the library.
+
+* (K2r) uses [agreement of the six site assignments on periodic boxes](../KSRefinement/TrackSlabBox.lean) and [uniform real derivatives](../KSRefinement/TrackSlabJets.lean) through order thirteen. It replaces the archived connected expansion with complex plaquette couplings. The extraction of the actual coefficients uses these real bounds.
+* (K3r) compares quaternion velocities and positions on the unit time interval. The relative logarithm is taken on the left, $Y=\log(BA^{-1})$, matching the terminal derivative convention.
+* (K5r) bounds the oscillation and differentiated sums at a [fixed link](../KSRefinement/TrackOscillation.lean). The proof pairs nearby roots and estimates the remaining sums separately. This supplies the cutoff estimate and the single volume factor in (K6) with no complex analytic estimate.
+
+The proof of the exchange bound uses the splitting from §6.1. That splitting depends only on the fixed-lattice kernel construction in §1.4. Thus the forward reference creates no circular dependence.
 
 ## Scope of the machine checks
 
