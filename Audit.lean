@@ -966,6 +966,26 @@ Compiler-generated unsafe runtime specializations cannot appear in proofs.
 #print axioms KS.Flat.MorseData.root_smooth
 #check KS.Flat.MorseData.derivative_rows
 #print axioms KS.Flat.MorseData.derivative_rows
+#check KS.Flat.uniform_minimum_rows
+#print axioms KS.Flat.uniform_minimum_rows
+#check KS.Flat.classical_morse
+#print axioms KS.Flat.classical_morse
+#check KS.Flat.MorseData.derivative_slot
+#print axioms KS.Flat.MorseData.derivative_slot
+#check KS.Flat.MorseData.forward_derivative
+#print axioms KS.Flat.MorseData.forward_derivative
+#check KS.Flat.MorseData.change
+#print axioms KS.Flat.MorseData.change
+#check KS.Decay.LevelChart.square_solve
+#print axioms KS.Decay.LevelChart.square_solve
+#check KS.Flat.MorseData.solve
+#print axioms KS.Flat.MorseData.solve
+#check KS.Flat.MorseData.inverse_on_ball
+#print axioms KS.Flat.MorseData.inverse_on_ball
+#check KS.Flat.MorseData.log_factor
+#print axioms KS.Flat.MorseData.log_factor
+#check KS.Flat.classical_coordinates
+#print axioms KS.Flat.classical_coordinates
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -1549,6 +1569,16 @@ run_cmd do
       `KS.Flat.morse_slot,
       `KS.Flat.MorseData.root_smooth,
       `KS.Flat.MorseData.derivative_rows,
+      `KS.Flat.uniform_minimum_rows,
+      `KS.Flat.classical_morse,
+      `KS.Flat.MorseData.derivative_slot,
+      `KS.Flat.MorseData.forward_derivative,
+      `KS.Flat.MorseData.change,
+      `KS.Decay.LevelChart.square_solve,
+      `KS.Flat.MorseData.solve,
+      `KS.Flat.MorseData.inverse_on_ball,
+      `KS.Flat.MorseData.log_factor,
+      `KS.Flat.classical_coordinates,
       `KS.Model.response_trace_refinement] do
     unless ns.contains target do
       throwError "Missing safe declaration {target} in project module data"

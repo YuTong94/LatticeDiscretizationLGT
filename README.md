@@ -15,6 +15,7 @@ This repository contains a research draft and a Lean 4 formalization for the $2+
 | Verified for periodic backgrounds with small plaquettes | [`KS.Flat.orthogonal_rows`](KSRefinement/OrthogonalBounds.lean) | Gives the Gram gap and exponential bounds for the orthogonal right inverse and projections, uniformly in both periods. |
 | Verified for periodic backgrounds with small plaquettes | [`KS.Flat.hard_solution`](KSRefinement/HardSolution.lean) | Solves the nonlinear constraint (5) in a uniform box. |
 | Conditional on interaction regularity | [`KS.Flat.uniform_classical_minimum`](KSRefinement/ReferenceGap.lean) | Constructs the classical minimum with uniform spectral bounds and the energy identity (8) at small curvature. |
+| Conditional on interaction regularity | [`KS.Flat.classical_coordinates`](KSRefinement/ClassicalCoordinates.lean) | Gives the smooth substitution (8), a uniform inverse domain and the positive forward determinant. |
 | Conditional on `Construction` | [`trace_refinement`](KSRefinement/PhysicalExistence.lean#L84) | Uses the coefficient comparison, regular laws and reconstructed observables. |
 | Conditional on single-step comparisons and successful histories | [`replay_trace`](KSRefinement/ReplayLimit.lean) | Specializes the coefficient argument to the actual blocking maps and constructed backward laws. |
 | Conditional on chart data, a regular interaction and successful histories | [`chart_trace`](KSRefinement/ChartTrace.lean) | Derives the single-step comparisons from microscopic and grouped chart estimates at coupling $GL$. |

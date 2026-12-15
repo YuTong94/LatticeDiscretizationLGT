@@ -167,7 +167,7 @@ $$
 $$
 [The solution at $x$](../KSRefinement/EnergyWell.lean) blocks exactly to $B$ and satisfies $\|z(x)\|_\infty\le 2C(L+\mathrm{originCost}(k))\delta$. This bound depends on the grouping depth and does not give the improved plaquette factor in (7).
 
-For $\|v\|_\infty\le a$, the average $H(v)=2\int_0^1(1-u)E''(x+uv)\,du$ also has gap $b/4$. [Taking the directional derivative of a whole row](../KSRefinement/RowVelocity.lean) provides the weighted bounds along these segments. `EnergyWell.morse` supplies a positive square root $S$ with weighted bounds on both $S$ and $S^{-1}$, and proves $E(x+v)-E(x)=\|Sv\|_2^2/2$. The spectral logarithm is controlled at the same rate. The smooth change of variables and its Jacobian require further work.
+For $\|v\|_\infty\le a$, the average $H(v)=2\int_0^1(1-u)E''(x+uv)\,du$ also has gap $b/4$. [Taking the directional derivative of a whole row](../KSRefinement/RowVelocity.lean) provides the weighted bounds along these segments. `EnergyWell.morse` supplies a positive square root $S$ with weighted bounds on both $S$ and $S^{-1}$, and proves $E(x+v)-E(x)=\|Sv\|_2^2/2$. The spectral logarithm is controlled at the same rate. The [smooth substitution](#the-smooth-morse-substitution) below uses the same minimum and a smaller uniform radius.
 
 For the classical energy ($t=0$), [`Flat.uniform_classical_minimum`](../KSRefinement/ReferenceGap.lean) supplies the reference gap and proves the full `EnergyWell` conclusion on all positive periods. At zero curvature the size estimate gives $x=0$. The regularity of the interaction is still required.
 
@@ -388,7 +388,23 @@ $$
 
 **Differentiation of the Morse average is verified.** [Differentiation under the segment integral](../KSRefinement/SegmentIntegral.lean) uses compactness at each fixed volume. The [weighted Lipschitz bound](../KSRefinement/MorseRows.lean) is quantitative and preserves the original Hessian bound on differences, since $2t(1-t)\le 1$ on the segment. [Third derivative symmetry](../KSRefinement/MorseSmooth.lean) interchanges the derivative direction with a Hessian index. The [inverse function theorem for squaring](../KSRefinement/RootSmooth.lean) identifies the chosen positive root as a smooth function of the displacement. Under the hypotheses of [`MorseData`](../KSRefinement/MorseData.lean), the exact differential solves $S\,DS[u]+DS[u]\,S=D\overline H[u]$ and obeys a weighted row estimate linear in $\lVert u\rVert_\infty$.
 
-The Jacobian formula and the higher derivative bounds of the nonlinear substitution require further arguments.
+### The smooth Morse substitution
+
+[`Flat.classical_coordinates`](../KSRefinement/ClassicalCoordinates.lean) fixes two positive radii $r,s$ independent of the periods, ratio and background. At the constructed classical minimum $x$, the map $w(v)=S(v)v$ is smooth and injective on $\|v\|_\infty\le r$. Its image contains $\|w\|_\infty<s$. The proof controls both the row and column sums of $Dw(v)-S(0)$ by a constant times $\|v\|_\infty$ at a uniform positive exponential rate. The key estimate on [the derivative of the root](../KSRefinement/MorseSlots.lean) is
+
+$$
+ e^{\rho d(i,j)+2\rho d(i,k)}|DS(v)[e_k]_{ij}|\le C.
+$$
+
+Summation over $j$ controls [the correction](../KSRefinement/MorseJacobian.lean) $B(v)u=DS(v)[u]v$. The remaining distance weight controls the sum over $k$ or over $i$. For $D$ bounding the inverse roots in weighted row norm, the [chosen radius](../KSRefinement/MorseWindow.lean) ensures $D\|Dw(v)-S(0)\|_{\rm row}\le 1/2$. The [iteration](../KSRefinement/MorseInverse.lean) $v\mapsto v+S(0)^{-1}(w-w(v))$ from zero converges to the unique inverse for $\|w\|_\infty<s=r/(2D)$. This inverse is smooth on the image of the open ball. Its derivative has weighted rows and columns bounded by $2D$.
+
+The [forward determinant](../KSRefinement/MorseFactor.lean) is positive and satisfies
+
+$$
+ \log\det Dw(v)=\tfrac12\log\det H(v)+\log\det(I+S(v)^{-1}B(v)).
+$$
+
+The second matrix differs from identity by at most $1/2$ in both weighted norms. This result concerns the coordinate balls. The shell cutoffs also involve the fine plaquettes and the scale-dependent margin in (7).
 
 **Local changes can have small interior effects even when the matrices do not agree exactly.** Suppose two matrices obey the same inverse estimate and have forward row bounds $C_1,C_2$ at rate $\eta$. Let $\epsilon$ bound the unweighted rows of the difference restricted to both indices inside the radius-$M$ ball about $x$. For $Q=V/(g/2)$, `Controlled.local_change_le` proves
 
@@ -399,4 +415,4 @@ $$
 
 ## Relation to the main theorem
 
-The constraint Gram matrix and orthogonal splitting are controlled at small curvature. The disintegration of the regular trial integrals is proved. The classical minimum and the Morse energy identity hold under interaction regularity and a uniform small-curvature condition. The sharper plaquette bound in (7), propagation of the weighted derivative estimates through the nonlinear changes of variables and transformation of the residual mass to the estimated shell integral remain open. The determinant and the transformed measure require further arguments. The [status guide](Status.md) separates this problem from the finite-lattice construction and the estimates already available for the averaged tent constraint.
+The constraint Gram matrix and orthogonal splitting are controlled at small curvature. The disintegration of the regular trial integrals is proved. The classical minimum and smooth Morse substitution hold under interaction regularity and a uniform small-curvature condition. The sharper plaquette bound in (7), propagation of the weighted derivative estimates through the nonlinear changes of variables and transformation of the residual mass to the estimated shell integral remain open. The [status guide](Status.md) separates this problem from the finite-lattice construction and the estimates already available for the averaged tent constraint.

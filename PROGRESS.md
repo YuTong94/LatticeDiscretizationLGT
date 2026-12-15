@@ -32,13 +32,18 @@ For a regular interaction, [`KS.Flat.uniform_classical_minimum`](KSRefinement/Re
 | `dc8f952`, `68a0741`, `787c9f5`, `e2c49af`, `e912fee` | Coarea in logarithmic coordinates, Haar density, disintegration with the cutoff and the conditional fiber-to-trace comparison. |
 | `066211f`, `67aaf0c`, `dd911f9`, `f8e3ee0`, `ac23b60`, `6ac6c46` | Constrained Hessian at identity, local derivatives, gradient and uniform Hessian perturbation estimates. |
 | `fd9cac5`, `bfd4ca4`, `6eb32e9`, `d0b1f81`, `22e65af` | Minimum from a reference gap, pure-gauge comparison, locality, gap at small curvature on large periods and passage to all periods. |
+| `c53b46a`, `1206b69` | Square-root estimates via the Sylvester equation on pairs, smoothness of the Morse average and differential of its positive square root. |
+
+## The smooth substitution
+
+[`KS.Flat.classical_coordinates`](KSRefinement/ClassicalCoordinates.lean) uses the same classical minimum and constructs the smooth map in (8), with an inverse on a smaller uniform ball. Lean controls both rows and columns of the forward derivative relative to its center and of the inverse derivative. It proves positivity and factorization of the forward determinant.
 
 ## Next mathematical step
 
-For (8), prove that the positive square root $S(v)$ of the averaged Hessian depends smoothly on the displacement $v$. Control its derivative uniformly in volume, and construct the inverse of $v\mapsto S(v)v$ on a uniform product ball. The energy identity is pointwise so far. The forward Jacobian and its locality require further estimates.
+Identify the trace logarithms and the transformed measure, then connect the restricted mass to the shell estimate. The scale-dependent plaquette margin in (7) and the derivative estimates for the full perturbation remain open.
 
 The conditional theorem [`PhysicalParameters.fiber_trace`](KSRefinement/FiberTrace.lean) still needs microscopic `SeedData`, an interaction satisfying `Interaction.Regular`, the restricted shell expansion and localization in `FiberExpansion`, and the exceptional-set and Wilson-flow estimates in `Model.Success`. See the [uniformity guide](docs/Uniformity.md) for the current bounds.
 
 ## Verification
 
-The project-wide audit at `22e65af` examined **13,172 safe declarations** in **702 modules**, including **9,163 theorem entries**. It found only `propext`, `Quot.sound` and `Classical.choice`. The [verification guide](docs/Verification.md) explains how to reproduce the checks and how to read conditional results.
+The project-wide audit including `classical_coordinates` examined **13,436 safe declarations** in **720 modules**, including **9,338 theorem entries**. It found only `propext`, `Quot.sound` and `Classical.choice`. The [verification guide](docs/Verification.md) explains how to reproduce the checks and how to read conditional results.

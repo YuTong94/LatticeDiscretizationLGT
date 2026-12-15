@@ -66,7 +66,9 @@ import KSRefinement.ChartTrace
 import KSRefinement.Chessboard
 import KSRefinement.ChildPaths
 import KSRefinement.CircleUniqueness
+import KSRefinement.ClassicalCoordinates
 import KSRefinement.ClassicalHessian
+import KSRefinement.ClassicalMorse
 import KSRefinement.ClassicalTrial
 import KSRefinement.ClippedLinks
 import KSRefinement.ClosedFamily
@@ -368,8 +370,13 @@ import KSRefinement.MomentTransport
 import KSRefinement.MomentumStrip
 import KSRefinement.Morse
 import KSRefinement.MorseData
+import KSRefinement.MorseFactor
+import KSRefinement.MorseInverse
+import KSRefinement.MorseJacobian
 import KSRefinement.MorseRows
+import KSRefinement.MorseSlots
 import KSRefinement.MorseSmooth
+import KSRefinement.MorseWindow
 import KSRefinement.MovingDensity
 import KSRefinement.MovingHaar
 import KSRefinement.Near
@@ -588,6 +595,7 @@ import KSRefinement.Spectral
 import KSRefinement.SpectralExistence
 import KSRefinement.SpectralSum
 import KSRefinement.SpinVariation
+import KSRefinement.SquareChart
 import KSRefinement.SquareSmooth
 import KSRefinement.Stability
 import KSRefinement.StepCost
