@@ -52,7 +52,7 @@ theorem log_kernel_smooth (hs : ∀ i j, ContDiffAt ℝ n (fun y => H y i j) x)
   simp only [logKernel,Matrix.mul_apply]
   exact ContDiffAt.sum fun l _ => (hd i l).mul (inv_smooth_entry hl (hb t ht) l j)
 
-theorem MatrixJet.log [ProperSpace E] (h : MatrixJet (n+1) id id a H x)
+theorem MatrixJet.log (h : MatrixJet (n+1) id id a H x)
     (hp : V.Controls (id : I → I)) (hb : LogBounds b.rate C b.size (H x)) :
     MatrixJet n id id (a.logarithm b V n) (fun y => matrixLog (H y)) x := by
   intro i j

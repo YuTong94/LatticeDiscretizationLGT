@@ -54,29 +54,47 @@ theorem at_fst (h : OnFiber 1 g x) (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) :
   have hd := ((h t ht).differentiableAt (by simp)).hasFDerivAt
   exact hd.comp x ((hasFDerivAt_id x).prodMk (hasFDerivAt_const t x))
 
-variable [ProperSpace E]
+/-- A compact time interval supplies a uniform dominating constant
+on a neighborhood in the parameter space, even in infinite dimension. -/
+theorem bounded_near (h : OnFiber n g x) :
+    ∃ C : ℝ, ∀ᶠ y in 𝓝 x, ∀ t ∈ Icc (0:ℝ) 1, ‖g (y,t)‖ ≤ C := by
+  let K := ({x} : Set E) ×ˢ Icc (0:ℝ) 1
+  have hc : ContinuousOn g K := by
+    rintro ⟨y,t⟩ ⟨hy,ht⟩
+    have : y = x := hy
+    subst y
+    exact (h t ht).continuousAt.continuousWithinAt
+  obtain ⟨C,hC⟩ := (isCompact_singleton.prod isCompact_Icc).exists_bound_of_continuousOn hc
+  let W := {z | ‖g z‖ < C+1}
+  have hs : K ⊆ interior W := by
+    rintro ⟨y,t⟩ ⟨hy,ht⟩
+    have : y = x := hy
+    subst y
+    have he := (hC (x,t) ⟨mem_singleton _,ht⟩).trans_lt (lt_add_one C)
+    exact mem_interior_iff_mem_nhds.mpr ((h t ht).continuousAt.norm (gt_mem_nhds he))
+  obtain ⟨u,v,hu,_,hx,ht,he⟩ :=
+    generalized_tube_lemma isCompact_singleton isCompact_Icc isOpen_interior hs
+  refine ⟨C+1,?_⟩
+  filter_upwards [hu.mem_nhds (hx (mem_singleton x))] with y hy
+  intro t ht'
+  exact le_of_lt (interior_subset (s := W) (he (show (y,t) ∈ u ×ˢ v from ⟨hy,ht ht'⟩)))
 
 theorem integral_derivative (h : OnFiber 1 g x) :
     HasFDerivAt (intervalMean g) (intervalMean (fstDiff g) x) x := by
-  obtain ⟨δ,hδ,hx⟩ := Metric.mem_nhds_iff.mp h.eventually
-  have hw (y : E) (hy : y ∈ closedBall x (δ/2)) : OnFiber 1 g y :=
-    hx (closedBall_subset_ball (half_lt_self hδ) hy)
-  let K := closedBall x (δ/2) ×ˢ Icc (0:ℝ) 1
-  have hc : ContinuousOn (fstDiff g) K := fun u hu =>
-    (((hw u.1 hu.1).diff u.2 hu.2).continuousAt).continuousWithinAt
-  obtain ⟨C,hC⟩ := ((isCompact_closedBall _ _).prod isCompact_Icc).exists_bound_of_continuousOn hc
+  obtain ⟨C,hC⟩ := h.diff.bounded_near
+  obtain ⟨δ,hδ,hx⟩ := Metric.mem_nhds_iff.mp (h.eventually.and hC)
   refine hasFDerivAt_integral_of_dominated_of_fderiv_le'' (μ := volume) (bound := fun _ => C)
     (F := fun y t => g (y,t)) (F' := fun y t => fstDiff g (y,t))
-    (half_pos hδ) ?_ h.integrable h.diff.integrable.def'.aestronglyMeasurable ?_
+    hδ ?_ h.integrable h.diff.integrable.def'.aestronglyMeasurable ?_
     intervalIntegrable_const ?_
   · filter_upwards [h.eventually] with y hy
     exact hy.integrable.def'.aestronglyMeasurable
   · rw [uIoc_of_le zero_le_one]
     filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
-    exact fun y hy => hC (y,t) ⟨ball_subset_closedBall hy,Ioc_subset_Icc_self ht⟩
+    exact fun y hy => (hx hy).2 t (Ioc_subset_Icc_self ht)
   · rw [uIoc_of_le zero_le_one]
     filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
-    exact fun y hy => (hw y (ball_subset_closedBall hy)).at_fst t (Ioc_subset_Icc_self ht)
+    exact fun y hy => (hx hy).1.at_fst t (Ioc_subset_Icc_self ht)
 
 theorem smooth (h : OnFiber (n+1) g x) : ContDiffAt ℝ n (intervalMean g) x := by
   induction n generalizing F with
@@ -95,11 +113,9 @@ variable {g : E × ℝ → ℝ} {B : ℝ}
 
 def fiberDir (g : E × ℝ → ℝ) (u : E) (p : E × ℝ) := fstDiff g p u
 
-omit [ProperSpace E] in
 theorem dir (h : OnFiber (n+1) g x) (u : E) : OnFiber n (fiberDir g u) x :=
   fun t ht => (h.diff t ht).clm_apply contDiffAt_const
 
-omit [ProperSpace E] in
 theorem dir_eq (h : OnFiber 1 g x) (u : E) (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) :
     (fun y => fiberDir g u (y,t)) =ᶠ[𝓝 x] fixedDir (fun y => g (y,t)) u := by
   filter_upwards [h.eventually] with y hy
@@ -110,7 +126,6 @@ theorem integral_dir (h : OnFiber 1 g x) (u : E) :
   rw [fixedDir,h.integral_derivative.fderiv]
   exact ContinuousLinearMap.intervalIntegral_apply h.diff.integrable u
 
-omit [ProperSpace E] in
 theorem value_bound (hf : ∀ t ∈ Icc (0:ℝ) 1, AtBound n (fun y => g (y,t)) x B) :
     ‖intervalMean g x‖ ≤ B := by
     have hh (t : ℝ) (ht : t ∈ uIoc (0:ℝ) 1) : ‖g (x,t)‖ ≤ B := by
