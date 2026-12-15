@@ -101,6 +101,14 @@ This holds everywhere the solution estimate applies and $\|z\|_\infty<1/3$, for 
 
 [At $B=I,y=0,t=0$](../KSRefinement/ConstrainedGap.lean), $z=0$, $Dz=K_I$ and $DF_I(0)=0$. Thus the classical energy and its gradient vanish, and its Hessian is exactly $K_I^* H K_I+P_I^*P_I$, where $H$ is the Gaussian matrix. `Flat.constrained_gap` proves the positive lower bound before choosing the two periods and the incoming ratio. The second derivative term involving $DF_B$ must still be estimated away from this base point.
 
+### The local constraint correction
+
+Write $J=I+R_B(C'_B(z)-L_B)$, $D=J^{-1}K_B$, $W=J^{-1}R_B$. [Differentiating the rectification identity twice](../KSRefinement/LevelSecond.lean) gives $D^2z[u,v]=-W D^2 C_B(z)[Du,Dv]$. With $w=W^*\nabla F_B(z)$, [the actual constrained Hessian](../KSRefinement/ConstraintForm.lean) therefore satisfies
+$$
+ E''(y)=D^*\left(F_B''(z)-\sum_a w_a C_{B,a}''(z)\right)D+P_B.
+$$
+[The hard-map derivatives](../KSRefinement/HardLipschitz.lean) are uniformly Lipschitz on a common box. [Each contracted second derivative](../KSRefinement/ContractRows.lean) has range at most eight coarse cells. [The correction](../KSRefinement/ConstraintRows.lean) has weighted row norm bounded by $H\|w\|_\infty$. Changing $(z,w)$ to $(z',w')$ changes it by at most $H\|w'-w\|_\infty+L\|z'-z\|_\infty\|w\|_\infty$ in the same norm, uniformly in both periods.
+
 ### Differentiation of the infinite density
 
 [`Smooth.density_bound`](../KSRefinement/SmoothDensity.lean) controls a rooted density in any real normed parameter space. If the derivative of each link at order $j\le n$ has operator norm at most $a^j$, a tuple of length $k$ and radius $R$ costs at most a constant times $(6ka(1+R))^j$. The estimate counts repeated traversals of a periodic link. The exponential weight absorbs $(1+R)^n$, so the original coefficient norm controls the differentiated series. The bound is uniform over the root and the two periods.

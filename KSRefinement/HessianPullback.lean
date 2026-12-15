@@ -18,7 +18,7 @@ theorem twice {f : E → F} {x : E} (h : ContDiffAt ℝ 2 f x) :
     DifferentiableAt ℝ (fderiv ℝ f) x :=
   (h.fderiv_right (m := 1) (by norm_num)).differentiableAt le_rfl
 
-theorem d2_comp {f : F → ℝ} {g : E → F} {x : E}
+theorem d2_comp {G : Type} [NormedAddCommGroup G] [NormedSpace ℝ G] {f : F → G} {g : E → F} {x : E}
     (hf : ContDiffAt ℝ 2 f (g x)) (hg : ContDiffAt ℝ 2 g x) (v w : E) :
     fderiv ℝ (fderiv ℝ (f ∘ g)) x v w =
       fderiv ℝ (fderiv ℝ f) (g x) (fderiv ℝ g x v) (fderiv ℝ g x w) +
