@@ -32,6 +32,10 @@ The [configuration space](../KSRefinement/Wilson.lean) uses vertices in $({\math
 * [`Paper.traces`](../KSRefinement/PaperTrace.lean) supplies a basis witness and real numerator and denominator sums in every basis, with strictly positive denominator. Thus totalized infinite sums and division cannot create a spurious zero answer. `Paper.thermal_eq` allows independently chosen numerator and denominator bases. `Paper.empty` checks the partition-function normalization with the empty product. `Paper.thermal_unit` checks the absolute bound.
 * [`PhysicalParameters.exact_trace` and `subdivision`](../KSRefinement/PhysicalExistence.lean) use the exact transfer kernel and arbitrary positive initial time count. The auxiliary time subdivision, grouped scales and terminal scale do not occur in the physical input list or in the trace definition.
 
+### Why the diagonal identity is legitimate
+
+The conclusion of [§1.4](../paper/sections/01-model.tex) needs a statement about the diagonal of a kernel on a product of Haar spaces. Equality almost everywhere on that product alone would leave the diagonal undetermined. For a fixed positive integer $T$, [`Hamiltonian.Heat.split`](../KSRefinement/HeatComposition.lean) gives, for almost every starting point, equality of the two rows as functions of **every** endpoint. The proof uses the countable physical basis, invariance in the endpoint, continuity and full support. We may set the endpoint equal to the starting point. [`HalfHeat.expansion`](../KSRefinement/Parseval.lean) then evaluates the squared norm of the row at time $\beta/2$. This order of the quantifiers permits the time-zero insertion with the original Haar normalization.
+
 ## Haar probability and short-time units
 
 The full kinematic kernel is taken relative to Haar probability on each link. On the unit quaternion sphere a generator has Euclidean length $1/2$ at the identity. In radial and generator coordinates the four-dimensional determinant there is $1/8$. An independent calculation gives the radial factor $2\pi^2r^3$, by differentiating the four-ball volume $\pi^2r^4/2$. Thus the Haar density at zero is $1/(16\pi^2)$.

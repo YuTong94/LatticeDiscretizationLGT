@@ -11,7 +11,7 @@ We use complex fields in Fourier calculations. Bounds are uniform in \(N\) and t
 
 \subsection{Blocking and gauge conventions}\label{compatible-blocking-and-gauge-conventions}
 
-\paragraph{One dyadic step.}
+\paragraph{One dyadic step.}\label{sec:binary-block}
 Let \(T_z(\eta)\) transport from the fine vertex \(2z\) to \(2z+\eta\) along the coordinate directions in a fixed order, with the signs of the offsets. The offsets are in \(\{-1,0,1\}^3\) with product weights \(w_\eta\) from \((1,2,1)/4\). Regard \(\SU(2)\) as the unit quaternions. Write \(p(X)=X/(X\bar X)^{1/2}\) for \(X\ne0\).
 
 Use \(J_z(\eta)=T_z(\eta)\) for the actual block map. Its value on the edge from \(z\) in direction \(\mu\) is
@@ -23,7 +23,7 @@ Use \(J_z(\eta)=T_z(\eta)\) for the actual block map. Its value on the edge from
 \end{equation}
 At a zero of the sum use the straight two-edge path from \(2z\). Each summand has the same endpoints. Thus a fine gauge transformation induces the gauge transformation at the anchors \(2z\). A coordinate reflection permutes the offsets and, for an edge whose orientation is reversed, inverts the paths. The fallback has the same properties. The map has finite range, and translating it translates the choice of dyadic sublattice as well.
 
-\paragraph{The differential.}
+\paragraph{The differential.}\label{sec:binary-tangent}
 The connectors in \eqref{eq:B} contribute an endpoint difference to its derivative. To separate this gradient, use the frame
 \[
  W_z=p\left(\sum_\eta w_\eta T_z(\eta)\right),\qquad
@@ -49,7 +49,7 @@ Take \(P_t\) to be the orthogonal projection onto \(\ker M_t\). Use mesh-volume 
 \end{equation}
 Here \(d_t A\) is the curl and \(d_t^* A\) is the adjoint of the gradient applied to \(A\).
 
-\paragraph{The Fourier fibers.}
+\paragraph{The Fourier fibers.}\label{sec:alias-rows}
 Fix a coarse momentum \(\theta\in[-\pi,\pi]^3\). The fine momenta giving this coarse momentum are \(k=\theta+2\pi m\), with \(0\le m_i<N\), read modulo \(2\pi N\). We call these the aliases. The gradient symbols on this fiber are
 \[
  q_i=N(e^{ik_i/N}-1),\qquad D_i=e^{i\theta_i}-1 .
@@ -120,7 +120,7 @@ This also holds at zero spatial momentum. Termwise comparison gives \(S_2-2S_3\g
 \]
 In particular \(K_td_t=0\), and \(K_t+d_t d_t^*\) is comparable to \(|q|^2 I\) on every mode.
 
-\paragraph{A fixed gauge for the minimum.}
+\paragraph{A fixed gauge for the minimum.}\label{sec:minimizing-gauge}
 Consider the saddle operator
 \begin{equation}
  \mathcal D_t=\begin{pmatrix}
@@ -158,7 +158,7 @@ The curl on a coarse face is the average of the fine curls with row \(m_t(k)u_i(
 \]
 The bounds apply on each complex fiber and hence to the real periodic field by summation.
 
-\paragraph{Localization and first differences.}
+\paragraph{Localization and first differences.}\label{sec:gaussian-locality}
 For bounded data on the cover, let the cell at \(z\) consist of its unit cube and a collar of fixed width. Measure distances in the output units and use forward physical differences for \(\nabla_t\). There are \(C,\alpha>0\) such that
 \begin{equation}
  \|T_{t,1} B\|_{\infty,\mathrm{cell}\ z}
@@ -194,7 +194,7 @@ For \(f=0\), move the projection correction to the right. The forcing of the ell
 
 Reconstruct at a fine offset in the unit cube. A displacement of physical length \(h\le1\) changes a plane wave by at most \(C\min(1,hs_m)\), by the size bound and telescoping. Since \(\min(1,hs_m)\le\sqrt{hs_m}\), \eqref{eq:alias-moment} bounds the half-Hölder quotient of the gradient. A period shift in the real coarse momentum permutes the aliases. We can thus shift the Fourier contour in a coordinate of largest separation, with the vertical sides canceling. This proves exponential decay for the field, gradient and gradient differences of a unit source. Absolute summation gives \eqref{eq:G3} for bounded inputs. Moving the center by a bounded number of cells changes the exponential by a bounded factor, and for pairs more than a unit apart the gradient bound suffices.
 
-\paragraph{Exact composition.}
+\paragraph{Exact composition.}\label{sec:lift-composition}
 For \(t\le u\le v\le1\), use the same microscopic energy and express all fields in the same physical units. Set
 \[
  \mathcal T_{u,v}=L_{t,u}T_{t,v}.
@@ -210,7 +210,7 @@ Bound \eqref{eq:G3} passes to \(\mathcal T_{u,1}\) by averaging and telescoping 
 
 We need a rate for the energy assigned to a particular cell. A comparison of total minima alone would allow an uncontrolled redistribution of energy between cells. First we compare the minimizing fields in a weak norm. We then use the extra moments in \eqref{eq:alias-moment} to compare the densities.
 
-\paragraph{The magnetic weight.}
+\paragraph{The magnetic weight.}\label{sec:magnetic-weight}
 The constant weights of the quadratic Wilson action are \(1/c\) on time-space faces and \(c\) on spatial faces. In \eqref{eq:gaussian-weight} only the second weight changes. Termwise comparison in the series gives
 \begin{equation}
  |b_c(r,u)-c|\le c(3c^2r+2u)\le Ct|q|.
@@ -218,7 +218,7 @@ The constant weights of the quadratic Wilson action are \(1/c\) on time-space fa
 \end{equation}
 Indeed \(S_1=1+xS_3\) and \(2S_2=1+2xS_4\) at \(x=c^2r\), with \(0\le S_3,S_4\le S_1\). For the last inequality use \(2u=|p_0-1|^2\) and \(|p_i-1|\le2\).
 
-\paragraph{Transfer between two grids.}
+\paragraph{Transfer between two grids.}\label{sec:transfer-grids}
 Write \(h=t/2\), \(Y=T_{h,1}B\), \(X=L_{h,t}Y\), and let \(I\) restrict to the common vertices. Thus \(L_t X=B\). Work on one coarse fiber. Each \(t\)-alias \(m\) with momentum \(k\) collects eight \(h\)-aliases \(\alpha\) with momenta \(k^\alpha=k+2\pi N l\), \(l\in\{0,1\}^3\). Denote their difference symbols by \(Q_\alpha\), and set
 \[
  b_{\alpha i}=\frac{1+e^{ihk_i^\alpha}}2,\quad

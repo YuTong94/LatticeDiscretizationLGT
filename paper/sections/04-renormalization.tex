@@ -29,10 +29,10 @@ The constant and the upper bound on \(b\) are independent of both \(m\) and \(a/
 
 We first compare the unnormalized restricted measures. The normalization in \secref{closing-the-finite-system-over-arbitrarily-many-scales} uses positivity of their masses, which also follows from Section~6. The proof of that positivity uses only the unnormalized comparison and Section~5. We will need the same restricted integrals to reconstruct observables.
 
-\paragraph{Quadratic energy in angle units.}
+\paragraph{Quadratic energy in angle units.}\label{sec:angle-energy}
 A \emph{root} is the vertex to which we assign a term of a sum. At spacing \(r\) assign to each root the sum of the microscopic quadratic slab densities in its half-open cube at spacing \(h\), evaluated at the constrained minimum, times \(r/h\). The factor follows by extracting \(1/(Gr)\) from an action at coupling \(Gh\). The total Hessian on angle cochains is comparable to the squared lattice curl, by \secref{sec:effective-curl}. Its null directions include periodic gradients and constants. By \eqref{eq:assigned-rate}, the assigned coefficients at common spacing \(r\ge a\) differ by \(O((a/r)^{3/16})\) in the norm \eqref{eq:3} for a sufficiently small positive weight. The half-open convention makes this assignment exact under grouping.
 
-\paragraph{Transport of a circulation.}
+\paragraph{Transport of a circulation.}\label{sec:row-transport}
 For \(R=nr\), let \(T^h_{r,R}\) lift angles from \(R\) to \(r\) with the quadratic energy induced from \(h\). Use the composing representatives of \eqref{eq:G4} before taking a circulation. Write \(d\) on cochains for the unscaled circulation. In distances \(d(x,E)\) we count lattice units from \(x\) to the initial site of \(E\) on the cover, using the maximum norm. For a plaquette \(f\) with its base in the coarse cell \(X(f)\), there is a \(\gamma>0\) such that
 \begin{equation}
  \sum_E e^{\gamma d(X(f),E)}
@@ -59,7 +59,7 @@ Use a smooth radial cutoff equal to one near the identity and supported inside t
 \]
 Here and below links on a periodic field are indexed on the cover. Different lifts of the same link retain their distances on the cover. Derivatives of each required order grow at most polynomially in the path length by the product rule and unitarity.
 
-\paragraph{A finite set of degrees.}
+\paragraph{A finite set of degrees.}\label{sec:retained-degrees}
 Up to a field-independent constant, the trial negative log density has the form
 \begin{equation}
  S_r(U)=\sum_x\sum_{\ell=0}^{5}t^{\ell-1}
@@ -145,7 +145,7 @@ At small curvature each finite dependency box has its own tree frame in which th
 \]
 uniformly for small \(\max_p d(B_p,I)\) and \(\|z\|_\infty\). Indeed the entries tend uniformly to their flat values in the local frames. There are boundedly many terms in each row and column, counting with multiplicity on a torus. We can thus make both sums of absolute errors at most \(1/2\). Since \(S_B\) has bounded row and column sums, testing the adjoint on a coarse vector gives \(C'_B(z)C'_B(z)^*\ge gI\) for a common \(g>0\).
 
-\paragraph{The level coordinates.}
+\paragraph{The level coordinates.}\label{sec:level-coordinates}
 With \(G_B=L_BL_B^*\), put
 \[
  R_B=L_B^*G_B^{-1},\qquad P_B=R_BL_B,\qquad K_B=I-P_B .
@@ -257,7 +257,7 @@ For a full step choose \(s\) so \(Cs^{-2}\le1/(4s^{49/100})\) and take \(\tau=1/
 
 At fixed output \(B\) we now integrate the \(y\) variables of \eqref{eq:5}, including the normal Gaussian. We need an error \(O_s(t^5)\) per input site, even when the total perturbation is large. The calculation has three parts. We first make the term of order \(t^{-1}\) exactly quadratic, then compare the true domain with a smooth extension, and finally compute the coefficients by repeated integration by parts.
 
-\paragraph{An exact quadratic change of variables.}
+\paragraph{An exact quadratic change of variables.}\label{sec:morse-coordinates}
 Set \(z'=y-m\), a displacement in the unconstrained variables, and define
 \begin{equation}
  H(y)=2\int_0^1(1-v) E''(m+vz')\dd v,\qquad
@@ -290,7 +290,7 @@ Write \(I\) for the set of scalar free coordinates. There are common constants s
 \]
 We prove these estimates in the next subsection. The supremum in the last bound is taken inside the sum.
 
-\paragraph{A conditional Gaussian comparison.}
+\paragraph{A conditional Gaussian comparison.}\label{sec:tilted-comparison}
 Write \(\E_u\) for expectation in the normalized law with density proportional to
 \(\exp(-\|w\|_2^2/(2t)-uV(w))\), \(0\le u\le1\). The weight relative to the Gaussian changes by a factor at most \(e^{D|x-y|}\) when one coordinate is changed from \(x\) to \(y\). Integrating out any of the other coordinates preserves this bound. Given the preceding coordinates in a fixed order, the ratio of the next conditional density to the \(N(Dt,t)\) density is decreasing in the weak sense. Its ratio to the \(N(-Dt,t)\) density is increasing. Indeed shifting the Gaussian mean multiplies the density by a constant times \(e^{\pm Dx}\). Comparing the masses of the half-lines on either side of any cut puts the conditional distribution between the two translates. The densities are positive and the distribution functions continuous and strictly increasing. Using the conditional quantiles successively gives a measurable draw from independent standard normals \(Z_i\) with
 \begin{equation}
@@ -314,7 +314,7 @@ where the subscript \({\rm G}\) denotes product Gaussian measure of variance \(t
 \((1-a)^{|I|}\ge e^{-2a|I|}\).
 Thus both masses are positive, and replacing the restricted mass by the full tilted integral costs at most \(2a|I|\le C_s\mathcal N(r)t^5\) in the logarithm, uniformly in the dimension.
 
-\paragraph{Expansion of the logarithm.}
+\paragraph{Expansion of the logarithm.}\label{sec:tilted-log}
 With \(\E_{\rm G}\) denoting normalized Gaussian expectation at variance \(t\), differentiation in \(u\) gives
 \begin{equation}
  -\log\E_{\rm G}e^{-V}=\int_0^1\E_u V(w)\dd u .
@@ -336,7 +336,7 @@ For the step to \(p+1\), remove the first coordinate \(w_i\) of a nonempty produ
 \(\partial_i V=\sum_{j=1}^5t^{j-1}\partial_i V_j\).
 Since \(i\) is fixed, these insertions have the required derivative sums through \(2p\le8\), uniformly in the volume. Both terms carry the extra factor \(t\). This proves the induction, the empty product having expectation one. Finally insert the \(V_j\) themselves at \(p=5\) into the empty product. Summing also the first derivative index costs \(|I|\), and the zeroth-order bound has the same size. Thus integration in \eqref{eq:10} yields a polynomial through \(t^4\) with error \(C_s|I|t^5\). The domain comparison gives the same error order for the actual integral.
 
-\paragraph{Assignment of the coefficients.}
+\paragraph{Assignment of the coefficients.}\label{sec:pair-assignment}
 For a smooth bounded insertion \(F\) with the required bounded derivatives put \(B_i F(w)=\int_0^1\partial_i F(vw)\dd v\). Since \(F(w)=F(0)+\sum_i w_i B_i F(w)\), \eqref{eq:11} gives
 \begin{equation}\label{eq:radial-pair}
  \E_u F=F(0)+t\sum_i\E_u(\partial_i B_i F)
@@ -486,7 +486,7 @@ Pass to the cover on finitely supported independent directions. In the linear su
 \end{equation}
 For preliminary steps we need only equality of the outputs at the degree in question when the inputs agree there as well.
 
-\paragraph{Compose the diagonal maps first.}
+\paragraph{Compose the diagonal maps first.}\label{sec:product-decay}
 Take \(n=R/r=s^j\ge2\) and \(0<\mu<\gamma\) as in \eqref{eq:1}. For a fine link \(e\) at distance \(D\) from its root \(x\), the linearized tree loop consists of at most \(C(1+D)^2\) circulations. The coarse cells containing these faces are within \(D/n+C\) of the ancestor \(X\) of \(x\). By \eqref{eq:1},
 \begin{equation}
  \sum_E e^{\mu d(X,E)}

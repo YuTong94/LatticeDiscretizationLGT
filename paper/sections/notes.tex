@@ -4,11 +4,7 @@
 \addcontentsline{toc}{section}{Verification and context}
 
 \paragraph{Related work.}\label{sec:context}
-We use the Kogut--Susskind Hamiltonian \cite{KS} and Wilson flow \cite{Luscher} at fixed physical times. Separating the linear heat evolution from its first nonlinear correction also plays a role in stochastic Yang--Mills theory \cite{CCHS}.
-
-The construction in \cite{AL} concerns the three-dimensional Euclidean Wilson measure, with a fixed odd refinement factor and three-dimensional flow. Hexagon describes those manuscripts as primarily AI-generated. Here the temporal weights are exact interacting kernels, refinements are dyadic and the flow acts on a single spatial slice. These choices enter the slab calculation, the reflections and the slice covariance estimates. We use no continuum theorem from \cite{AL}.
+We use the Hamiltonian of \cite{KS} and Wilson flow \cite{Luscher}. The separation of the first nonlinear correction from the linear heat flow has a parallel in \cite{CCHS}. The Euclidean construction in \cite{AL}, described by Hexagon as primarily AI-generated, uses an odd refinement factor and three-dimensional flow. Our proof uses exact temporal kernels, dyadic refinements and flow on a spatial slice. It uses no continuum theorem from \cite{AL}.
 
 \paragraph{Verification.}\label{where-to-check-the-argument}
-The Lean theorem \texttt{KS.Paper.theorem\_P} gives the two trace sums in \eqref{eq:correlation} and both bounds of Theorem~\ref{thm:main} from the physical inputs alone. It allows independent bases in the numerator and denominator. The source distribution includes an index of the formal statements and an audit of the operator definitions.
-
-The proofs for product densities, Gaussian integration by parts and the pairing recursion adapt arguments from \cite{YM}. The distribution records provenance and licenses. The development uses Lean 4.19.0. The verification report identifies the snapshots rechecked by Lean 4.36.0 and the independent Rust checker Nanoda.
+In Lean 4.19.0, \texttt{KS.Paper.theorem\_P} gives the two trace sums in \eqref{eq:correlation}, with independent bases, and both bounds of Theorem~\ref{thm:main}. The sources include a statement index, an audit of the physical definitions and reports on checks with Lean 4.36.0 and Nanoda. Proofs for product densities, Gaussian integration by parts and the pairing recursion adapt \cite{YM}, with attribution and licenses in the distribution.

@@ -4,14 +4,14 @@ The Gaussian bound on a linear field uses the same field at every root. In the t
 
 Let \(W(U)=\sum_p q(U_p)\) over spacetime plaquettes, once per unoriented face, so that \(2q(U_p)=|U_p-1|^2\). Suppose \(|U_p-1|\le\delta\) for every \(p\). We use a fixed sufficiently small \(\delta>0\) and take the tested spacings fine enough that all regular fields satisfy this condition.
 
-\paragraph{The positive assignment.}
+\paragraph{The positive assignment.}\label{sec:positive-assignment}
 Write \(n=r/h\). For a bounded linear coarse field \(A\) let \(\pi_y A\) denote its linear tree coordinates at \(y\). Each coordinate is the circulation along the corresponding tree loop. In \secref{sec:assigned-density} the lifted velocities and fluxes are unchanged by passing to this representative. Thus the positive quadratic energy assigned to the cell at \(y\) is \(F_y(\pi_y A,\pi_y A)\), where \(F_y=F_{0,2,y}\) and all three colors are included. With \(\chi_y=\chi_y(U)\) we will prove, uniformly in \(n\) and the periods,
 \begin{equation}
  W(U)\le C\sum_y F_y(\chi_y,\chi_y).
  \tag{D}\label{eq:D}
 \end{equation}
 
-\paragraph{Recovering a coarse curl.}
+\paragraph{Recovering a coarse curl.}\label{sec:surface-average}
 Measure length in coarse lattice units for this calculation. The fine spacing is \(1/n\). For the linear lift in physical units let \(b_{ij}(z)\) be its fine curl with the factor \(n\) on each difference. At a coarse plaquette \(P=(x,i,j)\) the exact formula is
 \[
  (dA)_P=\frac{1}{n^8}
@@ -32,7 +32,7 @@ For fixed \(v,k,l\) and each of these three shifts the sum over \(u\) reads a tr
  \tag{E}\label{eq:E}
 \end{equation}
 
-\paragraph{Changing the root.}
+\paragraph{Changing the root.}\label{sec:tree-mismatch}
 At a plaquette based at \(x\) take \(A=\chi_x\), the extended logarithms of the field in the \(x\)-tree gauge. Three sides are tree edges. The fourth has chord distance \(|U_P-1|\) from one. On the small chart this gives \(2q(U_P)\le |(d\chi_x)_P|^2\). Write \(O_{xy}\) for the rotation induced at \(y\) by the \(x\)-tree gauge. For an edge \(e\) of radius \(D\) about \(y\) define
 \[
  J_{xy,e}=(\pi_y\chi_x)_e-O_{xy}\chi_{y,e},
@@ -71,7 +71,7 @@ Again absorb the polynomial and \(e^{\eta D}\) in \eqref{eq:3}. The contribution
 \end{equation}
 where \(S_r\) has exactly the terms in \eqref{eq:2}.
 
-\paragraph{Normalization and the exponential moment.}
+\paragraph{Normalization and the exponential moment.}\label{sec:trial-moment}
 Let \(n_r=L/r\). Restrict each link to chord distance at most \(2/n_r\) from one. All plaquettes then have chord distance at most \(8/n_r\), strictly inside the regular set at sufficiently large \(n_r\). Thus \(W\le96\mathcal N(r)/n_r^2\) and \(S_r\le C\mathcal N(r)\). The Haar mass of one such ball is at least \((2n_r+1)^{-4}\). Indeed partition the four quaternion coordinates in \([-1,1]\) into intervals of length at most \(1/n_r\), with at most \(2n_r+1\) choices per coordinate. A cell of maximal mass lies in a ball of radius \(2/n_r\) about any one of its points, and Haar invariance moves its center to one. The product lower bound therefore gives a restricted trial partition function of at least \(\exp[-C\mathcal N(r)\log(2+n_r)]\).
 
 Let \(\mu_r\) be the physical subprobability measure retained through \(r\), as in \secref{sec:reverse-history}. For a fixed \(\lambda>0\),

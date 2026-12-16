@@ -15,6 +15,8 @@ STATUS = {
     "Checked": "The declarations prove the result in the stated scope or justify the indicated setup.",
     "Context": "Background or bibliographic discussion in the closing notes.",
 }
+HEADING = re.compile(r"\\(section|subsection|subsubsection|paragraph|subparagraph)\b")
+LABEL = re.compile(r"\\label\{([^}]+)\}")
 RESULT = re.compile(
     r"\\begin\{(theorem|proposition|lemma|corollary|equation|align|gather|multline|definition)\}"
     r"(.*?)\\end\{\1\}", re.S
@@ -32,7 +34,7 @@ def require(ok, message):
 
 # Covers the physical definitions, the insertion, the original (P),
 # the limit bound and the exponent. Review any change against ModelAudit.
-MODEL = "27d0606575cbe14a48cf7aa84215bfd3abb4a057968d1a5f86abe58c12ae6660"
+MODEL = "303ca36c375b1dc92e2e2e30fbeb9afcdefc148ee262c7271c19a8649b4cf17e"
 
 
 def check_statement(archive):
@@ -72,10 +74,21 @@ def locations():
         active = "\n".join(line.split("%", 1)[0] for line in source.splitlines())
         for block in RESULT.finditer(active):
             line_no = active.count("\n", 0, block.start()) + 1
-            require(r"\label{" in block[2],
-                    f"Unlabelled {block[1]} at {path.name} line {line_no}")
-        for n, line in enumerate(source.splitlines(), 1):
-            for key in re.findall(r"\\label\{([^}]+)\}", line.split("%", 1)[0]):
+            body = block[2]
+            if block[1] in ("theorem", "proposition", "lemma", "corollary", "definition"):
+                # A label on an enclosed formula does not identify the result.
+                body = re.sub(r"^\s*(?:\[[^\]]*\]\s*)?", "", body)
+                labelled = LABEL.match(body)
+            else:
+                labelled = LABEL.search(body)
+            require(labelled, f"Unlabelled {block[1]} at {path.name} line {line_no}")
+        for n, line in enumerate(active.splitlines(), 1):
+            heading = HEADING.search(line)
+            if heading:
+                require(re.fullmatch(r"\s*\\\w+\*?\{.+\}\\label\{[^}]+\}\s*", line)
+                        and len(HEADING.findall(line)) == 1 and len(LABEL.findall(line)) == 1,
+                        f"Unlabelled {heading[1]} or misplaced label at {path.name} line {n}")
+            for key in LABEL.findall(line):
                 require(key not in labels, f"Duplicate TeX label {key}")
                 labels[key] = (path, n)
     before = set(re.findall(r"\\label\{([^}]+)\}", original.read_text()))
@@ -132,7 +145,7 @@ def render(manifest):
         "",
     ]
     out.extend([f"The index covers {len(data)} labels and {len(cited)} distinct declarations. "
-                "Each label in Sections 1–10 has at least one theorem in the compiled library.", ""])
+                "All named headings, stated results and numbered equations in Sections 1–10 cite at least one compiled theorem.", ""])
     out.extend(f"* **{k}** — {v}" for k, v in STATUS.items())
     previous = None
     for key, (source, line) in labels.items():

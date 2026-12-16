@@ -25,7 +25,7 @@ The constants may depend on the physical data, the aspect ratio, the grouping ra
 
 \subsection{Geometry and reflection positivity}\label{geometry-and-reflection-positivity}
 
-\paragraph{The exact law.}
+\paragraph{The exact law.}\label{sec:reflection-law}
 Reflect in a coordinate vertex plane and its opposite. Denote the reflection by \(\theta\), with inversion on reversed links. For every bounded measurable function \(f\) of the links in one closed half, including the links in its two boundary planes,
 \begin{equation}\label{eq:reflection}
  \E\big[\overline{f(U)}f(\theta U)\big]\ \ge\ 0 .
@@ -45,7 +45,7 @@ The rows \(|V(X)-V(\cdot)|\) form a compact set of continuous functions and vani
 
 To pass to kernels, write the composition as the integral of two half-slab rows. Replace one row at a time by its limit. In each difference the other row is an admissible continuous test, bounded uniformly in \(m\) by the supremum of the free half-slab kernel or of the exact half-slab kernel. This gives uniform convergence to the exact kernel. Divide every approximating weight by the same positive \(Z_h\) in \eqref{eq:slab-law}. The entries of each Gram matrix converge by domination by the product of free kernels. Positivity passes to the limit, first for linear combinations of indicators and then by bounded approximation for all bounded measurable \(f\). This proves \eqref{eq:reflection}.
 
-\paragraph{Even numbers of tiles.}
+\paragraph{Even numbers of tiles.}\label{sec:even-tiles}
 Tile the torus by closed rectangular boxes with integer sides and even counts in all three directions. Copy functions of the links of a reference tile to tile \(D\) by alternating reflections in each coordinate, writing \(\theta_D f\) for the copy. If \(R\) is the number of tiles and \(f_D\) are nonnegative bounded measurable functions on the reference tile, then
 \begin{equation}\label{eq:chessboard}
  \E\prod_D \theta_D f_D
@@ -62,7 +62,7 @@ After \(l\) halvings the links needed for one coarse link lie in the box of its 
 
 \subsection{Regular action bound and first failures}\label{regular-action-bound-and-first-failures}
 
-\paragraph{Cost of a fixed number of blockings.}
+\paragraph{Cost of a fixed number of blockings.}\label{sec:blocking-cost}
 There is a deterministic estimate valid on every field,
 \begin{equation}\tag{R1}\label{eq:R1}
  W(V_j)\le C_s W(V_{j-1}) .
@@ -73,7 +73,7 @@ Each word in \eqref{eq:B} has at most eight factors. Its chord is at most \(80D\
 
 Square and bound the maximum by the local sum of squares. For each displacement in the box the map \(z\mapsto 2z+\text{displacement}\) is injective from the coarse torus into the fine one. The sum over \(z\) therefore has bounded overlap, also across the periodic seam. Iterating through at most \(\log_2 s\) halvings gives \eqref{eq:R1}.
 
-\paragraph{Tile events.}
+\paragraph{Tile events.}\label{sec:tile-events}
 In level-\(j\) units take closed cubes of side \(H=8\), with the eight offsets in \(\{0,4\}^3\). Let \(A_{j,D}\) be the event that some plaquette entirely contained in the inner cube \(D_{\rm in}\) has cost at least \(d_j\). The inner cube is \([2,6]^3\) relative to the corner. The margin proved in \secref{sec:tile-dependence} confines the dependence of the event to links of the corresponding closed fine cube.
 
 Every plaquette is tested. In each coordinate the interval it spans has integral endpoints and length at most one. It fits into a translate of \([2,6]\) by a multiple of four. In a single tiling the inner cubes are disjoint. Let \(A_j\) denote the intersection of all tile events in a specified tiling, and put
@@ -83,7 +83,7 @@ Every plaquette is tested. In each coordinate the interval it spans has integral
 \]
 Each tiling consists of reflected copies of the test. Putting the label \(1\) on the other tiles in \eqref{eq:chessboard} shows that any \(k\) specified distinct tiles of that tiling fail together with probability at most \(u_j^k\).
 
-\paragraph{A test with a gap in the history.}
+\paragraph{A test with a gap in the history.}\label{sec:skipped-test}
 Fix \(K=200\), so \(2^{K\xi}=16\). Set \(m=\max(0,j-K)\), and let \(B_m=G_m\) if \(m>0\), \(B_0=\Omega\). By \eqref{eq:R} for \(m>0\) and the unconditional estimate \eqref{eq:initial-moment} below for \(m=0\), there is a fixed \(\lambda>0\) such that
 \[
  \E\left[{\bf1}_{B_m}e^{\lambda n_m W(V_m)}\right]
@@ -101,7 +101,7 @@ For \(m=0\) this also implies the bound with \(G_0\). On \(A_j\) there are \(R_j
 \end{equation}
 Indeed \(1\le n_m/n_j\le s^K\), \(\mathcal N_m/R_j\le 8^3s^{3K}\), and \(n_m d_j\ge c' n_j^\xi\). The power pays for the logarithm per tile once the smallest side count is sufficiently large. The gap of \(K\) scales in \eqref{eq:R2} is what will pay for the loss of eight tiles below.
 
-\paragraph{One earlier failure.}
+\paragraph{One earlier failure.}\label{sec:mixed-tiles}
 For \(i<j\), one tile \(D\) at level \(i\), and any choices of the two offsets, we claim
 \begin{equation}\tag{R3}\label{eq:R3}
   \Prob(A_j\cap A_{i,D})\le u_j^{R_j-8}u_i .
@@ -112,7 +112,7 @@ In this exceptional cube discard the eight level-\(j\) tests and keep the earlie
 
 Copying the exceptional label gives \(R_j/8\) distinct earlier tile tests on \emph{one} level-\(i\) tiling. In fact each reflecting plane has coordinate a multiple of four in level-\(i\) units. Reflection preserves the corner class modulo eight for either earlier offset. The image tiles have positive side and lie in distinct larger cubes with disjoint interiors, so no two coincide, even modulo the periods. Covariance of the raw map identifies the events. The subset bound at level \(i\) now gives at most \(u_i^{R_j/8}\) for this copied event. Its \(8/R_j\)-th power is the remaining factor in \eqref{eq:R3}. Neither application uses a conditioned measure.
 
-\paragraph{Closing the induction.}
+\paragraph{Closing the induction.}\label{sec:history-induction}
 Put \(x_j=q_*n_j^\xi\) and \(M_j=\sum_{i=0}^j8R_i u_i\), with \(M_j=0\) for negative \(j\). Choose a maximizing tiling at level \(j\). Use \eqref{eq:R2} on \(B_m\) and cover \(B_m^c\) by earlier tile events, applying \eqref{eq:R3} to each before summing. This gives
 \[
  u_j^{R_j}

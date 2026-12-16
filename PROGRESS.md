@@ -2,7 +2,7 @@
 
 ## Publication revision
 
-The proof of (P) now has a separate [68-page paper](paper/KS_spatial_refinement.pdf). Its ten sections use the machine-checked estimates, retaining the initial physical model and the full dyadic conclusion. The final comparison uses the [heat-to-loop estimate](KSRefinement/WilsonSpatialEstimate.lean) and [an exceptional event for the observable itself](KSRefinement/PhysicalComparisonBounds.lean). Both choices avoid extra hypotheses on the discarded fields. The archived manuscript and Section 11 are outside this revision.
+The proof of (P) now has a separate [69-page paper](paper/KS_spatial_refinement.pdf). Its ten sections use the machine-checked estimates, retaining the initial physical model and the full dyadic conclusion. The final comparison uses the [heat-to-loop estimate](KSRefinement/WilsonSpatialEstimate.lean) and [an exceptional event for the observable itself](KSRefinement/PhysicalComparisonBounds.lean). Both choices avoid extra hypotheses on the discarded fields. The archived manuscript and Section 11 are outside this revision.
 
 ## Verification status
 
@@ -24,7 +24,7 @@ The [independent checks](docs/KernelChecks.md) with Lean 4.36.0, its bundled par
 
 [The paper statement](KSRefinement/PaperStatement.lean) now quantifies directly over the physical inputs and arbitrary numerator and denominator bases. [The model audit](docs/ModelAudit.md) and [mathematical change log](docs/MathematicalChanges.md) record the Pauli, trace, Hamiltonian and Wilson flow calculations and the distinction between machine checks and interpretation.
 
-The [separate typeset revision](paper/KS_spatial_refinement.pdf) retains the archived wording and display of (P). The [correspondence](docs/Correspondence.md) links all 221 labels to 1,562 distinct compiled declarations. Each main-proof label cites at least one theorem. The visual checks include the new final comparison and references. Independent TeX builds produced identical PDFs. See the [build instructions](paper/README.md) for the index and manuscript checks.
+The [separate typeset revision](paper/KS_spatial_refinement.pdf) retains the archived wording and display of (P). The [correspondence](docs/Correspondence.md) links 258 labels to 1,658 distinct compiled declarations, including 1,615 theorems. It now covers every named proof paragraph. The revised fixed-lattice proof uses the [half-time identity](KSRefinement/HeatComposition.lean) to evaluate the projected kernel on the diagonal. The visual checks include the spectral argument, the final comparison and the references. Independent TeX builds produced identical PDFs. See the [build instructions](paper/README.md) for the index and manuscript checks.
 
 [The reflection argument](docs/Comparison.md#reflection-with-bounded-functions) now covers bounded complex observables and finite families of labels on rectangular boards with three arbitrary even tile counts.
 

@@ -63,9 +63,9 @@ The [kernel report](KernelChecks.md) records the check of the complete dependenc
 
 ## Manuscript
 
-The [68-page revision](../paper/KS_spatial_refinement.pdf) has a separate source tree. Run `bash paper/build.sh` to rebuild it. Two independent builds gave the same bytes with this TeX installation. The [instructions for the correspondence](../paper/README.md#check-the-index) use the pinned Lean environment. All 221 labels are indexed, with 1,562 distinct declarations cited. Each main-proof label requires a compiled theorem. The script also checks the archived hashes, the verbatim statement of (P) and the reviewed block of physical definitions.
+The [69-page revision](../paper/KS_spatial_refinement.pdf) has a separate source tree. Run `bash paper/build.sh` to rebuild it. Two independent builds gave the same bytes with this TeX installation. The [instructions for the correspondence](../paper/README.md#check-the-index) use the pinned Lean environment. All 258 labels are indexed, with 1,658 distinct declarations cited, including 1,615 theorems. Each main-proof label requires a compiled theorem. The heading checks cover the section, subsection and paragraph titles. The script also checks the archived hashes, the verbatim statement of (P) and the reviewed block of physical definitions.
 
-In a temporary copy the checker rejected a missing row, a main-proof row classified as background, an unknown name, a definition in place of a proof, a repeated citation, stale output, an unlabeled lemma, an unlabeled equation, an edited statement of (P) and a changed exponent. The unchanged copy passed before and after these tests. The checker validates the index. The [model audit](ModelAudit.md) explains the mathematical identification of the objects.
+In a temporary copy the checker rejected a missing row, a main-proof row classified as background, an unknown name, a definition in place of a proof, a repeated citation, stale output, an unlabeled subsection or paragraph, a proposition labeled only through a nested equation, an unlabeled lemma, an unlabeled equation, an edited statement of (P) and a changed exponent. The unchanged copy passed before and after these tests. The checker validates the index. The [model audit](ModelAudit.md) explains the mathematical identification of the objects.
 
 ### Archived draft
 

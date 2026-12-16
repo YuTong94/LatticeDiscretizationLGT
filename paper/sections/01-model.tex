@@ -70,7 +70,7 @@ The smooth vector field on the compact product of groups gives a unique global f
 \]
 Gauge transformations are isometries preserving \(W_a\). Uniqueness therefore gives \(\Phi_s^a(g\cdot U)=g\cdot\Phi_s^a(U)\).
 
-\paragraph{Normalization.}
+\paragraph{Normalization.}\label{sec:normalization}
 Identify a unit quaternion \(q_0+q_1\mathbf i+q_2\mathbf j+q_3\mathbf k\) with
 \[
  \begin{pmatrix}
@@ -129,11 +129,11 @@ The limit concerns the prescribed equal-time scalars along this dyadic sequence.
 We first work at a single spacing \(r\). Constants in this subsection alone need not be uniform in the number of links. Write \(H_r=E+V\), with \(E\) electric and \(V\) the magnetic multiplication operator.
 
 \begin{proposition}[Fixed lattice]\label{prop:fixed}
-The closure of \eqref{eq:hamiltonian} on polynomials in the real quaternion coordinates is nonnegative and self-adjoint. The gauge-invariant subspace reduces this operator. For \(t>0\) its full heat operator has a continuous, symmetric, strictly positive kernel \(K_r(t;U,U')\) with respect to probability Haar measure. The full and the physical heat operators have finite positive trace.
+The closure of \eqref{eq:hamiltonian} on polynomials in the real quaternion coordinates is nonnegative and self-adjoint. The gauge-invariant subspace reduces this operator. For \(t>0\) its full heat operator has a continuous, symmetric, strictly positive kernel \(K_r(t;U,U')\) with respect to probability Haar measure. Its full Gibbs weights are summable.
 \end{proposition}
 
 \begin{proof}
-Let \(p=|\mathcal L_r|\), let \(\mathcal F_d\) be the space of polynomials of total degree at most \(d\) on the product of spheres, and let \(P_d\) be its orthogonal projection. The union is uniformly dense in the continuous functions, since the coordinates separate points and the algebra is closed under conjugation. Counting monomials gives \(\dim\mathcal F_d\le(d+1)^{4p}\).
+Put \(D=4|\mathcal L_r|\). Let \(P_d\) project orthogonally onto the space \(\mathcal F_d\) of polynomials of total degree at most \(d\) on the product of spheres. The union is uniformly dense in the continuous functions, since the coordinates separate points and the algebra is closed under conjugation. Counting monomials gives \(\dim\mathcal F_d\le(1+d)^D\).
 
 \paragraph{The electric spectrum.}\label{sec:electric-spectrum}
 The link derivatives preserve degree and are skew-symmetric by Haar invariance. The electric energy can therefore be diagonalized on each difference \(\mathcal F_d\ominus\mathcal F_{d-1}\). For a real linear coordinate \(X_v(u)=v\cdot u\) of one quaternion, the tangent frame gives
@@ -146,22 +146,56 @@ In a monomial \(m\) with \(n_e\) factors on link \(e\), the first identity contr
 \[
  E m=\frac G8\sum_e n_e(n_e+2)m\pmod{\mathcal F_{d-1}} .
 \]
-Pair an eigenvector in the degree \(d\) difference with a degree \(d\) monomial for which the pairing is nonzero. The lower-degree terms vanish, so the eigenvalue lies between \(Gd/8\) and \(Gd(d+2)/8\). Constants have eigenvalue zero. This orthogonal sum gives the self-adjoint closure of \(E\) and a polynomial bound on the eigenvalue count.
+Pair an eigenvector in the degree \(d\) difference with a degree \(d\) monomial for which the pairing is nonzero. The lower-degree terms vanish, so the eigenvalue lies between \(Gd/8\) and \(Gd(d+2)/8\). Constants have eigenvalue zero. In particular,
+\[
+ \operatorname{Re}\langle u,Eu\rangle\ge(Gd/8)\|u\|_2^2
+ \qquad(u\text{ polynomial},\ u\perp\mathcal F_d).
+\]
 
-Now \(0\le V\le 8|\mathcal P_r|/(Gr^2)\). Bounded perturbation preserves self-adjointness and the core. The resolvent is compact by the resolvent identity. For a spectral subspace with energies at most \(R\), projection onto \(\mathcal F_d\) is injective when \(Gd/8>R\). Indeed any vector in its kernel would have electric energy at least \(Gd/8\) times its squared norm, and \(V\ge0\). This gives a polynomial counting bound for \(H_r\). Each vertex gauge transformation preserves the core and commutes with both terms. Thus gauge averaging is an orthogonal projection commuting with the resolvent. Restricting to its range only decreases multiplicities. This range contains the constant function. The trace assertions follow by summing the exponentials of the eigenvalues.
+\paragraph{The resolvent.}\label{sec:resolvent}
+Let \(A=1+E+V\) on the polynomial domain. The multiplier \(V\) is bounded, nonnegative and raises degree by at most four. Thus \(\|Au\|_2\ge\|u\|_2\). To see that the range is dense, let \(x\) be orthogonal to it and test against \(A P_d x\). Only \(V\) can cross the degree cutoff, so
+\[
+ \|P_d x\|_2^2\le\|V\|\|x\|_2\|(1-P_d)x\|_2 .
+\]
+Letting \(d\to\infty\) gives \(x=0\). The inverse extends to a symmetric contraction \(R\) with \(\|Rx\|_2^2\le\operatorname{Re}\langle Rx,x\rangle\). Its range contains the polynomials, so it is injective. The closure of the polynomial graph is
+\[
+ \{(u,v):R(u+v)=u\}.
+\]
+Indeed the relation is closed and holds on polynomials. Conversely, \(Ap_j\to u+v\) implies \(p_j\to u\) and \(H_r p_j\to v\). The resulting operator \(R^{-1}-1\) is nonnegative and symmetric. Testing any adjoint pair \((u,v)\) against \((Ry,y-Ry)\) for all \(y\) gives \(R(u+v)=u\), proving self-adjointness.
 
-\paragraph{The heat series.}\label{sec:heat-series}
-For a normalized eigenpair \((\lambda,\psi)\) of \(H_r\), put \(u_d=\|(1-P_d)\psi\|_2\). The multiplier \(V\) raises degree by at most four. Project \((1+E)\psi=(1+\lambda)\psi-V\psi\) above degree \(d\). The term \(V P_{d-4}\psi\) disappears, giving
+Put \(Q_d=1-P_d\). Testing \((1+E)Rx=x-VRx\) above degree \(d\), first for \(x\) in the range of \(A\) and then by continuity, yields
+\[
+ (1+Gd/8)\|Q_dRx\|_2\le \|Q_d(x-VRx)\|_2 .
+\]
+Hence \(P_dR\to R\) in operator norm. Vertex gauge transformations preserve the polynomial domain and commute with both terms of \(H_r\), so they commute with \(R\). The compact symmetric operator \(R\) preserves the physical space and its orthogonal complement. Its restriction gives the physical Hamiltonian by the same inverse construction. In each space we have a complete orthonormal basis of energy eigenvectors.
+
+\paragraph{Summing the eigenvalues.}\label{sec:spectral-sum}
+For a normalized eigenpair \((\lambda,\psi)\) put \(u_d=\|Q_d\psi\|_2\). Apply the preceding estimate with \(x=(1+\lambda)\psi\). Since \(Q_d V P_{d-4}=0\),
 \[
  (1+Gd/8)u_d\le(1+\lambda+\|V\|)u_{d-4},\qquad d\ge4 .
 \]
-For each fixed \(k\), iteration gives \(u_d\le C_k(1+\lambda)^k(1+d)^{-k}\), using \(u_d\le1\) at small \(d\). Translation invariance of \(\mathcal F_d\) makes the sum of squares of an orthonormal basis constant, hence equal to its dimension by integration. Thus the norm of point evaluation is at most \((d+1)^{2p}\) on this space. Each link derivative has operator norm at most \(C(1+d)\) there in \(L^2\) by the electric upper bound. Summing the differences of successive projections, with \(k\) sufficiently large, bounds the sup norms of \(\psi\) and its first two link derivatives by a polynomial in \(1+\lambda\).
+For each integer \(k\ge0\), iteration gives \(u_d\le C_k(1+\lambda)^k(1+d)^{-k}\), using \(u_d\le1\) at small \(d\).
 
-It follows that for any orthonormal eigenbasis the series
+Take the full eigenbasis \(\psi_j\) with energies \(\lambda_j\). The case \(k=1\) gives each state a cutoff \(d_j\) such that \(1+d_j\le C(1+\lambda_j)\) and \(4\|P_{d_j}\psi_j\|_2^2\ge1\). By Parseval, \(\sum_j\|P_d\psi_j\|_2^2=\dim\mathcal F_d\). Summing the nonnegative terms over all cutoffs gives
+\[
+ \sum_j(1+\lambda_j)^{-D-2}
+ \le 4 C^{D+2}\sum_{d\ge0}\frac{\dim\mathcal F_d}{(1+d)^{D+2}}<\infty .
+\]
+Thus the full Gibbs weights are summable even after multiplication by any fixed power of \(1+\lambda_j\).
+
+\paragraph{The heat series.}\label{sec:heat-series}
+On \(\mathcal F_d\), point evaluation has squared norm at most \(\dim\mathcal F_d\). Indeed, independent link translations preserve this space and its \(L^2\) norm, so the sum of squares of an orthonormal basis is constant and equals its integral. Each link derivative preserves degree and has \(L^2\) operator norm at most \(1+d\) by the electric upper bound. In the expansion of \(\psi\) by successive differences \(P_{d+1}\psi-P_d\psi\), each difference has \(L^2\) norm at most \(u_d\). Taking \(k\) large therefore gives uniform convergence of the polynomial approximations, also after one or two derivatives along any one link generator. This supplies continuous representatives satisfying the Hamiltonian equation pointwise, with \(\|\psi\|_\infty\le C(1+\lambda)^{D+2}\).
+
+Consequently, for \(t>0\) the series for the kernel
 \[
  K_r(t;U,U')=\sum_j e^{-t\lambda_j}\psi_j(U)\overline{\psi_j(U')}
 \]
-converges absolutely and uniformly for \(t\ge\epsilon>0\), also after two link derivatives or a time derivative. It is analytic in \(t>0\) and invariant under simultaneous gauge transformations. For polynomial initial data the heat evolution converges uniformly at zero too. Indeed the coefficient against \(\psi_j\) is \(O_m((1+\lambda_j)^{-m})\) for every \(m\), by applying \((1+H_r)^m\) to the polynomial. Reality, positivity preservation and sup norm contraction follow from the heat equation with \(V\ge0\) by the maximum principle, then extend to continuous data by uniform approximation. Continuity and full support of Haar measure now give reality and nonnegativity of the kernel everywhere. Hermitian symmetry becomes symmetry.
+converges absolutely and uniformly in the two configurations. Its entries are analytic in positive time by the same majorant on each closed right half-plane \(\operatorname{Re}t\ge\epsilon>0\). The heat operator commutes with vertex gauge transformations, so its continuous kernel is invariant under simultaneous transformations of both arguments.
+
+\paragraph{Positivity and contraction.}\label{sec:heat-max}
+For polynomial data the coefficients against \(\psi_j\) decay as \(O_k((1+\lambda_j)^{-k})\) for every \(k\), by applying \(A^k\) to the polynomial. Hence its eigenfunction expansion converges uniformly. The finite linear combinations of eigenfunctions are therefore uniformly dense in the continuous functions.
+
+For such a finite combination the heat equation holds pointwise. Since \(V\ge0\), the minimum principle preserves any nonpositive lower bound on the real part. Applying it after a constant phase rotation gives contraction in the supremum norm. Both bounds extend by uniform density to all continuous data. The contraction and continuity in time on finite combinations give strong continuity at zero. Testing the continuous kernel against continuous functions now gives reality and nonnegativity everywhere, using full support of Haar measure. Hermitian symmetry becomes symmetry.
 
 \paragraph{Strict positivity.}\label{sec:strict-heat}
 The diagonal is positive, since the constant function has a uniformly convergent eigenfunction expansion. If \(K_r(t;U,U')=0\), composition and diagonal positivity at \(U'\) force \(K_r(s;U,U')=0\) for \(0<s<t\). Indeed a positive value would give a positive integrand on a neighborhood of \(U'\). Analyticity then gives a zero at \(2t\) as well. Consequently positivity at time \(t\) is transitive, since two positive entries through a common intermediate point give a positive entry at \(2t\). It defines an equivalence relation with open classes. The product of spheres is connected, so there is just one class.
@@ -175,7 +209,29 @@ Let \(T\) be any positive integer and \(t=\beta/T\). Take spatial configurations
   K_r(t;U_\ell,v_\ell\cdot U_{\ell+1})\,dU_\ell\,dv_\ell,
  \qquad Z_r=\Tr_{\mathcal H_r^{\rm phys}}e^{-\beta H_r}.
 \end{equation}
-Each \(v_\ell\) occurs just once. Integrating it replaces its factor by the kernel of \(e^{-tH_r}\Pi\), with \(\Pi\) the gauge projection. Integrating all spatial configurations except \(U_0\) gives the diagonal of \(e^{-\beta H_r}\Pi\) by composition and \(\Pi^2=\Pi\). Integration against \(1\) or \(F_r\) now gives respectively the denominator or numerator in \eqref{eq:correlation}, before division by \(Z_r\). The trace identity follows term by term from the uniformly convergent physical heat series. Thus \(C_r=\E_{r,T} F_r(U_0)\) and the entire time-zero law is independent of \(T\).
+Each \(v_\ell\) occurs just once. Integration replaces its factor by
+\[
+ J_t(U,V)=\int K_r(t;U,g\cdot V)\,\dd g.
+\]
+This kernel is symmetric and invariant in each argument separately. On a physical energy eigenfunction \(\phi_j\) of energy \(E_j\) it acts by \(e^{-tE_j}\), since the Haar average acts as the identity there. Integrating the remaining spatial variables except \(U_0\) gives the diagonal of the \(T\)-fold composition of \(J_t\).
+
+\paragraph{The diagonal at half time.}\label{sec:half-heat}
+For almost every \(U\), the rows of \(J_t^T\) and \(J_{\beta/2}^2\) at \(U\) have identical coefficients in the countable physical basis. Invariance makes them equal in \(L^2\). Continuity and full support give equality at \emph{every} endpoint, in particular at \(U\). By symmetry and Parseval, for almost every \(U\),
+\[
+ J_t^T(U,U)
+ =\int |J_{\beta/2}(U,V)|^2\,\dd V
+ =\sum_j e^{-\beta E_j}|\phi_j(U)|^2 .
+\]
+Thus the unnormalized time-zero measure is a sum of positive measures, independent of \(T\). Its total mass is finite and positive by continuity and strict positivity of the kernels. Integrating the sum gives \(Z_r=\sum_j e^{-\beta E_j}\), proving the physical trace assertion.
+
+For a bounded insertion \(M\) and any physical orthonormal basis \((e_i)\), Parseval gives
+\[
+ \sum_i |\langle e_i,\phi_j\rangle\langle M^*\phi_j,e_i\rangle|
+ \le \sum_i\bigl(|\langle e_i,\phi_j\rangle|^2+
+                  |\langle M^*\phi_j,e_i\rangle|^2\bigr)
+ \le 1+\|M^*\|^2.
+\]
+Multiplying by \(e^{-\beta E_j}\) and summing in \(j\) justifies interchanging the sums in the trace of \(e^{-\beta H_r}M\). With \(M=M_{F_r}\) this gives \(C_r=\E_{r,T} F_r(U_0)\), independently of the bases in \eqref{eq:correlation}.
 
 \subsection{Two comparisons on one lattice}\label{why-a-common-intermediate-scale-helps}
 
@@ -190,10 +246,10 @@ Choose an aligned intermediate spacing \(b\) with \(h\le a\ll b\ll L\). Let \(B_
 \end{equation}
 Here \(d_{\TV}(\mu,\nu)=\sup_D|\mu(D)-\nu(D)|\) over measurable events. The factor two comes from \(|F_b|\le1\). Each expectation couples the fine configuration to its own image, using the very map that defines the corresponding law in the first term.
 
-\paragraph{The change of law.}
-Sections~2--6 compare the effective actions on configurations with small plaquettes. They use finite Taylor coefficients, control the remainders per cell and bound the probability of the first failure of regularity by reflection positivity for the original measure. At \(b/L\asymp(a/L)^{1/64}\) the total variation error is \(O((a/L)^{1/32})\).
+\paragraph{The change of law.}\label{sec:change-law}
+Sections~2--6 compare the effective actions on configurations with small plaquettes. They use finite Taylor coefficients, control the remainders per cell and bound the probability of the first failure of regularity by reflection positivity for the original measure. At the rounded scale \(b/L\asymp(a/L)^{1/64}\) chosen in \eqref{eq:L0}, the total variation error is \(O((a/L)^{1/32})\).
 
-\paragraph{The change of observable.}
-Small plaquettes alone do not control the commutators of the modes eliminated below \(b\). Sections~7--9 reconstruct the discarded fields from a coarser mesh \(S\), separate their linear and quadratic parts, and compare their heat averages on the spatial slice. A short-time estimate followed by stability for the nonlinear flow gives an error small outside an exceptional set. The choice of \(S\) in \secref{the-quantitative-cauchy-bound} balances the stability factor against the probability of this set.
+\paragraph{The change of observable.}\label{sec:change-observable}
+Sections~7--9 reconstruct the discarded fields from a coarser mesh \(S\), separate their linear and quadratic parts, and compare their heat averages on the spatial slice. A short-time estimate followed by stability for the nonlinear flow gives an error small outside an exceptional set. The choice of \(S\) in \secref{the-quantitative-cauchy-bound} balances the stability factor against the probability of this set.
 
 After the short-time calculation we use \(L\) as the unit of length. The dimensionless coupling, inverse temperature and flow times are \(GL,\beta/L,s_i/L^2\). Constants may depend on the fixed physical data and the finite list of observables. We identify other dependencies when parameters are chosen. In the slab and Gaussian calculations \(c\) denotes the fixed aspect ratio \(c_0\). Distances are periodic unless lifted to the universal cover for a local expansion.

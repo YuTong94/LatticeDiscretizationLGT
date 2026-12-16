@@ -191,6 +191,14 @@ The final propagation now uses the [covariant lattice estimates](WilsonFlow.md).
 
 The law comparison in (L1) uses the common exceptional exponent $1/200$, allowed by (R4). The bound $B e^{-x/32}$ is unchanged. The upper and lower cutoff levels depend only on the coarser microscopic level. Both estimates in (P) keep the original exponent $10^{-11}$. The [index](Correspondence.md) requires theorem references for every label in the main proof.
 
+### 35. Obtain the physical trace from continuous rows at half time
+
+[Section 1.4](../paper/sections/01-model.tex) follows the polynomial projections for the resolvent, the [eigenvalue sum](../KSRefinement/SpectralSum.lean) and the continuous representatives. The minimum principle is applied to finite spectral sums. The full heat series is used for the continuous kernel. Neither step needs pointwise differentiation of the infinite physical series.
+
+For each positive number of slabs, [equality of the invariant rows](../KSRefinement/HeatComposition.lean) holds at all endpoints for almost every initial configuration. This allows evaluation on the diagonal. [Parseval at half time](../KSRefinement/Parseval.lean) gives the density there, and [absolute summability](../KSRefinement/GibbsTrace.lean) permits independent bases in the two sums. This is the original thermal trace with the same insertion.
+
+The [index](Correspondence.md) now distinguishes all named paragraphs. A single heading label was inserted in the reviewed model block. Deleting it gives the previous block byte for byte, including (P). The checker still compares the theorem verbatim with the archived manuscript.
+
 ## Scope of the machine checks
 
 The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. The alternative in Section 11 of the archive is omitted from the revision. The dependency audit checks independence of that approach.
