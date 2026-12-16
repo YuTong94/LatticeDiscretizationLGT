@@ -12,10 +12,10 @@ Fix $G,L,\beta,a_0>0$ with $N=L/a_0$ a positive integer. Fix the rectangles on t
 
 [`KS.Paper.theorem_P`](KSRefinement/PaperStatement.lean#L33) gives a real limit $v$, constants $C,c>0$ and a threshold $n_0$ such that for all $m\ge n\ge n_0$,
 
-$$
- \max\bigl\{|R_n-R_m|,\ |R_n-v|\bigr\}
- \le C\exp\!\left(-c\,[\log(L/a_n)]^{10^{-11}}\right).
-$$
+```math
+\max\left\lbrace |R_n-R_m|, |R_n-v| \right\rbrace
+\le C\exp\left(-c [\log(L/a_n)]^{10^{-11}}\right).
+```
 
 The [two trace sums](KSRefinement/PaperTrace.lean#L26) converge in every orthonormal basis, and the denominator is strictly positive. The constants are independent of both cutoff levels and all four bases used to compute the two quotients. The comparison gives no numerical cutoff for a prescribed accuracy.
 
