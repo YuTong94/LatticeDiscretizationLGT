@@ -18,7 +18,9 @@ The build uses a fresh temporary directory, a fixed timestamp and a path-indepen
 
 ## Check the index
 
-After [building the Lean library](../docs/Verification.md), run the following commands in the repository root.
+After [building the Lean library](../docs/Verification.md), run `bash paper/verify.sh` in the repository root. This is the manuscript check in CI. To check the index against the [separate kernel export](../docs/KernelChecks.md) as well, run `bash paper/verify.sh --export /path/to/manifest.tsv`. This extra option compares names, declaration kinds and modules.
+
+To inspect the intermediate manifest or regenerate the Markdown, use the individual commands below.
 
 ```sh
 manifest=$(mktemp)
@@ -29,4 +31,4 @@ rm -- "$manifest"
 
 [The source table](statements.tsv) lists the label, status, mathematical scope and declaration names. To regenerate the Markdown after editing the table, add `--write` to the Python command. Every entry from the main proof requires a compiled theorem. The headings in the closing notes may supply bibliographic context. The checker also requires labels for all headings, numbered equations and theorem environments, compares both archived files by hash, compares (P) verbatim and checks the reviewed physical definitions. Each old label is either retained or explained in the [list of omissions](omissions.tsv).
 
-The index records the scope of each reference, including the use of more general results with specialized inputs. An automated lookup establishes that a declaration exists and checks its kind. Deciding whether the statement has the intended physical and mathematical meaning requires inspecting the definitions and quantifiers.
+The index records the scope of each reference, including the use of more general results with specialized inputs. The [Lean audit](Declarations.lean) traverses the declarations cited in the table, checks that only the three standard axioms occur and excludes dependencies on the optional response argument. The manifest identifies declarations used transitively in the type or proof of `KS.Paper.theorem_P` with `P`. The index marks separate verifications with †. For example, the proof works in quaternion coordinates and the matrix formula for the Pauli rotations is proved separately. The [controls](test_check.py) run in a temporary copy. Deciding whether the statement has the intended physical and mathematical meaning requires inspecting the definitions and quantifiers.

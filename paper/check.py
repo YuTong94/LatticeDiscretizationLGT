@@ -100,15 +100,31 @@ def locations():
 
 def library(manifest):
     result = {}
-    for row in csv.reader(manifest.open(), delimiter="\t"):
-        mod, kind, name, _ = row
+    for row in csv.reader(manifest.open(), delimiter="\t", quoting=csv.QUOTE_NONE):
+        mod, kind, name, role = row
+        require(role in ("P", "separate", "-"), f"Run paper/Declarations.lean again for {name}")
         require(kind in ("theorem", "other") and mod.startswith("KSRefinement."), row)
         require(name not in result, f"Ambiguous name {name}")
-        result[name] = (kind, mod.replace(".", "/") + ".lean")
+        result[name] = (kind, mod.replace(".", "/") + ".lean", role)
     return result
 
 
-def render(manifest):
+def check_export(path, decls, cited):
+    """Compare project entries in a separate kernel export, including the original name."""
+    missing = set(cited)
+    for row in csv.reader(path.open(), delimiter="\t", quoting=csv.QUOTE_NONE):
+        mod, kind, name, original = row
+        if name not in cited:
+            continue
+        require(name in missing and name == original, f"Ambiguous export of {name}")
+        require((kind, mod.replace(".", "/") + ".lean") == decls[name][:2],
+                f"Inconsistent export entry for {name}")
+        missing.remove(name)
+    require(not missing, f"Missing from kernel export {sorted(missing)}")
+    print(f"Located all {len(cited)} citations in the kernel export manifest.")
+
+
+def render(manifest, export=None):
     labels = locations()
     decls = library(manifest)
     data, cited = {}, set()
@@ -128,15 +144,20 @@ def render(manifest):
         proof = False
         for name in ([] if names == '-' else names.split()):
             require(name in decls, f"Missing Lean declaration {name} for {key}")
-            kind, target = decls[name]
+            kind, target, role = decls[name]
+            require(role != "-", f"Rerun the Lean dependency audit for {name}")
             require((REPO / target).is_file(), f"Missing module {target}")
             proof |= kind == "theorem"
-            links.append(f"[`{name}`](../{target})")
+            marker = "†" if role == "separate" else ""
+            links.append(f"[`{name}`](../{target}){marker}")
             cited.add(name)
         require(not need_proof or proof, f"No theorem for {key}")
         data[key] = (status, explanation, "<br>".join(links) or "—")
     missing = set(labels).difference(data)
     require(not missing, f"Missing correspondence for {sorted(missing)}")
+    used = sum(decls[n][2] == "P" for n in cited)
+    if export is not None:
+        check_export(export, decls, cited)
     out = [
         "# Manuscript and Lean correspondence", "",
         "The table links [the paper](../paper/KS_spatial_refinement.tex) to declarations in the compiled Lean environment. "
@@ -146,6 +167,11 @@ def render(manifest):
     ]
     out.extend([f"The index covers {len(data)} labels and {len(cited)} distinct declarations. "
                 "All named headings, stated results and numbered equations in Sections 1–10 cite at least one compiled theorem.", ""])
+    out.extend([f"Of these, {used:,} occur in the transitive dependencies of `KS.Paper.theorem_P`, "
+                f"including the theorem itself. The other {len(cited) - used} carry a **†**. "
+                "They include separate proofs of the physical identifications and paper-specific statements of estimates. "
+                "[Lean checks](../paper/Declarations.lean) the axioms and independence from Section 11 for the entire cited set. "
+                "Dependency membership alone does not establish that a formula matches the manuscript.", ""])
     out.extend(f"* **{k}** — {v}" for k, v in STATUS.items())
     previous = None
     for key, (source, line) in labels.items():
@@ -177,8 +203,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
     parser.add_argument("--write", action="store_true")
+    parser.add_argument("--export", type=Path, help="Also match names, kinds and modules to an export manifest")
     args = parser.parse_args()
-    doc = render(args.manifest)
+    doc = render(args.manifest, args.export)
     if args.write:
         DEST.write_text(doc)
     else:

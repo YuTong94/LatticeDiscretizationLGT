@@ -33,11 +33,8 @@ jobs:
           use-github-cache: "false"
       - name: Verify every project module and audit theorem dependencies
         run: bash verify.sh
-      - name: Check every manuscript label against the compiled declarations
-        run: |
-          manifest="$RUNNER_TEMP/ks-paper.tsv"
-          lake env lean -DwarningAsError=true --run paper/Declarations.lean "$manifest"
-          python3 paper/check.py "$manifest"
+      - name: Check the manuscript index and the dependencies of every citation
+        run: bash paper/verify.sh
       - name: Check that the dependency pins stayed fixed
         run: git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
 
