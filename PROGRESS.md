@@ -2,7 +2,7 @@
 
 ## Publication revision
 
-The central result is proved. Sections 1–8 of the separate manuscript now follow the checked argument, including the finite expansion, the loss of rate in matching the laws and the transfer of the normal estimates to the trial observable. The next two sections concern the deterministic Wilson comparison and the final probability estimate. The estimate [from heat data to loops](KSRefinement/WilsonSpatialEstimate.lean) now has a separate theorem with the mesh power left after the restart. The main proof uses it through `spatial_estimate`.
+The central result is proved. Sections 1–9 of the separate manuscript now follow the checked argument. The [Wilson comparison](paper/sections/09-flow.tex) uses the finite-lattice curvature estimates and exact subdivision through the prescribed times. The remaining editorial step is to align the final comparison with the conditional probability transfer and the sharper deterministic bound.
 
 ## Verification status
 
@@ -24,7 +24,7 @@ The publication revision is in progress. It retains the archived manuscript, the
 
 [The paper statement](KSRefinement/PaperStatement.lean) now quantifies directly over the physical inputs and arbitrary numerator and denominator bases. [The model audit](docs/ModelAudit.md) and [mathematical change log](docs/MathematicalChanges.md) record the Pauli, trace, Hamiltonian and Wilson flow calculations and the distinction between machine checks and interpretation.
 
-The [separate typeset revision](paper/KS_spatial_refinement.pdf) retains the archived wording and display of (P). The [interim correspondence](docs/Correspondence.md) checks 188 labels against 1277 distinct compiled declarations. Section 8 now derives the joint normal estimates and the transfer to trial histories. The 18 unindexed labels are in Section 9. Its deterministic comparison and the use of the conditional transfer in Section 10 are next. The [build instructions](paper/README.md) distinguish the two manuscripts.
+The [separate typeset revision](paper/KS_spatial_refinement.pdf) retains the archived wording and display of (P). The [interim correspondence](docs/Correspondence.md) checks 219 labels against 1536 distinct compiled declarations. All section labels are indexed. The revised Section 9 was visually inspected and two independent builds produced identical PDFs. The [build instructions](paper/README.md) distinguish the two manuscripts.
 
 [The reflection argument](docs/Comparison.md#reflection-with-bounded-functions) now covers bounded complex observables and finite families of labels on rectangular boards with three arbitrary even tile counts.
 

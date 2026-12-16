@@ -179,6 +179,12 @@ The proof compares the values of the reconstruction with derivatives on commensu
 
 [WilsonSpatialEstimate](../KSRefinement/WilsonSpatialEstimate.lean) now states the pointwise bound before increasing its right hand side to fit the more general comparison. The theorem `KS.SpatialFlow.Local.heat_to_loops` chooses the constant before either level and uses the joint prepared data at $\delta=b^{1/10}$. The conclusion is $\exp(K^{1000000})\delta^{17/100}$ with $K=C(1+M)$ and $\delta K^{12001}\le1$. The proof already handles the linear mismatch and both discretization errors. Factoring out the sharper bound leaves the observable and the hypotheses of (P) unchanged. [Audit.lean](../Audit.lean) checks that the proof of (P) depends on this theorem.
 
+### 33. Follow the finite-lattice Wilson proof through every observation
+
+[Section 9](../paper/sections/09-flow.tex) specializes (H1) to the two prepared heat tests and the linear comparison at $\delta=b^{1/10}$. It uses the sharp conclusion from item 32 for (H2). It states the Taylor estimates only on the fixed ball, includes the mesh term in (H5) and uses the two differences in (H7). The heat error in (H4) is estimated in the integral equation. This leaves just the nonlinear defect in (H9). In (H10) the value and one weighted difference are compared from $\delta$ through $\tau=K^{-60}$.
+
+The final propagation now uses the [covariant lattice estimates](WilsonFlow.md). In the revised paper (H11) denotes the velocity defect for the product of fine links on each coarse bond. It replaces the archived continuum comparison. Smoothing begins at $\tau/2$, the two frames are fixed at $\tau$, and the relative frame compares the coarse path against the blocked fine path. The trace is unchanged at each observation. The argument uses no continuum solution and works for arbitrarily many fine links per coarse edge.
+
 ## Scope of the machine checks
 
 The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. The alternative in Section 11 of the archive is omitted from the revision. The dependency audit checks independence of that approach.

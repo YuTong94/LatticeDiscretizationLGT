@@ -1,229 +1,306 @@
-\section{A deterministic comparison for the original spatial Wilson flow}\label{a-deterministic-comparison-for-the-original-spatial-wilson-flow}
+\section{Comparing spatial Wilson flows on two lattices}\label{a-deterministic-comparison-for-the-original-spatial-wilson-flow}
 
-\textbf{The estimate below separates the random input from the flow analysis.} Linear heat evolution at one common positive time needs to agree on the two grids. The quadratic terms need only satisfy uniform estimates on each grid. In particular, no coupling or convergence of their microscopic products is assumed. This distinction matters because the high-frequency terms in the nonlinear flow can generate a finite low-frequency drift.
+The quadratic terms in the two evolutions need only be bounded separately. Their contribution up to the first comparison time is small after further heat evolution. We then compare the two equations in integral form. At a later time, once curvature is controlled, we can compare the coarse links directly to products of fine links.
 
 \subsection{Input and conclusion}\label{input-and-conclusion}
 
-\textbf{Use physical link logarithms and a common heat speed.} Measure lengths in units of the spatial side. Equip \(SU(2)\) with the round unit-quaternion metric and take the negative gradient of \(\sum_p(2-\operatorname{Tr}U_p)/2\), with flow time divided by mesh squared. This fixes heat speed one. Any other fixed positive speed amounts to rescaling the prescribed times. Let \(0<h\le b\) with \(b/h\) integral. Use gauges in which the input links on mesh \(r=h,b\) are \(U_{r,i}(x)=\exp(r A_{r,i}^0(x))\). Write \(I_b\) for aligned point restriction from \(h\) to \(b\), keeping the physical components. All norms are supremum norms over sites and components, and \(\nabla_r\) denotes a first difference divided by the mesh, with a maximum over directions and signs. Write \(\Delta_r\) for the nearest-neighbor Laplacian and \(P_r(t)=e^{t\Delta_r}\).
+Take \(h=(N_0 2^i)^{-1}\), \(b=(N_0 2^j)^{-1}\), \(i\ge j\), in units of \(L\). Write \(\mathcal F_r(f)=F_{Lr}(\exp(rf))\), with the contours and flow times of Section~1. The exponential is applied to every link, in the half-angle convention of that section. Use the spatial heat operators and sampling map of Section~8. All field norms below are supremum norms over scalar entries, with quaternion lengths used for link and plaquette estimates.
 
-\textbf{Define the quadratic term from the actual lattice flow.} In a log chart add to the Wilson vector field the infinitesimal gauge transformation
+\begin{proposition}[Wilson comparison]\label{prop:wilson}
+There is a constant \(C\ge1\) depending only on the fixed model and observations, with the following property. Take fields \(f_h,f_b\) and \(M\ge1\). Suppose, with \(Q_r\) the quadratic term specified below, that
+\begin{equation}\tag{H1}\label{eq:H1}
+ \text{\eqref{eq:T1} holds at both meshes and \eqref{eq:T2} holds for }
+ L_r(u)=P_r(u)f_r .
+\end{equation}
+Set \(K=C(1+M)\), \(\delta=b^{1/10}\). Then
+\begin{equation}\tag{H2}\label{eq:H2}
+ \delta K^{12001}\le1
+ \quad\Longrightarrow\quad
+ |\mathcal F_h(f_h)-\mathcal F_b(f_b)|
+ \le \exp(K^{1000000})\,\delta^{17/100}.
+\end{equation}
+\end{proposition}
 
+We prove the proposition in the rest of this section. The exponents allow us to use only two ordinary differences of the solution at positive times. In the estimates below implicit constants are independent of \(K\) and the two meshes. We take \(C\) large enough to dominate the fixed constants, with \(K\ge10^4\).
+
+\subsection{The local equation and its quadratic term}\label{local-structure-and-heat-estimates}
+
+\paragraph{Flux and transport.}\label{sec:wilson-velocity}
+On either lattice put \(t=s/L^2\). Let \(T_i X(x)=U_i(x)X(x+e_i)U_i(x)^*\), \(T_{-i}=T_i^{-1}\), and put
 \[
- \Omega(x) U_i(x)-U_i(x)\Omega(x+re_i),\qquad
- \Omega=d_0^*A=-\sum_i\partial^-_{r,i}A_i.
+ P(x)=U_1(x)U_2(x+e_1)(U_2(x)U_1(x+e_2))^*,
+ \qquad F=\operatorname{Im}P .
 \]
-
-Here \(d_0\) is the forward gradient with mesh denominator. Let \(Q_r\) be the homogeneous quadratic term of the resulting equation for physical logarithms. As proved below, it is a fixed finite linear combination of Lie brackets of a shifted field with a shifted first difference. Put \(L_r(u)=P_r(u)A_r^0\).
-
-\textbf{Suppose the following bounds hold for both meshes}, with \(M\ge1\) and \(0<u,v\le1\).
-
+Here \(P\) without a subscript is a plaquette. Varying a link in the two oriented paths gives
 \[
+ r^2\dot U_1=(T_{-2}F-F)U_1,\qquad
+ r^2\dot U_2=(F-T_{-1}F)U_2.
+\]
+Indeed, the real part of \(P\) is the inner product of the two paths. Differentiation in a left tangent direction at a link pairs that direction with the imaginary part of the plaquette based there, with opposite signs for the two paths. Summing over occurrences brings the other contribution to the same base point by backward transport. This counts repeated links with multiplicity. The round gradient has precisely the speed computed from \eqref{eq:flow} in Section~1.
+
+\paragraph{Choice of frame.}\label{sec:wilson-frame}
+For a color vector \(a\) let \(\iota(a)\) be the imaginary quaternion with components \(a/2\). Use a smooth extension of the local inverse of \(a\mapsto\exp(\iota(a))\). Denote its value on each link divided by \(r\) by \(\operatorname{coord}_r\). Write \(A=\operatorname{coord}_r(g\cdot U)\), with the vertex frame satisfying
+\[
+ \dot g=\Omega_r(A-X)g,\qquad
+ \Omega_r(f)(x)=r^{-1}\iota\left(\sum_{i=1}^2(f_i(x-e_i)-f_i(x))\right).
+\]
+We use \(X=0\) initially. Later \(X\) will be a continuous reference field. Starting with the identity frame, this finite system has a solution throughout any prescribed compact interval. Cut off the vector field outside a neighborhood of the compact set of parameters and unit frames. Skewness preserves the norm at each vertex. The transformation preserves every closed trace.
+
+Differentiating \(g(x)U_i(x)g(x+e_i)^*\) adds the left velocity at \(x\) and subtracts the right velocity at \(x+e_i\). As long as the links are in the logarithm chart, the equation with \(X=0\) has the form
+\[
+ \partial_t A_o(x)=r^{-3} H_o(r A|_x), \qquad o=(i,\text{color}).
+\]
+Here \(A|_x\) lists the entries at \(x+e_j-e_k\), where either step can be omitted. The same smooth function \(H_o\) works on all lattices. It applies the differential of the extended logarithm to the sum of the flux and frame velocities, with \(r^2\) removed from their denominators. Coincident sites simply give repeated arguments.
+
+\paragraph{Taylor expansion.}\label{sec:wilson-stencil}
+The constant term vanishes. In the first derivative the transports act on fluxes vanishing at zero, and the derivative of the logarithm differential multiplies a zero velocity. The remaining curl and the two endpoint divergences cancel all mixed differences. The linear term is exactly \(\Delta_r A\). Write the equation as
+\[
+ \partial_t A=\Delta_r A+N_r(A),\qquad N_r=Q_r+R_r,
+\]
+where \(Q_r\) is the homogeneous term of degree two.
+
+For each output color, conjugate by a half turn about a different color axis. This negates the output. On a pair of inputs of the same color the two signs multiply to one, so the corresponding second derivative is zero. Moreover \(Q_r\) vanishes on every spatially constant array. On the ray through such an array the divergence vanishes and the plaquette flux has zero first derivative. Its difference from a conjugate by one link is of order three. This gives zero second coefficient even after applying the logarithm differential.
+
+Subtract from each product in the quadratic Taylor polynomial its value with both entries sampled at the central site. The sum of the subtractions is zero. Expand the difference of products and telescope each increment in at most two signed steps. The factor \(r^{-1}\) left by the Taylor scaling supplies the step denominator. This gives exactly the stencil used in Section~8, with a shifted value and a shifted first difference of distinct colors in each product. Its weights and their absolute sum are independent of \(r\).
+
+For \(r\|f\|\le1\), Taylor's formula on the fixed ball of patch arguments gives
+\[
+ \|R_r(f)\|\lesssim\|f\|^3,\qquad
+ |R_r(f)_o(x)-T_o(f|_x)|\lesssim r\|f\|^4
+\]
+with the same cubic polynomial \(T_o\) on both meshes. If \(\|f\|,\|g\|\le a\) and \(ra\le1\), the derivative bound for the Taylor remainder and the product rule above give
+\begin{equation}\tag{H3}\label{eq:H3}
  \begin{aligned}
- \lVert L_r(u)\rVert&\le M u^{-0.265},\\
- \lVert P_r(v) Q_r(L_r(u))\rVert
- &\le M^2\left[u^{-1.03}\min\{1,(u/v)^{0.2}\}+u^{-0.82}\right].
+ \|N_r(f)-N_r(g)\|&\lesssim a\|\nabla_r(f-g)\|
+       +(\|\nabla_r g\|+a^2)\|f-g\|,\\
+ \|\nabla_r N_r(f)\|&\lesssim a\|\nabla_r^2 f\|
+           +\|\nabla_r f\|^2+a^2\|\nabla_r f\|.
  \end{aligned}
- \tag{H1}\label{eq:H1}
-\]
+\end{equation}
+For the second inequality apply the first to translates. Difference norms take the maximum over the indicated signed steps.
 
-The same hypotheses with \(u+r^2\) and \(v+r^2\) on the right are sufficient, since the displayed right sides are decreasing in each time. The exact lattice stencils matter in the second line. The estimate concerns the full bracket, including any conditional mean.
-
-\textbf{Proposition.} Let \(F_r\) be the product of normalized fundamental Wilson traces at fixed positive spatial flow times on a fixed finite set of closed rectangular contours represented exactly on both meshes. There are constants \(C,c>0\) and \(k<\infty\), depending only on these physical data and the flow convention, such that for \(b^2\le\delta\le c(1+M)^{-k}\),
-
+\paragraph{Sampling a heat evolution.}\label{sec:wilson-heat}
+Write \([f]_t=\|f\|+\sqrt t\|\nabla_r f\|\) on the mesh of \(f\). Heat evolution contracts the supremum norm and \(\|\nabla_r P_r(t)\|\le3/\sqrt t\) for \(0<t\le1\). Put \(\mathcal R(t)=I_bP_h(t)-P_b(t)I_b\). The comparison \eqref{eq:sampled-heat} also controls a coarse derivative. For a signed step let \(D_*\) be the difference over the corresponding stride on the fine lattice, divided by \(b\). Then \(D_b I_b=I_bD_*\). Setting \(u=t/2\) gives
 \[
- \boxed{\displaystyle
- \lvert F_h(U_h)-F_b(U_b)\rvert
- \le \min\left\{2,\ e^{C(1+M)^k}
- \left(\lVert L_b(\delta)-I_b L_h(\delta)\rVert
- +\delta^{0.17}+b\delta^{-0.53}+b^2\delta^{-1.265}\right)\right\}.}
- \tag{H2}\label{eq:H2}
+ D_b\mathcal R(t)f=\mathcal R(u)P_h(u)D_*f+D_b P_b(u)\mathcal R(u)f .
 \]
-
-In particular \(\delta=b\) gives the error \(O_M(b^{0.17})\) in addition to the linear heat mismatch. For qualitative convergence on sets of bounded \(M\) one can first hold \(\delta\) fixed and then let it decrease. The preceding section supplies the probabilistic inputs at \(\delta=b^{1/10}\).
-
-\subsection{Local structure and heat estimates}\label{local-structure-and-heat-estimates}
-
-\textbf{The gauge term makes the linearized equation strictly parabolic without changing the traces.} The quadratic expansion of the plaquette energy is half the squared norm of the oriented sum of link logarithms. Thus the linearized Wilson equation is \(-d_1^*d_1 A\) with \(d_1\) the forward curl, and the added transformation contributes \(-d_0d_0^*A\). Their sum is \(\Delta_r A\). The gauge term is removed by a time-dependent vertex gauge solving an ordinary differential equation, so the transformed and original closed traces agree. Write
-
-\[
- \partial_t A=\Delta_r A+N_r(A),\qquad N_r(A)=Q_r(A)+R_r(A).
-\]
-
-The full local vector field is \(r^{-3}\) times a fixed analytic function of neighboring dimensionless logs \(rA_i\), in a fixed ball about zero. The quadratic part vanishes on arrays constant in space. Indeed their plaquette is a group commutator, hence the energy per site starts in degree four. Translation invariance identifies its derivative with the individual link derivatives, and the added transformation vanishes on these arrays. Equivariance under common conjugation forces every bilinear coefficient to be proportional to the Lie bracket, since the only rotation-equivariant bilinear map from two three-vectors to a three-vector is a multiple of the cross product. Subtracting the constant-array expression and telescoping shifts proves the stated stencil form of \(Q_r\).
-
-\textbf{The Taylor bounds have no inverse mesh loss beyond the first difference.} In a fixed sufficiently small chart, analyticity and the stencil form give
-
-\[
- \begin{aligned}
- \lVert Q_r(A)\rVert&\le C\lVert A\rVert\lVert\nabla_r A\rVert,
- &\lVert R_r(A)\rVert&\le C\lVert A\rVert^3,\\
- \lVert N_r(A+v)-N_r(A)\rVert
- &\le C\left[(\lVert A\rVert+\lVert v\rVert)\lVert\nabla_r v\rVert
- +(\lVert\nabla_r A\rVert+\lVert A\rVert^2+\lVert v\rVert^2)\lVert v\rVert\right].
- \end{aligned}
- \tag{H3}\label{eq:H3}
-\]
-
-The same bounds hold for the nonlinear part of the ordinary Wilson equation before adding the gauge term, with its own linear part \(-d_1^*d_1\).
-
-\textbf{Two mesh-uniform heat estimates will be used.} For each fixed integer \(j\ge1\),
-
-\[
- \lVert \nabla_r^j P_r(t)\rVert_{\infty\to\infty}\le C_j(r+\sqrt t)^{-j},
- \qquad
- \lVert P_b(t)I_b f-I_b P_h(t)f\rVert\le C b\lVert\nabla_h f\rVert.
- \tag{H4}\label{eq:H4}
-\]
-
-For the first estimate, the infinite one-dimensional heat kernel is symmetric and nonincreasing on nonnegative integers by the maximum principle for neighboring differences. The sum of absolute first differences equals twice its value at zero, at most \(C\min(1,r/\sqrt t)\) by integrating the Fourier multiplier \(\exp(-4t\sin^2(\xi/2)/r^2)\). Periodization, tensorization and time splitting prove the claim. For the second, use Duhamel's identity with source \((\Delta_b I_b-I_b\Delta_h)P_h(u)f\). Up to \(u=b^2\) the two terms are bounded by \(C(b^{-1}+u^{-1/2})\lVert\nabla_h f\rVert\). After \(b^2\), the source is bounded by \(C b^2 u^{-3/2}\lVert\nabla_h f\rVert\). Indeed a step-\(b\) second difference is a symmetric triangular average of fine second differences, so the difference is bounded by \(C b^2\) times the fine fourth differences. Integrating proves \eqref{eq:H4}.
+Apply \eqref{eq:sampled-heat} to the first term with the derivative on the fine heat operator. A stride difference averages fine differences. In the second term differentiate the coarse heat operator. Thus, for \(0\le t\le1\),
+\begin{equation}\tag{H4}\label{eq:H4}
+ [\mathcal R(t)f]_t\lesssim b\|\nabla_h f\|,\qquad
+ \left[\int_0^t\mathcal R(t-u)q(u)\,\dd u\right]_t
+ \lesssim bt\sup_{0<u<t}\|\nabla_h q(u)\|.
+\end{equation}
+For continuous \(q\) the second estimate follows by integrating the first, since \(\sqrt{t/(t-u)}\) has integral \(2t\). At \(t=0\) both errors vanish.
 
 \subsection{Starting from rough data}\label{starting-from-rough-data}
 
-\textbf{The second Picard iterate carries the dangerous quadratic interactions.} Suppress the mesh label and set
-
+Fix one of the meshes. Suppress its subscript and denote the solution in the moving frame by \(A\). Set
 \[
- Y(t)=\int_0^t P(t-u)Q(L(u))\,du,\qquad Z(t)=A(t)-L(t)-Y(t).
+ L(t)=P_r(t)f_r,\qquad Y(t)=\int_0^t P_r(t-u)Q_r(L(u))\,\dd u,\qquad Z=A-L-Y .
+\]
+The gain in the quadratic test yields, for \(0<t\le1\),
+\begin{equation}\tag{H5}\label{eq:H5}
+ [L(t)]_t\lesssim M t^{-0.265},\qquad
+ t^{0.03}[Y(t)]_t+r^{0.06}\|Y(t)\|\le1500 M^2.
+\end{equation}
+The first estimate uses a little slack in \eqref{eq:T1}. For the second, it will be useful to allow a further heat time \(w\ge0\) and put \(s=t+w\le1\). For \(0<u<t\), the test with \(v=s-u\) or \((s-u)/2\) gives
+\[
+ \|P_r(v)Q_r(L(u))\|\le 5M^2s^{-1/5}u^{-83/100}.
+\]
+Indeed \(u+v\ge s/2\), so either \(u\) is comparable to \(s\) or the minimum in \eqref{eq:T1} supplies the missing power of \(u/s\). The mesh regularization can only decrease the resulting upper bound. Reserve half the heat time for a first difference. For \(-1<p\le-1/2\), splitting the integral at its midpoint gives
+\[
+ \sqrt s\int_0^t ((s-u)/2)^{-1/2}u^p\,\dd u
+ \le 8\,t^{p+1}/(p+1).
+\]
+At \(w=0\) the value and gradient estimates add up to at most \(750 M^2t^{-0.03}\). For the mesh term of \eqref{eq:H5} this suffices if \(r^2\le t\). Otherwise \eqref{eq:T1} gives the direct bound \(2M^2t r^{-2.06}\) for \(\|Y(t)\|\).
+
+\paragraph{Staying in the chart.}\label{sec:wilson-early}
+Put \(\tau=K^{-60}\). By the mesh condition in \eqref{eq:H2},
+\(\delta\le\tau\) and \(K^{10}\max(\tau,b)^{1/5}\le1\).
+On \(0\le t\le\tau\) consider the first possible crossing of \(K^4\) by
+\[
+ t^{0.03}[A(t)-L(t)]_t+r^{0.06}\|A(t)-L(t)\|.
+\]
+Initially this is zero. The linear bound, including \(t=0\), gives \(r\|L(t)\|\le M r^{0.49}\). Up to the crossing, the second term of the test therefore keeps \(r\|A\|\) within the fixed chart radius. More precisely, use the extended logarithm in the frame equation and choose \(K^{-1}\) inside the inverse chart. At a first exit the transformed links would still be exponentials of \(rA\) by continuity, hence strictly inside the chart. This proves the equation used up to the crossing.
+
+On this interval \(\|A(t)\|\le K^2 t^{-0.265}\), \(\|\nabla_r A(t)\|\le K^2t^{-0.765}\). Comparing the quadratic products of \(A\) and \(L\) and using the cubic bound for \(R_r(A)\) gives
+\[
+ \|N_r(A(t))-Q_r(L(t))\|\le K^8 t^{-0.795}.
+\]
+The mixed terms have exponents \(0.265+0.53\) and \(0.03+0.765\), the same as the cubic term. Variation of constants and the weighted integral bound now give
+\begin{equation}\tag{H6}\label{eq:H6}
+ [Z(t)]_t\le K^9t^{0.205}.
+\end{equation}
+Together with \eqref{eq:H5} this improves the crossing bound strictly, since \(K^{10}\tau^{1/5}\le1\). Thus the estimates hold through \(\tau\).
+
+One further derivative suffices. For \(0<t\le\tau\),
+\begin{equation}\tag{H7}\label{eq:H7}
+ \|\nabla_r^2 A(t)\|\le K^5t^{-1.265},\qquad
+ \|\nabla_r N_r(A(t))\|\le K^9t^{-1.53}.
+\end{equation}
+Up to a first equality in the first estimate, the second follows from \eqref{eq:H3}. Restart the differentiated equation at \(t/2\) and put the other derivative on the heat operator. The two bounds after multiplication by \(t^{1.265}\) are \(O(K^2)\) from the initial gradient and \(O(K^9 t^{0.235})\) from the source. Their sum is strictly below \(K^5\). On each fixed grid the weighted second differences vanish at zero, which starts the argument.
+
+\subsection{Comparing the two solutions at positive time}\label{comparison-through-the-first-common-positive-time}
+
+The calculation of \eqref{eq:H5} with the additional heat time retained gives, for \(0<t\le t+w\le1\),
+\begin{equation}\tag{H8}\label{eq:H8}
+ (t+w)^{1/5}[P_r(w)Y(t)]_{t+w}\le750 M^2t^{17/100}.
+\end{equation}
+We can thus bound the nonlinear corrections to the initial gap separately at the two meshes.
+
+Write \(v=A_b-I_bA_h\), with the two solutions in their respective frames. At a sampled point the arguments of the patches on the two grids differ by at most \(4b\|\nabla_h A_h\|\). For a differenced entry, average the fine differences along a stride and use at most one more stride to compare positions. The resulting bound is \(5b\|\nabla_h^2 A_h\|\). In the Taylor remainder compare first with the common cubic on each mesh and then compare its arguments. Thus the defect is bounded by a constant times
+\[
+ b\left(\|A_h\|\|\nabla_h^2 A_h\|+\|\nabla_h A_h\|^2
+       +\|A_h\|^2\|\nabla_h A_h\|+\|A_h\|^4\right).
+\]
+In particular \eqref{eq:H7} and the preceding bounds give, for \(b\le t\le\tau\),
+\begin{equation}\tag{H9}\label{eq:H9}
+ \|N_b(I_bA_h(t))-I_bN_h(A_h(t))\|\le K^{10} b\,t^{-1.53}.
+\end{equation}
+
+\paragraph{Restart at \(\delta\).}\label{sec:wilson-restart}
+Measure a gap \(z\) at time \(t\in[\delta,\tau]\) by \(t^{1/5}[z]_{t-\delta}\). Propagated by \(P_b(t-\delta)\), the initial gap \(v(\delta)\) has size at most \(K^{11}\delta^{17/100}\) in this norm. For the linear parts use \eqref{eq:T2} and heat smoothing. For each nonlinear correction use \eqref{eq:H8} at starting time \(\delta\) and \eqref{eq:H6} followed by heat smoothing. For the sampled correction one must also commute the sampling past the heat operator. By \eqref{eq:H4} this costs at most a constant times \(b\|\nabla_h(A_h-L_h)(\delta)\|\), which is absorbed since \(b=\delta^{10}\).
+
+Subtract the integral equations restarted at \(\delta\). In addition to the propagated gap there are three terms.
+\begin{enumerate}
+\item Sampling the fine evolution costs the heat commutator applied to \(A_h(\delta)\) and the integrated commutator applied to \(N_h(A_h)\). By \eqref{eq:H4} and \eqref{eq:H7} their combined size is at most \(74K^{10}\delta^{17/100}\), using \(b=\delta^{10}\) even for the worst slope at \(\delta\).
+\item Integrating \eqref{eq:H9} against coarse heat evolution costs at most \(7K^{10}\delta^{17/100}\). Here one can bound \(t^{-1.53}\) throughout by \(\delta^{-1.53}\).
+\item It remains to integrate \(N_b(A_b)-N_b(I_bA_h)\). If the gap has size at most \(D\) up to \(t\), then at \(\delta+u\), \(0<u<t-\delta\), \eqref{eq:H3} bounds this source by
+\[
+ K D\left(K^2(u+\delta)^{-0.465}u^{-1/2}
+       +K^2(u+\delta)^{-0.965}+K^4(u+\delta)^{-0.73}\right).
+\]
+Replace \(u+\delta\) by \(u\) here and integrate as in \eqref{eq:H5}. After applying the gap weight the result is at most
+\[
+ \frac{25KD}{7/200}\left(2K^2t^{47/200}+K^4t^{47/100}\right)\le D/4 .
+\]
+\end{enumerate}
+Taking \(D=K^{13}\delta^{17/100}\) gives strict improvement at any first equality. We have proved
+\begin{equation}\tag{H10}\label{eq:H10}
+ t^{1/5}[A_b(t)-I_bA_h(t)]_{t-\delta}
+ \le K^{13}\delta^{17/100}\qquad(\delta\le t\le\tau).
+\end{equation}
+
+\subsection{Propagation to the observation times}\label{propagation-to-the-fixed-flow-times}
+
+We now use the original fine Wilson equation in a fixed frame. The task is to control the error made by treating the product of fine links along each coarse bond as a solution of the coarse equation. The estimate will use two covariant differences of curvature.
+
+\paragraph{The curvature equation.}\label{sec:curvature-equation}
+Write \(D_{\pm i}=h^{-1}(T_{\pm i}-1)\), \(\Delta_U=h^{-2}\sum_i(T_i+T_{-i}-2)\), and put
+\[
+ R=h^{-2}(P-1),\qquad Z=\operatorname{Im}R,\qquad
+ B_-=T_{-2}+T_1-2,\qquad B_+=T_{-1}+T_2-2 .
+\]
+Differentiating the two paths around the square gives
+\[
+ h^2\dot P=(B_- F)P+P(B_+ F).
+\]
+Thus a bound \(\|P-1\|\le k\le1\) persists. Indeed, in the hemisphere \(\operatorname{Re}P\ge0\), a maximum of the chord also maximizes \(|F|\). At this site the real part of the right hand side is nonnegative, since each of the four inner products with a transported flux is at most \(|F|^2\). The finite maximum principle applied to \(1-\operatorname{Re}P\) up to a first exit keeps the solution in this hemisphere.
+
+Unitarity gives \(Z=R+\tfrac12 h^2 RR^*\). Substituting in the preceding identity gives
+\[
+ (\partial_t-\Delta_U)R=Y_0,\qquad
+ Y_0=\tfrac12 h^2\Delta_U(RR^*)+(B_- Z)R+R(B_+ Z).
+\]
+To differentiate this equation one must account for the variation of the transports. With \(V_i=h^{-1}\dot U_i U_i^*\) and \(C_{ij}=h^{-2}[T_i,T_j]\), the identities needed are
+\begin{align*}
+ C_{12}X&=R(T_2T_1X)-(T_1T_2 X)R,\\
+ [D_i,\Delta_U]X&=-\sum_j\{D_{-j}(C_{ij}X)+T_{-j}C_{ij}(D_{-j}X)\},\\
+ (\partial_t-\Delta_U)D_i X&=D_iY+[D_i,\Delta_U]X+[V_i,T_i X]
+ \quad\text{if }(\partial_t-\Delta_U)X=Y .
+\end{align*}
+The first compares the two paths around a square. In the second, pairing \(T_j\) with its inverse removes the apparent factor \(h^{-1}\). The final bracket comes from differentiating the conjugation. In particular \(V_1=D_{-2}Z\), \(V_2=-D_{-1}Z\).
+
+\paragraph{Bounds on differentiated sources.}\label{sec:curvature-source}
+Let \(A,H,J\) bound \(\|R\|,\max_i\|D_iR\|,\max_{i,j}\|D_jD_iR\|\), with forward indices. Let \(Y_i,Y_{ij}\) be the right hand sides after one and two differentiations. The preceding identities give
+\[
+ \begin{aligned}
+ \|Y_0\|&\le12A^2,\\
+ \|Y_i\|&\le28A^3+38AH,\\
+ \|Y_{ij}\|&\le44H^2+244A^2H+268A^4+46AJ .
+ \end{aligned}
+\]
+To verify the coefficients, use \(D_i(XY)=(D_iX)T_iY+X D_iY\), \(D_{-i}=-T_{-i}D_i\), and the square identity to interchange steps. A commutator \(C_{ij}\) costs at most \(2A\) in operator norm. The three terms of \(Y_0\) give first and second difference bounds
+\[
+ 24AH+12A^3,\qquad 24AJ+24H^2+84A^2H+92A^4 .
+\]
+For \(X=R\) the sum of the two commutator terms in the differentiated equation costs \(14AH+16A^3\), and its first difference costs \(14AJ+14H^2+144A^2H+176A^4\). For \(X=D_iR\) the corresponding undifferentiated cost is \(6H^2+8AJ+16A^2H\). Adding gives the displayed estimates. At each order the bounds use only differences through that order.
+
+\paragraph{Smoothing on short intervals.}\label{sec:curvature-window}
+For a finite family of equations \((\partial_t-\Delta_U)X=Y\), suppose the fields and sources have bounds \(a,d\). Suppose also that the differentiated sources are bounded by \(q+c\max_{i,X}\|D_iX\|\). On an interval beginning at \(u\) use
+\[
+ W_X(x,t)=|X(x,t)|^2+(t-u)\sum_i |D_iX(x,t)|^2 .
+\]
+Subtracting the scalar lattice Laplacian from the time derivative of \(|X|^2\) gives \(2\langle X,Y\rangle\) minus the sum of squares of all forward and backward covariant differences. The forward squares absorb differentiation of the factor \(t-u\). At a maximum over sites and the family, with \(W\) the maximum value and \(0\le t-u\le1\), Cauchy's inequality gives
+\[
+ \partial_t W_X\le 2ad+4q^2+(2+4c^2)W .
+\]
+Consequently at the end of an interval of length \(\ell\le1\) with \((2+4c^2)\ell\le1/2\), all first differences are bounded by
+\[
+ \mathcal B(a,d,q)/\ell,\qquad \mathcal B(a,d,q)=2(1+a^2+2ad+4q^2).
+\]
+Indeed, bound the right hand side by its value at a first crossing of \(\mathcal B\) and integrate. The bound on \(W\) gives the stated, slightly enlarged, difference bound.
+
+From time \(\tau/2\) suppose \(\|R\|\le A\) initially and \(h^2A\le1\). The maximum principle propagates it. Apply the preceding estimate first to \(R\) and then simultaneously to \(D_1R,D_2R\), using \(c=46A\) for both. On intervals ending at any time at least \(2\ell\) after \(\tau/2\) this gives bounds
+\[
+ H=\mathcal B(A,12A^2,28A^3)/\ell,\quad
+ J=\mathcal B(H,28A^3+38AH,44H^2+244A^2H+268A^4)/\ell .
 \]
 
-Use \(\lVert f\rVert_{[t]}=\lVert f\rVert+\sqrt t\lVert\nabla f\rVert\). By \eqref{eq:H1}, \eqref{eq:H4} and time splitting,
-
+\paragraph{Fixing the frames.}\label{sec:wilson-cut}
+On \([\tau/2,\tau]\) the early estimates give physical logarithms and first differences bounded by \(K^{64}\). The link chords to the identity and between parallel neighbors are therefore bounded by \(hK^{66}\) and \(h^2K^{66}\) in the fine moving frame. For bounds \(ha,h^2d\) of this kind, \(\|R\|\le2d+2a^2\). Replace the two translated links at the corners by the links at the base point and bound their commutator using their distances to the identity. Curvature norm is gauge invariant. Thus one can take
 \[
- \lVert L(t)\rVert_{[t]}\le C M t^{-0.265},\qquad
- \lVert Y(t)\rVert_{[t]}\le C M^2 t^{-0.03}.
- \tag{H5}\label{eq:H5}
+ A=K^{140},\qquad \ell=K^{-300},\qquad
+ H\le K^{1150},\qquad J\le K^{4950}.
+\]
+The mesh condition ensures \(h^2 A\le1\), and the two smoothing intervals fit between \(\tau/2\) and \(\tau\).
+
+Fix both vertex frames at their values at \(\tau\), and from now on evolve the links by the original equation in these frames. For a duration \(T\le K-\tau\) the fine link constants may be taken to be
+\[
+ a'=a+HT,\qquad d'=d+(J+2AH+2a'H)T.
+\]
+Indeed \(\|V_i\|\le H\) and its forward covariant differences cost at most \(J+2AH\). Passing to ordinary differences adds \(2a'H\). Differentiating the relative product of neighboring links and integrating the velocity difference gives the bound for \(d'\).
+
+\paragraph{Blocking the fine path.}\label{sec:wilson-block}
+Put \(m=b/h\) and let \(W_i\) be the ordered product of the \(m\) links along each coarse edge. The same constants \(a',d'\) work for \(W\) at spacing \(b\), by telescoping along the path and across the stride. Differentiating this product gives a sum of transported velocities. Since each successive covariant increment costs at most \(h(J+2AH)\),
+\[
+ |\dot W_i W_i^*-b V_i(x)|\le b^2(J+2AH)
+\]
+at the starting fine vertex \(x\).
+
+For the curvature \(R_b(W)\) of the blocked path, compare with the average over the square,
+\[
+ \left|R_b(W)(x)-m^{-2}\sum_{p,q=0}^{m-1}T_1^p T_2^q R(x)\right|
+ \le b^2 A^2 .
+\]
+Extend a rectangle by successive strips, then each strip by a square. Extension to the right multiplies by a transported strip on the left, and extension upwards multiplies on the right. Each unitary factor contributes at most \(h^2A\) to the chord. Replacing the increment of a product by the sum of its increments costs at most the product of the chord bounds at each split. The total error before division by \(b^2\) is at most \((m^2 h^2 A)^2\).
+
+To take a forward difference of the average, expand a transported field along the two segments in a summand and along the three segments obtained by prepending a coarse step. Each segment contributes its length times its forward covariant difference at the starting point. Telescoping the differences along earlier steps costs at most \(b^2J\) per pair of segments, including each segment paired with itself. The errors for two and three segments are thus \(3b^2J\) and \(6b^2J\). The two common linear terms cancel. Together with the curvature error at both endpoints this bounds the error in the forward difference by \(b(2A^2+9J)\). Transporting back and comparing the fine steps at the two ends costs at most \(2bJ\) more for the backward difference. Taking imaginary parts gives the coarse velocity \(V_{b,i}(W)\) up to this last error. Combining with the differentiated product gives
+\begin{equation}\tag{H11}\label{eq:H11}
+ |\dot W_i-b V_{b,i}(W)W_i|\le b^2(2A^2+12J+2AH).
+\end{equation}
+The calculation uses the ordered paths themselves and permits any number of windings around the torus.
+
+\paragraph{Relative stability.}\label{sec:wilson-late}
+Set \(B=K^{6000}\) and \(X=\operatorname{coord}_b W\). The estimates just proved, with the fixed chart bounds, give \(\|X\|,\|\nabla_b X\|\le B\) and a coefficient at most \(B\) on the right of \eqref{eq:H11} after removing \(b^2\). The mesh condition gives \(2bB\le B^{-1}\), so the link bounds keep \(W\) in the chart. At \(\tau\) the exponential of the sampled field on a coarse bond is the \(m\)-th power of its first fine link. Replacing this power by the exact product costs at most \(b^2 K\|\nabla_h A_h(\tau)\|\) in chord, by the exponential derivative bound and telescoping. Conversion to physical logarithms costs at most \(K/b\). Thus \eqref{eq:H10} gives an initial log discrepancy bounded by
+\[
+ E=K^{80}\delta^{17/100}\ge b .
 \]
 
-For \(u\le t/2\), the first term in the quadratic estimate becomes \(C t^{-0.2}u^{-0.83}\), integrable at zero. For \(u\ge t/2\), the bound \(C t^{-1.03}\) suffices. One derivative costs at most \(C(t-u)^{-1/2}\) by reserving half of the final heat time. The \(u^{-0.82}\) term contributes at most \(C M^2 t^{0.18}\) in this norm.
+Use the moving frame of \secref{sec:wilson-frame} for the coarse solution with reference \(X\), starting at \(\tau\). Write \(v=A_b-X\) in this frame. Its equation is the heat equation with three source terms. The first is \(N_b(A_b)-N_b(X)\). The second comes from subtracting the gauge velocities generated by the same \(\Omega_b(X)\) on the two paths. If the chart derivatives are bounded by \(B\), this term has norm at most \(24 B^2\|\nabla_b X\|\|v\|\). Indeed each endpoint velocity is bounded by \(6\|\nabla_b X\|\), the difference of the links by \(bB\|v\|\), and the logarithm differential and its Lipschitz constant by \(B\). The third term is the defect \eqref{eq:H11} passed through the logarithm, of norm at most \(bB^2\).
 
-\textbf{The rest of the nonlinear equation is integrable at time zero.} Below, \(P(M)\) denotes a positive polynomial bound in \(1+M\), possibly different at each occurrence. Choose \(t_*=c_*(1+M)^{-k_*}\) smaller than one and than half the least prescribed time, with \(c_*\) small and \(k_*\) sufficiently large. If \(\lVert A-L\rVert_{[t]}\le 2 C M^2 t^{-0.03}\) for the constant in \eqref{eq:H5}, then \(\lVert A\rVert_{[t]}\le C' M t^{-0.265}\) on this interval. The difference \(Q(A)-Q(L)\) and the cubic remainder are bounded by \(C M^3 t^{-0.795}\), using \(0.265+0.03+1/2=3(0.265)=0.795\). Duhamel's formula yields
+Restart at \(d\) on intervals of length at most \(B^{-12}\). Suppose \(b\le D\le1\) and \(8\|v(d)\|\le D\). Up to a first crossing \([v(t)]_{t-d}=D\), the chart persists as before, and \eqref{eq:H3} and the two other bounds give a total source at most \(B^5D/\sqrt{t-d}\). Heat evolution of the initial gap costs at most \(4\|v(d)\|\) in this norm. The weighted integral estimate costs \(O(B^5D\sqrt{t-d})\), giving strict improvement. Only the value of the gap passes from one interval to the next.
 
+\subsection{From links to the observable}\label{one-explicit-choice-of-the-stability-exponent}
+
+Take \(C\) large enough that every \(s_i/L^2\) lies in \([\tau,K]\) and twice the sum of initial perimeters divided by \(N_0\) is at most \(K\). Put
 \[
- \lVert Z(t)\rVert_{[t]}\le C M^3 t^{0.205}.
- \tag{H6}\label{eq:H6}
+ G_*=\exp(8((K-\tau)B^{12}+1)).
 \]
+If \(G_*E\le1\), at most \(\lceil(K-\tau)B^{12}\rceil\) intervals suffice. Increasing the gap bound by a factor of eight at each step keeps it below \(G_*E\). Thus there are frames in which the error per coarse link is at most \(b B G_* E\) throughout this time interval.
 
-This closes the bootstrap. To check chart validity at the smallest times, the bound at \(r^2\) on \(L\) implies \(\lVert A^0\rVert\le e^8 M r^{-0.53}\), since \(\lVert r^2\Delta_r\rVert\le8\). For \(t\le r^2\), the inverse difference bound and heat contraction therefore give \(\lVert Y(t)\rVert\le C M^2 t r^{-2.06}\). For later times use \eqref{eq:H5}. Hence all dimensionless logs remain small when \(r\le c(1+M)^{-k}\), as guaranteed by taking the constants in \eqref{eq:H2} sufficiently restrictive. Local existence in each finite system and continuity justify the bootstrap.
-
-\textbf{Ordinary smoothing gives the finitely many further differences needed later.} For \(j\le5\),
-
+Each blocked rectangle is exactly the corresponding fine rectangle. Telescope around the four sides, using unitarity also for the reversed links, and then over the product of normalized traces. The factor \(b\) cancels subdivision of the sides, leaving an error at most \(K^{6001}G_* E\). When \(G_* E>1\) the same bound follows from the trivial error bound two. Finally
 \[
- \lVert\nabla_r^j A(t)\rVert\le P(M)t^{-0.265-j/2},\qquad 0<t\le t_*.
- \tag{H7}\label{eq:H7}
+ K^{6001}G_* E\le\exp(K^{1000000})\,\delta^{17/100}.
 \]
-
-For \(t\le r^2\) use the inverse difference bound. For \(t>r^2\), induct on \(j\) in Duhamel's formula starting at \(t/2\). Put one difference on the heat kernel. On \(t/2\le u\le t\), the product rule and the induction hypothesis imply
-
-\[
- \lVert\nabla_r^{j-1}N_r(A(u))\rVert
- \le C_j M t^{-0.265}\lVert\nabla_r^j A(u)\rVert
-      +P(M)t^{-0.53-j/2}.
-\]
-
-In the quadratic terms the only top derivative is multiplied by one undifferentiated field. Cubic and higher Taylor terms have at most \(j-1\) differences and cost at most \(P(M)t^{-0.795-(j-1)/2}\). To sum the series, every additional undifferentiated field beyond the cubic and the finitely many differentiated factors brings a factor \(O(M r t^{-0.265})\), uniformly small here. Applying \eqref{eq:H4} gives a multiple \(C_j M t_*^{0.235}\) of the unknown weighted supremum of the \(j\)th differences. Decreasing \(t_*\) absorbs this for all five orders. These suprema are finite for each fixed lattice before absorption.
-
-\subsection{Comparison through the first common positive time}\label{comparison-through-the-first-common-positive-time}
-
-\textbf{The early quadratic parts need no direct comparison across grids.} For \(0<\delta\le t_*\) the following single-grid estimate follows by inserting an extra heat time in the integral defining \(Y_r(\delta)\).
-
-\[
- \lVert P_r(w)Y_r(\delta)\rVert
- \le C M^2 \left[\delta^{-0.03}\min\{1,(\delta/w)^{0.2}\}+\delta^{0.18}\right],
- \qquad 0<w\le t_*-\delta .
- \tag{H8}\label{eq:H8}
-\]
-
-For \(w\ge\delta\) integrate \(w^{-0.2}u^{-0.83}\), and for smaller \(w\) use \eqref{eq:H5}. For \(P_b(w)I_b Y_h(\delta)\) the same bound holds with an added \(C M^2 b\delta^{-0.53}\) by \eqref{eq:H4} and \eqref{eq:H5}. These estimates persist with a derivative weighted by \(\sqrt w\), by putting that derivative on the final half of the coarse or same-grid heat evolution.
-
-\textbf{The sampled fine nonlinear trajectory solves the coarse equation up to an integrable error away from zero.} Set \(X(t)=I_b A_h(t)\). On \([\delta,t_*]\) it satisfies
-
-\[
- \partial_t X=\Delta_b X+N_b(X)+E(t),\qquad
- \lVert E(t)\rVert\le P(M)\left[b^2 t^{-2.265}+ b t^{-1.53}\right].
- \tag{H9}\label{eq:H9}
-\]
-
-For the Laplacian use the triangular-average identity from \eqref{eq:H4}. For the quadratic stencil, replace shifted field factors by basepoint values and first differences by the corresponding forward fine difference. The leading polynomials coincide, and telescoping each stencil bounds the remaining error by \(Cb(\lVert A\rVert\lVert\nabla_h^2 A\rVert+\lVert\nabla_h A\rVert^2)\). The cubic term differs from its constant-array polynomial by at most \(Cb\lVert A\rVert^2\lVert\nabla_h A\rVert\). Terms of degree at least four cost \(Cb\lVert A\rVert^4\). Apply \eqref{eq:H7}.
-
-\textbf{A weighted difference norm absorbs the initial singularity.} Write \(v=A_b-X\), \(\nu=0.2\), and
-
-\[
- D(t)=\sup_{\delta<u\le t}u^\nu\left(
- \lVert v(u)\rVert+\sqrt{u-\delta}\lVert\nabla_b v(u)\rVert\right).
-\]
-
-Let \(\varepsilon\) denote the sum in parentheses in \eqref{eq:H2}. The initial Duhamel term \(P_b(u-\delta)v(\delta)\) contributes at most \(P(M)\varepsilon\) to this norm. Indeed the linear term is the specified mismatch, \eqref{eq:H6} costs \(P(M)\delta^{0.205}\), and \eqref{eq:H8} gives \(P(M)(\delta^{0.17}+b\delta^{-0.53})\) since \(\nu-0.03=0.17\). The forcing \eqref{eq:H9} contributes at most \(P(M)(b^2\delta^{-1.265}+b\delta^{-0.53})\) by direct integration, splitting at the time midpoint when differentiating.
-
-By \eqref{eq:H3}, \eqref{eq:H5} and \eqref{eq:H6}, the nonlinear difference at time \(u\) is bounded by
-
-\[
- C D(t)\left[M u^{-0.465}(u-\delta)^{-1/2}
-     +M u^{-0.965}+M^2 u^{-0.73}\right].
-\]
-
-Each term is integrable. Integrating also with the gradient factor \(C\sqrt{t-\delta}/\sqrt{t-u}\) gives
-
-\[
- D(t)\le P(M)\varepsilon+C(M t^{0.235}+M^2 t^{0.47})D(t).
-\]
-
-For instance, one may replace \(u\) by \(u-\delta\) in the negative powers under each integral and use the beta integral. Absorbing at \(t_*\), chosen so that \(\delta\le t_*/2\), proves
-
-\[
- \lVert A_b(t_*)-I_b A_h(t_*)\rVert\le P(M)\varepsilon .
- \tag{H10}\label{eq:H10}
-\]
-
-\subsection{Propagation to the fixed flow times}\label{propagation-to-the-fixed-flow-times}
-
-\textbf{A smooth continuum reference avoids any long-time singularity of the lattice gauge choice.} Extend the fine \(A_h(t_*)\) to a smooth connection \(B_*\) on the torus whose derivatives through order five are bounded by \(P(M)\) and whose sampled value differs by at most \(h P(M)\) from the fine input at \(t_*\). To construct it, extend as a piecewise constant field and convolve in each direction with five normalized intervals of width \(h\), then with a smooth probability mollifier of radius \(h\). Each derivative up to order five can be placed on a different interval kernel, producing a lattice difference. The variation over the convolution support is controlled by the first differences. Thus \eqref{eq:H7} gives the asserted bounds. By \eqref{eq:H10} both lattices are within \(P(M)(\varepsilon+b)\) of the samples.
-
-\textbf{The two-dimensional continuum Yang--Mills flow in temporal gauge has polynomial smooth bounds for these data on the required time interval.} Start at \(B_*\) at time \(t_*\) and use
-
-\[
- \partial_t B_i=D_j F_{ji},\qquad D_i=\partial_i+[B_i,\cdot],\qquad
- F_{ij}=\partial_i B_j-\partial_j B_i+[B_i,B_j],
-\]
-
-summing repeated indices. Local smooth existence follows by adding the gauge term \(D_i\partial_j B_j\), which gives the scalar Laplacian plus products of the form \(B\partial B\) and \(B^3\). In sup norm of the field and first derivatives this is a contraction on a short time interval by the heat bound \(C(t-u)^{-1/2}\) on one derivative. Differentiation on shorter intervals gives smoothness for positive time, and smooth initial data allow the same argument in higher norms. A vertexwise time-dependent gauge ODE removes the added term. This construction restarts with a lifetime bounded below on bounded \(C^1\) sets. To preserve higher regularity on such an interval, differentiate the mild equation, put one derivative on the heat kernel and absorb the term with the highest derivative using the \(O(\sqrt{\ell})\) factor on intervals of length \(\ell\). The remaining differentiated products use only lower norms. This works at each fixed order before undoing the gauge.
-
-In two dimensions \(F=F_{12}\) satisfies \(\partial_t F=D_jD_jF\). Thus \(\lVert F\rVert\le K=\lVert F(t_*)\rVert\le P(M)\) by the scalar maximum principle. Put \(w_j=\lvert D^jF\rvert^2\), summed over all ordered strings of indices. The commutator
-
-\[
- [\partial_t-D_iD_i,D_j]Y=-2[F_{ij},D_iY]
-\]
-
-follows by the temporal-gauge equation. It gives, successively for \(1\le j\le4\), assuming polynomial bounds on the lower orders,
-
-\[
- (\partial_t-\Delta)w_j\le -2 w_{j+1}+C_j(1+K)w_j+P(M),\qquad
- (\partial_t-\Delta)w_{j-1}\le-2w_j+P(M).
-\]
-
-Indeed the commutator terms are products of two curvature derivatives with orders summing to \(j\), one factor of top order occurring only with an undifferentiated curvature. Apply the maximum principle to \(w_j+C_j'(1+K)w_{j-1}\) with \(C_j'\) large. The initial bounds follow from the five derivatives of \(B_*\), so each \(w_j\) stays polynomially bounded through the largest prescribed time. Integrating \(\partial_t B_i=D_jF_{ji}\) first bounds \(B\), then its ordinary spatial derivatives through order three by replacing ordinary derivatives with covariant ones minus commutators, in increasing order. These polynomial bounds also justify continuation of the flow.
-
-\textbf{Compare each lattice to the reference using the gauge of their difference.} Let \(X_r\) be the samples of \(B\) and let \(V_r\) denote the ordinary Wilson vector field in physical logarithms. Then
-
-\[
- \lVert \partial_t X_r-V_r(X_r)\rVert\le r P(M).
- \tag{H11}\label{eq:H11}
-\]
-
-Here is a verification of consistency including the normalization. The linear finite-difference term \(-d_1^*d_1\) has error \(O(r)\) on a \(C^3\) connection. The quadratic, cubic and higher terms admit the stencil expansion used in \eqref{eq:H9}, giving a local continuum polynomial plus \(O(r P(M))\). To identify that polynomial, on any fixed smooth field one expands the plaquette as \(I+r^2F_{12}+O(r^3)\). The rescaled Wilson energy \(r^{-2}\sum_p(2-\operatorname{Tr} U_p)/2\) and its first derivative against every smooth variation converge to those of \(\tfrac12\int\lvert F_{12}\rvert^2\), since the expansion may be differentiated in the variation parameter. The pulled-back metric is \(r^2\) times the sum of Euclidean pairings with matrix coefficients tending uniformly to the identity. The continuum polynomial is therefore the negative gradient \(D_jF_{ji}\) by integration by parts. This identifies the leading term of the local expansion, proving \eqref{eq:H11}.
-
-For each lattice restart at \(t_*\) and add the gauge transformation with generator \(d_0^*(A_r-X_r)\). It preserves all traced holonomies. For \(z=A_r-X_r\), the linear part of the difference is now \(\Delta_r z\). While \(\lVert z\rVert\le1\), the remaining terms are bounded by
-
-\[
- P(M)\left(\lVert z\rVert+\lVert\nabla_r z\rVert+r\right).
-\]
-
-This follows from \eqref{eq:H3} for the ordinary Wilson nonlinear terms and \eqref{eq:H11}. After subtracting the linear part of the infinitesimal gauge change its remainder is bounded by \(C\lVert A_r\rVert\lVert d_0^* z\rVert\), by Taylor expansion of the logarithm differential. On each interval \([s,s+\ell]\), use the norm \(\sup_u(\lVert z(u)\rVert+\sqrt{u-s}\lVert\nabla_r z(u)\rVert)\). The nonlinear integral costs at most \(C P(M)(\sqrt\ell+\ell)\) times this norm by \eqref{eq:H4}. Pieces of length a reciprocal polynomial in \(M\) thus amplify the entering error and forcing by at most a fixed factor. There are at most \(P(M)\) pieces, giving the bound \(e^{P(M)}(\varepsilon+b)\). If this is small the bootstrap and chart condition hold throughout. Otherwise enlarge the constant in \eqref{eq:H2} and use the trivial bound two.
-
-\textbf{Finally the product of traces inherits the uniform comparison.} On each mesh the transport using sampled reference links \(\exp(rB_i(x))\) differs from continuum parallel transport by \(O(r^2 P(M))\) per edge by the first derivative bound. An error of size \(\lVert z\rVert\) in physical logarithms costs at most \(r\lVert z\rVert\) per edge by the unitary Duhamel formula. Telescoping unitary products and then normalized traces on the fixed contours gives \eqref{eq:H2}, absorbing \(b\) into \(b\delta^{-0.53}\).
-
-\subsection{One explicit choice of the stability exponent}\label{one-explicit-choice-of-the-stability-exponent}
-
-\textbf{Tracking the large constants establishes that the final modulus has an absolute positive exponent.} Write \(z=1+M\). One may take \(t_*=c_* z^{-16}\) in \eqref{eq:H5}--\eqref{eq:H10}. Indeed every absorption there is achieved by making \(M t_*^{0.235}\) small. In \eqref{eq:H7} a bound \(C_j M t^{-0.265-j/2}\) follows by the same induction. Each quadratic lower term in the estimate for the \((j-1)\)-st differences costs \(C_j M^2t^{-0.53-j/2}\), and the higher terms cost \(C_j M^3t^{-0.795-(j-1)/2}\). Summing all degrees above three uses smallness of \(rM t^{-0.265}\) for \(t\ge r^2\). Integration with one heat derivative gives the respective relative factors \(CMt^{0.235}\) and \(CM^2t^{0.47}\). Thus the extension \(B_*\) has ordinary derivatives through order five bounded by \(C z^{50}\).
-
-\textbf{The curvature inequalities give explicit polynomial control at all later times.} We have \(K\le C z^{100}\) and initially \(w_j\le C z^{600}\) for \(0\le j\le4\), since \(D^jF\) uses at most \(j+2\) factors. Put \(d_0=600\) for this paragraph and \(d_j=2d_{j-1}+200\). Then \(w_j\le C z^{d_j}\). In the first inequality for \(w_j\), Young's inequality bounds a product of the top factor and two lower factors by \(Cw_j+C z^{2d_{j-1}}\). In the inequality for \(w_{j-1}\) the terms besides \(-2w_j\) cost at most \(C(z^{100+d_{j-1}}+z^{3d_{j-1}/2})\). Multiplying the second inequality by \(C_j'(1+K)\) and using the maximum principle proves the recursion. Hence \(d_4=12600\) suffices. In the expansion of \(\partial^\ell(D F)\) each term has one covariant curvature derivative and ordinary connection derivatives with total \(\sum_i(1+j_i)\le\ell\), where \(j_i\) are their derivative orders. Integration in time inductively gives \(\lVert\partial^\ell B\rVert\le C z^{6300(1+\ell)}\) through \(\ell=3\).
-
-\textbf{The final comparison can therefore use \(k=10^6\) in \eqref{eq:H2}.} All derivatives of the reference through order three are bounded by \(C z^{30000}\). The consistency and Lipschitz estimates after \eqref{eq:H11} cost at most \(C z^{120000}\), using at most four such factors and the convergent higher terms on the small chart. Intervals of length \(c z^{-240000}\) suffice for absorption, giving at most \(\exp(C z^{240000})\) amplification. The prefactors from \eqref{eq:H8}--\eqref{eq:H10} have fixed polynomial size and can be absorbed in the increased exponential. The mesh condition in \eqref{eq:H2} with the specified \(k\) ensures both \(r\le b\le\sqrt\delta\) small enough for the charts and \(\delta\le t_*/2\). These exponents are deliberately loose.
+This proves \eqref{eq:H2} for the original Wilson flow.
