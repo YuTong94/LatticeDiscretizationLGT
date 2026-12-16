@@ -69,6 +69,8 @@ The [70-page revision](../paper/KS_spatial_refinement.pdf) has a separate source
 
 In a temporary copy the [index controls](../paper/test_check.py) rejected a missing row, a main-proof row classified as background, an unknown name, a definition in place of a proof, a repeated citation, stale output, an unlabeled subsection or paragraph, a proposition labeled only through a nested equation, an unlabeled lemma, an unlabeled equation, an edited statement of (P) and a changed exponent. Additional tests rejected a field as the only theorem, a field paired with a theorem assuming the same structure, an impossible line or column and an incorrect identifier. They also tested rejection of an unaudited citation and missing or inconsistent entries in a sample export manifest. The unchanged copy passed before and after these tests. The checker validates the index. The [model audit](ModelAudit.md) explains the mathematical identification of the objects.
 
+[The PDF text check](../paper/check_pdf.py) uses Poppler’s `pdftotext`. Before adding the [Unicode mappings](../paper/copy-math.tex), this check found control characters and private-use code points, and sums, products and integrals could be extracted as ordinary letters. The corrected revision passed the check. The complete 150 dpi RGB renders before and after the mapping change had identical bytes on this installation. Extraction of two-dimensional mathematics still depends on the reader.
+
 ### Archived draft
 
 Install pdfLaTeX and `latexmk`. On Ubuntu the workflow installs `latexmk`, `texlive-latex-extra` and `texlive-fonts-recommended`. Then run
@@ -81,6 +83,6 @@ bash manuscript/build.sh
 
 ## Continuous integration
 
-[The workflow](../.github/workflows/verify.yml) runs separate Lean and LaTeX jobs on pushes, pull requests and manual dispatch. Each job uses read-only repository permissions. Action versions are pinned to commits. The Lean job checks the manuscript index against compiled declarations and verifies that the dependency pins are unchanged. The jobs have no release or deployment step.
+[The workflow](../.github/workflows/verify.yml) runs separate Lean and LaTeX jobs on pushes, pull requests and manual dispatch. Each job uses read-only repository permissions. Action versions are pinned to commits. The Lean job checks the manuscript index against compiled declarations and verifies that the dependency pins are unchanged. The manuscript job also checks the extracted text of the new PDF with Poppler. The jobs have no release or deployment step.
 
 The current index step and the example in the README were executed locally. The job definitions were parsed as YAML and the shell steps passed Bash syntax checks. An earlier version of the workflow was checked with [actionlint](https://github.com/rhysd/actionlint/releases/tag/v1.7.12), and [CITATION.cff](../CITATION.cff) was validated against the [Citation File Format 1.2.0 schema](https://citation-file-format.github.io/1.2.0/schema.json). For a separate check of the adapted arguments' provenance, see [external source verification](ExternalSources.md#provenance-and-reproduction).

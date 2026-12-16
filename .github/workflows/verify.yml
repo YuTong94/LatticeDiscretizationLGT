@@ -50,8 +50,10 @@ jobs:
       - name: Install LaTeX
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-extra texlive-fonts-recommended lmodern
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils
       - name: Build the draft and check references
         run: bash manuscript/build.sh
       - name: Compile the publication revision independently
         run: bash paper/build.sh
+      - name: Check mathematical symbols in the PDF text layer
+        run: python3 paper/check_pdf.py

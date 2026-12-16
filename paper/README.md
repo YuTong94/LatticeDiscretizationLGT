@@ -16,6 +16,8 @@ bash paper/build.sh
 
 The build uses a fresh temporary directory, a fixed timestamp and a path-independent PDF trailer. Two clean builds should agree byte for byte on the same TeX installation. Only the finished PDF is copied here. It never runs the archival build.
 
+The [PDF text layer](copy-math.tex) supplies Unicode mappings for extended math glyphs. With Poppler installed, run `python3 paper/check_pdf.py` to check the extracted text. CI runs this after the build. It checks for empty pages, missing mathematical symbols, unexpected characters and unresolved references. Copying an equation still requires checking the layout of fractions, limits and scripts.
+
 ## Check the index
 
 After [building the Lean library](../docs/Verification.md), run `bash paper/verify.sh` in the repository root. This is the manuscript check in CI. To check the index against the [separate kernel export](../docs/KernelChecks.md) as well, run `bash paper/verify.sh --export /path/to/manifest.tsv`. This extra option compares names, declaration kinds and modules.
