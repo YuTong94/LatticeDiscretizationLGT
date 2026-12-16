@@ -40,6 +40,19 @@ private def dependencies (env : Environment) (roots : Array Name) : IO NameSet :
       failIO s!"Unexpected dependency on Section 11 at {n}"
   return state.visited
 
+/-- Syntactic result heads, ignoring assumptions. Follow the positive
+wrappers that occur in the existence and iteration estimates in the paper.
+This check cannot tell whether the arguments match the application. -/
+private def resultHeads : Expr → List Name
+  | .forallE _ _ b _ | .lam _ _ b _ | .letE _ _ _ b _ | .mdata _ b => resultHeads b
+  | .app (.app (.const `And _) a) b => resultHeads a ++ resultHeads b
+  | .app f a =>
+    if f.isAppOf `Exists || f.isAppOf `Nonempty || f.isAppOf `KS.WithFailure then
+      resultHeads a
+    else f.getAppFn.constName?.toList
+  | .const n _ => [n]
+  | _ => []
+
 def main (args : List String) : IO Unit := do
   let (path, table) ← match args with
     | [path] => pure (path, "paper/statements.tsv")
@@ -76,4 +89,15 @@ def main (args : List String) : IO Unit := do
   IO.FS.withFile path .write fun out => do
     for (m, kind, n) in entries do
       let role := if used.contains n then "P" else if requested.contains n.toString then "separate" else "-"
-      out.putStrLn s!"{m}\t{kind}\t{n}\t{role}"
+      let field := (env.getProjectionStructureName? n).map toString |>.getD "-"
+      let mut results := "-"
+      if field == "-" && kind == "theorem" && requested.contains n.toString then
+        let some entry := env.checked.get.find? n | failIO s!"Unknown declaration {n}"
+        let heads := (resultHeads entry.type).filter (fun key => (`KS).isPrefixOf key)
+        unless heads.isEmpty do results := String.intercalate " " (heads.eraseDups.map toString)
+      let loc := (declRangeExt.find? env n).map (·.selectionRange)
+      if requested.contains n.toString then
+        unless loc.any (fun r => r.pos.line == r.endPos.line && r.pos.column < r.endPos.column) do
+          failIO s!"No source identifier for {n}"
+      let r := loc.getD default
+      out.putStrLn s!"{m}\t{kind}\t{n}\t{role}\t{field}\t{r.pos.line}\t{r.pos.column}\t{r.endPos.column}\t{results}"

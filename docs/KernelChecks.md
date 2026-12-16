@@ -12,9 +12,12 @@ The [mathematical sources](../KSRefinement.lean) at `9bba2a248cbfa351ebd54140cac
 | Project replay | 24,860 entries including 53 repeated proofs. The export omits 35 partial recursion helpers and 5,503 unsafe runtime entries |
 | [Structural comparison](#comparing-terms-with-the-compiled-project) | 89,317 declarations including 67,181 theorems matched the original compiled declarations, counting dependencies |
 | Lean 4.36.0 | From an empty kernel environment all 89,317 declarations passed, including the 28 named roots |
+| Lean 4.36.0 bundled `leanchecker-paranoid` | Passed the full export |
 | Nanoda 0.4.17 | All 89,317 declarations passed. The axioms were `propext`, `Classical.choice` and `Quot.sound` |
 
-The Lean 4.36.0 replay restarted from the beginning after a cooling break. Both external checks accepted the valid control and rejected the incorrect proof. The comparison also distinguished the two type-correct changes to the control. The [citation audit](../paper/verify.sh) matched the export.
+The Lean 4.36.0 replay restarted from the beginning after a cooling break. All three external checks accepted the valid control and rejected the incorrect proof. The comparison also distinguished the two type-correct changes to the control. The [citation audit](../paper/verify.sh) matched the export.
+
+A separate checkout at `9bba2a2` started with the pinned dependency cache and no project object files. It rebuilt all 1,667 project modules and passed the pinned audit and the replay of 24,860 entries. The source hashes matched the archive and the structural comparison against this second build matched all 89,317 declarations, including the 53 repeated proofs. This comparison is independent of which local object files happened to be current when the export was produced.
 
 ```text
 520ec64329760cb89b8f8fc2c130382736619a9e70f472bb1c9afcea0f79a68c  proof.jsonl

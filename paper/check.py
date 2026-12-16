@@ -4,6 +4,8 @@
 import argparse
 import csv
 import hashlib
+from functools import cache
+from typing import NamedTuple
 from pathlib import Path
 import re
 
@@ -98,15 +100,46 @@ def locations():
     return labels
 
 
+class Declaration(NamedTuple):
+    kind: str
+    path: str
+    role: str
+    structure: str
+    line: int
+    start: int
+    end: int
+    results: tuple
+
+
 def library(manifest):
     result = {}
     for row in csv.reader(manifest.open(), delimiter="\t", quoting=csv.QUOTE_NONE):
-        mod, kind, name, role = row
+        require(len(row) == 9, "Rerun paper/Declarations.lean to obtain source positions")
+        mod, kind, name, role, structure, line, start, end, results = row
         require(role in ("P", "separate", "-"), f"Run paper/Declarations.lean again for {name}")
         require(kind in ("theorem", "other") and mod.startswith("KSRefinement."), row)
         require(name not in result, f"Ambiguous name {name}")
-        result[name] = (kind, mod.replace(".", "/") + ".lean", role)
+        result[name] = Declaration(
+            kind, mod.replace(".", "/") + ".lean", role, structure,
+            int(line), int(start), int(end), tuple(results.split()) if results != "-" else (),
+        )
     return result
+
+
+@cache
+def source_lines(path):
+    require((REPO / path).is_file(), f"Missing module {path}")
+    return (REPO / path).read_text().splitlines()
+
+
+def check_source(name, decl):
+    """Lean records one-based lines and zero-based code point columns for the identifier."""
+    lines = source_lines(decl.path)
+    require(1 <= decl.line <= len(lines), f"Invalid source line for {name}")
+    line = lines[decl.line - 1]
+    require(0 <= decl.start < decl.end <= len(line), f"Invalid source columns for {name}")
+    identifier = line[decl.start:decl.end]
+    require(("." + name).endswith("." + identifier), f"Source identifier mismatch for {name}")
 
 
 def check_export(path, decls, cited):
@@ -142,36 +175,49 @@ def render(manifest, export=None):
                 f"Repeated declaration within {key}")
         links = []
         proof = False
+        fields, results = set(), set()
         for name in ([] if names == '-' else names.split()):
             require(name in decls, f"Missing Lean declaration {name} for {key}")
-            kind, target, role = decls[name]
-            require(role != "-", f"Rerun the Lean dependency audit for {name}")
-            require((REPO / target).is_file(), f"Missing module {target}")
-            proof |= kind == "theorem"
-            marker = "†" if role == "separate" else ""
-            links.append(f"[`{name}`](../{target}){marker}")
+            decl = decls[name]
+            require(decl.role != "-", f"Rerun the Lean dependency audit for {name}")
+            check_source(name, decl)
+            marker = "†" if decl.role == "separate" else ""
+            if decl.structure != "-":
+                fields.add(decl.structure)
+                marker += " (field)"
+            elif decl.kind == "theorem":
+                proof = True
+                results.update(decl.results)
+            links.append(f"[`{name}`](../{decl.path}#L{decl.line}){marker}")
             cited.add(name)
         require(not need_proof or proof, f"No theorem for {key}")
+        require(fields <= results, f"Missing result for {sorted(fields - results)} at {key}")
         data[key] = (status, explanation, "<br>".join(links) or "—")
     missing = set(labels).difference(data)
     require(not missing, f"Missing correspondence for {sorted(missing)}")
-    used = sum(decls[n][2] == "P" for n in cited)
+    used = sum(decls[n].role == "P" for n in cited)
+    projections = sum(decls[n].structure != "-" for n in cited)
+    proofs = sum(decls[n].kind == "theorem" and decls[n].structure == "-" for n in cited)
     if export is not None:
         check_export(export, decls, cited)
     out = [
         "# Manuscript and Lean correspondence", "",
         "The table links [the paper](../paper/KS_spatial_refinement.tex) to declarations in the compiled Lean environment. "
-        "The scope column records what the named declarations cover. Existence and declaration kind are checked by [the index tool](../paper/check.py). "
+        "The scope column records what the named declarations cover. The [index tool](../paper/check.py) checks each link against the identifier span recorded by Lean. "
         "The mathematical interpretation requires reading the statements. See also the [model audit](ModelAudit.md) and the [change log](MathematicalChanges.md).",
         "",
     ]
-    out.extend([f"The index covers {len(data)} labels and {len(cited)} distinct declarations. "
+    out.extend([f"The index covers {len(data)} labels and {len(cited):,} distinct declarations, "
+                f"including {proofs:,} theorems apart from {projections} structure fields. "
                 "All named headings, stated results and numbered equations in Sections 1–10 cite at least one compiled theorem.", ""])
     out.extend([f"Of these, {used:,} occur in the transitive dependencies of `KS.Paper.theorem_P`, "
                 f"including the theorem itself. The other {len(cited) - used} carry a **†**. "
                 "They include separate proofs of the physical identifications and paper-specific statements of estimates. "
                 "[Lean checks](../paper/Declarations.lean) the axioms and independence from Section 11 for the entire cited set. "
                 "Dependency membership alone does not establish that a formula matches the manuscript.", ""])
+    out.extend(["A **field** states part of a structure. Each row citing a field also links to a theorem "
+                "whose conclusion includes the corresponding structure. This syntactic check leaves the "
+                "theorem’s hypotheses and the choice of arguments for the reader to inspect.", ""])
     out.extend(f"* **{k}** — {v}" for k, v in STATUS.items())
     previous = None
     for key, (source, line) in labels.items():
