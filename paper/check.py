@@ -23,10 +23,10 @@ RESULT = re.compile(
     r"\\begin\{(theorem|proposition|lemma|corollary|equation|align|gather|multline|definition)\}"
     r"(.*?)\\end\{\1\}", re.S
 )
-ARCHIVED = {
-    "tex": "77c3644f278855c2ebebbefdb23b54c5fc04395594cff75047541047fd8fa601",
-    "pdf": "60ba9b6b198fefa64409d7683656587a46c008acb3ac11ad339f56076f383ff0",
-}
+# SHA-256 of the original statement through (P) and of the original label
+# names, one per line in source order. See docs/MathematicalChanges.md.
+STATEMENT = "4ab6a1da62ab4973d9fb1555794da731deaa436f60c1ef4e7cc083d9e42269e8"
+ORIGINAL_LABELS = "c665fcf627791137195c3db2b0dd85ec6e2dd4b511d370d44a4d13dd8f08a05c"
 
 
 def require(ok, message):
@@ -36,15 +36,15 @@ def require(ok, message):
 
 # Covers the physical definitions, the insertion, the original (P),
 # the limit bound and the exponent. Review any change against ModelAudit.
-MODEL = "303ca36c375b1dc92e2e2e30fbeb9afcdefc148ee262c7271c19a8649b4cf17e"
+MODEL = "e381bd58f196bff3046e02ebaa659d33e97b10d523179906add59b96f631b479"
 
 
-def check_statement(archive):
+def check_statement():
     model = (PAPER / "sections/01-model.tex").read_text()
-    statement = archive.split(r"\noindent\textbf{Theorem (proposed).}\quad" + "\n", 1)[1]
-    statement = statement.split(r"\]", 1)[0] + r"\]"
-    require(model.count(statement) == 1, "The original theorem and (P) must appear verbatim")
-    begin = model.index(r"\subsection{Hamiltonian and physical trace}")
+    statement = re.search(r"\\label\{thm:main\}\s*\{\\upshape\s*(.*?\\\])", model, re.S)
+    require(statement and hashlib.sha256(statement[1].encode()).hexdigest() == STATEMENT
+            and model.count(statement[1]) == 1, "The original theorem and (P) must appear verbatim")
+    begin = model.index(r"\subsection{")
     end = model.index(r"\end{theorem}", begin)
     require(hashlib.sha256(model[begin:end].encode()).hexdigest() == MODEL,
             "Review the physical definitions, quantifiers, limit and rate against the model audit")
@@ -63,11 +63,10 @@ def omitted():
 
 def locations():
     labels = {}
-    original = REPO / "manuscript/KS_spatial_refinement_revised.tex"
-    for ext, digest in ARCHIVED.items():
-        path = original.with_suffix("." + ext)
-        require(hashlib.sha256(path.read_bytes()).hexdigest() == digest, f"Archive changed at {path}")
-    check_statement(original.read_text())
+    original = (PAPER / "original-labels.txt").read_text()
+    require(hashlib.sha256(original.encode()).hexdigest() == ORIGINAL_LABELS,
+            "Original label list changed")
+    check_statement()
     used = re.findall(r"\\input\{(sections/[^}]+)\}", SOURCE.read_text())
     paths = [PAPER / (key + ".tex") for key in used]
     require(paths == sorted((PAPER / "sections").glob("*.tex")), "Check section files and input order")
@@ -93,7 +92,7 @@ def locations():
             for key in LABEL.findall(line):
                 require(key not in labels, f"Duplicate TeX label {key}")
                 labels[key] = (path, n)
-    before = set(re.findall(r"\\label\{([^}]+)\}", original.read_text()))
+    before = set(original.splitlines())
     missing = before.difference(labels)
     exc = set(omitted())
     require(missing == exc, f"Review changed archival coverage {sorted(missing ^ exc)}")
@@ -231,8 +230,8 @@ def render(manifest, export=None):
         short = "(" + key[3:] + ")" if key.startswith("eq:") else key
         out.append(f"| [{short}](../{source.relative_to(REPO)}#L{line}) | {state} | {desc} | {links} |")
     out += ["", "## Scope of the revision", "",
-            "The [archived manuscript](../manuscript/KS_spatial_refinement_revised.tex) is unchanged. "
-            "The checker compares the text of (P) with the original and checks the block of reviewed physical definitions. "
+            "The checker verifies the original wording of (P), the reviewed physical definitions "
+            "and coverage of the [original labels](../paper/original-labels.txt) using SHA-256 digests. "
             "The following archival labels have no counterpart in the revised argument.", "",
             "| Archived labels | Reason |", "| --- | --- |"]
     groups = {}

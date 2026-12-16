@@ -34,8 +34,7 @@ def change_field(column, value):
 
 
 def exercise_index(folder, manifest):
-    for path in ("KSRefinement", "manuscript"):
-        (folder / path).symlink_to(ROOT / path, target_is_directory=True)
+    (folder / "KSRefinement").symlink_to(ROOT / "KSRefinement", target_is_directory=True)
     (folder / "docs").mkdir()
     shutil.copyfile(ROOT / "docs/Correspondence.md", folder / "docs/Correspondence.md")
     shutil.copytree(ROOT / "paper", folder / "paper",
@@ -83,6 +82,8 @@ def exercise_index(folder, manifest):
     ):
         reject("paper/sections/09-flow.tex", lambda s: s + "\n" + text + "\n", f"Unlabelled {kind}")
     model = "paper/sections/01-model.tex"
+    reject("paper/original-labels.txt", lambda s: omit(s, "eq:P\n"), "Original label list changed")
+    reject("paper/omissions.tsv", lambda s: omit(s, "eq:Q1\t"), "Review changed archival coverage")
     reject(model, lambda s: s.replace(r"Consider the \(2+1", r"Assume the \(2+1"), "must appear verbatim")
     reject(model, lambda s: s.replace("10^{-11}", "10^{-10}"), "Review the physical definitions")
     name = "\tKS.Paper.theorem_P\t"

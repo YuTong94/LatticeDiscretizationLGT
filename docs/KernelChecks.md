@@ -19,7 +19,7 @@ Each checker accepted an unmodified proof of `Nat.add_comm` and rejected the inv
 
 The [manuscript index](Correspondence.md) checked 260 labels and matched all 1,733 cited declarations to the export by original name, module and kind. The [statement guide](StatementAudit.md) distinguishes the 1,530 citations used by the theorem itself from the 203 checked separately.
 
-These SHA-256 digests identify the files used in this run. The first four are in the archive written by [the export script](../tools/cross-check/export.sh). The last is the [typeset paper](../paper/KS_spatial_refinement.pdf) produced by two matching builds.
+These SHA-256 digests identify the files used in this run. The first four are in the archive written by [the export script](../tools/cross-check/export.sh). The last is the [paper at the time of the audit](https://github.com/YuTong94/LatticeDiscretizationLGT/blob/e809653e375ffe59c275e77656ab977e084855c9/paper/KS_spatial_refinement.pdf), produced by two matching builds.
 
 ```text
 80480dc1d93ba1e756a897759e93c66e786f2ecf2e948bf28afbf35c337ea6ce  proof.jsonl

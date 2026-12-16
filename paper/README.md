@@ -1,8 +1,8 @@
-# Publication manuscript
+# Spatial Discretization Error Bounds for Equal-Time Thermal Correlations in Kogut–Susskind Lattice Gauge Theory
 
-[Read the revision](KS_spatial_refinement.pdf) · [Start with the TeX source](KS_spatial_refinement.tex) · [View the statement index](../docs/Correspondence.md) · [See mathematical changes](../docs/MathematicalChanges.md)
+[Read the paper](KS_spatial_refinement.pdf) · [Start with the TeX source](KS_spatial_refinement.tex) · [View the statement index](../docs/Correspondence.md) · [See mathematical changes](../docs/MathematicalChanges.md)
 
-This manuscript has its own sources, build directory and output. The [archived draft](../manuscript/KS_spatial_refinement_revised.tex) is preserved. The proof of (P) ends in §10. The revision omits the alternative response argument in §11 of the archive.
+This directory contains the paper and its build and verification scripts. The proof of (P) ends in §10. The [change log](../docs/MathematicalChanges.md) explains the omission of the alternative response argument in §11 of the original draft.
 
 The ten sections follow the machine-checked proof of (P). The [model audit](../docs/ModelAudit.md) explains the connection between the physical formulas and [the paper theorem](../KSRefinement/PaperStatement.lean). The [statement guide](../docs/StatementAudit.md) compares the eight named results with their Lean formulations. The [verification report](../docs/Verification.md) describes the scope of the checks.
 
@@ -14,7 +14,7 @@ Run the following from the repository root with pdfLaTeX, latexmk, Latin Modern 
 bash paper/build.sh
 ```
 
-The build uses a fresh temporary directory, a fixed timestamp and a path-independent PDF trailer. Two clean builds should agree byte for byte on the same TeX installation. Only the finished PDF is copied here. It never runs the archival build.
+The build uses a fresh temporary directory, a fixed timestamp and a path-independent PDF trailer. Two clean builds should agree byte for byte on the same TeX installation. Only the finished PDF is copied here.
 
 The [PDF text layer](copy-math.tex) supplies Unicode mappings for extended math glyphs. With Poppler installed, run `python3 paper/check_pdf.py` to check the extracted text. CI runs this after the build. It checks for empty pages, missing mathematical symbols, unexpected characters and unresolved references. Copying an equation still requires checking the layout of fractions, limits and scripts.
 
@@ -31,7 +31,7 @@ python3 paper/check.py "$manifest"
 rm -- "$manifest"
 ```
 
-[The source table](statements.tsv) lists the label, status, mathematical scope and declaration names. To regenerate the Markdown after editing the table, add `--write` to the Python command. Every entry from the main proof requires a compiled theorem. The headings in the closing notes may supply bibliographic context. The checker also requires labels for all headings, numbered equations and theorem environments, compares both archived files by hash, compares (P) verbatim and checks the reviewed physical definitions. Each old label is either retained or explained in the [list of omissions](omissions.tsv).
+[The source table](statements.tsv) lists the label, status, mathematical scope and declaration names. To regenerate the Markdown after editing the table, add `--write` to the Python command. Every entry from the main proof requires a compiled theorem. The headings in the closing notes may supply bibliographic context. The checker requires labels for all headings, numbered equations and theorem environments. It verifies the exact wording of (P) and the reviewed physical definitions using SHA-256 digests. Each entry in the [original label list](original-labels.txt) must appear in the paper or have an explanation in the [list of omissions](omissions.tsv).
 
 The index links each citation to the line where Lean located its identifier. It checks the spelling against the source, using the recorded columns. If an edit moves a declaration, rebuild the project and regenerate the Markdown.
 

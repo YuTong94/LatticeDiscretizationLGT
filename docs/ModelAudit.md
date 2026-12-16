@@ -1,6 +1,6 @@
 # Audit of the physical theorem
 
-This review starts with the definitions and quantifiers in [the archived draft, §1](../manuscript/KS_spatial_refinement_revised.tex#L51-L211). It follows the values used by the operator trace back to the link variables. The separate statement [`KS.Paper.theorem_P`](../KSRefinement/PaperStatement.lean) exposes the inputs and the two sums that enter the quotient. The [statement audit](StatementAudit.md) covers the theorem and the seven intermediate results. The equivalences below are mathematical checks of the model. The [kernel tests](KernelChecks.md) answer a different question about the proof terms.
+This review starts with the definitions and quantifiers in §1 of the [original draft](MathematicalChanges.md), now presented in [§1 of the paper](../paper/sections/01-model.tex). It follows the values used by the operator trace back to the link variables. The separate statement [`KS.Paper.theorem_P`](../KSRefinement/PaperStatement.lean) exposes the inputs and the two sums that enter the quotient. The [statement audit](StatementAudit.md) covers the theorem and the seven intermediate results. The equivalences below are mathematical checks of the model. The [kernel tests](KernelChecks.md) answer a different question about the proof terms.
 
 ## Data and quantifiers
 

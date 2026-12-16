@@ -1,6 +1,6 @@
 # Mathematical change log
 
-The reference text is the [archived TeX manuscript](../manuscript/KS_spatial_refinement_revised.tex) of 13 December 2026. Its SHA-256 is `77c3644f278855c2ebebbefdb23b54c5fc04395594cff75047541047fd8fa601`. Its [PDF](../manuscript/KS_spatial_refinement_revised.pdf) has SHA-256 `60ba9b6b198fefa64409d7683656587a46c008acb3ac11ad339f56076f383ff0`. Both files are preserved. Section and equation identifiers below refer to the original unless indicated otherwise.
+The original draft of 13 December 2026 is available in [commit `cd5cc7a`](https://github.com/YuTong94/LatticeDiscretizationLGT/commit/cd5cc7a693513104bdac05c2480533a42b8e4fd6). The SHA-256 of the TeX source is `77c3644f278855c2ebebbefdb23b54c5fc04395594cff75047541047fd8fa601`. The PDF has SHA-256 `60ba9b6b198fefa64409d7683656587a46c008acb3ac11ad339f56076f383ff0`. The [paper checker](../paper/check.py) uses the digest of the original statement through (P) and the [original labels](../paper/original-labels.txt), in source order. Section and equation identifiers below refer to the original unless indicated otherwise.
 
 ## Invariants of the revision
 

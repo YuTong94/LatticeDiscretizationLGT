@@ -9,7 +9,8 @@
 \definecolor{ink}{HTML}{163F56}
 \definecolor{cite}{HTML}{115852}
 \usepackage[colorlinks=true,linkcolor=ink,citecolor=cite,urlcolor=cite,bookmarksnumbered=true]{hyperref}
-\hypersetup{pdftitle={Spatial refinement of equal-time thermal Wilson loops},
+\hypersetup{pdftitle={Spatial Discretization Error Bounds for Equal-Time Thermal Correlations in Kogut--Susskind Lattice Gauge Theory},
+ pdfauthor={Yu Tong},
  pdfsubject={The SU(2) Kogut--Susskind Hamiltonian in two spatial dimensions}}
 \numberwithin{equation}{section}
 \newtheorem{theorem}{Theorem}[section]
@@ -53,13 +54,19 @@
 \thispagestyle{empty}
 
 \begin{center}
-  {\LARGE\bfseries Spatial refinement of equal-time\\[4pt] thermal Wilson loops\par}
-  \vspace{.9em}
-  {\large The \(\SU(2)\) Kogut--Susskind Hamiltonian in two spatial dimensions\par}
+  {\LARGE\bfseries Spatial Discretization Error Bounds for\\[2pt]
+    Equal-Time Thermal Correlations in\\[2pt]
+    Kogut--Susskind Lattice Gauge Theory\par}
+  \vspace{.5em}
+  {\large Pure \(\SU(2)\) theory in two spatial dimensions\par}
+  \vspace{.65em}
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}
+  {\large Yu Tong\footnote{All work was done by GPT-6.3.}\par}
 \end{center}
-\vspace{.6em}
 \begin{abstract}
-We prove convergence of equal-time thermal correlations of rectangular Wilson loops on a periodic square under dyadic spatial refinement. The side length, coupling, inverse temperature, contours and positive spatial flow times are fixed. For a lattice of spacing \(a\), the difference from the correlation on \emph{every} finer dyadic lattice is at most \(C\exp[-c\{\log(L/a)\}^{\kappa}]\) with \(\kappa=10^{-11}\). The same bound holds for the error relative to the limit. We use the exact transfer kernel of the interacting Hamiltonian to compare the two Gibbs laws on a common lattice. We then estimate how the discarded fluctuations change the flowed observables. This second comparison uses spatial averaging of the linear and quadratic parts of a conditional reconstruction and stability of the nonlinear Wilson flow after a short initial interval. The proof in Lean constructs the finite-lattice operators and derives both estimates from the physical parameters.
+We consider equal-time thermal correlations of rectangular Wilson loops on a periodic square. We successively halve the lattice spacing, keeping the side length, coupling, inverse temperature, contours and positive spatial flow times fixed. We prove that the correlation on a sufficiently fine lattice of spacing \(a\) differs from that on \emph{every} finer dyadic lattice by at most \(C\exp[-c\{\log(L/a)\}^{\kappa}]\) with \(\kappa=10^{-11}\). In particular, the correlations converge, and the same bound holds for the error relative to the limit.
+
+To evaluate the physical trace, we use the exact transfer kernel, i.e., the integral kernel for evolution in imaginary time under the interacting Hamiltonian. Together with the projection onto gauge-invariant states, this kernel determines the Gibbs measure on each lattice, i.e., the probability distribution of the gauge field in Euclidean spacetime. We first compare the distributions that the two measures induce on a common coarser lattice. We then estimate how the fluctuations discarded in passing to this lattice affect the loops. To do so, we reconstruct the fine field conditionally on a coarser field, estimate spatial averages of the linear and quadratic terms and use the stability of the nonlinear Wilson flow after a short initial interval. The proof in Lean constructs the finite-lattice operators and derives both estimates from the physical parameters.
 \end{abstract}
 \begingroup
 \small

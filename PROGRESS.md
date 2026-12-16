@@ -2,7 +2,7 @@
 
 ## Publication revision
 
-The proof of (P) now has a separate [70-page paper](paper/KS_spatial_refinement.pdf). Its ten sections use the machine-checked estimates, retaining the initial physical model and the full dyadic conclusion. The final comparison uses the [heat-to-loop estimate](KSRefinement/WilsonSpatialEstimate.lean) and [an exceptional event for the observable itself](KSRefinement/PhysicalComparisonBounds.lean). Both choices avoid extra hypotheses on the discarded fields. The archived manuscript and Section 11 are outside this revision.
+The [paper](paper/KS_spatial_refinement.pdf) presents the proof of (P). Its ten sections use the machine-checked estimates, retaining the initial physical model and the full dyadic conclusion. The final comparison uses the [heat-to-loop estimate](KSRefinement/WilsonSpatialEstimate.lean) and [an exceptional event for the observable itself](KSRefinement/PhysicalComparisonBounds.lean). Both choices avoid extra hypotheses on the discarded fields. The alternative proof in §11 of the original draft is outside this revision.
 
 ## Verification status
 
@@ -10,7 +10,7 @@ The [pinned audit](docs/Verification.md) covers 25,002 safe declarations in 1,67
 
 On the final proof at `fa2931a`, [Lean 4.36.0 and Nanoda 0.4.17](docs/KernelChecks.md#final-proof-and-revised-paper) accepted the same export of 89,443 declarations, including 67,287 theorems with dependencies. Lean’s bundled checker also accepted the export. The [structural comparison](docs/KernelChecks.md#comparing-terms-with-the-compiled-project) matched all declarations to the pinned build and detected both type-correct alterations of a control. The external manifest matched all 1,733 manuscript citations.
 
-The [separate typeset revision](paper/KS_spatial_refinement.pdf) retains the archived wording and displays of (P). The [correspondence](docs/Correspondence.md) links 260 labels to 1,733 distinct declarations at their source identifiers. The list includes 1,641 theorems, 26 fields of structures and 66 other declarations. Each row citing a field includes a theorem with the enclosing structure in its conclusion. Of the citations, 1,530 occur in the dependencies of `KS.Paper.theorem_P`. The other 203 are marked as separate checks. [The manuscript audit](paper/verify.sh) checks all cited dependencies for unexpected axioms and use of Section 11. Two clean builds produced identical PDFs. The revised pages were checked visually and the [text-layer check](paper/check_pdf.py) passed on all 70 pages.
+The [typeset paper](paper/KS_spatial_refinement.pdf) retains the archived wording and displays of (P). The [correspondence](docs/Correspondence.md) links 260 labels to 1,733 distinct declarations at their source identifiers. The list includes 1,641 theorems, 26 fields of structures and 66 other declarations. Each row citing a field includes a theorem with the enclosing structure in its conclusion. Of the citations, 1,530 occur in the dependencies of `KS.Paper.theorem_P`. The other 203 are marked as separate checks. [The manuscript audit](paper/verify.sh) checks all cited dependencies for unexpected axioms and use of Section 11. Two clean builds produced identical PDFs. The revised pages were checked visually and the [text-layer check](paper/check_pdf.py) passed on all pages.
 
 ## Results on 16 December 2026 UTC
 

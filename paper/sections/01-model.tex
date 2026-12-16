@@ -1,36 +1,44 @@
 \section{The model and the refinement theorem}\label{the-result-and-the-two-comparisons}
 
-What happens to a thermal Wilson loop when each spatial link is replaced by two links of half the length?
-Two effects enter the answer. Refinement changes the Gibbs measure, even on variables that describe large distances. It also introduces fluctuations on which the loop depends through the nonlinear smoothing of its sides. We compare the measures on a common lattice and estimate the effect of the fluctuations separately. The estimates are uniform in the number of refinements between the two lattices.
+The distinction between spatial and temporal discretization goes back to the first lattice formulations of gauge theory. In 1974 \href{https://doi.org/10.1103/PhysRevD.10.2445}{Wilson} used closed loops on a spacetime lattice to study confinement. A year later, Kogut and Susskind~\cite{KS} formulated the theory on a spatial lattice with continuous time. Their Hamiltonian lets us ask how much a thermal prediction changes when we refine only the spatial grid.
 
-\subsection{Hamiltonian and physical trace}\label{sec:hamiltonian}
+The effect of a finite lattice spacing depends both on the dynamics and on the resolution of the observable. In 1983 \href{https://doi.org/10.1016/0550-3213(83)90468-6}{Symanzik} proposed reducing discretization errors by adding terms to the lattice action. For Wilson loops one can also specify how finely the observable resolves the field. In 2010 L\"uscher~\cite{Luscher} studied how Wilson flow smooths a gauge field over a distance set by the flow time. \href{https://doi.org/10.1103/PhysRevD.107.034510}{Sakai and Sasaki} later tested a purely spatial flow for Wilson loops and glueball correlations. Spatial smoothing lets us keep every loop on a single time slice.
 
-Fix a square torus of side \(L>0\), inverse temperature \(\beta>0\), coupling \(G=g_3^2>0\) and initial spacing \(a_0>0\) with \(N_0=L/a_0\in\mathbb N\). At level \(n\ge0\) put
+We bound the change in equal-time thermal correlations of smoothed Wilson loops under any number of halvings of the lattice spacing. Consider the same physical rectangle on two grids. A single halving doubles the number of links along each side and introduces thermal fluctuations on the newly resolved scale. Those fluctuations can change both the distribution of the field at larger distances and the value of the loop after smoothing. We estimate these two effects separately, with a bound that depends on the coarser of the two spacings.
+
+\subsection{Defining the thermal state at fixed physical parameters}\label{sec:hamiltonian}
+
+To isolate spatial discretization error, we keep the physical volume, temperature and coupling fixed throughout the refinement. We work on a square torus of side \(L>0\) with inverse temperature \(\beta>0\), coupling \(G=g_3^2>0\) and initial spacing \(a_0>0\) satisfying \(N_0=L/a_0\in\mathbb N\). At level \(n\ge0\) put
 \[
    a=a_n=a_0\,2^{-n},\qquad N_a=L/a=N_0\,2^n,
    \qquad \Lambda_a=(\mathbb Z/N_a\mathbb Z)^2.
 \]
-A vertex \(x\) represents the physical point \(ax\) modulo \(L\). We use the positive links \((x,i)\) from \(x\) to \(x+\hat\imath\), \(i=1,2\), and one positively oriented elementary square based at each vertex. Denote these sets by \(\mathcal L_a\) and \(\mathcal P_a\). A link retains its direction and base point even when the period is one or two. Passing along it backwards uses the inverse matrix.
 
-A configuration \(U\in\mathcal U_a=\SU(2)^{\mathcal L_a}\) assigns a matrix \(U_e\) to every positive link. Products along a path are ordered from its initial vertex to its final vertex. Write \(U_p\) for the product around \(p\). We use product probability Haar measure \(dU\), the full kinematic space
+The lattice records both the position and orientation of each link. A vertex \(x\) represents the physical point \(ax\) modulo \(L\). We use the positive links \((x,i)\) from \(x\) to \(x+\hat\imath\), \(i=1,2\), and one positively oriented elementary square, or plaquette, based at each vertex. Denote these sets by \(\mathcal L_a\) and \(\mathcal P_a\). A link retains its direction and base point even when the period is one or two. Passing along it backwards uses the inverse matrix.
+
+A link matrix describes parallel transport between the color frames at its endpoints. A configuration \(U\in\mathcal U_a=\SU(2)^{\mathcal L_a}\) assigns a matrix \(U_e\) to every positive link. Products along a path are ordered from its initial vertex to its final vertex. Write \(U_p\) for the product around \(p\).
+
+Before imposing Gauss's law, we quantize each link independently. We use product probability Haar measure \(dU\), the full kinematic space
 \[
    \mathcal H_a=L^2(\mathcal U_a,dU)
        \simeq\bigotimes_{e\in\mathcal L_a} L^2(\SU(2)),
 \]
 and multiplication operators \(M_f\psi=f\psi\).
-For the Pauli matrices \(\sigma_\alpha\), let \(T_\alpha=-i\sigma_\alpha/2\).
+
+The electric energy measures how rapidly a wave function varies under rotations of a single link. For the Pauli matrices \(\sigma_\alpha\), let \(T_\alpha=-i\sigma_\alpha/2\).
 With \(U^{e,\alpha}(t)\) obtained from \(U\) by replacing \(U_e\) by \(e^{tT_\alpha}U_e\), set
 \[
    D_{e,\alpha} f(U)=\left.\frac{d}{dt} f(U^{e,\alpha}(t))\right|_{t=0},
    \qquad C_e=-\sum_{\alpha=1}^3D_{e,\alpha}^2 .
 \]
-In particular \(C_e\) acts by \(3/4\) on the fundamental matrix coefficients of link \(e\). We impose no spin cutoff.
+The Casimir \(C_e\) acts by \(3/4\) on the fundamental matrix coefficients of link \(e\). We impose no spin cutoff.
 
-The trace \(\tr_2\) is the ordinary two-dimensional matrix trace. In formulas involving group elements only, we also write \(\Tr\) for this trace. Define
+The magnetic energy measures how far the parallel transport around each plaquette departs from the identity. The trace \(\tr_2\) is the ordinary two-dimensional matrix trace. In formulas involving group elements only, we also write \(\Tr\) for this trace. Define
 \[
    q(u)=1-\tfrac12\tr_2 u,\qquad W_a(U)=\sum_{p\in\mathcal P_a} q(U_p).
 \]
-Our Kogut--Susskind Hamiltonian \cite{KS} has dimensionless bare coupling \(g_a^2=Ga\) and acts by
+
+The Kogut--Susskind Hamiltonian~\cite{KS} combines these two energies with coefficients set by the lattice spacing and the coupling. Its dimensionless bare coupling is \(g_a^2=Ga\), and it acts by
 \begin{equation}\tag{H}\label{eq:hamiltonian}
 \begin{aligned}
  H_a&=\frac{g_a^2}{2a}\sum_{e\in\mathcal L_a} C_e+
@@ -38,11 +46,11 @@ Our Kogut--Susskind Hamiltonian \cite{KS} has dimensionless bare coupling \(g_a^
     &=\frac G2\sum_{e\in\mathcal L_a} C_e + \frac4{Ga^2}M_{W_a}.
 \end{aligned}
 \end{equation}
-The electric coefficient stays fixed. The magnetic coefficient grows as \(a^{-2}\).
+The electric coefficient stays fixed, while the magnetic coefficient grows as \(a^{-2}\). Thus the same departure of a plaquette product from the identity costs more magnetic energy on a finer grid.
 
-A vertex gauge transformation \(g=(g_x)_{x\in\Lambda_a}\) sends \(U_{xy}\) to \(g_xU_{xy}g_y^{-1}\). Write \(\mathcal H_a^{\rm phys}\) for the closed subspace of \(\psi\) such that \(\psi(g\cdot U)=\psi(U)\) in \(L^2\) for every \(g\). Both terms of \eqref{eq:hamiltonian} commute with this action. We use the self-adjoint realization on that subspace. At fixed \(a\) the Gibbs operator is trace class and its trace is positive. We give the finite-lattice argument below, before making any estimates uniform in \(a\).
+Gauss's law in the absence of charges requires physical wave functions to be invariant under independent changes of color frame at every vertex. A vertex gauge transformation \(g=(g_x)_{x\in\Lambda_a}\) sends \(U_{xy}\) to \(g_xU_{xy}g_y^{-1}\). Write \(\mathcal H_a^{\rm phys}\) for the closed subspace of \(\psi\) such that \(\psi(g\cdot U)=\psi(U)\) in \(L^2\) for every \(g\). Both terms of \eqref{eq:hamiltonian} commute with this action. We use the self-adjoint realization on that subspace. At fixed \(a\) the Gibbs operator is trace class and its trace is positive. We prove these facts in \secref{exact-spacetime-representation} before seeking estimates uniform in \(a\).
 
-For bounded measurable gauge-invariant \(f\), the physical expectation is
+The thermal average therefore counts only physical states. For bounded measurable gauge-invariant \(f\), the physical expectation is
 \[
    \langle M_f\rangle_{\beta,a}
     =\frac{\Tr_{\mathcal H_a^{\rm phys}}(e^{-\beta H_a}M_f)}
@@ -50,9 +58,11 @@ For bounded measurable gauge-invariant \(f\), the physical expectation is
 \]
 Comparing these scalars requires no identification of physical Hilbert spaces at different cutoffs.
 
-\subsection{Spatial Wilson flow and the observable}\label{spatial-flow-observable}
+\subsection{Measuring the same smoothed loops on every lattice}\label{spatial-flow-observable}
 
-Equip the Lie algebra with the inner product
+Spatial Wilson flow lets us hold the resolution of the measurement fixed as the grid becomes finer. It smooths short-distance fluctuations within one spatial slice by decreasing the plaquette energy. The flow time sets the smoothing scale, so its normalization must be consistent across lattices.
+
+We normalize the gradient using the same generators as in the electric energy. Equip the Lie algebra with the inner product
 \(\langle X,Y\rangle_{\rm Cas}=-2\tr_2(XY)\).
 The three \(T_\alpha\) are orthonormal. Extend the metric by translation to the group and take the product metric on \(\mathcal U_a\). It is bi-invariant on each factor. With respect to this metric the spatial Wilson flow is the solution \(V(s)=\Phi_s^a(U)\) of
 \begin{equation}\tag{W}\label{eq:flow}
@@ -63,15 +73,16 @@ The three \(T_\alpha\) are orthonormal. Extend the metric by translation to the 
         (D_{e,\alpha}W_a)(V)\,T_\alpha V_e .
 \end{aligned}
 \end{equation}
-The smooth vector field on the compact product of groups gives a unique global flow, continuous in its initial data. Its derivative pairs with the gradient to give
+The smooth vector field on the compact product of groups gives a unique global flow, continuous in its initial data. Pairing the velocity with the gradient gives the energy dissipation identity
 \[
  \frac{d}{ds}W_a(V(s))=-\frac4{a^2}
    \sum_{e\in\mathcal L_a}\|\grad_e W_a(V(s))\|_{\rm Cas}^2 .
 \]
-Gauge transformations are isometries preserving \(W_a\). Uniqueness therefore gives \(\Phi_s^a(g\cdot U)=g\cdot\Phi_s^a(U)\).
 
-\paragraph{Normalization.}\label{sec:normalization}
-Identify a unit quaternion \(q_0+q_1\mathbf i+q_2\mathbf j+q_3\mathbf k\) with
+Smoothing commutes with changes of color frame. Gauge transformations are isometries preserving \(W_a\), so uniqueness gives \(\Phi_s^a(g\cdot U)=g\cdot\Phi_s^a(U)\).
+
+\paragraph{Flow time in lattice units.}\label{sec:normalization}
+The quaternion description makes the conversion from physical flow time to lattice units explicit. Identify a unit quaternion \(q_0+q_1\mathbf i+q_2\mathbf j+q_3\mathbf k\) with
 \[
  \begin{pmatrix}
  q_0+iq_1 & q_2+iq_3\\
@@ -80,26 +91,31 @@ Identify a unit quaternion \(q_0+q_1\mathbf i+q_2\mathbf j+q_3\mathbf k\) with
 \]
 Its half trace is \(q_0\). The imaginary axes correspond, in order, to \(i\sigma_3,i\sigma_2,i\sigma_1\). Thus the three rotations of half angle about those axes give the Pauli rotations with their order reversed and the parameter negated. Each sign occurs twice in \(C_e\). Each \(T_\alpha\) has length \(1/2\) in the unit round metric, so the Casimir metric is four times the round metric. The gradient in \eqref{eq:flow} is one quarter of the round gradient. In round coordinates the equation is consequently negative gradient flow at lattice time \(s/a^2\).
 
-The spatial comparison in \secref{a-deterministic-comparison-for-the-original-spatial-wilson-flow} uses this full nonlinear flow.
+Halving the spacing therefore quadruples the flow time in lattice units for the same physical measurement. This is the scaling of diffusion, for which the smoothing distance grows as the square root of time. The comparison in \secref{a-deterministic-comparison-for-the-original-spatial-wilson-flow} treats the full nonlinear flow.
 
-\paragraph{The insertion.}\label{sec:insertion}
-Fix a finite list of closed rectangular contours \(\gamma_i\) on the initial grid and flow times \(s_i>0\). At level \(n\), multiply the integer base coordinates and the two side lengths in initial grid units by \(2^n\). This subdivides each side without moving the physical contour. One can start at the lower left and traverse the bottom and right sides, followed by the top and left in reverse. Cyclic reordering and reversal preserve the trace. The contours may overlap, and entries of the list may repeat.
+\paragraph{Fixed contours and equal-time insertions.}\label{sec:insertion}
+Refinement subdivides each side of a loop without moving the physical contour. Fix a finite list of closed rectangular contours \(\gamma_i\) on the initial grid and flow times \(s_i>0\). At level \(n\), multiply the integer base coordinates and the two side lengths in initial grid units by \(2^n\). One can start at the lower left and traverse the bottom and right sides, followed by the top and left in reverse. Cyclic reordering and reversal preserve the trace. The contours may overlap, and entries of the list may repeat.
 
-For the ordered product \(\Hol_\gamma\) along a contour set
+The Wilson loop records the normalized color trace of transport around the contour after smoothing. For the ordered product \(\Hol_\gamma\) along a contour set
 \[
  \mathcal W_{\gamma,s}^a(U)=\tfrac12\tr_2\Hol_\gamma(\Phi_s^a(U)),
  \qquad F_a(U)=\prod_{i=1}^m\mathcal W_{\gamma_i,s_i}^a(U).
 \]
-Under a gauge transformation each closed product changes by conjugation at its base point. Each loop is real, gauge invariant and bounded in absolute value by one. The flowed link operator on \(\mathcal H_a\otimes\mathbb C^2\) multiplies a vector-valued wave function by \([\Phi_s^a(U)]_e\). Taking the indicated products and traces gives scalar multipliers on \(\mathcal H_a^{\rm phys}\). Our observable is
+Under a gauge transformation the changes of frame at successive vertices cancel, leaving only conjugation at the base point. Each loop is real, gauge invariant and bounded in absolute value by one.
+
+The thermal correlation averages the product of the loops evaluated on a single configuration. The flowed link operator on \(\mathcal H_a\otimes\mathbb C^2\) multiplies a vector-valued wave function by \([\Phi_s^a(U)]_e\). Taking the indicated products and traces gives scalar multipliers on \(\mathcal H_a^{\rm phys}\). Our observable is
 \begin{equation}\tag{C}\label{eq:correlation}
  C_a=\langle M_{F_a}\rangle_{\beta,a}
    =\frac{\Tr_{\mathcal H_a^{\rm phys}}\!
        \left(e^{-\beta H_a}\prod_{i=1}^m M_{\mathcal W^a_{\gamma_i,s_i}}\right)}
       {\Tr_{\mathcal H_a^{\rm phys}}(e^{-\beta H_a})}.
 \end{equation}
-All factors depend on the same initial configuration. The \(s_i\) are spatial smoothing times \cite{Luscher}. The correlation is equal-time even when they differ.
+The \(s_i\) are spatial smoothing times. Different choices probe the same field at different resolutions, so the correlation remains equal-time even when they differ.
 
-\subsection{Quantitative convergence along dyadic refinements}\label{spatial-convergence}
+\Needspace{15\baselineskip}
+\subsection{Main result}\label{spatial-convergence}
+
+We now state our main result.
 
 \begin{theorem}[Spatial refinement]\label{thm:main}
 {\upshape
@@ -119,24 +135,27 @@ The correlations converge to a real number \(C_\infty\), with
 One may take \(\kappa=10^{-11}\).
 \end{theorem}
 
-The decisive quantifier in \eqref{eq:P} is the one over all \(n'\ge n\).
-Indeed, \(\log(L/a_n)=\log N_0+n\log 2\) tends to infinity, so the uniform estimate gives the Cauchy property. Letting \(n'\to\infty\) at fixed \(n\) gives \eqref{eq:Plimit} with the same constants. The proof gives no numerical threshold for a prescribed error.
+The important point in \eqref{eq:P} is that the same bound holds for all \(n'\ge n\). Once we fix the coarser lattice, we may halve the spacing once or arbitrarily many times without changing the estimate. Since \(\log(L/a_n)=\log N_0+n\log 2\) tends to infinity, the correlations form a Cauchy sequence. Letting \(n'\to\infty\) at fixed \(n\) gives \eqref{eq:Plimit} with the same constants. The proof gives no numerical threshold for a prescribed error.
 
-The limit concerns the prescribed equal-time scalars along this dyadic sequence. We leave open the construction of a continuum Gibbs operator, independence of the regulator or refinement sequence, the case of zero flow time and convergence of dynamical correlations.
+The limit describes these equal-time correlations along the specified dyadic sequence. We leave open the construction of a continuum Gibbs operator, independence of the regulator or refinement sequence, the case of zero flow time and convergence of dynamical correlations.
 
-\subsection{From the Hamiltonian to an exact spacetime law}\label{exact-spacetime-representation}
+\subsection{The physical trace and its Euclidean representation}\label{exact-spacetime-representation}
 
-We first work at a single spacing \(r\). Constants in this subsection alone need not be uniform in the number of links. Write \(H_r=E+V\), with \(E\) electric and \(V\) the magnetic multiplication operator.
+At fixed lattice spacing \(r\), the thermal trace over physical states is well defined and admits an exact Euclidean representation. In this representation we average over gauge fields on a sequence of time slices and evaluate all the loops on a single slice. We can choose the number of slices freely without changing the correlation.
+
+The first issue is convergence of the trace. Even a single link admits infinitely many electric excitations. Write \(H_r=E+V\), with \(E\) electric and \(V\) the magnetic multiplication operator. We use the growth of the electric energy to prove summability of the Gibbs weights and to construct the heat kernel of the interacting Hamiltonian. The constants in this subsection may depend on the number of links.
+
+The second issue is how to impose Gauss's law in the Euclidean representation. The heat kernel describes evolution on the full space of link wave functions, whereas only gauge-invariant states enter the physical trace. We will see that averaging over the relative color frames of successive slices projects onto precisely these states.
 
 \begin{proposition}[Fixed lattice]\label{prop:fixed}
 The closure of \eqref{eq:hamiltonian} on polynomials in the real quaternion coordinates is nonnegative and self-adjoint. The gauge-invariant subspace reduces this operator. For \(t>0\) its full heat operator has a continuous, symmetric, strictly positive kernel \(K_r(t;U,U')\) with respect to probability Haar measure. Its full Gibbs weights are summable.
 \end{proposition}
 
 \begin{proof}
-Put \(D=4|\mathcal L_r|\). Let \(P_d\) project orthogonally onto the space \(\mathcal F_d\) of polynomials of total degree at most \(d\) on the product of spheres. The union is uniformly dense in the continuous functions, since the coordinates separate points and the algebra is closed under conjugation. Counting monomials gives \(\dim\mathcal F_d\le(1+d)^D\).
+We organize the states by polynomial degree so that we can compare their number with their electric energy. Put \(D=4|\mathcal L_r|\). Let \(P_d\) project orthogonally onto the space \(\mathcal F_d\) of polynomials of total degree at most \(d\) on the product of spheres. The union is uniformly dense in the continuous functions, since the coordinates separate points and the algebra is closed under conjugation. Counting monomials gives \(\dim\mathcal F_d\le(1+d)^D\).
 
-\paragraph{The electric spectrum.}\label{sec:electric-spectrum}
-The link derivatives preserve degree and are skew-symmetric by Haar invariance. The electric energy can therefore be diagonalized on each difference \(\mathcal F_d\ominus\mathcal F_{d-1}\). For a real linear coordinate \(X_v(u)=v\cdot u\) of one quaternion, the tangent frame gives
+\paragraph{Electric energy at high degree.}\label{sec:electric-spectrum}
+The minimum electric energy of the states added at each degree grows at least linearly in that degree. The link derivatives preserve degree and are skew-symmetric by Haar invariance. The electric energy can therefore be diagonalized on each difference \(\mathcal F_d\ominus\mathcal F_{d-1}\). For a real linear coordinate \(X_v(u)=v\cdot u\) of one quaternion, the tangent frame gives
 \[
  C_e X_v=\tfrac34 X_v,\qquad
  \sum_\alpha D_{e,\alpha} X_v\,D_{e,\alpha} X_w
@@ -146,124 +165,133 @@ In a monomial \(m\) with \(n_e\) factors on link \(e\), the first identity contr
 \[
  E m=\frac G8\sum_e n_e(n_e+2)m\pmod{\mathcal F_{d-1}} .
 \]
-Pair an eigenvector in the degree \(d\) difference with a degree \(d\) monomial for which the pairing is nonzero. The lower-degree terms vanish, so the eigenvalue lies between \(Gd/8\) and \(Gd(d+2)/8\). Constants have eigenvalue zero. In particular,
+To read off the energy, pair an eigenvector in the degree \(d\) difference with a degree \(d\) monomial for which the pairing is nonzero. By symmetry of the electric operator and orthogonality to the lower-degree terms, the eigenvalue equals the displayed leading coefficient. It lies between \(Gd/8\) and \(Gd(d+2)/8\). Constants have eigenvalue zero. In particular,
 \[
  \operatorname{Re}\langle u,Eu\rangle\ge(Gd/8)\|u\|_2^2
  \qquad(u\text{ polynomial},\ u\perp\mathcal F_d).
 \]
 
-\paragraph{The resolvent.}\label{sec:resolvent}
-Let \(A=1+E+V\) on the polynomial domain. The multiplier \(V\) is bounded, nonnegative and raises degree by at most four. Thus \(\|Au\|_2\ge\|u\|_2\). To see that the range is dense, let \(x\) be orthogonal to it and test against \(A P_d x\). Only \(V\) can cross the degree cutoff, so
+\paragraph{Self-adjointness and the physical subspace.}\label{sec:resolvent}
+We construct the resolvent to identify the self-adjoint Hamiltonian determined by the polynomial domain. Let \(A=1+E+V\) on this domain. The multiplier \(V\) is bounded, nonnegative and raises degree by at most four because a plaquette contains four link factors. Thus \(\|Au\|_2\ge\|u\|_2\). To see that the range is dense, let \(x\) be orthogonal to it and test against \(A P_d x\). Only \(V\) can cross the degree cutoff, so
 \[
  \|P_d x\|_2^2\le\|V\|\|x\|_2\|(1-P_d)x\|_2 .
 \]
-Letting \(d\to\infty\) gives \(x=0\). The inverse extends to a symmetric contraction \(R\) with \(\|Rx\|_2^2\le\operatorname{Re}\langle Rx,x\rangle\). Its range contains the polynomials, so it is injective. The closure of the polynomial graph is
+Letting \(d\to\infty\) gives \(x=0\).
+
+The inverse on this dense range determines the closure of the Hamiltonian. It extends to a symmetric contraction \(R\) with \(\|Rx\|_2^2\le\operatorname{Re}\langle Rx,x\rangle\). Its range contains the polynomials, so it is injective. The closure of the polynomial graph is
 \[
  \{(u,v):R(u+v)=u\}.
 \]
 Indeed the relation is closed and holds on polynomials. Conversely, \(Ap_j\to u+v\) implies \(p_j\to u\) and \(H_r p_j\to v\). The resulting operator \(R^{-1}-1\) is nonnegative and symmetric. Testing any adjoint pair \((u,v)\) against \((Ry,y-Ry)\) for all \(y\) gives \(R(u+v)=u\), proving self-adjointness.
 
-Put \(Q_d=1-P_d\). Testing \((1+E)Rx=x-VRx\) above degree \(d\), first for \(x\) in the range of \(A\) and then by continuity, yields
+The electric lower bound makes the resolvent compact by suppressing its high-degree part. Put \(Q_d=1-P_d\). Testing \((1+E)Rx=x-VRx\) above degree \(d\), first for \(x\) in the range of \(A\) and then by continuity, yields
 \[
  (1+Gd/8)\|Q_dRx\|_2\le \|Q_d(x-VRx)\|_2 .
 \]
-Hence \(P_dR\to R\) in operator norm. Vertex gauge transformations preserve the polynomial domain and commute with both terms of \(H_r\), so they commute with \(R\). The compact symmetric operator \(R\) preserves the physical space and its orthogonal complement. Its restriction gives the physical Hamiltonian by the same inverse construction. In each space we have a complete orthonormal basis of energy eigenvectors.
+Hence \(P_dR\to R\) in operator norm.
 
-\paragraph{Summing the eigenvalues.}\label{sec:spectral-sum}
-For a normalized eigenpair \((\lambda,\psi)\) put \(u_d=\|Q_d\psi\|_2\). Apply the preceding estimate with \(x=(1+\lambda)\psi\). Since \(Q_d V P_{d-4}=0\),
+Gauge symmetry allows us to restrict this construction to physical states. Vertex gauge transformations preserve the polynomial domain and commute with both terms of \(H_r\), so they commute with \(R\). The compact symmetric operator \(R\) preserves the physical space and its orthogonal complement. Its restriction gives the physical Hamiltonian by the same inverse construction. In each space we have a complete orthonormal basis of energy eigenvectors.
+
+\paragraph{Summability of the Gibbs weights.}\label{sec:spectral-sum}
+The resolvent estimate controls the high-degree tail of each eigenstate in terms of its energy. For a normalized eigenpair \((\lambda,\psi)\) put \(u_d=\|Q_d\psi\|_2\). Apply the preceding estimate with \(x=(1+\lambda)\psi\). Since \(Q_d V P_{d-4}=0\),
 \[
  (1+Gd/8)u_d\le(1+\lambda+\|V\|)u_{d-4},\qquad d\ge4 .
 \]
 For each integer \(k\ge0\), iteration gives \(u_d\le C_k(1+\lambda)^k(1+d)^{-k}\), using \(u_d\le1\) at small \(d\).
 
-Take the full eigenbasis \(\psi_j\) with energies \(\lambda_j\). The case \(k=1\) gives each state a cutoff \(d_j\) such that \(1+d_j\le C(1+\lambda_j)\) and \(4\|P_{d_j}\psi_j\|_2^2\ge1\). By Parseval, \(\sum_j\|P_d\psi_j\|_2^2=\dim\mathcal F_d\). Summing the nonnegative terms over all cutoffs gives
+The dimension of each polynomial space now limits how many orthogonal states can have substantial weight there. Take the full eigenbasis \(\psi_j\) with energies \(\lambda_j\). The case \(k=1\) gives each state a cutoff \(d_j\) such that \(1+d_j\le C(1+\lambda_j)\) and \(4\|P_{d_j}\psi_j\|_2^2\ge1\). By Parseval, \(\sum_j\|P_d\psi_j\|_2^2=\dim\mathcal F_d\). Summing the nonnegative terms over all cutoffs gives
 \[
  \sum_j(1+\lambda_j)^{-D-2}
  \le 4 C^{D+2}\sum_{d\ge0}\frac{\dim\mathcal F_d}{(1+d)^{D+2}}<\infty .
 \]
-Thus the full Gibbs weights are summable even after multiplication by any fixed power of \(1+\lambda_j\).
+Thus the full Gibbs weights are summable even after multiplication by any fixed power of \(1+\lambda_j\). The sum over the physical sector is finite as well, since we can complete its energy basis with one from the orthogonal complement. The constant wave function is a nonzero physical state, so at least one strictly positive Gibbs weight enters the physical trace.
 
-\paragraph{The heat series.}\label{sec:heat-series}
-On \(\mathcal F_d\), point evaluation has squared norm at most \(\dim\mathcal F_d\). Indeed, independent link translations preserve this space and its \(L^2\) norm, so the sum of squares of an orthonormal basis is constant and equals its integral. Each link derivative preserves degree and has \(L^2\) operator norm at most \(1+d\) by the electric upper bound. In the expansion of \(\psi\) by successive differences \(P_{d+1}\psi-P_d\psi\), each difference has \(L^2\) norm at most \(u_d\). Taking \(k\) large therefore gives uniform convergence of the polynomial approximations, also after one or two derivatives along any one link generator. This supplies continuous representatives satisfying the Hamiltonian equation pointwise, with \(\|\psi\|_\infty\le C(1+\lambda)^{D+2}\).
+\paragraph{A continuous heat kernel.}\label{sec:heat-series}
+To evaluate the thermal trace on the diagonal of a kernel, we need pointwise control of the eigenfunctions. On \(\mathcal F_d\), point evaluation has squared norm at most \(\dim\mathcal F_d\). Indeed, independent link translations preserve this space and its \(L^2\) norm, so the sum of squares of an orthonormal basis is constant and equals its integral. Each link derivative preserves degree and has \(L^2\) operator norm at most \(1+d\) by the electric upper bound. In the expansion of \(\psi\) by successive differences \(P_{d+1}\psi-P_d\psi\), each difference has \(L^2\) norm at most \(u_d\). Taking \(k\) large therefore gives uniform convergence of the polynomial approximations, also after one or two derivatives along any one link generator. This supplies continuous representatives satisfying the Hamiltonian equation pointwise, with \(\|\psi\|_\infty\le C(1+\lambda)^{D+2}\).
 
-Consequently, for \(t>0\) the series for the kernel
+We call the heat kernel the transfer kernel because it supplies the weight coupling two successive slices in imaginary time. Exponential suppression of high energies dominates the polynomial growth above. Hence, for \(t>0\) the series
 \[
  K_r(t;U,U')=\sum_j e^{-t\lambda_j}\psi_j(U)\overline{\psi_j(U')}
 \]
 converges absolutely and uniformly in the two configurations. Its entries are analytic in positive time by the same majorant on each closed right half-plane \(\operatorname{Re}t\ge\epsilon>0\). The heat operator commutes with vertex gauge transformations, so its continuous kernel is invariant under simultaneous transformations of both arguments.
 
-\paragraph{Positivity and contraction.}\label{sec:heat-max}
-For polynomial data the coefficients against \(\psi_j\) decay as \(O_k((1+\lambda_j)^{-k})\) for every \(k\), by applying \(A^k\) to the polynomial. Hence its eigenfunction expansion converges uniformly. The finite linear combinations of eigenfunctions are therefore uniformly dense in the continuous functions.
+\paragraph{Nonnegative weights for Euclidean evolution.}\label{sec:heat-max}
+To use the heat kernel as a probability weight, we must show that it is pointwise nonnegative. We first approximate continuous initial data uniformly by finite sums of eigenfunctions. For polynomial data the coefficients against \(\psi_j\) decay as \(O_k((1+\lambda_j)^{-k})\) for every \(k\), by applying \(A^k\) to the polynomial. Hence its eigenfunction expansion converges uniformly. The uniform density of polynomials gives the desired approximation.
 
-For such a finite combination the heat equation holds pointwise. Since \(V\ge0\), the minimum principle preserves any nonpositive lower bound on the real part. Applying it after a constant phase rotation gives contraction in the supremum norm. Both bounds extend by uniform density to all continuous data. The contraction and continuity in time on finite combinations give strong continuity at zero. Testing the continuous kernel against continuous functions now gives reality and nonnegativity everywhere, using full support of Haar measure. Hermitian symmetry becomes symmetry.
+The minimum principle gives positivity preservation and contraction for these finite sums, which solve the heat equation pointwise. Since \(V\ge0\), any nonpositive lower bound on the real part persists. Applying this statement after a constant phase rotation gives contraction in the supremum norm. Both bounds extend by uniform density to all continuous data. The contraction and continuity in time on finite combinations give strong continuity at zero. Testing the continuous kernel against continuous functions now gives reality and nonnegativity everywhere, using full support of Haar measure. Hermitian symmetry becomes symmetry.
 
 \paragraph{Strict positivity.}\label{sec:strict-heat}
-The diagonal is positive, since the constant function has a uniformly convergent eigenfunction expansion. If \(K_r(t;U,U')=0\), composition and diagonal positivity at \(U'\) force \(K_r(s;U,U')=0\) for \(0<s<t\). Indeed a positive value would give a positive integrand on a neighborhood of \(U'\). Analyticity then gives a zero at \(2t\) as well. Consequently positivity at time \(t\) is transitive, since two positive entries through a common intermediate point give a positive entry at \(2t\). It defines an equivalence relation with open classes. The product of spheres is connected, so there is just one class.
+Connectedness of the configuration space extends strict positivity from the diagonal to every pair of configurations. At each point some eigenfunction is nonzero, since the constant function has a uniformly convergent eigenfunction expansion. The diagonal is therefore positive. If \(K_r(t;U,U')=0\), composition and diagonal positivity at \(U'\) force \(K_r(s;U,U')=0\) for \(0<s<t\). Indeed a positive value would give a positive integrand on a neighborhood of \(U'\). Analyticity then gives a zero at \(2t\) as well. Consequently positivity at time \(t\) is transitive, since two positive entries through a common intermediate point give a positive entry at \(2t\). It defines an equivalence relation with open classes. The product of spheres is connected, so there is just one class.
 \end{proof}
 
-\paragraph{The two traces.}\label{sec:color-trace}
-The quaternion representation in \secref{spatial-flow-observable} is a continuous multiplicative bijection from a compact space to a Hausdorff space. Its inverse is continuous. It carries Haar probability to Haar probability, since translation invariance and mass one are preserved in both directions.
+\paragraph{From the color trace to a physical observable.}\label{sec:color-trace}
+The two traces in the correlation serve different purposes. The color trace turns parallel transport into a scalar function of the links. The Hilbert space trace averages this function over physical states with their thermal weights.
 
-For a path \(\gamma\), let \(\widehat U_\gamma(s)\) act on two-component \(L^2\) functions by multiplication by the flowed holonomy. The matrix preserves the pointwise norm. Joining paths composes these bounded operators in path order, and reversal gives the inverse. With \(\iota_j f=f e_j\) and \(\pi_j\) the \(j\)-th coordinate projection in the standard basis of \(\mathbb C^2\), a closed path gives
+The passage from quaternion coordinates to matrices preserves the link measure. The quaternion representation in \secref{spatial-flow-observable} is a continuous multiplicative bijection from a compact space to a Hausdorff space. Its inverse is continuous. It carries Haar probability to Haar probability, since translation invariance and mass one are preserved in both directions.
+
+We take the color trace at each fixed configuration before averaging over the field. For a path \(\gamma\), let \(\widehat U_\gamma(s)\) act on two-component \(L^2\) functions by multiplication by the flowed holonomy. The matrix preserves the pointwise norm. Joining paths composes these bounded operators in path order, and reversal gives the inverse. With \(\iota_j f=f e_j\) and \(\pi_j\) the \(j\)-th coordinate projection in the standard basis of \(\mathbb C^2\), a closed path gives
 \[
  \frac12\sum_{j=1}^2\pi_j\widehat U_\gamma(s)\iota_j f
  =\mathcal W_{\gamma,s}^{r} f .
 \]
-Each term takes one diagonal entry at the same \(U\). Gauge invariance of their sum gives the physical multiplier. Taking this normalized trace for each loop and composing the resulting multipliers gives the insertion in \eqref{eq:correlation}. We next compute the Hilbert space trace.
+Each term takes one diagonal entry at the same \(U\). Gauge invariance of their sum gives the physical multiplier. Taking this normalized trace for each loop and composing the resulting multipliers gives the insertion in \eqref{eq:correlation}.
 
-\paragraph{The projection at each slab.}\label{sec:temporal-projection}
-Let \(T\) be any positive integer and \(t=\beta/T\). Take spatial configurations \(U_\ell\) on the slices and one temporal link \(v_{\ell,x}\) per vertex in each slab, with cyclic indices. Relative to product probability Haar measure set
+\paragraph{Imposing Gauss's law between time slices.}\label{sec:temporal-projection}
+For the Hilbert space trace we divide the Euclidean time circle into slabs and average over the relative color frames of neighboring slices. Let \(T\) be any positive integer and \(t=\beta/T\). Take spatial configurations \(U_\ell\) on the slices and one temporal link \(v_{\ell,x}\) per vertex in each slab, with cyclic indices. Each temporal link relates the frames at the same spatial vertex on successive slices. The cyclic identification closes the evolution into a trace. We define the Euclidean Gibbs measure relative to product Haar probability by
 \begin{equation}\label{eq:slab-law}
  d\mathbb P_{r,T}
  =\frac1{Z_r}\prod_{\ell=0}^{T-1}
   K_r(t;U_\ell,v_\ell\cdot U_{\ell+1})\,dU_\ell\,dv_\ell,
  \qquad Z_r=\Tr_{\mathcal H_r^{\rm phys}}e^{-\beta H_r}.
 \end{equation}
-Each \(v_\ell\) occurs just once. Integration replaces its factor by
+
+Integration over the temporal links projects the heat operator onto gauge-invariant states. Each \(v_\ell\) occurs just once, so integration replaces its factor by
 \[
  J_t(U,V)=\int K_r(t;U,g\cdot V)\,\dd g.
 \]
-This kernel is symmetric and invariant in each argument separately. On a physical energy eigenfunction \(\phi_j\) of energy \(E_j\) it acts by \(e^{-tE_j}\), since the Haar average acts as the identity there. Integrating the remaining spatial variables except \(U_0\) gives the diagonal of the \(T\)-fold composition of \(J_t\).
+The Haar average fixes every invariant function and has invariant range. The gauge action is unitary and Haar measure is invariant under inversion, so this projection is orthogonal. Since the heat operator commutes with gauge transformations, the projected kernel is symmetric and invariant in each argument separately. On a physical energy eigenfunction \(\phi_j\) of energy \(E_j\) it acts by \(e^{-tE_j}\). Integrating the remaining spatial variables except \(U_0\) gives the diagonal of the \(T\)-fold composition of \(J_t\).
 
-\paragraph{The diagonal at half time.}\label{sec:half-heat}
-For almost every \(U\), the rows of \(J_t^T\) and \(J_{\beta/2}^2\) at \(U\) have identical coefficients in the countable physical basis. Invariance makes them equal in \(L^2\). Continuity and full support give equality at \emph{every} endpoint, in particular at \(U\). By symmetry and Parseval, for almost every \(U\),
+\paragraph{Evaluating the trace on the diagonal.}\label{sec:half-heat}
+Splitting the evolution into two equal halves expresses the diagonal as a squared norm. This step requires care because equality almost everywhere on the product space alone would leave the diagonal undetermined. For almost every \(U\), the rows of \(J_t^T\) and \(J_{\beta/2}^2\) at \(U\) have identical coefficients in the countable physical basis, since both compositions multiply each eigenfunction by the same Gibbs weight. Invariance makes them equal in \(L^2\). Continuity and full support give equality at \emph{every} endpoint, in particular at \(U\). By symmetry and Parseval, for almost every \(U\),
 \[
  J_t^T(U,U)
  =\int |J_{\beta/2}(U,V)|^2\,\dd V
  =\sum_j e^{-\beta E_j}|\phi_j(U)|^2 .
 \]
-Thus the unnormalized time-zero measure is a sum of positive measures, independent of \(T\). Its total mass is finite and positive by continuity and strict positivity of the kernels. Integrating the sum gives \(Z_r=\sum_j e^{-\beta E_j}\), proving the physical trace assertion.
+Thus the unnormalized time-zero measure is a sum of positive measures, independent of \(T\). Its total mass is finite and positive by continuity and strict positivity of the kernels. Integrating the sum gives \(Z_r=\sum_j e^{-\beta E_j}\), which verifies the normalization of the Euclidean Gibbs measure.
 
-For a bounded insertion \(M\) and any physical orthonormal basis \((e_i)\), Parseval gives
+Absolute convergence makes the thermal average independent of the basis used to take the trace. For a bounded insertion \(M\) and any physical orthonormal basis \((e_i)\), Parseval gives
 \[
  \sum_i |\langle e_i,\phi_j\rangle\langle M^*\phi_j,e_i\rangle|
  \le \sum_i\bigl(|\langle e_i,\phi_j\rangle|^2+
                   |\langle M^*\phi_j,e_i\rangle|^2\bigr)
  \le 1+\|M^*\|^2.
 \]
-Multiplying by \(e^{-\beta E_j}\) and summing in \(j\) justifies interchanging the sums in the trace of \(e^{-\beta H_r}M\). With \(M=M_{F_r}\) this gives \(C_r=\E_{r,T} F_r(U_0)\), independently of the bases in \eqref{eq:correlation}.
+Multiplying by \(e^{-\beta E_j}\) and summing in \(j\) justifies interchanging the sums in the trace of \(e^{-\beta H_r}M\). With \(M=M_{F_r}\) the resulting sum integrates the loop product against the time-zero density above. Dividing by the partition function gives \(C_r=\E_{r,T} F_r(U_0)\), independently of the bases in \eqref{eq:correlation}.
 
-\subsection{Two comparisons on one lattice}\label{why-a-common-intermediate-scale-helps}
+\subsection{Comparing the Gibbs measures and the Wilson loops}\label{why-a-common-intermediate-scale-helps}
 
-For \(r=a,h\), take \(T=\beta/(c_0r)\). Choose \(c_0>0\) small with \(\beta/(c_0a_0)\) integral. Write \(\E_r\) for the resulting expectation and \(K_r(U,U')=K_r(c_0r;U,U')\) for the slab kernel. By \eqref{eq:slab-law} there is no time discretization error.
+The two Gibbs measures are defined on different sets of links, so we compare the distributions they induce on a common coarser grid. A coarse link summarizes parallel transport along nearby fine paths with the same endpoints. This averaging discards information that may affect the subsequent Wilson flow. We therefore also have to compare the values of the loops before and after coarse graining.
 
-Choose an aligned intermediate spacing \(b\) with \(h\le a\ll b\ll L\). Let \(B_{r,b}\) be the successive gauge-covariant blocking maps to this lattice and \(\mu_{r,b}\) the law of the resulting links. Write \(F_b(B_{r,b})\) for the flowed insertion on their spatial slice at Euclidean time zero. Inserting these two coarse expectations between \(C_a\) and \(C_h\) gives
+The exact trace formula lets us choose the slab width in proportion to the spatial spacing. For \(r=a,h\), take \(T=\beta/(c_0r)\). Choose \(c_0>0\) small with \(\beta/(c_0a_0)\) integral. Write \(\E_r\) for the resulting expectation and \(K_r(U,U')=K_r(c_0r;U,U')\) for the slab kernel. Each slab uses the exact interacting heat kernel, so \eqref{eq:slab-law} introduces no time discretization error.
+
+We use the loop product on the common lattice to compare the two distributions. Choose an aligned intermediate spacing \(b\) with \(h\le a\ll b\ll L\). Write \(B_{r,b}\) for the map to this lattice obtained by composing the gauge-covariant blocking maps in \secref{compatible-blocking-and-gauge-conventions}, and \(\mu_{r,b}\) for the law of the resulting links. Let \(F_b(B_{r,b})\) denote the flowed insertion on their spatial slice at Euclidean time zero. Inserting the two coarse expectations between \(C_a\) and \(C_h\) gives
 \begin{equation}\tag{A}\label{eq:A}
 \begin{aligned}
  |C_a-C_h| \le {}&2d_{\TV}(\mu_{a,b},\mu_{h,b})\\
    &+\E_a|F_a-F_b(B_{a,b})|+\E_h|F_h-F_b(B_{h,b})| .
 \end{aligned}
 \end{equation}
-Here \(d_{\TV}(\mu,\nu)=\sup_D|\mu(D)-\nu(D)|\) over measurable events. The factor two comes from \(|F_b|\le1\). Each expectation couples the fine configuration to its own image, using the very map that defines the corresponding law in the first term.
+Here \(d_{\TV}(\mu,\nu)=\sup_D|\mu(D)-\nu(D)|\) over measurable events. The factor two comes from \(|F_b|\le1\). Each expectation pairs a fine configuration with its own image under the map that defines the corresponding law in the first term.
 
 \paragraph{The change of law.}\label{sec:change-law}
-Sections~2--6 compare the effective actions on configurations with small plaquettes. They use finite Taylor coefficients, control the remainders per cell and bound the probability of the first failure of regularity by reflection positivity for the original measure. At the rounded scale \(b/L\asymp(a/L)^{1/64}\) chosen in \eqref{eq:L0}, the total variation error is \(O((a/L)^{1/32})\).
+The first term measures how much the fine fluctuations affect the distribution of the retained links. Sections~2--6 compare the effective actions on configurations whose plaquette products are close to the identity. They use finite Taylor coefficients, control the remainders per cell and bound the probability of the first failure of regularity by reflection positivity for the original measure. At the rounded scale \(b/L\asymp(a/L)^{1/64}\) chosen in \eqref{eq:L0}, the total variation error is \(O((a/L)^{1/32})\).
 
 \paragraph{The change of observable.}\label{sec:change-observable}
-Sections~7--9 reconstruct the discarded fields from a coarser mesh \(S\), separate their linear and quadratic parts, and compare their heat averages on the spatial slice. A short-time estimate followed by stability for the nonlinear flow gives an error small outside an exceptional set. The choice of \(S\) in \secref{the-quantitative-cauchy-bound} balances the stability factor against the probability of this set.
+The last two terms measure how much of the discarded field the loops can still detect after smoothing. Although diffusion damps short wavelengths, the nonlinear flow can mix them into longer wavelengths before they decay. Sections~7--9 reconstruct the discarded fields from a coarser mesh \(S\), separate their linear and quadratic parts, and compare their heat averages on the spatial slice. An estimate over a short initial interval followed by stability of the nonlinear flow bounds the error outside an exceptional set. The choice of \(S\) in \secref{the-quantitative-cauchy-bound} balances the stability factor against the probability of this set.
 
-\paragraph{Length units.}\label{sec:length-units}
-After the short-time calculation we take \(L\) as the unit of length. Write a prime for the model with side \(1\), spacing \(r/L\), coupling \(GL\) and inverse temperature \(\beta/L\). The vertices and the link variables are unchanged. On test functions \eqref{eq:hamiltonian} gives \(H'_{r/L}=L H_r\). Thus
+\paragraph{Rescaling the two times.}\label{sec:length-units}
+The comparisons simplify on a unit square, provided we rescale Euclidean time as a length and spatial flow time as a length squared. After the short-time calculation we take \(L\) as the unit of length. Write a prime for the model with side \(1\), spacing \(r/L\), coupling \(GL\) and inverse temperature \(\beta/L\). The vertices and the link variables are unchanged. On test functions \eqref{eq:hamiltonian} gives \(H'_{r/L}=L H_r\). Thus
 \[
  K'_{r/L}(t;U,V)=K_r(Lt;U,V),\qquad
  (\Phi')^{r/L}_{s/L^2}(U)=\Phi_s^r(U)
@@ -271,4 +299,4 @@ After the short-time calculation we take \(L\) as the unit of length. Write a pr
 \]
 Indeed the kernel on the right has the primed generator, including the right derivative at zero on test functions. The eigenfunction expansion fixes a continuous kernel uniquely. The second identity follows by the chain rule in \eqref{eq:flow} and uniqueness. At any fixed time count the two slab laws coincide. Keeping the integer contours and replacing \(s_i\) by \(s_i/L^2\) gives the same insertion and hence the same \(C_r\). The aspect ratio, \(Gr\) and \(\log(L/r)\) are unchanged.
 
-Constants may depend on the fixed physical data and the finite list of observables. We identify other dependencies when parameters are chosen. In the slab and Gaussian calculations \(c\) denotes the fixed aspect ratio \(c_0\). Distances are periodic unless lifted to the universal cover for a local expansion.
+We use the following conventions throughout the comparison. Constants may depend on the fixed physical data and the finite list of observables. We identify other dependencies when parameters are chosen. In the slab and Gaussian calculations \(c\) denotes the fixed aspect ratio \(c_0\). Distances are periodic unless lifted to the universal cover for a local expansion.

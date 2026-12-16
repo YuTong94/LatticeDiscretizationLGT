@@ -147,7 +147,7 @@ For a given assignment [BackgroundBounds](../KSRefinement/AssignedTaylor.lean) a
 
 ## A stationary correction for the classical energy
 
-The formalization uses an alternative to the distribution of terms among sites in [equation (14)](../manuscript/KS_spatial_refinement_revised.tex). The [reference interaction](../KSRefinement/QuadraticInteraction.lean) keeps just the microscopic Gaussian entry at the incoming ratio. It is regular and inherits color symmetry. Write $x$ for the center of the full chart and $x_0$ for that of this reference chart, both in the ambient real slice coordinates. If $E_i$ and $E_{2,i}$ are the two planted energies at fine site $i$, the corrected contribution there, before multiplication by $2^k$, is
+The formalization uses an alternative to the distribution of terms among sites in equation (14) of the [original draft](MathematicalChanges.md). The [reference interaction](../KSRefinement/QuadraticInteraction.lean) keeps just the microscopic Gaussian entry at the incoming ratio. It is regular and inherits color symmetry. Write $x$ for the center of the full chart and $x_0$ for that of this reference chart, both in the ambient real slice coordinates. If $E_i$ and $E_{2,i}$ are the two planted energies at fine site $i$, the corrected contribution there, before multiplication by $2^k$, is
 
 $$
  E_i(x) - D E_{2,i}(x_0)[x-x_0].

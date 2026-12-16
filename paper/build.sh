@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build only the publication revision. Leave the archived draft untouched.
+# Build the paper in a fresh directory and copy back only the checked PDF.
 set -euo pipefail
 cd "$(dirname "$0")"
 export SOURCE_DATE_EPOCH=1797292800 FORCE_SOURCE_DATE=1 TZ=UTC

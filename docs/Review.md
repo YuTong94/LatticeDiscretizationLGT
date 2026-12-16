@@ -1,6 +1,6 @@
 # Reviewing the three priority checks
 
-The [manuscript, §12](../manuscript/KS_spatial_refinement_revised.tex#L1716-L1727) singles out three places to check. The following are entry points into the proof of [`KS.PhysicalParameters.theorem_P`](../KSRefinement/PhysicalTraceBounds.lean). Names are relative to `KS`. The library sometimes proves a different intermediate estimate that suffices for the same conclusion.
+Section 12 of the [original draft](MathematicalChanges.md) singles out three places to check. The following are entry points into the proof of [`KS.PhysicalParameters.theorem_P`](../KSRefinement/PhysicalTraceBounds.lean). Names are relative to `KS`. The library sometimes proves a different intermediate estimate that suffices for the same conclusion.
 
 ## One cell and one coefficient in (14)–(17)
 
