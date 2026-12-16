@@ -12,7 +12,7 @@ This review starts with the definitions and quantifiers in [the archived draft, 
 | Constants chosen first | In `Paper.theorem_P`, $C,c,\kappa,v,n_0$ are fixed for the given data before the levels and their basis choices in either bound. The quantifier is all $m\ge n\ge n_0$. It includes $m=n$ and arbitrarily large $m-n$. Neither a bound on that gap nor a restriction to the grouped subsequence occurs. |
 | Rate and limit | Both estimates use $C\exp[-c\{\log(L/a_n)\}^{\kappa}]$ with $C,c>0$ and $\kappa=1/100000000000$ in the reals. The theorem gives a real limit in $[-1,1]$, convergence in complex norm and summability of absolute errors. [The sharper rate](../KSRefinement/PhysicalSharperRate.lean) is separate. |
 
-[Audit.lean](../Audit.lean) independently types the two summed diagonals with the ordered product of insertions and the Gibbs operator. A second test demands the exponent, level order, common constants, real limit and four independent bases directly from the positive physical parameters. Neither test relies on the shorthand for a refinement bound.
+[Audit.lean](../Audit.lean) independently types the two summed diagonals with the ordered product of insertions and the Gibbs operator. It checks the factors of two in the color trace and verifies the unit conversion with the rectangle coordinates, side counts and rescaled flow time spelled out. A further test demands the exponent, level order, common constants, real limit and four independent bases directly from the positive physical parameters. Neither test relies on the shorthand for a refinement bound.
 
 ## Link algebra, traces and the sign of the generators
 
@@ -47,6 +47,14 @@ Lean checks the comparison of the two measures, including the numerical constant
 2. [HaarCone](../KSRefinement/HaarCone.lean) averages over unit right multiplications to factor the volume of a sector. [HaarAnnulus](../KSRefinement/HaarAnnulus.lean) computes both factors with the chart used by the physical kernel.
 3. [HaarPolarMass](../KSRefinement/HaarPolarMass.lean) equates the two integrals on arbitrarily small boxes. [HaarScale](../KSRefinement/HaarScale.lean) uses continuity to prove `KS.Cube.LinkBox.scale_exact` for every admissible chart.
 4. [PaperSlab](../KSRefinement/PaperSlab.lean) identifies the full prefactor $(16\pi^2)^M(2\pi hs)^{-3M/2}$ with the one in the kernel proof, with $M=2N^2$, $h=Ga$ and physical time $as$. This fixes both the sign and the power of the Haar factor even in estimates before normalization.
+
+## Length units in the comparison
+
+[The unit change](../KSRefinement/PaperUnits.lean) leaves the vertex set, the link Haar probability and all integer rectangle data fixed. In the model of side one, the spacing is $a/L$, the coupling is $GL$ and the inverse temperature is $\beta/L$. The aspect and bare coupling are unchanged. The ratio inside the logarithm remains $L/a$.
+
+On the same test functions both terms of the Hamiltonian acquire a factor of $L$. The scaled kernel satisfies the generator equation, including the right derivative at zero. Uniqueness identifies the positive-time kernels, and `scaled_law` identifies the entire spacetime laws for every positive initial time count and level. For the spatial flow the factor in the differential equation is $L^2$. The chain rule and uniqueness on the nonnegative half-line give the same configuration at time $s/L^2$ in the model of side one.
+
+`Paper.scaled_insertion` compares the full list on each configuration. `Paper.scaled_thermal` gives equality of the two normalized operator traces with any four basis choices. It uses the exact diagonal formula on each side, so a relation between the chosen energy eigenvectors is unnecessary.
 
 ## Uniformity and interpretation
 

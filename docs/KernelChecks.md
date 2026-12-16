@@ -2,6 +2,21 @@
 
 The [ordinary build](Verification.md) still uses Lean 4.19.0 and the pinned mathlib. The additional check sends proof terms, types and their dependencies to separate checkers. The later compiler runs in a temporary directory, without a newer mathlib or a change to the project's toolchain.
 
+## Matrix representation and ordered contours
+
+The [proof at `72fd914`](../KSRefinement/PaperLink.lean) includes the matrix Haar probability, signed lifts of the initial base point and the action of the defining matrices on vector-valued wave functions. The sources used by the export are unchanged through `4cc2384`. At that revision the [citation check](../paper/verify.sh) located all 1,694 cited names with their original modules and kinds. It also checked the links to the identifiers in each source file.
+
+The pinned build checked 24,967 safe declarations including 17,872 theorem entries. Replay accepted 24,932 entries and rechecked 53 repeated proofs. A second checkout used the independently compiled modules of `9bba2a2` and rebuilt the changed contour module, the two new modules and the root. Both checkouts passed the audit and replay. The structural comparison matched all 89,408 declarations against **each** build.
+
+Lean 4.36.0 replayed the 89,408 declarations, including 67,256 theorems, from an empty environment and checked the 33 named roots. Nanoda 0.4.17 also accepted all 89,408 entries. Each checker accepted the valid control and rejected the incorrect one. The only axioms were `propext`, `Classical.choice` and `Quot.sound`.
+
+```text
+47c5fce0d9f0b03adcc90fa38166ddb125d46b2a24ccb38eabab8a89754072f8  proof.jsonl
+2ed6d1ec6d97ea7cf3e9a6d6e4de0923d987094108e470beed46999ea1c04a4c  manifest.tsv
+94844c3f8ff61feb378aeb81b1f586c2687eb48d10b3a549390b52d2731b8f3a  roots.txt
+2a05f84958db25403882b8d0abfb9b3203b6dce25caf84f997c60851df3a6b42  sources.sha256
+```
+
 ## Complete Wilson comparison and exceptional event
 
 The [mathematical sources](../KSRefinement.lean) at `9bba2a248cbfa351ebd54140caccd5b62c43e0d4` are unchanged through `55d719d`. They include `KS.Paper.theorem_P`, the heat comparison `KS.SpatialFlow.Local.heat_to_loops` and the measurable exceptional event in `KS.PhysicalParameters.Trajectory.observable_tail`. All 1,666 distinct declarations cited at `55d719d` occurred under the expected names, modules and kinds in the export.

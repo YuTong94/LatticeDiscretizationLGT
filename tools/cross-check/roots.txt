@@ -31,3 +31,7 @@ KS.Paper.signed_origin
 KS.Paper.SpinorL2.path_join
 KS.Paper.SpinorL2.path_reverse
 KS.Paper.tracedLoop_product
+KS.Paper.scaled_kernel
+KS.Paper.scaled_law
+KS.Paper.scaled_flow
+KS.Paper.scaled_thermal

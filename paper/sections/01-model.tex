@@ -262,4 +262,13 @@ Sections~2--6 compare the effective actions on configurations with small plaquet
 \paragraph{The change of observable.}\label{sec:change-observable}
 Sections~7--9 reconstruct the discarded fields from a coarser mesh \(S\), separate their linear and quadratic parts, and compare their heat averages on the spatial slice. A short-time estimate followed by stability for the nonlinear flow gives an error small outside an exceptional set. The choice of \(S\) in \secref{the-quantitative-cauchy-bound} balances the stability factor against the probability of this set.
 
-After the short-time calculation we use \(L\) as the unit of length. The dimensionless coupling, inverse temperature and flow times are \(GL,\beta/L,s_i/L^2\). Constants may depend on the fixed physical data and the finite list of observables. We identify other dependencies when parameters are chosen. In the slab and Gaussian calculations \(c\) denotes the fixed aspect ratio \(c_0\). Distances are periodic unless lifted to the universal cover for a local expansion.
+\paragraph{Length units.}\label{sec:length-units}
+After the short-time calculation we take \(L\) as the unit of length. Write a prime for the model with side \(1\), spacing \(r/L\), coupling \(GL\) and inverse temperature \(\beta/L\). The vertices and the link variables are unchanged. On test functions \eqref{eq:hamiltonian} gives \(H'_{r/L}=L H_r\). Thus
+\[
+ K'_{r/L}(t;U,V)=K_r(Lt;U,V),\qquad
+ (\Phi')^{r/L}_{s/L^2}(U)=\Phi_s^r(U)
+ \quad(t>0,\ s\ge0).
+\]
+Indeed the kernel on the right has the primed generator, including the right derivative at zero on test functions. The eigenfunction expansion fixes a continuous kernel uniquely. The second identity follows by the chain rule in \eqref{eq:flow} and uniqueness. At any fixed time count the two slab laws coincide. Keeping the integer contours and replacing \(s_i\) by \(s_i/L^2\) gives the same insertion and hence the same \(C_r\). The aspect ratio, \(Gr\) and \(\log(L/r)\) are unchanged.
+
+Constants may depend on the fixed physical data and the finite list of observables. We identify other dependencies when parameters are chosen. In the slab and Gaussian calculations \(c\) denotes the fixed aspect ratio \(c_0\). Distances are periodic unless lifted to the universal cover for a local expansion.

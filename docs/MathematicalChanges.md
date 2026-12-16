@@ -205,6 +205,12 @@ Starting from the positive-link operator, [the path proof](../KSRefinement/Paper
 
 [The Haar check](../KSRefinement/PaperHaar.lean) identifies the probability in quaternion coordinates with the invariant matrix probability. [The contour check](../KSRefinement/PaperContour.lean) proves that choosing the initial representative of a signed base coordinate commutes with dyadic subdivision. This keeps the choice of contours independent of the level. The statements of (H), (W), (C) and (P) are unchanged.
 
+### 37. Account for the two time scales when setting the side to one, revised §1.5
+
+[The unit conversion](../KSRefinement/PaperUnits.lean) now starts from the Hamiltonian and the nonlinear flow. The Hamiltonian at spacing $r/L$ with coupling $GL$ is $L$ times the original differential expression. The rescaled time evolution satisfies the test-function generator equation and therefore gives the required heat kernel. The time subdivision has identical slab factors because the inverse temperature is divided by $L$. Uniqueness of the spatial flow gives the same insertion after dividing each observation time by $L^2$.
+
+The normalized trace, aspect ratio, bare coupling and logarithm in (P) agree exactly before and after this change of units. No large-volume limit or uniformity in the physical parameters is required.
+
 ## Scope of the machine checks
 
 The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. The alternative in Section 11 of the archive is omitted from the revision. The dependency audit checks independence of that approach.

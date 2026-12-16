@@ -801,6 +801,7 @@ import KSRefinement.PaperPauli
 import KSRefinement.PaperSlab
 import KSRefinement.PaperStatement
 import KSRefinement.PaperTrace
+import KSRefinement.PaperUnits
 import KSRefinement.ParameterContraction
 import KSRefinement.ParameterGradient
 import KSRefinement.ParameterHard

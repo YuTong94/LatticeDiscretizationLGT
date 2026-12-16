@@ -53,6 +53,17 @@ example {N : ℕ} [NeZero N] (p : PhysicalParameters N) (γ : List Wilson.Rectan
       (γ.map (tracedLoop p.model n)).prod f.val :=
   tracedLoop_product p.model n γ f
 
+-- The side length changes the two clocks by different powers.
+example {N : ℕ} [NeZero N] (p : PhysicalParameters N) (γ : List Wilson.Rectangle)
+    (n : ℕ) (b d : Basis p n) (b' d' : Basis (unitSquare p) n) :
+    (unitSquare p).L = 1 ∧ (unitSquare p).G = p.G*p.L ∧
+    (unitSquare p).a₀ = p.a₀/p.L ∧ (unitSquare p).β = p.β/p.L ∧
+    thermal (unitSquare p)
+      (γ.map (fun r => ⟨r.x, r.y, r.width, r.height, r.time / p.L^2,
+        div_pos r.positive (pow_pos p.length_pos _)⟩)) n b' d' =
+      thermal p γ n b d :=
+  ⟨rfl,rfl,rfl,rfl,scaled_thermal p γ n b d b' d'⟩
+
 -- A direct use of (P), with only the stated physical hypotheses.
 -- Both cutoffs, both basis pairs and both error bounds share constants.
 example (N : ℕ) [NeZero N] (G L β a₀ : ℝ)
@@ -1819,6 +1830,20 @@ end Paper
 #check KS.Paper.tracedLoop_restrict
 #check KS.Paper.tracedLoop_product
 #print axioms KS.Paper.tracedLoop_product
+#check KS.Paper.scaled_hamiltonian
+#check KS.Paper.scaled_kernel
+#print axioms KS.Paper.scaled_kernel
+#check KS.Paper.unitSquare
+#check KS.Paper.scaled_spacing
+#check KS.Paper.scaled_parameters
+#check KS.Paper.scaled_law
+#print axioms KS.Paper.scaled_law
+#check KS.Paper.scaledRectangle
+#check KS.Paper.scaled_flow
+#print axioms KS.Paper.scaled_flow
+#check KS.Paper.scaled_insertion
+#check KS.Paper.scaled_thermal
+#print axioms KS.Paper.scaled_thermal
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3603,6 +3628,16 @@ run_cmd do
       `KS.Paper.SpinorL2.halfTrace_apply,
       `KS.Paper.tracedLoop_restrict,
       `KS.Paper.tracedLoop_product,
+      `KS.Paper.scaled_hamiltonian,
+      `KS.Paper.scaled_kernel,
+      `KS.Paper.unitSquare,
+      `KS.Paper.scaled_spacing,
+      `KS.Paper.scaled_parameters,
+      `KS.Paper.scaled_law,
+      `KS.Paper.scaledRectangle,
+      `KS.Paper.scaled_flow,
+      `KS.Paper.scaled_insertion,
+      `KS.Paper.scaled_thermal,
       `KS.Model.trace_refinement,
       `KS.Model.response_trace_refinement,
       `KS.Model.trace_ratio,
@@ -3703,6 +3738,10 @@ run_cmd do
     `KS.Paper.SpinorL2.path_join,
     `KS.Paper.SpinorL2.path_reverse,
     `KS.Paper.tracedLoop_product,
+    `KS.Paper.scaled_kernel,
+    `KS.Paper.scaled_law,
+    `KS.Paper.scaled_flow,
+    `KS.Paper.scaled_thermal,
     `KS.Model.physical_trace_refinement]
   -- Check that the precise heat-time estimate belongs to the proof of (P).
   let paperCheck : CollectAxioms.M Unit := CollectAxioms.collect `KS.Paper.theorem_P
