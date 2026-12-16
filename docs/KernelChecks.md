@@ -2,9 +2,38 @@
 
 The [ordinary build](Verification.md) still uses Lean 4.19.0 and the pinned mathlib. The additional check sends proof terms, types and their dependencies to separate checkers. The later compiler runs in a temporary directory, without a newer mathlib or a change to the project's toolchain.
 
+## Final proof and revised paper
+
+The check used commit `fa2931acaba9192077abcb624c399bdd66d75fd9`. It includes [the physical theorem](../KSRefinement/PaperStatement.lean#L33), [the change of units](../KSRefinement/PaperUnits.lean#L156) and [the uniform choice of thresholds](../KSRefinement/PaperHistory.lean#L97). The 1,687 files in `sources.sha256` matched the contents of that commit. All 38 theorem names in [the export list](../tools/cross-check/roots.txt) agreed with the set checked for independence of Section 11 in [the pinned audit](../Audit.lean).
+
+| Check | Scope and outcome |
+| --- | --- |
+| Lean 4.19.0 build and axiom audit | Passed for 25,002 safe project declarations in 1,670 modules. Only `propext`, `Quot.sound` and `Classical.choice` occurred |
+| Pinned project replay | Accepted 24,967 declarations including all 17,903 theorem entries. This count includes 53 repeated proofs. Replay excluded 35 partial recursion helpers and 5,511 unsafe runtime entries |
+| Lean 4.36.0 | Accepted 89,443 declarations including 67,287 theorems, starting from an empty kernel environment. All 38 named roots passed |
+| Nanoda 0.4.17 | Accepted the same 89,443 declarations with no errors. Its axiom list agreed with the pinned audit |
+| Bundled Lean 4.36.0 `leanchecker-paranoid` | Accepted the same complete archive using Lean’s own command-line interface to the default kernel |
+| [Term comparison](#comparing-terms-with-the-compiled-project) | Matched all 89,443 declarations against the pinned build, including all 24,967 project entries and the 53 repeated proofs |
+
+Each checker accepted an unmodified proof of `Nat.add_comm` and rejected the invalid control before reading the research proof. The two Lean 4.36.0 runs use the same kernel through different drivers. Nanoda supplies the independent implementation. The term comparison also rejected two type-correct changes to that control, one in its statement and one in its proof.
+
+The [manuscript index](Correspondence.md) checked 260 labels and matched all 1,733 cited declarations to the export by original name, module and kind. The [statement guide](StatementAudit.md) distinguishes the 1,530 citations used by the theorem itself from the 203 checked separately.
+
+These SHA-256 digests identify the files used in this run. The first four are in the archive written by [the export script](../tools/cross-check/export.sh). The last is the [typeset paper](../paper/KS_spatial_refinement.pdf) produced by two matching builds.
+
+```text
+80480dc1d93ba1e756a897759e93c66e786f2ecf2e948bf28afbf35c337ea6ce  proof.jsonl
+5f48101e8f4444df2ba1b828215e6e376a9cc62b6d703b0fea9b8e385ed80826  manifest.tsv
+ef157fff95bd4aa90ce0b4812382b09e7c31ed1442b950190ee53fea2228cba4  roots.txt
+9d55c764779e8135f62ae4fcc5c6ba3ce3c60931d8e1b8277a8d1fb672552e8f  sources.sha256
+f9eda73c0612051d0201465e4f529a961028a48d41c649fe14fea838fa05681f  paper/KS_spatial_refinement.pdf
+```
+
+The sources elaborate under 4.19.0. The newer kernel receives the exported terms, including their logical dependencies, in an isolated directory. The checks do not establish that the source compiles against a newer Mathlib.
+
 ## Change of units
 
-The export at `3d09f76` included [the change of physical units](../KSRefinement/PaperUnits.lean). The structural comparison matched 89,436 declarations, including 67,281 theorems, against both the main build and a second build that recompiled the units module and the root. Nanoda 0.4.17 accepted all 89,436 declarations. The two Lean 4.36 checks on that snapshot were interrupted during a cooling break. Neither interrupted run is counted as a success.
+The export at `3d09f76` included [the change of physical units](../KSRefinement/PaperUnits.lean). The structural comparison matched 89,436 declarations, including 67,281 theorems, against both the main build and a second build that recompiled the units module and the root. Nanoda 0.4.17 accepted all 89,436 declarations. The two Lean 4.36 checks on that snapshot were interrupted. The [final verification](#final-proof-and-revised-paper) covers the units proof in the complete project.
 
 ## Matrix representation and ordered contours
 
@@ -34,7 +63,7 @@ The [mathematical sources](../KSRefinement.lean) at `9bba2a248cbfa351ebd54140cac
 | Lean 4.36.0 bundled `leanchecker-paranoid` | Passed the full export |
 | Nanoda 0.4.17 | All 89,317 declarations passed. The axioms were `propext`, `Classical.choice` and `Quot.sound` |
 
-The Lean 4.36.0 replay restarted from the beginning after a cooling break. All three external checks accepted the valid control and rejected the incorrect proof. The comparison also distinguished the two type-correct changes to the control. The [citation audit](../paper/verify.sh) matched the export.
+The Lean 4.36.0 replay ran from the beginning after an interruption. All three external checks accepted the valid control and rejected the incorrect proof. The comparison also distinguished the two type-correct changes to the control. The [citation audit](../paper/verify.sh) matched the export.
 
 A separate checkout at `9bba2a2` started with the pinned dependency cache and no project object files. It rebuilt all 1,667 project modules and passed the pinned audit and the replay of 24,860 entries. The source hashes matched the archive and the structural comparison against this second build matched all 89,317 declarations, including the 53 repeated proofs. This comparison is independent of which local object files happened to be current when the export was produced.
 
@@ -152,6 +181,8 @@ The [4.19 release](https://lean-lang.org/doc/reference/latest/releases/v4.19.0/)
 | Universe normalization and proposition tests | The [old proposition test](https://github.com/leanprover/lean4/blob/v4.19.0/src/kernel/type_checker.cpp#L326-L329) compares to a literal proposition sort. The [4.33.0 notes](https://lean-lang.org/doc/reference/latest/releases/v4.33.0/) discuss universe normalization. Follow-up checks of sorts are described in the [kernel postmortem](https://leodemoura.github.io/blog/2026-8-24-postmortem-for-the-kernel-soundness-bug-hunt/). Those follow-ups concern evolving code paths. |
 | Caching of definitional equality | The [old kernel stores equivalences](https://github.com/leanprover/lean4/blob/v4.19.0/src/kernel/type_checker.cpp#L1064-L1077). [PR 14806](https://github.com/leanprover/lean4/pull/14806) changed how comparisons are cached. The independent Rust implementation gives a check outside that C++ implementation. |
 | Runtime and very large terms | [4.33.1](https://lean-lang.org/doc/reference/latest/releases/v4.33.1/), [4.34.0](https://lean-lang.org/doc/reference/latest/releases/v4.34.0/) and [4.34.1](https://lean-lang.org/doc/reference/latest/releases/v4.34.1/) document additional fixes involving reference counts and bounds. We have no evidence that these conditions occurred in this build. |
+
+The [kernel postmortem](https://leodemoura.github.io/blog/2026-8-24-postmortem-for-the-kernel-soundness-bug-hunt/) also explains why the two checks complement one another. In the tests reported there, Nanoda rejected a case involving names of generated nested types, addressed in [PR 14616](https://github.com/leanprover/lean4/pull/14616). It accepted an invalid example involving classification of propositions. Lean fixed that issue in [PR 14807](https://github.com/leanprover/lean4/pull/14807) and [PR 14843](https://github.com/leanprover/lean4/pull/14843). These observations concern the checkers at the time of that investigation. They motivate using both the independent implementation and the later Lean kernel on the entire dependency closure.
 
 ## Limits of the evidence
 

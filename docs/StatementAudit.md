@@ -4,6 +4,20 @@ This is a reading guide to the theorem and the seven named intermediate results 
 
 The mathematical identifications here come from comparing formulas and quantifiers. Lean checks the cited declarations and their applications in the proof of (P). Some identifications have their own proofs outside that dependency chain. The index marks those declarations with †. Neither the index nor the kernel interprets TeX.
 
+## Which results enter the theorem directly?
+
+The [citation audit](../paper/Declarations.lean) follows constants occurring in types and proof terms. For this snapshot 1,530 of the 1,733 citations occur in the transitive dependencies of `Paper.theorem_P`, counting the theorem itself. The other 203 are checked separately. A result with a † in the index can establish a physical identification, state an estimate in the paper’s notation or combine several steps already used individually.
+
+| Part of the proof | Used by `Paper.theorem_P` | Separately verified formulation |
+| --- | --- | --- |
+| Traces and geometry | [`Paper.traces`](../KSRefinement/PaperTrace.lean#L38) and [`Paper.thermal_eq`](../KSRefinement/PaperTrace.lean#L51) | [Matrix Haar probability](../KSRefinement/PaperHaar.lean#L70), [signed origins](../KSRefinement/PaperContour.lean#L49) and [units](../KSRefinement/PaperUnits.lean#L156) |
+| Fixed lattice | [Construction of the physical spectrum](../KSRefinement/SpectralExistence.lean#L106) | [Self-adjointness stated explicitly for the closed polynomial operator](../KSRefinement/LatticeOperator.lean#L142) |
+| Short slabs | [Identifying the initial interaction](../KSRefinement/TrackAssignment.lean#L50) | [The logarithmic kernel bound with its full prefactor](../KSRefinement/PaperSlab.lean#L55) |
+| Laws and exceptional histories | [`Model.grid_tv_regular`](../KSRefinement/PhysicalGrid.lean#L25) and [failure with the common rate of §10](../KSRefinement/PhysicalTrajectory.lean#L62) | [`Paper.regular_comparison`](../KSRefinement/PaperHistory.lean#L97) retains the full power $1/50$ alongside the bound on the conditioned laws |
+| Combining the estimates | [Rounding the scales](../KSRefinement/Scales.lean#L95), [the observable bound](../KSRefinement/ReplayObservation.lean#L59) and [the comparison inequality](../KSRefinement/ReplayBalance.lean#L29) | [`PhysicalParameters.comparison_bounds`](../KSRefinement/PhysicalComparisonBounds.lean#L116) states the two estimates at one pair of common levels |
+
+The theorem itself uses the [periodic gauge](../KSRefinement/GaugePeriodic.lean#L77), [the joint normal event](../KSRefinement/StencilPair.lean#L62) and [the deterministic Wilson estimate](../KSRefinement/WilsonSpatialEstimate.lean#L36). The axiom and Section 11 checks cover both columns.
+
 ## Theorem 1.1, spatial refinement
 
 [Read the theorem](../KSRefinement/PaperStatement.lean#L33) together with the [two diagonal sums](../KSRefinement/PaperTrace.lean#L26). The input is a positive integer $N$, four positive reals with $L/a_0=N$, and a list of rectangles with positive flow times. The list is fixed before refinement. [Signed coordinates](../KSRefinement/PaperContour.lean#L49) give one choice of initial representatives for all levels.
@@ -11,7 +25,7 @@ The mathematical identifications here come from comparing formulas and quantifie
 * At **each** level there is a countable orthonormal basis of the physical space. The two sums have common values for every such basis, the numerator is real and the denominator is real and strictly positive. This excludes a vacuous universal quantifier, a divergent sum assigned a default value and division by zero.
 * The numerator applies the ordered product of individual multiplication operators and then the Gibbs operator. The half trace is taken once per loop. The two sums in the quotient may use distinct bases, as may the two levels.
 * The constants, real limit and threshold precede the choices of $n$, $m\ge n$ and all four bases in the two bounds. The exponent $1/100000000000$ has type real. Both bounds use $\log(L/(a_0/2^n))$ at the coarser level.
-* [Section 10 in Lean](../KSRefinement/PhysicalComparisonBounds.lean#L116) fixes the two auxiliary grids for each sufficiently fine $n$ **before** quantifying over $m\ge n$. The grouping constraints refer to the auxiliary grids. There is no divisibility condition on $m-n$.
+* [The joint statement of §10](../KSRefinement/PhysicalComparisonBounds.lean#L116) fixes the two auxiliary grids for each sufficiently fine $n$ **before** quantifying over $m\ge n$. The grouping constraints refer to the auxiliary grids. There is no divisibility condition on $m-n$.
 
 ## Proposition 1.2, fixed lattice
 
