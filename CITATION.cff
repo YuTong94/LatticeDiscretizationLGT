@@ -2,12 +2,21 @@ cff-version: 1.2.0
 type: software
 title: "KS Spatial Refinement — Lean formalization of equal-time thermal Wilson loops"
 message: >-
-  Please cite this software and identify the commit used. The repository
-  includes a research draft and a Lean proof of the quantitative spatial
-  refinement theorem for equal-time thermal Wilson loops.
+  Please cite the manuscript for the mathematical results. If you also
+  use the Lean formalization, cite the software and identify the commit used.
 authors:
   - name: "KS Spatial Refinement contributors"
 version: "0.1.0"
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Tong
+      given-names: Yu
+  title: "Spatial Discretization Error Bounds for Equal-Time Thermal Correlations in Kogut–Susskind Lattice Gauge Theory"
+  year: 2026
+  month: 12
+  notes: Manuscript
+  url: https://github.com/YuTong94/LatticeDiscretizationLGT/blob/f9347f308a752156a09064aaab1076082c76b165/paper/KS_spatial_refinement.pdf
 abstract: >-
   A Lean 4 project for the SU(2) Kogut–Susskind Hamiltonian in two spatial
   dimensions. It constructs the finite-lattice spectrum and heat kernel,

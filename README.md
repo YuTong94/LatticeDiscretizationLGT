@@ -1,6 +1,6 @@
 # Spatial Discretization Error Bounds for Equal-Time Thermal Correlations in Kogut–Susskind Lattice Gauge Theory
 
-[Paper](paper/KS_spatial_refinement.pdf) · [Paper sources](paper/README.md) · [Main theorem](KSRefinement/PaperStatement.lean#L33) · [Proof guide](docs/Status.md) · [Verification](docs/Verification.md)
+[Paper](paper/KS_spatial_refinement.pdf) · [Paper sources](paper/README.md) · [Main theorem](KSRefinement/PaperStatement.lean#L33) · [Proof guide](docs/Status.md) · [Verification](docs/Verification.md) · [How to cite](#how-to-cite)
 
 **Lean proves the dyadic comparison (P) from the physical parameters.** The result concerns the $2+1$ dimensional $SU(2)$ Kogut–Susskind Hamiltonian on a periodic square. It covers finite products of rectangular Wilson loops evaluated on the same initial configuration. The rectangles may overlap, repeat or have different positive flow times.
 
@@ -81,4 +81,21 @@ LEAN
 
 The [paper](paper/KS_spatial_refinement.pdf) presents the checked proof in ten sections. The [statement index](docs/Correspondence.md) links the proof to Lean, and the [change log](docs/MathematicalChanges.md) records its relationship to the original draft. With pdfLaTeX and `latexmk` installed, run `bash paper/build.sh` to compile the paper. The [paper guide](paper/README.md) gives the commands for checking the statement index.
 
-[External sources](docs/ExternalSources.md) and [third-party notices](THIRD_PARTY.md) describe the adapted Yang–Mills proofs and their licenses. [Citation metadata](CITATION.cff) identifies the software. Please include the commit used. The repository specifies no project-wide license for the original material.
+[External sources](docs/ExternalSources.md) and [third-party notices](THIRD_PARTY.md) describe the adapted Yang–Mills proofs and their licenses. The repository specifies no project-wide license for the original material.
+
+## How to cite
+
+Yu Tong. [*Spatial Discretization Error Bounds for Equal-Time Thermal Correlations in Kogut–Susskind Lattice Gauge Theory*](https://github.com/YuTong94/LatticeDiscretizationLGT/blob/f9347f308a752156a09064aaab1076082c76b165/paper/KS_spatial_refinement.pdf). Manuscript, December 2026.
+
+```bibtex
+@unpublished{tong2026spatial,
+  author = {Tong, Yu},
+  title  = {Spatial Discretization Error Bounds for Equal-Time Thermal Correlations in {Kogut--Susskind} Lattice Gauge Theory},
+  year   = {2026},
+  month  = dec,
+  note   = {Manuscript},
+  url    = {https://github.com/YuTong94/LatticeDiscretizationLGT/blob/f9347f308a752156a09064aaab1076082c76b165/paper/KS_spatial_refinement.pdf}
+}
+```
+
+If you also use the Lean formalization, please cite the software using the metadata in [CITATION.cff](CITATION.cff) and include the commit you used.
