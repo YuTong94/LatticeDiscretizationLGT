@@ -1,84 +1,83 @@
 \section{Coercivity on the entire regular set}\label{coercivity-on-the-entire-regular-set}
 
-The Gaussian lower bound controls the curl of a \emph{single} linear field. The quadratic part of the trial action uses a different tree gauge at each root. We compare these gauges locally before summing the lower bound. This step allows arbitrary winding holonomies.
+The Gaussian bound on a linear field uses the same field at every root. In the trial action each site has its own tree logarithms. We compare these locally, with an error small relative to the total plaquette cost. This permits arbitrary winding holonomies.
 
-Write \(W(U)=\sum_p q(U_p)\) over spacetime plaquettes, once per unoriented face. For a plaquette with Casimir distance \(d_p=d(U_p,I)\), we have \(q(U_p)=1-\cos(d_p/2)=2\sin^2(d_p/4)\). Thus \(W\asymp\sum_p d_p^2\). Put \(\delta=\sup_p d_p\).
+Let \(W(U)=\sum_p q(U_p)\) over spacetime plaquettes, once per unoriented face, so that \(2q(U_p)=|U_p-1|^2\). Suppose \(|U_p-1|\le\delta\) for every \(p\). We use a fixed sufficiently small \(\delta>0\) and take the tested spacings fine enough that all regular fields satisfy this condition.
 
 \paragraph{The positive assignment.}
-Let \(n=r/h\) be the ratio of the current to the microscopic spacing. For a linear coarse one-form \(A\) take the minimizing linear lift. Collect its kinetic and magnetic terms assigned to the half-open microscopic cube of side \(n\) based at \(ny\). Multiply by \(n\), as in \secref{parameters-and-gaussian-inputs}. These terms together are a squared norm \(\|H_y A\|^2\) since both velocities and spatial curls depend linearly on \(A\). The map \(H_y\) commutes with color rotations and kills gradients. Indeed each gradient gives zero total minimum and each assigned term is nonnegative. The same identity holds on the cover by exponential localization, first for compactly supported potentials and then for potentials of polynomial growth by truncation.
-
-Write \(\pi_y A\) for the linear circulation of \(A\) along each tree loop at \(y\). Since \(\pi_y A\) differs from \(A\) by a gradient, the quadratic tensor at this root satisfies
-\[
- \|H_y A\|^2=F_y(\pi_y A,\pi_y A),\qquad F_y=F_{0,2,y}.
-\]
-Thus \(F_y\) is positive semidefinite on the independent coordinates and has the uniform coefficient bound \eqref{eq:3}. We will prove that for sufficiently small \(\delta\), uniformly in the periods and \(n\),
+Write \(n=r/h\). For a bounded linear coarse field \(A\) let \(\pi_y A\) denote its linear tree coordinates at \(y\). Each coordinate is the circulation along the corresponding tree loop. In \secref{sec:assigned-density} the lifted velocities and fluxes are unchanged by passing to this representative. Thus the positive quadratic energy assigned to the cell at \(y\) is \(F_y(\pi_y A,\pi_y A)\), where \(F_y=F_{0,2,y}\) and all three colors are included. With \(\chi_y=\chi_y(U)\) we will prove, uniformly in \(n\) and the periods,
 \begin{equation}
- W(U)\le C\sum_y F_y(\chi_y,\chi_y),\qquad \chi_y=\chi_y(U).
+ W(U)\le C\sum_y F_y(\chi_y,\chi_y).
  \tag{D}\label{eq:D}
 \end{equation}
 
 \paragraph{Recovering a coarse curl.}
-Fix a coarse plaquette \(P\) at \(x\). The linear constraint expresses \((dA)_P\) as an average of sums of microscopic circulations over translated \(n\)-by-\(n\) squares. The longitudinal edge sums form the square boundary. The connector gradients cancel. In each direction the translation weight is \((n-|j|)_+/n^2\). Write \(\omega_f\) for the coefficient of a microscopic face \(f\) and \(b_f\) for its circulation. Then
+Measure length in coarse lattice units for this calculation. The fine spacing is \(1/n\). For the linear lift in physical units let \(b_{ij}(z)\) be its fine curl with the factor \(n\) on each difference. At a coarse plaquette \(P=(x,i,j)\) the exact formula is
 \[
- \omega_f\ge0,\quad \sum_f\omega_f=n^2,\quad
- \max_f\omega_f\le n^{-1},\qquad
- \left|\sum_f\omega_f b_f\right|^2
- \le n^2\sum_f\omega_f|b_f|^2\le n\sum_{f:\,\omega_f>0}|b_f|^2 .
+ (dA)_P=\frac{1}{n^8}
+ \sum_{u,v\in\{0,\ldots,n-1\}^3}
+ \ \sum_{k,l=0}^{n-1}
+ b_{ij}(nx+u-v+k e_i+l e_j).
 \]
-Indeed the tent in the direction perpendicular to the face is at most \(1/n\) and the two in-plane sums are at most one each. All these faces lie within \(Cn\) fine steps of \(nx\).
+Indeed the centered block averages over the two offsets \(u,v\) and the steps along a link. Telescoping the two in-plane differences gives the four sides. The gradient in the raw linear block drops out of the curl. Squaring costs at most the same average of the squares.
 
-For a temporal face, \(b_f\) is the endpoint displacement on a spatial edge, with its terminal gauge pulled back. Hence \(|b_f|^2\le c\int_0^c|\dot X_e|^2\dd u\) on the minimizing slab. For a spatial face let \(b_f(u)\) be the circulation at time \(u\) along this path. Cauchy--Schwarz on its four edges gives
-\[
- |b_f(0)|^2\le \frac2c\int_0^c |b_f(u)|^2\dd u+
- 8c\sum_{e\in\partial f}\int_0^c|\dot X_e(u)|^2\dd u .
-\]
-The edge multiplicities are bounded. The factor \(n\) left by the face average is precisely the factor in the assigned energy. Enlarging the box by a fixed number of coarse cells therefore gives
+Write \(P_z\) for the contribution of the two velocities and spatial flux in the integral of \secref{sec:assigned-density}, before multiplication by \(n^{-3}\). A time-space curl is the unit-interval average of its velocity, so its square is bounded by \(C_c P_z\). For a spatial curl the flux at time \(v\) equals its initial value plus the integral up to \(v\) of the two spatial differences of velocities in the slab equations. Subtract that integral and use Cauchy--Schwarz on the unit interval. The squared initial value is bounded by
+\(C_c(P_z+P_{z+e_1}+P_{z+e_2})\),
+where \(1,2\) are the spatial directions.
+
+For fixed \(v,k,l\) and each of these three shifts the sum over \(u\) reads a translate of one fine cube without repetitions on the cover. All its sites belong to cells with \(\|y-x\|_\infty\le4\). The other \(n^5\) choices leave the factor \(n^{-3}\) of the assigned energy. Summing also over colors gives
 \begin{equation}
- |(dA)_P|^2\le C\sum_{y:\ d(x,y)\le C_*} F_y(\pi_y A,\pi_y A)
+ |(dA)_P|^2\le C_c\sum_{\|y-x\|_\infty\le4}
+ F_y(\pi_y A,\pi_y A).
  \tag{E}\label{eq:E}
 \end{equation}
-with \(C_*\) independent of depth. This is a bound on the cover and applies also to a bounded nonperiodic input.
 
 \paragraph{Changing the root.}
-Apply \eqref{eq:E} to \(A=\chi_x\), separately at each plaquette. Three edges of a positive unit plaquette at its root are in the ordered tree. Thus \(|(d\chi_x)_P|=d_P\) for small \(\delta\). For a neighboring \(y\), let \(O_{xy}\) be the adjoint action of the \(x\)-tree path from \(x\) to \(y\). For a link \(e\) at distance \(D\) from \(y\), set
+At a plaquette based at \(x\) take \(A=\chi_x\), the extended logarithms of the field in the \(x\)-tree gauge. Three sides are tree edges. The fourth has chord distance \(|U_P-1|\) from one. On the small chart this gives \(2q(U_P)\le |(d\chi_x)_P|^2\). Write \(O_{xy}\) for the rotation induced at \(y\) by the \(x\)-tree gauge. For an edge \(e\) of radius \(D\) about \(y\) define
 \[
- m_{x,D}=\max_{p:\ d(x,p)\le C(1+D)} d_p.
+ J_{xy,e}=(\pi_y\chi_x)_e-O_{xy}\chi_{y,e},
+ \qquad W_{x,D}=\sum_{\|z-x\|_\infty\le D+5}\ \sum_{p\ {\rm based\ at}\ z} q(U_p).
 \]
-Choose \(C\) to include the tree fillings for all the relevant paths. We claim
+In \(W_{x,D}\) use lifted offsets, including multiplicities. For \(\|x-y\|_\infty\le4\) we claim
 \begin{equation}
- |(\pi_y\chi_x)_e-O_{xy}(\chi_y)_e|
- \le C(1+D)^6m_{x,D}^2 .
+ |J_{xy,e}|\le C(1+D)^4\delta\sqrt{2W_{x,D}} .
  \tag{F}\label{eq:F}
 \end{equation}
 
-Each \(x\)-rooted angle on the \(y\)-loop is bounded by \(C(1+D)^2m_{x,D}\). There are \(O(1+D)\) steps. If \(a=C(1+D)^3m_{x,D}\) is small, both logarithm cutoffs are inactive. Telescoping the \(x\)-tree transports along this loop shows that we are comparing the sum of the edge logarithms with the logarithm of their ordered product in the same frame. In the product of exponentials, the terms beyond first order have norm at most \(e^{a}-1-a\) after increasing \(C\) to account for the matrix norm. The logarithm series gives an additional \(O(a^2)\) error. For \(a\) bounded away from zero, the sum of the angle norms and the bounded logarithm extension give \(O(a+1)=O(a^2)\). This proves \eqref{eq:F} in both regions. Using the two strips for each ordered tree loop as in \secref{parameters-and-gaussian-inputs} gives \(O(1+D)\) faces per link and improves the sixth power in \eqref{eq:F} to the fourth.
-
-\paragraph{Summing a relative error.}
-Set \(J_{xy}=\pi_y\chi_x-O_{xy}\chi_y\). Group pairs of indices of \(F_y\) by their larger distance \(D\) from \(y\). The maximum \(m_{x,D}\) is nondecreasing, and \(m_{x,D}^4\le\delta^2m_{x,D}^2\). Thus \eqref{eq:3} and \eqref{eq:F} give
+Put \(m=\min(\delta,\sqrt{2W_{x,D}})\). The ordered tree strips in \secref{sec:axial-coordinates} bound each link on the \(y\)-loop in the \(x\)-frame by \(2(D+5)m\) in chord distance. There are at most \(6(D+1)+1\) links. For a quaternion \(g\) write \(a(g)=2\operatorname{Im}g\) in the chosen basis. Then
 \[
- F_y(J_{xy},J_{xy})\le C\delta^2\sum_{D\ge0} e^{-\mu D}(1+D)^{12}
- \sum_{p:\ d(x,p)\le C(1+D)} d_p^2 .
+ |a(gg')-a(g)-a(g')|\le 2|g-1|\,|g'-1|,\qquad
+ |a(g)-\log g|\le C|g-1|^2 .
 \]
-Sum over \(x\) in one period and the bounded number of neighboring \(y\)'s. Each offset on the cover translates a period bijectively. A given plaquette therefore occurs with multiplicity at most \(C(1+D)^3\), even when the box wraps around a period. The sum is at most \(C\delta^2W(U)\). By positivity and color invariance,
+The first estimate uses \((g-1)(g'-1)\), and the second uses the smooth extended logarithm with its first derivative at one. Since the chord length of a product is at most the sum of the lengths, induction bounds the difference between the sum of signed logarithms and the logarithm of the loop by \(C\) times the square of the total length. The loop is conjugated by the frame at \(y\). This proves \eqref{eq:F} since \(m^2\le\delta\sqrt{2W_{x,D}}\).
+
+\paragraph{Summing the error.}\label{sec:relative-charge}
+For any \(\eta>0\), the sum over one period of
+\(B_x=\sum_{D\ge0} e^{-\eta D}2W_{x,D}\)
+is at most \(C_\eta W(U)\). Each offset translates the period bijectively and there are \((2D+11)^3\) offsets. With \(\eta>0\) sufficiently small the exponential decay of the assigned quadratic form absorbs the polynomial in \eqref{eq:F}. More explicitly, \(2W_{x,D}\le e^{\eta D} B_x\), so both error slots of the form can be summed with \eqref{eq:3}, giving \(F_y(J_{xy},J_{xy})\le C\delta^2 B_x\). Positivity and color invariance give
 \[
  F_y(\pi_y\chi_x,\pi_y\chi_x)
  \le 2F_y(\chi_y,\chi_y)+2F_y(J_{xy},J_{xy}).
 \]
-Summing \eqref{eq:E} and absorbing \(C\delta^2W(U)\) proves \eqref{eq:D}.
+Sum \eqref{eq:E} over the plaquettes and absorb \(C\delta^2 W(U)\). This proves \eqref{eq:D}.
 
-For every higher degree \(k\ge3\) the same summation gives a bound \(C_k\delta^{k-2}W(U)\) on the sum of the absolute rooted terms. Apply the tree estimate in each slot and use \(m_{x,D}^k\le\delta^{k-2}m_{x,D}^2\). Thus the whole classical polynomial still dominates a positive multiple of \(W\) for small fixed \(\delta\). The other orders in \eqref{eq:2} contribute at most \(C\mathcal N(r)\) in absolute value. With the same choice of field-independent constants throughout,
+For a degree \(k\ge2\) and maximum radius \(D\) at root \(x\), the tree bound in each slot gives a product of size at most
 \[
- S_r(U)\ge c_1 W(U)/(Gr)-C\mathcal N(r)
+ C_k(1+D)^k\delta^{k-2}\,2W_{x,D}.
 \]
-on the entire regular region.
+Again absorb the polynomial and \(e^{\eta D}\) in \eqref{eq:3}. The contribution of degree \((\ell,k)\) to \(t S_r\) is bounded in absolute value by \(C t^\ell\delta^{k-2} W(U)\). For \(0<t=Gr\le\delta\le1\), every factor \(t^\ell\delta^{k-2}\) except the principal one is at most \(\delta\). Reducing the fixed \(\delta\) once more proves
+\begin{equation}\label{eq:trial-bounds}
+ c_1 W(U)\le t S_r(U)\le C W(U),
+\end{equation}
+where \(S_r\) has exactly the terms in \eqref{eq:2}.
 
 \paragraph{Normalization and the exponential moment.}
-On the set where every link has angle at most \(c_2\sqrt{Gr}\), each tree coordinate at distance \(D\) is \(O((1+D)^2\sqrt{Gr})\). The degree in every term is at least two. The bound \eqref{eq:3} gives \(S_r(U)\le C\mathcal N(r)\) there. This set is regular for small \(r\). By positivity of the Haar density near zero its product Haar mass is at least \(\exp[-C\mathcal N(r)\log(2+1/r)]\).
+Let \(n_r=L/r\). Restrict each link to chord distance at most \(2/n_r\) from one. All plaquettes then have chord distance at most \(8/n_r\), strictly inside the regular set at sufficiently large \(n_r\). Thus \(W\le96\mathcal N(r)/n_r^2\) and \(S_r\le C\mathcal N(r)\). The Haar mass of one such ball is at least \((2n_r+1)^{-4}\). Indeed partition the four quaternion coordinates in \([-1,1]\) into intervals of length at most \(1/n_r\), with at most \(2n_r+1\) choices per coordinate. A cell of maximal mass lies in a ball of radius \(2/n_r\) about any one of its points, and Haar invariance moves its center to one. The product lower bound therefore gives a restricted trial partition function of at least \(\exp[-C\mathcal N(r)\log(2+n_r)]\).
 
-Let \(p_r(dV)\) denote the subprobability measure of the physical histories regular through \(r\), evaluated at their output. For sufficiently small \(c_3>0\),
+Let \(\mu_r\) be the physical subprobability measure retained through \(r\), as in \secref{sec:reverse-history}. For a fixed \(\lambda>0\),
 \begin{equation}
- \int e^{c_3 W(V)/r}\,p_r(dV)
- \le \exp[C\mathcal N(r)\log(2+1/r)] .
+ \int e^{\lambda n_r W(V)}\,\mu_r(\dd V)
+ \le \exp[C\mathcal N(r)\log(2+n_r)] .
  \tag{R}\label{eq:R}
 \end{equation}
-Indeed take \(c_3<c_1/G\). For the normalized restricted trial law, the lower bound on \(S_r\) bounds the numerator by \(\exp(C\mathcal N(r))\) and the small-link set bounds the denominator from below. Transfer this estimate to the conditioned physical output by the two-sided comparison in \secref{sec:reverse-history}. Finally multiply by the probability of the regular history, at most one. No lower bound on that probability enters \eqref{eq:R}.
+Indeed take \(\lambda=c_1/(GL)\). The lower bound in \eqref{eq:trial-bounds} makes the weighted trial numerator at most one. If the retained mass is positive, normalizing the comparison in \secref{sec:reverse-history} costs at most \(e^{2Cr^2}\). Multiply the resulting bound by the retained mass, which is at most one. For zero mass the left side vanishes. In particular \eqref{eq:R} is available before estimating the first failure.

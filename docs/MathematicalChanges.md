@@ -163,6 +163,12 @@ Section 4.8 uses the two-sided event bound proved by restriction, pushforward an
 
 For each fixed past and admissible output gauge the quantile function is measurable in the fresh normals. The proof does not assume a jointly measurable selection of gauges and quantile functions over the whole history. The argument in Section 8 can consequently use the conditional probability transfer proved for these one-step draws.
 
+### 30. Use the relative trial action and an explicit Haar lower bound
+
+Section 5 recovers the curl directly by averaging the two cube offsets and the two in-plane steps. Their normalization gives exactly the fine-cube average in the assigned energy. Equation (F) now uses the verified fourth power and the local Wilson cost including all periodic multiplicities. The three colors are compared in the same transported frame.
+
+For the convention in (2), the action multiplied by the coupling is bounded above and below by positive multiples of the Wilson cost. This controls the exponential numerator without a volume error. The denominator uses the smaller set where each chord is at most twice the inverse spatial side. A finite partition of the four quaternion coordinates bounds its Haar measure without an asymptotic volume formula. Equation (R) uses the spatial side directly, with the physical length absorbed into the constant, and holds for the unnormalized measure even at zero mass.
+
 ## Scope of the machine checks
 
 The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. The alternative in Section 11 of the archive is omitted from the revision. The dependency audit checks independence of that approach.
