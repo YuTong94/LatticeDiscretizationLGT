@@ -32,12 +32,21 @@ theorem histories : R.Histories γ := by
     R.sufficient (mul_pos p.coupling_pos p.length_pos) zero_lt_one
   exact R.histories_of_normals zero_lt_one (R.normals_of_fields hf H)
 
-/-- (L2) before the final choice of scales. There is no upper bound on
-the depth of the microscopic grid above the selected intermediate level. -/
-theorem observable_cost :
-    ∃ A q K D : ℝ, 2 ≤ A ∧ 0 < q ∧ 1 ≤ K ∧
-      ∀ m i j, i ≤ m → Grouped R.S.k i j → D ≤ level N j → K * level N j ≤ level N i →
+/-- The exceptional event used in (L2) concerns the loop discrepancy itself.
+The threshold and trial and physical probability bounds have one choice
+of constants, independently of all three levels. -/
+theorem observable_tail :
+    ∃ c A q K D : ℝ, 0 < c ∧ 2 ≤ A ∧ 0 < q ∧ 1 ≤ K ∧
+      ∀ m i j (hi : i ≤ m) (hj : Grouped R.S.k i j), D ≤ level N j → K * level N j ≤ level N i →
         TimeWindow A q (level N i) (level N j) 1000000 →
+        ∃ hj' : 5 ≤ j,
+        let y := level N i
+        let z := level N j
+        let bad := {U | (A+3) * growth (Stability.amplitude A) y z <
+          p.model.discrepancy T γ m i U}
+        MeasurableSet bad ∧
+        (R.replayLaw c (hj.le.trans hi) hj').real bad ≤ A * rare q z ∧
+        ((p.model.lattice T).laws m).μ.real bad ≤ rare q z + A * (A * rare q z) ∧
         p.model.meanDiscrepancy T γ m i ≤
           obsCost A (Stability.amplitude A) q (level N i) (level N j) := by
   obtain ⟨c,B,q,K,D,hc,hB,hq,hw⟩ := R.histories γ
@@ -49,8 +58,8 @@ theorem observable_cost :
   have hA : 2 ≤ A := le_max_left ..
   have hδ : 0 < δ := lt_min hq hr
   have he := hw.enlarge hB (le_max_right 2 B) (min_le_left q r)
-  refine ⟨A,δ,max 1 K,max (level N (max 5 i₀)) (max y (max D (1+a))),
-    hA,hδ,le_max_left ..,?_⟩
+  refine ⟨c,A,δ,max 1 K,max (level N (max 5 i₀)) (max y (max D (1+a))),
+    hc,hA,hδ,le_max_left ..,?_⟩
   intro m i j hi hj hd hk ht
   obtain ⟨hs,hu⟩ := max_le_iff.mp hd
   obtain ⟨hj',h₀⟩ := max_le_iff.mp (level_reflect hs)
@@ -58,8 +67,47 @@ theorem observable_cost :
   obtain ⟨hD,ha'⟩ := max_le_iff.mp hv
   have hf := hy j m (hj.le.trans hi) hj' h₀ hy'
   have hk' := (mul_le_mul_of_nonneg_right (le_max_right 1 K) (Trial.nonneg N j)).trans hk
-  exact he.observation h ha hA hδ hi hj hj' h₀ hD hk' ha' ht
-    (hf.trans (rare_smaller (min_le_right q r) _))
+  have hf' := hf.trans (rare_smaller (min_le_right q r) _)
+  refine ⟨hj', ?_⟩
+  let L := (p.model.lattice T).family γ
+  let ζ := R.replayLaw c (hj.le.trans hi) hj'
+  let threshold := (A+3) * growth (Stability.amplitude A) (level N i) (level N j)
+  let bad := {U | threshold < p.model.discrepancy T γ m i U}
+  have hbad : MeasurableSet bad :=
+    measurableSet_lt measurable_const
+      ((L.measurable m).sub ((L.measurable i).comp (Binary.measurable_endpoint N T m i))).abs
+  letI := ((p.model.lattice T).laws m).prob
+  have hE := kept_measurable N T (hj.le.trans hi) hj' R.S.steps c (R.width c)
+  have hp := mass_of_rare hδ hE hf'
+  letI : IsProbabilityMeasure ζ := Model.replay_prob _ _ hp
+  obtain ⟨s,_,hs,hs'⟩ := he m i j hi hj hj' hD hk'
+  have htail : ζ.real bad ≤ A * rare δ (level N j) := by
+    have hsub : bad ⊆ sᶜ := by
+      intro U hu hu'
+      exact (not_lt_of_ge ((hs' U hu').bound (one_le_two.trans hA) ht
+        (Trial.nonneg _ _) (Trial.nonneg _ _))) hu
+    exact (measureReal_mono (μ := ζ) hsub).trans hs
+  refine ⟨hbad,htail,?_,he.observation h ha hA hδ hi hj hj' h₀ hD hk' ha' ht hf'⟩
+  letI := ProbabilityTheory.cond_isProbabilityMeasure hp
+  have hcond := Comparison.conditional_event_le hE
+    (fun t _ => Transport.conditional_real hp hE t) hbad
+  have hr := Model.replay_event (F := R.evolution.F) (ρ := p.G*p.L) h ha hA _ _ h₀ ha' hp bad
+  exact (sub_le_iff_le_add.mp ((le_abs_self _).trans hcond)).trans
+    (add_le_add hf' (hr.trans (mul_le_mul_of_nonneg_left htail (by linarith only [hA]))))
+
+/-- (L2) before the final choice of scales. There is no upper bound on
+the depth of the microscopic grid above the selected intermediate level. -/
+theorem observable_cost :
+    ∃ A q K D : ℝ, 2 ≤ A ∧ 0 < q ∧ 1 ≤ K ∧
+      ∀ m i j, i ≤ m → Grouped R.S.k i j → D ≤ level N j → K * level N j ≤ level N i →
+        TimeWindow A q (level N i) (level N j) 1000000 →
+        p.model.meanDiscrepancy T γ m i ≤
+          obsCost A (Stability.amplitude A) q (level N i) (level N j) := by
+  obtain ⟨_,A,q,K,D,_,hA,hq,hK,h⟩ := R.observable_tail γ
+  refine ⟨A,q,K,D,hA,hq,hK,?_⟩
+  intro m i j hi hj hd hk ht
+  obtain ⟨_,_,_,_,hobs⟩ := h m i j hi hj hd hk ht
+  exact hobs
 
 end Trajectory
 

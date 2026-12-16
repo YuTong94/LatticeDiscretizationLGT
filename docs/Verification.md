@@ -19,13 +19,13 @@ The first command fetches cached Mathlib artifacts. The project uses [Lean 4.19.
 3. It runs `lake env lean -DwarningAsError=true Audit.lean`. [The audit](../Audit.lean) type-checks (P) against an explicit physical statement. This check fails if a proof starts requiring an extra hypothesis. It checks all named milestones and scans all safe project declarations including private and generated helpers. The transitive traversal follows imported dependencies and permits only `propext`, `Classical.choice` and `Quot.sound`. The audit checks that `KS.Paper.theorem_P` uses `KS.SpatialFlow.Local.heat_to_loops`. A separate traversal checks that the main theorems do not use the optional absolute conditional response argument of §11.
 4. [KernelReplay.lean](../KernelReplay.lean) starts the Lean kernel with only external dependencies, then replays the compiled project declarations in module dependency order. The kernel checks the proof terms again. Each repeated equation lemma must agree in type and universe parameters with the earlier one. Its proof is checked under a fresh name. Compiler-generated partial recursion helpers and unsafe runtime specializations are outside this replay. The script uses Lean 4.19's own kernel, so this is a separate run of the same checker. It does not reprove Mathlib.
 
-The default run prints the types of 1,748 named milestones and individual axiom reports for 35 key results. Use `KS_PRINT_ALL_AXIOMS=1 bash verify.sh` for an additional report for each named declaration. This takes longer because Lean traverses many of the same dependencies repeatedly. Both modes check the entire library.
+The default run prints the types of 1,749 named milestones and individual axiom reports for 36 key results. Use `KS_PRINT_ALL_AXIOMS=1 bash verify.sh` for an additional report for each named declaration. This takes longer because Lean traverses many of the same dependencies repeatedly. Both modes check the entire library.
 
 ### Reading the result
 
-For this snapshot the audit reported **24,894 safe declarations** across **1,667 project modules**, including **17,813 theorem entries**. The only axioms encountered were `propext`, `Quot.sound` and `Classical.choice`. The count covers generated declarations as well as handwritten proofs. The import-only root, the audit program and the dependency libraries are outside the project count.
+For this snapshot the audit reported **24,895 safe declarations** across **1,667 project modules**, including **17,814 theorem entries**. The only axioms encountered were `propext`, `Quot.sound` and `Classical.choice`. The count covers generated declarations as well as handwritten proofs. The import-only root, the audit program and the dependency libraries are outside the project count.
 
-The replay checked **24,859 declarations**, including all **17,813 theorem entries**. It rechecked 53 repeated proofs and excluded 35 partial recursion helpers and 5,503 unsafe runtime entries. The 35 helpers are included in the axiom scan. The separate dependency check found that 28 main proofs are independent of the six modules for the optional response argument.
+The replay checked **24,860 declarations**, including all **17,814 theorem entries**. It rechecked 53 repeated proofs and excluded 35 partial recursion helpers and 5,503 unsafe runtime entries. The 35 helpers are included in the axiom scan. The separate dependency check found that 28 main proofs are independent of the six modules for the optional response argument.
 
 Negative tests used temporary files outside the project.
 
@@ -38,6 +38,8 @@ To inspect the main statements after building, run
 ```sh
 lake env lean --stdin <<'LEAN'
 import KSRefinement
+#check KS.Paper.theorem_P
+#print axioms KS.Paper.theorem_P
 #check KS.PhysicalParameters.theorem_P
 #check KS.PhysicalParameters.correlation_refinement
 #check KS.PhysicalParameters.product_refinement
@@ -61,6 +63,12 @@ The [kernel report](KernelChecks.md) records the check of the complete dependenc
 
 ## Manuscript
 
+The [68-page revision](../paper/KS_spatial_refinement.pdf) has a separate source tree. Run `bash paper/build.sh` to rebuild it. Two independent builds gave the same bytes with this TeX installation. The [instructions for the correspondence](../paper/README.md#check-the-index) use the pinned Lean environment. All 221 labels are indexed, with 1,562 distinct declarations cited. Each main-proof label requires a compiled theorem. The script also checks the archived hashes, the verbatim statement of (P) and the reviewed block of physical definitions.
+
+In a temporary copy the checker rejected a missing row, a main-proof row classified as background, an unknown name, a definition in place of a proof, a repeated citation, stale output, an unlabeled lemma, an unlabeled equation, an edited statement of (P) and a changed exponent. The unchanged copy passed before and after these tests. The checker validates the index. The [model audit](ModelAudit.md) explains the mathematical identification of the objects.
+
+### Archived draft
+
 Install pdfLaTeX and `latexmk`. On Ubuntu the workflow installs `latexmk`, `texlive-latex-extra` and `texlive-fonts-recommended`. Then run
 
 ```sh
@@ -71,6 +79,6 @@ bash manuscript/build.sh
 
 ## Continuous integration
 
-[The workflow](../.github/workflows/verify.yml) runs separate Lean and LaTeX jobs on pushes, pull requests and manual dispatch. Each job uses read-only repository permissions. Action versions are pinned to commits. The Lean job also checks that the build leaves the dependency pins unchanged. The jobs have no release or deployment step.
+[The workflow](../.github/workflows/verify.yml) runs separate Lean and LaTeX jobs on pushes, pull requests and manual dispatch. Each job uses read-only repository permissions. Action versions are pinned to commits. The Lean job checks the manuscript index against compiled declarations and verifies that the dependency pins are unchanged. The jobs have no release or deployment step.
 
-The workflow was checked locally with [actionlint](https://github.com/rhysd/actionlint/releases/tag/v1.7.12), and [CITATION.cff](../CITATION.cff) was validated against the [Citation File Format 1.2.0 schema](https://citation-file-format.github.io/1.2.0/schema.json). For a separate check of the adapted arguments' provenance, see [external source verification](ExternalSources.md#provenance-and-reproduction).
+The current index step and the example in the README were executed locally. The job definitions were parsed as YAML and the shell steps passed Bash syntax checks. An earlier version of the workflow was checked with [actionlint](https://github.com/rhysd/actionlint/releases/tag/v1.7.12), and [CITATION.cff](../CITATION.cff) was validated against the [Citation File Format 1.2.0 schema](https://citation-file-format.github.io/1.2.0/schema.json). For a separate check of the adapted arguments' provenance, see [external source verification](ExternalSources.md#provenance-and-reproduction).

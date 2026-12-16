@@ -2,11 +2,11 @@
 
 ## Publication revision
 
-The central result is proved. Sections 1–9 of the separate manuscript now follow the checked argument. The [Wilson comparison](paper/sections/09-flow.tex) uses the finite-lattice curvature estimates and exact subdivision through the prescribed times. The remaining editorial step is to align the final comparison with the conditional probability transfer and the sharper deterministic bound.
+The proof of (P) now has a separate [68-page paper](paper/KS_spatial_refinement.pdf). Its ten sections use the machine-checked estimates, retaining the initial physical model and the full dyadic conclusion. The final comparison uses the [heat-to-loop estimate](KSRefinement/WilsonSpatialEstimate.lean) and [an exceptional event for the observable itself](KSRefinement/PhysicalComparisonBounds.lean). Both choices avoid extra hypotheses on the discarded fields. The archived manuscript and Section 11 are outside this revision.
 
 ## Verification status
 
-The latest [pinned build, audit and replay](docs/Verification.md) include the contour identities and the Wilson comparison `heat_to_loops`. The audit checked 24,894 safe declarations and traced the use of this comparison in `KS.Paper.theorem_P`. It also checks the two physical trace sums and demands both inequalities with the original exponent from the physical hypotheses alone. The 28 selected main proofs are independent of the response argument in Section 11 of the archive. The external checks below apply to an earlier snapshot.
+The latest [pinned build, audit and replay](docs/Verification.md) include the contour identities, the Wilson comparison `heat_to_loops` and the exceptional probability estimate `observable_tail`. The audit checked 24,895 safe declarations including 17,814 theorem entries. It verifies the two trace sums and both bounds of (P) from the original hypotheses and checks that the proof uses the Wilson comparison. All 28 selected proofs are independent of the response argument in Section 11 of the archive. The external checks below apply to an earlier snapshot.
 
 ## Result on 15 December 2026
 
@@ -20,11 +20,11 @@ There are no additional mathematical estimates assumed in these results. Section
 
 [The quadratic reconstruction](docs/Slice.md#summing-the-quadratic-reconstruction) now has the single logarithm of §8 after heat averaging. The bound holds for all even moments and all fixed orders of spatial differences and time derivatives.
 
-The publication revision is in progress. It retains the archived manuscript, the physical trace, the full range of finer levels and the stated exponent. Work includes a separate typeset proof, a statement-by-statement correspondence, an audit of the model and independent checking of exported proof terms. [Lean 4.36.0 and Nanoda](docs/KernelChecks.md) accepted the expanded export of 89,133 declarations at `5dedd91`, including the physical-model checks, all finite transport orders and the finite-energy minimum. The bundled `leanchecker-paranoid` accepted the same export. Two additional checkers declined the old definition of `Nat.ble`.
+The [independent checks](docs/KernelChecks.md) with Lean 4.36.0, its bundled paranoid checker and Nanoda accepted 89,133 declarations at `5dedd91`. This older snapshot includes the physical-model checks, all finite transport orders and the finite-energy minimum. Two other checkers declined the old definition of `Nat.ble`.
 
 [The paper statement](KSRefinement/PaperStatement.lean) now quantifies directly over the physical inputs and arbitrary numerator and denominator bases. [The model audit](docs/ModelAudit.md) and [mathematical change log](docs/MathematicalChanges.md) record the Pauli, trace, Hamiltonian and Wilson flow calculations and the distinction between machine checks and interpretation.
 
-The [separate typeset revision](paper/KS_spatial_refinement.pdf) retains the archived wording and display of (P). The [interim correspondence](docs/Correspondence.md) checks 219 labels against 1536 distinct compiled declarations. All section labels are indexed. The revised Section 9 was visually inspected and two independent builds produced identical PDFs. The [build instructions](paper/README.md) distinguish the two manuscripts.
+The [separate typeset revision](paper/KS_spatial_refinement.pdf) retains the archived wording and display of (P). The [correspondence](docs/Correspondence.md) links all 221 labels to 1,562 distinct compiled declarations. Each main-proof label cites at least one theorem. The visual checks include the new final comparison and references. Independent TeX builds produced identical PDFs. See the [build instructions](paper/README.md) for the index and manuscript checks.
 
 [The reflection argument](docs/Comparison.md#reflection-with-bounded-functions) now covers bounded complex observables and finite families of labels on rectangular boards with three arbitrary even tile counts.
 

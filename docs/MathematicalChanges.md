@@ -185,6 +185,12 @@ The proof compares the values of the reconstruction with derivatives on commensu
 
 The final propagation now uses the [covariant lattice estimates](WilsonFlow.md). In the revised paper (H11) denotes the velocity defect for the product of fine links on each coarse bond. It replaces the archived continuum comparison. Smoothing begins at $\tau/2$, the two frames are fixed at $\tau$, and the relative frame compares the coarse path against the blocked fine path. The trace is unchanged at each observation. The argument uses no continuum solution and works for arbitrarily many fine links per coarse edge.
 
+### 34. Estimate the probability of the observable error itself
+
+[Section 10](../paper/sections/10-comparison.tex) now applies the conditional comparison to the measurable event that the physical discrepancy exceeds $D_*(y,z)$. The theorem `KS.PhysicalParameters.Trajectory.observable_tail` in [PhysicalComparisonBounds](../KSRefinement/PhysicalComparisonBounds.lean) supplies this event, its trial and physical tail bounds and (L2) with one set of constants. The joint comparison projects the resulting mean bound. No joint choice of quantiles or frames on the entire history space enters the argument.
+
+The law comparison in (L1) uses the common exceptional exponent $1/200$, allowed by (R4). The bound $B e^{-x/32}$ is unchanged. The upper and lower cutoff levels depend only on the coarser microscopic level. Both estimates in (P) keep the original exponent $10^{-11}$. The [index](Correspondence.md) requires theorem references for every label in the main proof.
+
 ## Scope of the machine checks
 
 The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. The alternative in Section 11 of the archive is omitted from the revision. The dependency audit checks independence of that approach.

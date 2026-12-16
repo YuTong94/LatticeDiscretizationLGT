@@ -16,52 +16,51 @@ Write \(x=\log(1/a)\) and \(y=\log(1/b)\). Choose \(b\) by full groups from \(a\
 \end{equation}
 For large \(n\), subtracting \(d\lfloor(x-x/64)/d\rfloor\) from \(x\) gives such a \(y\). This directly constructs an allowed level \(i\) with \(n-i\) divisible by \(k\). Since \(i\to\infty\), the side counts are eventually divisible by 32 in all three directions, whatever the initial counts. In particular, the choice of \(b\) precedes the choice of \(n'\).
 
-At a common spacing \(r=s^m a\), the two microscopic ratios \(r/a\) and \(r/h\) are \(s^m\) and \(2^{\ell+kj}s^m\). Thus \eqref{eq:assigned-rate} gives the bound \(C(a/r)^{3/16}\) for the difference of the rooted quadratic coefficients, uniformly in \(j\). The other coefficients are bounded when the fine trajectory reaches \(a\). The triangular comparison of Section~4 consequently applies with exponent \(1/8\).
-
-The two endpoint remainders each cost \(O(b^2)\) in the logarithm. The coefficient difference costs \(O(b^{-4}(a/b)^{1/8})\). A constant independent of the retained field cancels on normalization. In detail, if two positive densities on the common regular set have log ratio within \(D\) of a constant, their normalized ratio lies in \([e^{-2D},e^{2D}]\). Thus their total variation distance is at most \(e^{2D}-1=O(D)\) for \(D\le1\). Removing the restrictions adds at most the sum of the two failure probabilities from \eqref{eq:R4}. Absorbing polynomial factors into the exponential gives
+Now apply \eqref{eq:18} at \(b\). That estimate compares the two laws conditioned on their respective tests. At the common spacings the microscopic ratios differ by the factor \(2^{\ell+kj}\). The uniformity in this factor in \eqref{eq:assigned-rate} is what permits the use of \eqref{eq:18} here. Removing both restrictions adds at most the two failure probabilities in \eqref{eq:R4}. We use the weaker exponent \(1/200\) for all exceptional probabilities in this section. Thus for fixed \(B,C,q>0\) and all sufficiently large \(n\),
 \begin{equation}\tag{L1}\label{eq:L1}
 \begin{aligned}
  d_{\TV}(\mu_{a,b},\mu_{h,b})
- &\le C\left(b^2+b^{-4}(a/b)^{1/8}+e^{-c b^{-0.02}}\right)\\
+ &\le C\left(b^2+b^{-4}(a/b)^{1/8}+e^{-q b^{-1/200}}\right)\\
  &\le B e^{-x/32}.
 \end{aligned}
 \end{equation}
-Indeed \(2y\ge x/32\) and \(4y-(x-y)/8\le-5x/128\) by \eqref{eq:L0}. The last term is smaller than either exponential in \(x\) for large \(x\). The estimate holds for every \(h\le a\) on the dyadic sequence.
+Indeed \(2y\ge x/32\) and \(4y-(x-y)/8\le-x/32\) by \eqref{eq:L0}. Also \(q e^{y/200}\ge x/32\) eventually. None of these inequalities depends on \(n'\).
 
 \subsection{Comparison of the observables}\label{sec:common-observable}
 
-Continue by full groups from \(b\) to \(S\) and put \(z=\log(1/S)\). We will take \(z\to\infty\) and \(z=O(\log x)\), so \(y\ge Kz\) eventually for every fixed \(K\), in particular \(b^{2/5}\ll S\). The following argument applies to either microscopic spacing \(r=a,h\). Write \(D_r=|F_r-F_b(B_{r,b})|\), so \(0\le D_r\le2\).
-
-First condition on regularity through \(S\). The change in the expectation of \(D_r\) costs at most twice the failure probability, bounded by \(Ce^{-c S^{-0.02}}\) by \eqref{eq:R4}. Keep the exact conditional terminal marginal at \(S\) and replace the successive conditional laws below \(S\) by the restricted trial transitions of Section~4. The density of the true conditional history relative to this trial history is at most \(e^{C S^2}\). We apply this multiplicative bound to a nonnegative error. In particular, it contributes no additive \(O(S^2)\) to the comparison.
-
-By \eqref{eq:initial-connection}, one measurable periodic gauge gives \(\|A_S\|_\infty\le C S^{-4/5}\) at the terminal field. Rescale the fluctuation coordinate by \(1/\sqrt G\) so that its Gaussian variance is the current mesh. All powers of the fixed coupling enter the constants. The linear response in link angles from \(R\) to \(r'\) is \((r'/R)T_{r',R}\) in the gauge of Section~8. The simultaneous color symmetry cancels the linear term of the scalar potential. The bounds on the Taylor coefficients and the local change of variables are uniform in the microscopic starting level.
-
-The reconstruction need only agree with the local charts up to the first unsuccessful transition. On a stopped history continue to draw fresh independent standard normals. At each stage their conditional distribution given the past is the same product law, so their joint law is unrestricted. We may apply the polynomial estimates under that law and then intersect the resulting event with success of the couplings. The coupling loss, including the cost of leaving the restricted fiber, enters additively through \(D_r\le2\).
-
-Consequently on one event of trial probability at least \(1-Ce^{-c e^{z/200}}\), the two lattice fields meet \eqref{eq:H1} for the actual Wilson stencil, and \eqref{eq:T2} holds with \(1\le M\le A e^{10z}\). Set
+Continue by full groups from \(b\) to \(S\) and put \(z=\log(1/S)\). We choose \(z\to\infty\) with \(z=O(\log x)\) below. In particular \(y\ge3z\) eventually, as required for Proposition~\ref{prop:slice}. The following argument applies to either \(r=a\) or \(r=h\). Write
 \[
- \delta=b^{1/10},\qquad k_{\rm f}=10^6,\qquad
- H=A(1+A)^{k_{\rm f}}+1,
+ D_r=|F_r-F_b(B_{r,b})|\le2 .
 \]
-taking \(A\ge2\) large enough for the deterministic estimate. The time restriction in \eqref{eq:H2} holds uniformly. Indeed, \(b^2\le\delta\) and
+For use with \eqref{eq:conditional-transfer} we first bound this error for all reconstructions allowed by the common normal event of Section~8.
+
+\paragraph{A deterministic threshold.}\label{sec:threshold}
+Write \(C_0\) for the constant of Proposition~\ref{prop:wilson}. Choose \(A\ge2\) sufficiently large, in particular \(A\ge C_0^{1000000}\). The bound \(M=C_* S^{-12/5}\) of Proposition~\ref{prop:slice} satisfies \(1\le M\le A e^{10z}\). At the restart time \(\delta=e^{-y/10}\), uniformly in this range,
 \[
- \log\!\left(\delta(1+M)^{k_{\rm f}}\right)
- \le -y/10+k_{\rm f}\log(1+A)+10k_{\rm f}z\longrightarrow-\infty .
+ \log\big(\delta(1+M)^{1000000}\big)
+ \le -y/10+10^6\log(1+A)+10^7z .
 \]
-At this \(\delta\), the four errors in \eqref{eq:H2} are bounded in sum by
+Since \(y\ge x/64\), the right hand side eventually lies below \(-12001\log C_0\). This implies the mesh condition of \eqref{eq:H2} for \(K=C_0(1+M)\). Define
 \[
- M e^{-0.09y}+e^{-0.017y}+e^{-0.947y}+e^{-1.8735y}
- \ \le\ (A+3)e^{10z-0.017y}.
+ H=A(1+A)^{1000000}+1,\qquad
+ D_*(y,z)=(A+3)\exp\!\left(H e^{10^7z}-17y/1000\right).
 \]
-The stability factor is absorbed using
-\(A(1+M)^{k_{\rm f}}+10z\le H e^{10^7 z}\).
-On the complementary event use \(D_r\le2\). After multiplying by the bounded likelihood ratio and adding the regularity loss, we obtain, with fixed \(A\) enlarged and \(q>0\) decreased if necessary,
+Then \eqref{eq:H2} gives \(D_r\le D_*(y,z)\) on every such reconstruction. Indeed \(\delta^{17/100}=e^{-17y/1000}\) and \(1+M\le(1+A)e^{10z}\). Gauge invariance identifies both products with the physical ones on matching histories.
+
+\paragraph{Returning to the physical measure.}\label{sec:physical-errors}
+Apply \eqref{eq:conditional-transfer} to the measurable event \(D_r>D_*(y,z)\). Start the trial reconstruction at the exact terminal law conditioned on regularity through \(S\), with the initial frame from \eqref{eq:initial-connection}. The normal exception in Proposition~\ref{prop:slice} and the errors of the successive conditional comparisons give
+\[
+ \Prob_{\rm trial}(D_r>D_*(y,z))\le A\exp(-q e^{z/200}).
+\]
+Here we have enlarged \(A\) and decreased \(q>0\) if necessary, keeping both fixed before choosing the levels. Enlarging \(A\) only raises the threshold.
+
+For the same event, \eqref{eq:history-ratio} bounds the conditional physical probability by \(e^{C'S^2}\) times the trial probability. This factor is at most \(A\) for large \(z\). The probability of failure of the physical tests through \(S\) is at most \(\exp(-q e^{z/200})\) by \eqref{eq:R4}. Bounding the error by two on these exceptions gives
 \begin{equation}\tag{L2}\label{eq:L2}
  \E_r D_r\le
- (A+3)\exp\!\left(H e^{10^7z}-\tfrac{17}{1000}y\right)
+ (A+3)\exp\!\left(H e^{10^7z}-17y/1000\right)
  +2(1+A^2)\exp\!\left(-q e^{z/200}\right).
 \end{equation}
-This is the bound \(C\{b^{0.017}e^{C S^{-10^7}}+e^{-c S^{-0.005}}\}\) in mesh variables. The same fixed constants work at both endpoints and for every depth of the finer trajectory.
+In particular the likelihood ratio multiplies only an exceptional probability. Both bounds are uniform in the finer endpoint.
 
 \subsection{Balancing stability and probability}\label{sec:balance}
 \begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
@@ -69,12 +68,9 @@ Round \(10^{-8}\log x\) upwards to the first allowed \(z\) on the hierarchy thro
 \[
  10^{-8}\log x\le z<10^{-8}\log x+d\le2\cdot10^{-8}\log x .
 \]
-Here too the terminal level tends to infinity and is independent of the finer endpoint. The lower and upper bounds on \(z\) have different purposes. They give, respectively,
+The terminal level also tends to infinity and is independent of the finer endpoint. The lower bound gives \(e^{z/200}\ge x^{10^{-11}}\), while the upper one gives
 \[
- e^{z/200}\ge x^{5\cdot10^{-11}},
- \qquad
- H e^{10^7z}-17y/1000
-     \le Hx^{1/5}-17x/64000 .
+ H e^{10^7z}-17y/1000\le Hx^{1/5}-17x/64000 .
 \]
-The second expression is bounded above by \(-c_1x\) for large \(x\), with \(c_1>0\). Substitution of \eqref{eq:L1} and both instances of \eqref{eq:L2} into \eqref{eq:A} proves \eqref{eq:P} with \(\kappa=10^{-11}\), since \(x=\log(L/a)\) in physical units. The Cauchy and limit arguments of \secref{spatial-convergence} give \eqref{eq:Plimit}.
+For large \(x\), each of \(Hx^{1/5}\) and \(q x^{10^{-11}}\) is at most \(x/10000\). Hence the right hand side is at most \(-q x^{10^{-11}}\). The law error in \eqref{eq:L1} satisfies the same exponential bound up to its fixed prefactor. Insert \eqref{eq:L1} and the two instances of \eqref{eq:L2} in \eqref{eq:A}. Restoring \(x=\log(L/a)\) gives \eqref{eq:P} for every \(n'\ge n\) beyond one fixed \(n_0\), with \(\kappa=10^{-11}\). The Cauchy argument in \secref{spatial-convergence} gives \eqref{eq:Plimit}.
 \end{proof}

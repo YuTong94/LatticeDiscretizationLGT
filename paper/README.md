@@ -4,7 +4,7 @@
 
 This manuscript has its own sources, build directory and output. The [archived draft](../manuscript/KS_spatial_refinement_revised.tex) is preserved. The proof of (P) ends in §10. The revision omits the alternative response argument in §11 of the archive.
 
-The publication edit is in progress. The revision follows the checked proof of (P). Sections 2–9 are being reviewed for precise agreement with the declarations used in that proof. [The model audit](../docs/ModelAudit.md) explains the connection between the physical formulas and [the paper theorem](../KSRefinement/PaperStatement.lean).
+The ten sections follow the machine-checked proof of (P). The [model audit](../docs/ModelAudit.md) explains the connection between the physical formulas and [the paper theorem](../KSRefinement/PaperStatement.lean). The [verification report](../docs/Verification.md) describes the scope of the Lean checks.
 
 ## Compile
 
@@ -23,8 +23,10 @@ After [building the Lean library](../docs/Verification.md), run the following co
 ```sh
 manifest=$(mktemp)
 lake env lean -DwarningAsError=true --run paper/Declarations.lean "$manifest"
-python3 paper/check.py "$manifest" --partial
+python3 paper/check.py "$manifest"
 rm -- "$manifest"
 ```
 
-[The source table](statements.tsv) gives the label, scope category, mathematical interpretation and exact declaration names. To regenerate the Markdown after an edit, add `--write` to the Python command. The interim `--partial` flag permits the remaining labels in the middle sections. Omitting it requires every label to have an entry. The script also checks both archive hashes, the verbatim statement of (P), the reviewed physical definitions and the names and declaration kinds in the compiled environment. Every archived label must appear either in the revision or in the [list of omissions](omissions.tsv) with a reason. The index is a reading aid. It cannot establish equivalence between prose and a formal statement.
+[The source table](statements.tsv) lists the label, status, mathematical scope and declaration names. To regenerate the Markdown after editing the table, add `--write` to the Python command. Every entry from the main proof requires a compiled theorem. The headings in the closing notes may supply bibliographic context. The checker also requires labels for numbered equations and theorem environments, compares both archived files by hash, compares (P) verbatim and checks the reviewed physical definitions. Each old label is either retained or explained in the [list of omissions](omissions.tsv).
+
+The index records the scope of each reference, including the use of more general results with specialized inputs. An automated lookup establishes that a declaration exists and checks its kind. Deciding whether the statement has the intended physical and mathematical meaning requires inspecting the definitions and quantifiers.

@@ -1605,6 +1605,8 @@ end Paper
 #check KS.jointCumulant_two
 #check KS.PhysicalParameters.cumulant_two
 #check KS.PhysicalParameters.Trajectory.histories
+#check KS.PhysicalParameters.Trajectory.observable_tail
+#print axioms KS.PhysicalParameters.Trajectory.observable_tail
 #check KS.PhysicalParameters.Trajectory.observable_cost
 #check KS.PhysicalParameters.comparison_bounds
 #print axioms KS.PhysicalParameters.comparison_bounds
@@ -3389,6 +3391,7 @@ run_cmd do
       `KS.jointCumulant_two,
       `KS.PhysicalParameters.cumulant_two,
       `KS.PhysicalParameters.Trajectory.histories,
+      `KS.PhysicalParameters.Trajectory.observable_tail,
       `KS.PhysicalParameters.Trajectory.observable_cost,
       `KS.PhysicalParameters.comparison_bounds,
       `KS.TerminalScale.window,

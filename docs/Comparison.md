@@ -83,6 +83,12 @@ $$
 
 Here $B_i$ is [the endpoint map](../KSRefinement/BinaryGrid.lean) used to define [the blocked measures](../KSRefinement/PhysicalGrid.lean) and [the observable discrepancy](../KSRefinement/ReplayObservation.lean). The expectation is under the full law at level $m$. Setting $m=n$ gives the other expectation in (A). [`Trajectory.observable_cost`](../KSRefinement/PhysicalComparisonBounds.lean) also states the observable bound before rounding, for any common and terminal levels satisfying the scale conditions and the time window. This permits a new choice of terminal grid while keeping the same common level $i$.
 
+The exceptional set can be stated directly in terms of the observable. In [the same file](../KSRefinement/PhysicalComparisonBounds.lean), `Trajectory.observable_tail` takes
+$$
+ D_*=(A+3)\exp(H e^{10^7z}-17y/1000),\qquad p_z=\exp(-q e^{z/200}).
+$$
+The event $|F_m-F_i\circ B_i|>D_*$ is measurable. Its probability is at most $A p_z$ under the trial replay and $(1+A^2)p_z$ under the unrestricted physical law. The same constants give the bound on the mean. The proof transfers an inequality for the scalar error along the conditional kernels and bounds the likelihood ratio on the exceptional event. It requires no simultaneous measurable choice of gauges for all pasts.
+
 ### A sharper logarithmic exponent
 
 The manuscript takes $z$ of order $10^{-8}\log x$. The pre-rounding estimate in [PhysicalComparisonBounds](../KSRefinement/PhysicalComparisonBounds.lean) also permits the following choice. Set $H=A(1+A)^{10^6}+1$ as above and let $d=k\log 2$, the spacing between successive grouped levels. [TerminalScale](../KSRefinement/TerminalScale.lean) rounds on the hierarchy through $i$ to obtain

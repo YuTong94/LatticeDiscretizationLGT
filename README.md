@@ -1,6 +1,6 @@
 # Spatial refinement of equal-time thermal Wilson loops
 
-[Revision in progress](paper/KS_spatial_refinement.pdf) · [Paper sources](paper/README.md) · [Archived draft](manuscript/KS_spatial_refinement_revised.pdf) · [Main theorem](KSRefinement/PhysicalTraceBounds.lean) · [Proof guide](docs/Status.md) · [Verification](docs/Verification.md)
+[Revised paper](paper/KS_spatial_refinement.pdf) · [Paper sources](paper/README.md) · [Archived draft](manuscript/KS_spatial_refinement_revised.pdf) · [Main theorem](KSRefinement/PhysicalTraceBounds.lean) · [Proof guide](docs/Status.md) · [Verification](docs/Verification.md)
 
 **Lean proves the dyadic comparison (P) from the physical parameters.** The result concerns the $2+1$ dimensional $SU(2)$ Kogut–Susskind Hamiltonian on a periodic square. It covers finite products of rectangular Wilson loops evaluated on the same initial configuration. The rectangles may overlap, repeat or have different positive flow times.
 
@@ -48,7 +48,9 @@ After the build, inspect the statement and assumptions directly.
 
 ```sh
 lake env lean --stdin <<'LEAN'
-import KSRefinement.PhysicalTraceBounds
+import KSRefinement.PaperStatement
+#check KS.Paper.theorem_P
+#print axioms KS.Paper.theorem_P
 #check KS.PhysicalParameters.theorem_P
 #print KS.PhysicalParameters
 #print KS.RefinementBound
@@ -58,7 +60,7 @@ LEAN
 
 ## Reading guide
 
-| Draft | Lean proof and background |
+| Paper | Lean proof and background |
 | --- | --- |
 | §1 | [Physical theory, trace and observables](docs/FiniteLattice.md) |
 | §2 | [Microscopic heat kernel and initial Taylor data](docs/Microscopic.md) |
@@ -67,12 +69,12 @@ LEAN
 | §§7–8 | [Small gauges, reconstruction and slice estimates](docs/Slice.md) |
 | §9 | [Nonlinear lattice Wilson-flow comparison](docs/WilsonFlow.md) |
 | §10 | [Combining the two comparisons](docs/Comparison.md) |
-| §12 | [Guide to the three priority checks](docs/Review.md) |
+| Archived §12 | [Guide to the three priority checks](docs/Review.md) |
 
 [Progress](PROGRESS.md) records the verified milestones. [The library root](KSRefinement.lean) imports every module. [The theorem index](docs/TheoremIndex.md) lists additional entry points and their hypotheses.
 
 ## Manuscript and attribution
 
-The [manuscript](manuscript/KS_spatial_refinement_revised.tex) is the supplied research draft. Its proposed theorem corresponds to the Lean result above. The formal proof uses some different intermediate estimates. With pdfLaTeX and `latexmk` installed, run `bash manuscript/build.sh` to rebuild the PDF.
+The [revised paper](paper/KS_spatial_refinement.pdf) presents the checked proof in ten sections. The [statement index](docs/Correspondence.md) and [change log](docs/MathematicalChanges.md) track the proof and its relationship to the [supplied manuscript](manuscript/KS_spatial_refinement_revised.tex). With pdfLaTeX and `latexmk` installed, run `bash paper/build.sh` to compile the revision. The [paper guide](paper/README.md) gives the commands for checking the statement index. The archived manuscript has its own `bash manuscript/build.sh` command.
 
 [External sources](docs/ExternalSources.md) and [third-party notices](THIRD_PARTY.md) describe the adapted Yang–Mills proofs and their licenses. [Citation metadata](CITATION.cff) identifies the software. Please include the commit used. The draft has no author byline and the repository specifies no project-wide license for the original material.

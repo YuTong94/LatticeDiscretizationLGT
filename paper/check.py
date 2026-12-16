@@ -12,13 +12,13 @@ REPO = PAPER.parent
 DEST = REPO / "docs/Correspondence.md"
 SOURCE = PAPER / "KS_spatial_refinement.tex"
 STATUS = {
-    "Checked": "Lean proves the indicated statement, possibly with different notation.",
-    "Derived": "The text deduces the assertion from the listed checked results.",
-    "Special case": "The proof used for (P) checks the stated specialization only.",
-    "Alternative": "Lean proves the needed conclusion by a different argument. The listed result specifies its scope.",
-    "Paper": "The manuscript supplies this argument. Any linked formal results cover only the explicitly indicated ingredients.",
-    "Context": "Definition, explanatory calculation or literature context.",
+    "Checked": "The declarations prove the result in the stated scope or justify the indicated setup.",
+    "Context": "Background or bibliographic discussion in the closing notes.",
 }
+RESULT = re.compile(
+    r"\\begin\{(theorem|proposition|lemma|corollary|equation|align|gather|multline|definition)\}"
+    r"(.*?)\\end\{\1\}", re.S
+)
 ARCHIVED = {
     "tex": "77c3644f278855c2ebebbefdb23b54c5fc04395594cff75047541047fd8fa601",
     "pdf": "60ba9b6b198fefa64409d7683656587a46c008acb3ac11ad339f56076f383ff0",
@@ -68,7 +68,13 @@ def locations():
     paths = [PAPER / (key + ".tex") for key in used]
     require(paths == sorted((PAPER / "sections").glob("*.tex")), "Check section files and input order")
     for path in paths:
-        for n, line in enumerate(path.read_text().splitlines(), 1):
+        source = path.read_text()
+        active = "\n".join(line.split("%", 1)[0] for line in source.splitlines())
+        for block in RESULT.finditer(active):
+            line_no = active.count("\n", 0, block.start()) + 1
+            require(r"\label{" in block[2],
+                    f"Unlabelled {block[1]} at {path.name} line {line_no}")
+        for n, line in enumerate(source.splitlines(), 1):
             for key in re.findall(r"\\label\{([^}]+)\}", line.split("%", 1)[0]):
                 require(key not in labels, f"Duplicate TeX label {key}")
                 labels[key] = (path, n)
@@ -89,7 +95,7 @@ def library(manifest):
     return result
 
 
-def render(manifest, partial):
+def render(manifest):
     labels = locations()
     decls = library(manifest)
     data, cited = {}, set()
@@ -100,7 +106,11 @@ def render(manifest, partial):
         key, status, explanation, names = row
         require(key in labels and key not in data, f"Unknown or repeated label {key}")
         require(status in STATUS and explanation and "|" not in explanation, f"Invalid row {row}")
-        need_proof = status in {"Checked", "Derived", "Special case", "Alternative"}
+        need_proof = status == "Checked"
+        require(need_proof or labels[key][0].name == "notes.tex",
+                f"Main proof entry {key} must be checked")
+        require(len(names.split()) == len(set(names.split())),
+                f"Repeated declaration within {key}")
         links = []
         proof = False
         for name in ([] if names == '-' else names.split()):
@@ -113,7 +123,7 @@ def render(manifest, partial):
         require(not need_proof or proof, f"No theorem for {key}")
         data[key] = (status, explanation, "<br>".join(links) or "—")
     missing = set(labels).difference(data)
-    require(partial or not missing, f"Missing correspondence for {sorted(missing)}")
+    require(not missing, f"Missing correspondence for {sorted(missing)}")
     out = [
         "# Manuscript and Lean correspondence", "",
         "The table links [the paper](../paper/KS_spatial_refinement.tex) to declarations in the compiled Lean environment. "
@@ -121,13 +131,11 @@ def render(manifest, partial):
         "The mathematical interpretation requires reading the statements. See also the [model audit](ModelAudit.md) and the [change log](MathematicalChanges.md).",
         "",
     ]
-    if missing:
-        out.extend([f"This is an interim index with {len(data)} of {len(labels)} labels mapped.", ""])
+    out.extend([f"The index covers {len(data)} labels and {len(cited)} distinct declarations. "
+                "Each label in Sections 1–10 has at least one theorem in the compiled library.", ""])
     out.extend(f"* **{k}** — {v}" for k, v in STATUS.items())
     previous = None
     for key, (source, line) in labels.items():
-        if key not in data:
-            continue
         if previous != source:
             title = re.search(r"\\section\*?\{([^}]+)\}", source.read_text())[1]
             prefix = f"{int(source.stem[:2])}. " if source.stem[:2].isdigit() else ""
@@ -148,7 +156,7 @@ def render(manifest, partial):
     for reason, keys in groups.items():
         names = ", ".join(f"`{k}`" for k in keys)
         out.append(f"| {names} | {reason} |")
-    print(f"Checked {len(data)} labels and {len(cited)} distinct names. {len(missing)} labels left.")
+    print(f"Checked {len(data)} labels and {len(cited)} distinct declarations.")
     return "\n".join(out) + "\n"
 
 
@@ -156,9 +164,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
     parser.add_argument("--write", action="store_true")
-    parser.add_argument("--partial", action="store_true", help="Allow work in progress outside CI")
     args = parser.parse_args()
-    doc = render(args.manifest, args.partial)
+    doc = render(args.manifest)
     if args.write:
         DEST.write_text(doc)
     else:
