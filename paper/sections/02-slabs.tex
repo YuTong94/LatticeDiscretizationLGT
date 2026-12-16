@@ -33,7 +33,7 @@ Fix an aspect \(s=c\) in this range. Substitute the two endpoints of each slab o
 \begin{equation}\tag{K2r}\label{eq:K2}
  |f_\ell(z,U)-f_\ell(\tilde z,\widetilde U)|\le C_c e^{-\eta R}.
 \end{equation}
-In logarithmic link coordinates about the identity the contributions have bounded derivatives through order thirteen on a fixed ball in the maximum norm. Constants here may depend on \(c\), and are uniform in the periods.
+For the Taylor expansion, restrict a bounded field of link logarithms on the cover to the centered representatives of a periodic cube. At the origin the resulting \(f_\ell\) have derivatives through order fourteen bounded on a fixed ball in the maximum norm, uniformly in the side of the cube. The bounds may depend on \(c\).
 \end{proposition}
 
 With \(s=c\) fixed, \eqref{eq:K1} costs \(O(a^5)\) per cell. Summing over \(M=O(a^{-2})\) links and \(\beta/(as)\) slabs costs \(O(a^2)\) in the logarithm of the entire unnormalized weight. This is the estimate we use on the regular region.
@@ -144,7 +144,9 @@ The scaled momentum and the integrand for \(b_s\) are local by the path estimate
 Here the oscillation changes only the terminal variable at \(e\) within the smaller chart. For this last estimate use the ambient first derivative in that variable and the straight segment joining the two values. This is why the construction included nearby nonunit data.
 
 \paragraph{From a slab to spacetime.}\label{sec:site-assignment}
-At a vertex assign the kinetic terms of its outgoing links and the magnetic term of its positive square. Assign the contributions to each \(-u_{j,c}\) by the outgoing links in its transport source. These assignments sum exactly to the indicated coefficients. A simultaneous change of vertex frames at both ends of a slab carries the short solution to the short solution of the transformed problem. At each link the left derivative directions rotate by the same orthogonal matrix in both entries of a contraction. This preserves each source and hence the individual assignments. After substitution of the gauged next slice a spacetime gauge change acts in just this way. Forming that endpoint uses three links and reduces the matching radius by at most one. This proves \eqref{eq:K2}. Composition with the smooth link exponentials gives the stated derivative bounds on the logarithmic ball.
+At a vertex assign the kinetic terms of its outgoing links and the magnetic term of its positive square. Assign the contributions to each \(-u_{j,c}\) by the outgoing links in its transport source. These assignments sum exactly to the indicated coefficients. A simultaneous change of vertex frames at both ends of a slab carries the short solution to the short solution of the transformed problem. At each link the left derivative directions rotate by the same orthogonal matrix in both entries of a contraction. This preserves each source and hence the individual assignments. After substitution of the gauged next slice a spacetime gauge change acts in just this way. Forming that endpoint uses three links and reduces the matching radius by at most one. This proves \eqref{eq:K2}.
+
+On the periodic cube, reading a link logarithm has operator norm at most one, including across a seam. The link exponential on a small ball and the three-link endpoint product have bounded derivatives through order fourteen. Composition with the local densities gives the derivative bound. Passing to the cover in \secref{sec:flat-weight} uses the last derivative to control the first thirteen.
 
 \subsection{An estimate of the error in the logarithm}\label{sec:slab-error}
 

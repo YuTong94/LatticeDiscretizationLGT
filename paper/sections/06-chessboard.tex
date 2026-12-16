@@ -13,14 +13,14 @@ Thus \(2\le n_j/n_{j+1}\le s\). The counts in each direction are divisible by \(
  G_j=\bigcap_{0\le i\le j}\left\{\max_p q((V_i)_p)<d_i\right\},
  \qquad G_{-1}=\Omega .
 \]
-Take \(d_i=\alpha n_i^{-1+\xi}\) with \(\alpha>0\) fixed. Only at the input of a shorter preliminary step do we replace \(\alpha\) by the larger fixed coefficient of the regular comparison. Thus equality with the threshold counts as failure.
+Use \(d_i=\alpha n_i^{-1+\xi}\), replacing \(\alpha\) by the same \(\alpha_0\) as in Proposition~\ref{prop:regular-comparison} only at the input of a shorter preliminary step. Equality at a threshold counts as failure.
 
 \begin{proposition}[Uniform removal of the restrictions]\label{prop:removal}
 There are constants \(q_*>0\) and \(n_*\) independent of the number of levels and both endpoint meshes such that, for \(n_{j_*}\ge n_*\),
 \[
-  \Prob(G_j^c)\le \exp(-q_* n_j^\xi),\qquad 0\le j\le j_* .
+  \Prob(G_{j_*}^c)\le \exp\!\left(-q_* n_{j_*}^\xi\right).
 \]
-The constants may depend on the physical data, the aspect ratio, the grouping ratio and the fixed cutoff coefficients.
+This event includes failure at any tested level. The constants may depend on the physical data, the aspect ratio, the grouping ratio and the two cutoff coefficients.
 \end{proposition}
 
 \subsection{Geometry and reflection positivity}\label{geometry-and-reflection-positivity}
@@ -126,9 +126,9 @@ Increase the lower bound on \(n_{j_*}\) so that \(x_j\ge1\), \(32R_j\le e^{x_j}\
 \]
 By induction \(M_{j-K}\le \tfrac12 e^{-16x_j}\), since \(x_{j-K}\ge16x_j\) when \(j\ge K\). If \(u_j>e^{-2x_j}\), division by \(u_j^{R_j}\) yields \(1\le e^{-2x_jR_j}+1/2<1\). Thus the new contribution \(8R_j u_j\) is at most \(e^{-x_j}/4\). The previous sum \(M_{j-1}\) is also at most \(e^{-x_j}/4\), proving the induction from the empty sum.
 
-The covering by eight tilings gives
+Sum over the eight tilings at each level through the chosen endpoint. We obtain
 \begin{equation}\tag{R4}\label{eq:R4}
- \Prob(G_j^c)\le M_j\le\tfrac12e^{-q_*n_j^\xi} .
+ \Prob(G_{j_*}^c)\le M_{j_*}\le\tfrac12\exp\!\left(-q_* n_{j_*}^\xi\right).
 \end{equation}
 This proves Proposition~\ref{prop:removal} subject only to the initial estimate.
 

@@ -211,6 +211,18 @@ Starting from the positive-link operator, [the path proof](../KSRefinement/Paper
 
 The normalized trace, aspect ratio, bare coupling and logarithm in (P) agree exactly before and after this change of units. No large-volume limit or uniformity in the physical parameters is required.
 
+### 38. Choose a common cutoff for conditioning and first failure, revised §§4 and 6
+
+[The joint estimate](../KSRefinement/PaperHistory.lean#L97) fixes the grouping and both cutoff coefficients before either microscopic level is chosen. The same choices work for the total variation bound on conditional laws and the probability of a failed test. This rules out the possibility that separate existence proofs require incompatible preliminary cutoffs.
+
+The conditioning event is the complement of a measurable union of failures in the original law, including failures at equality. The probability estimate makes the retained mass strictly positive. The pushforward comes after conditioning. [Section 4](../paper/sections/04-renormalization.tex) first compares unnormalized restrictions. [Section 6](../paper/sections/06-chessboard.tex) uses this comparison to control failures, which then justifies normalization in §4.
+
+Proposition 6.1 states the bound at an arbitrary chosen endpoint. The event includes every test through that endpoint, even when the input and output levels coincide. The simultaneous induction on the cumulative sum at all steps is unchanged. Section 10 needs the terminal bound twice, at $b$ for the laws and at $S$ for the observables. The powers $1/8$ and $1/50$ and both estimates of (P) are unchanged.
+
+### 39. Specify the domains of the short-slab estimates, revised §2
+
+[Proposition 2.1](../paper/sections/02-slabs.tex) separates two uses of uniformity. Agreement on matching boxes gives [exponential locality](../KSRefinement/TrackSlabBox.lean#L81) for the two spacetime tori with independent side counts. The Taylor calculation uses [derivatives at the root of a periodic cube](../KSRefinement/TrackSlabJets.lean#L60) with the cover logarithms read in centered representatives. The order is fixed at fourteen, as in [the construction of the background bounds](../KSRefinement/TrackAssignment.lean#L44). This gives the thirteen derivatives needed on the cover. Only the auxiliary approximation uses cubes. The physical spacetime lattices retain their prescribed spatial and temporal periods.
+
 ## Scope of the machine checks
 
 The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. The alternative in Section 11 of the archive is omitted from the revision. The dependency audit checks independence of that approach.

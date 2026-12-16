@@ -68,6 +68,8 @@ $$
 
 [The proof](../KSRefinement/SharpHistory.lean) invokes the full induction on the unconditioned measure after deriving the restricted moments on the actual trajectory. It absorbs the polynomial count into the exponential. The slower common error function used to combine several estimates downstream is sufficient for (P).
 
+[The joint statement](../KSRefinement/PaperHistory.lean#L97) also gives the total variation bound for the two conditional laws using the same $T$, grouping and cutoff coefficients. The conditioning sets have positive mass by the strict inequality between the failure bound and one. The [statement guide](StatementAudit.md) gives the conversion between logarithmic levels and physical lengths.
+
 ### Both errors at one pair of levels
 
 [`PhysicalParameters.comparison_bounds`](../KSRefinement/PhysicalComparisonBounds.lean) proves the estimates in §10 for the exact Gibbs law. For every sufficiently large initial time count $T$ one can choose the grouping length at least as large as prescribed. Then there are constants $B>0$, $A\ge 2$, $q>0$ and fixed scale thresholds. For every sufficiently large $n$ there is a pair of grouped levels $j\le i\le n$ that works for every $m\ge n$. Write $x=\log(L/a_n)$, $y=\log(L/a_i)$, $z=\log(L/a_j)$ and $H=A(1+A)^{10^6}+1$.

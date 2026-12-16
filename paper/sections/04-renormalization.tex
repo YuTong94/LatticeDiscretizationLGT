@@ -17,7 +17,7 @@ Here \(\mathcal N(r)\) counts spacetime vertices and \(\alpha>0\) is fixed. With
 \]
 We use the strict cutoff throughout. In particular \(\delta_r\) is a fixed multiple of \(t^{1/2-\epsilon}\) with \(\epsilon=1/100\). Distances of group elements below are chord distances.
 
-Fix a sufficiently large dyadic \(s=2^J\). A step of ratio \(s\) means \(J\) applications of the raw map \eqref{eq:B} in all three directions at fixed aspect \(c\). Given microscopic spacings \(h\le a\), write \(a/h=d s^j\) with \(d\) dyadic and \(1\le d<s\). If \(d>1\), start from \(h\) with a step of ratio \(d\). Only on its input enlarge \(\alpha\) to one fixed constant covering all these preliminary ratios. Then take \(j\) full steps to \(a\). Above \(a\) the two histories use the same steps and thresholds.
+First choose the initial time count \(T_0\) sufficiently large, so the aspect is \(c=\beta/(T_0a_0)\). Choose a dyadic grouping \(s=2^J\) as large as required below. Each group consists of \(J\) applications of the raw map \eqref{eq:B} in all three directions. Given microscopic spacings \(h\le a\), write \(a/h=d s^j\) with \(d\) dyadic and \(1\le d<s\). If \(d>1\), start from \(h\) with a step of ratio \(d\). At this input alone replace \(\alpha\) by \(\alpha_0\ge\alpha\). A single \(\alpha_0\) works for all the preliminary ratios. Then take \(j\) full steps to \(a\). From \(a\) onwards the two histories use the same steps and thresholds.
 
 \begin{proposition}[Comparison on regular histories]\label{prop:regular-comparison}
 Let \(b=s^m a\) be sufficiently small. Condition the law \eqref{eq:slab-law} at \(h\) on regularity at every tested level through \(b\) and denote the output law by \(\nu_{h,b}\). Uniformly for all finer dyadic \(h\le a\),
@@ -27,7 +27,7 @@ Let \(b=s^m a\) be sufficiently small. Condition the law \eqref{eq:slab-law} at 
 The constant and the upper bound on \(b\) are independent of both \(m\) and \(a/h\).
 \end{proposition}
 
-We first compare the unnormalized restricted measures. The normalization in \secref{closing-the-finite-system-over-arbitrarily-many-scales} uses positivity of their masses, which also follows from Section~6. The proof of that positivity uses only the unnormalized comparison and Section~5. We will need the same restricted integrals to reconstruct observables.
+The grouping and both cutoffs are fixed before either microscopic spacing. They also serve in Proposition~\ref{prop:removal}. We first compare unnormalized restricted measures. Section~6 needs only the unnormalized comparison from this section. Its first-failure estimate gives positive mass to the conditioning events, as required for the normalization in \secref{closing-the-finite-system-over-arbitrarily-many-scales}.
 
 \paragraph{Quadratic energy in angle units.}\label{sec:angle-energy}
 A \emph{root} is the vertex to which we assign a term of a sum. At spacing \(r\) assign to each root the sum of the microscopic quadratic slab densities in its half-open cube at spacing \(h\), evaluated at the constrained minimum, times \(r/h\). The factor follows by extracting \(1/(Gr)\) from an action at coupling \(Gh\). The total Hessian on angle cochains is comparable to the squared lattice curl, by \secref{sec:effective-curl}. Its null directions include periodic gradients and constants. By \eqref{eq:assigned-rate}, the assigned coefficients at common spacing \(r\ge a\) differ by \(O((a/r)^{3/16})\) in the norm \eqref{eq:3} for a sufficiently small positive weight. The half-open convention makes this assignment exact under grouping.

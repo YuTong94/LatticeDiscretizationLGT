@@ -1844,6 +1844,9 @@ end Paper
 #check KS.Paper.scaled_insertion
 #check KS.Paper.scaled_thermal
 #print axioms KS.Paper.scaled_thermal
+#check KS.Paper.regularLaw
+#check KS.Paper.regular_comparison
+#print axioms KS.Paper.regular_comparison
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3638,6 +3641,8 @@ run_cmd do
       `KS.Paper.scaled_flow,
       `KS.Paper.scaled_insertion,
       `KS.Paper.scaled_thermal,
+      `KS.Paper.regularLaw,
+      `KS.Paper.regular_comparison,
       `KS.Model.trace_refinement,
       `KS.Model.response_trace_refinement,
       `KS.Model.trace_ratio,
@@ -3742,6 +3747,7 @@ run_cmd do
     `KS.Paper.scaled_law,
     `KS.Paper.scaled_flow,
     `KS.Paper.scaled_thermal,
+    `KS.Paper.regular_comparison,
     `KS.Model.physical_trace_refinement]
   -- Check that the precise heat-time estimate belongs to the proof of (P).
   let paperCheck : CollectAxioms.M Unit := CollectAxioms.collect `KS.Paper.theorem_P

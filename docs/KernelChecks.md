@@ -2,6 +2,10 @@
 
 The [ordinary build](Verification.md) still uses Lean 4.19.0 and the pinned mathlib. The additional check sends proof terms, types and their dependencies to separate checkers. The later compiler runs in a temporary directory, without a newer mathlib or a change to the project's toolchain.
 
+## Change of units
+
+The export at `3d09f76` included [the change of physical units](../KSRefinement/PaperUnits.lean). The structural comparison matched 89,436 declarations, including 67,281 theorems, against both the main build and a second build that recompiled the units module and the root. Nanoda 0.4.17 accepted all 89,436 declarations. The two Lean 4.36 checks on that snapshot were interrupted during a cooling break. Neither interrupted run is counted as a success.
+
 ## Matrix representation and ordered contours
 
 The [proof at `72fd914`](../KSRefinement/PaperLink.lean) includes the matrix Haar probability, signed lifts of the initial base point and the action of the defining matrices on vector-valued wave functions. The sources used by the export are unchanged through `4cc2384`. At that revision the [citation check](../paper/verify.sh) located all 1,694 cited names with their original modules and kinds. It also checked the links to the identifiers in each source file.

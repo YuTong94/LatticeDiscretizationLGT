@@ -7,6 +7,8 @@ The [main result](../KSRefinement/PhysicalSpatialRefinement.lean) uses the physi
 | Status | Lean declaration | Scope |
 | --- | --- | --- |
 | Verified from the four positive reals, the integral initial grid and the loop list | [`KS.Paper.theorem_P`](../KSRefinement/PaperStatement.lean) | [Both estimates for the operator quotient](ModelAudit.md), allowing different bases in the two sums, with trace convergence, strictly positive partition function and summability. |
+| Verified from physical parameters | [`KS.Paper.scaled_thermal`](../KSRefinement/PaperUnits.lean#L156) | Identifies the normalized operator traces in the original and unit-length models for any four choices of bases. |
+| Verified from physical parameters | [`KS.Paper.regular_comparison`](../KSRefinement/PaperHistory.lean#L97) | For one grouping and both cutoff coefficients, proves positive retained mass, the comparison of conditional endpoint laws and the uniform first-failure estimate. |
 | Verified normalization identities | [`KS.Paper.rotation_matrix`](../KSRefinement/PaperPauli.lean), [`KS.Paper.hamiltonian`](../KSRefinement/PaperHamiltonian.lean) and [`KS.Paper.flow`](../KSRefinement/PaperFlow.lean) | The fundamental Pauli matrix exponentials, the bare-coupling formula and the actual linkwise Wilson flow in the Casimir metric. |
 | Verified from physical parameters | [`KS.PhysicalParameters.theorem_P_sharper`](../KSRefinement/PhysicalSharperRate.lean) | Both physical trace bounds with exponent $5\cdot10^{-10}$. |
 | Verified from physical parameters | [`KS.PhysicalParameters.comparison_bounds`](../KSRefinement/PhysicalComparisonBounds.lean) | Simultaneous law and observable errors of §10 on the physical grids. |

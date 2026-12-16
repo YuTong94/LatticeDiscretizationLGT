@@ -1,32 +1,36 @@
 # Spatial refinement of equal-time thermal Wilson loops
 
-[Revised paper](paper/KS_spatial_refinement.pdf) · [Paper sources](paper/README.md) · [Archived draft](manuscript/KS_spatial_refinement_revised.pdf) · [Main theorem](KSRefinement/PhysicalTraceBounds.lean) · [Proof guide](docs/Status.md) · [Verification](docs/Verification.md)
+[Revised paper](paper/KS_spatial_refinement.pdf) · [Paper sources](paper/README.md) · [Archived draft](manuscript/KS_spatial_refinement_revised.pdf) · [Main theorem](KSRefinement/PaperStatement.lean#L33) · [Proof guide](docs/Status.md) · [Verification](docs/Verification.md)
 
 **Lean proves the dyadic comparison (P) from the physical parameters.** The result concerns the $2+1$ dimensional $SU(2)$ Kogut–Susskind Hamiltonian on a periodic square. It covers finite products of rectangular Wilson loops evaluated on the same initial configuration. The rectangles may overlap, repeat or have different positive flow times.
 
-[The direct paper statement](KSRefinement/PaperStatement.lean) makes the physical inputs and the two operator traces explicit. [Model audit](docs/ModelAudit.md) · [Statement index](docs/Correspondence.md) · [Mathematical changes](docs/MathematicalChanges.md) · [Independent kernel checks](docs/KernelChecks.md)
+[Model audit](docs/ModelAudit.md) · [Guide to the eight statements](docs/StatementAudit.md) · [Full statement index](docs/Correspondence.md) · [Mathematical changes](docs/MathematicalChanges.md) · [Independent kernel checks](docs/KernelChecks.md)
 
 ## Statement
 
 Fix $G,L,\beta,a_0>0$ with $N=L/a_0$ a positive integer. Fix the rectangles on the initial grid and their physical flow times. At spacing $a_n=a_0/2^n$, let $R_n$ be the normalized thermal trace on the gauge-invariant Hilbert space.
 
-[`KS.PhysicalParameters.theorem_P`](KSRefinement/PhysicalTraceBounds.lean) gives a real limit $v$, constants $C,c>0$ and a threshold $n_0$ such that for all $m\ge n\ge n_0$,
+[`KS.Paper.theorem_P`](KSRefinement/PaperStatement.lean#L33) gives a real limit $v$, constants $C,c>0$ and a threshold $n_0$ such that for all $m\ge n\ge n_0$,
 
 $$
  \max\bigl\{|R_n-R_m|,\ |R_n-v|\bigr\}
  \le C\exp\!\left(-c\,[\log(L/a_n)]^{10^{-11}}\right).
 $$
 
-The constants are independent of both cutoff levels and of the Hilbert bases used to compute the traces. The series of errors against $v$ and the series of consecutive absolute differences are summable. The comparison gives no numerical cutoff for a given accuracy.
+The [two trace sums](KSRefinement/PaperTrace.lean#L26) converge in every orthonormal basis, and the denominator is strictly positive. The constants are independent of both cutoff levels and all four bases used to compute the two quotients. The comparison gives no numerical cutoff for a prescribed accuracy.
+
+[The change of units](KSRefinement/PaperUnits.lean#L156) identifies the normalized traces before and after setting the side to one. [The joint estimate in §§4 and 6](KSRefinement/PaperHistory.lean#L97) proves the conditional comparison and the first-failure bound with a single choice of thresholds for all finer meshes.
+
+### Further verified results
 
 [An additional Lean result](KSRefinement/PhysicalSharperRate.lean) proves the same bounds with the larger exponent $5\cdot 10^{-10}$. The [scale calculation](docs/Comparison.md#a-sharper-logarithmic-exponent) uses the two error estimates from §10. The limit is unchanged.
 
 | Lean theorem in `KS.PhysicalParameters` | What it proves |
 | --- | --- |
-| [`spatial_refinement`](KSRefinement/PhysicalSpatialRefinement.lean) | Cauchy convergence, both rates and absolute summability for the real part of the normalized trace. |
+| [`spatial_refinement`](KSRefinement/PhysicalSpatialRefinement.lean) | Cauchy convergence, both rates and summability of the absolute errors and consecutive differences for the real part of the normalized trace. |
 | [`correlation_refinement`](KSRefinement/PhysicalCorrelations.lean) | The same result for the real spectral correlation with no basis argument. |
 | [`product_refinement`](KSRefinement/PhysicalTraceBounds.lean) | The numerator is written using the Gibbs operator and a product of individual multiplication operators. |
-| [`connected_refinement`](KSRefinement/PhysicalConnected.lean) | The two-loop connected correlation in §1.3, including the error estimate via `covariance_error`. |
+| [`connected_refinement`](KSRefinement/PhysicalConnected.lean) | The two-loop connected correlation in §1.3 of the archived draft, including the error estimate via `covariance_error`. |
 | [`cumulant_refinement`](KSRefinement/PhysicalCumulants.lean) | Connected correlations for any positive finite number of loop positions. |
 
 The proof constructs the finite-lattice spectrum and heat kernel. All microscopic, multiscale and Wilson-flow estimates needed for these theorems have been proved. The [status guide](docs/Status.md) distinguishes this result from conditional intermediate theorems. Section 11 is outside the main proof.

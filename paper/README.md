@@ -4,7 +4,7 @@
 
 This manuscript has its own sources, build directory and output. The [archived draft](../manuscript/KS_spatial_refinement_revised.tex) is preserved. The proof of (P) ends in §10. The revision omits the alternative response argument in §11 of the archive.
 
-The ten sections follow the machine-checked proof of (P). The [model audit](../docs/ModelAudit.md) explains the connection between the physical formulas and [the paper theorem](../KSRefinement/PaperStatement.lean). The [verification report](../docs/Verification.md) describes the scope of the Lean checks.
+The ten sections follow the machine-checked proof of (P). The [model audit](../docs/ModelAudit.md) explains the connection between the physical formulas and [the paper theorem](../KSRefinement/PaperStatement.lean). The [statement guide](../docs/StatementAudit.md) compares the eight named results with their Lean formulations. The [verification report](../docs/Verification.md) describes the scope of the checks.
 
 ## Compile
 

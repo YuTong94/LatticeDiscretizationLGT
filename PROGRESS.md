@@ -6,9 +6,17 @@ The proof of (P) now has a separate [70-page paper](paper/KS_spatial_refinement.
 
 ## Verification status
 
-The [pinned audit](docs/Verification.md) covers 24,995 safe declarations. Kernel replay checked 24,960 of them, including all 17,897 theorem entries. These checks cover both bounds of (P), the Wilson comparison and the separate proofs for the defining matrices, the two traces, the contour conventions and the change of units. All 37 selected proofs are independent of the response argument in Section 11 of the archive. The [external replays](docs/KernelChecks.md) cover the proof of (P), the matrix Haar probability and the ordered link operators through `4cc2384`.
+The [pinned audit](docs/Verification.md) covers 25,002 safe declarations in 1,670 project modules. Lean 4.19.0 replayed 24,967 declarations, including all 17,903 theorem entries. All 38 selected proofs are independent of the alternative response argument in the archived Section 11. The only axioms encountered were `propext`, `Quot.sound` and `Classical.choice`. The [earlier cross-checks](docs/KernelChecks.md) record their own revisions. External checks on this proof snapshot are pending.
 
-## Result on 15 December 2026
+The [separate typeset revision](paper/KS_spatial_refinement.pdf) retains the archived wording and displays of (P). The [correspondence](docs/Correspondence.md) links 260 labels to 1,733 distinct declarations at their source identifiers. The list includes 1,641 theorems, 26 fields of structures and 66 other declarations. Each row citing a field includes a theorem with the enclosing structure in its conclusion. Of the citations, 1,530 occur in the dependencies of `KS.Paper.theorem_P`. The other 203 are marked as separate checks. [The manuscript audit](paper/verify.sh) checks all cited dependencies for unexpected axioms and use of Section 11. Two clean builds produced identical PDFs. The revised pages were checked visually and the [text-layer check](paper/check_pdf.py) passed on all 70 pages.
+
+## Results on 16 December 2026 UTC
+
+[The conditional comparison and the failure estimate](KSRefinement/PaperHistory.lean#L97) now share a grouping, an ordinary cutoff and a preliminary cutoff. Both conditional output laws are probability measures. The full first-failure exponent $1/50$ holds uniformly over every finer microscopic level, including the case without a blocking step. The total variation estimate uses the original physical spacings.
+
+The [statement guide](docs/StatementAudit.md) reviews (P) and the seven intermediate statements, including the separate domains of the locality and derivative estimates in §2. [The mathematical change log](docs/MathematicalChanges.md) records the scope of the new formulations. The proof keeps the original model and both rates. The physical theorem requires no remaining mathematical estimates as assumptions.
+
+## Results on 15 December 2026
 
 [The change of length units](KSRefinement/PaperUnits.lean) identifies the complete slab laws and the normalized thermal correlations at every level. The equation for the transfer kernel scales with $L$ and the equation for the spatial flow with $L^2$. This verifies the use of the unit square in the proof while keeping all physical parameters in (P).
 
@@ -27,8 +35,6 @@ There are no additional mathematical estimates assumed in these results. Section
 The [independent checks](docs/KernelChecks.md) with Lean 4.36.0 and Nanoda 0.4.17 accepted 89,408 declarations, including 67,256 theorems, at `72fd914`. All 1,694 citations at `4cc2384` occurred in the export. The [term comparison](tools/term-check/Compare.lean) matched the original types, proof bodies, definitions and recursor rules. It rejected the two altered controls even though their modified proofs were valid.
 
 [The paper statement](KSRefinement/PaperStatement.lean) now quantifies directly over the physical inputs and arbitrary numerator and denominator bases. [The model audit](docs/ModelAudit.md) and [mathematical change log](docs/MathematicalChanges.md) record the Pauli, trace, Hamiltonian and Wilson flow calculations and the distinction between machine checks and interpretation.
-
-The [separate typeset revision](paper/KS_spatial_refinement.pdf) retains the archived wording and display of (P). The [correspondence](docs/Correspondence.md) links 260 labels to 1,708 distinct declarations at the exact lines recorded by Lean. These include 1,636 theorems, 26 fields of structures and 46 other declarations. Every entry citing a field also gives a theorem with the enclosing structure in its conclusion. Of the citations, 1,507 occur in the dependencies of `KS.Paper.theorem_P`. The other 201 are marked as separate checks. The [manuscript audit](paper/verify.sh) checks all cited dependencies for unexpected axioms and use of Section 11. The revised fixed-lattice proof uses the [half-time identity](KSRefinement/HeatComposition.lean) to evaluate the projected kernel on the diagonal. The visual checks include the spectral argument, the final comparison and the references. Independent TeX builds produced identical PDFs. The [text check](paper/check_pdf.py) verifies the presence of sums, products, integrals and double-struck letters in copied text. See the [build instructions](paper/README.md) for the index and manuscript checks.
 
 [The reflection argument](docs/Comparison.md#reflection-with-bounded-functions) now covers bounded complex observables and finite families of labels on rectangular boards with three arbitrary even tile counts.
 

@@ -22,6 +22,7 @@ KS.Slab.G3_cell
 KS.Block.G3_cell
 KS.Block.G4_field
 KS.Paper.R4
+KS.Paper.regular_comparison
 KS.Model.reflection_observable
 KS.Reflection.Shape.physical
 KS.Paper.rectangle_mesh
