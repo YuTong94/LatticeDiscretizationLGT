@@ -30,6 +30,7 @@ The [main result](../KSRefinement/PhysicalSpatialRefinement.lean) uses the physi
 | Verified for controlled reconstructions | [`Route.physical_product_uniform`](../KSRefinement/HeatPhysicalProduct.lean) and [`Route.match_uniform_power`](../KSRefinement/MatchUniform.lean) | [Uniform heat estimates](Slice.md#heat-estimates-for-the-controlled-physical-reconstruction) for a fixed pair of spatial readouts and [the two-grid comparison (T2)](Slice.md#the-full-common-time-estimate-t2). |
 | Verified for every finite stencil of the prescribed form | [`Route.pair_data_uniform`](../KSRefinement/StencilPair.lean) | Controls (H1) on both lattices and the mismatch (T2) on a single event, uniformly over controlled reconstructions. |
 | Verified for the lattice Wilson flow | [`WilsonHeat.physical_regularity`](../KSRefinement/WilsonRegularity.lean) | [Curvature smoothing and propagation of short-link bounds](WilsonFlow.md) with constants independent of the mesh under the stated initial bounds. |
+| Verified for all aligned dyadic levels | [`SpatialFlow.Local.heat_to_loops`](../KSRefinement/WilsonSpatialEstimate.lean) | Gives (H2) for the physical Wilson observable using (T1), (T2) and the smallness of the coarse mesh. |
 | Verified for the Wilson stencil | [`SpatialFlow.Local.spatial_estimate`](../KSRefinement/WilsonSpatialEstimate.lean) | Completes the [deterministic comparison](WilsonFlow.md#completing-the-deterministic-estimate) on aligned grids. |
 
 ## Intermediate and alternative reductions

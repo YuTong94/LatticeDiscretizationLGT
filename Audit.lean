@@ -1569,6 +1569,8 @@ end Paper
 #print axioms KS.SpatialFlow.Local.compare_physical
 #check KS.SpatialFlow.Local.AlignedPaths.insertion
 #check KS.SpatialFlow.Local.insertion_bound
+#check KS.SpatialFlow.Local.heat_to_loops
+#print axioms KS.SpatialFlow.Local.heat_to_loops
 #check KS.SpatialFlow.Local.spatial_estimate
 #print axioms KS.SpatialFlow.Local.spatial_estimate
 #check KS.PhysicalParameters.spatial_refinement
@@ -3360,6 +3362,7 @@ run_cmd do
       `KS.SpatialFlow.Local.compare_physical,
       `KS.SpatialFlow.Local.AlignedPaths.insertion,
       `KS.SpatialFlow.Local.insertion_bound,
+      `KS.SpatialFlow.Local.heat_to_loops,
       `KS.SpatialFlow.Local.spatial_estimate,
       `KS.PhysicalParameters.spatial_refinement,
       `KS.Model.loop_multiplier,
@@ -3639,6 +3642,11 @@ run_cmd do
     `KS.Paper.rectangle_mesh,
     `KS.Paper.contour,
     `KS.Model.physical_trace_refinement]
+  -- Check that the precise heat-time estimate belongs to the proof of (P).
+  let paperCheck : CollectAxioms.M Unit := CollectAxioms.collect `KS.Paper.theorem_P
+  let (_, paperState) := (paperCheck.run env).run {}
+  unless paperState.visited.contains `KS.SpatialFlow.Local.heat_to_loops do
+    throwError "The proof of (P) no longer uses the Wilson comparison (H2)"
   let mainCheck : CollectAxioms.M Unit := mainProofs.forM CollectAxioms.collect
   let (_, mainState) := (mainCheck.run env).run {}
   let optionalModules := #[`KSRefinement.Response, `KSRefinement.Tilt, `KSRefinement.RoundedResponse,

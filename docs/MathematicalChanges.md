@@ -175,6 +175,10 @@ Section 8 now states the simultaneous estimates for the actual finite Wilson ste
 
 The proof compares the values of the reconstruction with derivatives on commensurate cubes, cancels the connector gradient and keeps the quadratic fluctuation and the finite-period error. It takes even moments of the normal coefficients using the adapted integration-by-parts argument. Spatial column sums give the required heat gain, and the two time maxima use the derivative estimates. This removes the separate covariance assertion (T4) and the covering-net proof. Conditional probabilities transfer the final Wilson event, without a jointly measurable coupling of histories. These changes preserve (P) and remove stronger intermediate assertions not needed by the flow.
 
+### 32. Isolate the Wilson bound used by the proof of (P)
+
+[WilsonSpatialEstimate](../KSRefinement/WilsonSpatialEstimate.lean) now states the pointwise bound before increasing its right hand side to fit the more general comparison. The theorem `KS.SpatialFlow.Local.heat_to_loops` chooses the constant before either level and uses the joint prepared data at $\delta=b^{1/10}$. The conclusion is $\exp(K^{1000000})\delta^{17/100}$ with $K=C(1+M)$ and $\delta K^{12001}\le1$. The proof already handles the linear mismatch and both discretization errors. Factoring out the sharper bound leaves the observable and the hypotheses of (P) unchanged. [Audit.lean](../Audit.lean) checks that the proof of (P) depends on this theorem.
+
 ## Scope of the machine checks
 
 The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. The alternative in Section 11 of the archive is omitted from the revision. The dependency audit checks independence of that approach.

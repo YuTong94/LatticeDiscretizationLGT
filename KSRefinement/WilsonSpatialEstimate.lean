@@ -29,22 +29,40 @@ theorem rate_budget (hB : 0 ≤ B) (hd : 0 < δ) (he : 0 ≤ E) :
   exact (le_add_of_nonneg_left he).trans
     ((le_add_of_nonneg_right (by positivity)).trans (le_add_of_nonneg_right (by positivity)))
 
+/-- The Wilson comparison (H2) at the heat time used in the refinement
+proof. A single constant works for all aligned levels and prepared data.
+The mismatch is included in `PairData` and has already been absorbed at
+the restart, so the remaining mesh power is that of the initial gap. -/
+theorem heat_to_loops (p : Model N) (γ : List Rectangle) :
+    ∃ C : ℝ, 1 ≤ C ∧
+      ∀ i j : ℕ, j ≤ i → ∀ (f : Data (N*2^i)) (g : Data (N*2^j)) (M : ℝ),
+      PairData (stencil (N*2^i)) (stencil (N*2^j)) (2^(i-j)) f g M →
+      let δ := mesh (N*2^j)^(1/10:ℝ)
+      let K := C*(1+M)
+      δ * K^12001 ≤ 1 →
+      |p.insertion γ i (links f) - p.insertion γ j (links g)| ≤
+        Real.exp (K^1000000) * δ^(17/100:ℝ) := by
+  obtain ⟨C,hC,hc⟩ := observation_threshold p γ
+  refine ⟨C,hC,?_⟩
+  intro i j hi f g M h δ K hm
+  have hl := h.fine.nn
+  have ho : Observes p γ K := hc K
+    (le_mul_of_one_le_right (zero_le_one.trans hC) (le_add_of_nonneg_right hl))
+  have ha : M ≤ K := (le_add_of_nonneg_left zero_le_one).trans
+    (le_mul_of_one_le_left (by positivity) hC)
+  have hd : 0 < δ := Real.rpow_pos_of_pos (mesh_pos _) _
+  exact (insertion_bound ho hi h ha hm).trans (amplified_absorb ho.controls.scale hd)
+
 theorem spatial_estimate (p : Model N) (γ : List Rectangle) :
     ∃ A c, 0 < c ∧ Comparison p γ (fun n => stencil (N*2^n)) A c := by
-  obtain ⟨C,hC,hc⟩ := observation_threshold p γ
+  obtain ⟨C,hC,hc⟩ := heat_to_loops p γ
   have hp := zero_lt_one.trans_le hC
   refine ⟨C^1000000,(C^12001)⁻¹,by positivity,?_⟩
   intro i j hi f g L h b d _ hm
-  have hl := h.fine.nn
-  let K := C*(1+L)
-  have ho : Observes p γ K := hc K (le_mul_of_one_le_right hp.le (le_add_of_nonneg_right hl))
-  have ha : L ≤ K := (le_add_of_nonneg_left zero_le_one).trans
-    (le_mul_of_one_le_left (by positivity) hC)
   have hb : 0 < b := mesh_pos _
   have hd : 0 < d := Real.rpow_pos_of_pos hb _
-  have hh := insertion_bound ho hi h ha (mesh_transfer hC hl hd.le hm)
-  refine (hh.trans (amplified_absorb ho.controls.scale hd)).trans ?_
-  unfold K
+  have hh := hc i j hi f g L h (mesh_transfer hC h.fine.nn hd.le hm)
+  refine hh.trans ?_
   rw [mul_pow]
   exact mul_le_mul_of_nonneg_left (rate_budget hb.le hd (norm_nonneg _)) (Real.exp_pos _).le
 

@@ -263,6 +263,6 @@ Write $K\ge10000$ for the early bound. [WilsonCutTime](../KSRefinement/WilsonCut
 $$
  K^{6001}GE\ \le\ \exp(K^{1000000})\,\delta^{17/100}.
 $$
-[WilsonSpatialEstimate](../KSRefinement/WilsonSpatialEstimate.lean) proves `spatial_estimate`. The constants in the deterministic comparison can be taken to be $C^{1000000}$ and $C^{-12001}$. The nonnegative mismatch and the discretization terms in the budget can be discarded for this bound.
+[WilsonSpatialEstimate](../KSRefinement/WilsonSpatialEstimate.lean) states this estimate as `heat_to_loops`. For the fixed model and rectangle list the choice of $C$ precedes both levels, both fields and the common bound $D$. The smallness test is $\delta K^{12001}\le1$. The theorem `spatial_estimate` applies this result with constants $C^{1000000}$ and $C^{-12001}$ in the comparison used by the probability estimates. That formulation allows the addition of three nonnegative error terms.
 
 [PhysicalSpatialRefinement](../KSRefinement/PhysicalSpatialRefinement.lean) applies the proved comparison to the constructed Wilson stencil. The theorem `KS.PhysicalParameters.spatial_refinement` takes the physical parameters, rectangle list and arbitrary countable physical Hilbert bases. It proves the two rates and absolute summability in `RefinementBound` with no estimate hypotheses.

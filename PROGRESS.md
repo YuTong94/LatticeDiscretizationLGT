@@ -2,11 +2,11 @@
 
 ## Publication revision
 
-The central result is proved. The current pass matches each retained step of the paper to the proof used for (P). The latest [Gaussian section](paper/sections/03-gaussian.tex) uses the pinned moments and the weighted sum over eight aliases. It fixes the uniform coefficient exponent at $3/16$, with $1/8$ used in the comparison of laws. The changed pages were inspected and independent TeX builds gave identical PDFs. The next checks concern the finite expansion, coercivity, the slice estimates, Wilson flow and the final comparison.
+The central result is proved. Sections 1–8 of the separate manuscript now follow the checked argument, including the finite expansion, the loss of rate in matching the laws and the transfer of the normal estimates to the trial observable. The next two sections concern the deterministic Wilson comparison and the final probability estimate. The estimate [from heat data to loops](KSRefinement/WilsonSpatialEstimate.lean) now has a separate theorem with the mesh power left after the restart. The main proof uses it through `spatial_estimate`.
 
 ## Verification status
 
-The latest [pinned build, audit and replay](docs/Verification.md) cover the [rectangle geometry and contour identities](KSRefinement/PaperContour.lean). The audit also checks the two physical trace sums and demands both inequalities with the original exponent from the physical hypotheses alone. The 28 selected main proofs are independent of the response argument in Section 11 of the archive. The external checks below apply to an earlier snapshot.
+The latest [pinned build, audit and replay](docs/Verification.md) include the contour identities and the Wilson comparison `heat_to_loops`. The audit checked 24,894 safe declarations and traced the use of this comparison in `KS.Paper.theorem_P`. It also checks the two physical trace sums and demands both inequalities with the original exponent from the physical hypotheses alone. The 28 selected main proofs are independent of the response argument in Section 11 of the archive. The external checks below apply to an earlier snapshot.
 
 ## Result on 15 December 2026
 
