@@ -6,7 +6,7 @@ The proof of (P) now has a separate [69-page paper](paper/KS_spatial_refinement.
 
 ## Verification status
 
-The latest [pinned build, audit and replay](docs/Verification.md) include the contour identities, the Wilson comparison `heat_to_loops` and the exceptional probability estimate `observable_tail`. The audit checked 24,895 safe declarations including 17,814 theorem entries. It verifies the two trace sums and both bounds of (P) from the original hypotheses and checks that the proof uses the Wilson comparison. All 28 selected proofs are independent of the response argument in Section 11 of the archive. The external checks below apply to an earlier snapshot.
+The latest [pinned build, audit and replay](docs/Verification.md) include the contour identities, the Wilson comparison `heat_to_loops` and the exceptional probability estimate `observable_tail`. The audit checked 24,895 safe declarations including 17,814 theorem entries. It verifies the two trace sums and both bounds of (P) from the original hypotheses and checks that the proof uses the Wilson comparison. All 28 selected proofs are independent of the response argument in Section 11 of the archive. The [external replays](docs/KernelChecks.md) now cover all these results.
 
 ## Result on 15 December 2026
 
@@ -20,7 +20,7 @@ There are no additional mathematical estimates assumed in these results. Section
 
 [The quadratic reconstruction](docs/Slice.md#summing-the-quadratic-reconstruction) now has the single logarithm of §8 after heat averaging. The bound holds for all even moments and all fixed orders of spatial differences and time derivatives.
 
-The [independent checks](docs/KernelChecks.md) with Lean 4.36.0, its bundled paranoid checker and Nanoda accepted 89,133 declarations at `5dedd91`. This older snapshot includes the physical-model checks, all finite transport orders and the finite-energy minimum. Two other checkers declined the old definition of `Nat.ble`.
+The [independent checks](docs/KernelChecks.md) with Lean 4.36.0 and Nanoda 0.4.17 accepted 89,317 declarations, including 67,181 theorems, at `55d719d`. All 1,666 citations at that revision occurred in the export. The [term comparison](tools/term-check/Compare.lean) matched the original types, proof bodies, definitions and recursor rules. It rejected the two altered controls even though their modified proofs were valid.
 
 [The paper statement](KSRefinement/PaperStatement.lean) now quantifies directly over the physical inputs and arbitrary numerator and denominator bases. [The model audit](docs/ModelAudit.md) and [mathematical change log](docs/MathematicalChanges.md) record the Pauli, trace, Hamiltonian and Wilson flow calculations and the distinction between machine checks and interpretation.
 
@@ -32,7 +32,7 @@ The [separate typeset revision](paper/KS_spatial_refinement.pdf) retains the arc
 
 The [Gaussian interpolation](docs/Gaussian.md#localization-composition-and-cutoff-comparison) now gives (G3) for every Hölder exponent strictly between zero and one on each enlarged cell. Exact composition (G4) holds on all bounded inputs, with absolute convergence on the cover.
 
-[The uniform logarithmic kernel estimate (K1)](docs/Microscopic.md#every-finite-transport-order) now holds at any prescribed finite order. The 4.19.0 build and replay include these new results. The cross-version report records the precise earlier snapshot that was checked.
+[The uniform logarithmic kernel estimate (K1)](docs/Microscopic.md#every-finite-transport-order) now holds at any prescribed finite order. The pinned build, term comparison and external replays include this result.
 
 The [Haar calculation](docs/ModelAudit.md#haar-probability-and-short-time-units) proves the numerical factor $16\pi^2$ on every link. [Paper.K1](KSRefinement/PaperSlab.lean) gives the kernel estimate with the explicit prefactor and a closed endpoint bound.
 

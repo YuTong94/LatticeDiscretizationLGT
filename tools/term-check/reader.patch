@@ -1,0 +1,53 @@
+--- Parse.lean
++++ Parse19.lean
+@@ -6,10 +6 @@
+-module
+-
+-prelude
+-public import Std.Data.HashMap
+-public import Lean.Declaration
+-import Init.Data.Array.GetLit
+-import Init.Data.String.Search
+-import Init.System.IO
+-import Std.Internal.Parsec.String
+-import Lean.Data.Json.Parser
++import Lean
+@@ -27 +18 @@
+-public structure ExportedEnv where
++structure ExportedEnv where
+@@ -110 +101,7 @@
+-def parseJsonObj (line : String) : M (Std.TreeMap.Raw String Json) := do
++private abbrev ObjectMap := RBNode String (fun _ => Json)
++
++local instance : GetElem? ObjectMap String Json (fun m k => (m.find compare k).isSome) where
++  getElem m k h := (m.find compare k).get h
++  getElem? m k := m.find compare k
++
++def parseJsonObj (line : String) : M (ObjectMap) := do
+@@ -261 +258 @@
+-def parseAxiomInfo (data : Std.TreeMap.Raw String Json) : M Unit := do
++def parseAxiomInfo (data : ObjectMap) : M Unit := do
+@@ -273 +270 @@
+-def parseDefnInfo (data : Std.TreeMap.Raw String Json) : M Unit := do
++def parseDefnInfo (data : ObjectMap) : M Unit := do
+@@ -304 +301 @@
+-def parseThmInfo (data : Std.TreeMap.Raw String Json) : M Unit := do
++def parseThmInfo (data : ObjectMap) : M Unit := do
+@@ -319 +316 @@
+-def parseOpaqueInfo (data : Std.TreeMap.Raw String Json) : M Unit := do
++def parseOpaqueInfo (data : ObjectMap) : M Unit := do
+@@ -336 +333 @@
+-def parseQuotInfo (data : Std.TreeMap.Raw String Json) : M Unit := do
++def parseQuotInfo (data : ObjectMap) : M Unit := do
+@@ -458 +455 @@
+-def parseInductive (data : Std.TreeMap.Raw String Json) : M Unit := do
++def parseInductive (data : ObjectMap) : M Unit := do
+@@ -468 +465 @@
+-  let kv := obj.toList
++  let kv := obj.revFold (fun ps k v => (k,v)::ps) []
+@@ -500 +497 @@
+-  | _ => fail s!"Unknown export object with keys {obj.keys}"
++  | _ => fail s!"Unknown export object with keys {kv.map Prod.fst}"
+@@ -520 +517 @@
+-public def parseStream (stream : IO.FS.Stream) : IO ExportedEnv := do
++def parseStream (stream : IO.FS.Stream) : IO ExportedEnv := do

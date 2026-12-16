@@ -2,6 +2,27 @@
 
 The [ordinary build](Verification.md) still uses Lean 4.19.0 and the pinned mathlib. The additional check sends proof terms, types and their dependencies to separate checkers. The later compiler runs in a temporary directory, without a newer mathlib or a change to the project's toolchain.
 
+## Complete Wilson comparison and exceptional event
+
+The [mathematical sources](../KSRefinement.lean) at `9bba2a248cbfa351ebd54140caccd5b62c43e0d4` are unchanged through `55d719d`. They include `KS.Paper.theorem_P`, the heat comparison `KS.SpatialFlow.Local.heat_to_loops` and the measurable exceptional event in `KS.PhysicalParameters.Trajectory.observable_tail`. All 1,666 distinct declarations cited at `55d719d` occurred under the expected names, modules and kinds in the export.
+
+| Check | Result |
+| --- | --- |
+| Pinned Lean 4.19.0 | 24,895 safe declarations and 17,814 theorem entries in 1,667 project modules |
+| Project replay | 24,860 entries including 53 repeated proofs. The export omits 35 partial recursion helpers and 5,503 unsafe runtime entries |
+| [Structural comparison](#comparing-terms-with-the-compiled-project) | 89,317 declarations including 67,181 theorems matched the original compiled declarations, counting dependencies |
+| Lean 4.36.0 | From an empty kernel environment all 89,317 declarations passed, including the 28 named roots |
+| Nanoda 0.4.17 | All 89,317 declarations passed. The axioms were `propext`, `Classical.choice` and `Quot.sound` |
+
+The Lean 4.36.0 replay restarted from the beginning after a cooling break. Both external checks accepted the valid control and rejected the incorrect proof. The comparison also distinguished the two type-correct changes to the control. The [citation audit](../paper/verify.sh) matched the export.
+
+```text
+520ec64329760cb89b8f8fc2c130382736619a9e70f472bb1c9afcea0f79a68c  proof.jsonl
+c5e2109424ce2c607dbb19a97ce8baaf88bee36f9cdc57125c1f3bdb3b2a8b77  manifest.tsv
+85b05a7be5d9ebcde50607884b64e7f544cdd49259d58800b7f3b7910edde647  roots.txt
+5b39a776e141d9124992b57d5ac9e7dea5778c02be867456945bec7a73cb6a69  sources.sha256
+```
+
 ## Short slabs and finite-energy minima
 
 All mathematical sources at `5dedd91e1f040e706d226691e62dfe0678b6e5fd` are covered by the following run. This snapshot includes the exact Haar prefactor, all finite transport orders, and the comparison of the phase with every absolutely continuous, finite-energy path. The list of 19 named roots includes `KS.Paper.theorem_P` and `KS.Paper.K1_global`.
@@ -72,20 +93,31 @@ elan toolchain install leanprover/lean4:v4.36.0
 bash verify.sh
 work=$(mktemp -d)
 bash tools/cross-check/export.sh "$work/run"
+bash tools/term-check/compare.sh "$work/run"
+bash paper/verify.sh --export "$work/run/manifest.tsv"
 bash tools/cross-check/check.sh "$work/run"
+bash tools/cross-check/check.sh "$work/run" paranoid
 ```
 
 With an unpacked distribution, set `KS_LEAN_436` to its absolute root directory. The [export script](../tools/cross-check/export.sh) expects a new directory. It checks the compiler revisions and the source hashes before and after, runs the pinned build, then builds a small exporter outside the checkout. The archive is about 800 MiB. Keep several GiB of space available for the two compilers, binaries, logs and temporary data. Run [check.sh](../tools/cross-check/check.sh) on a directory generated locally from reviewed sources. It compiles a replay driver in that directory.
 
-The optional second argument selects one checker. Use `lean` or `nanoda` to repeat a single half of the default check. The `official` and `paranoid` modes use Lean's bundled command-line checkers directly. The `con-ron` and `con-leche` modes reproduce the compatibility test. They stop at the older natural-number comparison, which separately matches zero against zero and against a successor in [4.19](https://github.com/leanprover/lean4/blob/v4.19.0/src/Init/Prelude.lean). [4.36](https://github.com/leanprover/lean4/blob/v4.36.0/src/Init/Prelude.lean) combines those cases. We retained the original term. A checker declining a definition supplies no evidence either way about later theorems.
+The optional second argument of `tools/cross-check/check.sh` selects one checker. Use `lean` or `nanoda` to repeat a single half of the default check. The `official` and `paranoid` modes use Lean's bundled command-line checkers directly. The `con-ron` and `con-leche` modes reproduce the compatibility test. They stop at the older natural-number comparison, which separately matches zero against zero and against a successor in [4.19](https://github.com/leanprover/lean4/blob/v4.19.0/src/Init/Prelude.lean). [4.36](https://github.com/leanprover/lean4/blob/v4.36.0/src/Init/Prelude.lean) combines those cases. We retained the original term. A checker declining a definition supplies no evidence either way about later theorems.
 
 ## What the export preserves
 
-* [ExportProject.lean](../tools/cross-check/ExportProject.lean) reads the module records, including private declarations. Its tab-separated manifest records source module, kind, exported name and original name. It requires the root module to consist of imports. Each additional occurrence of a generated theorem is type-checked with the same statement under a fresh name. This accounts for 51 repeated proofs in the snapshot. No theorem entry is dropped.
-* The export excludes 5,385 unsafe runtime entries and 35 partial helpers ending in `._unsafe_rec`. The pinned axiom audit includes the latter. All logical dependencies, including those in Lean's standard library and mathlib, are exported recursively. The [adapter](../tools/cross-check/adapter.patch) backports Lean's [NDJSON writer](https://github.com/leanprover/lean4/blob/v4.36.0/src/LeanExport/Basic.lean). It adjusts library interfaces, reads the kernel map for the freshly checked duplicate theorems and uses the 4.19 name `String.mk` for the implicit dependency of string literals. It keeps the upstream erasure of expression metadata and normalization of the `let` optimization flag.
+* [ExportProject.lean](../tools/cross-check/ExportProject.lean) reads the module records, including private declarations. Its tab-separated manifest records source module, kind, exported name and original name. It requires the root module to consist of imports. Each additional occurrence of a generated theorem is type-checked with the same statement under a fresh name. This retains every theorem entry, including repeated proofs.
+* The export excludes unsafe runtime entries and partial helpers ending in `._unsafe_rec`. The pinned axiom audit includes the latter. All logical dependencies, including those in Lean's standard library and mathlib, are exported recursively. The [adapter](../tools/cross-check/adapter.patch) backports Lean's [NDJSON writer](https://github.com/leanprover/lean4/blob/v4.36.0/src/LeanExport/Basic.lean). It adjusts library interfaces, reads the kernel map for the freshly checked duplicate theorems and uses the 4.19 name `String.mk` for the implicit dependency of string literals. It keeps the upstream erasure of expression metadata and normalization of the `let` optimization flag.
 * [Strict36.lean](../tools/cross-check/Strict36.lean) checks that each manifest entry occurs, has the stated kind and is unique. It rejects unsafe, partial or repeated declarations. It checks both names and types of the three allowed axioms against a separate `Init.Core` reference, then replays the file in an empty kernel environment at trust level zero. As in the stock [Lean checker](https://github.com/leanprover/lean4/blob/v4.36.0/src/LeanChecker.lean), the kernel introduces all four quotient primitives in one step. The driver compares the resulting types, universe parameters and available values with the parsed terms and checks the requested theorem names. Constructors and recursors are regenerated by the kernel.
 * [Nanoda](https://lean-lang.org/doc/reference/latest/External-Kernels/) reads the same bytes through its own parser and type checker. The [configuration](../tools/cross-check/nanoda.json) treats any axiom outside `propext`, `Classical.choice` and `Quot.sound` as an error. The driver checks archive hashes before and after replay.
 * A [negative control](../tools/cross-check/negative.py) changes only the last proof in a separate export of `Nat.add_comm`, substituting the proposition for its proof. Each selected checker must accept the unmodified sample and reject the modified one with a type error before it processes the research proof. In a separate trial the bundled Lean4Lean executable aborted while reporting the control error. It is excluded from the reported successful checks.
+
+## Comparing terms with the compiled project
+
+The [term comparison](../tools/term-check/compare.sh) reads the entire saved proof export with a [compatibility patch](../tools/term-check/reader.patch) for the [Lean 4.36.0 reader](https://github.com/leanprover/lean4/blob/v4.36.0/src/LeanExport/Parse.lean). It runs in a temporary directory with the pinned Lean 4.19.0 compiler. The patch changes imports, visibility and access to JSON fields. The script checks hashes before and after patching and preserves the original attribution.
+
+[Compare.lean](../tools/term-check/Compare.lean) enumerates project entries from the original module records, independently of the export manifest. It checks the types and bodies, including the separate occurrences of generated proofs. For every other entry the reference is the declaration of that name in the pinned kernel environment. It also checks the universe parameters, declaration kinds, reducibility hints, constructors, recursor rules and presence of referenced constants. Comparison uses Lean's alpha equivalence for expressions, so binder names and binder annotations do not matter. The writer discards expression metadata and clears the optimization flag on local definitions. These are the only extra changes permitted by the comparison. No beta reduction or proof irrelevance is used to compare terms.
+
+The [controls](../tools/term-check/expand.py) wrap first the statement and then the proof of `Nat.add_comm` in an application of the identity function. Both resulting declarations still type-check in the empty 4.36 kernel. The comparison must reject the respective changed type and changed body. It must also accept the original file and reject a proof replaced by its type. These tests distinguish preservation of the original terms from successful type checking.
 
 ## Why check beyond the pinned build
 

@@ -18,6 +18,8 @@ The upstream [NOTICE](third_party/OpenAI-YM-20261028/NOTICE) and [third-party in
 
 The [compatibility patch](tools/cross-check/adapter.patch) is based on [LeanExport.Basic from Lean 4.36.0](https://github.com/leanprover/lean4/blob/v4.36.0/src/LeanExport/Basic.lean) by Henrik Böving, copyright 2025 Lean FRO, LLC, under [Apache 2.0](tools/cross-check/LICENSE.lean4). The [export script](tools/cross-check/export.sh) checks the upstream file's SHA-256 and applies the patch in a separate directory. The adaptation uses Lean 4.19 syntax and APIs, maps the dependency of a string literal to the 4.19 constructor, supports fresh copies of repeated proofs and identifies itself as a backport. It preserves the upstream copyright notice.
 
+The [reader compatibility patch](tools/term-check/reader.patch) adapts [LeanExport.Parse from Lean 4.36.0](https://github.com/leanprover/lean4/blob/v4.36.0/src/LeanExport/Parse.lean) by Henrik Böving, copyright 2025 Lean FRO, LLC, under [Apache 2.0](tools/cross-check/LICENSE.lean4). It uses Lean 4.19 imports and the earlier JSON object representation and lookup. The [term comparison](tools/term-check/compare.sh) verifies hashes of both the upstream and patched reader, retains the copyright notice and compiles the reader in a temporary directory.
+
 The [replay driver](tools/cross-check/Strict36.lean) follows the handling of quotient primitives in [LeanChecker](https://github.com/leanprover/lean4/blob/v4.36.0/src/LeanChecker.lean), distributed with the same license. The optional tools use separately installed executables from the 4.36.0 distribution, including Chris Bailey's [Nanoda](https://github.com/ammkrn/nanoda_lib). No compiled checker or exported proof archive is bundled here.
 
 ## Build dependencies

@@ -59,7 +59,7 @@ This snapshot was checked with the Linux x86-64 release of Lean 4.19.0 (`6caaee8
 
 ## Cross-checks with other kernels
 
-The [kernel report](KernelChecks.md) records the check of the complete dependency closure with Lean 4.36.0 and Nanoda, the soundness issues considered, results of the negative controls, compatibility limits and reproduction commands. This runs separately from the pinned build.
+The [kernel report](KernelChecks.md) records the check of the complete dependency closure with Lean 4.36.0 and Nanoda, the soundness issues considered, results of the negative controls, compatibility limits and reproduction commands. The [structural comparison](KernelChecks.md#comparing-terms-with-the-compiled-project) also checks the bodies, types and declaration data in the export against the pinned build. It rejected both a changed proof and a changed statement which still passed kernel replay. These checks run separately from the ordinary build.
 
 ## Manuscript
 
