@@ -169,6 +169,12 @@ Section 5 recovers the curl directly by averaging the two cube offsets and the t
 
 For the convention in (2), the action multiplied by the coupling is bounded above and below by positive multiples of the Wilson cost. This controls the exponential numerator without a volume error. The denominator uses the smaller set where each chord is at most twice the inverse spatial side. A finite partition of the four quaternion coordinates bounds its Haar measure without an asymptotic volume formula. Equation (R) uses the spatial side directly, with the physical length absorbed into the constant, and holds for the unnormalized measure even at zero mass.
 
+### 31. Use the joint normal estimate and a conditional transfer
+
+Section 8 now states the simultaneous estimates for the actual finite Wilson stencil on the two aligned spatial slices, including signed first differences. The heat mismatch has the verified power 149/1000 at the single required time. The bounds apply on one normal event for every choice of the terminal field and step errors within (T3). The insertion into the flow will use only this case.
+
+The proof compares the values of the reconstruction with derivatives on commensurate cubes, cancels the connector gradient and keeps the quadratic fluctuation and the finite-period error. It takes even moments of the normal coefficients using the adapted integration-by-parts argument. Spatial column sums give the required heat gain, and the two time maxima use the derivative estimates. This removes the separate covariance assertion (T4) and the covering-net proof. Conditional probabilities transfer the final Wilson event, without a jointly measurable coupling of histories. These changes preserve (P) and remove stronger intermediate assertions not needed by the flow.
+
 ## Scope of the machine checks
 
 The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. The alternative in Section 11 of the archive is omitted from the revision. The dependency audit checks independence of that approach.

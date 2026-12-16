@@ -24,7 +24,7 @@ The publication revision is in progress. It retains the archived manuscript, the
 
 [The paper statement](KSRefinement/PaperStatement.lean) now quantifies directly over the physical inputs and arbitrary numerator and denominator bases. [The model audit](docs/ModelAudit.md) and [mathematical change log](docs/MathematicalChanges.md) record the Pauli, trace, Hamiltonian and Wilson flow calculations and the distinction between machine checks and interpretation.
 
-The [separate typeset revision](paper/KS_spatial_refinement.pdf) retains the archived wording and display of (P). The [interim correspondence](docs/Correspondence.md) checks 163 labels against 1104 distinct compiled declarations. Sections 1–7 now use the verified main-proof arguments. The next alignment concerns the joint normal event in Section 8, Wilson flow in Section 9 and their use in the concluding comparison. The [build instructions](paper/README.md) distinguish the two manuscripts.
+The [separate typeset revision](paper/KS_spatial_refinement.pdf) retains the archived wording and display of (P). The [interim correspondence](docs/Correspondence.md) checks 188 labels against 1277 distinct compiled declarations. Section 8 now derives the joint normal estimates and the transfer to trial histories. The 18 unindexed labels are in Section 9. Its deterministic comparison and the use of the conditional transfer in Section 10 are next. The [build instructions](paper/README.md) distinguish the two manuscripts.
 
 [The reflection argument](docs/Comparison.md#reflection-with-bounded-functions) now covers bounded complex observables and finite families of labels on rectangular boards with three arbitrary even tile counts.
 

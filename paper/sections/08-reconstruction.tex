@@ -1,170 +1,253 @@
 \section{Transferring fluctuation estimates to a spatial slice}\label{transferring-fluctuation-estimates-to-a-spatial-slice}
 
-\textbf{The essential probabilistic step is to keep the quadratic terms in the reconstruction of the links.} Replacing the conditional field by its linear Gaussian approximation with a pointwise bound on the remainder loses the low spatial frequencies. The second-order Taylor polynomial avoids this loss. Its part quadratic in the centered normal inputs has zero mean by color symmetry and a computable correlation length. This argument also applies to fluctuations of high temporal frequency with low spatial momentum.
+A pointwise estimate of the error in a linear Gaussian reconstruction is too expensive at low spatial frequencies. We keep the quadratic term. Color symmetry removes its diagonal in the independent normal coordinates, and spatial averaging then gains a power of the ratio of lengths. Both estimates will be made on the full product of normal laws. We transfer their consequence for the observable to conditional histories at the end of this section.
 
-\subsection{A conditional reconstruction lemma}\label{a-conditional-reconstruction-lemma}
+\subsection{The estimates used by the flow}\label{a-conditional-reconstruction-lemma}
 
-\textbf{We specify the estimates on one refinement step that are needed here.} Lengths are measured in units of the spatial period. Consider a hierarchy from a small mesh \(S\) down to \(h\), containing \(b\), with successive refinement factors in a fixed finite subset of \(\{2,4,\ldots\}\). The time mesh at each level is the same fixed multiple of the spatial mesh. The following hypotheses concern a joint law on orbits of this hierarchy. An approximation in total variation by such a law costs its error just once.
+Use lengths in units of \(L\), and put \(\rho=GL\), so the coupling at mesh \(r\) is \(\rho r\). Consider the grouped history from \(h\) up to \(S\) in Section~4, with a comparison mesh \(b\) between them and only full steps from \(b\) to \(S\). Read the history backwards, from \(S\) down to \(h\). In the frames constructed below write the links at each mesh as \(\exp(r A_r)\). For now impose the initial bound \eqref{eq:initial-connection} and the step errors in \eqref{eq:T3} below. The quantitative estimates will hold simultaneously for every choice of fields satisfying these bounds with fixed constants.
 
-\textbf{Initial field.} At \(S\) there is a representative with physical connection \(A_S\) bounded by \(C S^{-0.8}\). Here \(A_r=r^{-1}\log U\) for all three orientations, using the same coordinate convention for time. The bound follows, for example, from a uniform gauge with link angles at most \(C S^{0.24}\).
-
-\textbf{Conditional coordinates.} For each step \(R\to r\) use the chosen representative at \(R\), with small link logarithms \(B=R A_R\). In a product chart the conditional fine field, up to a gauge transformation, is \(r A_r=\Psi_r(B,w)\), where \(\Psi_r(0,0)=0\). The real coordinates \(w\) have density proportional to
-
+Take just the two spatial directions at time zero. We use the supremum of the absolute scalar components. Write \(P_r(u)=\exp(u\Delta_r)\) for spatial lattice heat evolution with mesh denominator \(r^2\), \(L_r(u)=P_r(u)A_r\), and \(\nabla_r\) for any signed first difference divided by \(r\). Put
 \[
-   \exp\left(-\frac{\lVert w\rVert_2^2}{2r}-V_r(B,w)\right).
+ U=\sqrt{u+r^2},\qquad V=\sqrt{v+r^2}.
 \]
+Let \(Q_r\) be the quadratic part of the gauge-adjusted Wilson equation in Section~9. The property used here is that each entry is a fixed finite sum of products of a shifted scalar field and a shifted signed first difference, of distinct colors, with uniformly bounded coefficient sum.
 
-The chart can be restricted to a fixed small product box about \(w=0\) at a total variation cost \(\epsilon_r\) for the specified backgrounds. More precisely one needs closeness to the density just displayed normalized on that box. One may also take the box radius to be \(c r^{1/2-\eta}\) with \(\eta=0.01\). The functions and coordinates are equivariant for simultaneous color rotations, with fluctuation variables in copies of the adjoint representation and \(V_r\) invariant. Each component of \(\Psi_r\) has bounded derivatives up to order three in the supremum norm. Its linear and quadratic kernels have bounded absolute sums with exponential weights in the largest distance from the output, measured in units of \(r\). We require \(\nabla_w V_r(0,0)=0\) and bounded absolute row sums of both \(D_w^2 V_r\) and \(D_B D_w V_r\), uniformly on the small chart. Bounds are uniform in the volume, depth and spacing.
-
-\textbf{Linear interpolation.} The linear part acting on \(A_R\) in physical units is denoted \(T_{r,R}\). Its compositions \(T_{t,R}\) for \(t\le R\) preserve constant fields. For each output their kernel rows and the rows of \(R\nabla_t T_{t,R}\) have bounded absolute sums with the weight \(\exp(c\,d(x,y)/R)\) in physical spacetime distance. Here \(\nabla_t\) is a first difference divided by \(t\). These assertions include \(t=R\). They are required for the linear part only.
-
-\textbf{A uniform lower Hessian bound justifies the Gaussian change of variables.} In any product chart after gauge fixing, let \(m=m(B)\) be a stationary point of the classical phase \(E\), and set \(v=y-m\). Extend the constrained sector by independent Gaussians on its orthogonal complement if needed. With
-
-\[
-H(B,v)=2\int_0^1 (1-t)D_y^2 E(B,m+t v)\,dt,\qquad w=H(B,v)^{1/2}v,
-\]
-
-the phase difference equals \(\lVert w\rVert_2^2/2\). Fixed positive constants in the phase can be absorbed in \(E\). If the Hessian at zero has spectrum in a fixed positive interval and exponentially decaying entries, both its square root and inverse square root have exponentially summable rows. Indeed conjugation by \(\exp(\theta d(x,x_0))\) perturbs the operator norm by \(O(\theta)\) by row and column summation. On a contour enclosing the positive interval the perturbed resolvent stays bounded for sufficiently small \(\theta\). The resulting entrywise decay can be summed at a smaller exponent. A Neumann series gives the same inverse estimate in a small complex neighborhood of the matrix. The smooth cutoffs on the link variables need no analytic continuation. Differentiating the resolvent gives products of these kernels with derivatives of the Hessian. Thus smooth local bounds on the phase pass to the map, and the inverse function theorem in the supremum norm gives the same bounds on the inverse near zero. The log Jacobian has bounded differentiated rows by \(\partial\log\det D=\operatorname{Tr}(D^{-1}\partial D)\) and its differentiated form, with one external index fixed in the trace. These assertions need the corresponding local derivative bounds on the incoming action. They do not prove those bounds through iteration.
-
-\textbf{A choice of lift changes the gauge without changing the observed loops.} Suppose the angle derivative \(D_B\Psi_r(0,0)\) of an available reconstruction differs from the desired \((r/R)T_{r,R}\) by a pure gradient, column by column. If both kernels have exponential decay, the primitive of the difference can be chosen exponentially localized too. For each column subtract the value at a most distant site. Connect an output vertex to that site by a path increasing the distances in individual torus coordinates to their maximal values, allowing at most one extra step per coordinate between two antipodes for odd sides. Summing the decaying gradient along this path bounds the primitive by an exponential at a slightly smaller exponent. Here only one fixed-ratio step is used. For the path to the fixed antipode choose shortest outward continuations in each coordinate, going around the periodic boundary if necessary. Its length at each distance is bounded, so the exponential summation is uniform. Exponentiating the resulting linear gauge transformation adjusts the derivative and preserves local bounds. This procedure is applicable to conditional laws on gauge orbits, without requiring the new representative to project to the very same framed coarse links.
-
-\textbf{The conclusion gives precisely the two estimates needed for the spatial flow.} Let \(P_u^{(t)}=\exp(u\Delta_t)\) be the spatial lattice heat semigroup at resolution \(t\). On the time-zero slice write \(L_t(u)=P_u^{(t)}A_t\) for its action on the two spatial components. For \(t=h,b\), let \(Q_t\) be any fixed translation-invariant linear combination, with bounded coefficients, of brackets of two components at bounded stencil offsets with one physical first difference on one factor. Outside a set of probability at most \(C e^{-c S^{-0.005}}+\sum_r\epsilon_r\), with \(M\le C S^{-C_1}\) independent of \(h,b\), we have for \(0<u,v\le 1\)
-
-\[
-\begin{aligned}
-\lVert L_t(u)\rVert_\infty&\le M (u+t^2)^{-0.265},\\
-\lVert P_v^{(t)} Q_t(L_t(u))\rVert_\infty
-&\le M^2\left[(u+t^2)^{-1.03}
-  \min\left(1,\left(\frac{u+t^2}{v+t^2}\right)^{0.2}\right)
-  +(u+t^2)^{-0.82}\right].
-\end{aligned}
-\tag{T1}\label{eq:T1}
-\]
-
-Moreover, with \(I_b\) denoting sampling on the aligned coarse slice, for \(b^{2/5}\ll S\),
-
-\[
-\lVert L_b(b^{1/10})-I_b L_h(b^{1/10})\rVert_\infty
-\le M b^{0.09}.
-\tag{T2}\label{eq:T2}
-\]
-
-In particular these conditional estimates can be used in a direct comparison of arbitrary depths with a common \(b\). They need no rate of convergence of the reconstruction coefficients between the two cutoffs.
-
-\subsection{Proof of the reconstruction lemma}\label{proof-of-the-reconstruction-lemma}
-
-\textbf{Quantile coupling gives independent Gaussian inputs to the reconstruction.} Use the shrinking radial cutoff in the conditional quantile lemma at mesh \(r\), with \(\delta_r=C r^{0.49}\) and Gaussian variance \(r\) after the fixed rescaling by \(G\). The resulting standard normals obey, on the successful coupling,
-
-\[
- \lVert z_r-\xi_r\rVert_\infty
- \le C_s\left(\sqrt r\lVert B\rVert_\infty+r^{0.99}\right),
- \qquad z_r=w_r/\sqrt r.
-\]
-
-The probability that any normal at this level exceeds \(r^{-0.005}\) is at most \(C_s r^{-3} e^{-c r^{-0.01}}\). Summing these probabilities and the clipping errors over geometrically spaced \(r\le S\) costs at most \(C e^{-c' S^{-0.01}}\). The deterministic remainder bounds for the second-order reconstruction still hold with the displayed coupling, since the new error after division by \(\sqrt r\) costs at most \(C_s(\lVert B\rVert_\infty+r^{0.49})\).
-
-Thus \(\lVert \xi_r\rVert_\infty\le r^{-0.005}\) and the displayed deterministic coupling estimate may be used at every scale on the successful event. Independence refers to the unrestricted normal vectors before intersecting with these events.
-
-\textbf{Expanding to second degree separates the field into a Gaussian field, a quadratic polynomial and a smoother error.} For a terminal resolution \(t\), write
-
-\[
-A_t=Z_t+D_t,\qquad
-Z_t=\sum_{t\le r<S} T_{t,r}\,r^{-1/2}K_r\xi_r,\qquad
-K_r=D_w\Psi_r(0,0).
-\]
-
-Use the same formula at each intermediate scale. Constants below can depend on the fixed ratios. On the preceding event \(Z_t\) is bounded by \(C t^{-0.505}\). There is a fixed \(C_0\) with
-
-\[
-\lVert D_t\rVert_\infty\le C_0(S^{-0.8}+t^{-0.01}).
-\]
-
-In fact, start from \(T_{t,S}A_S\). Assuming this bound at coarser meshes, the contribution at a new scale \(r\) after linear propagation is bounded by \(C r(S^{-0.8}+r^{-0.505})^2\), with a constant at most quadratic in \(C_0\) for the first term. This follows from Taylor's theorem and the coupling estimate. More explicitly, using the square bound to separate the three contributions gives \(C(C_0^2 r S^{-1.6}+C_0^2 r^{0.98}+r^{-0.01})\) plus the smaller coupling error. Summation gives \(C C_0^2(S^{-0.6}+S^{0.98})+C t^{-0.01}\). Choose \(C_0\) large first and then \(S\) small. This closes the induction with all link logarithms in the required small domain.
-
-\textbf{Define the quadratic contribution by retaining only the centered Gaussian inputs in the second derivative.} For a step from \(R\) to \(r\) set
-
-\[
-J_r=\frac{1}{2r}D^2\Psi_r(0,0)
- [(R Z_R,\sqrt r\,\xi_r),(R Z_R,\sqrt r\,\xi_r)].
-\]
-
-It follows that
-
-\[
-D_t=T_{t,S} A_S+\sum_{t\le r<S} T_{t,r}(J_r+e_r),
-\qquad \lVert e_r\rVert_\infty\le C S^{-C} r^{0.47}.
-\tag{T3}\label{eq:T3}
-\]
-
-Indeed the cross term involving \(D_R\) costs \(O(S^{-C}r^{1-0.505-0.01})\), the cubic remainder costs \(O(S^{-C}r^{2-3(0.505)})\), and the normal-coordinate error after dividing by \(\sqrt r\) costs \(O(S^{-C}r^{0.49})\). Color equivariance makes the expectation of every pair of Gaussian shell contributions to \(J_r\) zero. This uses that the only invariant vector in the adjoint representation is zero. The coefficients here are deterministic derivatives at the origin. Symmetry alone at a prescribed nonzero background would give no such conclusion.
-
-\textbf{Spatial averaging of each Gaussian contribution gains one full power of the ratio of lengths.} For the remainder of the proof use the unrestricted normals, before intersection with any event. Write \(U=(u+t^2)^{1/2}\), \(V=(v+t^2)^{1/2}\), and \(Z_{t,p}=T_{t,p}p^{-1/2}K_p\xi_p\). Each component covariance on the three-torus is bounded by \(C p^{-1}e^{-c d(x,y)/p}\) by the weighted row bounds and independence. On a fixed spatial slice the same estimate holds with two-dimensional distance. For \(j=0,1\) the covariance of the heat-smoothed \(j\)-th physical differences has absolute value bounded, for arbitrary fixed \(N\), by
-
-\[
- C_N U^{-2j}p^{-1}\min(1,p/U)^2
- (1+d(x,y)/\max(p,U))^{-N}.
-\tag{T4}\label{eq:T4}
-\]
-
-To see this, the heat kernel in counting measure, differentiated \(j\) times, is bounded by \(C_N U^{-j}(t/U)^2(1+d/U)^{-N-4}\). The same estimate holds after any fixed extra number of differences or time derivatives, with one or two additional inverse powers of \(U\) per derivative. On the infinite lattice it follows by scaling the Fourier integral of \(\exp[-4u\sum_i\sin^2(t k_i/2)/t^2]\) and integrating by parts. For \(u<t^2\) keep the lattice scale in the integral. Periodization gives the displayed torus estimate on bounded physical times. In the convolution of two such kernels against the covariance, transfer the spatial weight to the three factors by the triangle inequality. Sum one kernel in absolute value. For the other take the smaller of its absolute sum and its maximum times the covariance's effective support size \(C(p/t)^2\). This proves \eqref{eq:T4}.
-
-\textbf{The quadratic reconstruction has a more regular heat evolution.} Decompose \(J_r\) by the two input scales \(p\ge q\ge r\), including the fresh normal at \(r\). Each summand after prolongation to \(t\le r\) has covariance bounded by
-
-\[
- C\frac{r^2}{pq}\exp(-c\,d(x,y)/p).
-\]
-
-For this bound apply the Gaussian pairing formula. The pairing confined to each output cancels by centering. Both remaining pairings connect the two outputs, and the exponentially weighted kernel sums move the decay to their separation. The deterministic prolongations have range of order \(r\) in the same weighted sense, so the bound holds on the final slice too. The root mean square after heat smoothing is at most \(C r(pq)^{-1/2}\min(1,p/U)\). Summing first over \(q\) and then \(p\) gives \(C\min(1,(r/U)^{1/2})\) for the scale \(r\). Spatial differences cost at most \(C/U\) more. The sum over \(r\) is at most \(C(1+\log_+(1/U))\) for the undifferentiated field. The deterministic terms in \eqref{eq:T3} add at most \(CS^{-C}\).
-
-\textbf{The difficult quadratic term of the flow involves two linear Gaussian fields.} Set \(w_p=\min((p/U)^{1/2},(U/p)^{1/2})\). By \eqref{eq:T4}, each pair of scales \(p,q\) in \(P_v Q_t(P_u Z_t)\) contributes at most
-
-\[
- C U^{-2}w_p w_q\min(1,\max(U,p,q)/V)
-\]
-
-in root mean square. The same pairing argument applies since the mean bracket vanishes, including when \(p=q\) and the fields are evaluated at different lattice offsets. Summing over both scales gives \(C U^{-2}\min(1,(U/V)^{0.4})\). For \(V>U\) use \(\min(1,x)\le x^{0.4}\) and the summability of \(w_p\max(1,p/U)^{0.4}\). For \(V\le U\) simply sum \(w_p\).
-
-\textbf{The estimates hold simultaneously with an exponential tail.} For a centered polynomial \(P\) of degree at most two in independent standard normals and every integer \(m\ge2\),
-
-\[
- \lVert P\rVert_{L^m}\le C m\lVert P\rVert_{L^2}.
-\]
-
-Indeed diagonalize the symmetric quadratic part, writing it as \(\sum_i\lambda_i(g_i^2-1)\). The log moment generating function is \(\sum_i[-u\lambda_i-\log(1-2u\lambda_i)/2]\le C u^2\sum_i\lambda_i^2\) for \(\lvert u\rvert\le (4\lVert\lambda\rVert_2)^{-1}\). Using both signs and expanding the exponential of the absolute value bounds the \(m\)-th absolute moment by \(C m! (4\lVert\lambda\rVert_2)^m\). The linear part obeys the Gaussian moment bound and the two parts are orthogonal in \(L^2\).
-
-The same bounds apply to derivatives and increments of the fields.
-
-On dyadic ranges of \(U,V\) the estimates just proved bound increments with the same right sides multiplied by a constant times
-
-\[
- \frac{d(x,x')}{U}+\frac{\lvert u-u'\rvert}{U^2}
-       +\frac{\lvert v-v'\rvert}{V^2}.
-\]
-
-For spatial increments of the quadratic product put the difference on the two inputs by the product rule. For the \(v\) derivative put it on the last heat kernel. The derivative bounds following \eqref{eq:T4} justify these claims. Cases with only one time variable omit the last term. The range \(0\le v\le U^2\) in the quadratic estimate can instead be controlled by contraction at \(v=0\), so no summation down to \(t\) at fixed large \(U\) is needed.
-
-For each such range take nets of spatial mesh \(2^{-k}U\) and time meshes \(2^{-k}U^2,2^{-k}V^2\) at integer \(k\ge0\), snapping to available spatial sites or keeping all sites once the net is finer than the lattice. At most \(C U^{-2} 2^{4k}\) points are needed. Bound the maximum increment to a nearest parent by the sum of its \(m\)-th moments to the power \(1/m\), then sum the geometric series in \(k\) for \(m>4\). The resulting maximal bound has the additional factor \(C m U^{-2/m}\) for \(m\ge1000\), uniformly since \(\sum_{k\ge0}2^{-k(1-4/m)}\) is bounded. Sum the dyadic ranges after allowing \(U^{-0.01}\) slack on the linear estimate, \(U^{-0.03}\) on the quadratic reconstruction and \(U^{-0.06}\) on the bracket. The remaining dyadic sums converge uniformly, including the factor \(1+\lvert\log U\rvert\) from the possible ranges of \(V>U\). Markov's inequality at \(m=\max(1000,\lceil S^{-0.005}\rceil)\), with threshold \(e\) times the resulting moment bound, costs at most \(Ce^{-c S^{-0.005}}\). All resulting constants are bounded by a fixed polynomial in \(S^{-1}\). Thus simultaneously
-
-\[
+\begin{proposition}[Heat estimates on a common normal event]\label{prop:slice}
+Suppose \(h\le b\le S\), \(b\le S^3\) and \(S\) is sufficiently small. Outside a measurable set in the independent normals of probability at most \(C\exp(-S^{-1/200})\), the following estimates hold for the fields just described, with \(M=C_* S^{-12/5}\ge1\). For \(r=h,b\) and \(0\le u,v\le1\),
+\begin{equation}\tag{T1}\label{eq:T1}
  \begin{aligned}
-\lVert \nabla_t^j P_u Z_t\rVert_\infty&\le M U^{-0.51-j},\\
- \lVert \nabla_t^j P_u D_t\rVert_\infty&\le M U^{-0.03-j},\\
- \lVert P_v Q_t(P_u Z_t)\rVert_\infty
- &\le M^2 U^{-2.06}\min(1,(U/V)^{0.4}).
+ \|\nabla_r^j L_r(u)\|_\infty&\le M U^{-0.51-j},\qquad j=0,1,\\
+ \|P_r(v)Q_r(L_r(u))\|_\infty
+ &\le M^2\left[ U^{-2.06}\min(1,(U/V)^{2/5})+U^{-1.64}\right].
  \end{aligned}
-\]
+\end{equation}
+With \(I_b\) sampling at the aligned sites on mesh \(b\),
+\begin{equation}\tag{T2}\label{eq:T2}
+ \|L_b(b^{1/10})-I_b L_h(b^{1/10})\|_\infty
+ \le M b^{149/1000}.
+\end{equation}
+The constants are independent of the depth below \(b\).
+\end{proposition}
 
-Here \(j=0,1\), and the deterministic terms use only the indicated heat kernel sums. Mixed terms involving \(D_t\) cost at most \(C M^2 U^{-1.54}\) by the product rule and contraction. This proves \eqref{eq:T1}, increasing \(M\) by a constant.
+\subsection{Reconstruction to second order}\label{proof-of-the-reconstruction-lemma}
 
-\textbf{The comparison of the two linear heat evolutions uses the same random tower.} Split the reconstruction at a mesh \(P\asymp b^{2/5}\). At either terminal level \(t=b,h\), the coarse portion is precisely \(T_{t,P}A_P\). At time \(u=b^{1/10}\) write \(U_0=b^{1/20}\). The contribution below \(P\) to the smoothed field is bounded by
+\paragraph{Choosing compatible linear interpolations.}\label{sec:slice-gauge}
+For \(r\le R\) in the history write \(T_{r,R}\) for the composing Gaussian lift in connection units, thus \(R/r\) times the angular lift of Section~4. It preserves constant fields. Its rows and the rows of \(R\nabla_r T_{r,R}\) have bounded absolute sums with weight \(e^{\eta d}\), where \(d\) is distance in parent cells of mesh \(R\). These statements hold for the entire ratio by \eqref{eq:G3} and \eqref{eq:G4}, including on the periodic grid by summing the lifts of each entry. The equal-mesh map is the identity.
 
+For one step \(R\to r\) put \(B=R A_R\). First use the inverse quadratic change and the constraint solution of Section~4. Restore the reference field, insert the identity on the internal tree links and take absolute logarithms. The first derivative in \(B\) at zero equals
 \[
- C S^{-C} U_0^{-0.01}
- \left(\sqrt P/U_0+\sqrt{P/U_0}+P^{0.47}\right)
+ (r/R)T_{r,R}B+\nabla_{\rm lat} g(B)
 \]
+where \(\nabla_{\rm lat}\) is the forward difference without a mesh divisor. Indeed the lift to the raw constraint differs from the centered lift by the gradient correcting the connectors, followed by the gradient setting the tree to zero. The potential \(g\) is obtained by adding these corrections using paths inside one step. It is periodic and has exponentially summable rows since these paths give a finite stencil on the Gaussian lift. Make the further gauge change \(\exp(g(B))\). In the logarithm of a link the first variation of \(\exp(a)\exp(v)\exp(-d)\) is \(a+v-d\). This cancels the gradient and gives the composing linear part. Write \(\Psi_r(B,w)\) for the resulting link logarithms.
 
-on an event with the same failure bound. This follows by restricting \eqref{eq:T4} to \(p<P\), the quadratic sum to \(r<P\) (the input scales may be larger), and the remainder sum in \eqref{eq:T3} to \(r<P\). The maximal estimate uses just one dyadic time range. The largest term decays at least as \(b^{0.149}\).
+\paragraph{Uniform Taylor estimate.}\label{sec:slice-taylor}
+We need the expansion of \(\Psi_r\) in both variables near zero. There are a linear noise map \(K_r\) and a symmetric bilinear map \(H_r\), determined before any draws, with the following property. For \(p=(B,w)\), proposed noise \(y\) and proposed joint input \(q\), on a fixed small ball,
+\begin{equation}\label{eq:slice-substitution}
+\begin{aligned}
+ &\left\|\Psi_r(p)-(r/R)T_{r,R}B-K_r y-\tfrac12 H_r(q,q)\right\|_\infty\\
+ &\qquad\le C\bigl[e^{-\eta/r}+\|p\|^3+\|w-y\|
+                       +\|p-q\|(\|p\|+\|q\|)\bigr].
+\end{aligned}
+\end{equation}
+The norms of the arguments are maximum norms. For each output row, the absolute sums of the coefficients of \(K_r,H_r\) with weight \(e^{\theta D}\) are uniformly bounded for a fixed \(\theta>0\), where \(D\) is the maximum distance of an input from the parent in units of \(R\).
 
-\textbf{The part above \(P\) is a slowly varying deterministic comparison for each realization.} The field \(T_{h,P}A_P\) has Lipschitz constant at most \(C S^{-C}P^{-1.505}\), and differs on restriction from \(T_{b,P}A_P\) by at most \(C S^{-C} bP^{-1.505}\). Indeed use composition, constant reproduction and the weighted row estimate on \(T_{h,b}\). The second heat estimate in \eqref{eq:H4} below, applied to \(T_{h,P}A_P\), gives the same \(C S^{-C} bP^{-1.505}\) comparison after heat evolution. Combining the two portions proves \eqref{eq:T2}.
+Here are the details behind the finite-period error. On a rectangular torus with parent periods \(N,N,T\), use a cube of side \(2NT\) centered separately at each parent. Read the periodic background and the fluctuation there, retaining the fine offset of each noise coordinate within its cell. The sides are multiples of both periods. The derivative in the background is therefore exactly the periodic Gaussian lift with the tree correction above. For the other coefficients use the derivatives of these centered approximations. They need not be identified with derivatives on a different torus.
 
-\textbf{The dependence on the terminal mesh admits a crude explicit bound.} One can take \(M\le C S^{-10}\) under the initial and coordinate hypotheses above. Indeed \(\lVert A_R\rVert\le C S^{-0.8}R^{-0.505}\) and \(\lVert D_R\rVert\le C S^{-0.8}R^{-0.01}\). In \eqref{eq:T3} the quadratic cross terms therefore cost at most \(C S^{-1.6}r^{0.485}\), the cubic terms \(C S^{-2.4}r^{0.485}\) and the clipped coupling \(C S^{-0.8}r^{0.49}\). Their sum at each mesh is bounded by \(C S^{-3}r^{0.47}\). Prolongation and the heat contractions preserve this dependence after summing the geometric series. The centered polynomial bounds cost at most \(C m\le C S^{-0.005}\) after taking maxima. The mixed brackets use at most two such field bounds, compared with \(M^2\). For \eqref{eq:T2} the sole additional deterministic input is \(\lVert A_P\rVert\le C S^{-0.8}P^{-0.505}\). These estimates leave room in the indicated exponent.
+The comparison of the inverse map on boxes in \secref{sec:matching-boxes} bounds the error of the reconstructed values by an exponential in the negative of the smaller parent period, giving the first term in \eqref{eq:slice-substitution}. On cubes the argument of \secref{sec:flat-weight} applies with a small varying displacement as well as a varying background. The differentiated implicit equations give subexponential bounds on the derivatives. Comparing successive cubes and taking difference quotients gives uniform bounds through third order on a smaller ball. To see the row decay, replace the inputs outside distance \(D\) by zero. The central value changes by \(Ce^{-\eta D}\) for boxes fitting inside the periods. Interpolation gives exponential decay of the first two derivatives of the difference. For the coefficient at a particular far input one can use the centered approximating cube, taking a fixed fraction of the distance to that input. The number of one- and two-input entries at each distance is polynomial, leaving an exponential weight. Repetition of an input by periodic copying can only decrease its distance. The linear gauge correction and the Hessian of the three-factor link product preserve these bounds by the product rule. Taylor's formula, followed by subtraction of the proposed linear and quadratic terms, proves \eqref{eq:slice-substitution}.
+
+\paragraph{Propagation of the errors.}\label{sec:slice-errors}
+At each step use an independent vector \(\xi_r\) of standard normals and put \(y_r=\sqrt{\rho r}\,\xi_r\). Define
+\[
+ Z_S=0,\qquad Z_r=T_{r,R}Z_R+r^{-1}K_r y_r,\qquad
+ q_r=(RZ_R,y_r),\qquad J_r=(2r)^{-1}H_r(q_r,q_r).
+\]
+Write \(e_r=A_r-T_{r,R}A_R-r^{-1}K_r y_r-J_r\). By composition, at every level \(t\),
+\begin{equation}\tag{T3}\label{eq:T3}
+ \begin{aligned}
+ A_t-Z_t&=T_{t,S} A_S+\sum_{t\le r<S}T_{t,r}(J_r+e_r),\\
+ \|e_r\|_\infty&\le C S^{-12/5}r^{47/100}.
+ \end{aligned}
+\end{equation}
+The first line is an identity. We prove the bound for every sequence of matched draws satisfying \eqref{eq:sharp-draw} and \(\|\xi_r\|_\infty<r^{-1/200}\) at the completed steps.
+
+For this induction put \(U_0=S^{-1/200}\), \(X=r^{-1/200}\) and \(Y=R^{-1/200}\), so \(U_0\le Y\le2^{-1/200}X\). Direct interpolation and a geometric sum bound \(Z_r\), also after propagation to any finer level, by \(C X^{101}\). We maintain, for every \(t\le r\),
+\[
+ \|T_{t,r}(A_r-Z_r)\|_\infty+U_0^{161}/X
+ \le B_0(U_0^{160}+X^3).
+\]
+This holds at \(S\) by \eqref{eq:initial-connection}. At the next step the bound at \(R\) gives small link angles, so the draw is available. With \(p=(R A_R,w)\), \eqref{eq:sharp-draw} gives
+\[
+ \|p\|+\|q_r\|\le C r(U_0^{160}+X^{101}),\qquad
+ \|p-q_r\|\le C r(U_0^{160}+X^3),\qquad
+ r^{-1}\|w-y_r\|\le C U_0^{160}/X^{98}.
+\]
+All arguments are in the fixed ball when \(S\) is sufficiently small. First set the proposed quadratic argument to zero in \eqref{eq:slice-substitution}. After division by \(r\) the cost beyond the linear terms, including any further direct propagation, is at most \(C(U_0^{160}/X+X^2)\). This follows by squaring the first bound and using \(r=X^{-200}\), \(X\ge U_0\). The increase \(X^3-Y^3\) pays for the \(X^2\) term. The decrease \(U_0^{161}(1/Y-1/X)\) pays for the other term. Fix \(B_0\) at the initial step and then take \(U_0\) sufficiently large. This proves the induction without iteration of a one-step operator norm.
+
+Now use \(q=q_r\) in \eqref{eq:slice-substitution}. After division by \(r\), the cubic and mixed terms are at most
+\[
+ C\left[r^2(U_0^{160}+X^{101})^3+
+ r(U_0^{160}+X^3)(U_0^{160}+X^{101})\right]
+ \le C' U_0^{480} X^{-94}.
+\]
+The noise and finite-period errors satisfy the same bound. This gives exactly the second line of \eqref{eq:T3}. The reasoning applies up to any completed step, an important point when we transfer estimates back to conditional histories.
+
+\subsection{Averaging on the spatial plane}\label{sec:slice-average}
+
+We prove Proposition~\ref{prop:slice} using the coefficients in the independent normals, including the coordinates at all time slices. Write \(t\) for the mesh of the selected spatial plane. A coefficient matrix has one row for each spatial site and one column for each normal coordinate, or each ordered pair of coordinates in the quadratic case. For a row indexed by pairs we use the Euclidean norm of all entries, equivalently the Frobenius norm.
+
+\paragraph{Moments without a dimension factor.}\label{sec:slice-moments}
+All the linear maps above commute with simultaneous color half turns. The same covariance holds for the bilinear map \(H_r\), by the local rotations of the charts and the gauge correction. These are derivatives at zero. Equivariance holds there even if the size of the neighborhood in the noise variable depends on the background. Indeed first differentiate in the noise variables at zero noise for each fixed background, then differentiate in the background. On two inputs of the same color a half turn changes the two signs together. The output of the bilinear map would therefore be fixed by all three half turns and must vanish. In particular the quadratic field has zero diagonal in the independent normals. A product of distinct colors of the linear field also has zero diagonal since a linear coefficient preserves the input color. These facts persist under spatial differences, shifts and heat averages.
+
+If \(\xi\) is the full normal vector and \(D\) is a real matrix with zero diagonal, Gaussian integration by parts gives, for positive integers \(m\),
+\[
+ \E|a\cdot\xi|^{2m}\le(2m\|a\|_2^2)^m,\qquad
+ \E|\xi^*D\xi|^{2m}\le(32m^2\|D\|_{\rm F}^2)^m .
+\]
+For the first inequality remove one linear factor, picking up \((2m-1)\|a\|_2^2\), and iterate. For the second put \(F=\xi^*D\xi\), \(B=\E F^{2m}\). Differentiating one coordinate of the first factor gives
+\[
+ B=(2m-1)\sum_i\E\left[(D\xi)_i((D+D^*)\xi)_i F^{2m-2}\right].
+\]
+The term from differentiating \((D\xi)_i\) vanishes. For \(d>0\) the linear bound gives
+\[
+ d\,\E[(a\cdot\xi)^2 F^{2m-2}]
+ \le 2m\|a\|_2^2(B+d^m).
+\]
+Indeed use \(x^{m-1}y\le x^m+y^m\) with \(x=F^2\), \(y=d(a\cdot\xi)^2/(2m\|a\|_2^2)\), treating a zero row separately. Bounding cross terms by squares and summing rows and columns gives
+\(d B\le16 m^2\|D\|_{\rm F}^2(B+d^m)\).
+Take \(d=32m^2\|D\|_{\rm F}^2\) when \(D\ne0\). In either the linear or the quadratic estimate a coefficient norm \(C\) thus gives \(L^{2m}\) norm at most \(6m C\).
+
+\paragraph{Rows and spatial columns.}\label{sec:spatial-columns}
+Consider a shell at spacing \(p\) propagated to \(t\le p\). For each of the following matrices the absolute row sums are bounded by \(C_0\), and the absolute column sums on the plane by \(C_0(p/t)^2\), with constants in \(C_0\) enlarged for the fixed grouping.
+\begin{itemize}
+ \item For the part of \(Z_t\) linear in \(\xi_p\), use \(C_0=C p^{-1/2}\).
+ \item For the part of \(T_{t,r}J_r\) bilinear in \(\xi_p,\xi_q\), \(p,q\ge r\ge t\), use \(C_0=C r/\sqrt{pq}\).
+\end{itemize}
+The row bounds follow by insertion in the Taylor maps, since an input from spacing \(p\) to \(q_r\) costs \(C r/\sqrt p\), including \(p=r\). For the column bound, dominate each fixed input column by a nonnegative function of the two spatial indices alone, uniform in time and the output label. The exponential kernel at a parent bounds its spatial sum by a constant times the row bound in parent units. Copying a parent envelope to all its children preserves the spatial sum multiplied by mesh squared. Convolution by a decaying kernel multiplies that sum by at most a constant by summation over spatial offsets. Thus the first shell has spatial sum times \(t^2\) at most \(C_0 p^2\), including the fixed factor for the parent of \(p\). For the quadratic term keep this envelope on the first input and use the uniform bound on the other. Only the one-step quadratic map and direct propagations occur, so no constant is iterated over the depth.
+
+\paragraph{Spatial heat matrices.}\label{sec:slice-heat-kernel}
+For any required word of \(j\) signed physical differences applied to \(P_t(u)\), both absolute row and column sums are at most \(H=C_j U^{-j}\) and each entry is at most \(H(t/U)^2\), \(U=\sqrt{u+t^2}\), \(0\le u\le1\). To prove the row bound, factor the heat operator into the four commuting directed walks
+\[
+ \exp(\lambda(T-I))=e^{-\lambda}\sum_{n\ge0}\frac{\lambda^n}{n!}T^n,\qquad
+ \lambda=u/t^2 ,
+\]
+with \(T\) a unit shift. Each factor is a contraction. For \(\lambda>0\) the absolute sum of the differences of successive weights including the initial jump is at most \(\E|N-\lambda|/\lambda\le1/\sqrt\lambda\) for a Poisson variable of mean \(\lambda\). Use also the bound two, including at zero. After division by \(t\) this gives \(C/U\). Split the time among the differences for the higher orders. Translation gives the column bound.
+
+For a column, bound a value on a cyclic row by the average absolute value plus the sum of absolute increments. Repeat in the other direction. This bounds the maximum by \(t^2\) times the sum of the column norms for the original kernel, the two first differences and the mixed difference, giving the asserted entry estimate. A time derivative inserts a Laplacian and thus costs two differences.
+
+\paragraph{The gain from averaging.}\label{sec:slice-gain}
+Compose a matrix with the row and column bounds of \secref{sec:spatial-columns} with a heat matrix on the left. Bound one entry either by the row estimate or by multiplying the heat entry bound by the inner column sum. The resulting absolute row sum and maximum entry are at most \(H C_0\) and \(H C_0\min(1,p/U)^2\). The sum of squares is bounded by their product, so
+\begin{equation}\label{eq:slice-row}
+ \|\text{averaged row}\|_2\le H C_0\min(1,p/U).
+\end{equation}
+Let \(a_p=p^{-1/2}\min(1,p/U)\). The spacings are separated by factors of at least two. Summing on the two sides of \(U\) gives \(\sum_p a_p\le C U^{-1/2}\), and \(\sum_{p<P}a_p\le C\sqrt P/U\). For the quadratic terms at a fixed \(r\),
+\[
+ r\sum_{p,q\ge r}a_p q^{-1/2}
+ \le C\sqrt r\min(U^{-1/2},r^{-1/2})
+ \le C(r/U)^\eta,\qquad 0<\eta\le1/2 .
+\]
+Summing over \(r<P\) gives a coefficient bound \(C_\eta H(P/U)^\eta\). Here \(P\) is a retained mesh, possibly \(S\). Both inputs of a quadratic term may be coarser than \(P\).
+
+We also need a heat average at length \(V\) of a product of two shifted, already averaged Gaussian fields. Let \(H,G'\) bound the inner kernels at length \(U\), and \(B'\) the outer kernel. At each site take the ordered tensor product of the two coefficient rows. Before the outer average its maximum entry is at most
+\[
+ C\,\frac{H G'}{\sqrt{pq}}\min(1,p/U)^2\min(1,q/U)^2 .
+\]
+For a second estimate after outer averaging, replace the maximum entry of the first row by its column sum times \((t/V)^2\) and keep the second maximum. The first column sum is bounded by \(C H p^{-1/2}(p/t)^2\). Taking the better estimate, including the outer cost \(B'\), and using the row sum as in \eqref{eq:slice-row} gives a coefficient norm at most
+\[
+ C B'H G'\, a_p a_q \min(1,\max(U,p)/V).
+\]
+Since \(\sum_p a_p p^{2/5}\le C U^{-1/10}\) by splitting at \(U\), the full norm is bounded by
+\begin{equation}\label{eq:slice-product}
+ C B'H G' U^{-1}\min(1,(U/V)^{2/5}).
+\end{equation}
+This calculation uses neither spatial independence nor a bound on the number of time slices.
+
+
+\subsection{All sites and all heat times}\label{sec:slice-maxima}
+
+\paragraph{Maximal estimates.}
+The remaining issue is uniformity as the mesh of the spatial slice tends to zero. A union bound over all its vertices would depend on the finest cutoff. We instead telescope in space and integrate in heat time.
+
+Let \(k=2m\), \(m\ge300\). If the pointwise \(k\)-th absolute moments of \(f\), \(U\nabla_1 f\), \(U\nabla_2 f\), \(U^2\nabla_1\nabla_2 f\) are at most \(B\), then
+\[
+ \E\|f\|_\infty^k\le ((2+2k)/U)^2 B\qquad(0<U\le2).
+\]
+Indeed on each periodic line use the average of \(|f|^k\) and the sum of its absolute increments. Bound the increments by \(k\) times the increment of \(f\) in absolute value times the larger endpoint value of \(|f|^{k-1}\), and split the product into \(k\)-th powers with the indicated scale. Repeating in the second direction gives the mixed difference and the second factor.
+
+For differentiable paths \(f(u)\) use \(U=\sqrt{u+t^2}\). Suppose the \(k\)-th moments of the maxima over the indices of \(U^a |f|\) and \(U^{a+2}|\partial_u f|\) are at most \(B U^2\) at each \(u\), where \(0\le a\le4\). The moment of the maximum of \(U^a|f|\) also over \(0\le u\le1\) is at most \((4+4k)B\). Apply the fundamental theorem of calculus to the weighted \(k\)-th power on each path, majorizing the derivative by the two maxima to that power times \(Ck/U^2\). The factor \(U^2\) in the hypotheses cancels the denominator. The functions used here are continuous on compact sets of times, with finitely many spatial sites, so the maxima are measurable.
+
+For a one-time bound at scale \(U\), two extra spatial differences and one time derivative cost only their displayed powers. A factor \(U^{0.01}\) in the weight suffices to pay for both maxima since \(0.01 k\ge6\). Applying the moment estimates and Markov's inequality, with constants enlarged, gives the following bounds outside sets of probability \(C e^{-m}\), for \(j=0,1\) and all \(0\le u\le1\). Each row gives the sup norm after \(\nabla_t^j P_t(u)\).
+\[
+\begin{array}{ll}
+ Z_t & C m U^{-0.51-j}\\
+ \text{linear contributions from }p<P & C m\sqrt P\, U^{-1.01-j}\\
+ \text{quadratic contributions from }r<P &
+          C_\eta m P^\eta U^{-\eta-0.01-j}\quad(0<\eta\le1/2).
+\end{array}
+\]
+We use only \(\eta=1/50,1/2\), and only the full sum and a single retained level per comparison.
+
+\paragraph{The quadratic stencil.}\label{sec:slice-bracket}
+For the product of two linear Gaussian fields of distinct colors, with one first difference in all, \eqref{eq:slice-product} gives the coefficient bound
+\(C U^{-2}\min(1,(U/V)^{2/5})\).
+Use the spatial maximum at scale \(V\) and one time derivative in each variable, including the mixed derivative. Differentiation in \(u\) costs \(C U^{-2}\) by the product rule and the heat bounds on the inner kernels. Differentiation in \(v\) costs \(C V^{-2}\) on the outer kernel. For the maxima take the weight \(U^{1.66}V^{0.4}\). The remaining factor has
+\[
+ \left[U^{0.06}\min(1,(V/U)^{0.4})\right]^k
+ \le 2^k U^2 V^4 .
+\]
+This follows by separating \(V\ge U\) and \(V<U\), using \(U\le2\). The spatial maximum uses \(V^2\). Taking the two time maxima successively uses \(U^2 V^2\). This gives the branch with gain \((U/V)^{2/5}\). For the other branch use heat contraction and the two single-field bounds. Thus for any one such product the uniform bound after the outer heat evolution is
+\[
+ C(m+m^2) U^{-2.06}\min(1,(U/V)^{2/5})
+\]
+with exceptional probability at most \(C e^{-m}\).
+
+\begin{proof}[Proof of \eqref{eq:T1}]
+Use \(m=300+\lceil S^{-1/200}\rceil\). By \eqref{eq:T3} the contribution outside the linear Gaussian field, after \(j=0,1\) differences and heat evolution, is at most
+\[
+ C\left(m S^{1/50}+ S^{-4/5}+S^{-12/5} S^{47/100}\right)
+ U^{-0.03-j}.
+\]
+Indeed use the quadratic bound with \(P=S,\ \eta=1/50\), the initial bound, and a geometric sum for the errors. All estimates apply to every choice of initial field and errors with the stated size. This proves the linear assertions after enlarging \(C_*\). In a stencil product subtract the product of the two linear Gaussian parts. Each remaining term has one factor with the improved exponent \(0.03\), and there is one difference in total. By heat contraction the cost is at most \(C S^{-24/5}U^{-1.54}\), covered by the second term of \eqref{eq:T1} since \(U\le2\). Apply the two-time estimate to the Gaussian product. Summing the bounded coefficients and taking the union of the finitely many exceptional events proves \eqref{eq:T1} on both meshes.
+\end{proof}
+
+\subsection{The common heat time}\label{sec:common-heat-time}
+
+\paragraph{Comparing two heat operators.}\label{sec:sampled-heat}
+For a scalar field \(f\) at \(h\), suppose all its signed first differences have sup norm at most \(D\). Then for any integral mesh ratio \(b/h\) and \(t\ge0\),
+\begin{equation}\label{eq:sampled-heat}
+ \|I_b P_h(t) f-P_b(t)I_b f\|_\infty\le C bD .
+\end{equation}
+Differentiate \(P_b(t-u) I_b P_h(u) f\) in \(u\). The difference of the two generators on the heated field is bounded by both \(C D/U\) and \(C D b^2/U^3\), with \(U=\sqrt{u+h^2}\). For the first bound, a centered coarse second difference of sampled values is the triangular average of the corresponding fine second differences. Each is bounded by \(C D/U\) by the one-difference heat estimate. For the second, pair the opposite translations in the triangular average. Their centered difference from the middle is bounded by the square of the shift length times a fourth difference. Three differences on the heat kernel and one on \(f\) give the second bound. The outer heat operator is contractive. The smaller bound is dominated by the derivative of \(8 C D b U/(b+U)\), so integration gives \eqref{eq:sampled-heat}.
+
+\begin{proof}[Proof of \eqref{eq:T2}]
+Choose the first retained mesh \(P\) going up from \(b\) with \(P\ge b^{2/5}\). It exists since \(b\le S^3\), and \(P\le s b^{2/5}\). At both \(t=h,b\), split \eqref{eq:T3} into \(T_{t,P}A_P\) and all contributions from steps strictly below \(P\). The latter still include the terms of \(J_r\) involving coarser inputs. At \(u=b^{1/10}\) they cost, in sup norm after heat evolution,
+\[
+ C\left[m\sqrt P\, U^{-1.01}
+       +m\sqrt P\, U^{-0.51}
+       +S^{-12/5}P^{0.47}\right],
+ \qquad U=\sqrt{u+t^2},
+\]
+by the bounds in \secref{sec:slice-maxima} with \(\eta=1/2\) and the geometric sum of errors. Here \(U\ge b^{1/20}\).
+
+For the retained part put \(v=A_P\). The aligned sample of \(T_{h,P}v\) differs from \(T_{b,P}v\) by at most \(C(b/P)\|v\|_\infty\). Indeed the centered block of the former returns the latter by composition and the right inverse identity. The sampled site and each term of that average are at most \(7b/h\) fine steps apart. Use the gradient estimate on the entire lift in \secref{sec:slice-gauge}, including temporal differences. The bound \eqref{eq:sampled-heat} with \(D=C\|v\|_\infty/P\) gives the same error after heat evolution.
+
+On the normal event \(\|\xi_p\|_\infty<p^{-1/200}\) for all \(p\), \eqref{eq:T3} gives \(\|A_P\|_\infty\le C S^{-12/5}P^{-101/200}\). Indeed the propagated linear sum costs \(C\sum_{p\ge P}p^{-101/200}\) and each quadratic source at \(r\ge P\) costs \(C r(r^{-101/200})^2\). The initial field and errors are bounded directly. The union of the excluded normal tails has probability at most \(e^{-S^{-1/200}}\) for small \(S\), since there are at most \(C p^{-3}\) coordinates per step, the individual tails are bounded by \(2e^{-p^{-1/100}/2}\), and the spacings decrease geometrically.
+
+The retained error is therefore at most \(C S^{-12/5} b P^{-301/200}\). After substitution of the cut and heat lengths, the four powers of \(b\) are bounded below by \(0.1495,0.1745,0.188,0.398\), respectively. Using \(m\le C S^{-1/200}\) gives \eqref{eq:T2}. The union of the exceptional sets at the two resolutions and for the finitely many components and stencil terms has the probability in Proposition~\ref{prop:slice}, proving the proposition.
+\end{proof}
+
+\subsection{Returning to the trial history}\label{sec:conditional-transfer}
+
+It remains to use the normal event for the actual fields. We give the transfer in the form needed for a measurable failure event \(D\) of the Wilson-product comparison. Suppose a deterministic estimate excludes \(D\) whenever a completed reconstruction satisfies \eqref{eq:T1} and \eqref{eq:T2}. It suffices to exclude it in the frames constructed above, since the products at both resolutions are gauge invariant. Let \(E\) be the exceptional normal event in Proposition~\ref{prop:slice}, enlarged by the coordinate overflows. Then for sufficiently small \(S\),
+\begin{equation}\label{eq:conditional-transfer}
+ \Prob_{\rm trial}(D)\le\Prob_{\rm normals}(E)+C e^{-S^{-1/200}}.
+\end{equation}
+
+To prove this, at a partial history compare the conditional probability of \(D\) under the remaining trial kernels with the probability of \(E\) after integrating out the remaining normal inputs. Keep the two pasts related when the completed steps have matching tree-fixed links in the chosen frames, the required draw errors and the coordinate bounds. The initial relation holds by \eqref{eq:initial-connection}. When no completion outside \(E\) is possible, the second probability is one. Otherwise the induction for \eqref{eq:T3} gives the small frame needed at the next step. For this fixed past, \eqref{eq:sharp-draw} provides a measurable function of the next normal vector. Matching links and an input still admitting a successful completion extend the relation by \eqref{eq:slice-substitution}. At the finest level the desired probability inequality holds for the two indicator functions by hypothesis.
+
+For clarity, the one-step rule for integrating this inequality is as follows. Suppose the two readouts have laws at total variation distance at most \(\epsilon\). If two functions \(f,g\) take values in \([0,1]\) and \(f\le g+a\) for matching readouts, for almost every first sample and every matching second sample, then
+\[
+ \E_{\rm first}f\le\E_{\rm second}g+a+2\epsilon\qquad(a\ge0).
+\]
+Disintegrate the first law over its readout, setting the integrand to zero off the indicated full-measure set and off the matching fiber. The resulting bounded function of the readout has the same integral and is bounded by \(g+a\) on the second space. Apply the total variation estimate to that function. This proof needs no joint selection of frames or quantiles as the past varies.
+
+Apply the rule backwards, beginning with the two indicator functions. The exceptional null sets for the conditional kernels pass to earlier levels by integration. Each step adds at most twice the total variation bound following \eqref{eq:sharp-draw}. Their sum is bounded by \(C e^{-S^{-1/200}}\) by geometric separation of the spacings and the bound \(C r^{-3}\) on the coordinate count. This proves \eqref{eq:conditional-transfer}.

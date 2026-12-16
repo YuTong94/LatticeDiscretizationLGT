@@ -12,3 +12,4 @@ eq:Q5	Alternative conditional response argument in the archived Section 11.
 what-would-give-a-power-law	A proposed improvement requiring a further moment estimate.
 free-check	The one-link kernel series and absorbing-boundary arguments are unnecessary for the finite splitting, moment estimate and exchange proof.
 eq:12	The first correction in the original variables was used only in the alternative argument in Section 11. The coefficient formula for (P) uses the quadratic chart.
+eq:T4	The separate spatial covariance estimate is unnecessary for (P). The coefficient norms in the spatial average and product estimates give the required moments directly.
