@@ -351,67 +351,91 @@ Only terms with \(d\le4\) contribute. Indeed after five operations all remaining
 
 \subsection{Locality and bounds for a single step}\label{locality-and-bounds-for-the-one-step-map}
 
-Two estimates serve different purposes. On a small-curvature neighborhood we need some positive exponential rate for the Taylor remainder and comparison of backgrounds. At the identity, where the output tensors are defined, we need an estimate at the same weight \(\mu\) on successive full steps. We give the bounds in that order and specify the dependence of the second rate on the Gaussian data.
+Fix the full grouping \(s=2^J\). Index the input tensors \(F^{[i]}\) by the incoming ratio \(r/h=2^i\). In this construction a family is controlled at exponent \(p\) if it has the prescribed quadratic entries, is bounded at a common positive weight in \eqref{eq:3}, and at each degree satisfies
+\begin{equation}\label{eq:trajectory-rate}
+ \|F^{[i+Jn]}-F^{[j+Jn]}\|_\mu\le C s^{-pn}
+ \qquad(i,j,n\ge0).
+\end{equation}
+We use families controlled at least at \(p=1/8\), with the symmetry and tree convention of \eqref{eq:2}. We construct them in \secref{closing-the-finite-system-over-arbitrarily-many-scales}. The single step below can also have any of the finitely many preliminary ratios.
 
-\paragraph{Sums with one index fixed.}\label{sec:connected-estimates}
-Use distances in output cells. For a tensor \(A\) with finitely many slots let \(X(i)\) be the cell containing index \(i\), and put
+We need two estimates. For integration we sum absolute derivatives in the Gaussian variables, uniformly over all periods. For the new Taylor coefficients we compare the value at one root on two different tori. In this second calculation we can afford powers of the side length when taking derivatives in the background. Constants below may depend on the grouping and the input bounds. A positive decay exponent may decrease a finite number of times within this calculation.
+
+\paragraph{Implicit maps and matrix functions.}\label{sec:matrix-functions}
+Measure distances in output cells. Every exponential \(e^{-\eta d(i,j)}\), \(\eta>0\), has a uniformly bounded sum over \(j\), including the internal labels. The sum over \(j\) of a product of two such kernels from \(i\) to \(j\) and \(j\) to \(k\) is bounded by \(C_\eta e^{-\eta d(i,k)/2}\), by the triangle inequality. We will apply this also on pairs of sites with the sum distance.
+
+For a single incoming term in \eqref{eq:2} of radius \(D\), each fixed number of derivatives costs at most a polynomial in \(1+D\). A derivative at a given link vanishes unless a path reaches it. Thus summing with \eqref{eq:3} gives exponential decay from a differentiated link to the root. This remains true on a torus since the path must reach some lift of the link. For two links split the decay between them and sum over roots. This gives exponential entry bounds for the free Hessian, also after any fixed number of derivatives in directions of sup norm at most one. The constraint has finite range and the same derivative bounds. For the constrained field the first derivative is
 \[
- [A]_\eta=\max_h\sup_{i_h}\sum_{(i_j)_{j\ne h}}
- e^{\eta\operatorname{diam}\{X(i_j)\}}\sup_{\rm chart}|A_{i_1\ldots i_k}|.
+ D_y z=[I+R_B(C'_B(z)-L_B)]^{-1} K_B .
 \]
-Include a root among the indices whenever there is one. The number of internal indices at each site is bounded at fixed \(s\). For a matrix the norm bounds both rows and columns.
+Use the contraction bound and differentiate the identity \(A A^{-1}=I\). At each order the new terms are products of known factors, since \(D(A^{-1})[V]=-A^{-1}VA^{-1}\). This gives the derivative bounds successively for the solution and its Jacobian. In the second variation of \(E\), the extra term is
+\(\sum_l(\partial_l F_B)(z)\partial_i\partial_j z_l\).
+The first factor is bounded. By symmetry the second has decay from \(l\) to either \(i\) or \(j\). Taking the geometric mean allows summation over \(l\), also after further differentiations. This also gives exponential entry bounds for \(E''\) and hence for the average in \eqref{eq:8}.
 
-In a product of kernels, join two factors when they share a summed index. If this graph is connected, the corresponding contraction is bounded by the product of the norms. Indeed its exterior diameter is at most the sum of the factor diameters. Keep a spanning tree, rooted at a factor bearing the fixed external index. After taking absolute values we can relax every other equality of indices. Sum each leaf with its attaching index fixed, then continue to the root. This also works for traces with one diagonal site retained. For a differentiated extensive sum, hold one derivative site fixed and sum all the old root locations. In particular the paired expressions in \eqref{eq:radial-pair} have no free volume factor after fixing their first coordinate.
-
-A term of radius \(D\) in \eqref{eq:3} uses paths of diameter at most \(2D/s+C\) in these units. For any fixed derivative order \(j\) there are only polynomially many ways to differentiate their link factors. Fixing a path index instead of the root costs at most \(C_s(1+D)^3\) possible roots. The logarithm extension on each loop is smooth with bounded derivatives. Consequently the norm at \(2\mu\) for any fixed derivative is bounded by a constant times \(\|F\|_\mu\), since
+If a symmetric matrix \(H\) has these bounds and gap \(g>0\), the conjugation estimate of \secref{sec:patch-gap} bounds the exponential rows of \((H+v^2 I)^{-1}\) by \(C/(g/2+v^2)\). Integrating rows and diagonalizing gives
 \[
- \sup_{D\ge0}(1+D)^{C_j+3}
-       \exp\!\bigl[-\mu(1-4/s)D\bigr]<\infty \qquad(s>4).
+ H^{-1/2}=\frac1\pi\int_{\mathbb R}(H+v^2 I)^{-1}\dd v,\qquad
+ H^{1/2}=H H^{-1/2}.
 \]
-This is the gain from measuring the input in output cells. For a preliminary ratio choose the working exponent smaller than the available microscopic one by the required fixed factor. The block and reference maps are finite range, with uniformly bounded derivatives on their charts. These estimates control sums of suprema, so they apply at random intermediate points of the radial integrations as well.
+To differentiate \(S=H^{1/2}\), solve \(SX+XS=DH\) for \(X=DS\). The operator on the left has a uniform gap on matrices, since both factors have a positive lower bound. It has exponential rows on pairs of sites. Its inverse therefore does too. At higher orders the right side acquires products of lower derivatives, by differentiating \(S^2=H\). The same inverse works at every order. For the derivative of \(S(y)(y-m)\), the term involving \(DS\) gains decay from the varied coordinate by symmetry of the third derivative of \(E\) and the same inverse on pairs. Higher derivatives retain decay on a smaller ball by the difference quotient estimate below. This gives the estimate on the Jacobian in \eqref{eq:8}. Inverting that Jacobian on a smaller ball and differentiating the inverse equation gives sup norm bounds on all the required derivatives of \(y(w)\).
 
-\paragraph{Inverses and derivatives.}\label{sec:matrix-functions}
-For \(H\ge gI\) with \(g>0\), the argument by exponential conjugation in \secref{sec:patch-gap} gives
+For the positive matrices and the two factors close to the identity use
 \[
- [(H+uI)^{-1}]_{\eta'}\le C/(1+u),\qquad u\ge0,
+ \log A=\int_0^1(A-I)P_v^{-1}\dd v,\qquad P_v=I+v(A-I).
 \]
-for some \(\eta'>0\). Indeed one first gets the bound \(C e^{-\eta_0 d(x,y)}/(g+u)\) for each entry, then sums at \(\eta'<\eta_0\). This proves the required order of the supremum and sum. Use the scalar integral identities on the spectrum,
-\begin{align*}
- H^{-1/2}&=\frac1\pi\int_0^\infty u^{-1/2}(H+uI)^{-1}\dd u,\\
- \log H&=\int_0^\infty\left(\frac I{1+u}-(H+uI)^{-1}\right)\dd u .
-\end{align*}
-In the second integral the difference is \((H-I)(H+uI)^{-1}/(1+u)\). The integrals thus converge in the weighted norm. Multiply the first by \(H\) for the square root. Derivatives follow from \(D(A^{-1})[V]=-A^{-1}VA^{-1}\) and the connected product estimate. The inverses and logarithms of the factors near identity in \eqref{eq:6} and \eqref{eq:8} use the convergent series there. At any fixed derivative order the extra polynomial in the series index is summable because the row and column bounds of the perturbation are strictly below one.
+The inverse has uniform exponential rows along the segment, by the positive gap or the contraction bound. The determinant stays positive. Integrating its logarithmic derivative gives \(\Tr\log A=\log\det A\), including for the nonsymmetric factors. Differentiating the integrand with respect to \(A\) gives \(P_v^{-1}(DA)P_v^{-1}\).
 
-Differentiate the constraint equation \eqref{eq:5}. At each order the unknown highest derivative is multiplied by \(I+R_B(C'_B(z)-L_B)\). The other terms use only known derivatives and the lower derivatives of the solution. The analogous left sides for \(E'(m)=0\) and the inverse in \eqref{eq:8} are \(E''(m)\) and \(D_yw\). Thus the same bounded inverse works at every derivative order in the respective equation. In applying this argument first control the constraint, then the energy composed with that chart, then its Hessian gap and the minimum, and finally the averaged Hessian and the quadratic change. Each stage gives the derivatives required at the next stage. In particular the Hessian comparison used to obtain the gap does not involve an inverse of that Hessian.
+\paragraph{Derivative sums with a coordinate fixed.}\label{sec:connected-estimates}
+Separate the Gram term, which is constant in \(w\). Each \(V_j\) is then a sum of scalar terms \(f_z\) at sites \(z\), with bounded multiplicity. These are incoming densities, one-link Haar terms and diagonal logarithms. Each term is bounded, as are its derivatives through order eleven, in the sup norm on increments. The same bounds hold after the coordinatewise cutoff. The number of terms is at most \(C_s|I|\), giving the value bound in \secref{sec:smooth-extension}.
 
-\paragraph{Comparing backgrounds on a box.}\label{sec:matching-boxes}
-Suppose two backgrounds agree on a box about a given site, possibly on different tori. We compare quantities with all displayed external sites in the inner half of the box. For a primitive path term, any change must reach the exterior and hence has an exponential cost in the box radius. For a product, telescope over the factors. If the changed factor is far from the external sites, the connecting chain has this same cost. If it is near them, use its interior comparison. Polynomial counting factors are absorbed by decreasing the exponent.
+We also have \(|\partial_i f_z|\le A e^{-\eta d(i,z)}\). For the incoming densities and the Haar terms, use the decaying Jacobians of the reconstructed field and the diagonal derivative of the cutoff. For a matrix depending on the field we need decay from a varied coordinate to the output row. For a Jacobian interchange the two differentiations, using decay in the column index of its derivative. For the Hessian use symmetry of the three derivatives of the energy, and integrate for the average. The inverse and Sylvester equations preserve this estimate, by summing their decaying rows. For the last factor in \eqref{eq:8} differentiate \(S(I+J)=D_yw\). Finally use the derivative of the logarithm integrand above. Left multiplication sums exponential rows and right multiplication uses bounded column sums. This proves the first derivative estimate for the diagonal terms.
 
-For an inverse \(A^{-1}\) the same reasoning applies to
-\(A^{-1}(\widetilde A-A)\widetilde A^{-1}\). With different periods, copy a column of the solution on the common box, putting zero outside. For a source near the center the copied column has exponentially small tail. Its residual near the center is exponentially small by the interior row comparison, and the uniformly bounded residual elsewhere acquires that decay when the inverse is applied at the center. The resolvent estimates make this argument integrable for the matrix functions just used.
+To retain decay through order ten, suppose a partial derivative is bounded everywhere by \(A e^{-\eta d(i,z)}\) and its second derivative in another coordinate by \(B\). A difference quotient of step \(e^{-\eta d(i,z)/2}\) bounds its first derivative in that coordinate by
+\((2A+B)e^{-\eta d(i,z)/2}\).
+Iterate and use symmetry. For any two participating coordinates split the decay between them and sum over \(z\). This bounds the derivative of \(V_j\) by \(C e^{-\theta d(i,i')}\) for every such pair. Fix \(i\) and distribute the exponent among the other at most nine coordinates. Summing the resulting separate exponential factors proves the derivative rows in \secref{sec:smooth-extension}, with the supremum inside the sum.
 
-For two stationary points evaluate the difference of the gradient maps at one common argument. The remaining difference is the averaged Hessian on the segment between the two arguments times their difference. This Hessian retains the gap by convexity of the matrix inequality. For unequal periods first copy the argument as above. It remains in the common product box. The residual may be of order one near the boundary, but the inverse has summable exponential rows. The equations for the other implicit maps have the same comparison by their contraction bounds. Differentiating these equations gives the corresponding comparison for any prescribed finite list of derivatives. This argument never interpolates between the two gauge backgrounds.
+There is a related bound on the nonempty sequences in \eqref{eq:radial-pair}. Keep the first paired coordinate fixed. At zero the derivatives on each potential have decay in every other coordinate relative to any one of them, by the preceding argument. In a pairing internal to the expression the new coordinate occurs on the current factors. In an attachment the new potential shares that coordinate with a current factor. Thus each new location can be connected to the first by successive factors. Split the available exponents along these connections and use the triangle inequality. With at most four pairs this leaves a positive exponent from the first location to each of the others. The radial integrals have weights bounded by one. Absolute summation gives a uniform bound, and retaining only pairs within distance \(R\) of the first site costs \(Ce^{-\eta R}\) for some \(\eta>0\).
 
-It follows that a change outside distance \(D\) changes each rooted quantity by at most \(Ce^{-\nu D}\) for some \(\nu>0\). Contributions of products winding around a period obey the same estimate with \(D\) a fixed fraction of the period. For an infinite small-link field use increasing periodic boxes agreeing with it in the interior. The estimates give a Cauchy limit independent of the extensions. Derivatives on fixed finite sets of links converge by the same comparison. The uniform weighted tail on the derivatives then extends their action to arbitrary bounded directions, by truncating the derivative sums. Taylor's formula with a uniform bound at the next order identifies these limiting derivatives. This proves the covering-lattice assertions used in \secref{sec:taylor-cut}.
+\paragraph{Changing the exterior.}\label{sec:matching-boxes}
+Suppose two backgrounds of sufficiently small curvature agree in a box of radius \(R\) about the root on the cover. Require all periods to exceed \(2R\). We show that a rooted output changes by at most \(C e^{-\nu R}\), uniformly in the two volumes. We first use the direct assignment, collecting the fine roots in each output cell. We will also use the change of assignment in \eqref{eq:14}.
 
-\paragraph{Choice of the weight at identity.}\label{sec:flat-weight}
-At identity the Gram matrix is fixed by the blocking geometry. The classical Hessian there depends only on the prescribed Gaussian entry. The gap of \secref{sec:classical-gap} and \eqref{eq:assigned-rate} give a positive exponent for its resolvents using the original Gaussian norm. This choice is independent of every unknown higher coefficient. Choose \(\mu>0\) small enough that the flat inverses and their matrix functions have bounds at \(2\mu\), that \(2\mu<\gamma\) in \eqref{eq:1}, and that the preliminary and microscopic bounds hold. The remaining factors to invert at identity have identity constant term after factoring off their flat parts. Only finitely many terms of their series enter any given Taylor coefficient. The product estimates and compression therefore return the next tensors at weight \(\mu\). No further loss is incurred on successive full steps.
+Copy coordinates between the boxes at matching offsets, using zero outside. Let \(b(i)\) be the distance to the edge of the box, zero outside. Control discrepancies in row \(i\) by \(Ce^{-\eta b(i)}\). When multiplying a discrepancy by an exponentially decaying matrix, use \(b(i)\le d(i,j)+b(j)\) and take \(\eta\) small enough. For a matrix the discrepancy is the absolute row sum of \(A Q-Q' \widetilde A\), with \(Q,Q'\) the partial copies on the domain and range. These differences telescope in products. For inverses multiply the difference on the two sides by the inverses and change sign, reversing the roles of \(Q,Q'\). This treats different matrix sizes. The same argument in the integral for the logarithm compares the Gram diagonals.
 
-For two bounded families, subtract the products one factor at a time. Inverses are subtracted by the inverse identity, and square roots and logarithms by the resolvent formulas. The resulting Lipschitz bounds at identity depend on the indicated input norms and the common Gaussian gaps. They require no bound on the later coefficients of the recursion. The possibly smaller rate needed on curved backgrounds is chosen only after the finite induction in \secref{closing-the-finite-system-over-arbitrarily-many-scales}.
+The constraint stencils at matching arguments agree away from the boundary. For the incoming densities remove the paths long enough to leave the box. Their values and first derivatives have exponential tails by \eqref{eq:3}. The remaining functions agree for matching arguments. In summing first derivatives over roots split the exponential between the distance to the differentiated coordinate and the distance to the boundary. Changing either argument by an interior discrepancy of the above size is allowed by the decaying derivative estimates. For \eqref{eq:5} copy the solution from the second lattice and estimate its residual on the first. The contraction with exponential rows gives the same type of estimate for the difference of solutions. Apply the Jacobian formula, also in transpose, to compare the two constrained gradients.
 
-\paragraph{Why the list closes.}\label{sec:degree-budget}
-In a term of order \(t^{\ell-1}\) coming from \eqref{eq:radial-pair}, let the orders of the \(v\) potential factors be \(j_0,\ldots,j_{v-1}\). If \(n\) derivatives have been paired, there are \(2n\) differentiated slots in total, and
+In particular the copy of the second minimum has an exponentially small gradient in the interior of the first box. It lies in the chart for sufficiently small curvature. To convert this into a displacement estimate let \(v\) be its difference from the first minimum \(m\). Differentiating the exact quadratic identity gives
 \[
- \ell=1+n+\sum_i(j_i-1),\qquad
- n\ge v-1,\qquad 2n\le2(\ell-j_i)\quad\text{for every }i .
+ \nabla E(m+v)=D_yw(m+v)^* S(m+v)v .
 \]
-Taking \(k\) further derivatives in \(B\) therefore uses at most \(k+2(\ell-j_i)\) derivatives of the order-\(j_i\) input. In the Jacobian in \eqref{eq:8}, \(d\) derivatives require at most \(d+2\) derivatives of the classical energy. The apparent extra derivative of the square root is multiplied by \(y-m\), zero at the expansion point. The minimum through degree \(d\) needs at most \(d+1\) derivatives of that energy. For a classical rooted value the first derivative vanishes at the flat field, so degree \(k\) uses the minimizing field only through degree \(k-1\). These counts give exactly the budget \(2\ell+k\le12\), also for corrections to the quadratic term.
+Both factors have inverses with exponential rows. This compares the minima, and hence the classical densities at the center.
 
-The uniform remainder calculation is separate. For it one may bound derivatives through order 40 of the polynomial trial interactions and their smooth coordinate maps by the preceding argument. We never differentiate an error left over from an earlier integration.
+To compare Hessians, take a difference quotient of each component of the gradient in matching directions of sup norm one. Choose the signs of the direction to read the absolute row sum on the matched coordinates. The unmatched tail already decays. The step \(e^{-\eta b(i)/2}\) times a small constant stays in the chart on a smaller ball and retains half the exponent. Integrate to compare the averages in \eqref{eq:8}. Their square roots satisfy the rectangular equation
+\[
+ S X+X\widetilde S=H Q-Q\widetilde H,\qquad X=S Q-Q\widetilde S .
+\]
+The inverse on pairs has the same exponential estimate as above, now for two possibly different tori. It transfers the interior estimate by summing first over the output column. We obtain the comparison for the forward change, then for the trimmed inverse by the inverse bounds, and for its Jacobian by another difference quotient. The logarithm integral and the one-link estimates now compare all scalar terms at matched increments.
 
-\subsection{Gauge invariance before Taylor expansion}\label{gauge-invariance-of-the-coefficients-before-the-local-taylor-expansion}
+For the nonempty sequences keep pairs within \(R/3\) of the root and scalar summands within \(2R/3\). The two tails are exponentially small by the pairing bound and the decay from a differentiated link to its root. On the remaining terms, difference quotients in the matched coordinates transfer the value comparison to the finitely many required mixed derivatives. The number of terms grows only polynomially in \(1+R\), so a positive exponent remains. This proves the asserted comparison at all six orders.
 
-Let \(M(B)\) be the minimizing fine link field in the cube tree frame of \secref{the-hard-constraint-in-local-coordinates}. In \eqref{eq:2} denote by \(\mathcal E_r\) the entire order-zero energy without its factor \(t^{-1}\), and by \(R_{r,\ell}\) the sum at order \(\ell\ge1\) without \(t^{\ell-1}\). The new coupling is \(st\). Comparing powers in \eqref{eq:radial-pair}, we get, modulo field-independent constants,
+\paragraph{Passing to the cover.}\label{sec:flat-weight}
+Start with a bounded field of small logarithms on the cover. Read its centered representatives on successive cubic tori of side \(i+1\). Consecutive values at the root differ by \(O(e^{-\nu' i})\) by the box estimate. The limit agrees up to \(Ce^{-\nu R}\) with any periodic representative matching on a box as above, by comparison with arbitrarily large cubes.
+
+On a common ball the derivatives of each finite approximation through any required fixed order are bounded by \(u_i\), where \(\sum_i u_i e^{-a i}<\infty\) for every \(a>0\). Here one may keep powers of the volume. To see this, differentiate jointly in the background and free field on the finite lattice. Each coordinate read from the cover has operator norm at most one. The constraint and free energy have the required bounds by the path estimates. Differentiate the constraint equation and the stationary equation, solving at each order with the same inverse as at first order. For the averaged Hessian and the maps in \eqref{eq:8} use the matrix derivative estimates at zero displacement, also for mixed derivatives. The logarithms and the radial means use integrals on a compact parameter interval. At each of at most four pairings the number of choices is at most six times the number of scalar coordinates, and three extra derivative orders suffice, including one for differentiation under the integral. This proves the bound for the assigned functions.
+
+Divide the differences of consecutive approximants by \(1+u_i+u_{i+1}\). Their values are exponentially small and the derivatives uniformly bounded. The difference quotient argument on smaller balls transfers exponential smallness to derivatives through order thirteen using bounds through order fourteen. Multiplying back leaves exponential convergence. Summing the differences thus gives the required derivative bounds for the limit.
+
+Test the derivative at zero on a tuple of independent links at maximum radius \(D>0\). The centered cube of side \(D\) does not read the farthest argument. Hence that coefficient is bounded by \(C e^{-\lambda D}\) by the derivative convergence. Use the uniform bound for \(D=0\). For \(0<\mu'<\lambda\), split the remaining exponent \(\lambda-\mu'\) among the \(k\) slots to sum \eqref{eq:3}. Project out tree directions and symmetrize. The resulting tensors give precisely the Taylor coefficients on finitely supported fields vanishing on the tree, and polarization there makes them unique. This proves the bounds used in \secref{sec:taylor-cut}. The output weight \(\mu'\) can be smaller than the input weight. We explain below why only finitely many such reductions are needed.
+
+\paragraph{The finite list of degrees.}\label{sec:degree-budget}
+For an order \(\ell\) in \eqref{eq:radial-pair} with \(n\) pairs and potential orders \(j_0,\ldots,j_q\),
+\[
+ \ell=1+n+\sum_{i=0}^q(j_i-1),\qquad q\le n,\qquad
+ n+j_i\le\ell .
+\]
+In particular a nonempty sequence uses only lower potential orders. Even counting all \(2n\) paired derivatives against one such potential gives \(2j_i+k+2n\le12\) for a retained \(k\). The reason for truncating at \(2\ell+k=12\) is the remainder \eqref{eq:4}. All additional smoothness estimates above apply to the trial polynomials and their coordinate maps. We never differentiate the error of an earlier integration.
+
+\subsection{The assigned functions before Taylor expansion}\label{gauge-invariance-of-the-coefficients-before-the-local-taylor-expansion}
+
+Write \(\mathcal E_r\) and \(R_{r,\ell}\) for the sums of the terms in \eqref{eq:2} at order zero and order \(\ell\ge1\), without the powers of \(t\). Let \(M(B)\) be the minimizing fine field in the cube tree frame. Its normal coordinate is zero. The new coupling is \(st\), so before expansion in \(B\) the new functions are, up to field-independent constants,
 \begin{equation}
  \begin{aligned}
  \mathcal E_{sr}(B)&=s\,\mathcal E_r(M(B)),\\
@@ -420,81 +444,111 @@ Let \(M(B)\) be the minimizing fine link field in the cube tree frame of \secref
  \end{aligned}
  \tag{13}\label{eq:13}
 \end{equation}
-The left sides here denote the functions \emph{before} Taylor expansion in the background. The total log error is \(O_s(\mathcal N(r)t^5)\) on the outputs with the margin of \eqref{eq:7}. Each \(H_{\ell,X}\) already includes the factor \(s^{1-\ell}\) and depends only on the geometry, on \(\nabla\mathcal E_r\), and on \(\nabla R_{r,j}\) for \(j<\ell\).
+The log error on the outputs with the margin of \eqref{eq:7} is \(O_s(\mathcal N(r)t^5)\). The explicit factors follow by writing \(t^{\ell-1}=s^{1-\ell}(st)^{\ell-1}\). For a preliminary step use its own ratio throughout.
 
-Indeed, at \(\ell=1\) the additional terms are the negative logarithm of \eqref{eq:6} at the minimum and \(\tfrac12\Tr\log E''(m)\). Assign the Haar terms to their anchors and the traces by diagonal site blocks, including all colors at that site. For \(\ell>1\) the term with no pair in \eqref{eq:radial-pair} gives exactly the inherited potential at the minimum. In every other term there is at least one pair. Hence every potential has been differentiated, and each of its orders is strictly smaller than \(\ell\) by the power count. Assign the expression to the site of the first pair, summing the paired color index. Constants in the input potentials do not affect these sources.
+Collect inherited terms from the fine roots in each half-open output cell. For \(\ell=1\), the extra terms are \(-\log\mathcal J_B\) at the minimum and \(\tfrac12\Tr\log E''(m)\), since \(J(m)=0\) in the factorization after \eqref{eq:8}. Use the anchor of each Haar factor and the diagonal site blocks of the logarithms, retaining all colors at a site. For \(\ell>1\), \(H_{\ell,X}\) collects the nonempty sequences of \eqref{eq:radial-pair} with first pair at \(X\), including the factor \(s^{1-\ell}\). The potential orders used in these sequences are strictly below \(\ell\). Only their derivatives near zero matter.
 
 \paragraph{Invariance at a single root.}\label{sec:root-gauge}
-Extend a coarse gauge transformation constantly through each fine tree cube. Tree links stay fixed, and the reference on each crossing becomes the reference for the transformed output. Each coordinate \(z,C_B,y,w\) is transformed by the adjoint at its anchor. This follows for the implicit maps from uniqueness and for the positive matrix powers from covariance under orthogonal conjugation. The contraction of a pair and the trace of a diagonal color block are invariant under these rotations. Thus every assigned \(H_{\ell,X}\) is invariant on its own. In particular \(DH_{\ell,X}(I)=0\) by the constant rotations. The same argument applies to a finite gauge change between small-link representatives. The constant extension identifies their neighborhoods relative to the references even if the rotation itself is large.
+Extend a coarse gauge transformation constantly through each fine tree cube. Tree links stay fixed and the reference on each crossing transforms to the reference for the new output. The link and constraint coordinates rotate by the adjoint at their anchors. The constrained solution and the minimum correspond by uniqueness on sufficiently small neighborhoods. The averaged Hessian and its positive square root transform by orthogonal conjugation. Thus the quadratic changes and their inverses correspond near zero. The diagonal color traces and the one-link Haar terms are invariant. Each contraction sums over an orthonormal basis. For the first pair this sum is restricted to one site, whose coordinate subspace is preserved by the rotation. Performing the contractions from the last to the first therefore proves invariance at each output root. The two scalar extensions need only agree after rotation in a neighborhood of zero.
 
-This construction gives the rooted input for \secref{sec:taylor-cut}. We must still choose the roots of the classical term in \eqref{eq:13} so that stationarity can be used at the level of the sum.
+\paragraph{A correction with zero sum.}\label{sec:stationary-assignment}
+For the classical term we must exploit stationarity before taking Taylor coefficients at each root. Let \(E_x(y)\) be the incoming classical density at \(x\) evaluated on the constrained field, without the normal penalty. Use as reference \(E_{2,x}(y)\) the same density retaining only the prescribed degree-two tensor in the tree logarithms. The reference still uses the nonlinear constraint. Denote the two minimizing coordinates by \(m,m_2\), including the same normal penalty in both minimizations. Assign to the output root \(X\)
+\begin{equation}
+ s\sum_{x\ {\rm in}\ X}
+ \left\{ E_x(m)-D E_{2,x}(m_2)[m-m_2]\right\}.
+ \tag{14}\label{eq:14}
+\end{equation}
+The differentiated term sums to zero by stationarity of the total reference energy, since its normal derivative also vanishes at \(m_2\). The total in \eqref{eq:13} is unchanged. No individual density is required to be stationary.
+
+The first variation in \eqref{eq:14} is invariant by the same rotations. To compare it on two boxes, evaluate the reference density on \(m_2+v(m-m_2)\). For sufficiently small curvature the segment stays in the common reference chart. Each pair of centers has the interior estimate of \secref{sec:matching-boxes}, so the same holds along the segment. A difference quotient at \(v=0\) with exponentially small step gives exponential accuracy for the first variation. Derivatives on cubic tori satisfy the bounds of \secref{sec:flat-weight} by one more differentiation of the reference density. We may therefore use the cover construction and the Taylor estimate \eqref{eq:4} for these assignments at every order.
 
 \subsection{Closing the coefficient recursion}\label{closing-the-finite-system-over-arbitrarily-many-scales}
 
-\paragraph{Assign the stationary value before taking derivatives.}
-Write \(\mathcal E_r=\mathcal E_2+\Delta\), separating the terms of degree two in \(\chi\) from those of degree at least three. Each is separately gauge invariant at every root. For \(0\le\lambda\le1\), let \(M_\lambda(B)\) minimize \(\mathcal E_2+\lambda\Delta\) on the same local constraint. The flat Hessian is independent of \(\lambda\). The bounds of the preceding construction are uniform on this segment by the common gap and coefficient bounds. We have
-\begin{equation}
- \mathcal E_{sr}(B)=s\left\{\mathcal E_2(M_0(B))
-       +\int_0^1\Delta(M_\lambda(B))\dd\lambda\right\}.
- \tag{14}\label{eq:14}
-\end{equation}
-For example, evaluate the new energy at the old minimizer for an upper bound and the old energy at the new minimizer for a lower bound. The difference quotients of the minimum between \(\lambda\) and \(\lambda'\) are trapped between the two corresponding values of \(\Delta\). Continuity gives \eqref{eq:14} by integration. Stationarity here is a property of the sum over the entire lattice. An individual density need not be stationary.
+We construct all incoming tensors at once as functions of the ratio \(2^i\). Three facts are needed. The dependence on the current Taylor degree is linear once earlier degrees have been fixed. The product of these linear maps over many scales has a direct bound. Finally the nonlinear output on any already controlled family retains a comparison exponent as close as desired to the input exponent.
 
-Assign the two terms inside the braces to their original fine roots and sum over the children of each coarse root. The total is still the classical value in the shell integral. At degree two only the first term contributes, on the linear minimizing field. Thus the quadratic entry is precisely the assignment of \secref{sec:assigned-density}. Both the minimization and the factor \(s\) compose at this degree.
+\paragraph{Response at a single degree.}\label{sec:degree-response}
+Order the retained degrees by \(\ell\) and then \(k\). Compare two inputs agreeing at all earlier degrees, allowing different weights for the same tensor. We first work on a fixed cubic torus, on a ray of small background logarithms of size \(\rho\). All estimates of orders of vanishing in this paragraph may depend on the period. Near zero the two hard equations have the same solution by uniqueness. The derivative at zero of the minimizing field in absolute logarithms is the Gaussian lift, separately in each color. Indeed the linearized stationary system is the flat constrained Hessian system. Equivalently, apply the comparison in \secref{sec:nonlinear-margin} to a globally small background, for which the comparison radius can be arbitrarily large. A tree coordinate on the minimizing field consequently has as first variation the linear tree coordinate of this lift. The first-order expansion can be used inside a tensor sum. The remainder divided by \((1+D)^2\) is \(O(\rho^2)\) by the product rule along the two paths, and these polynomial weights are absorbed by \eqref{eq:3}.
 
-\paragraph{Triangular dependence.}
-Order the other pairs \((\ell,k)\) first by \(\ell\), then by \(k\). Denote the current tensor by \(f\) and all earlier ones by \(f_<\). Its recursion has the form
+At positive loop order the classical energies agree, so the centers and both changes of variables agree near zero. Earlier potential orders also agree there. Thus the terms \(H_{\ell,X}\) of \eqref{eq:13} agree. In the inherited term a change of degree \(k\) enters at degree \(k\) by evaluating the changed tensor on the linear field. Higher degrees have zero contribution there.
+
+For \(\ell=0,\ k\ge3\), the two classical energies in joint background and slice coordinates differ by order \(k\). Their gradients differ by order \(k-1\), by Taylor expansion at zero. At the second minimum this bounds the first gradient. The inverse estimate in \secref{sec:matching-boxes} gives a difference \(O(\rho^{k-1})\) of the two centers. In particular each center differs from \(m_2\) by \(O(\rho^2)\). In subtracting the two expressions in \eqref{eq:14}, first change the tensor at a fixed center. This gives the same linear substitution as above. For the displacement of the center the coefficient of the linear term is
+\[
+ D E_x(m)-D E_{2,x}(m_2)=O(\rho^2)
+\]
+at each site, by the cubic order of the nonreference terms and the second-order center displacement from the reference. Hence the linear error is \(O(\rho^{k+1})\), and the quadratic remainder is \(O(\rho^{2(k-1)})\). Both vanish through degree \(k\). At the principal degree \((0,2)\) the correction itself is of order three, since the reference slope vanishes at zero.
+
+Pass to the cover on finitely supported independent directions. In the linear substitution the periodic representatives converge on every fixed tuple and the absolutely summable coefficients dominate the sum. The restored lift has the same circulations and hence the same tree coordinates. At the principal degree the half-open children partition the cell, and Gaussian nesting in \secref{sec:assigned-density} gives precisely the next quadratic tensor with the factor \(s\). At every other degree polarization gives the following response. Denote the single-step output by \(\Phi_i\), write \(d=(\ell,k)\), and let \(D_{d,i}\) substitute the linearized tree coordinates of the Gaussian lift in every slot, sum over the children, and multiply by \(s^{1-\ell}\). Then
 \begin{equation}
- f_{sr}=D_{\ell,k;r} f_r+J_{\ell,k;r}(f_<).
+ (\Phi_i(\widetilde F)-\Phi_i(F))_d
+      =D_{d,i}(\widetilde F^{[i]}_d-F^{[i]}_d)
+ \quad\text{if all earlier entries agree at \(i\)} .
  \tag{15}\label{eq:15}
 \end{equation}
-The linear map \(D\) uses only the Gaussian entry and the blocking geometry. In every slot of a child tensor substitute the linearized tree coordinates of the Gaussian minimizing field, sum over children and multiply by \(s^{1-\ell}\).
-
-For \(\ell\ge1\), \eqref{eq:13} contains the order-\(\ell\) input only in the inherited term. Along a ray of coarse angles of size \(\rho\), the minimizing field is of order \(\rho\). The degree-\(k\) tensor therefore enters at degree \(k\) by precisely the indicated linear substitution. For \(\ell=0,\ k\ge3\), use \eqref{eq:14}. A change starting in degree \(k\) changes the gradient of the interpolated action by \(O(\rho^{k-1})\). Subtract the two stationary equations and apply the inverse of the averaged Hessian. The minimizing coordinates change by \(O(\rho^{k-1})\). At each root the gradient of \(\Delta\) is \(O(\rho^2)\), so this displacement changes its value by only \(O(\rho^{k+1})\). The direct change of the degree-\(k\) term on the linear field remains. Polarization gives \eqref{eq:15} as an identity of symmetric tensors. This explains the use of \eqref{eq:14} even though the sum was known already.
-
-The degree count in \secref{sec:degree-budget} includes higher polynomial degrees at lower loop orders. All are retained in \eqref{eq:2}. The estimates at identity in \secref{sec:flat-weight} show that \(J\) is bounded and Lipschitz on bounded earlier entries with the prescribed Gaussian gaps. One can evaluate the source by putting the current and later entries equal to zero. Thus these bounds have no dependence on the unknown current tensor.
+For preliminary steps we need only equality of the outputs at the degree in question when the inputs agree there as well.
 
 \paragraph{Compose the diagonal maps first.}
-Take \(n=R/r=s^j\ge2\). For a fine link \(e\) at distance \(D\) from its root \(x\), the linearized tree loop consists of at most \(C(1+D)^2\) circulations. The coarse cells containing these faces are within \(D/n+C\) of the ancestor \(X\) of \(x\). By \eqref{eq:1},
+Take \(n=R/r=s^j\ge2\) and \(0<\mu<\gamma\) as in \eqref{eq:1}. For a fine link \(e\) at distance \(D\) from its root \(x\), the linearized tree loop consists of at most \(C(1+D)^2\) circulations. The coarse cells containing these faces are within \(D/n+C\) of the ancestor \(X\) of \(x\). By \eqref{eq:1},
 \begin{equation}
  \sum_E e^{\mu d(X,E)}
   \|D\chi_{x,e}(I)\, T^{h}_{r,R}(\,\cdot\,,E)\|
  \le C n^{-2}(1+D)^2 e^{\mu D/n}.
  \tag{16}\label{eq:16}
 \end{equation}
-Intermediate tree gauges add gradients. They disappear after the next lift and circulation by the linear gauge identity. More explicitly, represent independent coordinates at any root by a field vanishing on its tree. The linearized tree map applied to that representative is the identity, and its application to an arbitrary field subtracts a gradient. The potential of this gradient has at most polynomial growth on the cover, which is allowed by the exponential row bound. Therefore \eqref{eq:G4} gives \eqref{eq:16} for the whole product along any path of children.
+For composition on the cover, fix one column of the second lift. It is bounded. Passing to the tree representative subtracts the gradient of its tree path sums, which grow at most linearly. Each row of the first lift followed by the tree projection annihilates gradients of point masses. The exponential bound in \eqref{eq:16} lets us sum those cancellations against the path sums. Hence the intermediate projection drops out. Using \eqref{eq:G4} now gives \eqref{eq:16} directly at the total ratio along every path of children.
 
 For a tensor take \(D\) to be the largest distance of its input links. In estimating the maximum-radius weight of the new links, use \eqref{eq:16} on just one slot, use the unweighted bound on the other \(k-1\) slots, and sum over the \(k\) choices. The loss is at most \(C_k(1+D)^{2k}e^{\mu D/n}\) beyond \(n^{-2k}\). It is absorbed by the input weight \(e^{\mu D}\), since \(1-1/n\ge1/2\). There are \(n^3\) children of a final root and the product of the coupling factors is \(n^{1-\ell}\). We obtain
 \begin{equation}
- \|D_{\ell,k;R/s}\cdots D_{\ell,k;r}\|_{\mu\to\mu}
+ \|D_{d,i+(j-1)J}\cdots D_{d,i}\|_{\mu\to\mu}
  \le C_{\ell,k}\, n^{4-\ell-2k}.
  \tag{17}\label{eq:17}
 \end{equation}
-There is a single constant for the whole product. The exponent is strictly negative except at \((0,2)\). The slowest decay, \(n^{-1}\) at \((1,2)\), includes fluctuation corrections to both curvature squares.
+There is a single constant for the whole product. The exponent is strictly negative except at \((0,2)\). For each other degree it is at most \(-1\).
 
-\paragraph{Induction uniform in the cutoff gap.}
-The Gaussian entry is already bounded. If the earlier entries are bounded then so is the forcing \(J\) in \eqref{eq:15}. Expand that equation by variation of constants. The sum of \eqref{eq:17} over source scales is a convergent geometric sum, including the identity product at the last step. This bounds the current entry and finishes the finite induction. It is legitimate to run the induction on coefficients at identity alone. The only inverses required there have the known flat gaps. Now fix the common small-curvature radii, derivative bounds and maximal output spacing for the actual integrations. They are uniform over the entire constructed family, including the finitely many preliminary steps.
+\paragraph{Comparing single-step outputs.}\label{sec:nonlinear-rate}
+Suppose the incoming family satisfies \eqref{eq:trajectory-rate} at \(1/8<p\le3/16\), with the weight small enough for the Gaussian comparisons of Section~3. We claim that for any \(1/8<q<p\) the output arrays obey that estimate at \(q\), at a possibly smaller positive weight, for all grouping lengths through \(J\).
 
-For the two microscopic cutoffs put \(p=3/16\) and \(p'=1/8\). At their first common mesh \(a\) both complete lists are bounded, however many finer steps were taken. At a common spacing \(u\), \eqref{eq:assigned-rate} compares their Gaussian entries by \(C(a/u)^p\). Use the first diagonal map to propagate the difference of two copies of \eqref{eq:15}. The new source is the difference of the two \(J\)'s plus the difference of the two diagonal maps applied to the bounded second input. The former is controlled by the earlier differences, the latter by the Gaussian difference. Assuming the earlier rate \((a/u)^{p'}\), the contribution at \(R\) from scale \(u\) is bounded by
+First compare the two assigned functions on the same cube of side \(l\) with the same small logarithmic background. We may lose a factor \(u_l\) subexponential in \(l\) as in \secref{sec:flat-weight}. Write \(\varepsilon=s^{-pn}\). Linearity in the input tensors bounds the changes of the free energy and its required derivatives by \(u_l\varepsilon\). The constraint equation is common and the normal penalties cancel. Evaluating the gradient difference at the second minimum and using the inverse estimate on the quadratic change controls the center difference at this same order. Use this also for the reference centers in \eqref{eq:14}. It gives the value comparison for that assignment. For the positive orders compare the Hessians at a common displacement, using the third derivative to account for the change of center. Integration, the equation for the two square roots and the inverse bounds then compare the two inverse images of a common Gaussian coordinate.
+
+In comparing the forward Jacobians we need to pass from values to derivatives while retaining nearly all the exponent. Here is the interpolation argument. On a smaller ball a value bound \(O(\varepsilon)\) and bounded derivatives through \(a+1\) give a first derivative bound \(O(\varepsilon^{b_a})\), where \(b_a=a/(a+2)\). Start at \(a=0\). Applying the preceding bound twice controls the second derivative at exponent \(b_a^2\) when one extra derivative is available. A difference quotient of step a small constant times \(\varepsilon^{1-b_{a+1}}\) works since \(2b_{a+1}\le1+b_a^2\). This proves the claim by induction. Divide by the common derivative majorant first, then restore it. Iterating for any fixed number of derivatives permits every strictly smaller positive exponent.
+
+Apply this first to the Jacobian, compare the logarithms by their integral formulas, and then apply it to the derivatives in the Gaussian coordinates at zero. The Gram term cancels. The remaining terms have the required bounds by the preceding comparisons and the derivative estimates on the cube. For the paired sums join the two potentials by an affine segment, using the bound on their difference through thirteen derivatives. After rescaling the parameter interval to length \(s^{-q_1 n}\) at an available exponent \(q_1<p\), its derivative costs only a subexponential factor. The estimate for one background derivative of the contracted sum in \secref{sec:flat-weight} and the mean value theorem give the same rate for the sum.
+
+There are only finitely many applications of interpolation at each retained degree. Choose intermediate exponents strictly between \(q\) and \(p\), including for the final background derivatives. Pass to the cover with side \(l=1+Kn\). The exponential approximation error is small enough for large fixed \(K\), and the subexponential factor costs an arbitrarily small further loss. Thus each coefficient difference is bounded by \(C s^{-q_2 n}\) for some \(q_2>q\), and also by \(C e^{-\lambda D}\) in its maximum radius. Take the geometric mean with powers \(q/q_2\) and \(1-q/q_2\) and sum at a sufficiently small positive weight. This proves the claim. The finitely many degrees and preliminary lengths admit common choices.
+
+\paragraph{Solving for one degree at all ratios.}\label{sec:orbit-induction}
+Begin with the entire microscopic list at \(i=0\) and just the prescribed Gaussian tensor at \(i>0\). By \eqref{eq:assigned-rate} this family satisfies \eqref{eq:trajectory-rate} at \(p=3/16\) for sufficiently small weight. The microscopic exception affects only \(n=0\). The one-step Gaussian lifts and hence the diagonal maps obey the same comparison on bounded tensors, by telescoping over the slots in their linear substitutions. The weight may be decreased throughout. This leaves all entries and their evaluations unchanged.
+
+Induct in the degree order above, skipping the Gaussian entry. Earlier degrees already match their single-step outputs and all unfilled entries are zero at \(i>0\). For the current \(d\), compute \(A_i=(\Phi_i(F))_d\) using the present family. Choose \(1/8<q<p\) and a common weight as in \secref{sec:nonlinear-rate}. Define a correction \(Y_i\) to this one degree by
 \[
- C_s(u/R)^{\ell+2k-4}(a/u)^{p'},\qquad u=a,sa,\ldots,R/s .
+ Y_0=0,\qquad
+ Y_j=(\text{output of the step of ratio }2^j\text{ at }i=0)_d
+ \quad (0<j<J),\qquad
+ Y_{i+J}=D_{d,i}Y_i+A_i .
 \]
-Here the constant allows for the fact that transport starts at \(su\). Since \(\ell+2k-4\ge1>p'\), summing these terms and the transported initial difference gives \(O((a/R)^{p'})\). Induction proves this rate for every retained tensor. Neither the choice of the weight nor the sum uses an upper bound on \(a/h\).
+The short steps supply all remaining initial values. Equation \eqref{eq:15} gives the new matching identity for every full step and preserves the earlier ones. In particular the complete microscopic input has stayed fixed. The corrections are symmetric and vanish on tree directions. The filled entry has color symmetry by induction on \(i\) using the matching identity, invariance of the assigned function and uniqueness on independent fields.
+
+To bound the corrections, expand the recurrence on each residue class. The product bound \eqref{eq:17} gives a summable geometric series of norms, proving boundedness. Compare the recurrences starting at arbitrary \(i,j\) and propagated for \(n\) full steps. The difference at step \(a\) has forcing bounded by \(C s^{-qa}\), from the difference of the \(A\)'s and that of the diagonal maps applied to a bounded entry. If \(\sigma=\ell+2k-4\ge1\), the total difference is bounded by
+\[
+ C s^{-\sigma n}
+   +C\sum_{a=0}^{n-1}s^{-\sigma(n-1-a)}s^{-qa}
+ \le C' s^{-qn}.
+\]
+Thus the filled family is controlled at \(q\). This decreases the exponent and possibly the spatial weight just once per retained degree. After the finite induction the weight is still positive and the comparison exponent still exceeds \(1/8\), independently of the number of refinements. Fix the chart thresholds for this completed family and use the rate \(1/8\) from now on.
 
 \begin{proof}[Proof of Proposition~\ref{prop:regular-comparison}]
-At \(h\) the error of the trial log density on the regular set is \(O(\mathcal N(h)(Gh)^5)\) up to a constant. Include all earlier regular indicators when pushing forward. A two-sided multiplicative bound survives positive integration over the same restricted fiber. The new errors from \eqref{eq:4}, \eqref{eq:9} and \eqref{eq:10} cost at most \(C\mathcal N(r)(Gr)^5\) in the logarithm at each step. The total through \(b\) is \(O(b^2)\) since \(\mathcal N(r)=O(r^{-3})\). The regular submeasure has positive mass, for a neighborhood of the identity satisfies all finitely many strict cutoffs. Keep the field-independent constants until normalizing this submeasure.
+At the microscopic level the trial log density on the regular set agrees with the true one up to a constant and an error \(C\mathcal N(h)(Gh)^5\). Retain all previous regularity indicators when pushing forward. A two-sided multiplicative bound is preserved by positive integration over the same restricted fiber. The new errors from \eqref{eq:4} and the shell calculation cost at most \(C\mathcal N(r)(Gr)^5\) in the logarithm per step. The geometric sum through \(b\) is \(O(b^2)\) since \(\mathcal N(r)=O(r^{-3})\). This proves the required comparison for the unnormalized restricted measures. By Section~6 both have positive mass for sufficiently small \(b\).
 
-On the common final regular set, boundedness of the extended logarithm and the coefficient comparison give a difference of trial actions, after subtraction of a constant, bounded by
+At \(b=s^m a\) the incoming indices are \(Jm\) and \(\log_2(a/h)+Jm\). By \eqref{eq:trajectory-rate} and boundedness of the extended logarithm, the terminal trial actions on the common regular set differ by at most
 \[
- C\mathcal N(b)\bigl(1+(Gb)^{-1}\bigr)(a/b)^{p'}.
+ C\mathcal N(b)\bigl(1+(Gb)^{-1}\bigr)(a/b)^{1/8}
 \]
-If the unnormalized density ratio after a scalar adjustment lies between \(e^{-x}\) and \(e^x\), the normalized ratio lies between \(e^{-2x}\) and \(e^{2x}\). Use \(e^{2x}-1\le Cx\) for \(0\le x\le1\), and total variation at most one otherwise. This gives
+after removing field-independent constants. If the ratio of two densities after scalar adjustment lies between \(e^{-x}\) and \(e^x\), normalization gives the bounds \(e^{-2x}\) and \(e^{2x}\). Total variation is at most \(\min(1,e^{2x}-1)\le4x\). Adding the two error bounds and the terminal discrepancy gives
 \begin{equation}
  d_{\rm TV}(\nu_{a,b},\nu_{h,b})
- \le C\left(b^2+b^{-4}(a/b)^{p'}\right).
+ \le C\left(b^2+b^{-4}(a/b)^{1/8}\right).
  \tag{18}\label{eq:18}
 \end{equation}
-The same proof with \(h'\le h\) in place of \(h\le a\) gives \eqref{eq:18} with \(a\) replaced by \(h\). Removing the conditioning costs at most the two probabilities of first failure. Estimates on the observables themselves will be separate.
+Removing the conditioning costs at most the two probabilities of first failure.
 \end{proof}
 
 \subsection{Conditional reconstruction on regular histories}\label{comparing-conditional-reconstructions-on-regular-histories}

@@ -149,6 +149,14 @@ Section 4.4 now separates the conditional quantile bound from the two probabilit
 
 The error remains of order five per input cell, and the strict cutoff, actual output fiber and normalization in (P) are unchanged. The scalar smooth extension is used only on the Gaussian side of the calculation. Rotation of the contracted coefficients requires equivariance near zero.
 
+### 28. Close the recursion by changing one Taylor degree at a time
+
+Sections 4.5–4.7 use the physical one-step construction. They separate the absolute derivative estimates in the integration coordinates from background derivatives on increasing cubes. Interpolation and the missing directions on small cubes yield the weighted arrays. The comparison between tori now uses partial copies, the exact gradient identity in the quadratic chart and the rectangular equation for the positive square roots.
+
+Equation (14) subtracts the reference first variation at each site. Its total is zero by stationarity, and the sitewise difference after the subtraction is of sufficiently high order to identify (15). The earlier envelope formula is unnecessary. The induction retains the complete microscopic tensor at ratio one. At every other ratio each entry is filled by a single linear recurrence with the previously computed outputs as forcing. The allowed losses in comparison exponent and spatial weight occur only over the finite list of degrees. Equation (17) controls the entire propagation at one degree without such a loss.
+
+The comparison in (18) starts from arbitrary dyadic incoming ratios and a common number of full groups. It uses the unnormalized endpoint estimate before Section 6 and positive retained mass from that section when normalizing. It gives the required exponent one eighth. No change is made to admissible starting grids or to the observable.
+
 ## Scope of the machine checks
 
 The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. The alternative in Section 11 of the archive is omitted from the revision. The dependency audit checks independence of that approach.
