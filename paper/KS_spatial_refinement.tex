@@ -44,7 +44,7 @@
 \raggedbottom
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\itshape Spatial refinement of thermal Wilson loops}
+\fancyhead[L]{\small\itshape Spatial discretization error bounds for equal-time thermal correlations}
 \fancyhead[R]{\small\scshape\nouppercase{\leftmark}}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{.26pt}
@@ -65,8 +65,7 @@
 \end{center}
 \begin{abstract}
 We consider equal-time thermal correlations of rectangular Wilson loops on a periodic square. We successively halve the lattice spacing, keeping the side length, coupling, inverse temperature, contours and positive spatial flow times fixed. We prove that the correlation on a sufficiently fine lattice of spacing \(a\) differs from that on \emph{every} finer dyadic lattice by at most \(C\exp[-c\{\log(L/a)\}^{\kappa}]\) with \(\kappa=10^{-11}\). In particular, the correlations converge, and the same bound holds for the error relative to the limit.
-
-To evaluate the physical trace, we use the exact transfer kernel, i.e., the integral kernel for evolution in imaginary time under the interacting Hamiltonian. Together with the projection onto gauge-invariant states, this kernel determines the Gibbs measure on each lattice, i.e., the probability distribution of the gauge field in Euclidean spacetime. We first compare the distributions that the two measures induce on a common coarser lattice. We then estimate how the fluctuations discarded in passing to this lattice affect the loops. To do so, we reconstruct the fine field conditionally on a coarser field, estimate spatial averages of the linear and quadratic terms and use the stability of the nonlinear Wilson flow after a short initial interval. The proof in Lean constructs the finite-lattice operators and derives both estimates from the physical parameters.
+To our knowledge, this is the first rigorous quantitative bound on spatial discretization error for an interacting Kogut--Susskind lattice gauge theory in more than one spatial dimension at arbitrary fixed physical coupling.
 \end{abstract}
 \begingroup
 \small
@@ -90,9 +89,11 @@ The \hyperref[where-to-check-the-argument]{verification notes} identify the form
 \input{sections/09-flow}
 \input{sections/10-comparison}
 \input{sections/notes}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
 \begingroup
 \small
-\renewcommand{\markboth}[2]{}
 \input{references}
 \endgroup
 \end{document}
