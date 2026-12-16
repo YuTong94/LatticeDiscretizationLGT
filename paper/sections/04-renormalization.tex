@@ -310,7 +310,7 @@ After removing the minimum and the field-independent normalization factors, let 
 \[
   M_B p_0 = (\E_{\rm G} e^{-V})\Prob_1(D_B),
 \]
-where the subscript \({\rm G}\) denotes product Gaussian measure of variance \(t\), and \(\Prob_1\) uses the tilt at \(u=1\). By \eqref{eq:9} and the row bound on \(P_B\), both probabilities on the two sides dominate the probability that all \(|Z_i|\le c'_s t^{-1/100}\), for fixed small \(c'_s>0\) and sufficiently small \(t\). Put \(a=2\exp(-(c'_s)^2t^{-1/50}/2)\). For \(a\le1/2\), this common lower bound is at least
+where the subscript \({\rm G}\) denotes product Gaussian measure of variance \(t\), and \(\Prob_1\) uses the tilt at \(u=1\). By \eqref{eq:9} and the row bound on \(P_B\), both probabilities on the two sides dominate the probability that all \(|Z_i|<c'_s t^{-1/100}\), for fixed small \(c'_s>0\) and sufficiently small \(t\). Put \(a=2\exp(-(c'_s)^2t^{-1/50}/2)\). For \(a\le1/2\), this common lower bound is at least
 \((1-a)^{|I|}\ge e^{-2a|I|}\).
 Thus both masses are positive, and replacing the restricted mass by the full tilted integral costs at most \(2a|I|\le C_s\mathcal N(r)t^5\) in the logarithm, uniformly in the dimension.
 
@@ -553,38 +553,44 @@ Removing the conditioning costs at most the two probabilities of first failure.
 
 \subsection{Conditional reconstruction on regular histories}\label{comparing-conditional-reconstructions-on-regular-histories}
 
-A comparison in total variation at spacing \(S\) would produce an additive error of order \(S^2\). The observable estimate will use a much coarser terminal spacing \(S\) than \(b\). We therefore compare the \emph{relative} weights of the backward histories and use the resulting bound on their nonnegative expectations.
+For the observable estimates the terminal mesh \(S\) will be coarser than the comparison mesh \(b\). We keep the exact terminal law conditioned on the whole regular history. Starting there, sample backwards using the conditional distributions of the trial measures under the actual block maps. We call the resulting law the trial history. We first compare measures on the finest field, which determines all its coarser fields.
 
 \paragraph{The law of a backward step.}\label{sec:reverse-history}
-Let \(p_r\) be the density relative to product Haar measure of the unnormalized law at \(r\) with all indicators of regularity through \(r\). Write \(\widetilde p_r\) for its trial density on the same set. The induction proving \eqref{eq:18} gives constants \(c_r>0\) such that
+At spacing \(r\) let \(\mu_r\) be the physical measure pushed forward with all the regularity tests through \(r\), and let \(\lambda_r\) be the trial measure restricted to the same current cutoff. Before normalization the induction for \eqref{eq:18} gives
 \[
- e^{-Cr^2}\le \frac{p_r(U)}{c_r\widetilde p_r(U)}
-             \le e^{Cr^2},\qquad
- \sum_{u\le r}\mathcal N(u)(Gu)^5\le C r^2 ,
+ e^{-x_r}c_r\lambda_r\le\mu_r\le e^{x_r}c_r\lambda_r,
+ \qquad x_r\le Cr^2,\qquad c_r>0 .
 \]
-where the sum is over the levels of the hierarchy. This statement precedes normalization. Given the next field \(B=Q(U)\) at \(sr\), all subsequent restrictions are functions of \(B\). On the fiber the exact conditional density is proportional to \(p_r(U)\) relative to the common measure of \eqref{eq:6}, with the tree variables restored. This follows by testing the change of variables against functions of \(U\) and \(B\). The same construction with \(\widetilde p_r\) gives the trial kernel. Thus the two normalized kernels have density ratio in \([e^{-2Cr^2},e^{2Cr^2}]\) for almost every retained \(B\). Both laws are gauge covariant, so we may use the same comparison on gauge orbits.
+Write \(Q\) for the next raw block map and \(K\) for a regular conditional distribution of the input given \(Q\) under \(\lambda_r\). All later tests define an event \(A\) in the output. For a measure \(\lambda\), let \(\lambda^A\) be its restriction to \(Q^{-1}A\). Disintegration gives
+\[
+ K(Q_*\lambda_r^A)=\lambda_r^A .
+\]
+The two inequalities still hold after restriction, pushforward and application of \(K\). Comparing through \(c_r\lambda_r^A\) shows that \(\mu_r^A\) and \(K(Q_*\mu_r^A)\) each dominate the other up to \(e^{2x_r}\). No version of a pointwise ratio of conditional densities is needed.
 
-Start with the actual terminal law conditioned on the whole regular history. Draw successively finer fields by the trial kernels on the true restricted fibers. Denote the resulting law by \(\Prob_{\rm trial}\) and the conditioned physical history law by \(\Prob_{\rm reg}\). At each step mutual absolute continuity permits using the same versions of the conditional kernels. Multiplying the ratios and summing \(r^2\) geometrically gives
+Apply this argument from the terminal level backwards. The errors add in the exponent because every kernel is positive. Since \(\sum_{r<S} r^2\le C S^2\), dividing by the common retained mass gives, for every measurable event \(D\) of the fine field,
 \begin{equation}\label{eq:history-ratio}
- e^{-C'S^2}\le
- \frac{\dd\Prob_{\rm reg}}{\dd\Prob_{\rm trial}}\le e^{C'S^2}.
+ e^{-C'S^2}\Prob_{\rm trial}(D)
+ \le\Prob_{\rm reg}(D)\le e^{C'S^2}\Prob_{\rm trial}(D).
 \end{equation}
-Consequently the expectation of any nonnegative function, in particular the absolute difference of two flowed products, transfers with a multiplicative factor at most \(e^{C'S^2}\). Replacing the restricted trial kernels by the extended ones costs at most
-\(C_s\sum_{r<S}\mathcal N(r)e^{-c_s r^{-2\epsilon}}\) in total variation. This follows by coupling the kernels up to the first discrepancy, using \eqref{eq:9}. The cost is smaller than every prescribed power of \(S\).
+Here \(\Prob_{\rm reg}\) is the physical law conditioned on all tests. In particular the trial history is retained almost surely. Each reverse marginal is absolutely continuous with respect to the corresponding forward trial output. Disintegration therefore also gives consistency under \(Q\) and preserves the terminal law.
+
+For the draw at a given step, fix the internal fine trees. Applying the moving-level calculation of \secref{sec:coarea-moving} with an additional open set of free links identifies the conditional law of these links with the normalized restricted integral. Indeed the internal tree average preserves the test of the free links, and testing against output events gives the disintegration identity. Take finite intersections from a countable topological basis first. Agreement on these sets outside a single null set gives agreement on all Borel events. Positivity follows from the box in \secref{sec:shell-overlap}. The equality holds almost everywhere under the backward marginal as well. A change of output gauge transports this normalized integral by the constant extension on each fine cube. The coordinate rotation has absolute determinant one. Thus we may use any such frame on the same set of full measure.
 
 \paragraph{A sharper displacement estimate.}\label{sec:shrinking-box}
-For the reconstruction only, suppose the chosen output representative has small link logarithms. Compose the potential \(V\) of \secref{sec:smooth-extension} with a smooth radial map on each three-component coordinate, equal to the identity up to \(c_s\delta_r/2\) and taking values within \(c_s\delta_r\). Rescale one fixed map, so its first derivative stays bounded. This further cutoff is applied \emph{after} computing all density coefficients.
-
-At identity simultaneous color invariance gives \(\nabla_w V(0,0)=0\), the arguments being the output logarithms and the fluctuation coordinates. The mixed second derivative rows and the first derivative of the radial map give
+Suppose in the chosen frame each output link has chord distance at most \(d\) from one, with \(d\) sufficiently small. For \(R\) fitting in the output torus,
 \[
- \|\nabla_w V_{\rm clipped}\|_\infty
-       \le C_s(\|\log B\|_\infty+\delta_r).
+ \max_i|\partial_i V(0)|\le C_s(d+e^{-\eta R}).
 \]
-No higher derivative of the shrinking cutoff enters. The proof of \eqref{eq:9} now gives independent standard real normals \(\xi_i\) with
-\begin{equation}\label{eq:sharp-draw}
- \|w-\sqrt{Gr}\,\xi\|_\infty
- \le C_s r(\|\log B\|_\infty+\delta_r).
-\end{equation}
-The cost of coupling this draw to the restricted trial step is at most \(C_s\mathcal N(r)e^{-c_s r^{-2\epsilon}}\), including the auxiliary Gaussian tail. Indeed, on the common inner ball the unnormalized densities coincide. Of their normalized restrictions the one with the larger normalizing constant is dominated by both laws. It gives a common submeasure with the required mass.
+To see this, at the trivial background the first variation vanishes by the three half turns as in \secref{a-fixed-set-of-coefficients}. A single Gaussian derivative at zero satisfies the box comparison of \secref{sec:matching-boxes}. Sum the scalar terms near its coordinate by interior comparison and the tail by derivative decay. On cubic tori the derivative of this quantity in the background is uniformly bounded on a smaller ball. Indeed the comparison to the preceding cube and subexponential bounds on higher derivatives give summable derivative differences by the interpolation in \secref{sec:flat-weight}. Integrate from zero on the cube, then compare with a centered copy of the given logarithms. This proves the estimate. On the physical grids one can take \(R\) proportional to the smaller output period, so \(e^{-\eta R}\le t^{49/100}\) at sufficiently fine spacings.
 
-The conditional distribution functions used here are measurable in the past coordinates and \(B\), by integration of the positive measurable densities. Their generalized inverses are measurable by testing at rational points. Thus we may start each step with fresh independent normals and couple back to the trial history. On the event of a failed coupling the actual conditional draw is completed with its residual law. In estimates restricted to successful draws the reconstructed field on the discarded event may be defined arbitrarily.
+For sampling only, clip each scalar coordinate to the closed interval of radius \(z t^{49/100}\), with fixed small \(z>0\) chosen inside the overlap. By the second derivative row bound the slope in this box is at most \(C_s(d+t^{49/100})\). Clipping is nonexpansive in each coordinate, so the same bound gives the weight ratio for the successive quantiles in \eqref{eq:9}. For each fixed output and frame there is a measurable function \(w=F(\xi)\) of independent standard real normals such that
+\begin{equation}\label{eq:sharp-draw}
+ \|w-\sqrt{t}\,\xi\|_\infty\le C_s(d+t^{49/100})t,\qquad t=Gr .
+\end{equation}
+Whenever \(\|\xi\|_\infty<(z/2)t^{-1/100}\), this draw lies in the overlap box for small enough \(t\). The smooth reconstruction applied to \(F(\xi)\) differs in law from the actual trial draw of the tree-fixed links by at most
+\[
+ 4|I|\exp\bigl(-(z^2/8)t^{-1/50}\bigr)
+\]
+in total variation. Indeed the clipped and original tilts agree on the inner box. Of their normalized laws the one with larger partition function has smaller density there. Its restriction to the box, decoded in the chart, is dominated by both laws, using the normal-window identity for the restricted integral. The Gaussian exit estimates of \secref{sec:shell-overlap} and \eqref{eq:9} bound the missing mass by the displayed amount.
+
+This is a conditional estimate for every admissible frame at almost every retained output. In Section~8 we compare conditional probabilities of failure, so the one-step choices of \(F\) need only be measurable in the fresh normals for each fixed past.

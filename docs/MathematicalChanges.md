@@ -157,6 +157,12 @@ Equation (14) subtracts the reference first variation at each site. Its total is
 
 The comparison in (18) starts from arbitrary dyadic incoming ratios and a common number of full groups. It uses the unnormalized endpoint estimate before Section 6 and positive retained mass from that section when normalizing. It gives the required exponent one eighth. No change is made to admissible starting grids or to the observable.
 
+### 29. Compare reverse kernels as measures
+
+Section 4.8 uses the two-sided event bound proved by restriction, pushforward and conditional disintegration. This supersedes the pointwise history ratio and the radial sampling variant discussed in entry 16. The sharp displacement estimate uses coordinatewise clipping. It includes the finite-box error until the physical relation between the mesh and period makes that term smaller than the shrinking radius. The constant in the total variation error counts all scalar free coordinates.
+
+For each fixed past and admissible output gauge the quantile function is measurable in the fresh normals. The proof does not assume a jointly measurable selection of gauges and quantile functions over the whole history. The argument in Section 8 can consequently use the conditional probability transfer proved for these one-step draws.
+
 ## Scope of the machine checks
 
 The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. The alternative in Section 11 of the archive is omitted from the revision. The dependency audit checks independence of that approach.
