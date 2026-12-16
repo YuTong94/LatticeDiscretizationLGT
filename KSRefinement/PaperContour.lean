@@ -31,6 +31,27 @@ theorem rectangle_mesh (r : Rectangle) (N n : ℕ) (a₀ : ℝ) :
     (a₀ / 2 ^ n) * ((r.height * 2 ^ n : ℕ) : ℝ) = a₀ * r.height :=
   ⟨rfl, rfl, rfl, mesh_length .., mesh_length ..⟩
 
+/-- A signed integer coordinate and its representative in the initial
+period describe the same vertex on every refined lattice. -/
+theorem signed_coordinate (N : ℕ) [NeZero N] (x : ℤ) (n : ℕ) :
+    (((x : ZMod N).val * 2^n : ℕ) : ZMod (N*2^n)) = (x : ZMod (N*2^n)) * 2^n := by
+  have h : ((x : ZMod N).val : ℤ) ≡ x [ZMOD (N : ℤ)] :=
+    (ZMod.intCast_eq_intCast_iff _ x N).mp (by rw [Int.cast_natCast, ZMod.natCast_zmod_val])
+  have hk : ((x : ZMod N).val : ℤ) * 2^n ≡ x * 2^n [ZMOD ((N*2^n : ℕ) : ℤ)] := by
+    push_cast
+    exact h.mul_right'
+  have eq := (ZMod.intCast_eq_intCast_iff _ _ (N*2^n)).mpr hk
+  push_cast at eq ⊢
+  exact eq
+
+/-- The same rectangle data work for all mesh levels, even when the
+chosen lift of the base point has negative coordinates. -/
+theorem signed_origin (N : ℕ) [NeZero N] (x y : ℤ) (w h : ℕ) (s : ℝ) (hs : 0 < s) :
+    ∃ r : Rectangle, r.width = w ∧ r.height = h ∧ r.time = s ∧
+      ∀ n, (r.onMesh N n).base = ((x : ZMod (N*2^n)) * 2^n, (y : ZMod (N*2^n)) * 2^n) := by
+  refine ⟨⟨(x : ZMod N).val, (y : ZMod N).val, w, h, s, hs⟩, rfl, rfl, rfl, fun n => ?_⟩
+  exact Prod.ext (signed_coordinate N x n) (signed_coordinate N y n)
+
 theorem reverse_trace (V : Config N) {x : Vertex N} (p : Path x x) :
     normalizedTrace (holonomy V (.rev p)) = normalizedTrace (holonomy V p) := by
   simp only [holonomy, normalizedTrace, ← unitary.star_eq_inv, unitary.coe_star,

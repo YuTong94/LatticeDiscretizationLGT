@@ -42,6 +42,17 @@ example {N : ℕ} [NeZero N] (p : PhysicalParameters N) (γ : List Wilson.Rectan
         ((γ.map (fun r => p.model.insertionOperator [r] n)).prod (b j))⟫_ℂ) /
       (∑' j, ⟪d j, p.model.gibbsOperator n (d j)⟫_ℂ) := rfl
 
+-- The color trace is taken for each loop before composing the list.
+example {N : ℕ} [NeZero N] (A : SpinorL2 N →L[ℂ] SpinorL2 N) :
+    SpinorL2.halfTrace A = (2:ℂ)⁻¹ • (SpinorL2.diagonal A 0 + SpinorL2.diagonal A 1) :=
+  rfl
+
+example {N : ℕ} [NeZero N] (p : PhysicalParameters N) (γ : List Wilson.Rectangle)
+    (n : ℕ) (f : p.model.Space n) :
+    ((γ.map (fun r => p.model.insertionOperator [r] n)).prod f).val =
+      (γ.map (tracedLoop p.model n)).prod f.val :=
+  tracedLoop_product p.model n γ f
+
 -- A direct use of (P), with only the stated physical hypotheses.
 -- Both cutoffs, both basis pairs and both error bounds share constants.
 example (N : ℕ) [NeZero N] (G L β a₀ : ℝ)
@@ -1784,6 +1795,30 @@ end Paper
 #check KS.Paper.reverse_trace
 #check KS.Paper.contour
 #print axioms KS.Paper.contour
+#check KS.Paper.fundamental_continuous
+#check KS.Paper.fundamental_inverse
+#check KS.Paper.matrix_probability
+#check KS.Paper.matrix_invariant
+#check KS.Paper.matrix_haar
+#print axioms KS.Paper.matrix_haar
+#check KS.Paper.signed_coordinate
+#check KS.Paper.signed_origin
+#print axioms KS.Paper.signed_origin
+#check KS.Paper.spin_norm
+#check KS.Paper.spin_mul
+#check KS.Paper.SpinorL2.multiplier_apply
+#check KS.Paper.SpinorL2.link_apply
+#check KS.Paper.SpinorL2.path_apply
+#check KS.Paper.SpinorL2.path_nil
+#check KS.Paper.SpinorL2.path_join
+#print axioms KS.Paper.SpinorL2.path_join
+#check KS.Paper.SpinorL2.path_reverse
+#print axioms KS.Paper.SpinorL2.path_reverse
+#check KS.Paper.SpinorL2.diagonal_apply
+#check KS.Paper.SpinorL2.halfTrace_apply
+#check KS.Paper.tracedLoop_restrict
+#check KS.Paper.tracedLoop_product
+#print axioms KS.Paper.tracedLoop_product
 #check KS.Model.trace_refinement
 #check KS.Model.response_trace_refinement
 #check KS.Model.trace_ratio
@@ -3549,6 +3584,25 @@ run_cmd do
       `KS.Paper.rectangle_mesh,
       `KS.Paper.reverse_trace,
       `KS.Paper.contour,
+      `KS.Paper.fundamental_continuous,
+      `KS.Paper.fundamental_inverse,
+      `KS.Paper.matrix_probability,
+      `KS.Paper.matrix_invariant,
+      `KS.Paper.matrix_haar,
+      `KS.Paper.signed_coordinate,
+      `KS.Paper.signed_origin,
+      `KS.Paper.spin_norm,
+      `KS.Paper.spin_mul,
+      `KS.Paper.SpinorL2.multiplier_apply,
+      `KS.Paper.SpinorL2.link_apply,
+      `KS.Paper.SpinorL2.path_apply,
+      `KS.Paper.SpinorL2.path_nil,
+      `KS.Paper.SpinorL2.path_join,
+      `KS.Paper.SpinorL2.path_reverse,
+      `KS.Paper.SpinorL2.diagonal_apply,
+      `KS.Paper.SpinorL2.halfTrace_apply,
+      `KS.Paper.tracedLoop_restrict,
+      `KS.Paper.tracedLoop_product,
       `KS.Model.trace_refinement,
       `KS.Model.response_trace_refinement,
       `KS.Model.trace_ratio,
@@ -3644,6 +3698,11 @@ run_cmd do
     `KS.Reflection.Shape.physical,
     `KS.Paper.rectangle_mesh,
     `KS.Paper.contour,
+    `KS.Paper.matrix_haar,
+    `KS.Paper.signed_origin,
+    `KS.Paper.SpinorL2.path_join,
+    `KS.Paper.SpinorL2.path_reverse,
+    `KS.Paper.tracedLoop_product,
     `KS.Model.physical_trace_refinement]
   -- Check that the precise heat-time estimate belongs to the proof of (P).
   let paperCheck : CollectAxioms.M Unit := CollectAxioms.collect `KS.Paper.theorem_P

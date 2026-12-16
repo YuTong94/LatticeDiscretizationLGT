@@ -26,3 +26,8 @@ KS.Model.reflection_observable
 KS.Reflection.Shape.physical
 KS.Paper.rectangle_mesh
 KS.Paper.contour
+KS.Paper.matrix_haar
+KS.Paper.signed_origin
+KS.Paper.SpinorL2.path_join
+KS.Paper.SpinorL2.path_reverse
+KS.Paper.tracedLoop_product

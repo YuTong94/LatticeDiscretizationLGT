@@ -201,6 +201,16 @@ For such a finite combination the heat equation holds pointwise. Since \(V\ge0\)
 The diagonal is positive, since the constant function has a uniformly convergent eigenfunction expansion. If \(K_r(t;U,U')=0\), composition and diagonal positivity at \(U'\) force \(K_r(s;U,U')=0\) for \(0<s<t\). Indeed a positive value would give a positive integrand on a neighborhood of \(U'\). Analyticity then gives a zero at \(2t\) as well. Consequently positivity at time \(t\) is transitive, since two positive entries through a common intermediate point give a positive entry at \(2t\). It defines an equivalence relation with open classes. The product of spheres is connected, so there is just one class.
 \end{proof}
 
+\paragraph{The two traces.}\label{sec:color-trace}
+The quaternion representation in \secref{spatial-flow-observable} is a continuous multiplicative bijection from a compact space to a Hausdorff space. Its inverse is continuous. It carries Haar probability to Haar probability, since translation invariance and mass one are preserved in both directions.
+
+For a path \(\gamma\), let \(\widehat U_\gamma(s)\) act on two-component \(L^2\) functions by multiplication by the flowed holonomy. The matrix preserves the pointwise norm. Joining paths composes these bounded operators in path order, and reversal gives the inverse. With \(\iota_j f=f e_j\) and \(\pi_j\) the \(j\)-th coordinate projection in the standard basis of \(\mathbb C^2\), a closed path gives
+\[
+ \frac12\sum_{j=1}^2\pi_j\widehat U_\gamma(s)\iota_j f
+ =\mathcal W_{\gamma,s}^{r} f .
+\]
+Each term takes one diagonal entry at the same \(U\). Gauge invariance of their sum gives the physical multiplier. Taking this normalized trace for each loop and composing the resulting multipliers gives the insertion in \eqref{eq:correlation}. We next compute the Hilbert space trace.
+
 \paragraph{The projection at each slab.}\label{sec:temporal-projection}
 Let \(T\) be any positive integer and \(t=\beta/T\). Take spatial configurations \(U_\ell\) on the slices and one temporal link \(v_{\ell,x}\) per vertex in each slab, with cyclic indices. Relative to product probability Haar measure set
 \begin{equation}\label{eq:slab-law}

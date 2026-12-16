@@ -199,6 +199,12 @@ For each positive number of slabs, [equality of the invariant rows](../KSRefinem
 
 The [index](Correspondence.md) now distinguishes all named paragraphs. A single heading label was inserted in the reviewed model block. Deleting it gives the previous block byte for byte, including (P). The checker still compares the theorem verbatim with the archived manuscript.
 
+### 36. Identify the two traces of the flowed observable, §1
+
+Starting from the positive-link operator, [the path proof](../KSRefinement/PaperLink.lean) composes the defining matrices on two-component wave functions in traversal order. Each path acts by a norm-preserving multiplier. Coordinate injection and projection recover the two diagonal entries, so the half trace produces the scalar loop operator. On the physical sector the product of these scalar operators agrees with the insertion used in (C), for every finite list. The trace against the Gibbs operator is a separate sum over a physical basis.
+
+[The Haar check](../KSRefinement/PaperHaar.lean) identifies the probability in quaternion coordinates with the invariant matrix probability. [The contour check](../KSRefinement/PaperContour.lean) proves that choosing the initial representative of a signed base coordinate commutes with dyadic subdivision. This keeps the choice of contours independent of the level. The statements of (H), (W), (C) and (P) are unchanged.
+
 ## Scope of the machine checks
 
 The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. The alternative in Section 11 of the archive is omitted from the revision. The dependency audit checks independence of that approach.
