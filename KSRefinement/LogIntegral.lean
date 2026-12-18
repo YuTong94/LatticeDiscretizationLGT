@@ -1,5 +1,5 @@
 import KSRefinement.DecayBasic
-import Mathlib.Analysis.SpecialFunctions.Integrals
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
@@ -32,7 +32,7 @@ theorem log_integral {a : ℝ} (ha : 0 < a) :
     have h := (((hasDerivAt_id' t).const_sub 1).add ((hasDerivAt_id' t).mul_const a)).log
       (hp t ht).ne'
     convert h using 1
-    simp only [div_eq_mul_inv]
+    simp only [div_eq_mul_inv, Pi.add_apply]
     ring
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd (by
     apply ContinuousOn.intervalIntegrable
@@ -60,10 +60,10 @@ theorem integrated_rows (F : ℝ → Matrix X X ℝ)
       exact mul_le_mul_of_nonneg_left
         (intervalIntegral.abs_integral_le_integral_abs zero_le_one) (exp_pos _).le
     _ = ∫ t in (0:ℝ)..1, ∑ j, f j t :=
-      (intervalIntegral.integral_finset_sum (f := f)
+      (intervalIntegral.integral_finsetSum (f := f)
         (fun j hj => (hf j hj).intervalIntegrable)).symm
     _ ≤ ∫ _t in (0:ℝ)..1, C := intervalIntegral.integral_mono_on zero_le_one
-      (continuousOn_finset_sum univ hf).intervalIntegrable intervalIntegrable_const
+      (continuousOn_finsetSum univ hf).intervalIntegrable intervalIntegrable_const
       (fun t ht => hr t ht i)
     _ = C := by simp [intervalIntegral.integral_const]
 

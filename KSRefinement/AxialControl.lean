@@ -17,7 +17,7 @@ theorem component_lipschitz (i : Fin 3) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ p q : SU2, |component i p - component i q| ≤ B * ‖(p:Q)-q‖ := by
   have h := component_smooth i 1
   have hc : Continuous (fderiv ℝ (component i)) := h.continuous_fderiv (by simp)
-  obtain ⟨B,hb⟩ := (isCompact_closedBall (0:Q) 1).exists_bound_of_continuousOn hc.continuousOn
+  obtain ⟨B,hb⟩ := (isCompact_closedBall (0:Q) 1).exists_bound_of_continuousOn (f := fderiv ℝ (component i)) hc.continuousOn
   have hm (p : SU2) : (p:Q) ∈ Metric.closedBall (0:Q) 1 := by
     rw [Metric.mem_closedBall,dist_zero_right,unit_norm]
   refine ⟨B,(norm_nonneg _).trans (hb _ (hm 1)),fun p q => ?_⟩

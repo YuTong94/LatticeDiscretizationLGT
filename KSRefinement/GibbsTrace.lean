@@ -26,9 +26,9 @@ variable {w} (hw : ∀ i, 0 ≤ w i) (hs : Summable w)
 
 include hw hs in
 theorem expansion : HasSum (term e w) (operator e w) := by
-  letI : CompleteSpace E := e.repr.toIsometryEquiv.completeSpace
+  let : CompleteSpace E := e.repr.toIsometryEquiv.completeSpace
   apply Summable.hasSum
-  apply Summable.of_norm_bounded w hs
+  apply Summable.of_norm_bounded hs
   intro i
   apply ContinuousLinearMap.opNorm_le_bound _ (hw i)
   intro x
@@ -43,9 +43,9 @@ theorem eigen (i : ℕ) : operator e w (e i) = (w i : ℂ) • e i := by
   have h := (expansion e hw hs).mapL (ContinuousLinearMap.apply ℂ E (e i))
   refine h.tsum_eq.symm.trans ?_
   rw [tsum_eq_single i]
-  · simp [term, innerSL_apply, orthonormal_iff_ite.mp e.orthonormal]
+  · simp [term, innerSL_apply_apply, e.orthonormal.norm_eq_one]
   · intro j hji
-    simp [term, innerSL_apply, e.orthonormal.inner_eq_zero hji]
+    simp [term, innerSL_apply_apply, e.orthonormal.inner_eq_zero hji]
 
 /-- The trace is characterized by convergence of every diagonal to one value. -/
 def HasTrace (A : E →L[ℂ] E) (z : ℂ) : Prop :=
@@ -70,8 +70,8 @@ private theorem double_sum (v : ℕ → E) {C : ℝ} (hv : ∀ i, ‖v i‖ ≤ 
     apply Summable.of_nonneg_of_le (fun i => mul_nonneg (hw i) (by positivity)) _
       (hs.mul_right (C^2 + 1))
     exact fun i => mul_le_mul_of_nonneg_left
-      (add_le_add_right (pow_le_pow_left₀ (norm_nonneg _) (hv i) 2) _) (hw i)
-  apply Summable.of_norm_bounded g h
+      (add_le_add_left (pow_le_pow_left₀ (norm_nonneg _) (hv i) 2) _) (hw i)
+  apply Summable.of_norm_bounded h
   rintro ⟨i,j⟩
   simp only [g, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (hw i),
     norm_inner_symm (b j) (e i)]
@@ -81,7 +81,7 @@ private theorem double_sum (v : ℕ → E) {C : ℝ} (hv : ∀ i, ‖v i‖ ≤ 
 include hw hs in
 theorem trace_mul (A : E →L[ℂ] E) :
     HasTrace ((operator e w).comp A) (∑' i, (w i : ℂ) * ⟪e i, A (e i)⟫_ℂ) := by
-  letI : CompleteSpace E := e.repr.toIsometryEquiv.completeSpace
+  let : CompleteSpace E := e.repr.toIsometryEquiv.completeSpace
   intro b
   let v := fun i => adjoint A (e i)
   let f := fun p : ℕ × ℕ => (w p.1 : ℂ) * (⟪v p.1, b p.2⟫_ℂ * ⟪b p.2, e p.1⟫_ℂ)
@@ -107,7 +107,7 @@ theorem trace_mul (A : E →L[ℂ] E) :
 include hw hs in
 theorem trace : HasTrace (operator e w) (↑(∑' i, w i) : ℂ) := by
   simpa only [ContinuousLinearMap.comp_id, ContinuousLinearMap.id_apply,
-    orthonormal_iff_ite.mp e.orthonormal, if_true, mul_one, Complex.ofReal_tsum]
+    orthonormal_iff_ite.mp e.orthonormal, ite_true, mul_one, Complex.ofReal_tsum]
     using trace_mul e hw hs (ContinuousLinearMap.id ℂ E)
 
 end KS.Gibbs

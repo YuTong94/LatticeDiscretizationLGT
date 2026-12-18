@@ -51,10 +51,10 @@ theorem fullAngles_cases (e : Output N T k) :
     change array v (site e.1.1,e.1.2) e.2 = _
     rw [array_eq,Flat.extend,liftGrid,project_site]
   by_cases ht : isTree (2^k) e.1
-  · left; intro v; rw [h,includeFree,dif_pos ht]
+  · left; intro v; rw [h,includeFree,dite_eq_left ht]
   right
   refine ⟨(⟨e.1,ht⟩,e.2),rfl,fun v => ?_⟩
-  rw [h,includeFree,dif_neg ht]
+  rw [h,includeFree,dite_eq_right ht]
   rfl
 
 theorem WeightedRows.inserted {Q : ShellChart A k} (hw : Q.WeightedRows a)

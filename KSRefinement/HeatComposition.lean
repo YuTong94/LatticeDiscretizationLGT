@@ -22,9 +22,9 @@ theorem GaugeBasis.row_ext (b : GaugeBasis S) {P Q : Config N → ℝ}
     (ip : ∀ g V, P (gauge g V) = P V) (iq : ∀ g V, Q (gauge g V) = Q V)
     (he : ∀ i, (∫ V, (P V : ℂ) * S.ψ i V ∂spatialHaar N) =
       ∫ V, (Q V : ℂ) * S.ψ i V ∂spatialHaar N) : P = Q := by
-  letI : IsProbabilityMeasure (spatialHaar N) := Projection.config_probability N
-  letI := Parseval.spatial_left N
-  letI : (spatialHaar N).IsOpenPosMeasure :=
+  let : IsProbabilityMeasure (spatialHaar N) := Projection.config_probability N
+  let := Parseval.spatial_left N
+  let : (spatialHaar N).IsOpenPosMeasure :=
     isOpenPosMeasure_of_mulLeftInvariant_of_compact Set.univ isCompact_univ
       (by rw [measure_univ]; exact one_ne_zero)
   let f := fun V => (P V : ℂ) - (Q V : ℂ)
@@ -44,8 +44,8 @@ theorem GaugeBasis.row_ext (b : GaugeBasis S) {P Q : Config N → ℝ}
         Integrable (fun V => (K V : ℂ) * S.ψ i V) (spatialHaar N) := by
       have h := Complex.continuous_ofReal.comp hK
       obtain ⟨C,hC⟩ := isCompact_univ.exists_bound_of_continuousOn h.continuousOn
-      exact (hψ.integrable (by norm_num)).bdd_mul h.aestronglyMeasurable
-        ⟨C,fun V => hC V (Set.mem_univ _)⟩
+      exact (hψ.integrable (by norm_num)).bdd_mul (c := C) h.aestronglyMeasurable
+        (ae_of_all _ fun V => hC V (Set.mem_univ _))
     rw [Submodule.coe_inner, L2.inner_def]
     refine Eq.trans (b := ∫ V, (P V : ℂ) * S.ψ i V - (Q V : ℂ) * S.ψ i V ∂spatialHaar N) ?_ ?_
     · refine integral_congr_ae ?_
@@ -75,7 +75,7 @@ theorem full_action (T : ℕ) [NeZero T] (hβ : 0 < β) (i : ℕ) :
     ∀ᵐ U ∂spatialHaar N,
       (∫ V, (Kernel.power (spatialHaar N) (projectedKernel (K.kernel (β/T))) T U V : ℂ) *
         B.ψ i V ∂spatialHaar N) = (exp (-β * B.energy i) : ℂ) * B.ψ i U := by
-  letI : IsProbabilityMeasure (spatialHaar N) := Projection.config_probability N
+  let : IsProbabilityMeasure (spatialHaar N) := Projection.config_probability N
   have hT : (0:ℝ) < T := Nat.cast_pos.mpr (NeZero.pos T)
   have hc := K.continuous _ (div_pos hβ hT)
   have he : ∀ᵐ U ∂spatialHaar N,
@@ -85,8 +85,8 @@ theorem full_action (T : ℕ) [NeZero T] (hβ : 0 < β) (i : ℕ) :
       (K.action B i U (div_pos hβ hT))
   have hi : Integrable (B.ψ i) (spatialHaar N) :=
     (B.regular i).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have e : (T:ℝ) * (-(β/T) * B.energy i) = -β * B.energy i := by field_simp; ring
-  simpa only [← Complex.ofReal_pow, ← Real.exp_nat_mul, e] using
+  have e : (T:ℝ) * (-(β/T) * B.energy i) = -β * B.energy i := by field_simp
+  simpa only [← Complex.ofReal_pow, ← Real.exp_natCast_mul, e] using
     Kernel.power_action (Parseval.projected_continuous _ hc) hi he (NeZero.pos T)
 
 include B in
@@ -95,7 +95,7 @@ theorem split (T : ℕ) [NeZero T] (hβ : 0 < β) :
     ∀ᵐ U ∂spatialHaar N,
       Kernel.power (spatialHaar N) (projectedKernel (K.kernel (β/T))) T U =
       Kernel.power (spatialHaar N) (projectedKernel (K.kernel (β/2))) 2 U := by
-  letI : IsProbabilityMeasure (spatialHaar N) := Projection.config_probability N
+  let : IsProbabilityMeasure (spatialHaar N) := Projection.config_probability N
   have row (m : ℕ) [NeZero m] (U : Config N) :
       Continuous (Kernel.power (spatialHaar N) (projectedKernel (K.kernel (β/m))) m U) ∧
       ∀ g V, Kernel.power (spatialHaar N) (projectedKernel (K.kernel (β/m))) m U (gauge g V) =

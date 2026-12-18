@@ -38,7 +38,7 @@ theorem large_penalty (A : Interaction S) (hA : A.Regular) (k : ℕ) :
   have hdu : d ≤ u := by linarith only [he,show 0 ≤ 2*K*d by positivity]
   refine ⟨w,b/2,d,2*(K+1),hw,half_pos hb,hd,?_⟩
   intro N T _ _ hN hT B hp hB m
-  letI := fineMetric N T k
+  let := fineMetric N T k
   let g (z : Center N T) := patchFrame (unposition z) B
   let F (z : Center N T) := penalty N T k A m (Axial.gauge (g z) 1) w
   have hs := penalty_symm N T k A hA m B w

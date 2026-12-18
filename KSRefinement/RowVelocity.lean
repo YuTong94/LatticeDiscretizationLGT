@@ -21,10 +21,10 @@ theorem RowControl.velocity (h : RowControl p p s η A L U) {x v : E} (hx : s �
   have ht : Tendsto (fun t : ℝ => ∑ j, exp (η*dist (p i) (p j)) *
       |t⁻¹ • (U (x + t • v) i j - U x i j)|) (𝓝[>] 0)
       (𝓝 (∑ j, exp (η*dist (p i) (p j)) * |W i j|)) := by
-    refine tendsto_finset_sum _ (fun j _ => tendsto_const_nhds.mul ?_)
+    refine tendsto_finsetSum _ (fun j _ => tendsto_const_nhds.mul ?_)
     simpa only [zero_add,zero_smul,add_zero] using (hd i j).tendsto_slope_zero_right.abs
   have he : Tendsto (fun t : ℝ => x + t • v) (𝓝 0) (𝓝 x) := by
-    simpa using (continuous_const.add (continuous_id.smul continuous_const) :
+    simpa using! (continuous_const.add (continuous_id.smul continuous_const) :
       Continuous (fun t : ℝ => x + t • v)).tendsto 0
   refine le_of_tendsto ht ?_
   filter_upwards [((he.mono_left nhdsWithin_le_nhds) hx),self_mem_nhdsWithin] with t ht' hp
@@ -33,7 +33,7 @@ theorem RowControl.velocity (h : RowControl p p s η A L U) {x v : E} (hx : s �
   rw [add_sub_cancel_left,norm_smul,Real.norm_eq_abs,abs_of_pos hp'] at hr
   simp only [smul_eq_mul,abs_mul,abs_inv,abs_of_pos hp',mul_left_comm _ t⁻¹,← mul_sum]
   exact (mul_le_mul_of_nonneg_left hr (inv_nonneg.mpr hp'.le)).trans_eq
-    (by field_simp; ring)
+    (by field_simp)
 
 end KS.Decay
 

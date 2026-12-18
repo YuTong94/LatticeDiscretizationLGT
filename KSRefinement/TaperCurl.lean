@@ -65,7 +65,7 @@ theorem TreePatch.linear_input (h : TreePatch z R (8*R*δ) U) (hR : 1 ≤ R)
   rw [curl_angles (taper_repeats hp z R)]
   have hr := zero_lt_one.trans_le hR
   refine (h.curl hR (by positivity) hc hδ hu _ _ _ _).trans ?_
-  have ht : 1/R*(coordCost*(8*R*δ)) = 8*coordCost*δ := by field_simp; ring
+  have ht : 1/R*(coordCost*(8*R*δ)) = 8*coordCost*δ := by field_simp
   rw [ht,patchCurlCost]
   linarith only [hd]
 

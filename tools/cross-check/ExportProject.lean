@@ -1,9 +1,9 @@
-import Export19
+import LeanExport.Basic
 
 /-!
 # Export a dependency-closed set of declarations from the pinned build
 
-This program runs on 4.19. The archive is for kernel checking, so all
+The archive is for kernel checking, so all
 theorem bodies must be present. Extra occurrences of automatically generated
 theorems receive fresh names, just as they do in KernelReplay.lean.
 -/
@@ -23,6 +23,7 @@ private def projectRoots (env : Environment) (manifest : IO.FS.Handle) :
   let mut k := env.toKernelEnv
   let mut roots := #[]
   let mut seen : NameSet := {}
+  let mut renamed : NameSet := {}
   let mut duplicates := 0
   let mut proofs := 0
   let mut helpers := 0
@@ -48,10 +49,13 @@ private def projectRoots (env : Environment) (manifest : IO.FS.Handle) :
       if c.isAxiom then failIO s!"Unexpected project axiom {c.name}"
       let some original := env.find? c.name | failIO s!"Missing imported {c.name}"
       let mut n := c.name
-      if env.getModuleIdxFor? n != some i then
+      -- The module index can point to a different copy of an equation
+      -- theorem than the body retained by the imported environment.
+      if seen.contains n || original.value? true != c.value? true then
+        renamed := renamed.insert n
         duplicates := duplicates + 1
         let new ← freshTheorem original c duplicates
-        match k.addDeclCore 0 new none with
+        match k.addDeclCore 0 0 new none with
         | .ok k' => k := k'
         | .error _ => failIO s!"Cannot check duplicate of {c.name}"
         n := .num `KSReplay.duplicate duplicates
@@ -65,6 +69,8 @@ private def projectRoots (env : Environment) (manifest : IO.FS.Handle) :
       roots := roots.push n
       let kind := if c.isTheorem then "theorem" else "other"
       manifest.putStrLn s!"{name}\t{kind}\t{n}\t{c.name}"
+  for n in renamed do
+    unless seen.contains n do failIO s!"Changed declaration {n}"
   if roots.isEmpty then failIO "Project roots missing"
   IO.eprintln s!"Exporting {roots.size} declarations including {proofs} theorem entries in {modules} modules."
   IO.eprintln s!"Renamed {duplicates} repeated proofs. Excluded {helpers} generated recursion helpers and {runtime} unsafe runtime entries."

@@ -69,7 +69,7 @@ theorem local_gauge (hP : 0 < P) (hK : 0 < K) (m : Alias K)
   have hh := congrArg (fun v : Scalar (P*K) => v (join m l)) hd
   simp only [divergence_entry hP hK,Mstar_apply,vertex_join hP hK,Complex.ofReal_mul] at hh
   rw [Mstar_apply,localGauge]
-  simp only [divergence_apply,group_apply] at hh
+  simp only [divergence_apply,group_apply] at hh ⊢
   field_simp
   linear_combination hh
 

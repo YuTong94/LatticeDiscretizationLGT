@@ -65,10 +65,10 @@ theorem fiber_formula (right : L * normal L = 1) (hc : NormalCoords L D)
         ENNReal.ofReal_mul hg.le]
       ac_rfl
     have hh : y ∉ sliceSet L f s D b a := fun h => hy h.2
-    rw [indicator_of_not_mem hh,fiberTest,rectTest,indicator_of_not_mem hy,mul_zero]
+    rw [indicator_of_notMem hh,fiberTest,rectTest,indicator_of_notMem hy,mul_zero]
   have hh : y ∉ sliceSet L f s D b a := fun h => hb h.1
-  rw [indicator_of_not_mem hh,fiberTest,windowWeight,
-    indicator_of_not_mem (show L *ᵥ y ∉ D.mulVec ⁻¹' b from hb),zero_mul]
+  rw [indicator_of_notMem hh,fiberTest,windowWeight,
+    indicator_of_notMem (show L *ᵥ y ∉ D.mulVec ⁻¹' b from hb),zero_mul]
 
 namespace LevelChart
 variable (h : LevelChart p L (normal L) f r η)

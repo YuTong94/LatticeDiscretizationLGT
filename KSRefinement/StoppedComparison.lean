@@ -54,7 +54,7 @@ theorem Steps.stopped (h : R.Steps ξ μ ρ v d A) (ha : 0 ≤ A) (hj : j ≤ R.
 theorem Steps.matched [IsFiniteMeasure ξ] (h : R.Steps ξ μ ρ v d A)
     (hm : 0 < μ) (ha : 0 ≤ A) (hj : j ≤ R.J) :
     Matched ξ (R.passes d (j+1)) (R.L j) μ ρ (v (n-(R.L j).i)) (d j) (R.fee A j) := by
-  letI : IsFiniteMeasure (R.trial d μ ρ v j) := raw_finite N T hm ρ (R.L j).i (d j) (v (n-(R.L j).i))
+  let : IsFiniteMeasure (R.trial d μ ρ v j) := raw_finite N T hm ρ (R.L j).i (d j) (v (n-(R.L j).i))
   exact (h.stopped ha hj).endpoint (R.fee_nonneg ha _) (raw_density _ _ hm _ _ _ _)
     (Binary.measurable_endpoint _ _ _ _) (R.passes_measurable d _)
 

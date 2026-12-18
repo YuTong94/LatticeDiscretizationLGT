@@ -27,7 +27,6 @@ theorem heat_diffusive (N : ℕ) [NeZero N] (hu : 0 ≤ u) :
   have he : 2 * weightRate N u = mesh N / length N u := by
     unfold weightRate
     field_simp
-    ring
   refine ⟨by positivity,by unfold weightRate; positivity,?_,?_⟩
   · rw [he]
     exact (div_le_one hl).mpr (mesh_le_length N hu)
@@ -40,7 +39,7 @@ theorem Envelope.heat (hf : Envelope f x C (weightRate N u)) (hu : 0 ≤ u) (hC 
   have hd := heat_diffusive N hu
   have h₁ := hf.line_bound hd (step_axis 1) hC
   have h₂ := h₁.line_bound hd (step_axis 0) (by positivity)
-  rw [heat_factor (a := axis 0) (b := axis 1) rfl,ContinuousLinearMap.mul_apply,
+  rw [heat_factor (a := axis 0) (b := axis 1) rfl,mul_apply_eq_comp,
     show C*walkCost^4 = C*walkCost^2*walkCost^2 by ring]
   exact h₂
 
@@ -51,7 +50,7 @@ theorem Envelope.heat_derivative (hf : Envelope f x C (weightRate N u)) (hu : 0 
   have hd := heat_diffusive N hu
   have h₁ := hf.line_bound hd hb hC
   have h₂ := h₁.line_gradient hd ha (by positivity)
-  rw [heat_factor he,← mul_assoc (increment a),ContinuousLinearMap.mul_apply,
+  rw [heat_factor he,← mul_assoc (increment a),mul_apply_eq_comp,
     show C*walkCost^4 = C*walkCost^2*walkCost^2 by ring]
   exact h₂
 

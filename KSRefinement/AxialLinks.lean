@@ -47,7 +47,7 @@ theorem mono (hf : Word n F a) (hb : 0 ≤ b) (h : a ≤ b) : Word n F b :=
   Jet.mono hf hb le_rfl h
 
 theorem one (n : ℕ) : Word n (fun _ => 1) 0 := by
-  simpa only [norm_one] using Jet.const (1:Q) n
+  simpa only [norm_one] using! Jet.const (1:Q) n
 
 theorem inv (hf : Word n F a) : Word n (fun U => (F U)⁻¹) a :=
   Jet.map hf inverse inverse_bound
@@ -61,9 +61,9 @@ theorem link_deriv (e : Edge) (u : Component) (U : Links) :
     HasDerivAt (fun t => (turn u t U e : Q))
       (if e = u.1 then gen u.2 * (U e : Q) else 0) 0 := by
   by_cases he : e = u.1
-  · simp only [turn,he,if_pos rfl]
+  · simp only [turn,he]
     exact (circle_deriv u.2).mul_const (U u.1 : Q)
-  simp only [turn,if_neg he]
+  simp only [turn,ite_eq_right he]
   exact hasDerivAt_const _ _
 
 theorem link (n : ℕ) (e : Edge) : Word n (fun U => U e) 1 := by
@@ -75,12 +75,12 @@ theorem link (n : ℕ) (e : Edge) : Word n (fun U => U e) 1 := by
     by_cases he : e = u.1
     · have hh : D u (fun U => (U e : Q)) = fun U => gen u.2 * (U e : Q) := by
         funext U
-        exact (link_deriv e u U).deriv.trans (if_pos he)
+        exact (link_deriv e u U).deriv.trans (ite_eq_left he)
       rw [hh]
       exact ((Jet.const (gen u.2) n).mul ih).mono zero_le_one
         (mul_le_mul_of_nonneg_right (gen_norm _) zero_le_one) (zero_add _).le
     have hh : D u (fun U => (U e : Q)) = 0 :=
-      funext fun U => (link_deriv e u U).deriv.trans (if_neg he)
+      funext fun U => (link_deriv e u U).deriv.trans (ite_eq_right he)
     rw [hh]
     exact (Jet.zero _ _ 1).mono zero_le_one (by norm_num) le_rfl
 

@@ -22,18 +22,18 @@ variable {f : I → Row J → ℝ} (a : I → ℝ)
 
 theorem mix_deriv (hf : ∀ i, RegularTest (k+1) (f i)) (x : Row J) :
     HasFDerivAt (mix a f) (∑ i, a i • fderiv ℝ (f i) x) x :=
-  HasFDerivAt.sum fun i _ => ((hf i).diff x).hasFDerivAt.const_mul _
+  HasFDerivAt.fun_sum fun i _ => ((hf i).diff x).hasFDerivAt.const_mul _
 
 theorem mix_part (hf : ∀ i, RegularTest (k+1) (f i)) (j : J) :
     partialD j (mix a f) = mix a (fun i => partialD j (f i)) := by
   funext x
-  rw [partialD,(mix_deriv a hf x).fderiv,ContinuousLinearMap.sum_apply]
-  simp only [mix,partialD,ContinuousLinearMap.smul_apply,smul_eq_mul]
+  rw [partialD,(mix_deriv a hf x).fderiv,_root_.sum_apply]
+  simp only [mix,partialD,_root_.smul_apply,smul_eq_mul]
 
 theorem mix_test (hf : ∀ i, RegularTest k (f i)) : RegularTest k (mix a f) := by
   induction k generalizing f with
   | zero =>
-    refine ⟨∑ i, |a i| * (hf i).choose,continuous_finset_sum _ (fun i _ =>
+    refine ⟨∑ i, |a i| * (hf i).choose,continuous_finsetSum _ (fun i _ =>
       continuous_const.mul (hf i).continuous),fun x => ?_⟩
     exact (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun i _ =>
       (abs_mul _ _).trans_le (mul_le_mul_of_nonneg_left ((hf i).choose_spec.bound x)
@@ -52,7 +52,7 @@ theorem ray_mix (hf : ∀ i, RegularTest k (f i)) :
     ray 0 (mix a f) = mix a (fun i => ray 0 (f i)) := by
   funext x
   simp only [ray,mix,pow_zero,one_mul]
-  rw [intervalIntegral.integral_finset_sum]
+  rw [intervalIntegral.integral_finsetSum]
   · simp_rw [intervalIntegral.integral_const_mul]
   intro i _
   exact (show Continuous (fun t : ℝ => a i * f i (t • x)) from

@@ -64,7 +64,7 @@ theorem Moments.sum [IsFiniteMeasure μ] {g : I → X → ℝ} (s : Finset I)
     simp only [Finset.sum_insert ha]
     exact (h a).add ih
 
-theorem Moments.normal (h : μ.map f = gaussianReal 0 t) : Moments μ f := by
+theorem Moments.normal (h : HasLaw f (gaussianReal 0 t) μ) : Moments μ f := by
   apply integrable_pow_of_mem_interior_integrableExpSet
   apply mem_interior_iff_mem_nhds.mpr
   refine Eventually.of_forall fun v => Integrable.of_integral_ne_zero ?_
@@ -74,7 +74,7 @@ theorem Moments.normal (h : μ.map f = gaussianReal 0 t) : Moments μ f := by
 
 theorem moments_coord (t : ℝ≥0) (i : J) : Moments (law J t) (fun x => x i) := by
   have h : Moments (Reconstruction.normals J) (fun x => √(t:ℝ) * x i) :=
-    (Moments.const _).mul (Moments.normal (Reconstruction.coordinate_law i))
+    (Moments.const _).mul (Moments.normal ⟨measurable_pi_apply i |>.aemeasurable, Reconstruction.coordinate_law i⟩)
   intro n
   exact ((scale J t).integrable_comp
     (g := fun x : Row J => x i ^ n)

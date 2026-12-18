@@ -91,7 +91,6 @@ theorem action_sum {c : ℝ} (hc : 0 < c) (U W : Config N) :
     kineticLink,siteMagnetic,faceMean,sum_add_distrib,← mul_sum]
   unfold p
   field_simp
-  ring
 
 theorem Interior.energy_sum {c : ℝ} {U W : Config N} (h : Interior U W c) (hc : 0 < c)
     (l : ℕ) : (WKB.Fields.energies c fields).energy U W l =

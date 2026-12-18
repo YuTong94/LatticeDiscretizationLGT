@@ -81,7 +81,6 @@ theorem block_plus (hn : N = M*m) (h : Second U (curv U) K L J) (i : Fin 2) :
   have hm : (M:ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne M)
   unfold consistencyCost mesh
   field_simp
-  ring
 
 
 theorem back_error (U : Config N) (X : Section N) (i : Fin 2) :

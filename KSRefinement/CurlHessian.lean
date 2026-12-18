@@ -80,7 +80,7 @@ theorem rotation_adjoint (θ : Momentum) (x : Links N) (y : Faces N) :
     rw [curl_apply,RCLike.inner_apply',map_div₀,map_sub,map_mul,map_mul,Complex.conj_ofReal]
     unfold f
     ring
-  simp only [hh,sum_add_distrib,sum_sub_distrib]
+  simp only [hh,sum_sub_distrib]
   rw [sum_comm (f := f),← sum_sub_distrib]
   apply sum_congr rfl
   intro i _

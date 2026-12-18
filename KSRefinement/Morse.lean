@@ -48,9 +48,9 @@ theorem morse_on_segment {x v : X → ℝ} (energy : (X → ℝ) → ℝ)
     exact (continuousOn_const.mul ((continuousOn_const.mul
       (continuousOn_const.sub continuousOn_id)).mul hc)).mul continuousOn_const
   have hb (i : X) : ContinuousOn (fun t => ∑ j, a i j t) (uIcc (0:ℝ) 1) :=
-    continuousOn_finset_sum _ (fun j _ => ha i j)
+    continuousOn_finsetSum _ (fun j _ => ha i j)
   have hc : ContinuousOn (fun t => ∑ i, ∑ j, a i j t) (uIcc (0:ℝ) 1) :=
-    continuousOn_finset_sum _ (fun i _ => hb i)
+    continuousOn_finsetSum _ (fun i _ => hb i)
   have df (t : ℝ) (ht : t ∈ uIcc (0:ℝ) 1) : HasDerivAt f (∑ i, ∑ j, a i j t) t := by
     rw [uIcc_of_le zero_le_one] at ht
     have hz : z t ∈ closedBall (0 : X → ℝ) (2*r) := by
@@ -72,19 +72,19 @@ theorem morse_on_segment {x v : X → ℝ} (energy : (X → ℝ) → ℝ)
       have he : quad (H (z t)) v = ∑ i, v i * (H (z t) *ᵥ v) i := by
         simp only [quad, Matrix.mulVec, dotProduct, Finset.mul_sum, mul_assoc]
       rw [he]
-      exact HasDerivAt.sum (A := fun i s => v i * F (z s) i)
+      exact HasDerivAt.fun_sum (A := fun i s => v i * F (z s) i)
         (fun i _ => (hasDerivAt_pi.mp hd i).const_mul _)
     have he : ∑ i, ∑ j, a i j t = 2 * (1-t) * quad (H (z t)) v := by
       simp only [quad, Finset.mul_sum]
       exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by unfold a; ring
     rw [he]
-    convert (((((hasDerivAt_id' t).const_sub 1).mul h₂).add h₁).const_mul 2) using 1
+    convert! (((((hasDerivAt_id' t).const_sub 1).mul h₂).add h₁).const_mul 2) using 1
     ring
   have h := intervalIntegral.integral_eq_sub_of_hasDerivAt df hc.intervalIntegrable
-  rw [intervalIntegral.integral_finset_sum (fun i _ => (hb i).intervalIntegrable)] at h
+  rw [intervalIntegral.integral_finsetSum (fun i _ => (hb i).intervalIntegrable)] at h
   have int (i : X) : (∫ t in (0:ℝ)..1, ∑ j, a i j t) =
       ∑ j, v i * (morseAverage (fun t => H (z t)) i j) * v j := by
-    rw [intervalIntegral.integral_finset_sum (fun j _ => (ha i j).intervalIntegrable)]
+    rw [intervalIntegral.integral_finsetSum (fun j _ => (ha i j).intervalIntegrable)]
     simp only [a, intervalIntegral.integral_mul_const, intervalIntegral.integral_const_mul,
       morseAverage, Matrix.of_apply]
   have eq : quad (morseAverage (fun t => H (z t))) v = f 1 - f 0 := by

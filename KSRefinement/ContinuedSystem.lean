@@ -142,10 +142,9 @@ theorem column_real (N : ℕ) (θ : Momentum) (t : ℂ) :
 theorem elastic_real (N : ℕ) (c : ℝ) (θ : Momentum) :
     elastic N c (center θ) = Slab.hessian N c θ := by
   unfold elastic Slab.hessian weighted
-  congr 1
-  · exact funext fun m => funext (diff_real θ m)
-  · exact funext fun m => funext (diff_reverse θ m)
-  · exact funext (weight_real c θ)
+  rw [show diff false (center θ) = (q θ : Derivatives N) from funext fun m => funext (diff_real θ m),
+    show (diff true (center θ) : Derivatives N) = _ from funext fun m => funext (diff_reverse θ m),
+    show (weight c (center θ) : FaceIndex N → ℂ) = _ from funext (weight_real c θ)]
 
 theorem elliptic_real (N : ℕ) (c : ℝ) (θ : Momentum) :
     elliptic N c (center θ) = full θ (Slab.hessian N c θ) := by

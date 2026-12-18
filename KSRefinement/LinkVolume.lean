@@ -15,7 +15,7 @@ open Wilson Axial MeasureTheory Set
 def ball (r : ℝ) := {q : SU2 | gap q ≤ r}
 
 theorem measurable_ball (r : ℝ) : MeasurableSet (ball r) :=
-  (isClosed_le (continuous_subtype_val.sub continuous_const).norm continuous_const).measurableSet
+  (isClosed_le (continuous_subtypeVal.sub continuous_const).norm continuous_const).measurableSet
 
 def entry (p : SU2) : Fin 4 → ℝ := ![(p:Q).re,(p:Q).imI,(p:Q).imJ,(p:Q).imK]
 
@@ -59,8 +59,8 @@ theorem cell_gap (hn : 0 < n) (p q : SU2) (h : cell n p = cell n q) :
     rw [← gap_conj q (q⁻¹*p),mul_inv_cancel_left]
   rw [hconj,gap_ratio]
   apply le_of_sq_le_sq _ (by positivity)
-  rw [sq,← Quaternion.normSq_eq_norm_mul_self,Quaternion.normSq_def',Quaternion.sub_re,
-    Quaternion.sub_imI,Quaternion.sub_imJ,Quaternion.sub_imK]
+  rw [sq,← Quaternion.normSq_eq_norm_mul_self,Quaternion.normSq_def',Quaternion.re_sub,
+    Quaternion.imI_sub,Quaternion.imJ_sub,Quaternion.imK_sub]
   have h0 : ((p:Q).re - (q:Q).re)^2 ≤ (1/(n:ℝ))^2 := hh 0
   have h1 : ((p:Q).imI - (q:Q).imI)^2 ≤ (1/(n:ℝ))^2 := hh 1
   have h2 : ((p:Q).imJ - (q:Q).imJ)^2 ≤ (1/(n:ℝ))^2 := hh 2
@@ -78,7 +78,7 @@ theorem link_volume (hn : 0 < n) : ((2*(n:ℝ)+1)^4)⁻¹ ≤ linkHaar.real (bal
   have h := (measureReal_mono (μ := linkHaar) hd).trans (measureReal_iUnion_fintype_le f)
   have he (i) : linkHaar.real (f i) = linkHaar.real (ball (2/n)) :=
     congrArg ENNReal.toReal (measure_preimage_mul _ _ _)
-  simp only [he,measureReal_univ_eq_one,Finset.sum_const,Finset.card_univ,Fintype.card_fun,
+  simp only [he,probReal_univ,Finset.sum_const,Finset.card_univ,Fintype.card_fun,
     Fintype.card_fin,nsmul_eq_mul] at h
   push_cast at h
   rw [inv_le_iff_one_le_mul₀ (by positivity)]

@@ -30,7 +30,7 @@ theorem margin_zero (D : Set Site) : margin 0 D ⊆ D := by
   have he : y = x := by
     funext i
     have hh := (coord_le _ i).trans h
-    simp only [pow_zero,one_smul,sub_self,Pi.sub_apply] at hh
+    simp only [pow_zero,one_smul,Pi.sub_apply] at hh
     omega
   rwa [he]
 

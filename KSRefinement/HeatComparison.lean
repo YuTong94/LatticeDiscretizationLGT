@@ -29,20 +29,20 @@ def source (M m : ℕ) [NeZero M] (t : ℝ) (f : SpatialHeat.Field N) (u : ℝ) 
 theorem heat_reverse (N : ℕ) [NeZero N] (t u : ℝ) :
     HasDerivAt (fun s => heat N (t-s)) (-(heat N (t-u) * laplace N)) u := by
   have ht := (hasDerivAt_id' u).const_sub t
-  simpa only [neg_smul,one_smul] using (heat_deriv N (t-u)).scomp u ht
+  simpa only [neg_smul,one_smul] using! (heat_deriv N (t-u)).scomp u ht
 
 theorem heat_apply_deriv (u : ℝ) (f : SpatialHeat.Field N) :
     HasDerivAt (fun s => heat N s f) (laplace N (heat N u f)) u := by
   have hh := evolve_apply_deriv [] u f
-  simp only [rate,evolve_nil,ContinuousLinearMap.mul_apply] at hh
+  simp only [rate,evolve_nil,mul_apply_eq_comp] at hh
   exact hh
 
 theorem bridge_deriv (hn : N = M*m) (t u : ℝ) (f : SpatialHeat.Field N) :
     HasDerivAt (bridge M m t f) (source M m t f u) u := by
   have he := (hasDerivAt_const u (restrict M N m)).clm_apply (heat_apply_deriv u f)
-  rw [ContinuousLinearMap.zero_apply,zero_add] at he
+  rw [_root_.zero_apply,zero_add] at he
   have hd := (heat_reverse M t u).clm_apply he
-  rw [ContinuousLinearMap.neg_apply,ContinuousLinearMap.mul_apply] at hd
+  rw [_root_.neg_apply,mul_apply_eq_comp] at hd
   rw [source,← restrict_laplace hn,map_sub,neg_sub,sub_eq_neg_add]
   exact hd
 
@@ -67,7 +67,7 @@ theorem Gradient.compare (h : Gradient f L) (hn : N = M*m) (ht : 0 ≤ t) :
       (length_pos N hu.1).le).trans (h.low hn hu.1))
     (fun u hu => (mul_le_mul_of_nonneg_left (source_bound m M f hu.2)
       (pow_nonneg (length_pos N hu.1).le _)).trans (h.high hn hu.1))
-  simp only [bridge,sub_self,sub_zero,heat_zero,ContinuousLinearMap.one_apply] at he
+  simp only [bridge,sub_self,sub_zero,heat_zero,one_apply_eq_self] at he
   rw [comparisonCost,mul_assoc 8]
   exact he
 

@@ -13,7 +13,7 @@ namespace KS.Tile
 open Grid Cover Binary Trial Axial Chessboard
 
 def phase : Fin 8 ≃ Phase :=
-  (Fintype.equivFinOfCardEq (by simp [Phase,Child,Fintype.card_fun])).symm
+  (Fintype.equivFinOfCardEq (by simp [Phase,Child])).symm
 
 structure Layout (N T : ℕ) where
   i : ℕ
@@ -78,7 +78,7 @@ theorem regular_measurable (n : ℕ) (d : ℝ) :
 
 theorem all_measurable (n : ℕ) (d : ℝ) (a : Fin 8) :
     MeasurableSet (allTiles (L.event n d a)) := by
-  simp only [allTiles,Set.setOf_forall]
+  simp only [allTiles,Set.ofPred_forall]
   exact MeasurableSet.iInter (L.event_measurable n d a)
 
 theorem failure (n : ℕ) {d : ℝ} (hd : 0 < d) :

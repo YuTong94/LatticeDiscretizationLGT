@@ -27,7 +27,7 @@ theorem symbol_continuous (hc : 0 < c) (hM : 0 < M) (hN : 0 < N) (a : Edge) (v :
     Continuous (fun θ => symbol M N c a v (center θ)) := by
   unfold symbol block mean
   apply Continuous.div_const
-  exact continuous_finset_sum _ fun s _ =>
+  exact continuous_finsetSum _ fun s _ =>
     (reconstruct_regular hc (mul_pos hM hN) (sample a s).1 (sample a s).2 v).continuous
 
 theorem symbol_group (hc : 0 < c) (hM : 0 < M) (hN : 0 < N)

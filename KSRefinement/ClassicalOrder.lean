@@ -32,7 +32,7 @@ theorem reference_below (A : Interaction S) (m : ℕ) :
     AgreeBelow A S.quadraticOnly m 3 := by
   intro d he hk
   have h : d.Gaussian := ⟨he,by have := d.minDeg; omega⟩
-  rw [Schedule.quadratic_at A,if_pos h]
+  rw [Schedule.quadratic_at A,ite_eq_left h]
   exact SameTensor.refl _ _ _
 
 theorem site_order (m i : ℕ) (z : CubeSite i k) : Vanishes 2 (Q.cubeSite m i z) := by

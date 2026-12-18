@@ -26,7 +26,7 @@ theorem PairBound.finish {N : ℕ} {F : ℕ → ℝ} {C c : ℝ}
     (h : PairBound N F C c) (hC : 0 < C) (hc : 0 < c) :
     Conclusion N F C c := by
   have hm : Tendsto (fun n => C * modulus c (level N n)) atTop (𝓝 0) := by
-    simpa only [mul_zero] using ((modulus_tendsto hc).comp (level_top N)).const_mul C
+    simpa only [mul_zero] using! ((modulus_tendsto hc).comp (level_top N)).const_mul C
   have cau : CauchySeq F := by
     apply Metric.cauchySeq_iff'.mpr
     intro ε hε

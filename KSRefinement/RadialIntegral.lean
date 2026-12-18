@@ -65,7 +65,7 @@ theorem along_deriv (hv : Differentiable ℝ F) (x : Row J) (s : ℝ) :
 
 theorem along_cont (h : ∀ i, Continuous (partialD i F)) (x : Row J) :
     Continuous (along F x) := by
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro i _
   exact continuous_const.mul ((h i).comp (by fun_prop))
 
@@ -77,7 +77,7 @@ theorem along_integral (h : ∀ i, Continuous (partialD i F)) (x : Row J) (m : �
     rw [along,mul_sum]
     exact sum_congr rfl fun _ _ => mul_left_comm ..
   simp_rw [he,radial]
-  rw [intervalIntegral.integral_finset_sum]
+  rw [intervalIntegral.integral_finsetSum]
   · simp_rw [intervalIntegral.integral_const_mul]
   · intro i _
     exact (show Continuous (fun s : ℝ => x i * ((1-s)^m * partialD i F (s • x))) from
@@ -98,7 +98,7 @@ theorem radial_step (hv : Differentiable ℝ F) (h : ∀ i, Continuous (partialD
   | succ m =>
     have hg (s : ℝ) : HasDerivAt (fun a : ℝ => (1-a)^(m+1))
         (-((m:ℝ)+1) * (1-s)^m) s := by
-      simpa only [Nat.cast_add,Nat.cast_one,Nat.add_sub_cancel,mul_neg,neg_mul,mul_one] using ((hasDerivAt_id' s).const_sub 1).pow (m+1)
+      simpa only [Nat.cast_add,Nat.cast_one,Nat.add_sub_cancel,mul_neg,neg_mul,mul_one] using! ((hasDerivAt_id' s).const_sub 1).pow (m+1)
     have hc : Continuous (fun s : ℝ => -((m:ℝ)+1) * (1-s)^m) := by fun_prop
     have he := intervalIntegral.integral_mul_deriv_eq_deriv_mul
       (fun s _ => hg s) (fun s _ => along_deriv hv x s) (hc.intervalIntegrable _ _) hi

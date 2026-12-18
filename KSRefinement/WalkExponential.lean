@@ -17,7 +17,7 @@ theorem tilt_sum (u a : ℝ) :
   rw [mul_one] at h
   convert h using 1
   funext n
-  rw [weight,weight,mul_pow,← Real.exp_nat_mul]
+  rw [weight,weight,mul_pow,← Real.exp_natCast_mul]
   calc
     _ = ((n.factorial:ℝ)⁻¹*u^n) * (exp (-u) * exp (a*(n-u))) := by ring
     _ = ((n.factorial:ℝ)⁻¹*u^n) * (exp (u*(exp a-1-a)) * exp (-(u*exp a)) *

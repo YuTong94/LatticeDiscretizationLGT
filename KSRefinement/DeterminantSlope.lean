@@ -34,7 +34,7 @@ theorem det_derivative_one (ha : A t = 1)
     (↑(↑(Equiv.Perm.sign σ) : ℤ) : ℝ) * ∏ i, A u (σ i) i
   have hterm (σ : Equiv.Perm X) :
       HasDerivAt (term σ) (if σ = 1 then B.trace else 0) t := by
-    have hh := (HasDerivAt.finset_prod (u := univ) (fun i (_ : i ∈ univ) =>
+    have hh := (HasDerivAt.fun_finsetProd (u := univ) (fun i (_ : i ∈ univ) =>
       hd (σ i) i)).const_mul (↑(↑(Equiv.Perm.sign σ) : ℤ) : ℝ)
     convert hh using 1
     split
@@ -46,7 +46,7 @@ theorem det_derivative_one (ha : A t = 1)
           obtain ⟨j,hj,hj'⟩ := second_move σ h i
           exact prod_eq_zero (mem_erase.mpr ⟨hj,mem_univ j⟩) (by rw [ha,one_apply_ne hj'])
         simp only [he,zero_smul,sum_const_zero,mul_zero]
-  have hh := HasDerivAt.sum (u := univ) fun σ (_ : σ ∈ univ) => hterm σ
+  have hh := HasDerivAt.fun_sum (u := univ) fun σ (_ : σ ∈ univ) => hterm σ
   simpa only [sum_ite_eq',mem_univ,ite_true,term,← det_apply'] using hh
 
 theorem det_derivative (ha : (A t).det ≠ 0)
@@ -60,7 +60,7 @@ theorem det_derivative (ha : (A t).det ≠ 0)
     (nonsing_inv_mul _ hinv) ?_).const_mul _
   intro i j
   simp only [Matrix.mul_apply]
-  exact HasDerivAt.sum (fun k _ => (hd k j).const_mul ((A t)⁻¹ i k))
+  exact HasDerivAt.fun_sum (fun k _ => (hd k j).const_mul ((A t)⁻¹ i k))
 
 theorem log_det_derivative (ha : (A t).det ≠ 0)
     (hd : ∀ i j, HasDerivAt (fun u => A u i j) (B i j) t) :

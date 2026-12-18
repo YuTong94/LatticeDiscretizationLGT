@@ -22,7 +22,7 @@ def rotate (e : Link n) (j : Fin 3) (t : ℝ) (U : Config n) : Config n :=
 theorem rotate_matrix (e : Link n) (j : Fin 3) (t : ℝ) (U : Config n)
     (x : Vertex n) (i : Fin 2) :
     fundamental (rotate e j t U x i) =
-      if (x,i) = e then NormedSpace.exp ℝ (t • T j) * fundamental (U x i)
+      if (x,i) = e then NormedSpace.exp (t • T j) * fundamental (U x i)
       else fundamental (U x i) := by
   unfold rotate
   split
@@ -43,7 +43,7 @@ theorem second (e : Link n) (j : Fin 3) (f : Wave n) (U : Config n) :
   rw [pauliD_eq]
   unfold D
   simp_rw [pauliD_eq]
-  rw [deriv.neg,neg_neg]
+  rw [deriv.fun_neg,neg_neg]
   rfl
 
 theorem derivatives {f : Wave n} (hf : Domain f) (e : Link n) (j : Fin 3) (U : Config n) :
@@ -71,7 +71,7 @@ theorem magnetic (U : Config n) :
     ∑ x : Vertex n, (2 - (fundamental (holonomy U (rectangle x 1 1))).trace) =
       ((2 * Energy.energy U : ℝ) : ℂ) := by
   simp only [Energy.energy,Finset.mul_sum,Complex.ofReal_sum,Complex.ofReal_mul,
-    Complex.ofReal_sub,Complex.ofReal_ofNat,Complex.ofReal_one,fundamental_trace,
+    Complex.ofReal_sub,Complex.ofReal_ofNat,fundamental_trace,
     mul_sub,mul_one]
 
 theorem hamiltonian {a : ℝ} (ha : 0 < a) (G : ℝ) (f : Wave n) (U : Config n) :

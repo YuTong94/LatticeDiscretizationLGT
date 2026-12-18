@@ -74,7 +74,7 @@ theorem segment_coefficient (H : CoverControl Y) (hc : Y.admissible m)
     have he : p = 1 := by omega
     subst p
     rw [iteratedFDeriv_one_apply,H.first_zero hc l (hs.differentiableAt
-      (le_add_self)),ContinuousLinearMap.zero_apply,mul_zero]
+      (by simp)),_root_.zero_apply,mul_zero]
 
 end BackgroundBounds
 end KS.Tile.ShellChart

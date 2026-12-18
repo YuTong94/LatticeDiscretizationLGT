@@ -62,11 +62,11 @@ theorem trace_log : trace (matrixLog H) = log H.det := by
   have hf := intervalIntegral.integral_eq_sub_of_hasDerivAt
     (f := fun t => log (unitPencil H t).det) (f' := fun t => trace (logKernel H t))
     (a := 0) (b := 1) (fun t ht => h.derivative (by rwa [Set.uIcc_of_le zero_le_one] at ht))
-    (continuousOn_finset_sum _ hc).intervalIntegrable
+    (continuousOn_finsetSum _ hc).intervalIntegrable
   change (∫ t in (0:ℝ)..1, ∑ i, logKernel H t i i) = _ at hf
-  rw [intervalIntegral.integral_finset_sum (fun i hi => (hc i hi).intervalIntegrable)] at hf
+  rw [intervalIntegral.integral_finsetSum (fun i hi => (hc i hi).intervalIntegrable)] at hf
   simpa only [unitPencil,one_smul,add_sub_cancel,add_sub_cancel_left,add_sub_cancel_right,zero_smul,add_zero,det_one,log_one,
-    sub_zero] using hf
+    sub_zero] using! hf
 
 theorem rows [PseudoMetricSpace X] {η C : ℝ}
     (hb : ∀ t ∈ Icc (0:ℝ) 1, Rows η C (logKernel H t)) :

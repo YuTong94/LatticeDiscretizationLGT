@@ -34,7 +34,7 @@ theorem matrixVelocity_rows {A : (I → ℝ) → Matrix I I ℝ} [PseudoMetricSp
     simpa using ((hasDerivAt_id' (0:ℝ)).smul_const u).const_add v
   rw [show v = v+(0:ℝ) • u by simp] at he
   simpa only [zero_smul,add_zero,ContinuousLinearMap.comp_apply,
-    ContinuousLinearMap.proj_apply] using he.comp_hasDerivAt 0 hl
+    ContinuousLinearMap.proj_apply] using! he.comp_hasDerivAt 0 hl
 
 variable [PseudoMetricSpace I]
 

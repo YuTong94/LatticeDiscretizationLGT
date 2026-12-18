@@ -22,8 +22,8 @@ theorem Gram.quadratic (H : P.Gram μ A) (c : I → ℂ) :
     0 ≤ ∑ i, ∑ j, (conj (c i) * c j) * (μ.real (A i ∩ P.onGrid ⁻¹' A j) : ℂ) := by
   have ht (i j : I) := ((Complex.continuous_ofReal.tendsto _).comp
     (H.limit i j)).const_mul (conj (c i) * c j)
-  refine ge_of_tendsto' (tendsto_finset_sum Finset.univ fun i _ =>
-    tendsto_finset_sum Finset.univ fun j _ => ht i j) fun k => ?_
+  refine ge_of_tendsto' (tendsto_finsetSum Finset.univ fun i _ =>
+    tendsto_finsetSum Finset.univ fun j _ => ht i j) fun k => ?_
   let u (i j : I) (x : H.X k) := conj (c i) * c j * ((H.f k i x * H.f k j x : ℝ) : ℂ)
   have hi (i j : I) : Integrable (u i j) (H.ν k) :=
     (H.integrable k i j).ofReal.const_mul _
@@ -34,9 +34,9 @@ theorem Gram.quadratic (H : P.Gram μ A) (c : I → ℂ) :
   change 0 ≤ ∑ i, ∑ j, conj (c i) * c j * ((∫ x, H.f k i x * H.f k j x ∂H.ν k : ℝ) : ℂ)
   simp_rw [← he]
   have hi' (i : I) : Integrable (fun x => ∑ j, u i j x) (H.ν k) :=
-    integrable_finset_sum _ fun j _ => hi i j
-  simp_rw [← integral_finset_sum (f := fun j x => u _ j x) _ (fun j _ => hi _ j)]
-  rw [← integral_finset_sum _ (fun i _ => hi' i)]
+    integrable_finsetSum _ fun j _ => hi i j
+  simp_rw [← integral_finsetSum (f := fun j x => u _ j x) _ (fun j _ => hi _ j)]
+  rw [← integral_finsetSum _ (fun i _ => hi' i)]
   apply integral_nonneg
   intro x
   have hp := star_mul_self_nonneg (∑ i, c i * (H.f k i x : ℂ))

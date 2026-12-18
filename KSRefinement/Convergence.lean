@@ -29,7 +29,7 @@ attribute [instance] Family.meas
 def Family.correlation (M : Family) (n : ℕ) : ℝ := ∫ u, M.F n u ∂M.μ n
 
 theorem Family.unit_correlation (M : Family) (n : ℕ) : |M.correlation n| ≤ 1 := by
-  letI := M.prob n
+  let := M.prob n
   apply abs_integral_le_integral_abs.trans
   have hi := Comparison.integrable_unit (M.μ n) (M.measurable n) (M.unit n)
   simpa using integral_mono hi.abs (integrable_const (μ := M.μ n) (1:ℝ)) (M.unit n)
@@ -79,8 +79,8 @@ theorem ComparisonAt.compare {M : Family} {N n m i j : ℕ}
       2 * lawCost P.A C P.c (level N n) (level N i) +
       obsCost P.A (Stability.amplitude P.A) P.c (level N i) (level N j) +
       obsCost P.A (Stability.amplitude P.A) P.c (level N i) (level N j) := by
-  letI := M.prob n
-  letI := M.prob m
+  let := M.prob n
+  let := M.prob m
   have h := Comparison.comparison (M.μ n) (M.μ m) D.p D.q (M.F n) (M.F m) (M.F i)
     D.hp D.hq
     (Comparison.integrable_unit _ (M.measurable n) (M.unit n))
@@ -111,6 +111,7 @@ theorem PairData.compare {M : Family} {N n m i j : ℕ}
       obsCost P.A (Stability.amplitude P.A) P.c (level N i) (level N j) := by
   exact (D.atScales hc ht (hz.trans hzy)).compare hA ht window hz haz hzy
 
+attribute [local irreducible] Stability.amplitude
 /-- The same rounded grid, time window and final balance work with either
 coarse-law argument. In particular the grouping ratio is independent of m. -/
 theorem convergence_of_comparison {M : Family} {N : ℕ} {P : Parameters} {C : ℝ}
@@ -125,7 +126,7 @@ theorem convergence_of_comparison {M : Family} {N : ℕ} {P : Parameters} {C : �
   let T := max P.T (max t P.A)
   have sc := choose_scales_rounded N P.k P.hk P.K T P.hK
   have bal := (level_top N).eventually
-    (balance (K := P.K) (T := T) P.hA (Stability.amplitude_pos P.hA) hc P.hc)
+    (balance (B := Stability.amplitude P.A) (K := P.K) (T := T) P.hA (Stability.amplitude_pos P.hA) hc P.hc)
   have hC : 0 < totalConst P.A C := by
     have : 0 < P.A := zero_lt_one.trans_le P.hA
     unfold totalConst

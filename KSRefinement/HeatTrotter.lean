@@ -19,7 +19,7 @@ def trotter (a t : ℝ) (j : ℕ) :=
   KS.Kernel.comp (spatialHaar N) (P.approx a (t/2) j) (flip (P.approx a (t/2) j))
 
 theorem trotter_continuous (a t : ℝ) (j : ℕ) : Continuous (uncurry (P.trotter a t j)) := by
-  letI := Projection.config_probability N
+  let := Projection.config_probability N
   have h := P.approx_continuous a (t/2) j
   exact KS.Kernel.continuous_comp h (h.comp continuous_swap)
 

@@ -18,7 +18,7 @@ theorem spatial_local (j : ZMod T) (U V : SpaceTime N T) (hr : (gridMirror P h).
   have hv (k : ZMod T) (x : Vertex N) (hx : closedSide P (k,x)) : U.2 k x = V.2 k x := by
     rw [← oriented_time,← oriented_time V]
     apply hh
-    simp only [inside,if_neg hd.symm]
+    simp only [inside,ite_eq_right hd.symm]
     exact hx
   have hu (k : ZMod T) (x : Vertex N) (i : Fin 2) (hi : spatialSide P T (x,i)) :
       U.1 k x i = V.1 k x i := by

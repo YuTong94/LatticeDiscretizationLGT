@@ -20,7 +20,7 @@ include h
 
 theorem fiberBox_mix (d : ℝ) (v w : I × Fin 3 → ℝ) :
     mixNormal (flatProjection L) v w ∈ fiberBox L f d ↔ v ∈ fiberBox L f d := by
-  simp only [fiberBox,sliceSet,mem_setOf_eq,mem_univ,true_and,fiberPoint,
+  simp only [fiberBox,sliceSet,mem_ofPred_eq,mem_univ,true_and,fiberPoint,
     (flat_split h.right).kernel]
 
 theorem levelMap_mix (v w : I × Fin 3 → ℝ) :
@@ -33,7 +33,7 @@ theorem fiberRead_mix (A : I → SU2) (d : ℝ) (v w : I × Fin 3 → ℝ) :
   by_cases hv : v ∈ fiberBox L f d
   · rw [fiberRead_eq A r ((fiberBox_mix h d v w).mpr hv),fiberRead_eq A r hv,levelMap_mix h]
   rw [fiberRead,Function.comp_apply,Function.comp_apply,
-    indicator_of_not_mem (mt (fiberBox_mix h d v w).mp hv),indicator_of_not_mem hv]
+    indicator_of_notMem (mt (fiberBox_mix h d v w).mp hv),indicator_of_notMem hv]
 
 theorem selected_split (hr : d ≤ r) (A : I → SU2) (he : MeasurableSet E)
     (hv : Continuous V) (t : ℝ≥0) (c : ℝ≥0∞) :

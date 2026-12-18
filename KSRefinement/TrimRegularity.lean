@@ -27,13 +27,13 @@ theorem domain : 2*d.inverse*u < d.domain := by
 include hv
 
 theorem eval_size (hw : ‖w‖ < u) : ‖fromMorse d f x w-x‖ < 2*d.inverse*u := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   rw [fromMorse,add_sub_cancel_left]
   exact (hv.2.inverse_size d.window (hw.trans h.room)).trans_lt
     (mul_lt_mul_of_pos_left hw (mul_pos zero_lt_two d.inverse_pos))
 
 theorem eval_smooth (hw : ‖w‖ < u) (n : ℕ) : ContDiffAt ℝ n (fromMorse d f x) w := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hh := hv.2.solve d.window (hw.trans h.room)
   have he := (hv.2.inverse_derivative d.window hh.1).2 n
   rw [hh.2.1] at he
@@ -43,7 +43,7 @@ include hc hB
 
 theorem jacobian_smooth (hy : ‖y-x‖ < 2*d.inverse*u) (n : ℕ) :
     ContDiffAt ℝ n (R.jacobianCost B d f x) y := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hz := (h.free_size hv hy.le).trans_le (min_le_left ..)
   have hs := (h.derivative hc hB hv hy).2 n
   have hh := R.valid.localChart (h.toSliceBounds.output hc) hB
@@ -68,9 +68,9 @@ theorem local_smooth (hm : 0 < μ) (v : Jets) (j : ℕ) (hy : ‖y-x‖ < 2*d.in
     ContDiffAt ℝ n (R.localTilt B d f x μ v j) y := by
   apply ContDiffAt.add _ (h.inherited_smooth hc hB hv hm v j hy n)
   by_cases he : j = 0
-  · simp only [if_pos he]
+  · simp only [ite_eq_left he]
     exact h.jacobian_smooth hc hB hv hy n
-  simp only [if_neg he]
+  simp only [ite_eq_right he]
   exact contDiffAt_const
 
 theorem global_smooth (hm : 0 < μ) (v : Jets) (j n : ℕ) :

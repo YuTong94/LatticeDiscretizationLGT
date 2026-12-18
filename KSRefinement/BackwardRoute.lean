@@ -29,7 +29,7 @@ def reverse (j : ℕ) :
   condDistrib id (R.stepMap j) (R.trial d μ ρ v j)
 
 instance reverse_markov (j : ℕ) : IsMarkovKernel (R.reverse d hm ρ v j) := by
-  letI := R.trial_finite d hm ρ v j
+  let := R.trial_finite d hm ρ v j
   unfold reverse
   infer_instance
 
@@ -60,7 +60,7 @@ variable {R ξ d ρ v} [IsFiniteMeasure ξ]
 theorem Steps.reverse_step (h : R.Steps ξ μ ρ v d A) (ha : 0 ≤ A) (hj : j+1 ≤ R.J) :
     TwoWay (2 * R.fee A j) (R.full ξ d j)
       (R.reverse d hm ρ v j ∘ₘ R.full ξ d (j+1)) := by
-  letI := R.trial_finite d hm ρ v j
+  let := R.trial_finite d hm ρ v j
   rw [← R.full_map ξ d hj,R.full_restrict ξ d hj]
   exact (h.stopped ha (by omega : j ≤ R.J)).reverse (R.step_measurable j)
     (R.future_measurable _ _)
@@ -76,7 +76,7 @@ theorem Steps.backward (h : R.Steps ξ μ ρ v d A) (ha : 0 ≤ A) (hj : j ≤ R
 
 theorem Steps.rebuilt_map (h : R.Steps ξ μ ρ v d A) (ha : 0 ≤ A) (hj : j+1 ≤ R.J) :
     (R.rebuilt ξ d hm ρ v j).map (R.stepMap j) = R.rebuilt ξ d hm ρ v (j+1) := by
-  letI := R.trial_finite d hm ρ v j
+  let := R.trial_finite d hm ρ v j
   have hu := (h.backward hm ha hj).right.ac
   rw [← R.full_map ξ d hj,R.full_restrict ξ d hj] at hu
   have hv := (Measure.absolutelyContinuous_of_le (Measure.restrict_le_self (s := R.stepMap j ⁻¹' R.future d (j+1)))).trans

@@ -45,10 +45,9 @@ theorem normLog_deriv (N : ℕ) [NeZero N] (d : ℝ) (hg : 0 < G) (hs : 0 < s) :
     HasDerivAt (normLog N d G) (-(dimension N/2)/s) s := by
   have hd := (((hasDerivAt_id' s).const_mul G).const_mul (2*Real.pi)).log
     (by dsimp; positivity)
-  convert (hd.const_mul (-(dimension N/2))).sub_const
+  convert! (hd.const_mul (-(dimension N/2))).sub_const
     ((Fintype.card (Link N) : ℝ) * log (linkScale d)) using 1
   field_simp
-  ring
 
 theorem gaussian (h : LinkBox d) (hg : 0 < G) (hs : 0 < s)
     (x : Angular N) (hx : ‖x‖ < d) :

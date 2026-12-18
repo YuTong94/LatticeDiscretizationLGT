@@ -16,7 +16,7 @@ variable {N T n i j l k : ℕ} [NeZero N] [NeZero T] {R : Route N T n k}
   {S : Block.Schedule} {A : Block.Interaction S} {hA : A.Regular} {ρ : ℝ}
 open Box MeasureTheory
 variable {x y : R.Inputs}
-open Spatial Finset Averaging SpatialHeat Maximal
+open Spatial Finset Averaging SpatialHeat KS.Maximal
 variable {h : Kernels hA k ρ} {m : ℕ} {η α u b : ℝ} {e : R.Readout j}
 variable {f : R.Readout j} {a₁ a₂ : List (R.Plane j)}
 variable {w : R.Fields} {C D : ℝ}
@@ -42,7 +42,7 @@ theorem product_term (g : SpatialFlow.Term (R.width j)) (hF : R.StencilCost h D 
     g.Bound (R.planeData j w) (3*F) := by
   intro u hu v hv
   have he := hp u hu v hv
-  rw [evolve_cons,evolve_nil,ContinuousLinearMap.mul_apply,offset_heat,offset_heat] at he
+  rw [evolve_cons,evolve_nil,mul_apply_eq_comp,offset_heat,offset_heat] at he
   exact he.trans (combine_gain _ hu.1 hu.2 hv.1 hF.bracket hF.mixed.1 hF.mixed.2)
 
 theorem term_uniform (h : Kernels hA k ρ)

@@ -38,7 +38,7 @@ theorem Moves.mul (ha : Moves a v r s t) (hb : Moves b w r s t) :
 
 theorem star_deriv {f : ℝ → Quat} (h : HasDerivWithinAt f v s t) :
     HasDerivWithinAt (fun u => star (f u)) (star v) s t := by
-  letI : StarModule ℝ Quat := ⟨fun c x => by rw [star_trivial c, Quaternion.star_smul]⟩
+  let : StarModule ℝ Quat := ⟨fun c x => by rw [star_trivial c, Quaternion.star_smul]⟩
   exact (starL' ℝ (A := Quat)).toContinuousLinearMap.hasFDerivAt.comp_hasDerivWithinAt t h
 
 theorem Moves.close (ha : Moves a v r s t) (hb : Moves b w r s t) (hw : star w = -w) :

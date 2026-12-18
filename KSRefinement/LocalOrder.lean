@@ -180,7 +180,7 @@ theorem linearized {u : F → ℝ} (hr : 0 < R) (hb : ∀ z, ‖z‖ < R → AtB
       ((add_le_add (hy y hy') le_rfl).trans_lt hx')
   have hg' := hR _ (Metric.mem_closedBall_self (norm_nonneg _))
   have hd (y) (hy' : y ∈ J) :=
-    ((hb y (hR y hy')).smooth.differentiableAt (by norm_num)).hasFDerivAt.sub L.hasFDerivAt
+    ((hb y (hR y hy')).smooth.differentiableAt (by norm_num)).hasFDerivAt.fun_sub L.hasFDerivAt
   have hm (y) (hy' : y ∈ J) : ‖fderiv ℝ (fun z => u z-L z) y‖ ≤ B*‖f x-g x‖ := by
     rw [(hd _ hy').fderiv]
     exact (AtBound.ball_change (fun z hz => (hb z hz).derivative) (hR y hy') hg').trans
@@ -201,7 +201,7 @@ theorem corrected {u : F → ℝ} {L : E → F →L[ℝ] ℝ}
   apply (((linearized hr hb hf hg he).lower (Nat.add_le_add_right hj n)).add
     (hl.apply_map he)).congr
   filter_upwards with x
-  simp only [ContinuousLinearMap.sub_apply]
+  simp only [_root_.sub_apply]
   ring
 
 end Vanishes

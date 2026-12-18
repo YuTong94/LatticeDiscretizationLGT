@@ -13,7 +13,7 @@ variable {I J : Type} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J]
 theorem quad_hessian (f : (I → ℝ) → ℝ) (x v : I → ℝ) :
     quad (hessian f x) v = fderiv ℝ (fderiv ℝ f) x v v := by
   have he := congrArg (fun z => fderiv ℝ (fderiv ℝ f) x z z) (expand_units v)
-  simp only [map_sum,map_smul,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,
+  simp only [map_sum,map_smul,_root_.sum_apply,_root_.smul_apply,
     smul_eq_mul,mul_sum] at he
   rw [sum_comm] at he
   refine Eq.trans ?_ he

@@ -35,7 +35,7 @@ theorem mixed_base (m : ℕ) (e : Edge) :
       (contDiff_fst.smul contDiff_snd).contDiffAt
   have hc : Parametric m (fun q : MixedData n => fun _ : Fin n → ℝ => q.2.1 e) p :=
     Parametric.const (by fun_prop)
-  simp only [displace,Pi.add_apply,sum_apply,Pi.smul_apply]
+  simp only [displace,Pi.add_apply,Finset.sum_apply,Pi.smul_apply]
   exact hc.add (Parametric.sum univ (fun j (q : MixedData n) (t : Fin n → ℝ) => t j • q.2.2 j e) h)
 
 theorem mixed_family (m s : ℕ) :
@@ -72,7 +72,7 @@ theorem mixed_move (k : ℕ) (v : Site) (q : MixedData n) (e : Edge) (i : Fin 3)
       displace (moveMixed k v q).2.1 (moveMixed k v q).2.2 t =
         moveBy ((2^k:ℕ) • v) (displace q.2.1 q.2.2 t) := by
     funext a
-    simp only [moveMixed,displace,moveBy,Pi.add_apply,sum_apply,Pi.smul_apply]
+    simp only [moveMixed,displace,moveBy,Pi.add_apply,Finset.sum_apply,Pi.smul_apply]
   simp only [mixed,hd]
   simp only [moveMixed,constraint_move]
   rfl

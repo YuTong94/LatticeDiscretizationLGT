@@ -64,7 +64,7 @@ theorem absorb_volume {A d c r : ℝ} (hd : 0 < d) (hr : 0 < r)
   refine (mul_le_mul_of_nonneg_right
     (div_le_div_of_nonneg_right (le_max_right (1:ℝ) A) (pow_nonneg hr.le 3)) (exp_pos _).le).trans ?_
   change _ ≤ r * strongTail d x
-  rw [hpow, hrx, strongTail, ← Real.exp_log h0, ← Real.exp_nat_mul,
+  rw [hpow, hrx, strongTail, ← Real.exp_log h0, ← Real.exp_natCast_mul,
     ← exp_sub, ← exp_add, ← exp_add]
   apply exp_le_exp.mpr
   push_cast

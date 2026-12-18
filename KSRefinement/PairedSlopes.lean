@@ -44,6 +44,5 @@ theorem paired_slopes (hr : 0 ≤ R) (hη : 0 ≤ η) (hd : 0 ≤ D)
   rw [heq]
   change 2 * (C*s^2) / s + (D+D)*s = (2*C+(D+D))*s
   field_simp
-  ring
 
 end KS.Smooth

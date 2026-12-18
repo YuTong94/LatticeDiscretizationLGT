@@ -1,4 +1,4 @@
-import Mathlib.Analysis.SpecialFunctions.Integrals
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -32,9 +32,9 @@ theorem convolution_split (J : ℕ) (F : ℕ → ℕ → ℝ) :
         apply sum_congr rfl
         intro i hi
         have hi' := mem_range.mp hi
-        rw [sum_eq_single (n - i), if_pos (by omega)]
+        rw [sum_eq_single (n - i), ite_eq_left (by omega)]
         · intro k _ hk
-          exact if_neg (by omega)
+          exact ite_eq_right (by omega)
         · intro hk
           exact False.elim (hk (mem_range.mpr (by omega)))
       _ = _ := by
@@ -43,7 +43,7 @@ theorem convolution_split (J : ℕ) (F : ℕ → ℕ → ℝ) :
         have hi' : ¬ i < n + 1 := fun h => hi (mem_range.mpr h)
         apply sum_eq_zero
         intro k _
-        exact if_neg (by omega)
+        exact ite_eq_right (by omega)
   rw [sum_congr rfl diag, sum_comm (s := range J), ← sum_add_distrib]
   apply sum_congr rfl
   intro i _
@@ -52,8 +52,8 @@ theorem convolution_split (J : ℕ) (F : ℕ → ℕ → ℝ) :
   intro k _
   simp only [sum_ite_eq, mem_range]
   by_cases h : i + k < J
-  · rw [if_pos h, if_neg (not_le.mpr h), add_zero]
-  · rw [if_neg h, if_pos (le_of_not_gt h), zero_add]
+  · rw [ite_eq_left h, ite_eq_right (not_le.mpr h), add_zero]
+  · rw [ite_eq_right h, ite_eq_left (le_of_not_gt h), zero_add]
 
 /-- Values of the derivatives at a single endpoint pair and slab time.
 `T j` denotes the full transport derivative of the coefficient `u j`.
@@ -159,9 +159,9 @@ theorem residual_bound (H : Transport A J M s) (L : LocalBounds A J M C s)
     apply square_bound
     intro i hi k hk
     by_cases hij : J ≤ i + k
-    · rw [if_pos hij]
+    · rw [ite_eq_left hij]
       exact term_bound hh hs hhs hB hij (L.grad i hi k hk)
-    · rw [if_neg hij, abs_zero]
+    · rw [ite_eq_right hij, abs_zero]
       exact mul_nonneg (mul_nonneg hB (pow_nonneg hh _)) (pow_nonneg hs _)
   rw [residual_eq H]
   apply (abs_sub _ _).trans

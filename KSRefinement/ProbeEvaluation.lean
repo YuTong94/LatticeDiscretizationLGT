@@ -35,7 +35,7 @@ theorem LocalField.expand {x : LogField} (h : LocalField x) :
     rw [map_sum]
     rw [sum_eq_single i]
     · change x i * (basisField i i) = x i
-      simp [basisField,lp.single_apply_self]
+      simp [basisField]
     · intro j _ hj
       change x j * (basisField j i) = 0
       rw [basisField,lp.single_apply_ne _ _ _ (Ne.symm hj),mul_zero]

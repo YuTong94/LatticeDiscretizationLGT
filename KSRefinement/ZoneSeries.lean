@@ -45,12 +45,12 @@ theorem avg_sum {κ : Type} {s : Finset κ} {f : κ → Momentum → ℂ} (hf : 
   induction s using Finset.induction_on with
   | empty => simp [avg,mean]
   | @insert i s hi ih =>
-    have hg : Continuous (fun θ => ∑ j ∈ s, f j θ) := continuous_finset_sum _ fun j _ => hf j
+    have hg : Continuous (fun θ => ∑ j ∈ s, f j θ) := continuous_finsetSum _ fun j _ => hf j
     simp only [sum_insert hi,← ih]
-    have ha := avg_sub (hf i) hg.neg
-    simp only [Pi.neg_apply,sub_neg_eq_add] at ha
+    have ha := avg_sub (hf i) hg.fun_neg
+    simp only [sub_neg_eq_add] at ha
     have hn : avg (fun θ => -∑ j ∈ s, f j θ) = -avg (fun θ => ∑ j ∈ s, f j θ) := by
-      simp only [avg,mean,Pi.neg_apply,intervalIntegral.integral_neg,mul_neg]
+      simp only [avg,mean,intervalIntegral.integral_neg,mul_neg]
     rw [hn,sub_neg_eq_add] at ha
     exact ha
 

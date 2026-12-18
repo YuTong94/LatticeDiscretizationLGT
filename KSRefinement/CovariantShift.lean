@@ -67,7 +67,7 @@ theorem up_one : up U i 1 = 1 := by
   funext y
   rw [up_apply]
   change (U y i : Quat)*1*star (U y i : Quat) = 1
-  rw [mul_one,unitary.mul_star_self_of_mem (U y i).property]
+  rw [mul_one,Unitary.mul_star_self_of_mem (U y i).property]
 
 theorem down_one : down U i 1 = 1 := by
   simpa only [up_one] using down_up U i 1

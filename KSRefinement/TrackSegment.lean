@@ -19,7 +19,7 @@ omit [NeZero N] in
 theorem staple_part (Q : Motion N) (u t : Time) (e : Link N) :
     staple (part u Q) e t = staple Q e (u*t) := by
   simp only [staple,Pi.add_apply,Pi.mul_apply,Pi.star_apply,Function.comp_apply,
-    ContinuousMap.add_apply,ContinuousMap.mul_apply,ContinuousMap.star_apply,part_at]
+    _root_.add_apply,_root_.mul_apply,ContinuousMap.star_apply,part_at]
 
 theorem compress_mul (g : Track Quat) (u t : Time) :
     (u.val^2 • compress u g) t = u.val^2 • g (u*t) := rfl

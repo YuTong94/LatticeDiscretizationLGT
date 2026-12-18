@@ -68,7 +68,6 @@ theorem quadratic_line (hf : ContDiffAt ℝ 2 f 0)
     have hn : t ≠ 0 := ht'
     simp only [smul_eq_mul,zero_add,hz,sub_zero]
     field_simp
-    ring
   refine ⟨hz,hd.deriv,?_⟩
   linarith only [tendsto_nhds_unique hl (peano_two hf hz hd.deriv)]
 

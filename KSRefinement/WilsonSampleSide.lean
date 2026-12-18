@@ -19,6 +19,7 @@ open FlowTransfer
 theorem rotate_nsmul (m : ℕ) (v : Color) : Cube.rotate (m • v) = Cube.rotate v ^ m := by
   apply Subtype.ext
   change (Cube.rotate (m • v) : Quat) = (Cube.rotate v : Quat)^m
+  let _ : NormedAlgebra ℚ Quat := .restrictScalars ℚ ℝ _
   rw [rotate_val,rotate_val,map_nsmul,NormedSpace.exp_nsmul]
 
 theorem sample_power (hn : N = M*m) (f : Data N) (z : Vertex M) (i : Fin 2) :

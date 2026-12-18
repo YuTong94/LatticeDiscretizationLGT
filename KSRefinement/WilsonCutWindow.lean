@@ -38,6 +38,8 @@ theorem controls_threshold : ∃ C, 1 ≤ C ∧ ∀ K, C ≤ K → Controls K :=
     (pow_le_pow_right₀ (ha K a).one (by decide))
   exact ⟨ha _ a,hb _ b,(le_max_right ..).trans hK,ha _ (a.trans hl),hb _ (b.trans hl)⟩
 
+attribute [local irreducible] cutTime
+
 theorem Early.late_regular (h : Early f K (cutTime K) Y) (c : Controls K)
     (hN : bend K ≤ (N:ℝ)^2) (hv : Evolves V ((N:ℝ)^2) 0)
     (hi : V (cutTime K) = links (Y (cutTime K)))

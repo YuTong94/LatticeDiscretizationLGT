@@ -100,7 +100,7 @@ theorem Within.correction_sum (h : Within p) :
   have he : lift magneticMean (dilate p) = ∑ z, lift (faceMean z) (dilate p) := by
     ext t
     have ha : Along 0 magneticMean (dilate p) := fun t => (h.dilated t).magnetic_smooth 0
-    rw [ha.eval,ContinuousMap.sum_apply,magneticMean,Path.spatial,map_sum]
+    rw [ha.eval,sum_apply,magneticMean,Path.spatial,map_sum]
     exact sum_congr rfl fun z _ => ((h.face_along 0 z).eval t).symm
   simp only [phaseCorrection,magneticRay,he,mul_sum,map_sum,faceTerm]
 

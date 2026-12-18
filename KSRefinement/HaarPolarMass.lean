@@ -47,7 +47,7 @@ theorem box_volume (h : LinkBox ρ) (hI : I ⊆ Ioi 0) (hm : MeasurableSet I) :
   have hs := hm.prod (measurableSet_ball (x := (0 : Color)) (ε := ρ))
   have hd : ∀ z ∈ I ×ˢ ball (0 : Color) ρ,
       HasFDerivWithinAt chart (fderiv ℝ chart z) (I ×ˢ ball 0 ρ) z :=
-    fun z _ => (smooth.differentiable le_rfl z).hasFDerivAt.hasFDerivWithinAt
+    fun z _ => (smooth.differentiable (by simp) z).hasFDerivAt.hasFDerivWithinAt
   have he := injective h hI
   have hp := measurable_image_of_fderivWithin hs hd he
   have hw : MeasurableSet (wedge I (patch ρ)) := by
@@ -55,7 +55,7 @@ theorem box_volume (h : LinkBox ρ) (hI : I ⊆ Ioi 0) (hm : MeasurableSet I) :
     exact coords.continuous.measurable hp
   have hv := coord_volume.measure_preimage hp.nullMeasurableSet
   rw [preimage_box h,wedge_volume hI hm hw] at hv
-  haveI : (volume : Measure Space).IsAddHaarMeasure :=
+  have : (volume : Measure Space).IsAddHaarMeasure :=
     inferInstanceAs (((volume : Measure ℝ).prod (volume : Measure Color)).IsAddHaarMeasure)
   have ht := integral_image_eq_integral_abs_det_fderiv_smul volume hs hd he (fun _ => (1:ℝ))
   simp only [setIntegral_const,smul_eq_mul,mul_one] at ht

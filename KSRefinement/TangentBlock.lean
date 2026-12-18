@@ -64,10 +64,10 @@ theorem collect_limit {I X : Type} [Fintype I] [DecidableEq X] (p : I → X)
   have he (z : I) : Tendsto (fun t : ℝ => (if p z = x then F t z else 0) / t^n)
       (𝓝[≠] 0) (𝓝 (if p z = x then G z else 0)) := by
     by_cases hz : p z = x
-    · simpa only [if_pos hz] using h z
-    simp only [if_neg hz,zero_div]
+    · simpa only [ite_eq_left hz] using h z
+    simp only [ite_eq_right hz,zero_div]
     exact tendsto_const_nhds
-  refine ((tendsto_finset_sum univ (fun z _ => he z)).const_mul c).congr'
+  refine ((tendsto_finsetSum univ (fun z _ => he z)).const_mul c).congr'
     (Eventually.of_forall fun t => ?_)
   simp only [collectAt,mul_div_assoc,Finset.sum_div]
 

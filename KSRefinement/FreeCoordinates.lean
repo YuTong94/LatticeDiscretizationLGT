@@ -44,7 +44,7 @@ variable [NeZero N] [NeZero T]
 
 theorem squeeze_inflate (X : FreeCoords N T s) : squeeze N T s (inflate X) = X := by
   funext e
-  simp only [squeeze,inflate,project_site,Prod.mk.eta,dif_neg e.2]
+  simp only [squeeze,inflate,project_site,Prod.mk.eta,dite_eq_right e.2]
 
 theorem inflate_squeeze {Z : Coordinates} (hp : PeriodicCoords N T Z)
     (hz : TreeZero s Z) : inflate (squeeze N T s Z) = Z := by
@@ -61,7 +61,7 @@ theorem inflate_tree (hs : 0 < s) (hn : s ∣ N) (ht : s ∣ T)
   rintro ⟨x,i⟩ hi
   have he : isTree s (project N T x,i) :=
     (isTree_of_project hs hn ht (project_site _) i).mpr hi
-  simp only [inflate,dif_pos he]
+  simp only [inflate,dite_eq_left he]
 
 theorem realize_fixed (hs : 0 < s) (hn : s ∣ N) (ht : s ∣ T)
     (B : Links) (X : FreeCoords N T s) : Fixed s (realize s B (inflate X)) := by

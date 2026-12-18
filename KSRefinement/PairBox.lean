@@ -101,7 +101,6 @@ theorem near_comparison (hv : VertexMatch q ε C v u d) (hc : 0 ≤ C) (he : 0 �
     (g := fun _ => cost C (n+1) * ε) fun w _ => ?_).trans_eq ?_)
   · have hw : anchor' ((transport e 5 (n+1) w) 0).1.val = y ↔ anchor (w 0).1.val = x :=
       (ha (w 0).1).symm
-    dsimp only
     rw [if_congr hw rfl rfl]
     split
     · exact contribution_match hv he hc (transport_related e hq w) m

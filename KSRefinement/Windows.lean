@@ -58,12 +58,12 @@ private theorem raw_variation (i j : Y) :
     have hb := pow_le_pow_left₀ (abs_nonneg _) ha 2
     rw [sq_abs] at hb
     by_cases hi : dist i a < M
-    · rw [if_pos hi]
+    · rw [ite_eq_left hi]
       exact hb.trans (le_add_of_nonneg_right (by split <;> positivity))
-    rw [if_neg hi, zero_add]
+    rw [ite_eq_right hi, zero_add]
     by_cases hj : dist j a < M
-    · rwa [if_pos hj]
-    rw [if_neg hj, tentWeight, tentWeight, max_eq_right (sub_nonpos.mpr (not_lt.mp hi)),
+    · rwa [ite_eq_left hj]
+    rw [ite_eq_right hj, tentWeight, tentWeight, max_eq_right (sub_nonpos.mpr (not_lt.mp hi)),
       max_eq_right (sub_nonpos.mpr (not_lt.mp hj))]
     simp
   refine (sum_le_sum (s := univ) fun a _ => h a).trans_eq ?_

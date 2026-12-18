@@ -16,7 +16,7 @@ theorem vertex_coordinate (ξ : Momentum) (i : Dir) :
     vertex N ξ ≤ ‖box N (ξ i)‖^2 := by
   rw [vertex,← mul_prod_erase _ _ (mem_univ i)]
   apply mul_le_of_le_one_right (sq_nonneg _)
-  exact prod_le_one (fun _ _ => sq_nonneg _) fun j _ =>
+  exact prod_le_one₀ (fun _ _ => sq_nonneg _) fun j _ =>
     pow_le_one₀ (norm_nonneg _) (box_norm_le hN (ξ j))
 
 theorem vertex_component (θ : Momentum) (m : Alias N) (i : Dir) :
@@ -91,7 +91,7 @@ theorem full_bound (K : Links N →L[ℂ] Links N) (x : Links N) (z : Vector) :
   refine (norm_add_le _ _).trans (add_le_add ?_ ?_)
   · have hh := norm_sub_le (fixed θ K x + Lstar N θ z) (Lstar N θ z)
     rw [add_sub_cancel_right] at hh
-    exact hh.trans (add_le_add_left (contractLstar hN hθ _) _)
+    exact hh.trans (add_le_add_right (contractLstar hN hθ _) _)
   exact (grad_star hN θ _).trans ((mul_le_mul_of_nonneg_left
     (coefficient_div hN hθ _) (by norm_num : (0:ℝ) ≤ 4)).trans_eq (by ring))
 

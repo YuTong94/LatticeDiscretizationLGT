@@ -30,8 +30,8 @@ theorem LogError.domination [IsFiniteMeasure μ] [IsFiniteMeasure ν]
 theorem restrict_le_cond (ξ : Measure X) [IsProbabilityMeasure ξ] (G : Set X) :
     ξ.restrict G ≤ cond ξ G := by
   refine Measure.le_iff'.mpr fun s => ?_
-  rw [ProbabilityTheory.cond,Measure.smul_apply,smul_eq_mul]
-  exact le_mul_of_one_le_left (zero_le _) (ENNReal.one_le_inv.mpr prob_le_one)
+  rw [ProbabilityTheory.cond,_root_.smul_apply,smul_eq_mul]
+  exact le_mul_of_one_le_left bot_le (ENNReal.one_le_inv.mpr prob_le_one)
 
 def Endpoint (ξ : Measure X) (G : Set X) (p : X → Y) (ρ : Measure Y) (g : Y → ℝ) (ε : ℝ) :=
   ξ G ≠ 0 → ∃ f : Y → ℝ, Comparison.NormalizedDensity ((cond ξ G).map p) ρ f ∧ LogError ε f g
@@ -44,7 +44,7 @@ theorem Endpoint.domination [IsProbabilityMeasure ν] (h : Endpoint ξ G p ρ g 
   by_cases hz : ξ G = 0
   · rw [Measure.restrict_eq_zero.mpr hz,Measure.map_zero]
     exact bot_le
-  letI := cond_isProbabilityMeasure hz
+  let := cond_isProbabilityMeasure hz
   obtain ⟨f,hf,h⟩ := h hz
   exact (Measure.map_mono (restrict_le_cond ξ G) hp).trans (h.domination hf hg)
 

@@ -31,7 +31,7 @@ theorem local_root_decay (hm : 0 < μ) (n : ℕ) (hd : 0 ≤ D) (he : 0 < ε) :
   let d := dist (finePos N T k i) (rootPos N T k z)
   rcases le_total d L with h|h
   · have hn : NearAt (rootPos N T k z) R u B B' :=
-      hb.recenter (by rw [dist_comm]; exact add_le_add_left h R) le_rfl
+      hb.recenter (by rw [dist_comm]; exact add_le_add_right h R) le_rfl
     exact (hr N T k B B' z hn hv ha m).trans (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_left (exp_le_exp.mpr (mul_le_mul_of_nonpos_left h
         (neg_nonpos.mpr hp.le))) he.le) (by positivity))
@@ -59,7 +59,7 @@ theorem free_sum (A : Interaction S) (hA : A.Regular) (m : ℕ) {t : ℝ} (ht : 
     simp only [f,freeEnergy,rootedTotal,Function.comp_apply,clippedRoot,
       clipped_inside B (mem_ball_zero_iff.mp hx)]
   have hs (z) (_ : z ∈ univ) : ContDiff ℝ n (f z) := (hc N T k B (hv m) ht z).1
-  rw [iterated_eq he,iteratedFDeriv_sum hs,sum_apply,ContinuousMultilinearMap.sum_apply]
+  rw [iterated_eq he,iteratedFDeriv_sum hs,Finset.sum_apply,_root_.sum_apply]
 
 theorem free_locality (A : Interaction S) (hA : A.Regular) (k n : ℕ) (he : 0 < ε) :
     ∃ R u : ℝ, 0 < R ∧ 0 < u ∧ ∀ N T, ∀ [NeZero N] [NeZero T], ∀ B B' i,

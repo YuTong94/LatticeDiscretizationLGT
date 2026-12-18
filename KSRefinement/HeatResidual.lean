@@ -44,15 +44,15 @@ theorem integrated_error {U : Config N} {f g : Config N → ℝ} (ht : 0 < t)
   have he := fun e => hi (h.cont e)
   let A := (Micro.edges N:ℝ)*L
   refine (abs_integral_le_integral_abs).trans
-    ((integral_mono (hi hg).abs (((hi hf).const_mul A).add (integrable_finset_sum univ fun i _ => he i))
+    ((integral_mono (hi hg).abs (((hi hf).const_mul A).add (integrable_finsetSum univ fun i _ => he i))
       fun W => ?_).trans ?_)
   · have hn : 0 ≤ K W := B.nonnegative ht U W
     change |K W * g W| ≤ A * (K W * f W) + ∑ e, K W * h.B e W
     rw [abs_mul,abs_of_nonneg hn,← mul_sum,mul_left_comm,← mul_add]
     exact mul_le_mul_of_nonneg_left (h.upper W) hn
   simp only [Pi.add_apply]
-  rw [integral_add ((hi hf).const_mul A) (integrable_finset_sum univ fun i _ => he i),
-    integral_const_mul,integral_finset_sum univ fun i _ => he i]
+  rw [integral_add ((hi hf).const_mul A) (integrable_finsetSum univ fun i _ => he i),
+    integral_const_mul,integral_finsetSum univ fun i _ => he i]
   exact (add_le_add le_rfl (sum_le_sum fun e _ => B.collar ht U e hr hf (h.cont e)
     hp (h.nonneg e) hc (h.repair e))).trans_eq (by
       rw [sum_const,card_univ,nsmul_eq_mul]

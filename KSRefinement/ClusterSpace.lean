@@ -1,5 +1,5 @@
 import KSRefinement.ClusterContract
-import Mathlib.Analysis.NormedSpace.OperatorNorm.Bilinear
+import Mathlib.Analysis.Normed.Operator.Bilinear
 
 /-!
 # Normed space of exponentially summable kernels
@@ -79,7 +79,7 @@ private theorem scale_norm (c : ℝ) (f : Kernel D μ I) : ‖c • f‖ = ‖c�
 
 variable [Nonempty I]
 
-def core : NormedSpace.Core ℝ (Kernel D μ I) where
+theorem core : NormedSpace.Core ℝ (Kernel D μ I) where
   norm_nonneg f := f.bounded.nonneg
   norm_smul := scale_norm
   norm_triangle f g := norm_le (f.bounded.add g.bounded)

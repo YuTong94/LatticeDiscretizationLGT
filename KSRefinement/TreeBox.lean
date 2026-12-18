@@ -82,7 +82,7 @@ theorem tree_match (hz : Fits N T (R+1)) (hy : Fits M P R) (z : Point N T) (y : 
     Agrees z y R (Axial.gauge (patchFrame z B)⁻¹ B)
       (lift (periodic y (treeInput R (site z) B))) := by
   intro e he
-  rw [frame_read hz z B e he,periodic_read hy _ _ _ he,treeInput,if_pos he]
+  rw [frame_read hz z B e he,periodic_read hy _ _ _ he,treeInput,ite_eq_left he]
   exact (rotate_angle (((h.tree hd _ e).trans (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_left he zero_le_two) hd)).trans_lt hc)).symm
 

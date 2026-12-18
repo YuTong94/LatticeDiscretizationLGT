@@ -33,7 +33,7 @@ theorem decode (h : TrimBounds R d δ ε ω ℓ u)
     (hu : d.Valid N T k (coarseField B) δ f x)
     {y : Source N T k → ℝ} (hy : y ∈ R.region B b ω) :
     freeMap k B d u f x (centeredMorse f x y) = R.readout B y := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hs := h.toSliceBounds
   have hm := h.no_trim hc hB hb hu hy
   have he := (hu.2.coordinates (d := d)).recover (hs.inside hc hB hu hb hy).le
@@ -53,7 +53,7 @@ theorem overlap (h : TrimBounds R d δ ε ω (2*d.inverse*Shell.radius z t) u)
       Shell.Overlap (R.freeLaw B V b t (f x)) t.toNNReal
         (Shell.potential v 5 t.toNNReal) s a (freeMap k B d u f x) ∧
       Shell.box _ (Shell.radius z t) ⊆ s ∧ Shell.box _ z ⊆ a := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hs := h.toSliceBounds
   have hh := R.valid.localChart (hs.output hc) hB
   have hpos : 0 < Shell.radius z t := by unfold Shell.radius; positivity

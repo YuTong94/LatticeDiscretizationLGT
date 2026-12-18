@@ -61,7 +61,7 @@ theorem mono (hc : 2*c ≤ σ^2) {W : (Fine N T k → SU2) → ℝ} (hv : V ≤ 
   · simp only [outputValue,indicator_of_mem he]
     exact fiberContent_mono (h.localChart hc he).chart h.size.box h.size.outer
       (freeReference k B) t hv
-  simp only [outputValue,indicator_of_not_mem he,le_refl]
+  simp only [outputValue,indicator_of_notMem he,le_refl]
 
 theorem output_limit (hc : 2*c ≤ σ^2) (t : ℝ≥0)
     {W : ℕ → (Fine N T k → SU2) → ℝ} (hw : OpenApprox (retainedFree N T k b) V W)
@@ -72,7 +72,7 @@ theorem output_limit (hc : 2*c ≤ σ^2) (t : ℝ≥0)
   · simp only [outputValue,indicator_of_mem he]
     exact fiberContent_limit (h.localChart hc he).chart h.size.box h.size.outer
       (freeReference k B) t hw
-  simp only [outputValue,indicator_of_not_mem he]
+  simp only [outputValue,indicator_of_notMem he]
   exact tendsto_const_nhds
 
 theorem sharp (hb : 2*b ≤ σ^2) (hc : 2*c ≤ σ^2)

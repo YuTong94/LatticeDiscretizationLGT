@@ -108,7 +108,7 @@ theorem equilibrium (hA : A.Regular) :
   have hg := h N T _ m (by norm_num : |(0:ℝ)| ≤ 1) hd (hδ.trans (min_le_right ..)) hB _ hz
   refine le_trans ?_ (mul_le_mul_of_nonneg_right (le_max_right ..) hd)
   exact (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (hg.trans
-    (mul_le_mul_of_nonneg_left (add_le_add_left hw δ) hf)) zero_le_two) hp.le).trans_eq
+    (mul_le_mul_of_nonneg_left (add_le_add_right hw δ) hf)) zero_le_two) hp.le).trans_eq
       (by ring)
 
 end Tile.ShellChart

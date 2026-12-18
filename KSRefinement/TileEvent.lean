@@ -51,15 +51,17 @@ theorem bad_local {U V : Links} (d : ℝ) (k : ℕ) (c : Site)
   exact ⟨x,i,j,hs,by rwa [he hs]⟩
 
 theorem cost_continuous : Continuous cost :=
-  continuous_const.sub (Quaternion.continuous_re.comp continuous_subtype_val)
+  continuous_const.sub (Quaternion.continuous_re.comp continuous_subtypeVal)
 
-theorem face_continuous (x : Site) (i j : Fin 3) : Continuous (fun U => face U x i j) :=
-  (((continuous_apply (x,i)).mul (continuous_apply (step x i,j))).mul
-    (continuous_apply (step x j,i)).inv).mul (continuous_apply (x,j)).inv
+theorem face_continuous (x : Site) (i j : Fin 3) : Continuous (fun U => face U x i j) := by
+  unfold face
+  have h (e : Edge) : Continuous (fun U : Links => U e) := continuous_apply e
+  exact (((h (x,i)).fun_mul (h (step x i,j))).fun_mul
+    (h (step x j,i)).fun_inv).fun_mul (h (x,j)).fun_inv
 
 theorem measurable_bad (d : ℝ) (c : Site) : MeasurableSet (bad d c) := by
   unfold bad
-  simp only [Set.setOf_exists]
+  simp only [Set.ofPred_exists]
   refine MeasurableSet.iUnion fun x => MeasurableSet.iUnion fun i =>
     MeasurableSet.iUnion fun j => ?_
   by_cases h : Square (innerCube c) x i j
@@ -69,7 +71,7 @@ theorem measurable_bad (d : ℝ) (c : Site) : MeasurableSet (bad d c) := by
 
 theorem measurable_good (d : ℝ) : MeasurableSet (good d) := by
   unfold good
-  simp only [Set.setOf_forall]
+  simp only [Set.ofPred_forall]
   exact MeasurableSet.iInter fun x => MeasurableSet.iInter fun i => MeasurableSet.iInter fun j =>
     measurableSet_lt (cost_continuous.comp (face_continuous x i j)).measurable measurable_const
 
@@ -80,11 +82,11 @@ theorem bad_disjoint (d : ℝ) (c : Site) : Disjoint (bad d c) (good d) := by
 
 theorem good_gauge (d : ℝ) (g : Frame) (U : Links) :
     Axial.gauge g U ∈ good d ↔ U ∈ good d := by
-  simp only [good,Set.mem_setOf_eq,face_gauge,cost_conj]
+  simp only [good,Set.mem_ofPred_eq,face_gauge,cost_conj]
 
 theorem bad_gauge (d : ℝ) (c : Site) (g : Frame) (U : Links) :
     Axial.gauge g U ∈ bad d c ↔ U ∈ bad d c := by
-  simp only [bad,Set.mem_setOf_eq,face_gauge,cost_conj]
+  simp only [bad,Set.mem_ofPred_eq,face_gauge,cost_conj]
 
 theorem cube_add {x c : Site} {a b : ℤ} (hx : x ∈ cube c a b) (v : Site) :
     v+x ∈ cube (v+c) a b := by

@@ -36,17 +36,17 @@ theorem zero (r : L → ℕ) (μ ν : ℝ) (n : ℕ) :
 theorem add (h : SameTensor r μ ν v w) (g : SameTensor r μ ν v' w') :
     SameTensor r μ ν (v+v') (w+w') := by
   intro z
-  simp only [lp.coeFn_add,Pi.add_apply,add_mul,h z,g z]
+  simp only [FunLike.coe_add,Pi.add_apply,add_mul,h z,g z]
 
 theorem sub (h : SameTensor r μ ν v w) (g : SameTensor r μ ν v' w') :
     SameTensor r μ ν (v-v') (w-w') := by
   intro z
-  simp only [lp.coeFn_sub,Pi.sub_apply,sub_mul,h z,g z]
+  simp only [FunLike.coe_sub,Pi.sub_apply,sub_mul,h z,g z]
 
 theorem smul (h : SameTensor r μ ν v w) (c : ℝ) :
     SameTensor r μ ν (c • v) (c • w) := by
   intro z
-  simp only [lp.coeFn_smul,Pi.smul_apply,smul_eq_mul,mul_assoc,h z]
+  simp only [FunLike.coe_smul,Pi.smul_apply,smul_eq_mul,mul_assoc,h z]
 
 theorem sum {ι : Type} (s : Finset ι) {V W : ι → Coeff L n}
     (h : ∀ i ∈ s, SameTensor r μ ν (V i) (W i)) :

@@ -35,7 +35,6 @@ theorem mode_formula (hc : 0 < c) (X : Frequency N T → Links M) (p : Index N T
   rw [modeAction,mul_comm (2:ℝ),mul_assoc,Slab.action_eq _ hc]
   unfold weight cycle
   field_simp
-  ring
 
 theorem action_value (hc : 0 < c) (X : Frequency N T → Links M) :
     2 * (M:ℝ)^2 * action c X =

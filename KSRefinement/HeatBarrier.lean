@@ -32,7 +32,7 @@ theorem barrier_deriv (N : ℕ) [NeZero N] (hb : 0 < b) (C : ℝ) (hu : 0 ≤ u)
   have h : HasDerivAt (length N) (1/(2*length N u)) u :=
     ((hasDerivAt_id' u).add_const (mesh N ^ 2)).sqrt (by dsimp; positivity)
   have hl := length_pos N hu
-  convert (h.div (h.const_add b) (by positivity)).const_mul (8*C*b) using 1
+  convert! (h.div (h.const_add b) (by positivity)).const_mul (8*C*b) using 1
   unfold slope
   field_simp
   ring

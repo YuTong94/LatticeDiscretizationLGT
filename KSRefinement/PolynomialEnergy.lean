@@ -34,8 +34,8 @@ variable {F G : Config N → SU2} {d k : ℕ}
 
 theorem inv (h : Transport d F) : Transport d (fun U => (F U)⁻¹) := by
   have he (U : Config N) : ((F U)⁻¹ : SU2).val = star (F U).val := rfl
-  constructor <;> simp only [he,Quaternion.star_re,Quaternion.star_imI,Quaternion.star_imJ,
-    Quaternion.star_imK,Complex.ofReal_neg]
+  constructor <;> simp only [he,Quaternion.re_star,Quaternion.imI_star,Quaternion.imJ_star,
+    Quaternion.imK_star,Complex.ofReal_neg]
   · exact h.re
   · exact (space N d).neg_mem h.i
   · exact (space N d).neg_mem h.j
@@ -45,8 +45,8 @@ theorem mul (a : Transport d F) (b : Transport k G) : Transport (d+k) (fun U => 
   have he (U : Config N) : (F U * G U).val = (F U).val * (G U).val := rfl
   let add := @Submodule.add_mem ℂ (Wave N) _ _ _ (space N (d+k))
   let sub := @Submodule.sub_mem ℂ (Wave N) _ _ _ (space N (d+k))
-  constructor <;> simp only [he,Quaternion.mul_re,Quaternion.mul_imI,Quaternion.mul_imJ,
-    Quaternion.mul_imK,Complex.ofReal_add,Complex.ofReal_sub,Complex.ofReal_mul]
+  constructor <;> simp only [he,Quaternion.re_mul,Quaternion.imI_mul,Quaternion.imJ_mul,
+    Quaternion.imK_mul,Complex.ofReal_add,Complex.ofReal_sub,Complex.ofReal_mul]
   · exact sub (sub (sub (mul_mem a.re b.re) (mul_mem a.i b.i)) (mul_mem a.j b.j))
       (mul_mem a.k b.k)
   · exact sub (add (add (mul_mem a.re b.i) (mul_mem a.i b.re)) (mul_mem a.j b.k))
@@ -85,7 +85,7 @@ theorem potential_mem (G a : ℝ) :
   exact (space N 4).smul_mem ((4 / (G*a^2) : ℝ) : ℂ) energy_mem
 
 theorem potential_cont (G a : ℝ) : Continuous (potential (N := N) G a) :=
-  by simpa using Complex.continuous_re.comp (cont (potential_mem (N := N) G a))
+  by simpa using! Complex.continuous_re.comp (cont (potential_mem (N := N) G a))
 
 theorem potential_nonneg {G a : ℝ} (hG : 0 < G) (U : Config N) : 0 ≤ potential G a U :=
   mul_nonneg (by positivity) (energy_nonneg U)

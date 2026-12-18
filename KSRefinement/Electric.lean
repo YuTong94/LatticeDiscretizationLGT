@@ -46,7 +46,8 @@ theorem form (G : ℝ) (p q : core N) :
   have h (e : Link N) (j : Fin 3) :
       ⟪p,derivative e j (derivative e j q)⟫_ℂ = -⟪derivative e j p,derivative e j q⟫_ℂ :=
     skew _ _ _ _
-  rw [K_apply,inner_smul_right]
+  rw [K_apply]
+  refine (inner_smul_right p _ ((G/2 : ℝ) : ℂ)).trans ?_
   simp only [inner_sum,inner_neg_right,h,Finset.sum_neg_distrib,neg_neg]
 
 theorem K_symmetric (G : ℝ) : (K (N := N) G).IsSymmetric := by

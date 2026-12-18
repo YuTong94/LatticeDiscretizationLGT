@@ -23,9 +23,9 @@ def overflow (R : Route N T n k) := ⋃ i : Fin R.J, R.excess i
 
 theorem measurable_overflow (R : Route N T n k) : MeasurableSet R.overflow := by
   refine MeasurableSet.iUnion fun i => ?_
-  rw [excess,setOf_exists]
+  rw [excess,ofPred_exists]
   exact MeasurableSet.iUnion fun a =>
-    measurableSet_le measurable_const (((measurable_pi_apply a).comp (measurable_pi_apply i)).abs)
+    measurableSet_le measurable_const (show Measurable (fun x : R.Inputs => |x i a|) by fun_prop)
 
 theorem below_limit {x : R.Inputs} (hx : x ∉ R.overflow) (i : Fin R.J) :
     ‖x i‖ < R.limit i := by
@@ -58,7 +58,7 @@ theorem excess_le (R : Route N T n k) (i : Fin R.J) :
   have he : R.limit i ^ 2 = R.spacing i ^ (-1/100:ℝ) := by
     rw [limit,← Real.rpow_mul_natCast hr.le]
     norm_num
-  rw [excess,setOf_exists]
+  rw [excess,ofPred_exists]
   refine (measureReal_iUnion_fintype_le _).trans ?_
   apply (Finset.sum_le_sum (fun a _ => gaussian_tail (R.single_law i a) ht)).trans
   rw [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,he,levelCost,

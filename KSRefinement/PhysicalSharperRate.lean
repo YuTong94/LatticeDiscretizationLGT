@@ -15,18 +15,19 @@ open Filter Real
 open scoped Classical
 set_option synthInstance.maxSize 4096
 variable {N : ℕ} [NeZero N] (p : PhysicalParameters N) (γ : List Wilson.Rectangle)
+attribute [local irreducible] Stability.amplitude
 
 theorem sharper_pair :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∀ᶠ n : ℕ in atTop, ∀ m ≥ n,
       |p.model.correlation γ n - p.model.correlation γ m| ≤
         C * exp (-c * (level N n)^TerminalScale.exponent) := by
   obtain ⟨T,hT,ht⟩ := p.short_eventually.exists
-  letI : NeZero T := ⟨hT.ne'⟩
+  let : NeZero T := ⟨hT.ne'⟩
   obtain ⟨R,_⟩ := p.trajectory_exists ht 0
   obtain ⟨A,q,K,D,hA,hq,hK,hobs⟩ := R.observable_cost γ
   obtain ⟨L,hL,hlaw⟩ := R.grid K D hK
   let B := Stability.amplitude A
-  have hB : 0 < B := Stability.amplitude_pos (one_le_two.trans hA)
+  have hB := Stability.amplitude_pos (one_le_two.trans hA)
   let W := A+3+2*(1+A*A)
   have hW : 0 < W := by unfold W; linarith [mul_self_nonneg A]
   let c := TerminalScale.rate q B R.S.k

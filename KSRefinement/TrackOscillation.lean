@@ -56,6 +56,7 @@ theorem Core.offset_lt (h : Core p) (e : Link N) : ‖offset p e‖ < 1/4096 :=
 
 def shift (p : Data N) (e : Link N) (v : Quat) := p + atLink e (v - offset p e)
 
+omit [NeZero N] in
 theorem shift_deriv (p : Data N) (e : Link N) (u : Quat) :
     HasFDerivAt (shift p e) (atLink e) u :=
   (((atLink e).hasFDerivAt.comp u ((hasFDerivAt_id u).sub_const (offset p e))).const_add p)
@@ -99,9 +100,9 @@ theorem shift_take (U W V : Config N) (e : Link N) (s : ℝ) :
   rw [shift_at]
   by_cases he : l = e
   · subst l
-    rw [if_pos rfl,offset]
+    rw [ite_eq_left rfl,offset]
     exact add_sub_cancel _ _
-  simp only [if_neg he,inputs,base,Bond.take,Prod.mk.eta]
+  simp only [ite_eq_right he,inputs,base,Bond.take,Prod.mk.eta]
 
 def Columns (H : Data N → ℝ) (C : ℝ) :=
   ∀ ⦃p⦄, Core p → ∀ e, AtBound 1 (column H e) p C

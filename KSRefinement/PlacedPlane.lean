@@ -53,7 +53,7 @@ theorem between {x c p s : ℤ} (hp : 0 < p) (hs : 0 ≤ s)
   refine ⟨q,?_⟩
   have he : (x-c)%(2*p) = x-c-2*p*q := by
     unfold q
-    have := Int.emod_add_ediv (x-c) (2*p)
+    have := Int.emod_add_mul_ediv (x-c) (2*p)
     omega
   have hu : (x-c)%(2*p)+1 ≤ p := by omega
   rw [he] at hl hu

@@ -11,7 +11,7 @@ variable {N : ℕ} [NeZero N] {U : Config N} {A B : ℝ}
 theorem plaquette_gap (a b d c : SU2) :
     ‖(a : Quat)*b*star ((d : Quat)*c)-1‖ = ‖(a : Quat)*b-(d : Quat)*c‖ := by
   have he : (d : Quat)*c*star ((d : Quat)*c) = 1 :=
-    unitary.mul_star_self_of_mem (d*c).property
+    Unitary.mul_star_self_of_mem (d*c).property
   rw [← he,← sub_mul,norm_mul,norm_star,norm_mul (d:Quat),Block.norm_unit,Block.norm_unit,
     one_mul,mul_one]
 

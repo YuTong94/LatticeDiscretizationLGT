@@ -56,10 +56,10 @@ theorem shell_mass (ha : 0 < a) (hab : a ≤ b) :
     volume.real (shell (Ioc a b)) = ∫ r in Ioc a b, 2*π^2*r^3 := by
   have he : shell (Ioc a b) = closedBall (0:Q) b \ closedBall 0 a := by
     ext x
-    simp [shell,mem_closedBall_zero_iff,and_comm]
+    simp [shell,and_comm]
   have hh : (volume : Measure Q) (closedBall 0 a) ≤ volume (closedBall (0:Q) b) :=
     measure_mono (closedBall_subset_closedBall hab)
-  rw [he,Measure.real_def,measure_diff (closedBall_subset_closedBall hab) measurableSet_closedBall.nullMeasurableSet
+  rw [he,Measure.real_def,measure_sdiff (closedBall_subset_closedBall hab) measurableSet_closedBall.nullMeasurableSet
     measure_closedBall_lt_top.ne,ENNReal.toReal_sub_of_le hh measure_closedBall_lt_top.ne]
   change volume.real (closedBall (0:Q) b) - volume.real (closedBall (0:Q) a) = _
   rw [four_ball (ha.trans_le hab),four_ball ha,integral_const_mul,

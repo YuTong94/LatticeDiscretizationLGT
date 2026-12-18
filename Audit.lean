@@ -1,5 +1,5 @@
 import KSRefinement
-import Lean.Util.CollectAxioms
+import ProofDependencies
 
 /-!
 # Main statement and dependencies
@@ -1916,8 +1916,8 @@ set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   let mut ns : Array Name := #[]
-  let mut modules := 0
-  let mut theorems := 0
+  let mut modules : Nat := 0
+  let mut theorems : Nat := 0
   for m in env.header.moduleNames, d in env.header.moduleData do
     if (`KSRefinement).isPrefixOf m && m != `KSRefinement then
       modules := modules + 1
@@ -3750,29 +3750,26 @@ run_cmd do
     `KS.Paper.regular_comparison,
     `KS.Model.physical_trace_refinement]
   -- Check that the precise heat-time estimate belongs to the proof of (P).
-  let paperCheck : CollectAxioms.M Unit := CollectAxioms.collect `KS.Paper.theorem_P
-  let (_, paperState) := (paperCheck.run env).run {}
-  unless paperState.visited.contains `KS.SpatialFlow.Local.heat_to_loops do
+  let (paper, _) ← ofExcept (proofDependencies env #[`KS.Paper.theorem_P])
+  unless paper.contains `KS.SpatialFlow.Local.heat_to_loops do
     throwError "The proof of (P) no longer uses the Wilson comparison (H2)"
-  let mainCheck : CollectAxioms.M Unit := mainProofs.forM CollectAxioms.collect
-  let (_, mainState) := (mainCheck.run env).run {}
+  let (main, mainAxioms) ← ofExcept (proofDependencies env mainProofs)
   let optionalModules := #[`KSRefinement.Response, `KSRefinement.Tilt, `KSRefinement.RoundedResponse,
     `KSRefinement.ResponseTV, `KSRefinement.Interpolation, `KSRefinement.ResponseConvergence]
   for m in env.header.moduleNames, d in env.header.moduleData do
     if optionalModules.contains m then
       for c in d.constants do
-        if mainState.visited.contains c.name then
+        if main.contains c.name then
           throwError "Unexpected dependency on the optional response argument at {c.name}"
   for n in #[`KS.Model.response_trace_refinement, `KS.PhysicalParameters.response_trace_refinement] do
-    if mainState.visited.contains n then
+    if main.contains n then
       throwError "Unexpected dependency on {n}"
   for n in mainProofs do
-    unless ns.contains n && (env.checked.get.find? n).any (·.isTheorem) do
+    unless ns.contains n && (env.toKernelEnv.find? n).any (·.isTheorem) do
       throwError "Missing main theorem {n}"
-  logInfo m!"Checked {mainProofs.size} main proofs independently of Section 11. Axioms used {mainState.axioms}"
-  let go : CollectAxioms.M Unit := ns.forM CollectAxioms.collect
-  let (_, s) := (go.run env).run {}
-  for a in s.axioms do
+  logInfo m!"Checked {mainProofs.size} main proofs independently of Section 11. Axioms used {mainAxioms.toList}"
+  let (_, allAxioms) ← ofExcept (proofDependencies env ns)
+  for a in allAxioms do
     unless #[`propext, `Classical.choice, `Quot.sound].contains a do
       throwError "Unexpected axiom {a}"
-  logInfo m!"Checked {ns.size} safe declarations, including generated declarations and {theorems} theorem entries, across {modules} modules. Axioms used {s.axioms}"
+  logInfo m!"Checked {ns.size} safe declarations, including generated declarations and {theorems} theorem entries, across {modules} modules. Axioms used {allAxioms.toList}"

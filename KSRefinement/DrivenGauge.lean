@@ -55,7 +55,7 @@ theorem driven_gauge (r : ℝ) (hab : a < b) (hp : ContinuousOn p (Icc a b))
   obtain ⟨χ,hχ,hc,he⟩ := GlobalODE.cutoff ((isCompact_Icc.image_of_continuousOn hp).prod
     (isCompact_closedBall (0 : Section N) 1))
   let v : F × Section N → Section N := fun z => r • (w z * z.2)
-  have hv : ContDiff ℝ 1 v := contDiff_const.smul (hw.mul contDiff_snd)
+  have hv : ContDiff ℝ 1 v := contDiff_const.fun_smul (hw.mul contDiff_snd)
   obtain ⟨u,hu,hd⟩ := GlobalODE.driven (hχ.smul hv) hc.smul_right hp hab.le (1 : Section N)
   have ho (z : F × Section N) (x : Vertex N) : ⟪z.2 x,(χ • v) z x⟫ = 0 := by
     change ⟪z.2 x,χ z • r • (w z x * z.2 x)⟫ = 0
@@ -64,11 +64,11 @@ theorem driven_gauge (r : ℝ) (hab : a < b) (hp : ContinuousOn p (Icc a b))
   have hz {t : ℝ} (ht : t ∈ Icc a b) (x : Vertex N) : u t x ∈ unitary Quat := by
     have hh : Quaternion.normSq (u t x) = 1 := by
       rw [Quaternion.normSq_eq_norm_mul_self,hn ht,one_mul]
-    simp [unitary.mem_iff,Quaternion.star_mul_self,Quaternion.self_mul_star,hh]
+    simp [Unitary.mem_iff,Quaternion.star_mul_self,Quaternion.self_mul_star,hh]
   let g : ℝ → Gauge N := fun t x => if ht : t ∈ Icc a b then ⟨u t x,hz ht x⟩ else 1
   have hg (t : ℝ) (ht : t ∈ Icc a b) : frame (g t) = u t := by
     funext x
-    simp only [frame,g,dif_pos ht]
+    simp only [frame,g,dite_eq_left ht]
   refine ⟨g,?_,fun t ht x => ?_⟩
   · funext x
     exact Subtype.ext (congrFun ((hg a (left_mem_Icc.mpr hab.le)).trans hu) x)

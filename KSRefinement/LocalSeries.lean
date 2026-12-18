@@ -55,7 +55,7 @@ theorem series {ι : Type} [CompleteSpace F] {s : Set E} (hs : IsOpen s) (hc : I
   | succ n ih =>
     have hb (i y) (hy : y ∈ s) := (hf i y hy).value
     have hm (y) (hy : y ∈ s) : Summable (fun i => f i y) :=
-      Summable.of_norm_bounded u hu (fun i => hb i y hy)
+      Summable.of_norm_bounded hu (fun i => hb i y hy)
     have hd (y) (hy : y ∈ s) : HasFDerivAt (fun z => ∑' i, f i z)
         (∑' i, fderiv ℝ (f i) y) y :=
       hasFDerivAt_tsum_of_isPreconnected (f' := fun i => fderiv ℝ (f i)) hu hs hc

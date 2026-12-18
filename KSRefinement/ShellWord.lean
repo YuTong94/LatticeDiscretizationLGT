@@ -37,8 +37,8 @@ omit [Fintype J] in
 theorem entry_mul {μ : Measure (Row J)} {w : Fin n → J} (hi : Integrable (entry w) μ)
     {F : Row J → ℝ} (hf : Bounded F) : Integrable (fun x => entry w x * F x) μ := by
   obtain ⟨b,hb⟩ := hf.bound
-  simpa only [mul_comm (F _)] using hi.bdd_mul hf.meas.aestronglyMeasurable
-    ⟨b,fun x => by simpa using hb x⟩
+  simpa only [mul_comm (F _)] using hi.bdd_mul (c := b) hf.meas.aestronglyMeasurable
+    (ae_of_all _ fun x => by simpa using hb x)
 
 variable [DecidableEq J]
 

@@ -35,7 +35,7 @@ theorem cut_moment (h : Kernels hA k ρ) (e : R.Readout j) (hl : l ≤ R.J)
   let F := (e.eval K z).comp (∑ p ∈ R.band j l, R.linearPart hA ρ j p)
   have he (x : R.Inputs) : F x = e.eval K z (R.linearBand hA ρ j l x) := by
     simp only [F,ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.sum_apply,linearBand]
+      _root_.sum_apply,linearBand]
   have hh := linear_cut_bound h e hk hl z
   simp only [← he] at hh ⊢
   exact linear_moment F hm hh
@@ -46,7 +46,7 @@ def pairMap (R : Route N T n k) (hA : A.Regular) (ρ : ℝ) (j l : ℕ) :
 
 theorem pairMap_apply (hA : A.Regular) (ρ : ℝ) (j l : ℕ) (x y : R.Inputs) :
     R.pairMap hA ρ j l x y = R.pairBand hA ρ j l x y := by
-  simp only [pairMap,ContinuousLinearMap.sum_apply,pairBand]
+  simp only [pairMap,_root_.sum_apply,pairBand]
 
 theorem pairMap_diagonal (hA : A.Regular) (hc : ∀ m, ColorInvariant S.μ (A.atRatio m))
     (ρ : ℝ) (j l : ℕ) (a : R.Index) :

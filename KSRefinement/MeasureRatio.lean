@@ -26,7 +26,7 @@ theorem Ratio.weaken (h : Ratio δ μ ν) (he : δ ≤ ε) : Ratio ε μ ν := b
   obtain ⟨a,h⟩ := h
   refine ⟨a,fun s hs => ⟨le_trans ?_ (h s hs).1,(h s hs).2.trans ?_⟩⟩
   · exact mul_le_mul_of_nonneg_right (exp_le_exp.mpr (sub_le_sub_left he a)) measureReal_nonneg
-  exact mul_le_mul_of_nonneg_right (exp_le_exp.mpr (add_le_add_left he a)) measureReal_nonneg
+  exact mul_le_mul_of_nonneg_right (exp_le_exp.mpr (add_le_add_right he a)) measureReal_nonneg
 
 theorem Ratio.trans (h : Ratio δ μ ν) (k : Ratio ε ν ζ) : Ratio (δ+ε) μ ζ := by
   obtain ⟨a,h⟩ := h

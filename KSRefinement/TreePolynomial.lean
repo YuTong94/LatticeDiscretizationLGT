@@ -20,7 +20,7 @@ theorem χ_gauge (z : Site) (g : Frame) (U : Links) (e : Edge) :
     χ z (gauge g U) e = adj (g z) (χ z U e) := by
   rw [χ,χ,loop_gauge]
   have he : ((g z * loop z U e * (g z)⁻¹ : SU2) : Q) = adj (g z) (loop z U e) := by
-    simp only [adj,Submonoid.coe_mul,unitary.coe_inv]
+    simp only [adj,Submonoid.coe_mul,Unitary.coe_inv]
   rw [he,logQ_equivariant]
 
 @[simp] theorem χ_tree {e : Edge} (h : onTree e) (z : Site) (U : Links) : χ z U e = 0 := by
@@ -74,7 +74,7 @@ theorem Jet.prod {T : Type} (s : Finset T) (f : T → Links → ℝ) (n : ℕ) (
     simpa only [Finset.prod_empty,card_empty,pow_zero,Nat.cast_zero,zero_mul,norm_one] using
       Jet.const (1:ℝ) n
   | @insert i s hi ih =>
-    simp only [prod_insert hi,card_insert_of_not_mem hi,pow_succ',Nat.cast_add,Nat.cast_one,
+    simp only [prod_insert hi,card_insert_of_notMem hi,pow_succ',Nat.cast_add,Nat.cast_one,
       add_mul,one_mul,add_comm ((s.card:ℝ)*a)]
     exact (h i (mem_insert_self _ _)).mul
       (ih (fun j hj => h j (mem_insert_of_mem hj)))

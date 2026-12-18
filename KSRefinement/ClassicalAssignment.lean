@@ -41,8 +41,8 @@ def compensated_balance (hB : B.Regular) (hb : G.R.Adequate) :
     intro N T _ _ m U hu d
     simp only [compensated]
     by_cases hd : d = 0
-    · simp only [hd,if_true,sum_sub_distrib,Q.compensation_zero G hB hb hu,sub_zero]
-    simp only [if_neg hd,sub_zero]
+    · simp only [hd,ite_true,sum_sub_distrib,Q.compensation_zero G hB hb hu,sub_zero]
+    simp only [ite_eq_right hd,sub_zero]
 
 theorem compensated_zero (hB : B.Regular) (hb : G.R.Adequate) (m : ℕ)
     (U : SpaceTime N T) (z : Point N T) :

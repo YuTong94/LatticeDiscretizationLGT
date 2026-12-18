@@ -33,14 +33,14 @@ theorem positive (ht : 0 ≤ t) {f : CF N} (hf : ∀ U, 0 ≤ (f U).re) (U : Con
     Complex.continuous_re.comp ((B.S t).continuous.eval continuous_const)
   have h (g : CF N) : -‖g-f‖ ≤ (B.S t g U).re := by
     refine B.induction_on g (isClosed_le
-      (continuous_id.sub continuous_const).norm.neg hc) fun k hk => ?_
+      (continuous_id.fun_sub continuous_const).norm.neg hc) fun k hk => ?_
     obtain ⟨_,hs⟩ := B.band_pair hk
     apply hs.solution.lower hG (norm_nonneg _) _ ht U
     intro V
     rw [initial,id_eq]
     have hh := (neg_le_neg ((Complex.abs_re_le_norm ((k-f) V)).trans
       ((k-f).norm_coe_le_norm V))).trans (neg_abs_le _)
-    rw [ContinuousMap.sub_apply,Complex.sub_re] at hh
+    rw [sub_apply,Complex.sub_re] at hh
     linarith only [hh,hf V]
   simpa only [sub_self,norm_zero,neg_zero] using h f
 
@@ -65,7 +65,7 @@ theorem uniform_time {f : ℕ → CF N} {g : CF N} (hf : Tendsto f atTop (𝓝 g
 theorem strong (f : CF N) : ContinuousOn (fun s => B.S s f) (Ici 0) := by
   obtain ⟨x,hx,hg⟩ := mem_closure_iff_seq_limit.mp (B.dense f)
   apply (B.uniform_time hg).continuousOn
-  exact Eventually.of_forall fun n => (B.band_pair (hx n)).choose_spec.solution.continuous
+  exact Frequently.of_forall fun n => (B.band_pair (hx n)).choose_spec.solution.continuous
 
 theorem continuous_eval (f : CF N) (U : Config N) :
     ContinuousOn (fun s => B.S s f U) (Ici 0) := (B.strong f).eval continuousOn_const

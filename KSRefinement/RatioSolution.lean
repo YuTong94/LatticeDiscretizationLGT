@@ -26,17 +26,17 @@ decreasing_by have := S.steps; omega
 
 theorem Schedule.solve_start (b : Fin S.k → Space Component d) (F : ℕ → Space Component d)
     (i : Fin S.k) : S.solve b F i = b i := by
-  rw [solve,dif_pos i.isLt]
+  rw [solve,dite_eq_left i.isLt]
 
 theorem Schedule.solve_step (b : Fin S.k → Space Component d) (F : ℕ → Space Component d)
     (r : ℕ) : S.solve b F (r+S.k) = S.transport d r (S.solve b F r) + F r := by
-  rw [solve,dif_neg (by omega),Nat.add_sub_cancel]
+  rw [solve,dite_eq_right (by omega),Nat.add_sub_cancel]
 
 theorem Schedule.solve_unique (hi : ∀ i : Fin S.k, x i = b i)
     (hs : ∀ r, x (r+S.k) = S.transport d r (x r) + F r) : x = S.solve b F := by
   funext r
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     by_cases hr : r < S.k
     · exact (hi ⟨r,hr⟩).trans (solve_start b F ⟨r,hr⟩).symm
     let j := r - S.k
@@ -77,7 +77,7 @@ theorem MeshRate.solution (h : MeshRate S p F) (ha : S.Allows p) (hd : ¬d.Gauss
 theorem Schedule.solve_canonical (hb : ∀ i, Canonical (b i))
     (hf : ∀ m, Canonical (F m)) (r : ℕ) : Canonical (S.solve b F r) := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     rw [solve]
     split
     · exact hb _

@@ -177,7 +177,7 @@ theorem critical_growth (Φ : (X → ℝ) → ℝ) (F : (X → ℝ) → X → �
     have he : quad (A (z t)) (y-x) = ∑ i, (y-x) i * (A (z t) *ᵥ (y-x)) i := by
       simp only [quad, Matrix.mulVec, dotProduct, Finset.mul_sum, mul_assoc]
     rw [he]
-    exact HasDerivAt.sum (A := fun i s => (y-x) i * F (z s) i)
+    exact HasDerivAt.fun_sum (A := fun i s => (y-x) i * F (z s) i)
       (fun i _ => (hasDerivAt_pi.mp hd i).const_mul _)
   have h := quadratic_growth h₁ h₂ (by simp [z, hfx]) (fun t ht => gap _ (hz t ht) (y-x))
   simpa [z, add_comm x] using h

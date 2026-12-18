@@ -26,7 +26,6 @@ theorem fraction_step (n : ℕ) : 2 * fraction (n+1) ≤ 1 + fraction n ^ 2 := b
   unfold fraction
   push_cast
   field_simp
-  rw [div_le_div_iff₀ (by positivity) (by positivity)]
   linarith
 
 theorem fraction_close (hq : q < p) : ∃ n : ℕ, q ≤ fraction n * p := by
@@ -70,7 +69,6 @@ theorem line_refinement (hd : 0 < δ) (ha : 0 ≤ A) (hb : 0 ≤ B)
   · unfold s
     rw [h₃]
     field_simp
-    ring
   exact le_trans (le_of_eq (by unfold s; ring)) (mul_le_mul_of_nonneg_left h₄
     (by positivity : 0 ≤ B*δ*A))
 
@@ -108,7 +106,7 @@ theorem first_fraction (n : ℕ) (hr : r < R) :
     refine le_trans ?_ (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right (le_max_right ..) ha) (exp_pos _).le)
     apply line_refinement hd ha (mul_nonneg hd₀ hc₀) ht (fraction_lt _) (fraction_step _)
-      (show ‖x‖+δ < r+δ from add_lt_add_right hx _) hu
+      (show ‖x‖+δ < r+δ from add_lt_add_left hx _) hu
       (fun y hy => (hf _ (hy.trans h₀)).lower (by omega))
       (fun y hy => hv _ (hy.trans h₀))
     intro y hy

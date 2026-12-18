@@ -44,7 +44,7 @@ theorem correction_of_outputs (hd : ¬d.Gaussian) (hq : (S.withWeight hp hl).All
     split
     · exact Canonical.zero
     exact (hw i i.isLt.le).canonical 0 d
-  have hz : y 0 = 0 := (T.solve_start b F ⟨0,S.steps⟩).trans (if_pos rfl)
+  have hz : y 0 = 0 := (T.solve_start b F ⟨0,S.steps⟩).trans (ite_eq_left rfl)
   refine ⟨y,hz,T.solve_canonical hb (fun m => (hw S.k le_rfl).canonical m d),
     hc.solution hq hd b,?_⟩
   intro k hk hk' m hm x hx
@@ -55,8 +55,8 @@ theorem correction_of_outputs (hd : ¬d.Gaussian) (hq : (S.withWeight hp hl).All
     have hm' := hm.resolve_right h.ne
     subst m
     rw [hz,map_zero,add_zero,zero_add]
-    exact (T.solve_start b F ⟨k,h⟩).trans (if_neg hk.ne')
-  rw [he,map_add,ContinuousMultilinearMap.add_apply]
+    exact (T.solve_start b F ⟨k,h⟩).trans (ite_eq_right hk.ne')
+  rw [he,map_add,_root_.add_apply]
   exact congrArg (· + _) ((hw k hk').represents m d x hx).symm
 
 theorem PartialOrbit.correction (H : PartialOrbit hA p n) (hd : ¬d.Gaussian)

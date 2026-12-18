@@ -62,7 +62,7 @@ theorem preserve_matched (hL : ResponseLaw S.c S.k)
     rw [he,fill_other _ _ _ hne]
   have hh := hL rfl rfl hA hp hl hF hk hk' hm e hg (fill_earlier he hr.le m) 0
     (by rw [h₀,add_zero]) (Or.inr rfl) x hx
-  rw [hh,map_zero,map_zero,ContinuousMultilinearMap.zero_apply,add_zero,
+  rw [hh,map_zero,map_zero,_root_.zero_apply,add_zero,
     H.matched e hg hr k hk hk' m hm x hx,h₀]
   exact congrArg (fun f : Envelope.Form LogField e.k => f (fun _ => x))
     ((reweight_same Cover.radius hl (A.atRatio (m+k) e)).forms S.positive hp 0)
@@ -77,6 +77,7 @@ theorem fill_matched (hL : ResponseLaw S.c S.k)
     (y m) (by rw [he,fill_same]) hv x hx
   rw [hh,← h.response k hk hk' m hm x hx,he,fill_same,H.vacant (m+k)
     (Nat.add_pos_right m hk) d le_rfl,map_zero,zero_add]
+  rfl
 
 theorem updated_matched (hL : ResponseLaw S.c S.k)
     (H : PartialOrbit hA p d.rank) (h : Correction hA hp hl q d y)

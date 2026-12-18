@@ -52,7 +52,7 @@ theorem bump_le (θ : Momentum) (m : Alias N) : bump θ m ≤ envelope θ m := b
     change (∑ i : Fin 3, ‖q θ m i‖^2) ≤ _
     rw [Fin.sum_univ_three,Fin.sum_univ_three]
     nlinarith [norm_nonneg (q θ m 0),norm_nonneg (q θ m 1),norm_nonneg (q θ m 2)]
-  refine (add_le_add_left hs (1:ℝ)).trans ?_
+  refine (add_le_add_right hs (1:ℝ)).trans ?_
   unfold envelope
   rw [Fin.sum_univ_three,Fin.prod_univ_three]
   have h := norm_nonneg (q θ m 0)
@@ -85,11 +85,11 @@ theorem sum_half (hN : 0 < N) (hθ : ∀ i, |θ i| ≤ π) :
   let f := fun i (j : Fin N) => ((1+‖wave (θ i) j‖)^(3/2:ℝ))⁻¹
   have he (m : Alias N) : (envelope θ m ^ (3/2:ℝ))⁻¹ = ∏ i, f i (m i) := by
     unfold envelope
-    rw [← Real.finset_prod_rpow _ _ (fun _ _ => by positivity),← prod_inv_distrib]
+    rw [← Real.finsetProd_rpow _ _ (fun _ _ => by positivity),← prod_inv_distrib]
     rfl
   refine (sum_le_sum fun m _ => (half_decay θ m).trans_eq (he m)).trans ?_
   rw [← Fintype.prod_sum f]
-  have h := prod_le_prod (s := univ) (f := fun i => ∑ j, f i j) (g := fun _ => aliasCost)
+  have h := prod_le_prod₀ (s := univ) (f := fun i => ∑ j, f i j) (g := fun _ => aliasCost)
     (fun i _ => sum_nonneg (fun j _ => by unfold f; positivity)) (fun i _ => wave_tail hN (hθ i))
   simpa only [prod_const,card_univ,Dir,Fintype.card_fin] using h
 

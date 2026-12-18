@@ -32,7 +32,7 @@ variable {G a t : ℝ} {hG : 0 < G} (B : Family N hG a) (P : Family N hG 0)
 theorem trotter_weight (ht : 0 < t) (X : SpaceTime N T) :
     Tendsto (fun j => slabWeight (P.trotter a t j) X) atTop (𝓝 (slabWeight (B.k t) X)) := by
   unfold slabWeight
-  exact tendsto_finset_prod _ (fun i _ => (B.uniform_kernel P ht).tendsto_at
+  exact tendsto_finsetProd _ (fun i _ => (B.uniform_kernel P ht).tendsto_at
     (X.1 i,gauge (X.2 i) (X.1 (i+1))))
 
 theorem trotter_dominated (a : ℝ) (ht : 0 < t) (j : ℕ) (X : SpaceTime N T) :
@@ -40,7 +40,7 @@ theorem trotter_dominated (a : ℝ) (ht : 0 < t) (j : ℕ) (X : SpaceTime N T) :
   have h := P.trotter_le a ht j
   rw [Real.norm_eq_abs,abs_of_nonneg (show 0 ≤ slabWeight (P.trotter a t j) X from
     Finset.prod_nonneg (fun _ _ => (h _ _).1))]
-  exact Finset.prod_le_prod (fun _ _ => (h _ _).1) (fun _ _ => (h _ _).2)
+  exact Finset.prod_le_prod₀ (fun _ _ => (h _ _).1) (fun _ _ => (h _ _).2)
 
 theorem event_limit (ht : 0 < t) {A : Set (SpaceTime N T)} (hA : MeasurableSet A) :
     Tendsto (fun j => ((slabPartition T (B.k t))⁻¹).toReal *

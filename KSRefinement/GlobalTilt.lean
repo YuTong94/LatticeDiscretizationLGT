@@ -41,7 +41,7 @@ include h hc hB hb hv
 
 theorem no_trim (hy : y ∈ R.region B b ω) :
     trimBox u (centeredMorse f x y) = centeredMorse f x y := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hh := h.toSliceBounds
   have ha := (hh.inside hc hB hv hb hy).trans d.window.inside
   have hr := (hv.2.roots (y-x) ha.le).rows.sup_bound d.rate.le d.root_pos.le (y-x)
@@ -52,7 +52,7 @@ theorem no_trim (hy : y ∈ R.region B b ω) :
 
 theorem on_region (μ : ℝ) (v : Jets) (hy : y ∈ R.region B b ω) (j : ℕ) :
     R.globalTilt B d u f x μ v j (centeredMorse f x y) = R.localTilt B d f x μ v j y := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   rw [Radii.globalTilt,Function.comp_apply,Function.comp_apply,h.no_trim hc hB hb hv hy,
     (hv.2.coordinates (d := d)).recover (h.toSliceBounds.inside hc hB hv hb hy).le]
 

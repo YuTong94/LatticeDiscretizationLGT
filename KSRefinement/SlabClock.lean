@@ -30,20 +30,20 @@ theorem log_time (hh : 0 < h) (hA : LogTime A Y) (hv : ∀ i ≤ J, LogTime (v i
     (d : ℝ) : LogTime (value J d h A v) (rate J h Y y) := by
   refine ⟨fun t => smooth_series (hA.spatial t) (fun i hi => (hv i hi).spatial t) _ _,
     fun t => ?_,fun t ht W => ?_,fun t ht W => ?_⟩
-  · exact (continuous_const.add (continuous_const.mul (hA.slope t))).add
-      (continuous_finset_sum _ fun i hi =>
-        continuous_const.mul ((hv i (Nat.le_of_lt_succ (mem_range.mp hi))).slope t))
+  · exact (continuous_const.fun_add (continuous_const.fun_mul (hA.slope t))).fun_add
+      (continuous_finsetSum _ fun i hi =>
+        continuous_const.fun_mul ((hv i (Nat.le_of_lt_succ (mem_range.mp hi))).slope t))
   · have hc := (Collar.normLog_deriv N d hh ht).continuousAt
-    refine ⟨((hc.comp (f := Prod.fst) continuousAt_fst).add
-      (continuousAt_const.mul (hA.joint t ht W).1)).add ?_,
-      ((continuousAt_const.div continuousAt_fst ht.ne').add
-        (continuousAt_const.mul (hA.joint t ht W).2)).add ?_⟩
-    · exact tendsto_finset_sum _ fun i hi =>
-        continuousAt_const.mul ((hv i (Nat.le_of_lt_succ (mem_range.mp hi))).joint t ht W).1
-    exact tendsto_finset_sum _ fun i hi =>
-      continuousAt_const.mul ((hv i (Nat.le_of_lt_succ (mem_range.mp hi))).joint t ht W).2
-  exact ((Collar.normLog_deriv N d hh ht).add ((hA.derivative t ht W).const_mul _)).add
-    (HasDerivAt.sum fun i hi =>
+    refine ⟨((hc.comp (x := (t,W)) (g := Collar.normLog N d h) (f := Prod.fst) continuousAt_fst).fun_add
+      ((continuousAt_const (y := -h⁻¹)).fun_mul (hA.joint t ht W).1)).fun_add ?_,
+      (((continuousAt_const (y := -(Collar.dimension N/2))).div (continuousAt_fst (p := (t,W))) ht.ne').fun_add
+        ((continuousAt_const (y := -h⁻¹)).fun_mul (hA.joint t ht W).2)).fun_add ?_⟩
+    · exact tendsto_finsetSum _ fun i hi =>
+        continuousAt_const.fun_mul ((hv i (Nat.le_of_lt_succ (mem_range.mp hi))).joint t ht W).1
+    exact tendsto_finsetSum _ fun i hi =>
+      continuousAt_const.fun_mul ((hv i (Nat.le_of_lt_succ (mem_range.mp hi))).joint t ht W).2
+  exact ((Collar.normLog_deriv N d hh ht).fun_add ((hA.derivative t ht W).const_mul _)).fun_add
+    (HasDerivAt.fun_sum fun i hi =>
       ((hv i (Nat.le_of_lt_succ (mem_range.mp hi))).derivative t ht W).const_mul _)
 
 omit [NeZero N] in

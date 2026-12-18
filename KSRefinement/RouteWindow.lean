@@ -64,7 +64,7 @@ theorem compareRadius_decay (R : Route N T n k) (j : ℕ) (hm : 0 < μ) :
   rw [compareRadius,neg_mul,← mul_assoc,exp_neg,← div_eq_mul_inv,compareRadiusCost]
   change R.side j / exp (t*R.side j) ≤ 2 / t^2 / R.side j
   field_simp
-  rw [div_le_div_iff₀ (exp_pos _) (mul_pos (pow_pos hp _) hx)]
-  nlinarith only [h]
+  rw [← mul_pow,mul_comm (R.side j) t,mul_comm _ (2:ℝ)]
+  exact h
 
 end KS.Tile.Route

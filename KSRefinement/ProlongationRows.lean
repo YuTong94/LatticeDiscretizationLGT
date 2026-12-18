@@ -60,7 +60,7 @@ theorem physical_rows (hc : 0 < c) (hM : 0 < M) (hs : 0 < s) (hμ : 0 ≤ μ)
   have hb (v : Target N T → ℝ) (hv : ∀ i, |v i| ≤ w i) :=
     physical_test hc hM hs hμ hg zero_le_one
       (z := parentAt N T s a.1) (v := v) (by simpa [ControlledAt,w] using hv) d a
-  simp only [dist_self,mul_zero,exp_zero,one_mul,mul_one] at hb
+  simp only [dist_self,mul_zero,exp_zero,mul_one] at hb
   constructor
   · exact (physical_form hc hM hs d a).test hw fun v hv => (hb v hv).1
   intro j

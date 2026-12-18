@@ -76,7 +76,7 @@ theorem product {F : Fin k → L → ℝ} {a : Fin k → ℝ} (h : ∀ i, Mass (
   have hh := tensor_sum (F := F) (a := fun i => ∑' x, F i x)
     (fun i => (h i).summable.hasSum)
   exact ⟨fun x => prod_nonneg fun i _ => (h i).nonneg _,hh.summable,
-    hh.tsum_eq.trans_le (prod_le_prod (fun i _ => tsum_nonneg (h i).nonneg)
+    hh.tsum_eq.trans_le (prod_le_prod₀ (fun i _ => tsum_nonneg (h i).nonneg)
       (fun i _ => (h i).bound))⟩
 
 end Mass
@@ -95,11 +95,11 @@ theorem tensor_weighted (hk : 0 < k) {F : Fin k → L → ℝ} {a : Fin k → �
     (if i = j then weight μ r x else 1) * |F i x|
   have hm (j i : Fin k) : Mass (G j i) ((if i = j then B else 1) * a i) := by
     by_cases hi : i = j
-    · simpa only [G,if_pos hi] using (h i).weighted
-    simpa only [G,if_neg hi,one_mul] using (h i).plain
+    · simpa only [G,ite_eq_left hi] using (h i).weighted
+    simpa only [G,ite_eq_right hi,one_mul] using (h i).plain
   have hp (j : Fin k) : Mass (tensor (G j)) (B * ∏ i, a i) := by
     have H := Mass.product (hm j)
-    rwa [prod_mul_distrib,prod_ite_eq',if_pos (mem_univ _)] at H
+    rwa [prod_mul_distrib,prod_ite_eq',ite_eq_left (mem_univ _)] at H
   have hs := Mass.sum (s := univ) (F := fun j => tensor (G j)) (a := fun _ => B * ∏ i, a i)
     fun j _ => hp j
   rw [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul] at hs
@@ -107,7 +107,7 @@ theorem tensor_weighted (hk : 0 < k) {F : Fin k → L → ℝ} {a : Fin k → �
   obtain ⟨j,hj,he⟩ := univ.exists_mem_eq_sup ⟨⟨0,hk⟩,mem_univ _⟩ (fun i => r (x i))
   apply le_trans _ (single_le_sum (f := fun i => tensor (G i) x)
     (fun i _ => (hp i).nonneg x) hj)
-  simp only [tensor,G,prod_mul_distrib,prod_ite_eq',if_pos hj,Finset.abs_prod]
+  simp only [tensor,G,prod_mul_distrib,prod_ite_eq',ite_eq_left hj,Finset.abs_prod]
   exact le_of_eq (by unfold weight radius; rw [he])
 
 end KS.Rooted

@@ -63,7 +63,7 @@ theorem tailTerm_pos (n : ℕ) : 0 < tailTerm n := by unfold tailTerm; positivit
 theorem tail_sum : Summable tailTerm := by
   have hs := Real.summable_nat_rpow_inv.mpr (by norm_num : (1:ℝ) < 3/2)
   simpa only [tailTerm,Function.comp_def,Nat.cast_add,Nat.cast_one]
-    using hs.comp_injective (i := fun n : ℕ => n + 1) (fun _ _ h => Nat.add_right_cancel h)
+    using! hs.comp_injective (i := fun n : ℕ => n + 1) (fun _ _ h => Nat.add_right_cancel h)
 
 def aliasCost := 2 * ∑' n, tailTerm n
 

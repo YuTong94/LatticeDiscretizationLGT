@@ -33,7 +33,7 @@ theorem single_tail_one (ht : 0 < t) (hr : 0 ≤ r) (hc : r * (G*t) ≤ 1/2) :
     refine (mul_le_mul_of_nonneg_left (Q.single_moment n ht) (by positivity)).trans ?_
     have hf := Nat.factorial_pos n
     rw [show r^n / (n.factorial:ℝ) * (n.factorial * (G*t)^n) = (r*(G*t))^n by
-      simp only [mul_pow]; field_simp; ring]
+      simp only [mul_pow]; field_simp]
     exact pow_le_pow_left₀ (by positivity) hc _
   have hs : HasSum (fun n : ℕ => ((1:ℝ)/2)^n) 2 := by
     convert hasSum_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 1/2) (by norm_num) using 1

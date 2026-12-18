@@ -26,8 +26,9 @@ theorem Slope.mul_deriv (h : Slope V D) {f : Row J → ℝ}
     Integrable (fun x => f x * fderiv ℝ V x w) μ := by
   have hb : ∃ b, ∀ x, ‖fderiv ℝ V x w‖ ≤ b :=
     ⟨_,fun x => by rw [Real.norm_eq_abs]; exact h.direction w x⟩
+  obtain ⟨b,hb⟩ := hb
   simpa only [mul_comm (fderiv ℝ V _ _)] using
-    hf.bdd_mul (measurable_fderiv_apply_const ℝ V w).aestronglyMeasurable hb
+    hf.bdd_mul (c := b) (measurable_fderiv_apply_const ℝ V w).aestronglyMeasurable (ae_of_all _ hb)
 
 namespace Wick
 theorem tilted_recursion [DecidableEq I] (q : I → Row J) (s : Finset I)

@@ -31,7 +31,7 @@ theorem equilibrium_curvature (A : Interaction S) (hA : A.Regular) (k : ℕ)
   have h6' : 6*(D*δ) < 1/3 := by rwa [← mul_assoc]
   have h48' : 48*(640^k*(12*(D*δ)+δ)) < 1 := by linarith only [h48]
   let L := 2*(4*K+1)+1
-  haveI : NeZero L := ⟨Nat.succ_ne_zero _⟩
+  have : NeZero L := ⟨Nat.succ_ne_zero _⟩
   have hn : 2*(4*K+1) < N*L :=
     (Nat.lt_succ_self _).trans_le (Nat.le_mul_of_pos_left _ (NeZero.pos N))
   have ht' : 2*(4*K+1) < T*L :=

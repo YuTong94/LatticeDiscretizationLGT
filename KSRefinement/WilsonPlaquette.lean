@@ -44,7 +44,7 @@ theorem Motion.upper (h : Motion V r s t) (x : Vertex N) :
 
 omit [NeZero N] in
 theorem right_skew (x : Vertex N) : star (rightFlux U x) = -rightFlux U x := by
-  simp only [rightFlux,bwd,fwd,star_add,star_sub,carry_star,flux,Quaternion.im_star,carry_neg]
+  simp only [rightFlux,bwd,fwd,star_add,star_sub,carry_star,flux,Quaternion.star_im,carry_neg]
   abel
 
 omit [NeZero N] in

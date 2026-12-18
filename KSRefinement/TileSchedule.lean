@@ -44,7 +44,7 @@ theorem step_levels (n i : ℕ) (hk : 0 < k) (j : ℕ) (hj : j+1 ≤ depth n i h
     atStep n i hk (j+1) < atStep n i hk j ∧ atStep n i hk j ≤ atStep n i hk (j+1)+k := by
   have he : k*(depth n i hk-j) = k*(depth n i hk-(j+1))+k := by
     rw [show depth n i hk-j = depth n i hk-(j+1)+1 by omega,mul_add,mul_one]
-  rw [atStep,if_neg (by omega),atStep]
+  rw [atStep,ite_eq_right (by omega),atStep]
   split
   · subst j
     rw [Nat.sub_zero] at he
@@ -65,7 +65,7 @@ theorem rest_grouped (N T : ℕ) (hi : i ≤ n) (hi' : 5 ≤ i) (hk : 0 < k) {j 
     (hj : 0 < j) : Grouped k (((canonical N T hi hi' hk).L j).i) i := by
   refine ⟨depth n i hk-j,?_⟩
   change atStep _ _ _ _ = _
-  rw [atStep,if_neg hj.ne']
+  rw [atStep,ite_eq_right hj.ne']
 
 theorem first_full (hk : 0 < k) (hg : Grouped k n i) :
     n = i + k*depth n i hk := by

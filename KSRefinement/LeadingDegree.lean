@@ -46,7 +46,7 @@ private theorem pair_lower (e : Link N) (v : Q) (w : Word N) :
     have h := mul_mem (X_mem k) ih
     rw [add_comm 1] at h
     by_cases he : k.1 = e
-    · rw [if_pos he,pair_X,if_pos ⟨rfl,he⟩]
+    · rw [ite_eq_left he,pair_X,ite_eq_left ⟨rfl,he⟩]
       have hc := (space N (w.length+1)).smul_mem ((⟪v,k.2⟫ : ℂ)/4)
         (mon_mem (w := w) (Nat.le_succ _))
       convert (space N (w.length+1)).add_mem hc h using 1
@@ -54,7 +54,7 @@ private theorem pair_lower (e : Link N) (v : Q) (w : Word N) :
       simp only [Pi.add_apply,Pi.mul_apply,Pi.smul_apply,Pi.sub_apply,smul_eq_mul,
         Nat.cast_add,Nat.cast_one]
       ring
-    · rw [if_neg he,pair_X,if_neg (fun h => he h.2)]
+    · rw [ite_eq_right he,pair_X,ite_eq_right (fun h => he h.2)]
       convert h using 1
       funext U
       simp only [Pi.add_apply,Pi.mul_apply,Pi.smul_apply,Pi.zero_apply,smul_eq_mul,add_zero]
@@ -78,7 +78,7 @@ theorem link_lower (e : Link N) (w : Word N) :
     rcases l with ⟨k,v⟩
     by_cases hk : k = e
     · subst k
-      simp only [if_true]
+      simp only [ite_true]
       have hp := (space N w.length).smul_mem (2:ℂ) (pair_lower e v w)
       convert (space N w.length).sub_mem h hp using 1
       funext U
@@ -86,7 +86,7 @@ theorem link_lower (e : Link N) (w : Word N) :
       push_cast
       ring
     · have hzero : pair e (X (k,v)) (mon w) = 0 := by simp [pair,D_X,hk]
-      simp only [hk, if_false, hzero, smul_zero, zero_mul, zero_add, add_zero, sub_zero]
+      simp only [hk, ite_false, hzero, smul_zero, zero_mul, zero_add, add_zero, sub_zero]
       rwa [mul_sub, mul_smul_comm] at h
 
 variable [NeZero N]
@@ -136,7 +136,7 @@ theorem cost_bounds {G : ℝ} (hG : 0 < G) (w : Word N) :
     apply Finset.sum_le_sum
     intro e _
     exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left
-      (add_le_add_right (Nat.cast_le.mpr (hits_le e w)) _) (by positivity)) (by norm_num)
+      (add_le_add_left (Nat.cast_le.mpr (hits_le e w)) _) (by positivity)) (by norm_num)
   rw [← Finset.sum_div,hs] at hl
   rw [← Finset.sum_div, ← Finset.sum_mul,hs] at hu
   unfold cost

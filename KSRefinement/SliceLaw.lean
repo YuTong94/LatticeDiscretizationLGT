@@ -35,7 +35,7 @@ def density (B : Bond N T → SU2) (V : (Fine N T k → SU2) → ℝ) (b t E L :
 theorem density_zero {y : Source N T k → ℝ} (hy : y ∉ R.selected B b) :
     R.density B V b t E L y = 0 := by
   unfold selected at hy
-  rw [density,selectedDensity,indicator_of_not_mem hy]
+  rw [density,selectedDensity,indicator_of_notMem hy]
 
 variable (hc : 2*c ≤ R.σ^2) (hB : B ∈ retainedOutput N T c)
 include hc hB
@@ -69,7 +69,7 @@ theorem SliceBounds.represents (h : SliceBounds R d δ ε ω (2*d.inverse*Shell.
     Shell.Represents z D W t
       (exp (f x/t-L) * (outputValue k R.r R.d c t.toNNReal
         ((retainedFree N T k b).indicator V) B).toReal) (Shell.loopCoeffs v) := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hh := R.valid.localChart (h.output hc) hB
   have hp : Rows R.η R.C (normalProject k B) := hh.bound.projection
   rw [← R.density_mass (h.output hc) hB]

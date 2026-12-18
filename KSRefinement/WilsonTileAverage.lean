@@ -26,13 +26,13 @@ theorem travel_sum {I : Type} (U : Config N) (i : Fin 2) (p : ℕ) (s : Finset I
     (f : I → Section N) :
     travel U i p (∑ k ∈ s, f k) = ∑ k ∈ s, travel U i p (f k) := by
   funext y
-  simp only [travel,walk,carry,sum_apply,mul_sum,sum_mul]
+  simp only [travel,walk,carry,Finset.sum_apply,mul_sum,sum_mul]
 
 omit [NeZero N] in
 theorem sweep_field (U : Config N) (i : Fin 2) (n : ℕ) (X : Section N) :
     sweepField U i n X = ∑ p ∈ range n, travel U i p X := by
   funext y
-  simp only [sweepField,sweep,sum_apply,travel]
+  simp only [sweepField,sweep,Finset.sum_apply,travel]
 
 def patch (U : Config N) (X : Section N) (p q : ℕ) :=
   travel U 0 p (travel U 1 q X)

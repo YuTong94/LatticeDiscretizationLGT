@@ -47,7 +47,7 @@ theorem sum {ι : Type} (s : Finset ι) {f : ι → Test} {a : ι → ℕ → �
     CoefficientSeries k (fun u t => ∑ i ∈ s, f i u t) (fun j u => ∑ i ∈ s, a i j u) := by
   classical
   choose! C hC using fun i hi => (h i hi).2
-  refine ⟨fun j => continuous_finset_sum _ fun i hi => (h i hi).1 j,
+  refine ⟨fun j => continuous_finsetSum _ fun i hi => (h i hi).1 j,
     ∑ i ∈ s, C i,fun u hu t ht ht' => ?_⟩
   unfold partialSum
   simp only [mul_sum]
@@ -64,7 +64,7 @@ theorem monoTerm (k m : ℕ) {z : ℝ → ℝ} (hz : Continuous z) :
   obtain ⟨C,hC⟩ := isCompact_Icc.exists_bound_of_continuousOn
     (hz.continuousOn (s := Set.Icc (0:ℝ) 1))
   refine ⟨hc,C,fun u hu t _ ht => ?_⟩
-  simp only [partialSum,mul_ite,mul_zero,sum_ite_eq',mem_range,if_neg hm,sub_zero,
+  simp only [partialSum,mul_ite,mul_zero,sum_ite_eq',mem_range,ite_eq_right hm,sub_zero,
     abs_mul,abs_of_nonneg (pow_nonneg t.coe_nonneg m)]
   rw [mul_comm]
   exact mul_le_mul ((Real.norm_eq_abs _).symm.le.trans (hC u hu))
@@ -80,13 +80,13 @@ theorem identify (h : CoefficientSeries (k+1) f a)
   refine expansion_of_bound (C := C) zero_lt_one fun t ht ht' => ?_
   have hz (i : ℕ) : Continuous fun u => (t:ℝ)^i * a i u := continuous_const.mul (ha i)
   have hp : Continuous fun u => partialSum a (k+1) u t :=
-    continuous_finset_sum _ fun i _ => hz i
+    continuous_finsetSum _ fun i _ => hz i
   have hh := interval_bound (f := fun u => f u t - partialSum a (k+1) u t)
     (fun u hu => hC u hu t ht ht')
   rw [intervalIntegral.integral_sub ((hc t ht).intervalIntegrable _ _)
     (hp.intervalIntegrable _ _),← he] at hh
   unfold partialSum at hh
-  rw [intervalIntegral.integral_finset_sum (fun i _ => (hz i).intervalIntegrable _ _)] at hh
+  rw [intervalIntegral.integral_finsetSum (fun i _ => (hz i).intervalIntegrable _ _)] at hh
   simp_rw [intervalIntegral.integral_const_mul] at hh
   exact hh
 

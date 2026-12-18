@@ -12,6 +12,7 @@ namespace KS.Reconstruction
 open Real
 variable {U X Y C B D : ℝ}
 namespace ScalePair
+set_option maxRecDepth 4096
 variable (h : ScalePair U X)
 include h
 
@@ -26,7 +27,6 @@ theorem square_price : total U X ^ 2 / X^200 ≤ 2 * price U X := by
   apply (div_le_div_of_nonneg_right hh (pow_nonneg hx.le _)).trans_eq
   unfold price
   field_simp
-  ring
 
 theorem cube_residue : total U X ^ 3 / (X^200)^2 ≤ 8 * residue U X := by
   have hx := h.pos
@@ -56,7 +56,7 @@ theorem quadratic_bound {p : ℝ} (hp : 0 ≤ p)
     X^200 * p^2 ≤ 2 * C^2 * price U X := by
   have hx := h.pos
   calc
-    _ = (X^200*p)^2 / X^200 := by field_simp; ring
+    _ = (X^200*p)^2 / X^200 := by field_simp
     _ ≤ (C*total U X)^2 / X^200 :=
       div_le_div_of_nonneg_right (pow_le_pow_left₀ (by positivity) hp' _) (by positivity)
     _ = C^2 * (total U X^2 / X^200) := by rw [mul_pow,mul_div_assoc]
@@ -68,7 +68,7 @@ theorem cubic_bound {p : ℝ} (hC : 0 ≤ C) (hp : 0 ≤ p)
     X^200 * p^3 ≤ 8 * C^3 * residue U X := by
   have hx := h.pos
   calc
-    _ = (X^200*p)^3 / (X^200)^2 := by field_simp; ring
+    _ = (X^200*p)^3 / (X^200)^2 := by field_simp
     _ ≤ (C*total U X)^3 / (X^200)^2 :=
       div_le_div_of_nonneg_right (pow_le_pow_left₀ (by positivity) hp' _) (by positivity)
     _ = C^3 * (total U X^3 / (X^200)^2) := by rw [mul_pow,mul_div_assoc]
@@ -83,7 +83,7 @@ theorem mixed_bound {p q d : ℝ} (hC : 0 ≤ C) (hp : 0 ≤ p) (hq : 0 ≤ q)
   have hx := h.pos
   have hh : X^200 * (p+q) ≤ 2 * (C*total U X) := by rw [mul_add,two_mul]; exact add_le_add hp' hq'
   calc
-    _ = (X^200*d)*(X^200*(p+q))/X^200 := by field_simp; ring
+    _ = (X^200*d)*(X^200*(p+q))/X^200 := by field_simp
     _ ≤ C * drift U X * (2*(C*total U X)) / X^200 := div_le_div_of_nonneg_right
       (mul_le_mul hd hh (by positivity) (mul_nonneg hC h.drift_pos.le)) (by positivity)
     _ = 2 * C^2 * (drift U X * total U X / X^200) := by ring

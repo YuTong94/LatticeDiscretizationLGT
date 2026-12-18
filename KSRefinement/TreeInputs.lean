@@ -44,13 +44,13 @@ theorem independent_product (hq : ∀ i j, onTree i.1 → Q i j = 0)
     (h : ∀ i j, HasSum (fun e => P i e * Q e j) (R i j)) (i j : Component) :
     HasSum (fun e => independent P i e * independent Q e j) (independent R i j) := by
   by_cases hj : onTree j.1
-  · simp only [independent,if_pos hj,mul_zero]
+  · simp only [independent,ite_eq_left hj,mul_zero]
     exact hasSum_zero
-  rw [independent,if_neg hj]
+  rw [independent,ite_eq_right hj]
   refine (h i j).congr_fun fun e => ?_
   by_cases he : onTree e.1
-  · simp only [independent,if_pos he,hq _ _ he,zero_mul,mul_zero]
-  simp only [independent,if_neg he,if_neg hj]
+  · simp only [independent,ite_eq_left he,hq _ _ he,zero_mul,mul_zero]
+  simp only [independent,ite_eq_right he,ite_eq_right hj]
 
 namespace GaussianLifts
 

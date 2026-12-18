@@ -34,8 +34,8 @@ theorem grid_tv_regular {I : Interaction S} (hi : I.Regular) (h : Rules M T S.k 
   obtain ⟨C,hC,hU⟩ := Trial.uniform_regular I hi N T hr
   obtain ⟨q,y,hq,hf⟩ := h.failure hi S.steps hr hc hb ha
   refine ⟨C,q,y,hC,hq,fun i hi' h₀ hy n m hn hm => ?_⟩
-  letI := ((M.lattice T).laws n).prob
-  letI := ((M.lattice T).laws m).prob
+  let := ((M.lattice T).laws n).prob
+  let := ((M.lattice T).laws m).prob
   have hl := hf i n hn.le hi' h₀ hy
   have hr' := hf i m (hn.le.trans hm) hi' h₀ hy
   have he : 0 ≤ Tile.residual N i A + C * exp (Trial.exponent N n i) + Tile.residual N i A := by

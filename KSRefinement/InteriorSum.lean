@@ -75,12 +75,12 @@ theorem summed (e : BoxMap p q z y R)
     |∑ i, f i - ∑ j, g j| ≤ ∑ i, a i + ∑ j, b j := by
   have hi := e.interior_le (f := fun i => f i - a i) (g := fun j => g j + b j)
     (fun i h => sub_nonpos.mpr (le_trans (le_abs_self _) (hf i h)))
-    (fun j h => by dsimp only; linarith [(abs_le.mp (hg j h)).1])
-    (fun i h => by dsimp only; linarith [(abs_le.mp (he i h)).2])
+    (fun j h => by linarith [(abs_le.mp (hg j h)).1])
+    (fun i h => by linarith [(abs_le.mp (he i h)).2])
   have hj := e.interior_le (f := fun i => -f i - a i) (g := fun j => -g j + b j)
-    (fun i h => by dsimp only; linarith [(abs_le.mp (hf i h)).1])
-    (fun j h => by dsimp only; linarith [(abs_le.mp (hg j h)).2])
-    (fun i h => by dsimp only; linarith [(abs_le.mp (he i h)).1])
+    (fun i h => by linarith [(abs_le.mp (hf i h)).1])
+    (fun j h => by linarith [(abs_le.mp (hg j h)).2])
+    (fun i h => by linarith [(abs_le.mp (he i h)).1])
   simp only [sum_sub_distrib,sum_add_distrib,sum_neg_distrib] at hi hj
   exact abs_le.mpr ⟨by linarith,by linarith⟩
 

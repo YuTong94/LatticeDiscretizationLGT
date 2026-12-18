@@ -61,6 +61,7 @@ theorem ClosedRow.translate (h : ClosedRow w) (z : Site) : ClosedRow (w ∘ shif
   rintro ⟨y,i⟩
   change w (z+y,i) * grad (spike x) (y,i) = w (z+y,i) * grad (spike (z+x)) (z+y,i)
   simp only [grad,spike,step,add_assoc,add_right_inj]
+  rfl
 
 theorem translate_curl (ha : ∀ f, |curl A f| ≤ K) (z : Site) (f : Face) :
     |curl (A ∘ shift z) f| ≤ K := by

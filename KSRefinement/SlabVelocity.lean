@@ -96,7 +96,7 @@ theorem affine (c : ℝ) (hb : adjoint B = 0) (he : curl E = 0) :
   have hs : source c B E = 0 := by
     funext x
     simp [source,field,hi,correction,hb,pin,mean]
-    all_goals right; ext; simp
+    right; ext; simp
   simp only [speed,hs,zero_response,add_zero,magnetic,field,hi,and_self]
 
 end KS.SlabTime

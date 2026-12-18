@@ -21,7 +21,7 @@ theorem turn_add (e : Component) (s t : ℝ) (U : Links) :
       (⟨circle e.2 s,circle_unit _ _⟩ : SU2) * ⟨circle e.2 t,circle_unit _ _⟩ :=
     Subtype.ext (Poly.circle_add _ s t)
   funext x
-  by_cases he : x = e.1 <;> simp only [turn,he,h,mul_assoc,if_true,if_false]
+  by_cases he : x = e.1 <;> simp only [turn,he,h,mul_assoc,ite_true,ite_false]
 
 theorem iter_snoc (f : Links → ℝ) (l : List Component) (e : Component) :
     iter (l++[e]) f = D e (iter l f) := by
@@ -77,7 +77,7 @@ theorem majorant (hm : 0 < μ) (v : Coeff Component k) (l : List Component) :
 theorem summable (hm : 0 < μ) (v : Coeff Component k) (z : Site) (l : List Component)
     (U : Links) : Summable (summand μ v z l U) := by
   obtain ⟨b,hb,h⟩ := majorant hm v l
-  exact Summable.of_norm_bounded b hb (h z U)
+  exact Summable.of_norm_bounded hb (h z U)
 
 def series (μ : ℝ) (v : Coeff Component k) (z : Site) (l : List Component) (U : Links) :=
   ∑' x, summand μ v z l U x

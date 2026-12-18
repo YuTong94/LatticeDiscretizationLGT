@@ -34,8 +34,8 @@ theorem total_good {r : Link N → Data N → ℝ} (hr : ∀ e, Good (r e)) : Go
 theorem ray_total {r : Link N → Data N → ℝ} (hr : ∀ e, Good (r e)) (hp : Safe p) :
     rayDerivative (total r) p = ∑ e, rayDerivative (r e) p := by
   unfold rayDerivative total
-  rw [fderiv_sum (fun e _ => (hr e).diff hp),
-    ContinuousLinearMap.sum_apply]
+  rw [fderiv_fun_sum (fun e _ => (hr e).diff hp),
+    _root_.sum_apply]
 
 def seed (e : Link N) (p : Data N) := -(1/2:ℝ) * divergence e p
 
@@ -90,7 +90,7 @@ theorem layer_succ (n : ℕ) (e : Link N) :
 
 theorem layers_good (n : ℕ) (e : Link N) : Good (layers N n e) := by
   induction n using Nat.strong_induction_on generalizing e with
-  | h n ih =>
+  | ind n ih =>
     cases n with
     | zero => rw [layer_zero]; exact (seed_good e).first
     | succ n =>

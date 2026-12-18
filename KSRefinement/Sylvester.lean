@@ -61,13 +61,13 @@ theorem sylvester_rows (hs : Rows η U S) (ht : Rows η V T) :
     Rows η (U+V) (sylvester S T) := by
   rintro ⟨i,j⟩
   refine le_trans (sum_le_sum fun q _ => mul_le_mul_of_nonneg_left
-    (abs_add_le _ _) (exp_pos _).le) ?_
+    (abs_add_le (if j = q.2 then S i q.1 else 0) (if i = q.1 then T j q.2 else 0)) (exp_pos _).le) ?_
   simp only [mul_add,sum_add_distrib]
   apply add_le_add
   · rw [Fintype.sum_prod_type]
-    simpa [Prod.dist_eq,apply_ite abs,mul_ite,dist_nonneg] using hs i
+    simpa [Prod.dist_eq,apply_ite abs,mul_ite,dist_nonneg] using! hs i
   · rw [Fintype.sum_prod_type_right]
-    simpa [Prod.dist_eq,apply_ite abs,mul_ite,dist_nonneg] using ht j
+    simpa [Prod.dist_eq,apply_ite abs,mul_ite,dist_nonneg] using! ht j
 
 omit [DecidableEq X] in
 theorem pair_growth (he : 0 ≤ η)

@@ -39,7 +39,7 @@ theorem turn_impulse (R : Route N T n k) (a : R.Index) (d : Fin 3) :
       rfl
     simp [Flat.unit,Pi.single_eq_of_ne h,halfTurn]
   funext i j
-  convert hh ⟨i,j⟩ using 1
+  convert! hh ⟨i,j⟩ using 1
   split <;> rfl
 
 omit [NeZero N] [NeZero T] in
@@ -51,9 +51,9 @@ theorem ColorForm.same_color (h : R.ColorForm B) (e : I × Fin 3) {a b : R.Index
   have he : B (R.impulse a) (R.impulse b) = rotate d (B (R.impulse a) (R.impulse b)) := by
     split at hh
     · exact hh
-    simpa only [map_neg,ContinuousLinearMap.neg_apply,neg_neg] using hh
+    simpa only [map_neg,_root_.neg_apply,neg_neg] using hh
   have hi := congrFun he e
-  rw [rotate,halfTurn,if_neg hd.symm] at hi
+  rw [rotate,halfTurn,ite_eq_right hd.symm] at hi
   unfold coeff
   linarith
 
@@ -75,7 +75,7 @@ theorem coeff_sum (B : R.Inputs →L[ℝ] R.Inputs →L[ℝ] (I × Fin 3 → ℝ
     B x y e = ∑ a : R.Index, ∑ b : R.Index,
       R.coeff B e a b * R.flatten x a * R.flatten y b := by
   conv_lhs => rw [input_expansion x,input_expansion y]
-  simp only [map_sum,map_smul,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,
+  simp only [map_sum,map_smul,_root_.sum_apply,_root_.smul_apply,
     Finset.sum_apply,Pi.smul_apply,smul_eq_mul,Finset.mul_sum,coeff]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => ?_

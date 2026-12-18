@@ -18,8 +18,12 @@ variable {N : ℕ} [NeZero N] {G t : ℝ} {hG : 0 < G}
 def independent (t : ℝ) : SlabKernel N := fun U V =>
   ∏ e : Link N, P.single t (U e.1 e.2) (V e.1 e.2)
 
+attribute [local irreducible] single
+
 theorem continuous_independent (t : ℝ) : Continuous (uncurry (P.independent (N := N) t)) := by
-  refine continuous_finset_prod _ fun e _ => ?_
+  unfold uncurry independent
+  refine continuous_finsetProd (f := fun (e : Link N) (X : Config N × Config N) =>
+    P.single t (X.1 e.1 e.2) (X.2 e.1 e.2)) Finset.univ fun e _ => ?_
   have hc : Continuous (fun X : Config N => X e.1 e.2) :=
     (continuous_apply _).comp (continuous_apply _)
   exact (P.continuous_single t).comp ((hc.comp continuous_fst).prodMk (hc.comp continuous_snd))
@@ -38,7 +42,7 @@ theorem tensor_integral (ht : 0 ≤ t) (U : Config N) (f : Link N → C(SU2,ℂ)
     P.tensorFunctional U t (tensor f) = ∏ e : Link N, P.singleValue (U e.1 e.2) (f e) t := by
   rcases ht.eq_or_lt with rfl|ht
   · simp [tensorFunctional,singleValue,unitWave,tensor]
-  rw [tensorFunctional,if_neg ht.ne',ContinuousLinearMap.comp_apply,avg_eq]
+  rw [tensorFunctional,ite_eq_right ht.ne',ContinuousLinearMap.comp_apply,avg_eq]
   change (∫ V, (P.independent t U V : ℂ) * tensor f V ∂spatialHaar N) = _
   simp only [independent,tensor,ContinuousMap.coe_mk,Complex.ofReal_prod,
     ← Finset.prod_mul_distrib,singleValue,P.single_action ht]
@@ -60,7 +64,7 @@ theorem tensor_moments (U : Config N) : ElectricMoments G (P.tensorFunctional U)
     apply DFunLike.coe_injective
     change electric G (wordCF w) = _
     rw [hw,tensor_energy G f hf]
-  have hd := HasDerivWithinAt.finset_prod (u := Finset.univ)
+  have hd := HasDerivWithinAt.fun_finsetProd (u := Finset.univ)
     (f := fun e : Link N => P.singleValue (U e.1 e.2) (f e))
     (f' := fun e => -P.singleValue (U e.1 e.2) ((hf e).generator G) t)
     (fun e _ => P.generator ((hf e).graph G) (both _ 1) ht)
@@ -80,7 +84,7 @@ theorem free_product (ht : 0 < t) (U V : Config N) :
     apply row_ext
     intro f
     have h := DFunLike.congr_fun (P.independent_action B ht.le U) f
-    rw [tensorFunctional,if_neg ht.ne',functional,B.at_pos ht] at h
+    rw [tensorFunctional,ite_eq_right ht.ne',functional,B.at_pos ht] at h
     exact h.symm
   apply Complex.ofReal_injective
   rw [B.real_k ht]

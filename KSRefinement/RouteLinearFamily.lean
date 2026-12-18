@@ -63,11 +63,11 @@ theorem gaussian_family (h : Kernels hA k ρ) (j : ℕ) (p : Fin R.J) :
       (h.linear * R.strength p) (R.area p) := by
   simp only [gaussian_single]
   by_cases hj : j ≤ p.val
-  · simp only [if_pos hj]
+  · simp only [ite_eq_left hj]
     have hf := propagate_family S hj p.isLt.le (fresh_family h p)
     rw [← mul_assoc] at hf
     exact hf
-  simp only [if_neg hj]
+  simp only [ite_eq_right hj]
   exact Spatial.Family.zero _ (mul_nonneg h.linear_nonneg (R.strength_pos _).le) (R.area_nonneg _)
 
 end KS.Tile.Route

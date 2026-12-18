@@ -43,7 +43,7 @@ theorem CoverControl.taylor_decay (H : CoverControl Y) (hs : 0 < s) (hu : Subexp
   have := d.budget
   have := d.minDeg
   have h : 1 ≤ (d.k.factorial:ℝ) := Nat.one_le_cast.mpr (Nat.factorial_pos _)
-  rw [Assignment.taylorForm,ContinuousMultilinearMap.smul_apply,smul_eq_mul,abs_mul,
+  rw [Assignment.taylorForm,_root_.smul_apply,smul_eq_mul,abs_mul,
     abs_of_pos (by positivity : 0 < (d.k.factorial:ℝ)⁻¹)]
   exact (mul_le_of_le_one_left (abs_nonneg _) (inv_le_one_of_one_le₀ h)).trans
     (ha m d.ell (mem_range.mpr (by omega)) d.k (by omega) z)

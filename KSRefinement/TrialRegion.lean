@@ -55,7 +55,6 @@ theorem lower (hr : 0 < ρ) (h : C.threshold ρ ≤ N)
   refine le_trans (le_of_eq ?_) (C.bounds r ht (C.fine h).1 U hu).1
   rw [slope]
   field_simp
-  ring
 
 theorem upper (hr : 0 < ρ) (h : C.threshold ρ ≤ N)
     (r : ℕ) {U : SpaceTime N T} (hu : U ∈ tiny N T) :
@@ -75,7 +74,6 @@ theorem upper (hr : 0 < ρ) (h : C.threshold ρ ≤ N)
     (div_le_div_of_nonneg_left (by norm_num : (0:ℝ) ≤ 96) hn
       (le_self_pow₀ h1 (by decide : (2:ℕ) ≠ 0))) hw) hb).trans_eq ?_
   field_simp
-  ring
 
 theorem pay (hr : 0 < ρ) (N T : ℕ) [NeZero N] :
     24 * cells N T * log (2+(N:ℝ)) + C.ceiling ρ * cells N T ≤

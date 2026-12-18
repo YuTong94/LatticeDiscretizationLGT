@@ -37,7 +37,7 @@ theorem smooth_jet (j : Fin 3) {F : Q → ℝ} (h : ∀ n : ℕ, ContDiff ℝ n 
 theorem turn_jet (j : Fin 3) {F : Q → ℝ} (h : ContDiff ℝ 1 F) (q : Q) :
     HasDerivAt (fun t => F (circle j t * q)) (jet j F q) 0 := by
   have ht := (circle_deriv j).mul_const q
-  have hf := (h.differentiable le_rfl (circle j 0 * q)).hasFDerivAt
+  have hf := (h.differentiable (by simp) (circle j 0 * q)).hasFDerivAt
   have hd := hf.comp_hasDerivAt (𝕜 := ℝ) (0 : ℝ) ht
   rw [show circle j 0 * q = q by simp [circle]] at hd
   exact hd
@@ -46,9 +46,9 @@ theorem flat {q : Q} {F : Q → ℝ} {x : ℝ} (h : F =ᶠ[𝓝 q] fun _ => x) (
     jet j F q = 0 ∧ jet j (jet j F) q = 0 := by
   have he : jet j F =ᶠ[𝓝 q] fun _ => 0 := by
     filter_upwards [eventually_eventually_nhds.mpr h] with y hy
-    rw [jet,Filter.EventuallyEq.fderiv_eq hy,fderiv_const]
+    rw [jet,Filter.EventuallyEq.fderiv_eq hy,fderiv_const_apply]
     rfl
-  rw [he.eq_of_nhds,jet,he.fderiv_eq,fderiv_const]
+  rw [he.eq_of_nhds,jet,he.fderiv_eq,fderiv_const_apply]
   exact ⟨rfl,rfl⟩
 
 theorem inner (hb : 0 < b) {q : SU2} (h : Axial.cost q ≤ b) : bump b q = 1 := by
@@ -90,8 +90,8 @@ theorem bound (b : ℝ) : ∃ K : ℝ, 0 ≤ K ∧ ∀ (j : Fin 3) (q : SU2),
   have hc : Continuous F := by
     rw [continuous_prod_of_discrete_left]
     intro j
-    exact (((smooth_jet j (smooth b) 0).continuous.comp continuous_subtype_val).abs).add
-      (((smooth_jet j (smooth_jet j (smooth b)) 0).continuous.comp continuous_subtype_val).abs)
+    exact (((smooth_jet j (smooth b) 0).continuous.comp continuous_subtypeVal).abs).add
+      (((smooth_jet j (smooth_jet j (smooth b)) 0).continuous.comp continuous_subtypeVal).abs)
   obtain ⟨K,hK⟩ := isCompact_univ.exists_bound_of_continuousOn hc.continuousOn
   refine ⟨max K 0,le_max_right _ _,fun j q => ?_⟩
   have h := (le_abs_self (F (j,q))).trans ((hK (j,q) (mem_univ _)).trans (le_max_left K 0))

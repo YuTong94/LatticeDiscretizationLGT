@@ -49,7 +49,7 @@ theorem prob (hm : 0 < μ) (ρ : ℝ) (i : ℕ) {s : Set (States N T i)}
     (hs : MeasurableSet s) (hp : 0 < base N T i s) (v : Jets) :
     IsProbabilityMeasure (law μ ρ i s v) ∧
     Comparison.NormalizedDensity (law μ ρ i s v) (base N T i) (weight μ ρ i s v) := by
-  letI : BorelSpace (States N T i) := borel (N*2^i) (T*2^i)
+  let : BorelSpace (States N T i) := borel (N*2^i) (T*2^i)
   have hn : 0 ≤ weight μ ρ i s v := fun U => Set.indicator_nonneg
     (fun _ _ => (exp_pos _).le) U
   have hi : Integrable (weight μ ρ i s v) (base N T i) :=

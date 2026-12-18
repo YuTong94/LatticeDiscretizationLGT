@@ -29,7 +29,7 @@ theorem coordinates (l : Link N) (U : Config N) :
     coord (l,1) U = ((U l.1 l.2 : Q).imI : ℂ) ∧
     coord (l,2) U = ((U l.1 l.2 : Q).imJ : ℂ) ∧
     coord (l,3) U = ((U l.1 l.2 : Q).imK : ℂ) := by
-  simp [coord,X,unitVec,Quaternion.inner_def,Quaternion.mul_re]
+  simp [coord,X,unitVec,Quaternion.inner_def]
 
 theorem expand_X (l : Letter N) :
     X l = (l.2.re : ℂ) • coord (l.1,0) + (l.2.imI : ℂ) • coord (l.1,1) +
@@ -37,8 +37,8 @@ theorem expand_X (l : Letter N) :
   funext U
   obtain ⟨a,b,c,d⟩ := coordinates l.1 U
   simp only [Pi.add_apply,Pi.smul_apply,smul_eq_mul,a,b,c,d,X,Quaternion.inner_def,
-    Quaternion.mul_re,Quaternion.star_imI,Quaternion.star_imJ,Quaternion.star_imK,
-    Quaternion.star_re]
+    Quaternion.re_mul,Quaternion.imI_star,Quaternion.imJ_star,Quaternion.imK_star,
+    Quaternion.re_star]
   push_cast
   ring
 
@@ -86,7 +86,7 @@ theorem span_bound (N : ℕ) [NeZero N] (d : ℕ) :
   refine Submodule.span_le.mpr ?_
   rintro _ ⟨v,hv,rfl⟩
   apply Submodule.subset_span
-  letI : BEq (Index N) := instBEqOfDecidableEq
+  let : BEq (Index N) := instBEqOfDecidableEq
   let m := fun i => (⟨v.count i,Nat.lt_succ_of_le (List.count_le_length.trans hv)⟩ : Fin (d+1))
   refine ⟨m,?_⟩
   rw [Finset.prod_list_map_count]
@@ -100,7 +100,7 @@ theorem span_bound (N : ℕ) [NeZero N] (d : ℕ) :
   simp [hz]
 
 instance finite (N : ℕ) [NeZero N] (d : ℕ) : FiniteDimensional ℂ (space N d) := by
-  haveI := FiniteDimensional.span_of_finite ℂ (Set.finite_range (exponents (N := N) (d := d)))
+  have := FiniteDimensional.span_of_finite ℂ (Set.finite_range (exponents (N := N) (d := d)))
   exact FiniteDimensional.of_injective (Submodule.inclusion (span_bound N d))
     (Submodule.inclusion_injective _)
 
@@ -108,7 +108,7 @@ theorem rank (N : ℕ) [NeZero N] (d : ℕ) :
     finrank ℂ (space N d) ≤ (1+d)^Fintype.card (Index N) := by
   classical
   let g := exponents (N := N) (d := d)
-  haveI := FiniteDimensional.span_of_finite ℂ (Set.finite_range g)
+  have := FiniteDimensional.span_of_finite ℂ (Set.finite_range g)
   refine (Submodule.finrank_mono (span_bound N d)).trans ((finrank_span_le_card
     (R := ℂ) (Set.range g)).trans ?_)
   rw [Set.toFinset_card]

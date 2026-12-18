@@ -8,8 +8,10 @@ namespace KS.Binary
 open Wilson Cover Axial NormedSpace Filter Topology
 open Block (Tangent)
 
+local instance : NormedAlgebra ℚ Q := .restrictScalars ℚ ℝ _
+
 def linkExp (t : ℝ) (a : Q) (ha : star a = -a) : SU2 :=
-  ⟨exp ℝ (t • a),exp_mem_unitary_of_mem_skewAdjoint ℝ
+  ⟨exp (t • a),exp_mem_unitary_of_mem_skewAdjoint
     (skewAdjoint.mem_iff.mpr (by rw [Quaternion.star_smul,ha,smul_neg]))⟩
 
 def ray (A : Variation) (hA : ∀ e, star (A e) = -A e) (t : ℝ) : Links :=
@@ -17,8 +19,8 @@ def ray (A : Variation) (hA : ∀ e, star (A e) = -A e) (t : ℝ) : Links :=
 
 theorem linkExp_gap (t : ℝ) {a : Q} (ha : star a = -a) :
     gap (linkExp t a ha) ≤ |t| * ‖a‖ := by
-  have hn (u : ℝ) : ‖exp ℝ (u • a) * a‖ ≤ ‖a‖ := by
-    rw [norm_mul,show ‖exp ℝ (u • a)‖ = 1 from unit_norm (linkExp u a ha),one_mul]
+  have hn (u : ℝ) : ‖exp (u • a) * a‖ ≤ ‖a‖ := by
+    rw [norm_mul,show ‖exp (u • a)‖ = 1 from unit_norm (linkExp u a ha),one_mul]
   have h := (convex_univ (𝕜 := ℝ) (E := ℝ)).norm_image_sub_le_of_norm_hasDerivWithin_le
     (fun u _ => (hasDerivAt_exp_smul_const a u).hasDerivWithinAt)
     (fun u _ => hn u) (Set.mem_univ 0) (Set.mem_univ t)
@@ -29,7 +31,7 @@ theorem ray_varies (A : Variation) (hA : ∀ e, star (A e) = -A e) : Varies (ray
   intro e
   constructor
   · apply Subtype.ext
-    change exp ℝ ((0:ℝ) • A e) = 1
+    change exp ((0:ℝ) • A e) = 1
     rw [zero_smul,exp_zero]
   have h := hasDerivAt_exp_smul_const (A e) (0:ℝ)
   rw [zero_smul,exp_zero,one_mul] at h
@@ -97,6 +99,5 @@ theorem physical :
     ring
   · rw [mul_comm 2 k,pow_mul (28:ℝ)]
     field_simp
-    ring
 
 end KS.Binary

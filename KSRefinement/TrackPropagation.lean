@@ -26,7 +26,7 @@ theorem truncation_cost (R : ℝ) :
     (1/2:ℝ)^⌊R/4⌋₊ ≤ 2 * exp (-pathRate * R) := by
   have hh : 1/2 = exp (-log 2) := by rw [exp_neg,exp_log (by norm_num),one_div]
   have he : 2 = exp (log 2) := (exp_log (by norm_num)).symm
-  rw [hh,← exp_nat_mul,he,← exp_add]
+  rw [hh,← exp_natCast_mul,he,← exp_add]
   refine exp_le_exp.mpr ?_
   rw [← he]
   unfold pathRate

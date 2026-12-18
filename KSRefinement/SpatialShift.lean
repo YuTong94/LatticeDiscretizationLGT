@@ -45,7 +45,7 @@ def generator (N : ℕ) [NeZero N] : Op N := line (axis 0) + line (axis 1)
 
 def laplace (N : ℕ) [NeZero N] : Op N := ((N:ℝ)^2) • generator N
 
-def heat (N : ℕ) [NeZero N] (u : ℝ) := exp ℝ (u • laplace N)
+def heat (N : ℕ) [NeZero N] (u : ℝ) := exp (u • laplace N)
 
 theorem inc_move (a b : Vertex N) : Commute (increment a) (move b) :=
   (move_commute a b).sub_left (Commute.one_left _)
@@ -62,7 +62,7 @@ theorem move_laplace (a : Vertex N) : Commute (move a) (laplace N) := by
   exact ((h (axis 0)).add_right (h (axis 1))).smul_right _
 
 theorem move_heat (a : Vertex N) (u : ℝ) : Commute (move a) (heat N u) :=
-  ((move_laplace a).smul_right u).exp_right ℝ
+  ((move_laplace a).smul_right u).exp_right
 
 theorem inc_norm (a : Vertex N) : ‖increment a‖ ≤ 2 :=
   (norm_sub_le _ _).trans ((add_le_add (move_norm a) (le_of_eq norm_one)).trans_eq

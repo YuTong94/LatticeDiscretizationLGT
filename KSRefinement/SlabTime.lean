@@ -41,7 +41,7 @@ theorem integral_deriv (f : Curve) (t : ℝ) :
 def primitive (f : Curve) : Curve where
   toFun t := ∫ s in (0:ℝ)..t.val, extend f s
   continuous_toFun := (continuous_iff_continuousAt.mpr
-    (fun t => (integral_deriv f t).continuousAt)).comp continuous_subtype_val
+    (fun t => (integral_deriv f t).continuousAt)).comp continuous_subtypeVal
 
 theorem primitive_le (f : Curve) : ‖primitive f‖ ≤ ‖f‖ := by
   apply (ContinuousMap.norm_le _ (norm_nonneg _)).mpr
@@ -95,7 +95,7 @@ theorem pin_le (f : Curve) : ‖pin f‖ ≤ 2 * ‖f‖ := by
 
 theorem pin_sub (f g : Curve) : pin (f-g) = pin f - pin g := by
   ext t
-  simp only [pin,map_sub,mean_sub,ContinuousMap.sub_apply,constant_apply]
+  simp only [pin,map_sub,mean_sub,sub_apply,constant_apply]
   ring
 
 theorem pin_continuous : Continuous pin := by

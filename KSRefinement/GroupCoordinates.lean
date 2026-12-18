@@ -16,7 +16,7 @@ def embed : Color →L[ℝ] Q :=
   ∑ i, (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 3 => ℝ) i).smulRight (gen i)
 
 theorem embed_apply (a : Color) : embed a = ∑ i, a i • gen i := by
-  simp [embed,ContinuousLinearMap.sum_apply]
+  simp [embed,_root_.sum_apply]
 
 theorem embed_skew (a : Color) : star (embed a) = -embed a := by
   rw [embed_apply]
@@ -33,15 +33,14 @@ theorem embed_norm (a : Color) : ‖embed a‖ ≤ 3 * ‖a‖ := by
 
 theorem embed_coord (a : Color) (i : Fin 3) : tangentCoord i (embed a) = a i := by
   fin_cases i <;>
-    simp [tangentCoord,embed_apply,Fin.sum_univ_three,gen,axisQ,Quaternion.inner_def,
-      Quaternion.mul_re] <;> ring
+    simp [tangentCoord,embed_apply,Fin.sum_univ_three,gen,axisQ,Quaternion.inner_def] <;> ring
 
 def angle (p : SU2) : Color := fun i => component i p
 
 def rotate (a : Color) : SU2 := Binary.linkExp 1 (embed a) (embed_skew a)
 
-theorem rotate_val (a : Color) : (rotate a : Q) = exp ℝ (embed a) := by
-  change exp ℝ ((1:ℝ) • embed a) = _
+theorem rotate_val (a : Color) : (rotate a : Q) = exp (embed a) := by
+  change exp ((1:ℝ) • embed a) = _
   rw [one_smul]
 
 @[simp] theorem rotate_zero : rotate 0 = 1 := by
@@ -55,11 +54,11 @@ theorem rotate_val (a : Color) : (rotate a : Q) = exp ℝ (embed a) := by
 
 theorem angle_embed (p : SU2) : embed (angle p) = logQ p := by
   have he := congrArg (fun z : Q => z.re) (logQ_skew p)
-  simp only [Quaternion.star_re,Quaternion.neg_re] at he
+  simp only [Quaternion.re_star,Quaternion.re_neg] at he
   have hr : (logQ p).re = 0 := by linarith only [he]
   rw [embed_apply]
   ext <;> simp [Fin.sum_univ_three,angle,component,gen,axisQ,Quaternion.inner_def,
-    Quaternion.mul_re,hr] <;> ring
+    hr] <;> ring
 
 theorem rotate_angle {p : SU2} (hp : gap p < Chart.width/4) : rotate (angle p) = p := by
   apply Subtype.ext

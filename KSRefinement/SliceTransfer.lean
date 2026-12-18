@@ -73,8 +73,9 @@ theorem normal_bound (hy : ‖y-x‖ ≤ ℓ) : y ∈ normalWindow (normalProjec
   have hn := hh.bound.projection.norm hh.chart.decay.le hh.cost.le (y-x)
   change ‖normalProject k B *ᵥ (y-x)‖ ≤ R.C*‖y-x‖ at hn
   rw [normalProject,Matrix.mulVec_sub,hv.1.kernel,sub_zero] at hn
-  exact mem_closedBall_zero_iff.mpr (hn.trans
-    ((mul_le_mul_of_nonneg_left hy hh.cost.le).trans h.projection))
+  rw [normalWindow,Set.mem_preimage,mem_closedBall_zero_iff,normalProject]
+  exact hn.trans
+    ((mul_le_mul_of_nonneg_left hy hh.cost.le).trans h.projection)
 
 theorem close_change (hy : ‖y-x‖ ≤ ℓ) :
     ‖hardSolve N T k (coarseField B) d.r y - hardSolve N T k (coarseField B) d.r x‖ ≤

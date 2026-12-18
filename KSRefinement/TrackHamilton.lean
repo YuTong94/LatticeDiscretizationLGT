@@ -30,18 +30,19 @@ theorem basis_le (h : ‖X‖ ≤ 1) (e : Link N) (j : Fin 3) : ‖basis X e j�
   rw [basis]
   split
   · rw [norm_mul]
-    exact mul_le_one₀ (Axial.gen_norm _) (norm_nonneg _) ((norm_le_pi_norm X _).trans h)
+    exact (mul_le_of_le_one_left (norm_nonneg _) (Axial.gen_norm _)).trans ((norm_le_pi_norm X _).trans h)
   simp
 
+omit [NeZero N] in
 theorem turn_base (W : Config N) (e : Link N) (j : Fin 3) :
     HasDerivAt (fun t => base (turn e j t W)) (basis (base W) e j) 0 := by
   rw [hasDerivAt_pi]
   intro l
   by_cases hl : l = e
   · subst l
-    simp only [base,basis,turn,if_true,Submonoid.coe_mul]
+    simp only [base,basis,turn,ite_true,Submonoid.coe_mul]
     exact (circle_deriv j).mul_const _
-  simp only [base,basis,turn,if_neg hl]
+  simp only [base,basis,turn,ite_eq_right hl]
   exact hasDerivAt_const _ _
 
 theorem basis_read (X Y : Frame N) (e : Link N) (j : Fin 3) :
@@ -60,7 +61,7 @@ theorem left_coord (q v : Quat) (j : Fin 3) :
 theorem square_coord (z : Quat) (hz : z.re = 0) :
     ∑ j, (Axial.tangentCoord j z)^2 = 4*‖z‖^2 := by
   rw [sq,← Quaternion.normSq_eq_norm_mul_self,Quaternion.normSq_def']
-  simp [Fin.sum_univ_three,Axial.tangentCoord,axisQ,Quaternion.inner_def,Quaternion.mul_re,hz]
+  simp [Fin.sum_univ_three,Axial.tangentCoord,axisQ,Quaternion.inner_def,hz]
   ring
 
 theorem coordinate_norm (q v : Quat) (hq : ‖q‖ = 1) (ht : ⟪q,v⟫ = 0) :

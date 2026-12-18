@@ -21,7 +21,7 @@ theorem Trial.open_support (N T : ℕ) [NeZero N] [NeZero T] (d : ℝ) :
   have he : support N T d = ⋂ (p : Point N T) (i : Fin 3) (j : Fin 3),
       {U | Axial.cost (face (lift U) (site p) i j) < d} := by
     ext U
-    simp only [support,mem_preimage,Tile.good,mem_setOf_eq,mem_iInter]
+    simp only [support,mem_preimage,Tile.good,mem_ofPred_eq,mem_iInter]
     refine ⟨fun h p => h (site p),fun h x i j => ?_⟩
     simpa only [face,lift,project_step,project_site] using h (project N T x) i j
   rw [he]

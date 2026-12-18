@@ -22,9 +22,9 @@ theorem next_image (x : Point N T) : next (P.send 1 x) P.dir = P.send 0 x := by
   funext i
   by_cases hi : i = P.dir
   · subst i
-    rw [step_dir,Plane.box_apply,Plane.box_apply,if_pos rfl,if_pos rfl]
+    rw [step_dir,Plane.box_apply,Plane.box_apply,ite_eq_left rfl,ite_eq_left rfl]
     ring
-  rw [step_other _ hi,Plane.box_apply,Plane.box_apply,if_neg hi,if_neg hi]
+  rw [step_other _ hi,Plane.box_apply,Plane.box_apply,ite_eq_right hi,ite_eq_right hi]
 
 theorem image_next (x : Point N T) : P.send 0 (next x P.dir) = P.send 1 x := by
   have ht := next_image P (P.send 1 x)
@@ -90,7 +90,7 @@ theorem zone_closed (h : EvenSizes N T) {x : Site} (hx : x ∈ P.zone N T) :
   rw [Plane.box_apply]
   by_cases hi : i = P.dir
   · subst i
-    rw [if_pos rfl,← h.twice]
+    rw [ite_eq_left rfl,← h.twice]
     let a := x P.dir-P.atCoord
     have hm : a ≡ row N T P.dir [ZMOD 2*row N T P.dir] := by
       change a % _ = _ % _

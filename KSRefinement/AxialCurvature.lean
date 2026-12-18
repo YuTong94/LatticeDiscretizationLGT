@@ -18,16 +18,16 @@ def gap (q : SU2) := ‖(q:Q)-1‖
 @[simp] theorem gap_one : gap 1 = 0 := by change ‖(1:Q)-1‖ = 0; simp
 
 theorem gap_conj (g q : SU2) : gap (g*q*g⁻¹) = gap q := by
-  simpa only [gap,Submonoid.coe_mul,unitary.coe_inv,adj] using adj_dist g (q:Q)
+  simpa only [gap,Submonoid.coe_mul,Unitary.coe_inv,adj] using adj_dist g (q:Q)
 
 theorem gap_ratio (p q : SU2) : gap (p*q⁻¹) = ‖(p:Q)-(q:Q)‖ := by
   have he : (p:Q) * (q:Q)⁻¹ - 1 = ((p:Q)-q) * (q:Q)⁻¹ := by
     rw [sub_mul,mul_inv_cancel₀ (unit_ne q)]
-  rw [gap,Submonoid.coe_mul,unitary.coe_inv,he,norm_mul,norm_inv,unit_norm,inv_one,mul_one]
+  rw [gap,Submonoid.coe_mul,Unitary.coe_inv,he,norm_mul,norm_inv,unit_norm,inv_one,mul_one]
 
 theorem gap_diff (p q : SU2) : |gap p - gap q| ≤ gap (p*q⁻¹) := by
   rw [gap_ratio]
-  simpa only [sub_sub_sub_cancel_right] using abs_norm_sub_norm_le ((p:Q)-1) ((q:Q)-1)
+  simpa only [sub_sub_sub_cancel_right] using! abs_norm_sub_norm_le ((p:Q)-1) ((q:Q)-1)
 
 def face (U : Links) (x : Site) (i j : Fin 3) :=
   U (x,i) * U (step x i,j) * (U (step x j,i))⁻¹ * (U (x,j))⁻¹

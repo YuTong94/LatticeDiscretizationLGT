@@ -37,8 +37,8 @@ theorem Rules.endpoint (h : Rules M T k i₀ μ ρ v c b A) (ha : 0 ≤ A) (hm :
     Transport.Endpoint ((M.lattice T).laws n).μ (kept N T hi hi' hk c b)
       (Binary.endpoint N T n i) (base N T i)
       (weight μ ρ i (support _ _ (width N i c)) (v (n-i))) (residual N i A) := by
-  letI := ((M.lattice T).laws n).prob
-  letI := raw_finite N T hm ρ i (width N i c) (v (n-i))
+  let := ((M.lattice T).laws n).prob
+  let := raw_finite N T hm ρ i (width N i c) (v (n-i))
   exact (h.last ha hi hi' hk h₀).endpoint (by unfold residual; positivity)
     (raw_density _ _ hm _ _ _ _) (Binary.measurable_endpoint _ _ _ _) (kept_measurable _ _ _ _ _ _ _)
 
@@ -49,7 +49,7 @@ theorem Rules.failure {F : Interaction S} (h : Rules M T k i₀ S.μ ρ F.atRati
       ((M.lattice T).laws n).μ.real (kept N T hi hi' hk c b)ᶜ ≤ rare q (level N i) := by
   obtain ⟨q,y,hq,hh⟩ := M.uniform_history T hk F hf hr hc b ha
   refine ⟨q,y,hq,fun i n hi hi' h₀ hy => ?_⟩
-  letI := ((M.lattice T).laws n).prob
+  let := ((M.lattice T).laws n).prob
   let R := Route.canonical N T hi hi' hk
   have ht : (R.L R.J).i = i := Route.last_level hi hk
   have he := Route.terminal N T hi hi' hk
@@ -61,7 +61,7 @@ theorem mass_of_rare {X : Type} [MeasurableSpace X] {ξ : Measure X} [IsProbabil
     {s : Set X} {q x : ℝ} (hq : 0 < q) (hs : MeasurableSet s) (h : ξ.real sᶜ ≤ rare q x) :
     ξ s ≠ 0 := by
   have hm := measureReal_add_measureReal_compl (μ := ξ) hs
-  rw [measureReal_univ_eq_one] at hm
+  rw [probReal_univ] at hm
   have hr : rare q x < 1 := exp_lt_one_iff.mpr (mul_neg_of_neg_of_pos (neg_neg_of_pos hq)
     (exp_pos _))
   intro hz

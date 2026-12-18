@@ -80,7 +80,7 @@ theorem Periodic.advance_period (hp : D.Periodic p) (hu : Wrapped p U) (hg : Cyc
 theorem preserved (hx : x ∈ D.skeleton k) :
     D.advance k F U g x = g x := by
   change D.dim x ≤ k at hx
-  rw [advance,if_neg (by omega)]
+  rw [advance,ite_eq_right (by omega)]
 
 theorem fill_at (hF : Fills s δ A B F) (hd : D.Uniform s) (hu : Axial.Regular δ U)
     (hg : Small g U (D.skeleton k) (A/s)) (hz : D.dim z = k+1) :
@@ -104,7 +104,7 @@ theorem fill_at (hF : Fills s δ A B F) (hd : D.Uniform s) (hu : Axial.Regular �
   · rw [view,preserved (hr x hh)]
     exact h₁ hh
   obtain ⟨ho,ho',hs⟩ := D.interior hx hh
-  simp only [view,advance,D.dim_eq hs,hz,if_true,localGauge,hs,ho,ho']
+  simp only [view,advance,D.dim_eq hs,hz,ite_true,localGauge,hs,ho,ho']
 
 theorem advance_small (hF : Fills s δ A B F) (hd : D.Uniform s) (hu : Axial.Regular δ U)
     (hg : Small g U (D.skeleton k) (A/s)) (hs : 0 < s) (hab : A ≤ B) :

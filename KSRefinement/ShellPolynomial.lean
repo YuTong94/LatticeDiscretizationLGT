@@ -39,13 +39,13 @@ theorem terms (j : ℕ) (hj : j ∈ range L) :
 theorem has_deriv (t : ℝ≥0) (x : Row J) :
     HasFDerivAt (potential v L t)
       (∑ j ∈ range L, (t:ℝ)^j • fderiv ℝ (v j) x) x := by
-  exact HasFDerivAt.sum (fun j hj => ((h.diff j hj x).hasFDerivAt.const_mul _))
+  exact HasFDerivAt.fun_sum (fun j hj => ((h.diff j hj x).hasFDerivAt.const_mul _))
 
 theorem partial_eq (t : ℝ≥0) (i : J) :
     partialD i (potential v L t) = potential (fun j => partialD i (v j)) L t := by
   funext x
-  rw [partialD,(h.has_deriv t x).fderiv,ContinuousLinearMap.sum_apply]
-  simp only [potential,partialD,ContinuousLinearMap.smul_apply,smul_eq_mul]
+  rw [partialD,(h.has_deriv t x).fderiv,_root_.sum_apply]
+  simp only [potential,partialD,_root_.smul_apply,smul_eq_mul]
 
 theorem bounded (t : ℝ≥0) : Bounded (potential v L t) := by
   have hd : Differentiable ℝ (potential v L t) := fun x => (h.has_deriv t x).differentiableAt

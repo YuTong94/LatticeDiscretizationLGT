@@ -1,5 +1,6 @@
 import KSRefinement.InverseDecay
-import Mathlib.LinearAlgebra.Matrix.PosDef
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.Algebra.Order.Star.Real
 
 /-!
 # A common eigenbasis for the inverse square root and the resolvent
@@ -19,7 +20,7 @@ variable {X : Type} [Fintype X] {g : ℝ} {H : Matrix X X ℝ}
 /-- A positive lower bound on the quadratic form gives strict positivity. -/
 theorem Gap.posDef (gap : Gap g H) (hg : 0 < g) (symm : ∀ i j, H i j = H j i) :
     H.PosDef := by
-  refine ⟨Matrix.IsHermitian.ext fun i j => ?_, ?_⟩
+  refine Matrix.posDef_iff_dotProduct_mulVec.mpr ⟨Matrix.IsHermitian.ext fun i j => ?_, ?_⟩
   · simpa using symm j i
   · intro v hv
     obtain ⟨i, hi⟩ := Function.ne_iff.mp hv
@@ -68,16 +69,7 @@ theorem spectral_resolvent (hg : 0 < g) (gap : Gap g H) (symm : ∀ i j, H i j =
     ring
   let r : X → ℝ := fun k => Real.sqrt (d k)
   have hr : ∀ k, 0 < r k := fun k => Real.sqrt_pos.2 (hd k)
-  have hR : (Matrix.diagonal r).PosDef := by
-    refine ⟨Matrix.isHermitian_diagonal_of_self_adjoint _ ?_, ?_⟩
-    · exact funext fun _ => star_trivial _
-    · intro v hv
-      obtain ⟨i, hi⟩ := Function.ne_iff.mp hv
-      simp only [dotProduct, Pi.star_apply, star_trivial, Matrix.mulVec_diagonal]
-      have mul_eq (k : X) : v k * (r k * v k) = r k * (v k)^2 := by ring
-      simp_rw [mul_eq]
-      exact Finset.sum_pos' (fun k _ => mul_nonneg (hr k).le (sq_nonneg _))
-        ⟨i, Finset.mem_univ _, mul_pos (hr i) (sq_pos_of_ne_zero hi)⟩
+  have hR : (Matrix.diagonal r).PosDef := Matrix.PosDef.diagonal hr
   have htr : star U = Uᵀ := (Matrix.star_eq_conjTranspose U).trans
     (Matrix.conjTranspose_eq_transpose_of_trivial U)
   refine ⟨rep r, rep (fun k => (r k)⁻¹), U, d, ?_, ?_, hinv r hr, ?_, hd,

@@ -22,7 +22,7 @@ variable {k : ℕ} {C : ℝ} {f : ℝ≥0 → ℝ} {a : ℕ → ℝ}
 theorem coefficient_eq (h : Envelope.Expansion k (fun t : ℝ => f t.toNNReal) a)
     (j : ℕ) (hj : j ≤ k) : coefficient k f j = a j := by
   have h' : ∃ b, Envelope.Expansion k (fun t : ℝ => f t.toNNReal) b := ⟨a,h⟩
-  rw [coefficient,dif_pos h',if_pos hj]
+  rw [coefficient,dite_eq_left h',ite_eq_left hj]
   have hz : Envelope.Remainder k (fun t : ℝ => f t.toNNReal - f t.toNNReal - t^k*0) :=
     ⟨0,Eventually.of_forall fun t => by simp⟩
   simpa using Envelope.coefficients h'.choose_spec h hz j hj
@@ -48,8 +48,8 @@ theorem Expansion.intrinsic (h : Expansion (k+1) C f) :
     by_cases hj : j ≤ k
     · rw [coefficient_eq hi j hj]
       exact ha _
-    simp only [coefficient,dif_pos (show ∃ a, Envelope.Expansion k (fun t : ℝ => f t.toNNReal) a
-      from ⟨_,hi⟩),if_neg hj,abs_zero]
+    simp only [coefficient,dite_eq_left (show ∃ a, Envelope.Expansion k (fun t : ℝ => f t.toNNReal) a
+      from ⟨_,hi⟩),ite_eq_right hj,abs_zero]
     exact hc
   intro t ht hu
   refine le_trans (le_of_eq ?_) (he t ht hu)

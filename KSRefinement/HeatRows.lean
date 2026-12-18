@@ -64,7 +64,7 @@ theorem row_estimate (ht : 0 < t) (hε : 0 < ε) :
     exact hb V
   have hh := ((B.S t g - (P.alternate a (stepTime t j))^[j+1] g).norm_coe_le_norm U).trans
     ((hj g).trans (mul_le_mul_of_nonneg_left hg hε.le))
-  rw [ContinuousMap.sub_apply,B.action ht,
+  rw [sub_apply,B.action ht,
     P.product_apply a (stepTime_pos ht j) (Nat.succ_pos j)] at hh
   rw [← Real.norm_eq_abs,← Complex.norm_real,Complex.ofReal_sub,← integral_complex_ofReal,
     ← integral_complex_ofReal]

@@ -64,8 +64,8 @@ theorem coefficient_tail (a : KernelCost) (hr : 0 < r) (hc : 0 ≤ C) :
     have hu := ((fderiv ℝ D 0).le_opNorm u).trans
       (mul_le_mul_of_nonneg_right hD.fderiv_le.value (norm_nonneg _))
     unfold D at hu
-    rw [fderiv_sub (hi.differentiableAt (by norm_num)) (h₁.differentiableAt (by norm_num)),
-      ContinuousLinearMap.sub_apply] at hu
+    rw [fderiv_fun_sub (hi.differentiableAt (by norm_num)) (h₁.differentiableAt (by norm_num)),
+      _root_.sub_apply] at hu
     unfold G at hu
     rw [first_natural (h₂.differentiableAt (by norm_num)),
       first_natural (h₂.differentiableAt (by norm_num))] at hu
@@ -76,7 +76,7 @@ theorem coefficient_tail (a : KernelCost) (hr : 0 < r) (hc : 0 ≤ C) :
     (mul_le_mul_of_nonneg_right (hu.trans (mul_le_mul_of_nonneg_right
       hD.fderiv_le.fderiv_le.value (norm_nonneg _))) (norm_nonneg _))
   unfold D at hv
-  rw [second_sub hi h₁,ContinuousLinearMap.sub_apply,ContinuousLinearMap.sub_apply] at hv
+  rw [second_sub hi h₁,_root_.sub_apply,_root_.sub_apply] at hv
   unfold G at hv
   rw [second_natural h₂,second_natural h₂] at hv
   exact hv

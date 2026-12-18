@@ -21,7 +21,6 @@ theorem surface_const (hN : 0 < N) (z : Site) (i j : Dir) (b : ℝ) :
   have hn : 0 < (N:ℝ) := Nat.cast_pos.mpr hN
   simp only [surface,sum_const,card_univ,Cover.child_card,Fintype.card_fin,nsmul_eq_mul,Nat.cast_pow]
   field_simp
-  ring
 
 theorem surface_add (N : ℕ) (z : Site) (i j : Dir) (f g : Site → ℝ) :
     surface N z i j (fun x => f x + g x) = surface N z i j f + surface N z i j g := by

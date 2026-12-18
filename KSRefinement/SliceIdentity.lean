@@ -26,7 +26,7 @@ theorem density_eq (h : SliceBounds R d δ ε ω ℓ)
     R.density B V b t (f x) (R.normalization N T t) y =
       ENNReal.ofReal (morseDensity f x t.toNNReal y) *
       ENNReal.ofReal (exp (-(R.residual B d f x V t y))) := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hh := R.valid.localChart (h.output hc) hB
   have hm := (hu.2.coordinates (d := d)).determinant _ (h.inside hc hB hu hb hy).le
   have hz := ((R.selected_iff (h.output hc) hB).mp hy.1).1

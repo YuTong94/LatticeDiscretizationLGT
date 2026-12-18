@@ -38,8 +38,8 @@ theorem twice_reflect (U : I → SU2) : C.reflect (C.reflect U) = U := by
 theorem cont_flip (i : I) : Continuous (C.flip i) := by
   unfold flip
   by_cases h : C.rev i
-  · simp only [flip,h,if_true]; exact continuous_inv
-  simp only [flip,h,if_false]; exact continuous_id
+  · simp only [h,ite_true]; exact continuous_inv
+  simp only [h,ite_false]; exact continuous_id
 
 theorem cont_reflect : Continuous C.reflect :=
   continuous_pi fun i => (C.cont_flip i).comp (continuous_apply _)
@@ -60,29 +60,29 @@ def sew (p : (I → SU2) × (I → SU2) × (I → SU2)) :=
 
 theorem sew_left (b u v : I → SU2) : C.mirror.rel (C.sew (b,u,v)) (C.fill b u) := by
   intro i hi
-  exact if_pos hi
+  exact ite_eq_left hi
 
 theorem sew_right (b u v : I → SU2) :
     C.mirror.rel (C.reflect (C.sew (b,u,v))) (C.fill b v) := by
   intro i hi
   by_cases h : C.side (C.σ i)
   · obtain ⟨he,hr⟩ := C.boundary i hi h
-    simp only [reflect,he,flip,if_neg hr,sew,join,fill,if_pos hi]
-  simp only [reflect,sew,join,if_neg h,C.twice i,C.flip_twice,fill]
+    simp only [reflect,he,flip,ite_eq_right hr,sew,join,fill,ite_eq_left hi]
+  simp only [reflect,sew,join,ite_eq_right h,C.twice i,C.flip_twice,fill]
 
 theorem cont_fill : Continuous (uncurry C.fill) := by
   refine continuous_pi fun i => ?_
   by_cases h : C.side (C.σ i)
-  · simp only [uncurry,fill,if_pos h]; exact (continuous_apply _).comp continuous_fst
-  simp only [uncurry,fill,if_neg h]; exact (continuous_apply _).comp continuous_snd
+  · simp only [uncurry,fill,ite_eq_left h]; exact (continuous_apply _).comp continuous_fst
+  simp only [uncurry,fill,ite_eq_right h]; exact (continuous_apply _).comp continuous_snd
 
 theorem cont_join : Continuous C.join := by
   refine continuous_pi fun i => ?_
   by_cases h : C.side i
-  · simp only [join,if_pos h]
+  · simp only [join,ite_eq_left h]
     exact (continuous_apply i).comp (C.cont_fill.comp
       (continuous_fst.prodMk continuous_snd.fst))
-  simp only [join,if_neg h]
+  simp only [join,ite_eq_right h]
   exact (continuous_apply _).comp continuous_snd.snd
 
 variable [Fintype I]
@@ -102,8 +102,8 @@ theorem reflect_preserves : MeasurePreserving C.reflect (law I) (law I) := by
   have hi (i : I) : MeasurePreserving (C.flip i) linkHaar linkHaar := by
     unfold flip
     by_cases h : C.rev i
-    · simp only [flip,if_pos h]; exact ⟨measurable_inv,Measure.map_inv_eq_self linkHaar⟩
-    simp only [flip,if_neg h]; exact MeasurePreserving.id _
+    · simp only [ite_eq_left h]; exact ⟨measurable_inv,Measure.map_inv_eq_self linkHaar⟩
+    simp only [ite_eq_right h]; exact MeasurePreserving.id _
   exact (measurePreserving_pi _ _ hi).comp hp
 
 set_option synthInstance.maxSize 1024 in

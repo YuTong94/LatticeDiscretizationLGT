@@ -34,18 +34,18 @@ variable [DecidableEq I] (q : I → Row J) (s : Finset I)
 
 theorem deriv (x : Row J) : HasFDerivAt (product q s)
     (∑ i ∈ s, product q (s.erase i) x • plane (q i)) x :=
-  HasFDerivAt.finset_prod (g := fun i => pair (q i)) (g' := fun i => plane (q i))
+  HasFDerivAt.finsetProd (g := fun i => pair (q i)) (g' := fun i => plane (q i))
     (u := s) (fun _ _ => pair_deriv _ _)
 
 theorem diffSum (w x : Row J) :
     fderiv ℝ (product q s) x w = ∑ i ∈ s, product q (s.erase i) x * pair (q i) w := by
-  rw [(deriv q s x).fderiv,ContinuousLinearMap.sum_apply]
-  simp only [ContinuousLinearMap.smul_apply, smul_eq_mul, plane_read]
+  rw [(deriv q s x).fderiv,_root_.sum_apply]
+  simp only [_root_.smul_apply, smul_eq_mul, plane_read]
 
 theorem deriv_integrable (t : ℝ≥0) (w : Row J) :
     Integrable (fun x => fderiv ℝ (product q s) x w) (law J t) := by
   simp_rw [diffSum]
-  exact integrable_finset_sum s (fun i _ =>
+  exact integrable_finsetSum s (fun i _ =>
     (moments q (s.erase i) t).integrable.mul_const _)
 
 theorem deriv_mean {μ : Measure (Row J)} (w : Row J)
@@ -53,7 +53,7 @@ theorem deriv_mean {μ : Measure (Row J)} (w : Row J)
     (∫ x, fderiv ℝ (product q s) x w ∂μ) =
     ∑ i ∈ s, (∫ x, product q (s.erase i) x ∂μ) * pair (q i) w := by
   simp_rw [diffSum]
-  rw [integral_finset_sum s (fun i _ => (hi (s.erase i)).mul_const _)]
+  rw [integral_finsetSum s (fun i _ => (hi (s.erase i)).mul_const _)]
   simp_rw [integral_mul_const]
 
 theorem recursion (ht : t ≠ 0) (w : Row J) :

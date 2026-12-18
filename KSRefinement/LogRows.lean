@@ -31,7 +31,6 @@ theorem LogBounds.log (h : LogBounds η C D H) :
     h.rows.product (h.inverse t ht) h.rate h.size h.cost),?_⟩
   refine integrated_rows (fun t => (logKernel H t)ᵀ) (fun i j => h.regular.continuous j i) ?_
   intro t ht
-  dsimp only
   rw [logKernel,Matrix.transpose_mul,mul_comm C D]
   exact (h.transpose t ht).product h.columns h.rate h.cost h.size
 

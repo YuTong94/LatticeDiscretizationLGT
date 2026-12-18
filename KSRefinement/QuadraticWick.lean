@@ -22,7 +22,7 @@ theorem wick_two (a b : Row J) :
 theorem form_expectation (A : J → Row J) :
     (∫ x, form A x ∂law J 1) = ∑ i, A i i := by
   unfold form
-  rw [integral_finset_sum _ (fun i _ => ((moments_coord 1 i).mul
+  rw [integral_finsetSum _ (fun i _ => ((moments_coord 1 i).mul
     (moments_pair 1 (A i))).integrable)]
   refine sum_congr rfl fun i _ => ?_
   have h := wick_two (Pi.single i 1) (A i)
@@ -32,9 +32,9 @@ theorem form_expectation (A : J → Row J) :
 theorem form_mixed_coord (w : Row J) (B : J → Row J) (x : Row J) (i : J) :
     fderiv ℝ (fun z => pair w z * form B z) x (Pi.single i 1) =
       w i * form B x + pair w x * (pair (col B i) x + pair (B i) x) := by
-  have h := (pair_deriv w x).mul (form_deriv B x).differentiableAt.hasFDerivAt
-  rw [h.fderiv,ContinuousLinearMap.add_apply]
-  simp only [ContinuousLinearMap.smul_apply,smul_eq_mul,plane_coord,form_coord]
+  have h := (pair_deriv w x).fun_mul (form_deriv B x).differentiableAt.hasFDerivAt
+  rw [h.fderiv,_root_.add_apply]
+  simp only [_root_.smul_apply,smul_eq_mul,plane_coord,form_coord]
   ring
 
 theorem form_mixed_pair (w : Row J) (B : J → Row J) (i : J) :
@@ -72,7 +72,7 @@ theorem form_covariance (A B : J → Row J) :
     rw [form,sum_mul]
     simp only [mul_assoc]
   simp_rw [he]
-  rw [integral_finset_sum _ (fun i _ => ((moments_coord 1 i).mul
+  rw [integral_finsetSum _ (fun i _ => ((moments_coord 1 i).mul
     ((moments_pair 1 (A i)).mul (form_moments B))).integrable)]
   simp_rw [form_mixed_pair]
   rw [sum_add_distrib,← sum_mul,← form_expectation,add_sub_cancel_left]

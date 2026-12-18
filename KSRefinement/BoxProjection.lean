@@ -73,9 +73,8 @@ theorem Agrees.kernel_transfer (h : Agrees z y R B V) (hz : Fits N T R) (hy : Fi
   have hf := he.mul ha hu.bound.sectionRows (hw.2.1.plain zero_le_one)
     hη hm (by unfold edgeCost; positivity) hc.le
   constructor
-  · dsimp only
-    rw [← normal_projection,← normal_projection]
+  · rw [← normal_projection,← normal_projection]
     exact hf
-  · simpa only [zero_add] using (Transfers.one _ _ _ _ _).sub hf
+  · simpa only [zero_add] using! (Transfers.one _ _ _ _ _).sub hf
 
 end KS.Tile.Box

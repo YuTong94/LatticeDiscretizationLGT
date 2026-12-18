@@ -45,7 +45,7 @@ theorem pairValue_sum (hc : Short c) (hN : 0 < N) (z : Site) (U : Links) (i : Di
     HasSum (pairValue (rooted N c 0) z U i) (assigned N c 0 (coordinates z U i)) := by
   refine ((pairAt_inj i).hasSum_iff ?_).mp ?_
   · intro x hx
-    rw [pairValue,if_neg]
+    rw [pairValue,ite_eq_right]
     intro h
     refine hx ⟨((x 0).1,(x 1).1),?_⟩
     funext j

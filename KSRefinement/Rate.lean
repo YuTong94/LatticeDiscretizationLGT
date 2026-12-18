@@ -133,7 +133,7 @@ theorem slower_than_power {p c : ℝ} (hp : 0 < p) :
 
 theorem summable_modulus (N : ℕ) (hN : 0 < N) {c : ℝ} (hc : 0 < c) :
     Summable (fun n => modulus c (level N n)) := by
-  apply Summable.of_norm_bounded_eventually (fun n : ℕ => (n:ℝ) ^ (-2:ℝ))
+  apply Summable.of_norm_bounded_eventually (g := fun n : ℕ => (n:ℝ) ^ (-2:ℝ))
     (Real.summable_nat_rpow.mpr (by norm_num))
   rw [Nat.cofinite_eq_atTop]
   have hl : 0 < log 2 := log_pos (by norm_num)

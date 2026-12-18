@@ -35,7 +35,7 @@ theorem average_overlap (d : ℝ) (A : Set SU2) (hb : MeasurableSet B) :
   have he (g : SU2) :
       (∫⁻ x in overlap d A B g, ENNReal.ofReal (linkJac x)) = ∫⁻ x in pullSet d A, F g x := by
     unfold F overlap
-    rw [setLIntegral_indicator ((continuous_rotate.mul continuous_const).measurable hb),inter_comm]
+    rw [setLIntegral_indicator ((continuous_rotate.fun_mul continuous_const).measurable hb),inter_comm]
   simp_rw [he]
   rw [lintegral_lintegral_swap hf.aemeasurable,linkMass,← lintegral_mul_const' _ _ (measure_ne_top _ _)]
   apply lintegral_congr
@@ -80,7 +80,7 @@ theorem mass_finite : linkMass d (patch d) < ⊤ := by
     ENNReal.ofReal_le_ofReal (h.upper _ (mem_ball_zero_iff.mp hx)).le) he
 
 theorem patch_pos : 0 < linkHaar (patch d) := by
-  letI := probability_haar linkHaar
+  let := probability_haar linkHaar
   exact (open_patch d).measure_pos linkHaar ⟨1,h.one_mem⟩
 
 end LinkBox

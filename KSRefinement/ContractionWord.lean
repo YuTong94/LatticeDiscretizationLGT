@@ -33,7 +33,6 @@ theorem vertex_le (w : PairWord J L n) (i : Fin n) (j : Fin L)
   rw [degree_eq]
   have he := single_le_sum (f := fun a => (w a).2.elim 0 Fin.val)
     (fun a _ => Nat.zero_le _) (mem_univ i)
-  dsimp only at he
   rw [h,Option.elim_some] at he
   exact Nat.add_le_add_left he _
 
@@ -96,7 +95,7 @@ def residual (v : ℕ → Row J → ℝ) (F : Row J → ℝ) (L n : ℕ) : Test 
 theorem residual_zero (v : ℕ → Row J → ℝ) (F : Row J → ℝ) (L : ℕ) :
     residual v F L 0 = expect (potential v L) F := by
   funext u t
-  simp [residual,Fintype.sum_unique,degree,attachments,act]
+  simp [residual,degree,attachments,act]
 
 theorem residual_step (h : Perturbation v L r C D) (hf : RegularTest (2*n+2) F)
     (hr : 2*n+2 ≤ r+1) (ht : t ≠ 0) (u : ℝ) :

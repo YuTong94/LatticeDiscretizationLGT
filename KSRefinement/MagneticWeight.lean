@@ -17,7 +17,7 @@ variable {N T M : ℕ} [NeZero N] [NeZero T] {q w : Site → ℝ} {W : Flux} {c 
 
 theorem test_mean (q : Site → ℝ) (W : Flux) :
     testSum N T q (fun x => mean (W x)) = mean (testSum N T q W) := by
-  simp only [testSum,mean,map_sum,map_smul,ContinuousMap.sum_apply,ContinuousMap.smul_apply]
+  simp only [testSum,mean,map_sum,map_smul,sum_apply,_root_.smul_apply]
 
 theorem test_right (q : Site → ℝ) (W : Flux) :
     testSum N T q (fun x => rightMoment (W x)) = rightMoment (testSum N T q W) := by

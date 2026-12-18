@@ -18,7 +18,7 @@ def offset (N : ℕ) (x : Site) : Site := fun i => x i % (N:ℤ)
 theorem decompose (N : ℕ) (x : Site) : offset N x + N • cell N x = x := by
   funext i
   change x i % (N:ℤ) + N • (x i / (N:ℤ)) = x i
-  rw [nsmul_eq_mul,add_comm,Int.ediv_add_emod]
+  rw [nsmul_eq_mul,add_comm,Int.mul_ediv_add_emod]
 
 theorem offset_bound {N : ℕ} (hN : 0 < N) (x : Site) (i : Fin 3) : (offset N x i).natAbs ≤ N := by
   have hn : 0 < (N:ℤ) := by exact_mod_cast hN
@@ -106,7 +106,6 @@ theorem differences (hc : 0 < c) (hN : 0 < N) :
   have he : angles N c (step x i,j) b - angles N c (x,j) b = increment N c (x,j) i b / N^2 := by
     simp only [angles,increment]
     field_simp
-    ring
   rw [he,abs_div,abs_of_pos (by positivity : (0:ℝ) < (N:ℝ)^2),Real.rpow_neg hn.le,
     Real.rpow_two,div_eq_mul_inv,mul_right_comm (gradientCost c)]
   exact mul_le_mul_of_nonneg_right (gradient_bound hc hN x j i b) (by positivity)

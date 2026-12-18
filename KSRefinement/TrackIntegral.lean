@@ -69,7 +69,7 @@ theorem integral_deriv (f : Track E) (t : ℝ) :
 def primitive (f : Track E) : Track E where
   toFun t := ∫ s in (0:ℝ)..t.val, extend f s
   continuous_toFun := (continuous_iff_continuousAt.mpr
-    (fun t => (integral_deriv f t).continuousAt)).comp continuous_subtype_val
+    (fun t => (integral_deriv f t).continuousAt)).comp continuous_subtypeVal
 
 theorem primitive_le (f : Track E) (t : Time) : ‖primitive f t‖ ≤ t.val * ‖f‖ := by
   refine (intervalIntegral.norm_integral_le_of_norm_le_const
@@ -138,7 +138,7 @@ theorem pin_le (f : Track E) : ‖pin f‖ ≤ 2 * ‖f‖ := by
   exact add_le_add (J_le _) ((mean_le _).trans (J_le _))
 
 theorem slope_pin (f : Track E) : Slope (pin f) f := by
-  simpa only [sub_zero] using (slope_J f).sub (slope_flat (mean (J f)))
+  simpa only [sub_zero] using! (slope_J f).sub (slope_flat (mean (J f)))
 
 theorem Slope.recover (h : Slope f g) : f = flat (mean f) + pin g := by
   have he : J g = f - flat (f 0) := ContinuousMap.ext h.integral

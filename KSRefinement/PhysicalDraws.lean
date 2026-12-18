@@ -38,7 +38,7 @@ theorem replay_draws (hc : 0 < c) :
   obtain ⟨G,hG⟩ := hd i hi₁
   refine ⟨G,?_⟩
   intro n hin hi' P
-  letI := ((p.model.lattice T).laws n).prob
+  let := ((p.model.lattice T).laws n).prob
   have ht : (P.L P.J).i = i := Route.last_level hin R.S.steps
   have hf := Route.canonical_full N T hin hi' R.S.steps
   have hs := h.steps P hf (h₀.trans_eq ht.symm)

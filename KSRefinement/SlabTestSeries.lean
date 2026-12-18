@@ -43,7 +43,7 @@ theorem Bounds.correction (H : P.Bounds V 4 D d (t/a) A Y)
       (H.transport _ (hs h) W (w.mem hn)) (hL.localBounds hd (hs h).1 _ _) _
   · intro s h W hn e j
     rw [P.identity _ _ _ _ ha]
-    have he : G*a*(s/a) = G*s := by field_simp; ring
+    have he : G*a*(s/a) = G*s := by field_simp
     have hl : G*a*(s/a) ≤ 1 :=
       he.trans_le ((mul_le_mul_of_nonneg_left h.2.le hg.le).trans ht)
     have hh := (H.estimates _ (hs h) W (w.mem hn)).gradient (H.phase.spatial _)

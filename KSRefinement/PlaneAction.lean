@@ -65,7 +65,7 @@ theorem plane_action (hc : 0 < c) (hN : 0 < N) (a : Edge) (θ : Momentum) (v : V
       (reconstruct N c a.1 a.2 v (center θ)) := by
   let f (b : Edge) := (physical N c a b:ℂ) * (character (center θ) b.1 * v b.2)
   have hs : Summable f := by
-    refine Summable.of_norm_bounded _ ((physical_row hc hN a).norm.mul_right ‖v‖) ?_
+    refine Summable.of_norm_bounded ((physical_row hc hN a).norm.mul_right ‖v‖) ?_
     intro b
     unfold f
     rw [norm_mul,Complex.norm_real,norm_mul,character_norm,one_mul]
@@ -76,7 +76,9 @@ theorem plane_action (hc : 0 < c) (hN : 0 < N) (a : Edge) (θ : Momentum) (v : V
       change f (y,j) = v j * ((physical N c a (y,j):ℂ) * character (center θ) y)
       unfold f
       ring))
-  rw [reconstruct_linear,← tsum_fintype,ht.tsum_eq]
+  have he := ht.tsum_eq
+  rw [tsum_fintype] at he
+  rw [reconstruct_linear,he]
   exact hs.hasSum
 
 end KS.Slab

@@ -72,7 +72,7 @@ theorem grouped_local (k : ℕ) (i : Fin 3) (e : Edge)
     · exact h _ ‹_›
     rwa [gap_one]
   have he (a : Edge) (ha : size (a.1 - (2^k:ℕ) • e.1) ≤ 3*(2^k-1)) : U a = V a :=
-    (if_pos ha).symm
+    (ite_eq_left ha).symm
   have hc : centered^[k] U e = centered^[k] V e := iterate_reach centered_reach k e U V he
   have hb : Block.block (2^k) (logs U i) e = Block.block (2^k) (logs V i) e :=
     congrArg (Block.mean (2^k)) (funext fun s => congrArg (fun p : Wilson.SU2 => component i p)

@@ -25,8 +25,8 @@ theorem quadratic_at (A : Interaction S) (m : ℕ) (d : Degree 5) :
     S.quadraticOnly.atRatio m d = if d.Gaussian then A.atRatio m d else 0 := by
   change S.quadraticOnly.first.x d _ _ = if d.Gaussian then A.first.x d _ _ else 0
   by_cases hd : d.Gaussian
-  · rw [if_pos hd,S.quadraticOnly.first.gaussian d hd,A.first.gaussian d hd]
-  rw [if_neg hd]
+  · rw [ite_eq_left hd,S.quadraticOnly.first.gaussian d hd,A.first.gaussian d hd]
+  rw [ite_eq_right hd]
   generalize S.depth m = n
   induction n with
   | zero =>

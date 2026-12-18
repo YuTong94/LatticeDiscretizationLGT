@@ -31,7 +31,7 @@ theorem free_grad_sum (hA : A.Regular) (m : ℕ) (ht : |t| ≤ 1)
     simp only [f,freeEnergy,rootedTotal,Function.comp_apply,clippedRoot,clipped_inside B h]
   have hs (i) (_ : i ∈ univ) : ContDiff ℝ (↑(1:ℕ)) (f i) := (hc N T k B (hv m) ht i).1
   have hh := congrArg (fun F => F (fun _ : Fin 1 => unit j)) (iterated_eq he 1)
-  simp only [iteratedFDeriv_sum hs,sum_apply,ContinuousMultilinearMap.sum_apply,
+  simp only [iteratedFDeriv_sum hs,Finset.sum_apply,_root_.sum_apply,
     iteratedFDeriv_one_apply] at hh
   exact hh
 

@@ -2,7 +2,7 @@ import Lean
 import LeanExport.Parse
 
 /-!
-# Replay an NDJSON export in a new Lean 4.36 kernel
+# Replay an NDJSON export in a fresh Lean kernel
 
 Init.Core supplies reference statements for the three allowed axioms only.
 It is never used to initialize the kernel that checks the export.

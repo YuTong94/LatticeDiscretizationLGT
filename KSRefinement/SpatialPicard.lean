@@ -38,8 +38,7 @@ theorem Prepared.second_later (h : Prepared Q f A) (ha : step a)
   rw [Real.rpow_neg hs.le]
   have hn : (t+τ)^(1/5:ℝ) ≠ 0 := by positivity
   field_simp
-  rw [div_le_iff₀ (by positivity)]
-  linarith only [show 0 ≤ (t+τ)^(1/5:ℝ) * A^2 * t^(17/100:ℝ) by positivity]
+  linarith only [sq_nonneg A]
 
 theorem Prepared.second_now (h : Prepared Q f A) (ha : step a)
     (ht : 0 < t) (ht' : t ≤ 1) :

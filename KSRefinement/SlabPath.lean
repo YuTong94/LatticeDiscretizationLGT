@@ -53,7 +53,7 @@ theorem path_curl (N : ℕ) (c : ℝ) (a : Edge) (V : Velocity) :
   funext x
   ext t
   simp only [curl,path,linkPath,field,base,integrate,Pi.add_apply,face,Slab.increment,initial,
-    map_sub,ContinuousMap.sub_apply,ContinuousMap.add_apply,constant_apply]
+    map_sub,_root_.sub_apply,_root_.add_apply,constant_apply]
   ring
 
 theorem rooted_sum (hc : Short c) (hN : 0 < N) (a : Edge) :
@@ -72,7 +72,7 @@ theorem path_minimum (hc : Short c) (hN : 0 < N) (a : Edge) (hv : feasible N c a
     ((∑' z, rooted N c z a a) = action c V (curl (path N c a V)) / (N:ℝ)^3 ↔
       V = electric N c a) := by
   have hn : 0 < (N:ℝ) := by exact_mod_cast hN
-  rw [(rooted_sum hc hN a).tsum_eq,path_curl,div_left_inj' (by positivity)]
+  rw [(rooted_sum hc hN a).tsum_eq,path_curl,div_left_inj₀ (by positivity)]
   refine ⟨div_le_div_of_nonneg_right (minimum hc hN a hv) (by positivity),?_⟩
   exact ⟨fun he => unique hc hN a hv he.ge,fun he => by rw [he]; rfl⟩
 

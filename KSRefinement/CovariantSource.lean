@@ -36,7 +36,7 @@ theorem skew_smul (c : ℝ) : skew (c • X) = c • skew X := by
 
 theorem im_half (q : Quat) : (1/2:ℝ) • (q - star q) = q.im := by
   conv_lhs => rw [← Quaternion.re_add_im q]
-  rw [star_add,Quaternion.im_star,Quaternion.star_coe,
+  rw [star_add,Quaternion.star_im,Quaternion.star_coe,
     add_sub_add_left_eq_sub,sub_neg_eq_add,← two_smul ℝ,smul_smul]
   norm_num
 
@@ -50,7 +50,7 @@ theorem skew_curv : skew (curv U) = (N:ℝ)^2 • flux U := by
 
 theorem im_unit (q : Quat) (hq : q ∈ unitary Quat) :
     q.im = (q-1) + (1/2:ℝ) • ((q-1)*star (q-1)) := by
-  rw [← im_half,star_sub,star_one,sub_mul,mul_sub,unitary.mul_star_self_of_mem hq,
+  rw [← im_half,star_sub,star_one,sub_mul,mul_sub,Unitary.mul_star_self_of_mem hq,
     mul_one,one_mul]
   module
 
@@ -67,8 +67,8 @@ theorem flux_curv :
     smul_comm (1/2:ℝ)]
 
 theorem lap_skew : lap U (skew (curv U)) = lap U (curv U) + realSource U (curv U) := by
-  rw [lap_eq,← ContinuousLinearMap.add_apply,← map_smul,flux_curv,map_add,map_smul,map_smul,
-    ContinuousLinearMap.add_apply,ContinuousLinearMap.add_apply,lap_eq,realSource]
+  rw [lap_eq,← _root_.add_apply,← map_smul,flux_curv,map_add,map_smul,map_smul,
+    _root_.add_apply,_root_.add_apply,lap_eq,realSource]
 
 theorem lap_split :
     lap U X = (N:ℝ)^2 • (fluxL U X + fluxR U X) := by

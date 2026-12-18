@@ -28,7 +28,7 @@ theorem cont_restore (N T s : ℕ) : Continuous (restore (N := N) (T := T) (s :=
 
 theorem restore_branch (p : TreeLinks N T s × FreeLinks N T s) (e : Branch N T s) :
     (chart N T).read (restore p) e.val = p.1 e := by
-  simp only [restore,(chart N T).read_pack,update,mix,if_pos e.2,combine,dif_pos e.2]
+  simp only [restore,(chart N T).read_pack,update,mix,ite_eq_left e.2,combine,dite_eq_left e.2]
 
 variable [NeZero N] [NeZero T]
 
@@ -44,7 +44,7 @@ theorem restore_fixed (hs : 0 < s) (hn : s ∣ N) (ht : s ∣ T)
 theorem restore_haar (hs : 0 < s) (hn : s ∣ N) (ht : s ∣ T) :
     MeasurePreserving restore ((RP.Cut.law (Branch N T s)).prod (RP.Cut.law (Free N T s)))
       (productHaar N T) := by
-  letI := product_left N T
+  let := product_left N T
   have hp := update_preserves (isTree s) (leftFrame_cont s N T).inv (rightFrame_cont s N T).inv
     (by
       intro X Y he

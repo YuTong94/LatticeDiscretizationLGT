@@ -51,12 +51,12 @@ theorem defect_le (f : CF N) (U : Config N) (hs : s ∈ Icc 0 t)
   · intro V
     have hf := ((P.S (t-s) f).norm_coe_le_norm V).trans
       (P.contraction (sub_nonneg.mpr hs.2) f)
-    simp only [ContinuousMap.mul_apply,ContinuousMap.sub_apply,ContinuousMap.smul_apply,
-      ContinuousMap.one_apply,smul_eq_mul,mul_one,norm_mul,increment_apply,← Complex.ofReal_mul,
+    simp only [mul_apply,sub_apply,smul_apply,
+      one_apply,smul_eq_mul,mul_one,norm_mul,increment_apply,← Complex.ofReal_mul,
       Complex.ofReal_re,valCF_apply]
     rw [mul_comm ‖f‖]
     exact mul_le_mul_of_nonneg_left hf (norm_nonneg _)
-  rw [map_smul,ContinuousMap.smul_apply,smul_eq_mul,Complex.mul_re,Complex.ofReal_re,
+  rw [map_smul,smul_apply,smul_eq_mul,Complex.mul_re,Complex.ofReal_re,
     Complex.ofReal_im,zero_mul,sub_zero,mul_comm]
   exact mul_le_mul_of_nonneg_right h (norm_nonneg _)
 
@@ -70,7 +70,7 @@ theorem band_error (ht : 0 ≤ t) (hε : 0 ≤ ε)
     (fun _ hx => B.tilt_derivative P hf U hx)
     (fun s hs => B.defect_le P f U (Ico_subset_Icc_self hs) (h s (Ico_subset_Icc_self hs) U))
     t (right_mem_Icc.mpr ht)
-  rw [ContinuousMap.sub_apply,alternate_apply,show ε*t*‖f‖ = ε*‖f‖*t by ring]
+  rw [sub_apply,alternate_apply,show ε*t*‖f‖ = ε*‖f‖*t by ring]
   simpa only [tilt,bridge,sub_self,zero_mul,exp_zero,Complex.ofReal_one,one_mul,initial,
     sub_zero,zero_sub,damp] using hd
 

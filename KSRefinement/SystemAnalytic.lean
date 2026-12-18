@@ -16,7 +16,7 @@ theorem average_holo (z : Point) (x : Links N) :
   apply (differentiableAt_piLp 2).mpr
   intro i
   simp only [average_apply]
-  exact DifferentiableAt.sum fun m _ => (link_holo false m i z).mul (differentiableAt_const _)
+  exact DifferentiableAt.fun_sum fun m _ => (link_holo false m i z).mul (differentiableAt_const _)
 
 theorem inject_holo (z : Point) (N : ℕ) (v : Vector) :
     DifferentiableAt ℂ (fun u => inject N u v) z := by
@@ -27,13 +27,13 @@ theorem inject_holo (z : Point) (N : ℕ) (v : Vector) :
 theorem flux_holo (z : Point) (x : Links N) (m : Alias N) :
     DifferentiableAt ℂ (fun u => flux N u x m) z := by
   simp only [flux_apply]
-  exact DifferentiableAt.sum fun i _ => (diff_holo true m i z).mul (differentiableAt_const _)
+  exact DifferentiableAt.fun_sum fun i _ => (diff_holo true m i z).mul (differentiableAt_const _)
 
 theorem row_holo (hN : 0 < N) (hθ : ∀ i, |θ i| ≤ π) (h : z ∈ ball (center θ) (radius c))
     (x : Links N) : DifferentiableAt ℂ (fun u => row N u x) z := by
   simp only [row_apply]
   exact ((gram_holo N z).inv (gram_ne hN hθ (radius_gram h))).mul
-    (DifferentiableAt.sum (fun m _ => (vertex_holo m z).mul (flux_holo z x m)))
+    (DifferentiableAt.fun_sum (fun m _ => (vertex_holo m z).mul (flux_holo z x m)))
 
 theorem correction_holo (hN : 0 < N) (hθ : ∀ i, |θ i| ≤ π) (h : z ∈ ball (center θ) (radius c))
     (x : Links N) : DifferentiableAt ℂ (fun u => column N u (row N u x)) z := by
@@ -53,7 +53,7 @@ theorem elastic_holo (hN : 0 < N) (h : z ∈ ball (center θ) (radius c)) (x : L
   apply (differentiableAt_piLp 2).mpr
   rintro ⟨m,i⟩
   simp only [elastic,fromFaces,ContinuousLinearMap.comp_apply,reverse_apply,div_eq_mul_inv]
-  exact DifferentiableAt.sum fun j _ => ((diff_holo true m j z).mul
+  exact DifferentiableAt.fun_sum fun j _ => ((diff_holo true m j z).mul
     ((face_holo hN h x m j i).sub (face_holo hN h x m i j))).mul (differentiableAt_const _)
 
 theorem elliptic_holo (hN : 0 < N) (h : z ∈ ball (center θ) (radius c)) (x : Links N) :

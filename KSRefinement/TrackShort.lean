@@ -22,7 +22,9 @@ theorem step_change (hx : ‖X‖ ≤ 3/2) (hp : ‖P‖ ≤ 1/32) (Y : Frame N)
   have he : step X Y s P - step X Y 0 P =
       -(s^2 • green (force (position X P))) := by
     simp only [step,rhs,acceleration,map_sub,map_smul,zero_pow (by decide : 2 ≠ 0),
-      zero_smul,sub_zero,add_sub_add_left_eq_sub,sub_sub_cancel_left]
+      add_sub_add_left_eq_sub]
+    ext e t : 2
+    simp [sub_eq_add_neg]
   rw [he,norm_neg]
   refine (norm_smul (s^2) (green (force (position X P)))).trans_le ?_
   rw [Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _),mul_comm (128:ℝ)]
@@ -47,7 +49,10 @@ theorem Solves.speed_le (h : Solves X Y s P) (hw : Window X Y s) :
   have hi := h.stability hw (R := 0) (by simp)
   rw [sub_zero,sub_zero] at hi
   have he := step_change hw.base.le (P := 0) (by simp) Y s
-  have h₀ : step X Y 0 0 = fix (Y-X) := by simp [step,rhs,acceleration]
+  have h₀ : step X Y 0 0 = fix (Y-X) := by
+    simp [step,rhs,acceleration]
+    ext e t : 2
+    simp
   rw [h₀] at he
   linarith only [hi,he,fix_le (Y-X),norm_sub_norm_le (step X Y s 0) (fix (Y-X))]
 

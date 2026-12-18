@@ -141,7 +141,7 @@ def responseNorm (ν : ℝ → Measure α) (G : α → ℝ → ℝ) (z : ℝ →
 private theorem responseNorm_le {ν : ℝ → Measure α} {G : α → ℝ → ℝ} {x A : ℝ}
     (hν : ν x ≠ 0) (h : ∀ᵐ b ∂ν x, |deriv (G b) x - deriv z x| ≤ A) :
     responseNorm ν G z x ≤ A := by
-  letI : NeZero (ν x) := ⟨hν⟩
+  let : NeZero (ν x) := ⟨hν⟩
   unfold responseNorm essSup
   exact limsup_le_of_le (isCoboundedUnder_le_of_le _ (fun b => abs_nonneg _)) h
 
@@ -231,14 +231,12 @@ theorem closeIncrements_of_approximation {μ : Measure α} {G Φ : α → ℝ �
       (hint x h₀) (hint _ h₁) (hnorm x h₀) (hnorm _ h₁)
     apply happ.mono
     intro d hd
-    dsimp only
     linarith only [(abs_le.mp (hd.increment hv hx)).2]
   have hl : z x - z (x + v) ≤ c x - c (x + v) + (M * v + 2 * E) := by
     apply normalization_le (f₀ := fun d => G d (x + v)) (f₁ := fun d => G d x)
       (hint _ h₁) (hint x h₀) (hnorm _ h₁) (hnorm x h₀)
     apply happ.mono
     intro d hd
-    dsimp only
     linarith only [(abs_le.mp (hd.increment hv hx)).1]
   have h := abs_le.mp (hb.increment hv hx)
   exact abs_le.mpr ⟨by linarith only [h.1, hu], by linarith only [h.2, hl]⟩

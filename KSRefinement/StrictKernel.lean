@@ -1,5 +1,5 @@
 import KSRefinement.AnalyticHeat
-import Mathlib.Analysis.NormedSpace.Connected
+import Mathlib.Analysis.Normed.Module.Connected
 
 /-!
 # Strict positivity without a heat-kernel lower bound
@@ -34,7 +34,7 @@ theorem connected_SU2 : ConnectedSpace SU2 := by
   exact isConnected_iff_connectedSpace.mp hc
 
 theorem connected_config (N : ℕ) : ConnectedSpace (Config N) := by
-  letI := connected_SU2
+  let := connected_SU2
   unfold Config
   infer_instance
 
@@ -47,7 +47,7 @@ theorem positive_compose (hs : 0 < s) (ht : 0 < t) {U V W : Config N}
   have hc : Continuous (fun X => B.k s U X * B.k t X V) :=
     ((B.continuous_k _).comp (continuous_const.prodMk continuous_id)).mul
       ((B.continuous_k _).comp (continuous_id.prodMk continuous_const))
-  exact hc.integral_pos_of_hasCompactSupport_nonneg_nonzero
+  exact hc.integral_pos_of_hasCompactSupport_nonneg_ne_zero
     (HasCompactSupport.of_compactSpace _) (fun X =>
       mul_nonneg (B.nonnegative hs U X) (B.nonnegative ht X V)) (x := W) (mul_pos h₁ h₂).ne'
 
@@ -62,8 +62,8 @@ theorem some_eigenfunction (U : Config N) : ∃ i, B.φ i U ≠ 0 := by
       obtain ⟨i,rfl⟩ := h'
       exact h _
     | zero => rfl
-    | add _ _ _ _ a b => simp only [id_eq] at a b ⊢; rw [ContinuousMap.add_apply,a,b,add_zero]
-    | smul _ _ _ a => simp only [id_eq] at a ⊢; rw [ContinuousMap.smul_apply,a,smul_zero]
+    | add _ _ _ _ a b => simp only [id_eq] at a b ⊢; rw [add_apply,a,b,add_zero]
+    | smul _ _ _ a => simp only [id_eq] at a ⊢; rw [smul_apply,a,smul_zero]
   exact one_ne_zero (he 1 : (1 : ℂ) = 0)
 
 theorem some_positive (ht : 0 < t) (U : Config N) : ∃ V, 0 < B.k t U V := by
@@ -72,7 +72,7 @@ theorem some_positive (ht : 0 < t) (U : Config N) : ∃ V, 0 < B.k t U V := by
     rw [← B.real_k ht,le_antisymm (h V) (B.nonnegative ht U V),Complex.ofReal_zero]
   obtain ⟨i,hi⟩ := B.some_eigenfunction U
   have he := B.action ht (B.φ i) U
-  rw [B.diagonal_action ht.le,ContinuousMap.smul_apply,smul_eq_mul] at he
+  rw [B.diagonal_action ht.le,smul_apply,smul_eq_mul] at he
   simp only [hz,zero_mul,integral_zero] at he
   exact mul_ne_zero (Complex.ofReal_ne_zero.mpr (exp_pos _).ne') hi he
 
@@ -97,7 +97,7 @@ theorem positive_trans (ht : 0 < t) {U V W : Config N}
     (B.zero_before he.symm))
 
 theorem strict (ht : 0 < t) (U V : Config N) : 0 < B.k t U V := by
-  letI := connected_config N
+  let := connected_config N
   let A := {W | 0 < B.k t U W}
   have ho (X : Config N) : IsOpen {Y | 0 < B.k t X Y} := isOpen_lt continuous_const
     ((B.continuous_k t).comp (continuous_const.prodMk continuous_id))

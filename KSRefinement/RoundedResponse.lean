@@ -18,7 +18,7 @@ theorem grid_bounds {x y : ℝ} {k : ℕ} (hx : log 2 ≤ x) (hl : x/64 ≤ y)
     (exp (-x))^(1/64:ℝ) / 2^k ≤ exp (-y) ∧
       exp (-y) ≤ (exp (-x))^(1/64:ℝ) ∧ exp (-x) ≤ 1/2 := by
   rw [← Real.exp_mul, show (2:ℝ)^k = exp (k * log 2) by
-    rw [Real.exp_nat_mul, exp_log (by norm_num)], ← exp_sub]
+    rw [Real.exp_natCast_mul, exp_log (by norm_num)], ← exp_sub]
   refine ⟨exp_le_exp.mpr (by linarith), exp_le_exp.mpr (by linarith), ?_⟩
   rw [exp_neg, one_div]
   simpa only [one_div] using one_div_le_one_div_of_le (by norm_num)

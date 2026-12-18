@@ -96,8 +96,8 @@ theorem inverse_holo (hc : 0 < c) (hN : 0 < N) (hθ : ∀ i, |θ i| ≤ π)
 theorem solve (hc : 0 < c) (hN : 0 < N) (hθ : ∀ i, |θ i| ≤ π)
     (h : z ∈ ball (center θ) (invertibleRadius c)) (p : Pair N) :
     system N c z (inverse N c z p) = p := by
-  rw [inverse,← ContinuousLinearMap.mul_apply,Ring.mul_inverse_cancel _ (system_unit hc hN hθ h),
-    ContinuousLinearMap.one_apply]
+  rw [inverse,← mul_apply_eq_comp,Ring.mul_inverse_cancel _ (system_unit hc hN hθ h),
+    one_apply_eq_self]
 
 theorem inverse_bound_H2 (hc : 0 < c) (hN : 0 < N) (hθ : ∀ i, |θ i| ≤ π)
     (h : z ∈ ball (center θ) (invertibleRadius c)) (p : Pair N) :

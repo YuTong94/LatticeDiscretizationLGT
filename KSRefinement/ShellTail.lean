@@ -19,8 +19,9 @@ def outside (J : Type) (R : ℝ) := {x : Row J | ∃ i, R ≤ |x i|}
 
 omit [DecidableEq J] in
 theorem outside_measurable (J : Type) [Fintype J] (R : ℝ) : MeasurableSet (outside J R) := by
-  rw [outside,Set.setOf_exists]
-  exact MeasurableSet.iUnion fun i => measurableSet_le measurable_const (measurable_pi_apply i).abs
+  rw [outside,Set.ofPred_exists]
+  simp only [← Real.norm_eq_abs]
+  exact MeasurableSet.iUnion fun i => measurableSet_le measurable_const (measurable_pi_apply (X := fun _ : J => ℝ) i).norm
 
 theorem tilted_tail (hm : Bounded V) (hv : Differentiable ℝ V) (hs : Slope V D)
     (hd : 0 ≤ D) (ht : t ≠ 0) (hu : u ∈ Icc (0:ℝ) 1)
@@ -37,7 +38,7 @@ theorem tilted_tail (hm : Bounded V) (hv : Differentiable ℝ V) (hs : Slope V D
     exact (not_le_of_gt (mul_lt_mul_of_pos_left hz (Real.sqrt_pos.mpr ht'))) (by linarith)
   rw [← hf.map_eq,Measure.real_def,Measure.map_apply hf.measurable (outside_measurable J R)]
   refine (measureReal_mono (μ := normals J) hi).trans ?_
-  rw [outside,Set.setOf_exists]
+  rw [outside,Set.ofPred_exists]
   refine (measureReal_iUnion_fintype_le _).trans ?_
   calc
     _ ≤ ∑ _i : J, 2 * exp (-(a^2)/2) :=

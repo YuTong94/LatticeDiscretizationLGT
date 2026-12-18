@@ -19,7 +19,7 @@ theorem half_bilinear_sub (B : E →L[ℝ] E →L[ℝ] F) (p q : E) :
   have hb (x y : E) : ‖B x y‖ ≤ ‖B‖ * ‖x‖ * ‖y‖ :=
     ((B x).le_opNorm y).trans (mul_le_mul_of_nonneg_right (B.le_opNorm x) (norm_nonneg _))
   have he : B p p - B q q = B (p-q) p + B q (p-q) := by
-    rw [map_sub,map_sub,ContinuousLinearMap.sub_apply]
+    rw [map_sub,map_sub,_root_.sub_apply]
     abel
   rw [← smul_sub,norm_smul,Real.norm_eq_abs,abs_of_pos (by norm_num : 0 < (2:ℝ)⁻¹)]
   apply (mul_le_of_le_one_left (norm_nonneg _) (by norm_num : (2:ℝ)⁻¹ ≤ 1)).trans

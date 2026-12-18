@@ -48,8 +48,8 @@ def link (a b : Arm) (i : Fin 2) (p : Patch) : Quat := rotate (atLink a b i p)
 def imag : Quat →L[ℝ] Quat :=
   LinearMap.toContinuousLinearMap
     { toFun := Quaternion.im
-      map_add' := Quaternion.add_im
-      map_smul' := fun r q => Quaternion.smul_im q r }
+      map_add' := Quaternion.im_add
+      map_smul' := fun r q => Quaternion.im_smul q r }
 
 def curl (b : Arm) (p : Patch) :=
   imag (link none b 0 p * link (some 0) b 1 p *
@@ -108,9 +108,9 @@ theorem prev_smooth : ContDiff ℝ n (prev i) :=
 
 theorem speed_smooth : ContDiff ℝ n (speed i) := by
   by_cases h : i = 0
-  · exact (show speed i = fun p => prev 1 p - curl none p from funext fun _ => if_pos h) ▸
+  · exact (show speed i = fun p => prev 1 p - curl none p from funext fun _ => ite_eq_left h) ▸
       ((prev_smooth 1 n).sub (curl_smooth none n))
-  rw [show speed i = fun p => curl none p - prev 0 p from funext fun _ => if_neg h]
+  rw [show speed i = fun p => curl none p - prev 0 p from funext fun _ => ite_eq_right h]
   exact (curl_smooth none n).sub (prev_smooth 0 n)
 
 theorem total_smooth : ContDiff ℝ n (total i) :=

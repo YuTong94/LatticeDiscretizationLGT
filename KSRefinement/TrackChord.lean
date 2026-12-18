@@ -38,7 +38,7 @@ private theorem accel_error {q y v z : Quat} (hq : ‖q‖ = 1) (hy : ‖y‖ = 
 omit [NeZero N] in
 theorem Unit.staple_le (h : Unit Q) (e : Link N) (t : Time) : ‖staple Q e t‖ ≤ 2 := by
   simp only [staple,Pi.add_apply,Pi.mul_apply,Pi.star_apply,comp_apply,
-    ContinuousMap.add_apply,ContinuousMap.mul_apply,ContinuousMap.star_apply]
+    _root_.add_apply,_root_.mul_apply,ContinuousMap.star_apply]
   unfold Unit at h
   exact (norm_add_le _ _).trans (by norm_num [norm_mul,norm_star,h])
 
@@ -46,7 +46,7 @@ theorem radial_error (hu : Unit Q) (hh : Unit H) (hp : ‖P‖ ≤ 1/32) (hs : |
     (t : Time) :
     pairing (acceleration s Q P) (H-Q) t + s^2*pairing (staple Q) (H-Q) t ≤
       (1/64:ℝ) * kinetic (H-Q) t := by
-  simp only [pairing_at,innerSum,kinetic_at,at_time,Pi.sub_apply,ContinuousMap.sub_apply,
+  simp only [pairing_at,innerSum,kinetic_at,at_time,Pi.sub_apply,_root_.sub_apply,
     mul_sum,← sum_add_distrib]
   apply sum_le_sum
   intro e _

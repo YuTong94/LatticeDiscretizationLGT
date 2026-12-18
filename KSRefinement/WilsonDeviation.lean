@@ -55,7 +55,7 @@ theorem Deviation.turn (h : Deviation p v K) (g : SU2) :
     Deviation (g*p*g⁻¹) (carry g v) K := by
   have he : ((g*p*g⁻¹:SU2) : Quat) - 1 = carry g ((p:Quat)-1) := by
     rw [carry_sub,show carry g 1 = 1 by
-      rw [carry,mul_one,unitary.mul_star_self_of_mem g.property]]
+      rw [carry,mul_one,Unitary.mul_star_self_of_mem g.property]]
     rfl
   constructor
   · rw [he,carry_norm]; exact h.size

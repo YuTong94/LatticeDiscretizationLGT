@@ -73,7 +73,7 @@ theorem delta_deriv {H : Data N → ℝ} {K : Data M → ℝ} (hd : Differentiab
     (hd' : DifferentiableAt ℝ K q) (v : Data N) (u : Data M) :
     fixedDir (fun t => H (vary p v t) - K (vary q u t)) 1 0 =
       fderiv ℝ H p v - fderiv ℝ K q u := by
-  rw [fixedDir,fderiv_eq_smul_deriv,one_smul,((vary_deriv hd v).sub (vary_deriv hd' u)).deriv]
+  rw [fixedDir,fderiv_eq_smul_deriv,one_smul,((vary_deriv hd v).fun_sub (vary_deriv hd' u)).deriv]
 
 theorem perturb_radius (hr : Room r) (hs : Room s) (hrs : r < s) :
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧ ∀ (N : ℕ) [NeZero N] (p v : Data N) (t : ℝ),

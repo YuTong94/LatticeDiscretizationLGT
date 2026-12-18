@@ -30,10 +30,10 @@ theorem Endpoint.comparison (hl : Endpoint ξ G p ρ u δ) (hr : Endpoint ζ H q
     (hg : ξ G ≠ 0) (hh : ζ H ≠ 0) :
     Comparison.tv ((cond ξ G).map p) ((cond ζ H).map q) ≤ 4 * (δ + ε + η) ∧
     Comparison.tv (ξ.map p) (ζ.map q) ≤ 4 * (δ + ε + η) + ξ.real Gᶜ + ζ.real Hᶜ := by
-  letI := cond_isProbabilityMeasure hg
-  letI := cond_isProbabilityMeasure hh
-  letI : IsProbabilityMeasure ((cond ξ G).map p) := isProbabilityMeasure_map hp.aemeasurable
-  letI : IsProbabilityMeasure ((cond ζ H).map q) := isProbabilityMeasure_map hq.aemeasurable
+  let := cond_isProbabilityMeasure hg
+  let := cond_isProbabilityMeasure hh
+  let : IsProbabilityMeasure ((cond ξ G).map p) := (Measure.isProbabilityMeasure_map_iff hp.aemeasurable).2 inferInstance
+  let : IsProbabilityMeasure ((cond ζ H).map q) := (Measure.isProbabilityMeasure_map_iff hq.aemeasurable).2 inferInstance
   obtain ⟨f,hf,h₁⟩ := hl hg
   obtain ⟨g,hg',h₂⟩ := hr hh
   have ht := two_trial_tv hf hg' h₁ h₂ h he

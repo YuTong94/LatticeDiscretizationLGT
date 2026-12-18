@@ -22,17 +22,17 @@ variable {d : Decay.KernelCost} {p q r : Fin R.J} {C D β : ℝ}
 omit [NeZero N] [NeZero T] in
 theorem projectShell_self (p : Fin R.J) (x : R.Inputs) :
     R.projectShell p x p = x p := by
-  simp only [projectShell,ContinuousLinearMap.pi_apply,if_true,ContinuousLinearMap.proj_apply]
+  simp only [projectShell,ContinuousLinearMap.pi_apply,ite_true,ContinuousLinearMap.proj_apply]
 
 omit [NeZero N] [NeZero T] in
 theorem projectShell_other (h : r ≠ p) (x : R.Inputs) :
     R.projectShell p x r = 0 := by
-  simp only [projectShell,ContinuousLinearMap.pi_apply,if_neg h,ContinuousLinearMap.zero_apply]
+  simp only [projectShell,ContinuousLinearMap.pi_apply,ite_eq_right h,_root_.zero_apply]
 
 omit [NeZero N] [NeZero T] in
 theorem sum_projectShell (x : R.Inputs) : ∑ p, R.projectShell p x = x := by
   funext i
-  rw [sum_apply,sum_eq_single i]
+  rw [Finset.sum_apply,sum_eq_single i]
   · exact projectShell_self i x
   · exact fun j _ h => projectShell_other h.symm x
   · simp

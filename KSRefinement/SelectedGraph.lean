@@ -21,19 +21,21 @@ variable {f : E → F} {P : E × F → G} {T : G →L[ℝ] F}
 def graphEquiv (L : E × F →L[ℝ] G) (T : G →L[ℝ] F)
     (hl : ∀ v, T (L (0,v)) = v) (hr : ∀ w, L (0,T w) = w) :
     (E × F) ≃L[ℝ] (E × G) :=
-  ContinuousLinearEquiv.equivOfInverse ((ContinuousLinearMap.fst ℝ E F).prod L)
+  ContinuousLinearEquiv.ofContinuousLinearMap ((ContinuousLinearMap.fst ℝ E F).prod L)
     ((ContinuousLinearMap.fst ℝ E G).prod (T.comp
       (ContinuousLinearMap.snd ℝ E G - (L.comp (ContinuousLinearMap.inl ℝ E F)).comp
         (ContinuousLinearMap.fst ℝ E G))))
     (by
-      rintro ⟨x,y⟩
-      change (x,T (L (x,y) - L (x,0))) = (x,y)
-      rw [← map_sub,show (x,y) - (x,0) = (0,y) by simp,hl])
-    (by
+      apply ContinuousLinearMap.ext
       rintro ⟨x,w⟩
       change (x,L (x,T (w-L (x,0)))) = (x,w)
       rw [show (x,T (w-L (x,0))) = (x,0) + (0,T (w-L (x,0))) by simp,map_add,hr]
       simp)
+    (by
+      apply ContinuousLinearMap.ext
+      rintro ⟨x,y⟩
+      change (x,T (L (x,y) - L (x,0))) = (x,y)
+      rw [← map_sub,show (x,y) - (x,0) = (0,y) by simp,hl])
 
 def Selected (P : E × F → G) (f : E → F) (x : E) : Prop :=
   ContinuousAt f x ∨ ∀ᶠ z in 𝓝 (x,f x), P z = 0 → f z.1 = z.2
@@ -51,8 +53,8 @@ theorem implicit_smooth (hP : ContDiffAt ℝ (↑(n+1:ℕ)) P (x,f x))
   have hd : HasFDerivAt K (L : E × F →L[ℝ] E × G) z :=
     hasFDerivAt_fst.prodMk (hP.differentiableAt (by simp)).hasFDerivAt
   have hc : ContDiffAt ℝ (↑(n+1:ℕ)) K z := contDiffAt_fst.prodMk hP
-  have hn : 1 ≤ (↑(n+1:ℕ) : WithTop ℕ∞) := by simp
-  have hi := hc.hasStrictFDerivAt' hd hn
+  have hn : (↑(n+1:ℕ) : WithTop ℕ∞) ≠ 0 := by simp
+  have hi := hc.hasStrictFDerivAt hd hn
   let a := hi.localInverse K L z
   let b := fun y : E => (y,(0:G))
   have hb : ContDiffAt ℝ (↑(n+1:ℕ)) b x := contDiffAt_id.prodMk contDiffAt_const

@@ -52,7 +52,7 @@ theorem starts_of_normal (hg : 0 < G) (h : LinkBox d)
   apply (concentrate hg h.pos (Eventually.of_forall hm) hb hl).congr'
   filter_upwards [he] with s hs
   have hcont (v : CF N) : Continuous (fun W => (v W).re) := Complex.continuous_re.comp v.continuous
-  rw [terminal_integral h U ((hcont (g s)).mul (hcont (F s)))
+  rw [terminal_integral h U ((hcont (g s)).fun_mul (hcont (F s)))
     (fun V hv => by rw [hs.1 V hv,mul_zero])]
   refine setIntegral_congr_fun measurableSet_ball fun x hx => ?_
   unfold f
@@ -68,8 +68,7 @@ theorem starts_of_chart (hg : 0 < G) (h : LinkBox d)
     StartsAt F U := by
   refine starts_of_normal hg h (fun s x => arrayJac d x * A s x)
     (((arrayJac_smooth d 0).continuous.comp continuous_snd).mul hc) ?_ ?_
-  · dsimp only
-    rw [arrayJac_zero,h₀,mul_inv_cancel₀ (pow_ne_zero _ h.scale_pos.ne')]
+  · rw [arrayJac_zero,h₀,mul_inv_cancel₀ (pow_ne_zero _ h.scale_pos.ne')]
   filter_upwards [he] with s hs
   exact ⟨hs.1,fun x hx => by rw [hs.2 x hx,mul_left_comm]⟩
 

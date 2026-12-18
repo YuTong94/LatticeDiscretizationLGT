@@ -46,7 +46,7 @@ theorem apply {L : Links → E →L[ℝ] F} {f : Links → E}
     have he : D e (fun U => L U (f U)) =
         (fun U => D e L U (f U)) + fun U => L U (D e f U) := by
       funext U
-      simpa only [turn_zero,Pi.add_apply] using (hh U).deriv
+      simpa only [turn_zero,Pi.add_apply] using! (hh U).deriv
     refine ⟨fun U => (hh U).differentiableAt,?_⟩
     rw [he,show A*B*(a+b) = A*a*B + A*(B*b) by ring]
     exact (ih (hL.2 e).2 hf.order).add (ih hL.order (hf.2 e).2)

@@ -24,7 +24,7 @@ theorem Controlled.logarithm (h : Controlled η V g H) (hg : 0 < g) (hV : 0 < V)
   let F := fun t => rep U (fun k => f k t)
   have hc (i j : X) : ContinuousOn (fun t => F t i j) (Set.Icc 0 1) := by
     simp only [F, rep_entry]
-    exact continuousOn_finset_sum univ fun k _ =>
+    exact continuousOn_finsetSum univ fun k _ =>
       continuousOn_const.mul (log_integral (hd k)).1
   have hr (t : ℝ) (ht : t ∈ Set.Icc (0:ℝ) 1) :
       Rows η ((C+1)*pencilCost V g) (F t) := by
@@ -42,7 +42,7 @@ theorem Controlled.logarithm (h : Controlled η V g H) (hg : 0 < g) (hV : 0 < V)
       apply ContinuousOn.intervalIntegrable
       rw [Set.uIcc_of_le zero_le_one]
       exact continuousOn_const.mul (log_integral (hd k)).1
-    rw [intervalIntegral.integral_finset_sum hi]
+    rw [intervalIntegral.integral_finsetSum hi]
     refine sum_congr rfl fun k _ => ?_
     rw [intervalIntegral.integral_const_mul, show (∫ t in (0:ℝ)..1, f k t) = log (d k)
       from (log_integral (hd k)).2]

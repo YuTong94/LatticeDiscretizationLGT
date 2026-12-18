@@ -24,7 +24,7 @@ theorem seriesTerm_pos (γ : ℝ) (n : ℕ) : 0 < seriesTerm γ n := by
 theorem seriesTerm_summable (hγ : γ < 1) : Summable (seriesTerm γ) := by
   have hs := Real.summable_nat_rpow_inv.mpr (show 1 < 2 - γ by linarith)
   simpa only [seriesTerm, Function.comp_def, Nat.cast_add, Nat.cast_one]
-    using hs.comp_injective (i := fun n : ℕ => n + 1) (fun _ _ h => Nat.add_right_cancel h)
+    using! hs.comp_injective (i := fun n : ℕ => n + 1) (fun _ _ h => Nat.add_right_cancel h)
 
 def aliasMoment (γ : ℝ) := 2 * ∑' n, seriesTerm γ n
 
@@ -72,11 +72,11 @@ theorem sum_moment (h₀ : 0 ≤ γ) (hγ : γ < 1) (hN : 0 < N) (hθ : ∀ i, |
           ← Real.rpow_neg hp.le, neg_sub, sub_eq_add_neg]
       _ = _ := by
         unfold envelope
-        rw [← Real.finset_prod_rpow _ _ (fun _ _ => by positivity),← prod_inv_distrib]
+        rw [← Real.finsetProd_rpow _ _ (fun _ _ => by positivity),← prod_inv_distrib]
         rfl
   refine (sum_le_sum fun m _ => he m).trans ?_
   rw [← Fintype.prod_sum f]
-  have h := prod_le_prod (s := univ) (f := fun i => ∑ j, f i j) (g := fun _ => aliasMoment γ)
+  have h := prod_le_prod₀ (s := univ) (f := fun i => ∑ j, f i j) (g := fun _ => aliasMoment γ)
     (fun i _ => sum_nonneg (fun j _ => by unfold f; positivity))
     (fun i _ => axis_moment hγ hN (hθ i))
   simpa only [prod_const,card_univ,Dir,Fintype.card_fin] using h

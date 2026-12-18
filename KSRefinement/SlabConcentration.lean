@@ -60,7 +60,7 @@ theorem concentrate {J : Type} [Fintype J] (hg : 0 < G) (hd : 0 < d)
     by_cases he : Z s x ∈ ball 0 d
     · rw [indicator_of_mem he]
       exact (hbs _ (mem_ball_zero_iff.mp he)).trans (le_abs_self _)
-    rw [indicator_of_not_mem he,abs_zero]
+    rw [indicator_of_notMem he,abs_zero]
     exact abs_nonneg _
   simp only [integral_const,Measure.real,measure_univ,ENNReal.toReal_one,one_smul] at hh
   apply hh.congr'

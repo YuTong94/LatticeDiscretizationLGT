@@ -37,9 +37,9 @@ omit [NeZero N] in
 theorem take_cont : Continuous (uncurry (take e)) := by
   refine continuous_pi fun x => continuous_pi fun i => ?_
   by_cases h : (x,i) = e
-  · simp only [uncurry,take,if_pos h]
+  · simp only [uncurry,take,ite_eq_left h]
     fun_prop
-  simp only [uncurry,take,if_neg h]
+  simp only [uncurry,take,ite_eq_right h]
   fun_prop
 
 def swap (p : Config N × Config N) := (take e p.1 p.2,take e p.2 p.1)
@@ -67,7 +67,7 @@ theorem square {x : Vertex N} (hx : x ≠ e.1) (hy : x ≠ across e) (U V : Conf
     intro he
     apply hy
     rw [← he,across,sub_zero,add_sub_cancel_right]
-  simp only [Torus.square_eq,take,if_neg (h₀ _),if_neg h₁,if_neg h₂]
+  simp only [Torus.square_eq,take,ite_eq_right (h₀ _),ite_eq_right h₁,ite_eq_right h₂]
 
 theorem energy_delta (U V : Config N) :
     energy (take e U V) - energy U ≤ 4 := by

@@ -93,7 +93,7 @@ theorem response_lipschitz (hz : Tilt z D) (hg : ∀ᵐ b ∂μ, Tilt (G b) D)
     LipschitzOnWith (2 * D^2).toNNReal (responseNorm ν G z) (Icc 0 1) := by
   have one (x : ℝ) (hx : x ∈ Icc (0:ℝ) 1) (y : ℝ) (hy : y ∈ Icc (0:ℝ) 1) :
       responseNorm ν G z x ≤ responseNorm ν G z y + 2 * D^2 * |x-y| := by
-    letI : NeZero (ν x) := ⟨hn x hx⟩
+    let : NeZero (ν x) := ⟨hn x hx⟩
     have hB : ∀ᵐ b ∂ν y, |deriv (G b) y - deriv z y| ≤ D + D := by
       filter_upwards [hg.filter_mono (hac y hy).1.ae_le] with b hb
       exact (abs_sub _ _).trans (add_le_add (hb.bound y hy) (hz.bound y hy))

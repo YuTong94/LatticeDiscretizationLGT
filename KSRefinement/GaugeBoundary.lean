@@ -73,7 +73,7 @@ theorem Shape.net (hb : Shape s b) (hs : 0 < s) (hK : 0 < K) (f : Site → Q)
     · obtain ⟨y,hy,hh⟩ := h
       refine ⟨f y,fun x hx h' => (hf x hx y hy).trans ?_⟩
       apply (mul_le_mul_of_nonneg_left (h'.close hh (by positivity)) (div_nonneg ha hs.le)).trans_eq
-      field_simp; ring
+      field_simp
     exact ⟨0,fun x hx h' => (h ⟨x,hx,h'⟩).elim⟩
   choose q hq using hn
   refine ⟨q,fun x hx => ?_⟩
@@ -131,7 +131,7 @@ theorem extend_rim (ha : 0 ≤ A) :
   refine ⟨fun x => unitElement (hu x),fun _ hx => Subtype.ext (hg hx),fun x y => ?_⟩
   change dist (G x) (G y) ≤ _
   apply (h x y).trans_eq
-  simp only [NNReal.coe_mk]
+  change 8 * (lipschitzExtensionConstant Q : ℝ) * (1 / ε ^ 2) * (A/s) * dist x y = _
   ring
 
 end KS.Gauge

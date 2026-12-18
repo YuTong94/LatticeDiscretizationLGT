@@ -17,7 +17,7 @@ variable {X Y : Type} [MeasurableSpace X] [MeasurableSpace Y]
 theorem Dom.ac (h : Dom ε μ ν) : μ ≪ ν := by
   refine (Measure.absolutelyContinuous_of_le h).trans ?_
   intro s hs
-  rw [Measure.smul_apply,hs,smul_zero]
+  rw [_root_.smul_apply,hs,smul_zero]
 
 variable [StandardBorelSpace X] [Nonempty X] [IsFiniteMeasure ν] {p : X → Y}
 

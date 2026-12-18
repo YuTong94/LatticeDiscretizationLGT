@@ -56,7 +56,6 @@ theorem exit_order (hc : 0 < c) (ht : 0 < t) (k : ℕ) :
   refine le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_left hb
     (show 0 ≤ (n.factorial:ℝ) / a^n * t^k by positivity))
   field_simp
-  exact mul_comm ..
 
 theorem radius_bound (ht : 0 < t) (ht' : t ≤ 1) (hc : 0 < c)
     (hs : D * √t ≤ c/2) :

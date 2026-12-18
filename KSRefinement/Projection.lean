@@ -35,7 +35,7 @@ instance vertex_probability (N : ℕ) [NeZero N] : IsProbabilityMeasure (vertexH
   Measure.pi.instIsProbabilityMeasure fun _ : Vertex N => linkHaar
 
 instance config_probability (N : ℕ) [NeZero N] : IsProbabilityMeasure (configHaar N) := by
-  haveI : IsProbabilityMeasure (Measure.pi fun _ : Fin 2 => linkHaar) :=
+  have : IsProbabilityMeasure (Measure.pi fun _ : Fin 2 => linkHaar) :=
     Measure.pi.instIsProbabilityMeasure _
   exact Measure.pi.instIsProbabilityMeasure (fun _ : Vertex N => Measure.pi fun _ : Fin 2 => linkHaar)
 
@@ -60,11 +60,7 @@ def projectedKernel (K : SlabKernel N) : SlabKernel N :=
 theorem temporal_integral (K : SlabKernel N) (U : ZMod T → Config N) :
     (∫ v, slabWeight K (U, v) ∂temporalHaar N T) =
       ∏ j : ZMod T, projectedKernel K (U j) (U (j + 1)) := by
-  letI : MeasureSpace (Gauge N) := MeasureSpace.mk (vertexHaar N)
-  haveI : SigmaFinite (volume : Measure (Gauge N)) := by
-    change SigmaFinite (vertexHaar N)
-    infer_instance
-  exact integral_fintype_prod_eq_prod (ZMod T) (E := fun _ => Gauge N)
+  exact integral_fintype_prod_eq_prod (μ := fun _ : ZMod T => vertexHaar N) (E := fun _ => Gauge N)
     (fun j g => K (U j) (gauge g (U (j + 1))))
 
 instance vertex_left (N : ℕ) [NeZero N] : Measure.IsMulLeftInvariant (vertexHaar N) := by
@@ -78,8 +74,8 @@ instance vertex_right (N : ℕ) [NeZero N] : Measure.IsMulRightInvariant (vertex
   let C : TopologicalSpace.PositiveCompacts (Gauge N) :=
     ⟨⟨Set.univ, isCompact_univ⟩, by simp⟩
   let μ := (vertexHaar N).map (fun h => h * g)
-  haveI : IsProbabilityMeasure μ := isProbabilityMeasure_map (measurable_mul_const g).aemeasurable
-  haveI : Measure.IsMulLeftInvariant μ := by unfold μ; infer_instance
+  have : IsProbabilityMeasure μ := (Measure.isProbabilityMeasure_map_iff (measurable_mul_const g).aemeasurable).2 inferInstance
+  have : Measure.IsMulLeftInvariant μ := by unfold μ; infer_instance
   have e₁ : μ = Measure.haarMeasure C := ((Measure.haarMeasure_eq_iff C μ).mpr measure_univ).symm
   have e₂ : vertexHaar N = Measure.haarMeasure C :=
     ((Measure.haarMeasure_eq_iff C (vertexHaar N)).mpr measure_univ).symm
@@ -123,8 +119,8 @@ theorem integral_with_slice (T : ℕ) [NeZero T] (K : SlabKernel N)
   have hw : Integrable (slabWeight K) (productHaar N T) :=
     (continuous_slabWeight K hc).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have hi : Integrable (fun x => F (slice x) * slabWeight K x) (productHaar N T) :=
-    hw.bdd_mul (hF.comp (measurable_slice N T)).aestronglyMeasurable
-      ⟨1, fun x => by simpa only [Real.norm_eq_abs] using hb (slice x)⟩
+    hw.bdd_mul (c := 1) (hF.comp (measurable_slice N T)).aestronglyMeasurable
+      (ae_of_all _ fun x => by simpa only [Real.norm_eq_abs] using hb (slice x))
   rw [productHaar_eq] at hi ⊢
   rw [integral_prod _ hi]
   refine integral_congr_ae (ae_of_all _ fun U => ?_)

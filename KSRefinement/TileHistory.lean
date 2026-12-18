@@ -63,7 +63,7 @@ def Moments.regular (h : R.Moments μ d B) (hq : P.c ≤ B.gain)
     (G := R.before d (j-200)) hw.1 (R.upper (by omega)) hD (h.estimate (j-200) (by omega))
     hsub
     (((R.L j).all_measurable n (d j) a).diff (R.old_measurable d (j+1-200))) a
-    Set.diff_subset (h.cutoff j hj) hq hl
+    Set.sdiff_subset (h.cutoff j hj) hq hl
 
 def boards (hm : R.Moments μ d B) (hr : R.Reflections μ d)
     (hc : (T:ℝ) ≤ P.A * 8^3 * N) (hq : P.c ≤ B.gain) (hs : Sufficient B P R.final) :

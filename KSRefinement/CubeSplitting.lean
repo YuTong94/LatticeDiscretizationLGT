@@ -31,7 +31,7 @@ theorem source_majorant (k : ℕ) : Subexponential (sourceSize k) := by
     unfold sourceSize
     positivity
   intro i
-  simpa only [sites,Grid.count,Nat.cast_mul,Trial.volume] using source_card (i+1) (i+1) k
+  simpa only [sites,Grid.count,Nat.cast_mul,Trial.volume] using! source_card (i+1) (i+1) k
 
 theorem target_majorant : Subexponential targetSize := by
   let v := Subexponential.index.add (Subexponential.const zero_le_one)

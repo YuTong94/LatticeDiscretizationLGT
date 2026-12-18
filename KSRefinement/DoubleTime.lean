@@ -76,7 +76,7 @@ theorem DoubleData.maximum (h : DoubleData μ (2*m) Y b) (hm : 300 ≤ m) :
     MeanBound μ (fun x => doubleMax Y x ^ (2*m)) ((32768*b)^(2*m)) := by
   have h₀ (v) (hv : v ∈ Icc (0:ℝ) 1) := h.first hm false hv
   have h₁ (v) (hv : v ∈ Icc (0:ℝ) 1) := h.first hm true hv
-  simp only [jump,if_false,Bool.false_eq_true,if_true,mul_one] at h₀ h₁
+  simp only [jump,ite_false,Bool.false_eq_true,ite_true,mul_one] at h₀ h₁
   have hh := time_bound (F := inside Y false) (G := inside Y true)
     (A := firstMax Y false) (D := firstMax Y true)
     (p := 2/5) (by omega) (by norm_num) (by norm_num)

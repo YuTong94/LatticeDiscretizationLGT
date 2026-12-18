@@ -33,7 +33,7 @@ theorem weighted_expectation {D D' r : ℝ} {K : SlabKernel N}
     (hs : ∀ U V, exp (r * (energy U + shiftCost U V)) * K U V ≤ exp (fee D N))
     (hl : exp (-(T * fee D' N)) ≤ (slabPartition T K).toReal) :
     (∫ U, exp (r * W U) ∂slabMeasure T K) ≤ exp (T * fee (D+D') N) := by
-  letI : BorelSpace (SpaceTime N T) := Trial.borel _ _
+  let : BorelSpace (SpaceTime N T) := Trial.borel _ _
   have hi : Integrable (fun U => exp (r * W U) * slabWeight K U) (productHaar N T) :=
     (((continuous_const.mul Tile.Layout.continuous_W).rexp).mul
       (continuous_slabWeight K hc)).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)

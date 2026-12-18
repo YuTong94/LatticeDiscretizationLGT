@@ -51,8 +51,8 @@ theorem test (i : ℕ) : Test G a (B.ψ i) := by
 /-- Haar invariance transfers the physical condition between representatives. -/
 theorem invariant (i : ℕ) (g : Gauge N) :
     ∀ᵐ U ∂spatialHaar N, B.ψ i (gauge g U) = B.ψ i U := by
-  letI := Parseval.spatial_left N
-  letI := Parseval.spatial_right N
+  let := Parseval.spatial_left N
+  let := Parseval.spatial_right N
   let L : Config N := fun x _ => g x
   let R : Config N := fun x k => (g (x + axis k))⁻¹
   have hpres : MeasurePreserving (gauge g) (spatialHaar N) (spatialHaar N) :=
@@ -116,7 +116,7 @@ private theorem exponential {u : ℝ → ℂ} {E : ℝ}
     ring
   have heq : f t = f 0 := by
     refine (convex_Ici (0:ℝ)).is_const_of_fderivWithin_eq_zero
-      (fun s hs => (h s hs).differentiableWithinAt) ?_ ht left_mem_Ici
+      (fun s hs => (h s hs).differentiableWithinAt) ?_ ht self_mem_Ici
     intro s hs
     rw [(h s hs).hasFDerivWithinAt.fderivWithin (uniqueDiffOn_Ici _ _ hs)]
     ext
@@ -138,11 +138,11 @@ theorem action_of_eigen (f : Wave N) (hf : Test G a f) {E : ℝ}
     apply (K.generator f hf U s hs).congr_deriv
     by_cases hz : s = 0
     · simp [evolve,hz,he]
-    simp only [evolve,if_neg hz,he]
+    simp only [evolve,ite_eq_right hz,he]
     rw [← integral_const_mul]
     congr 1
     exact integral_congr_ae (ae_of_all _ fun _ => mul_left_comm _ _ _)
-  simpa only [evolve,if_neg ht.ne',if_true] using exponential hd ht.le
+  simpa only [evolve,ite_eq_right ht.ne',ite_true] using exponential hd ht.le
 
 theorem action (B : Spectrum N G a) (i : ℕ) (U : Config N) {t : ℝ} (ht : 0 < t) :
     (∫ V, (K.kernel t U V : ℂ) * B.ψ i V ∂spatialHaar N) =

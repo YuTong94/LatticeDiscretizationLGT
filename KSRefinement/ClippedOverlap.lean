@@ -28,9 +28,9 @@ theorem common_tv {Y : Type} [MeasurableSpace Y]
   intro e he
   obtain ⟨h₁,h₂⟩ := h e he
   obtain ⟨h₃,h₄⟩ := h eᶜ he.compl
-  rw [measureReal_compl he,measureReal_univ_eq_one,preimage_compl] at h₃ h₄
+  rw [measureReal_compl he,probReal_univ,preimage_compl] at h₃ h₄
   have he' : P.real (a ∩ f ⁻¹' e) + P.real (a ∩ (f ⁻¹' e)ᶜ) = P.real a :=
-    measureReal_inter_add_diff (hf he)
+    measureReal_inter_add_sdiff (hf he)
   exact abs_le.mpr ⟨by linarith,by linarith⟩
 
 omit [DecidableEq J] in
@@ -51,12 +51,12 @@ theorem Overlap.clip_tv (h : Overlap M t V s b g) (hp : 0 < M.real univ)
     (hw : 1-ε ≤ (tilt (law J t) W 1).real a) :
     Comparison.tv (cond M univ) ((tilt (law J t) W 1).map g) ≤ ε := by
   have h₀ := ENNReal.toReal_pos_iff.mp hp
-  letI : IsFiniteMeasure M := ⟨h₀.2⟩
-  letI := cond_isProbabilityMeasure h₀.1.ne'
-  letI := hV.prob (law J t) 1
-  letI := hW.prob (law J t) 1
-  letI : IsProbabilityMeasure ((tilt (law J t) W 1).map g) :=
-    isProbabilityMeasure_map h.read.aemeasurable
+  let : IsFiniteMeasure M := ⟨h₀.2⟩
+  let := cond_isProbabilityMeasure h₀.1.ne'
+  let := hV.prob (law J t) 1
+  let := hW.prob (law J t) 1
+  let : IsProbabilityMeasure ((tilt (law J t) W 1).map g) :=
+    (Measure.isProbabilityMeasure_map_iff h.read.aemeasurable).2 inferInstance
   have h₁ (e) (hm : MeasurableSet e) :
       (tilt (law J t) V 1).real (a ∩ g ⁻¹' e) ≤ (cond M univ).real e := by
     apply (measureReal_mono (inter_subset_inter_left _ hi)).trans

@@ -56,7 +56,7 @@ theorem difference (hR : 0 < R) (hA : 0 < A) (he : 0 < ε) (hD : 0 ≤ D)
   have hlt : ‖z-x‖ < ε*R/(3*A) := by
     rw [mem_ball,dist_eq_norm,shrink] at hz
     exact (lt_min_iff.mp hz).2
-  have hh := Complex.dist_le_div_mul_dist_of_mapsTo_ball hf' hmap
+  have hh := Complex.dist_le_div_mul_dist_of_mapsTo_ball hf' (hmap.mono_right ball_subset_closedBall)
     (show (‖z-x‖:ℂ) ∈ ball 0 R by simpa using hx)
   have ht : g (‖z-x‖:ℂ) = z := by
     have hp : (‖z-x‖:ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr (sub_ne_zero.mpr h))
@@ -65,7 +65,7 @@ theorem difference (hR : 0 < R) (hA : 0 < A) (he : 0 < ε) (hD : 0 ≤ D)
   rw [Function.comp_apply,Function.comp_apply,ht,hg₀,dist_eq_norm,dist_zero_right,
     Complex.norm_real,Real.norm_of_nonneg (norm_nonneg _)] at hh
   exact hh.trans ((mul_le_mul_of_nonneg_left hlt.le (by positivity)).trans_eq
-    (by field_simp; ring))
+    (by field_simp))
 
 theorem away (hR : 0 < R) (hA : 0 < A) (he : 0 < ε)
     (hf : ∀ u ∈ ball x R, DifferentiableAt ℂ f u)

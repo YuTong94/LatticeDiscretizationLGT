@@ -40,10 +40,10 @@ theorem summable (x : Array₁ I) : Summable (fun i => x i • R.term i) :=
 def linear : Array₁ I →ₗ[ℝ] E where
   toFun x := ∑' i, x i • R.term i
   map_add' x y := by
-    simp only [lp.coeFn_add,Pi.add_apply,add_smul]
+    simp only [FunLike.coe_add,Pi.add_apply,add_smul]
     exact (R.summable x).tsum_add (R.summable y)
   map_smul' r x := by
-    simp only [lp.coeFn_smul,Pi.smul_apply,RingHom.id_apply,smul_eq_mul,
+    simp only [FunLike.coe_smul,Pi.smul_apply,RingHom.id_apply,smul_eq_mul,
       ← smul_smul]
     exact (R.summable x).tsum_const_smul r
 

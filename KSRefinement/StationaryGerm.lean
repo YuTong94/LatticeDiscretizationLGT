@@ -59,7 +59,7 @@ theorem reference_same {μ : ℝ} (hp : 0 < μ) (hl : μ ≤ S.μ) (m : ℕ) :
     rw [S.reweight_quadratic hp hl] at hh
     exact hh
   rw [Schedule.quadratic_at S.quadraticOnly,Schedule.quadratic_at (S.withWeight hp hl).quadraticOnly,
-    if_neg hd,if_neg hd]
+    ite_eq_right hd,ite_eq_right hd]
   exact SameTensor.zero _ _ _ _
 
 def centeredGradient (m i : ℕ) (z : CubeSite i k) (x : LogField) :=

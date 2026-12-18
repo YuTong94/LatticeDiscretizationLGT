@@ -16,7 +16,7 @@ variable {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem twice {f : E → F} {x : E} (h : ContDiffAt ℝ 2 f x) :
     DifferentiableAt ℝ (fderiv ℝ f) x :=
-  (h.fderiv_right (m := 1) (by norm_num)).differentiableAt le_rfl
+  (h.fderiv_right (m := 1) (by norm_num)).differentiableAt (by simp)
 
 theorem d2_comp {G : Type} [NormedAddCommGroup G] [NormedSpace ℝ G] {f : F → G} {g : E → F} {x : E}
     (hf : ContDiffAt ℝ 2 f (g x)) (hg : ContDiffAt ℝ 2 g x) (v w : E) :
@@ -44,7 +44,7 @@ theorem hessian_add {f g : (I → ℝ) → ℝ} {x : I → ℝ} (hf : ContDiffAt
     filter_upwards [hf.eventually (by norm_num),hg.eventually (by norm_num)] with y hy hy'
     exact fderiv_add (hy.differentiableAt (by norm_num)) (hy'.differentiableAt (by norm_num))
   ext i j
-  rw [hessian,he.fderiv_eq,fderiv_add (twice hf) (twice hg)]
+  rw [hessian,he.fderiv_eq,fderiv_fun_add (twice hf) (twice hg)]
   rfl
 
 theorem expand_units (v : I → ℝ) : ∑ i, v i • unit i = v := by
@@ -59,7 +59,7 @@ theorem hessian_mul (f : (I → ℝ) → ℝ) (x : I → ℝ) (D : Matrix I J �
     rfl
   rw [hb i,hb j,Matrix.mul_apply]
   simp only [Matrix.mul_apply,Matrix.transpose_apply,hessian,map_sum,map_smul,
-    ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,smul_eq_mul,sum_mul,mul_sum]
+    _root_.sum_apply,_root_.smul_apply,smul_eq_mul,sum_mul,mul_sum]
   refine sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => ?_
   ring
 

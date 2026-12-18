@@ -58,7 +58,7 @@ end KS.Dyadic
 namespace KS.Block
 open Fiber Real Finset
 open Cover (Site Edge size anchor)
-open Dyadic (quarter quarter_pos stepCost)
+open KS.Dyadic (quarter quarter_pos stepCost)
 
 variable {M N : ℕ} {c : ℝ}
 

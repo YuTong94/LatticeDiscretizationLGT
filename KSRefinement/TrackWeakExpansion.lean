@@ -39,7 +39,7 @@ theorem expand (hf : Slope f p) (hp : Slope p g) (hv : Speed v) (hx : Primitive 
     cost v = mean (dot p p) - 2 * mean (dot g (x-f)) + cost (fun t => v t - extend p t) := by
   have ha := speed_continuous p
   have he := parts_zero hp (hv.sub ha) (primitive_sub hx (of_slope hf) hv.int ha.int)
-    (by rw [ContinuousMap.sub_apply,h₀,sub_self]) (by rw [ContinuousMap.sub_apply,h₁,sub_self])
+    (by rw [_root_.sub_apply,h₀,sub_self]) (by rw [_root_.sub_apply,h₁,sub_self])
   rw [he,dot_cost,hv.shift ha]
   ring
 
@@ -73,7 +73,7 @@ theorem HasSpeed.bound (h : HasSpeed H v) (hm : Moves Q P)
   have hp := speed_continuous (P e)
   have he := primitive_sub (h.path e) (of_slope (hm e)) (h.finite e).int hp.int
   exact he.bound ((h.finite e).sub hp) (by
-    rw [ContinuousMap.sub_apply]; exact sub_eq_zero.mpr (congrFun h₀ e)) t
+    rw [_root_.sub_apply]; exact sub_eq_zero.mpr (congrFun h₀ e)) t
 
 theorem HasSpeed.expansion (h : HasSpeed H v) (hm : Moves Q P) (hp : Moves P R)
     (h₀ : atTime 0 H = atTime 0 Q) (h₁ : atTime 1 H = atTime 1 Q) :

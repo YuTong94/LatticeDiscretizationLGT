@@ -50,7 +50,7 @@ theorem sum {s : Finset J} {F : J → Row I} {c : J → ℝ}
     (h : ∀ j ∈ s, CoefficientBound (F j) (c j)) :
     CoefficientBound (fun i => ∑ j ∈ s, F j i) (∑ j ∈ s, c j) := by
   induction s using Finset.induction_on with
-  | empty => simpa only [sum_empty] using (zero (I := I))
+  | empty => simpa only [sum_empty] using! (zero (I := I))
   | @insert j s hj ih =>
     rw [sum_insert hj]
     simp only [sum_insert hj]

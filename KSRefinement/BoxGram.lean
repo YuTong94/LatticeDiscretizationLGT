@@ -130,8 +130,8 @@ theorem gram_comparison {S : Schedule} {A : Interaction S} (Q : ShellChart A k) 
   have hm := he.gram hz hy (repeats U) (repeats W)
     (h₁ N T _ (hu.weaken (min_le_left ..))) (h₁ M P _ (hw.weaken (min_le_left ..)))
     hη.le (min_le_left ..) hC.le
-  letI := targetMetric N T
-  letI := targetMetric M P
+  let := targetMetric N T
+  let := targetMetric M P
   have h₃ := h₂ N T (lift U) (hu.weaken ((min_le_right ..).trans (min_le_left ..)))
     (Q.chart_lift (hu.weaken ((min_le_right ..).trans (min_le_right ..))))
   have h₄ := h₂ M P (lift W) (hw.weaken ((min_le_right ..).trans (min_le_left ..)))

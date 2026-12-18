@@ -23,17 +23,17 @@ variable {E F G : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 theorem operator {T : E → F →L[ℂ] G}
     (h : ∀ v, DifferentiableAt ℂ (fun u => T u v) z) : DifferentiableAt ℂ T z := by
   let b := Module.finBasis ℂ F
-  let L := fun i => ContinuousLinearMap.smulRightL ℂ F G
+  let L := fun i => StrongDual.smulRightL ℂ F G
     ((b.coord i).toContinuousLinearMap)
   have ht : T = fun u => ∑ i, L i (T u (b i)) := by
     funext u
     apply ContinuousLinearMap.ext
     intro v
-    rw [ContinuousLinearMap.sum_apply]
+    rw [_root_.sum_apply]
     change T u v = ∑ i, b.repr v i • T u (b i)
     simp only [← map_smul,← map_sum,b.sum_repr]
   rw [ht]
-  exact DifferentiableAt.sum fun i _ => (L i).differentiableAt.comp z (h _)
+  exact DifferentiableAt.fun_sum fun i _ => (L i).differentiableAt.comp z (h _)
 
 def inverseRadius (R A B : ℝ) := shrink R A (1 / (2 * B))
 
@@ -54,12 +54,12 @@ theorem persist (hr : 0 < R) (ha : 0 < A) (hb : 0 < B) (hd : ∀ v, 0 ≤ D v)
   have hs := norm_sub_norm_le (T x v) (T z v)
   rw [norm_sub_rev] at hs
   have h := mul_le_mul_of_nonneg_left (hs.trans hh) hb.le
-  rw [← mul_assoc B (1/(2*B)),show B*(1/(2*B)) = 1/2 by field_simp; ring] at h
+  rw [← mul_assoc B (1/(2*B)),show B*(1/(2*B)) = 1/2 by field_simp] at h
   linarith only [h,hl v]
 
 theorem unit_of_bound {S : F →L[ℂ] F} (hd : ∀ v, ‖v‖ ≤ D v)
     (h : ∀ v, D v ≤ B * ‖S v‖) : IsUnit S := by
-  haveI := FiniteDimensional.complete ℂ F
+  have := FiniteDimensional.completeSpace ℂ F
   apply ContinuousLinearMap.isUnit_iff_bijective.mpr
   have hi : Function.Injective S := by
     intro v w e

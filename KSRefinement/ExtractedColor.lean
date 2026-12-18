@@ -29,7 +29,7 @@ theorem near_tendsto {μ : ℝ} (hμ : 0 < μ) {n : ℕ} (v : Coeff Component n)
     (z : Site) (U : Links) :
     Tendsto (fun R : ℝ => near μ R v z U) atTop (𝓝 (density μ v z U)) := by
   have ht : Tendsto (fun R : ℝ => ‖v‖ * (exp (-μ*R) * amplitude^n)) atTop (𝓝 0) := by
-    simpa only [zero_mul,mul_zero] using ((tendsto_exp_atBot.comp
+    simpa only [zero_mul,mul_zero] using! ((tendsto_exp_atBot.comp
       (tendsto_id.const_mul_atTop_of_neg (neg_lt_zero.mpr hμ))).mul_const (amplitude^n)).const_mul ‖v‖
   apply tendsto_iff_norm_sub_tendsto_zero.mpr
   refine squeeze_zero (fun _ => norm_nonneg _) (fun R => ?_) ht
@@ -67,7 +67,7 @@ theorem CoverControl.taylor_color (H : CoverControl Y)
     rw [iterated_linear_at _ (by rw [map_zero]; exact hd),map_zero]
     simp [L]
   unfold Assignment.taylorForm
-  simp only [ContinuousMultilinearMap.smul_apply]
+  simp only [_root_.smul_apply]
   rw [← hr (spinField b x),← hr x,iterated_eq he]
 
 theorem CoverControl.represents_color (H : CoverControl Y)

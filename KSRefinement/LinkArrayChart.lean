@@ -86,8 +86,8 @@ theorem array_integral (B : I → SU2) {U : (I → SU2) → ℝ≥0∞} (hu : Me
   rw [← hp.lintegral_comp hu,product_density,
     lintegral_withDensity_eq_lintegral_mul _ hj hv]
   simp only [Pi.mul_apply]
-  rw [← hc.lintegral_comp (hj.mul hv)]
-  refine setLIntegral_congr_fun measurableSet_ball (Filter.Eventually.of_forall fun x hx => ?_)
+  rw [← hc.lintegral_comp (hj.fun_mul hv)]
+  refine setLIntegral_congr_fun measurableSet_ball (fun {x} hx => ?_)
   have ha := (colors_norm_lt h.pos).mp (mem_ball_zero_iff.mp hx)
   rw [arrayJac,ENNReal.ofReal_prod_of_nonneg (fun i _ => (h.jac_pos (ha i)).le)]
   rfl

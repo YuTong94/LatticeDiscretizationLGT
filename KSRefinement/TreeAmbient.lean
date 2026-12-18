@@ -55,7 +55,7 @@ theorem cut_apply (R : ℝ) (z : Site) (U : Links) (e : Component) :
 theorem cut_local (R : ℝ) (z : Site) (U : Links) : LocalField (cutField R z U) := by
   refine ⟨fun e h => ?_,R,fun e h => ?_⟩
   · rw [cut_apply,color_tree h,ite_self]
-  rw [cut_apply,if_neg (not_le.mpr h)]
+  rw [cut_apply,ite_eq_right (not_le.mpr h)]
 
 theorem cut_product (hr : 0 ≤ R) (z : Site) (U : Links) (x : Tuple k) :
     ∏ i, cutField R z U (x i) =
@@ -63,7 +63,7 @@ theorem cut_product (hr : 0 ≤ R) (z : Site) (U : Links) (x : Tuple k) :
   split
   next h =>
     refine Finset.prod_congr rfl fun i _ => ?_
-    rw [cut_apply,if_pos ((Nat.cast_le.mpr (le_radius Cover.radius x i)).trans h)]
+    rw [cut_apply,ite_eq_left ((Nat.cast_le.mpr (le_radius Cover.radius x i)).trans h)]
   next h =>
     have hh : ∃ i, R < (Cover.radius (x i):ℝ) := by
       by_contra! he
@@ -72,7 +72,7 @@ theorem cut_product (hr : 0 ≤ R) (z : Site) (U : Links) (x : Tuple k) :
       rw [← Nat.le_floor_iff hr]
       exact Finset.sup_le (fun i _ => (Nat.le_floor_iff hr).mpr (he i))
     obtain ⟨i,hi⟩ := hh
-    exact Finset.prod_eq_zero (Finset.mem_univ i) (by rw [cut_apply,if_neg (not_le.mpr hi)])
+    exact Finset.prod_eq_zero (Finset.mem_univ i) (by rw [cut_apply,ite_eq_right (not_le.mpr hi)])
 
 theorem near_form (hm : 0 < μ) (hr : 0 ≤ R) (v : Coeff Component k) (z : Site) (U : Links) :
     near μ R v z U = form hm 0 Cover.radius k v (fun _ => cutField R z U) := by

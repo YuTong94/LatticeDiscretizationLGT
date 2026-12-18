@@ -35,6 +35,7 @@ theorem heat_add (N : ℕ) [NeZero N] (u v : ℝ) :
     heat N (u+v) = heat N u * heat N v := by
   unfold heat
   rw [add_smul]
+  let _ : NormedAlgebra ℚ (Op N) := .restrictScalars ℚ ℝ _
   exact exp_add_of_commute (((Commute.refl _).smul_left u).smul_right v)
 
 theorem heat_deriv (N : ℕ) [NeZero N] (u : ℝ) :
@@ -42,18 +43,18 @@ theorem heat_deriv (N : ℕ) [NeZero N] (u : ℝ) :
   hasDerivAt_exp_smul_const _ _
 
 theorem line_exp (a : Vertex N) (t : ℝ) :
-    exp ℝ (t • line a) = forward (move a) t * forward (move (-a)) t := by
+    exp (t • line a) = forward (move a) t * forward (move (-a)) t := by
   rw [line,smul_add]
+  let _ : NormedAlgebra ℚ (Op N) := .restrictScalars ℚ ℝ _
   exact exp_add_of_commute (((inc_commute a (-a)).smul_left t).smul_right t)
 
 theorem line_contract (a : Vertex N) (ht : 0 ≤ t) :
-    ‖exp ℝ (t • line a)‖ ≤ 1 := by
+    ‖exp (t • line a)‖ ≤ 1 := by
   rw [line_exp]
-  exact (norm_mul_le _ _).trans (mul_le_one₀ (forward_contract (move_norm _) ht)
-    (norm_nonneg _) (forward_contract (move_norm _) ht))
+  exact (norm_mul_le _ _).trans ((mul_le_of_le_one_left (norm_nonneg _) (forward_contract (move_norm _) ht)).trans (forward_contract (move_norm _) ht))
 
 theorem line_gradient (a : Vertex N) (ht : 0 ≤ t) :
-    Real.sqrt t * ‖increment a * exp ℝ (t • line a)‖ ≤ 1 := by
+    Real.sqrt t * ‖increment a * exp (t • line a)‖ ≤ 1 := by
   rcases ht.eq_or_lt with he|he
   · rw [← he,Real.sqrt_zero,zero_mul]; exact zero_le_one
   rw [line_exp,← mul_assoc]
@@ -62,14 +63,14 @@ theorem line_gradient (a : Vertex N) (ht : 0 ≤ t) :
     (Real.sqrt_nonneg _)).trans (forward_gradient (move_norm _) he)
 
 theorem heat_factor {a b : Vertex N} (he : generator N = line a + line b) (u : ℝ) :
-    heat N u = exp ℝ ((u*N^2) • line a) * exp ℝ ((u*N^2) • line b) := by
+    heat N u = exp ((u*N^2) • line a) * exp ((u*N^2) • line b) := by
   rw [heat,laplace,smul_smul,he,smul_add]
+  let _ : NormedAlgebra ℚ (Op N) := .restrictScalars ℚ ℝ _
   exact exp_add_of_commute (((line_commute a b).smul_left _).smul_right _)
 
 theorem heat_contract (N : ℕ) [NeZero N] (hu : 0 ≤ u) : ‖heat N u‖ ≤ 1 := by
   rw [heat_factor (a := axis 0) (b := axis 1) rfl]
-  exact (norm_mul_le _ _).trans (mul_le_one₀ (line_contract _ (by positivity))
-    (norm_nonneg _) (line_contract _ (by positivity)))
+  exact (norm_mul_le _ _).trans ((mul_le_of_le_one_left (norm_nonneg _) (line_contract _ (by positivity))).trans (line_contract _ (by positivity)))
 
 omit [NeZero N] in
 theorem step_axis (i : Fin 2) : step (axis (n := N) i) := ⟨i,Or.inl rfl⟩

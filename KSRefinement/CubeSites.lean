@@ -38,7 +38,7 @@ theorem sum_sites {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {i : ℕ} {f : CubeSite i k → E → ℝ} {x : E} (he : ∀ z, AtBound n (f z) x C) :
     AtBound n (fun y => ∑ z, f z y) x (sites (i+1) (i+1) k * C) := by
   have h := AtBound.sum (s := univ) (u := f) (a := fun _ => C) (fun z _ => he z)
-  simpa only [sum_const,card_univ,nsmul_eq_mul] using h
+  simpa only [sum_const,card_univ,nsmul_eq_mul] using! h
 
 theorem cube_energy_bound {v : ℕ → ℝ} (hf : Q.SiteBoundsOnCubes n s u)
     (hv : ∀ m i x, ‖x‖ < s → AtBound n (cubeNormal i k) (x,Q.cubeCenter m i x) (v i)) :

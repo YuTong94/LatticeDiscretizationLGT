@@ -52,7 +52,6 @@ theorem LogBounds.difference (h : LogBounds η C D A) (k : LogBounds η E F B)
   refine integrated_rows (fun t => logKernel A t - logKernel B t)
     (fun i j => (h.regular.continuous i j).sub (k.regular.continuous i j)) ?_
   intro t ht
-  dsimp only
   rw [logKernel_compare h.regular k.regular ht]
   exact ((h.inverse t ht).product hd h.rate h.cost hm).product (k.inverse t ht)
     h.rate (mul_nonneg h.cost hm) k.cost

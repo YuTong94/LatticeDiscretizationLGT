@@ -55,7 +55,7 @@ theorem signal_correction (hc : Short c) (hM : 0 < M) (ha : Slab.boundedField A)
   have he (x : Site) (i : Dir) : HasSum (fun b => A b • constant (face M c b x 0 i))
       (constant (scaledCurl M (Slab.extend M c A) 0 i x)) := by
     have hh (a : ℝ) : a • constant 1 = constant a := by ext t; simp
-    simpa only [mul_smul,hh] using (face_sum hc.1 hM ha x 0 i).smul_const (constant 1)
+    simpa only [mul_smul,hh] using! (face_sum hc.1 hM ha x 0 i).smul_const (constant 1)
   have hh (b : Edge) : electric M c b =
       endpoint M c b + correction c (spatial M c b) := (local_data hc.1 hM b).equation hc
   funext x

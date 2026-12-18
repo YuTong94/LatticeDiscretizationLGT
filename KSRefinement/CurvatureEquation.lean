@@ -42,15 +42,15 @@ def wind (i : Fin 2) : Section N :=
 omit [NeZero N] in
 theorem velocity_skew (x : Vertex N) : star (velocity U i x) = -velocity U i x := by
   unfold velocity
-  split <;> simp only [speedX,speedY,bwd,star_sub,carry_star,flux,Quaternion.im_star,carry_neg]
+  split <;> simp only [speedX,speedY,bwd,star_sub,carry_star,flux,Quaternion.star_im,carry_neg]
     <;> abel
 
 theorem wind_eq : wind U i = (N:ℝ) • ((N:ℝ)^2 • velocity U i) := by
   rw [wind,skew_curv,minus_eq,minus_eq,map_smul,map_smul,← smul_sub,← smul_sub]
   by_cases hi : i = 0
-  · rw [if_pos hi,show velocity U i = speedX U from funext fun _ => if_pos hi]
+  · rw [ite_eq_left hi,show velocity U i = speedX U from funext fun _ => ite_eq_left hi]
     rfl
-  rw [if_neg hi,show velocity U i = speedY U from funext fun _ => if_neg hi,
+  rw [ite_eq_right hi,show velocity U i = speedY U from funext fun _ => ite_eq_right hi,
     ← smul_neg,← smul_neg,neg_sub]
   rfl
 

@@ -17,7 +17,7 @@ variable {N T : ℕ} [NeZero N] [NeZero T] {q w : Site → ℝ} {W : Flux} {c r 
 theorem test_constant (q w : Site → ℝ) :
     testSum N T q (fun x => constant (w x)) = constant (testSum N T q w) := by
   ext t
-  simp [testSum,ContinuousMap.sum_apply]
+  simp [testSum,sum_apply]
 
 theorem test_chord (q w v : Site → ℝ) :
     testSum N T q (fun x => chord (w x) (v x)) =

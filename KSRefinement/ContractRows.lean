@@ -39,7 +39,7 @@ variable {U V : Bilinear I J}
 theorem contract_sub (U V : Bilinear I J) (w : J → ℝ) :
     contract (U-V) w = contract U w - contract V w := by
   ext i j
-  rw [contract,ContinuousMultilinearMap.sub_apply,sub_dotProduct]
+  rw [contract,_root_.sub_apply,sub_dotProduct]
   rfl
 
 theorem contract_difference (U : Bilinear I J) (w v : J → ℝ) :
@@ -50,7 +50,7 @@ theorem contract_difference (U : Bilinear I J) (w v : J → ℝ) :
 
 theorem LocalPair.sub (h : LocalPair p q U) (hv : LocalPair p q V) : LocalPair p q (U - V) := by
   intro i j a he
-  rw [ContinuousMultilinearMap.sub_apply,Pi.sub_apply] at he
+  rw [_root_.sub_apply,Pi.sub_apply] at he
   by_cases hh : U ![unit i,unit j] a = 0
   · exact hv i j a fun hz => he (by rw [hh,hz,sub_zero])
   exact h _ _ _ hh

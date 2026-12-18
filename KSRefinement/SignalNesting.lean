@@ -50,6 +50,5 @@ theorem assigned_nested (hc : Short c) (ha : Flat.Periodic N T A) :
   have hs : (0:ℝ) < s := by exact_mod_cast NeZero.pos s
   have hm : (0:ℝ) < M := by exact_mod_cast NeZero.pos M
   field_simp
-  ring
 
 end KS.SlabTime

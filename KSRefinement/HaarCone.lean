@@ -30,7 +30,7 @@ def right (g : SU2) : Q ≃ₗᵢ[ℝ] Q where
       congrArg (fun u : SU2 => (u : Q)) (inv_mul_cancel g),mul_one]
   map_add' p q := add_mul p q _
   map_smul' t q := smul_mul_assoc t q _
-  norm_map' q := by simp [norm_mul,unit_norm]
+  norm_map' q := by simp [norm_mul]
 
 def wedge (I : Set ℝ) (A : Set SU2) : Set Q :=
   {q | ∃ r ∈ I, ∃ u ∈ A, r • (u : Q) = q}
@@ -73,14 +73,14 @@ private theorem directions (hI : I ⊆ Ioi 0) (q : Q) :
       exact ⟨_,h,_,hg,he⟩
     rw [he,indicator_of_mem h,measure_preimage_mul]
   have he : (fun g : SU2 => q * (g : Q)) ⁻¹' wedge I A = ∅ := by
-    apply Set.eq_empty_iff_forall_not_mem.mpr
+    apply Set.eq_empty_iff_forall_notMem.mpr
     rintro g ⟨r,hr,v,_,hv⟩
     apply h
     have h₁ : r = ‖q‖ := by
       rw [← radial_norm (hI hr) v,hv,norm_mul,unit_norm,mul_one]
     change ‖q‖ ∈ I
     rw [← h₁]; exact hr
-  rw [he,measure_empty,indicator_of_not_mem h]
+  rw [he,measure_empty,indicator_of_notMem h]
 
 theorem wedge_volume (hI : I ⊆ Ioi 0) (hm : MeasurableSet I)
     (hw : MeasurableSet (wedge I A)) :
@@ -89,7 +89,7 @@ theorem wedge_volume (hI : I ⊆ Ioi 0) (hm : MeasurableSet I)
   have hf : Measurable f := measurable_const.indicator hw
   let F (g : SU2) (q : Q) := f (q * (g : Q))
   have hF : Measurable (Function.uncurry F) :=
-    hf.comp (continuous_snd.mul (continuous_subtype_val.comp continuous_fst)).measurable
+    hf.comp (continuous_snd.mul (continuous_subtypeVal.comp continuous_fst)).measurable
   have h₁ (g : SU2) : (∫⁻ q, F g q) = volume (wedge I A) := by
     have he : F g = ((right g) ⁻¹' (wedge I A)).indicator (fun _ => 1) := rfl
     rw [he,lintegral_indicator_const ((right g).continuous.measurable hw),one_mul]
@@ -99,7 +99,7 @@ theorem wedge_volume (hI : I ⊆ Ioi 0) (hm : MeasurableSet I)
     have he : (fun g => F g q) =
         ((fun g : SU2 => q * (g : Q)) ⁻¹' wedge I A).indicator (fun _ => 1) := rfl
     rw [he,lintegral_indicator_const
-      ((continuous_const.mul continuous_subtype_val).measurable hw),one_mul,directions hI]
+      ((continuous_const.fun_mul continuous_subtypeVal).measurable hw),one_mul,directions hI]
   have h := lintegral_lintegral_swap (μ := linkHaar) (ν := volume) hF.aemeasurable
   simp_rw [h₁,h₂] at h
   rwa [lintegral_const,measure_univ,mul_one,lintegral_indicator_const

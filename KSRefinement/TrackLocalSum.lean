@@ -26,7 +26,7 @@ theorem RegularSites.sumD_eq (h : RegularSites F) (hp : Safe p) (x : Vertex N)
     (i : Fin 2) (j : Fin 3) :
     sumD i j F N x p = ∑ z, leftD ((x,i),j) (F N z) p := by
   unfold sumD leftD sumSites
-  rw [fderiv_sum (fun z _ => (h N z).diff hp),ContinuousLinearMap.sum_apply]
+  rw [fderiv_fun_sum (fun z _ => (h N z).diff hp),_root_.sum_apply]
 
 theorem Local.left_far (h : Local F) (hr : Room r) :
     ∃ η C, 0 < η ∧ 1 ≤ C ∧ ∀ (N : ℕ) [NeZero N] (p : Data N), Zone r p →

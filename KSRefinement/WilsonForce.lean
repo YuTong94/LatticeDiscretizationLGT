@@ -13,12 +13,14 @@ variable {N : ℕ} [NeZero N]
 theorem half_sum (A W : Ambient N) (i j : Fin 2) :
     ∑ x, ⟪partialHalf A W x i j,half A x j i⟫ =
       ∑ x, ⟪W (x,i),near A x i j⟫ + ∑ x, ⟪W (x,j),far A (x-axis i) j i⟫ := by
-  simp only [partialHalf,inner_add_left,sum_add_distrib]
-  congr 1
-  · exact sum_congr rfl fun x _ => inner_right ..
-  refine Fintype.sum_equiv (Equiv.addRight (axis i)) _ _ fun x => ?_
-  change _ = ⟪W (x+axis i,j),far A (x+axis i-axis i) j i⟫
-  rw [show x+axis i-axis i=x by abel]
+  simp only [partialHalf, inner_add_left, sum_add_distrib, inner_right (W _), near]
+  apply congrArg (_ + ·)
+  rw [← Equiv.sum_comp (Equiv.addRight (axis i))
+    (fun x => ⟪W (x,j), far A (x-axis i) j i⟫)]
+  apply sum_congr rfl
+  intro x _
+  simp only [Equiv.coe_addRight, far]
+  rw [show x + axis i - axis i = x by abel]
   exact inner_left ..
 
 def staples (A : Ambient N) : Ambient N :=
@@ -39,7 +41,7 @@ theorem staples_pair (A W : Ambient N) : ⟪staples A,W⟫ =
 theorem staples_deriv (A W : Ambient N) :
     HasDerivAt (fun t : ℝ => ambientEnergy (A + t • W)) (-⟪staples A,W⟫) 0 := by
   simp only [density,staples_pair,← sum_neg_distrib]
-  exact HasDerivAt.sum fun x _ => vary_cell A W x
+  exact HasDerivAt.fun_sum fun x _ => vary_cell A W x
 
 theorem ambient_eq (U : Config N) : ambientGradient U = -staples (embed U) := by
   apply ext_inner_right ℝ

@@ -56,7 +56,7 @@ theorem tree_compare (hc : Y.admissible m)
   refine H.compare_cover (U := W) (by rw [hw]; exact (hu.gauge g).weaken hs) hv hr
     (hz.lower (le_add_of_nonneg_right zero_le_one)) ?_ m hl
   intro e he
-  rw [hw,frame_read hz _ _ e he,treeInput,if_pos he]
+  rw [hw,frame_read hz _ _ e he,treeInput,ite_eq_left he]
   exact (rotate_angle (((hu.tree hd _ e).trans (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_left he zero_le_two) hd)).trans_lt hδ)).symm
 

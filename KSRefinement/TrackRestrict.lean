@@ -18,7 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 def compress (u : Time) : Track E →L[ℝ] Track E :=
   LinearMap.mkContinuous ({
-    toFun := fun f => f.comp ⟨fun t => u*t,(continuous_const.mul continuous_subtype_val).subtype_mk _⟩
+    toFun := fun f => f.comp ⟨fun t => u*t,(continuous_const.mul continuous_subtypeVal).subtype_mk _⟩
     map_add' := by intros; rfl
     map_smul' := by intros; rfl } : Track E →ₗ[ℝ] Track E) 1 (fun f => by
       rw [one_mul]

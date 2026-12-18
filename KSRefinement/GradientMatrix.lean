@@ -14,7 +14,7 @@ variable {I J : Type} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J]
 theorem fderiv_grad (f : (I → ℝ) → ℝ) (x u : I → ℝ) :
     fderiv ℝ f x u = u ⬝ᵥ gradVec f x := by
   have he := congrArg (fderiv ℝ f x) (expand_units u).symm
-  simpa only [map_sum,map_smul,smul_eq_mul] using he
+  simpa only [map_sum,map_smul,smul_eq_mul] using! he
 
 theorem hessian_symm (hf : ContDiffAt ℝ 2 f x) : (hessian f x)ᵀ = hessian f x := by
   ext i j
@@ -33,7 +33,7 @@ theorem gradVec_derivative (hf : ContDiffAt ℝ 2 f x) :
   change (hessian f x *ᵥ u) i = A u (unit i)
   have hh := congrArg (fun v => A v (unit i)) (expand_units u).symm
   rw [← hessian_symm hf,Matrix.mulVec,dotProduct]
-  simp only [map_sum,map_smul,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,
+  simp only [map_sum,map_smul,_root_.sum_apply,_root_.smul_apply,
     smul_eq_mul] at hh
   exact (sum_congr rfl fun _ _ => mul_comm _ _).trans hh.symm
 
@@ -44,13 +44,14 @@ theorem gradVec_comp (hf : DifferentiableAt ℝ f (g y))
   rw [gradVec,fderiv_comp y hf hg.differentiableAt,hg.fderiv,ContinuousLinearMap.comp_apply,
     fderiv_grad]
   change (D *ᵥ unit j) ⬝ᵥ gradVec f (g y) = _
-  simp [unit,Matrix.mulVec_single,Matrix.mulVec,dotProduct,Pi.single_apply]
+  simp [unit,Matrix.mulVec,dotProduct,Pi.single_apply]
 
+omit [Fintype I] in
 theorem gradVec_add {h : (I → ℝ) → ℝ} (hf : DifferentiableAt ℝ f x)
     (hh : DifferentiableAt ℝ h x) :
     gradVec (fun v => f v + h v) x = gradVec f x + gradVec h x := by
   ext i
-  rw [gradVec,fderiv_add hf hh]
+  rw [gradVec,fderiv_fun_add hf hh]
   rfl
 
 omit [DecidableEq I] in

@@ -18,7 +18,7 @@ theorem vertical_sub {E I : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     verticalHessian F x - verticalHessian G x =
       verticalHessian (fun y => F y - G y) x := by
   have h₁ : ContDiffAt ℝ 2 (fun z => F (x.1,z) - G (x.1,z)) x.2 :=
-    hd.comp _ (contDiffAt_const.prodMk contDiffAt_id)
+    hd.comp (f := fun z => (x.1,z)) x.2 (contDiffAt_const.prodMk contDiffAt_id)
   have h₂ : ContDiffAt ℝ 2 (fun z => G (x.1,z)) x.2 :=
     hg.comp _ (contDiffAt_const.prodMk contDiffAt_id)
   have hh := hessian_add h₁ h₂

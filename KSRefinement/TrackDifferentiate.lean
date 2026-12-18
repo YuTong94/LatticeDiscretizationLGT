@@ -61,9 +61,9 @@ theorem kinetic_deriv (h : HasDerivAt v R l) :
   have hs : DifferentiableAt ℝ kinetic (v l) :=
     (pairing_smooth hc hc).differentiableAt (by norm_num)
   refine track_deriv (hs.comp l h.differentiableAt) fun t => ?_
-  simp only [kinetic,pairing_at,ContinuousMap.smul_apply,innerSum,at_time,
+  simp only [kinetic,pairing_at,_root_.smul_apply,innerSum,at_time,
     smul_eq_mul,mul_sum]
-  refine HasDerivAt.sum fun e _ => ?_
+  refine HasDerivAt.fun_sum fun e _ => ?_
   have hv := bond_deriv h e t
   have ht := hv.inner ℝ hv
   rw [real_inner_comm (v l e t) (R e t),← two_mul] at ht
@@ -74,7 +74,7 @@ theorem spatial_deriv (h : HasDerivAt q H l) :
   have hs : DifferentiableAt ℝ spatial (q l) :=
     (spatial_smooth (AtBound.identity (le_refl ‖q l‖) 1)).differentiableAt (by norm_num)
   refine track_deriv (hs.comp l h.differentiableAt) fun t => ?_
-  simp only [spatial_at,ContinuousMap.neg_apply,pairing_at]
+  simp only [spatial_at,_root_.neg_apply,pairing_at]
   exact magnetic_deriv (F := fun a => atTime t (q a)) (Y := atTime t H)
     fun e => bond_deriv h e t
 
@@ -86,10 +86,10 @@ theorem principal_deriv (hc : Critical (τ l) (q l) (v l))
         8 * τ l * r * mean (spatial (q l))) l := by
   have h1 := mean.hasFDerivAt.comp_hasDerivAt l (kinetic_deriv hv)
   have h2 := mean.hasFDerivAt.comp_hasDerivAt l (spatial_deriv hq)
-  have he := (h1.const_mul 2).add (((hτ.pow 2).const_mul 4).mul h2)
+  have he := (h1.const_mul 2).add (((hτ.fun_pow 2).const_mul 4).mul h2)
   rw [map_smul,map_neg,smul_eq_mul] at he
   rw [← hc.first_variation hk ht]
-  convert he using 1
+  convert! he using 1
   simp only [Nat.cast_ofNat,Nat.reduceSub,pow_one,Function.comp_apply]
   ring
 

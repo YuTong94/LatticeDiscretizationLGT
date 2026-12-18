@@ -51,7 +51,7 @@ theorem Gradient.three_bound (h : Gradient f L) (hn : N = M*m) (i : Fin 2) (hu :
       2*mesh M^2 * (cost 3 * L) := by
   have he := h.word (((Steps.nil.cons (step_axis i)).cons (step_neg i)).cons
     (step_axis i)) (step_neg i) hu
-  simp only [SpatialHeat.word,mul_one,ContinuousLinearMap.mul_apply] at he
+  simp only [SpatialHeat.word,mul_one,mul_apply_eq_comp] at he
   refine (mul_le_mul_of_nonneg_left (defect_high hn _ _)
     (pow_nonneg (length_pos N hu).le _)).trans ?_
   rw [mul_left_comm]

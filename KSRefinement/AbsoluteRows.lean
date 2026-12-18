@@ -59,11 +59,11 @@ theorem row_series (x : Array₁ I) :
 def lin : Array₁ I →ₗ[ℝ] Array₁ J where
   toFun x := ∑' i, x i • P.row i
   map_add' x y := by
-    simp only [lp.coeFn_add,Pi.add_apply,add_smul]
+    simp only [FunLike.coe_add,Pi.add_apply,add_smul]
     exact ((P.row_series x).summable.of_norm.tsum_add
       (P.row_series y).summable.of_norm)
   map_smul' c x := by
-    simp only [lp.coeFn_smul,Pi.smul_apply,smul_assoc,RingHom.id_apply]
+    simp only [FunLike.coe_smul,Pi.smul_apply,smul_assoc,RingHom.id_apply]
     rw [(P.row_series x).summable.of_norm.tsum_const_smul]
 
 def op : Array₁ I →L[ℝ] Array₁ J :=
@@ -85,8 +85,8 @@ theorem single [DecidableEq I] (i : I) (a : ℝ) :
   refine (hasSum_ite_eq i _).congr_fun fun j => ?_
   by_cases h : j = i
   · subst j
-    rw [if_pos rfl,lp.single_apply_self]
-  rw [if_neg h,lp.single_apply_ne _ _ _ h,zero_smul]
+    rw [ite_eq_left rfl,lp.single_apply_self]
+  rw [ite_eq_right h,lp.single_apply_ne _ _ _ h,zero_smul]
 
 theorem ext {T R : Array₁ I →L[ℝ] Array₁ J} [DecidableEq I]
     (h : ∀ i (a : ℝ), T (lp.single 1 i a) = R (lp.single 1 i a)) : T = R := by

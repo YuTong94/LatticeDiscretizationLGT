@@ -35,7 +35,7 @@ python3 third_party/check_ym.py --fetch /tmp/ks-upstream
 python3 third_party/check_ym.py /tmp/ks-upstream
 ```
 
-The second command verifies cached archives offline. Source checks establish provenance. To verify the mathematics of the adaptations, run `bash verify.sh` in this project. It builds the library, checks the root imports, rejects placeholders and checks all local declarations against the allowed axioms. The submissions use Lean 4.32.0. Their full builds were outside this verification. The local build retains Lean 4.19.0, the existing Mathlib revision and the original Lake dependency list.
+The second command verifies cached archives offline. Source checks establish provenance. To verify the mathematics of the adaptations, run `bash verify.sh` in this project. It builds the library, checks the root imports, rejects placeholders and checks all local declarations against the allowed axioms. The submissions use Lean 4.32.0. Their full builds were outside this verification. The local build uses Lean and Mathlib 4.37.1.
 
 ## Attribution
 

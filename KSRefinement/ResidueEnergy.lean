@@ -73,7 +73,7 @@ theorem energy_subset {A : Site × I → ℝ} (h : Periodic N T A) {X : Type} [F
     (f := fun p : Point N T × I => A (site p.1,p.2)^2)
     (subset_univ (univ.image f)) (fun _ _ _ => sq_nonneg _)
   rw [sum_image hf.injOn] at hs
-  simpa only [f,h.sample] using hs
+  simpa only [f,h.sample] using! hs
 
 theorem energy_cells [NeZero s] {A : Site × I → ℝ} (h : Periodic (N*s) (T*s) A) :
     energy (N*s) (T*s) A = ∑ a : Residue s, ∑ i : I,

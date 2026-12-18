@@ -31,7 +31,7 @@ theorem uniform_history_full (M : Model N) (T : ℕ) [NeZero T] (hk : 0 < k)
   obtain ⟨x,hx⟩ := Route.sufficient B P
   obtain ⟨t,ht⟩ := Chessboard.history_bound P.c P.A P.hc
   refine ⟨P.c,max t (max x y),P.hc,fun n R d hy hw hm => ?_⟩
-  letI := ((M.lattice T).laws n).prob
+  let := ((M.lattice T).laws n).prob
   have hN : (1:ℝ) ≤ N := by exact_mod_cast (NeZero.pos N)
   have hT : (T:ℝ) ≤ P.A * 8^3 * N := by
     change (T:ℝ) ≤ (1+(T:ℝ)) * 8^3 * N
@@ -65,7 +65,7 @@ theorem failure_full (R : p.Trajectory T) {c : ℝ} (hc : 0 < c) :
   filter_upwards [eventually_ge_atTop i₀, (level_top N).eventually (eventually_ge_atTop y)]
     with i h₀ hy
   intro n hi hi'
-  letI := ((p.model.lattice T).laws n).prob
+  let := ((p.model.lattice T).laws n).prob
   let r := Route.canonical N T hi hi' R.S.steps
   have he : r.final = level N i := Route.terminal N T hi hi' R.S.steps
   have hl : (r.L r.J).i = i := Route.last_level hi R.S.steps

@@ -19,7 +19,7 @@ variable {I J : Type} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J]
 /-- Finite sums of the same increments along corresponding axes. -/
 inductive PairedInputs (q : I → J → Prop) : (I → ℝ) → (J → ℝ) → Prop
   | zero : PairedInputs q 0 0
-  | add {x y} : PairedInputs q x y → ∀ {i j}, q i j → ∀ t : ℝ,
+  | add {x : I → ℝ} {y : J → ℝ} : PairedInputs q x y → ∀ {i j}, q i j → ∀ t : ℝ,
       PairedInputs q (x+t • unit i) (y+t • unit j)
 
 def ScalarMatch (q : I → J → Prop) (E : ℝ) (f : (I → ℝ) → ℝ) (g : (J → ℝ) → ℝ) :=

@@ -31,7 +31,7 @@ theorem root_comparison (hA : A.Regular) (h : A.ComparedAt p) :
   obtain ⟨s,r,hs,hr,ht,hd,u,hu,hh⟩ := Q.average_comparison hA h
   refine ⟨s,r,hs,hr,ht,hd,_,(Subexponential.const G.nonneg).mul hu,?_⟩
   intro i j l n x hx v hv U
-  letI := fineMetric (i+1) (i+1) k
+  let := fineMetric (i+1) (i+1) k
   have hU : Q.near U := Q.cube_near i (hx.le.trans ht)
   have h₁ := ((hv.trans_le hd).trans Q.buffer_lt).le.trans Q.P.top.inner_range
   have ha := (Q.center_control hU (j+S.k*n)).2

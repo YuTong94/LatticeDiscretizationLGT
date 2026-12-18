@@ -88,7 +88,7 @@ theorem averaged (he : EnergyBounds N T k B A m t δ r d θ U V D M)
     {x v : Source N T k → ℝ} (hx : ‖x‖ ≤ a) (hv : ‖v‖ ≤ a) :
     fineFunctions N T k η W (b/4) (U+b/4)
       (morseAverage (fun u : ℝ => hessian (constrainedEnergy A m t B r) (x + u • v))) := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hz := hx.trans (show a ≤ d by linarith only [h.radius,h.inside])
   have hu : Rows θ U (hessian (constrainedEnergy A m t B r) x) :=
     he.rows.bound x (mem_closedBall_zero_iff.mpr hz)
@@ -97,7 +97,7 @@ theorem averaged (he : EnergyBounds N T k B A m t δ r d θ U V D M)
   obtain ⟨rows,gap⟩ := s.average (C := U) (g := b/2) h.rate.le h.radius.le
     (by simpa using hu) (by simpa using hg)
   exact h.spectrum N T _ s.average_symm (gap.lower (by linarith only [h.shift]))
-    (rows.enlarge (add_le_add_left h.shift.le _))
+    (rows.enlarge (add_le_add_right h.shift.le _))
 
 end MinimumScale
 end KS.Flat

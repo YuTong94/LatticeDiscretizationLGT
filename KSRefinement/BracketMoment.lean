@@ -31,7 +31,7 @@ theorem other_color (hA : A.Regular) (hc : ∀ m, ColorInvariant S.μ (A.atRatio
     (ρ : ℝ) (hj : j ≤ R.J) (a : R.Index) (e : R.Components j) (he : e.2 ≠ a.2.2) :
     R.gaussianField hA ρ j (R.impulse a) e = 0 := by
   have ht := congrFun (gaussian_rotate hA hc ρ a.2.2 hj (R.impulse a)) e
-  rw [turn_impulse,if_pos rfl,rotate,halfTurn,if_neg he] at ht
+  rw [turn_impulse,ite_eq_left rfl,rotate,halfTurn,ite_eq_right he] at ht
   linarith only [ht]
 
 def productMap (R : Route N T n k) (hA : A.Regular) (ρ : ℝ)
@@ -44,7 +44,7 @@ omit [Fintype X] in
 theorem productMap_apply (hA : A.Regular) (ρ : ℝ)
     (e f : R.Readout j) (K L : Y → R.Plane j → ℝ) (W : X → Y → ℝ) (z : X) (x y : R.Inputs) :
     R.productMap hA ρ e f K L W z x y = R.productTest hA ρ e f K L W z x y := by
-  simp only [productMap,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply]
+  simp only [productMap,_root_.sum_apply,_root_.smul_apply]
   rfl
 
 def Separated (e f : R.Readout j) := ∀ y z, (e.get y).2 ≠ (f.get z).2
@@ -60,7 +60,7 @@ theorem product_diagonal (hA : A.Regular) (hc : ∀ m, ColorInvariant S.μ (A.at
   by_cases hy : ∀ y, (e.get y).2 ≠ a.2.2
   · exact mul_eq_zero_of_left (sum_eq_zero fun y _ =>
       mul_eq_zero_of_right _ (other_color hA hc ρ hj a _ (hy y))) _
-  push_neg at hy
+  push Not at hy
   obtain ⟨y,hy⟩ := hy
   exact mul_eq_zero_of_right _ (sum_eq_zero fun w _ =>
     mul_eq_zero_of_right _ (other_color hA hc ρ hj a _ fun h => he y w (hy.trans h.symm)))

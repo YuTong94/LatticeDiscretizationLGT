@@ -25,9 +25,9 @@ def pulse (A : Cochain) (e : Edge) : ℝ :=
 theorem pulse_rows : Rows pulse := by
   rintro ⟨x,i⟩
   by_cases h : lineSite x i
-  · simp only [pulse,if_pos h]
+  · simp only [pulse,ite_eq_left h]
     exact (Form.mul _ (Form.read _)).sub (Form.read _)
-  simp only [pulse,if_neg h]
+  simp only [pulse,ite_eq_right h]
   exact Form.zero
 
 theorem step_prev (x : Site) (i : Fin 3) : step (prev x i) i = x := sub_add_cancel _ _
@@ -35,7 +35,7 @@ theorem prev_step (x : Site) (i : Fin 3) : prev (step x i) i = x := add_sub_canc
 
 theorem step_line (x : Site) (i : Fin 3) : lineSite (step x i) i ↔ lineSite x i := by
   have he (j : Fin 3) (hj : j ≠ i) : step x i j = x j := by
-    simp [step,Pi.single_apply,hj]
+    simp [step,hj]
   exact ⟨fun h j hj => by rw [← he j hj]; exact h _ hj,
     fun h j hj => by rw [he j hj]; exact h _ hj⟩
 
@@ -48,7 +48,7 @@ theorem even_line (x : Site) (i : Fin 3) : lineSite (2 • x) i := fun j _ => ev
 
 theorem pulse_even (A : Cochain) (x : Site) (i : Fin 3) :
     pulse A (2 • x,i) = 3*A (x,i) - A (prev x i,i) := by
-  simp only [pulse,even_line,even_site,if_true,Cube.anchor_cell (by decide : 0 < 2)]
+  simp only [pulse,even_line,even_site,ite_true,Cube.anchor_cell (by decide : 0 < 2)]
 
 theorem pulse_odd (A : Cochain) (x : Site) (i : Fin 3) :
     pulse A (step (2 • x) i,i) = 3*A (x,i) - A (step x i,i) := by
@@ -59,7 +59,7 @@ theorem pulse_odd (A : Cochain) (x : Site) (i : Fin 3) :
     rw [step,Pi.add_apply,Pi.single_eq_same]
     have := even_site x i
     omega
-  simp only [pulse,step_line,even_line,if_true,if_neg ho,Cube.inside (by decide) he,
+  simp only [pulse,step_line,even_line,ite_true,ite_eq_right ho,Cube.inside (by decide) he,
     Cube.anchor_cell (by decide : 0 < 2)]
 
 theorem double_step (x : Site) (i : Fin 3) :
@@ -74,6 +74,6 @@ theorem one_before (x : Site) (i : Fin 3) :
 
 theorem pulse_off {x : Site} {i : Fin 3} (h : ¬lineSite x i) (A : Cochain) :
     pulse A (x,i) + pulse A (step x i,i) = 0 := by
-  simp only [pulse,step_line,if_neg h,add_zero]
+  simp only [pulse,step_line,ite_eq_right h,add_zero]
 
 end KS.Flat

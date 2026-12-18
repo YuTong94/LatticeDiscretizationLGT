@@ -55,7 +55,7 @@ theorem fresh_localized (p : Fin R.J) (e : R.Axes p) :
     rw [← R.side_spacing p]
     ring
   rw [h₁] at hc
-  simp only [fresh,ContinuousLinearMap.smul_apply,ContinuousLinearMap.comp_apply,
+  simp only [fresh,_root_.smul_apply,ContinuousLinearMap.comp_apply,
     normalScale,ContinuousLinearMap.id_apply,map_smul]
   exact hc
 
@@ -66,7 +66,7 @@ theorem gaussian_localized (j : ℕ) (p : Fin R.J) (a : R.Index) :
   change Localized (R.gaussianField hA ρ j (R.projectShell p (R.impulse a))) _ _ _
   rw [gaussian_single]
   by_cases hj : j ≤ p.val
-  · rw [if_pos hj]
+  · rw [ite_eq_left hj]
     obtain ⟨q,e⟩ := a
     by_cases he : p = q
     · subst q
@@ -75,7 +75,7 @@ theorem gaussian_localized (j : ℕ) (p : Fin R.J) (a : R.Index) :
         h.shellRate_pos h.shellRate_small (mul_nonneg h.drawCost_nonneg (R.strength_pos p).le)
     rw [impulse_other he,map_zero,map_zero]
     exact localized_zero _ _ hc
-  rw [if_neg hj]
+  rw [ite_eq_right hj]
   exact localized_zero _ _ hc
 
 end Kernels

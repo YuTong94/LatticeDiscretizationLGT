@@ -31,7 +31,7 @@ theorem sum_weight (hg : GrowthAt p η G) (hc : 0 ≤ C) (i : I) :
     exact congrArg exp (by ring)
   simp_rw [he]
   rw [← mul_sum,← Fintype.prod_sum u]
-  have hh := prod_le_prod (s := univ) (f := fun l => ∑ b, u l b) (g := fun _ => G)
+  have hh := prod_le_prod₀ (s := univ) (f := fun l => ∑ b, u l b) (g := fun _ => G)
     (fun l _ => sum_nonneg fun _ _ => (exp_pos _).le) (fun _ _ => hg (p i))
   simpa only [prod_const,card_univ,Fintype.card_fin] using mul_le_mul_of_nonneg_left hh hc
 

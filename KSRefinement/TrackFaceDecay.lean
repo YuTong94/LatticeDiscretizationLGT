@@ -89,7 +89,7 @@ theorem Match.correction_change (h : Match x y R p q) (hp : Within p) (hq : With
   refine mul_le_mul_of_nonneg_left ((mean_le _).trans ((norm_mul_le ..).trans
     ((mul_le_of_le_one_left (norm_nonneg _) (weight_le 1)).trans ?_))) (by norm_num)
   refine (ContinuousMap.norm_le _ (by positivity)).mpr fun u => ?_
-  rw [ContinuousMap.sub_apply,(hp.face_along 0 x).eval,(hq.face_along 0 y).eval,
+  rw [_root_.sub_apply,(hp.face_along 0 x).eval,(hq.face_along 0 y).eval,
     faceMean,faceMean,← map_sub]
   exact (mean_le _).trans ((h.dilated u).face_change (hp.dilated u) (hq.dilated u) hr)
 

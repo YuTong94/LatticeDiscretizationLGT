@@ -56,7 +56,7 @@ theorem first (h : Local F) (hg : RegularSites F) : Local (firstSites F) := by
   rw [← Real.norm_eq_abs,← map_sub,← map_sub]
   refine (mean_le _).trans ((averaging_le _).trans ((ContinuousMap.norm_le _
     (mul_nonneg (zero_le_one.trans hc) (exp_pos _).le)).mpr fun t => ?_))
-  rw [ContinuousMap.sub_apply,(hg N x).rate_at hp.safe,(hg M y).rate_at hq.safe,Real.norm_eq_abs]
+  rw [_root_.sub_apply,(hg N x).rate_at hp.safe,(hg M y).rate_at hq.safe,Real.norm_eq_abs]
   exact hm.short_comparison hp hq hR hf hd t
 
 theorem next (h : Local F) (hg : RegularSites F) (k : ℕ) : Local (nextSites k F) := by
@@ -77,7 +77,7 @@ theorem next (h : Local F) (hg : RegularSites F) (k : ℕ) : Local (nextSites k 
   refine (mean_le _).trans ((norm_mul_le ..).trans ((mul_le_of_le_one_left
     (norm_nonneg _) (weight_le k)).trans ?_))
   refine (ContinuousMap.norm_le _ (by positivity)).mpr fun t => ?_
-  rw [ContinuousMap.sub_apply,(hg N x).path_at hp.safe,(hg M y).path_at hq.safe,Real.norm_eq_abs]
+  rw [_root_.sub_apply,(hg N x).path_at hp.safe,(hg M y).path_at hq.safe,Real.norm_eq_abs]
   have hv := hd (hp.shorter t) (hq.shorter t) (by positivity : 0 ≤ R/2)
     (hf.shrink (half_le_self hR)) (exp_pos _).le (hm.pull_near hp.within hq.within hR t)
   rw [show -η*(R/2) = -(η/2)*R by ring] at hv

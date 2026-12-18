@@ -43,9 +43,9 @@ theorem endpoint_log (hz : Tilt z D) (hg : ∀ᵐ b ∂μ, Tilt (G b) D)
   let f := fun x => deriv (G b) x - deriv z x
   have hf : Continuous f := hb.continuous_deriv.sub hz.continuous_deriv
   have hu (x : ℝ) (hx : x ∈ Icc (0:ℝ) 1) : |f x| ≤ responseNorm ν G z x := by
-    have hcl := isClosed_le (hf.abs.comp (continuous_subtype_val (p := fun y => y ∈ Icc (0:ℝ) 1)))
-      (continuousOn_iff_continuous_restrict.mp hr)
-    exact closure_minimal (fun y hy => hs' y hy) hcl (hd (⟨x,hx⟩ : Icc (0:ℝ) 1))
+    have hcl := isClosed_le (hf.abs.comp (continuous_subtypeVal (p := fun y => y ∈ Icc (0:ℝ) 1)))
+      (continuousOn_iff_continuous_domRestrict.mp hr)
+    exact hd.induction (P := fun y => |f y.val| ≤ responseNorm ν G z y.val) hs' hcl ⟨x,hx⟩
   have he : (∫ x in (0:ℝ)..1, f x) = (G b 1 - z 1) - (G b 0 - z 0) := by
     apply intervalIntegral.integral_eq_sub_of_hasDerivAt (f := fun x => G b x - z x)
     · rw [uIcc_of_le zero_le_one]
@@ -75,7 +75,7 @@ private theorem exp_gap {x y L : ℝ} (h : |x-y| ≤ L) :
       have hv := mul_le_mul_of_nonneg_right (Real.add_one_le_exp (-d)) (exp_pos d).le
       rw [exp_neg, inv_mul_cancel₀ (exp_pos d).ne'] at hv
       linarith
-  have hd := hm left_mem_Ici (mem_Ici.mpr (sub_nonneg.mpr he)) (sub_nonneg.mpr he)
+  have hd := hm self_mem_Ici (mem_Ici.mpr (sub_nonneg.mpr he)) (sub_nonneg.mpr he)
   have ht := mul_le_mul_of_nonneg_right hd (exp_pos y).le
   have hh : exp (x-y) * exp y = exp x := by rw [← exp_add, sub_add_cancel]
   simp only [f, exp_zero, zero_mul, sub_self, mul_zero] at ht
@@ -92,13 +92,13 @@ theorem tv_from_response (hz : Tilt z D) (hg : ∀ᵐ b ∂μ, Tilt (G b) D)
     Comparison.tv (ν 0) (ν 1) ≤ (∫ x in (0:ℝ)..1, responseNorm ν G z x) / 2 := by
   let L := ∫ x in (0:ℝ)..1, responseNorm ν G z x
   have hn (x) (hx : x ∈ Icc (0:ℝ) 1) : ν x ≠ 0 := by
-    letI := hp x hx
+    let := hp x hx
     exact IsProbabilityMeasure.ne_zero _
   have he := endpoint_log hz hg hn hac
   have h₀ := left_mem_Icc.mpr (zero_le_one : (0:ℝ) ≤ 1)
   have h₁ := right_mem_Icc.mpr (zero_le_one : (0:ℝ) ≤ 1)
-  letI := hp 0 h₀
-  letI := hp 1 h₁
+  let := hp 0 h₀
+  let := hp 1 h₁
   have bound (s : Set α) (hs : MeasurableSet s) :
       2 * |(ν 0).real s - (ν 1).real s| ≤ L * ((ν 0).real s + (ν 1).real s) := by
     rw [hd 0 h₀ s hs, hd 1 h₁ s hs]
@@ -118,8 +118,8 @@ theorem tv_from_response (hz : Tilt z D) (hg : ∀ᵐ b ∂μ, Tilt (G b) D)
   apply Comparison.tv_le
   intro s hs
   have hc := bound sᶜ hs.compl
-  rw [measureReal_compl hs, measureReal_compl hs, measureReal_univ_eq_one,
-    measureReal_univ_eq_one,
+  rw [measureReal_compl hs, measureReal_compl hs, probReal_univ,
+    probReal_univ,
     sub_sub_sub_cancel_left, abs_sub_comm] at hc
   change _ ≤ L / 2
   linarith only [bound s hs,hc]

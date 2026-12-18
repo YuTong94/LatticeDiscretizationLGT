@@ -45,8 +45,9 @@ theorem Bounded.weight_bdd (h : Bounded V) (u : ℝ) :
 
 omit [IsProbabilityMeasure μ] in
 theorem Bounded.integrable_weight_mul (h : Bounded V) (u : ℝ) {f : X → ℝ}
-    (hf : Integrable f μ) : Integrable (fun x => weight V u x * f x) μ :=
-  hf.bdd_mul (h.weight_meas u).aestronglyMeasurable (h.weight_bdd u)
+    (hf : Integrable f μ) : Integrable (fun x => weight V u x * f x) μ := by
+  obtain ⟨C,hC⟩ := h.weight_bdd u
+  exact hf.bdd_mul (c := C) (h.weight_meas u).aestronglyMeasurable (ae_of_all _ hC)
 
 theorem Bounded.integrable_weight (h : Bounded V) (μ : Measure X) [IsProbabilityMeasure μ]
     (u : ℝ) : Integrable (weight V u) μ := by

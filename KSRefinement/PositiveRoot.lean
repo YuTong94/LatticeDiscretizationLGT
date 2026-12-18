@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Matrix.Order
 import KSRefinement.PenalizedGap
 import KSRefinement.Sylvester
 
@@ -10,25 +11,21 @@ follows directly from the row bound on its inverse, by completing a square.
 noncomputable section
 namespace KS.Decay
 open Matrix Real
+open scoped MatrixOrder
 variable {X : Type} [Fintype X] [DecidableEq X] {S T H : Matrix X X ℝ}
   {η A D b U W : ℝ}
 
 open scoped Classical in
 def positiveRoot (H : Matrix X X ℝ) :=
-  if h : H.PosSemidef then h.sqrt else 0
+  if H.PosSemidef then CFC.sqrt H else 0
 
 theorem positiveRoot_of_square (hs : S.PosDef) (h : S*S = H) :
     positiveRoot H = S := by
-  have hp : H.PosSemidef := by
-    rw [← h]
-    refine ⟨by rw [IsHermitian,conjTranspose_mul,hs.isHermitian.eq],fun v => ?_⟩
-    rw [star_trivial,← mulVec_mulVec,dotProduct_mulVec,← mulVec_transpose,
-      ← conjTranspose_eq_transpose_of_trivial,hs.isHermitian.eq,mass_dot]
-    exact Finset.sum_nonneg fun i _ => sq_nonneg _
-  rw [positiveRoot,dif_pos hp]
-  exact (hs.posSemidef.eq_sqrt_of_sq_eq hp ((pow_two S).trans h)).symm
+  have hp := posSemidef_conjTranspose_mul_self S
+  rw [hs.isHermitian.eq] at hp
+  rw [positiveRoot,← h,ite_eq_left hp,CFC.sqrt_mul_self S hs.posSemidef.nonneg]
 
-omit [DecidableEq X] in
+omit [Fintype X] [DecidableEq X] in
 theorem transpose_posDef (hs : S.PosDef) : Sᵀ = S := by
   simpa only [conjTranspose_eq_transpose_of_trivial] using hs.isHermitian.eq
 
@@ -43,7 +40,7 @@ theorem gap_of_inverse_form (hs : S.PosDef) (hd : 0 < D)
     rw [mulVec_mulVec,(posDef_inverse hs).1,one_mulVec]
   have hc : (S⁻¹ *ᵥ v) ⬝ᵥ S *ᵥ v = mass v := by
     rw [dotProduct_mulVec,← mulVec_transpose,transpose_posDef hs,hi,mass_dot]
-  have hp := hs.posSemidef.2 (D • v - S⁻¹ *ᵥ v)
+  have hp := hs.posSemidef.dotProduct_mulVec_nonneg (D • v - S⁻¹ *ᵥ v)
   simp only [star_trivial,mulVec_sub,mulVec_smul,hi,sub_dotProduct,dotProduct_sub,
     smul_dotProduct,dotProduct_smul,smul_eq_mul,hc,mass_dot] at hp
   rw [dotProduct_comm (S⁻¹ *ᵥ v) v] at hp

@@ -23,13 +23,13 @@ theorem product_mem (m : ℕ) (s : Finset (Link N)) :
     simp only [prod_empty,card_empty,Nat.mul_zero]
     exact one_mem 0
   | @insert e s he ih =>
-    rw [Finset.card_insert_of_not_mem he,Nat.mul_succ,add_comm (m*s.card)]
+    rw [Finset.card_insert_of_notMem he,Nat.mul_succ,add_comm (m*s.card)]
     simp only [prod_insert he]
     exact Hamiltonian.Poly.mul_mem (radial_link _ _ e m) ih
 
 theorem trial_mem (N m : ℕ) [NeZero N] :
     (trial N m : Wave N) ∈ space N (m*edges N) := by
-  simpa only [card_univ] using product_mem m (univ : Finset (Link N))
+  simpa only [card_univ] using! product_mem m (univ : Finset (Link N))
 
 theorem trial_apply (m : ℕ) (U : Config N) :
     trial N m U = ((∏ e : Link N, base (U e.1 e.2)^m : ℝ) : ℂ) := by
@@ -41,7 +41,7 @@ theorem trial_nonneg (m : ℕ) (U : Config N) : 0 ≤ (trial N m U).re := by
 
 theorem trial_le (m : ℕ) (U : Config N) : (trial N m U).re ≤ 1 := by
   rw [trial_apply,Complex.ofReal_re]
-  exact prod_le_one (fun _ _ => pow_nonneg (base_nonneg _) m)
+  exact prod_le_one₀ (fun _ _ => pow_nonneg (base_nonneg _) m)
     (fun _ _ => pow_le_one₀ (base_nonneg _) (base_le _))
 
 theorem trial_real (m : ℕ) (U : Config N) : (trial N m U).im = 0 := by

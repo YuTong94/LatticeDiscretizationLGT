@@ -53,7 +53,7 @@ theorem joint_root (k : ℕ) (hμ : 0 < μ) :
   have hh := h (hu (i+1) (i+1) k 1) hv ht (site z)
   have hf : AtBound n (clippedRoot (i+1) (i+1) k μ t v 1 z) (absolute i k p) (M*C) :=
     ⟨hh.amplitude,hh.smooth.contDiffAt,fun l hl => by
-      simpa only [one_pow,mul_one] using hh.estimate l hl (absolute i k p)⟩
+      simpa only [one_pow,mul_one] using! hh.estimate l hl (absolute i k p)⟩
   apply (AtBound.comp (f := absolute i k) (x := p) hf (hd i k p (hp.le.trans hs.small))).congr
   filter_upwards [continuousAt_id.norm.eventually (gt_mem_nhds hp)] with q hq
   have hq' : ‖q‖ ≤ s := le_of_lt hq

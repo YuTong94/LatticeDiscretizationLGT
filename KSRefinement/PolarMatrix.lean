@@ -36,7 +36,8 @@ theorem expansion (h : Form I f) (x : I → ℝ) : ∑ i, x i * f (unit i) = f x
 
 theorem quad_tensor (h : Form I f) (k : Form I g) (x : I → ℝ) :
     Decay.quad (fun i j => f (unit i) * g (unit j)) x = f x * g x := by
-  rw [← expansion h x,← expansion k x,sum_mul_sum,Decay.quad]
+  rw [← expansion h x,← expansion k x,sum_mul_sum]
+  unfold Decay.quad
   refine sum_congr rfl fun i _ => sum_congr rfl fun j _ => ?_
   ring
 

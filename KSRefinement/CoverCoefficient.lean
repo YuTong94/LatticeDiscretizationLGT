@@ -86,7 +86,7 @@ namespace CoverControl
 variable (H : CoverControl Y)
 
 theorem decay : Tendsto (fun r => H.cost.size * exp (-H.cost.rate*r)) atTop (𝓝 0) := by
-  simpa only [mul_zero] using (tendsto_exp_atBot.comp
+  simpa only [mul_zero] using! (tendsto_exp_atBot.comp
     (tendsto_id.const_mul_atTop_of_neg (neg_lt_zero.mpr H.cost.pos))).const_mul H.cost.size
 
 theorem limit (hv : Small (H.radius/12) V) (m : ℕ) (hl : l ∈ Finset.range 6) :

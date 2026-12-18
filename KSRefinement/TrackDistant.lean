@@ -31,7 +31,7 @@ theorem missing_link (h : R < span x e.1) (v : Quat) :
     have hm : advance x a = e.1 := congrArg Prod.fst he
     exact (not_le_of_gt h) (by rw [← hm]; exact (span_advance x a).trans ha)
   change place e v _ = 0
-  rw [place_at,if_neg hn]
+  rw [place_at,ite_eq_right hn]
 
 def Response (F : SiteFn) (N : ℕ) [NeZero N] (x : Vertex N) (e : Link N) (v : Quat) :=
   fixedDir (F N x) (atLink e v)

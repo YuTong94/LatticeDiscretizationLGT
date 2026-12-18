@@ -48,10 +48,10 @@ theorem retained (ht : t ≠ 0) (hm : MeasurableSet s)
       ∫⁻ v in s ∩ normalWindow P r ∩ u ⁻¹' E, F v := by
   rw [h.event ht r he,inter_assoc,← Measure.restrict_restrict hm,← lintegral_indicator hm]
   refine setLIntegral_congr_fun ((normalWindow_measurable _ _).inter (h.read he))
-    (Filter.Eventually.of_forall fun v hv => ?_)
+    (fun {v} hv => ?_)
   by_cases hy : v ∈ s
   · rw [indicator_of_mem hy]
-  rw [indicator_of_not_mem hy,hs v hv.1 hy]
+  rw [indicator_of_notMem hy,hs v hv.1 hy]
 
 end SplitLaw
 end KS.Decay

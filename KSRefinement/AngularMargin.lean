@@ -34,8 +34,7 @@ theorem linear_grouping (hc : 0 < c) (hd : 0 < D) :
     0 ≤ Block.curlCost c * ((2:ℝ)^k)^(-2:ℝ) * D)).trans ?_
   rw [Real.rpow_neg hp.le,Real.rpow_two]
   field_simp
-  rw [div_le_iff₀ (by positivity),one_mul,sq]
-  exact mul_le_mul_of_nonneg_right hk hp.le
+  exact hk
 
 variable [NeZero N] [NeZero T]
 

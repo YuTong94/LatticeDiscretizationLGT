@@ -44,7 +44,7 @@ theorem continuous_comp (hk : Continuous (uncurry K)) (hh : Continuous (uncurry 
   have hf : Continuous (uncurry f) :=
     (hk.comp ((continuous_fst.fst).prodMk continuous_snd)).mul
       (hh.comp (continuous_snd.prodMk continuous_fst.snd))
-  simpa only [Measure.restrict_univ] using
+  simpa only [Measure.restrict_univ] using!
     continuous_parametric_integral_of_continuous (μ := μ) hf isCompact_univ
 
 theorem continuous_power (hk : Continuous (uncurry K)) (n : ℕ) :
@@ -179,7 +179,7 @@ private theorem contract (hk : Continuous (uncurry K)) (hf : Measurable F)
     (continuous_apply i).prodMk (continuous_apply j)
   have hc : Continuous (partialWeight (T := T) μ K m) :=
     ((continuous_power (μ := μ) hk m).comp (heval 0 m)).mul
-      (continuous_finset_prod (f := fun (j : ℕ) (x : ZMod T → X) => K (x j) (x (↑j+1)))
+      (continuous_finsetProd (f := fun (j : ℕ) (x : ZMod T → X) => K (x j) (x (↑j+1)))
         (Ico m T) fun j _ => hk.comp (heval (j : ZMod T) ((j : ZMod T)+1)))
   rw [refresh hf hb (m : ZMod T) hc]
   apply integral_congr_ae
@@ -198,7 +198,7 @@ private theorem contract (hk : Continuous (uncurry K)) (hf : Measurable F)
     rw [update_of_ne (cast_ne hm ha hb'.le), update_of_ne (h1 j (by omega) hb')]
   simp only [partialWeight, prod_eq_prod_Ico_succ_bot ht, hr, update_of_ne h0, update_self,
     update_of_ne (h1 m le_rfl ht), power_step hm, Nat.cast_add_one, comp, ← mul_assoc,
-    integral_mul_const, integral_const_mul, R]
+    integral_mul_const, R]
   simp only [mul_assoc, integral_const_mul]
 
 /-- Collapse a periodic product without assuming a heat semigroup or a spectral expansion. -/
@@ -219,10 +219,10 @@ theorem cycle (T : ℕ) [NeZero T] (hk : Continuous (uncurry K)) (hf : Measurabl
       refine ae_of_all _ fun x => ?_
       dsimp only
       rw [cyclic_prod, prod_range_eq_mul_Ico _ hT]
-      simp only [partialWeight, power, Nat.cast_zero, zero_add, Nat.cast_one, mul_assoc]
+      simp only [partialWeight, power, Nat.cast_zero, zero_add, Nat.cast_one]
     _ = I T := hi T hT le_rfl
     _ = ∫ x, F (x 0) * power μ K T (x 0) (x 0) ∂ν := by
-      simp [I, partialWeight, ZMod.natCast_self]
+      simp [I, partialWeight]
     _ = _ := by
       have hc : Continuous (fun x : ZMod T → X => power μ K T (x 0) (x 0)) :=
         (continuous_power (μ := μ) hk T).comp

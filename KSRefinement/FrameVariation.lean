@@ -62,6 +62,6 @@ theorem commute (θ : Site → Q) (p : Q →ₗ[ℝ] ℝ) (k : ℕ) (e : Edge) :
       Cover.grad (fun z => p (vertexMean^[k] θ z)) e := by
   have he := linear_group p (edgeDiff θ) k e
   rw [linear_iterate_diff] at he
-  simpa only [edgeDiff,Cover.grad,map_sub] using he.symm
+  simpa only [edgeDiff,Cover.grad,map_sub] using! he.symm
 
 end KS.Binary

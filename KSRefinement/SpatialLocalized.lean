@@ -53,7 +53,6 @@ theorem mesh_ratio (N : ℕ) [NeZero N] (r : ℝ) (x y : Vertex N) :
   have h := mesh_pos N
   rw [SpatialHeat.separation]
   field_simp
-  ring
 
 theorem noise_localized (hq : Q.AdjustedRows d) (hr : 0 < r)
     (h : r * (2:ℝ)^k ≤ d.rate) (m : ℕ) (a : Source N T k) :
@@ -126,7 +125,6 @@ theorem Localized.interpolate (S : Block.Schedule) (n : ℕ) (hl : l ≤ i)
     change r * (SpatialHeat.separation (foot w) z + 2*mesh (N*2^l)) / mesh (N*2^l) = _
     rw [mul_add,add_div,mesh_ratio]
     field_simp
-    ring
   refine (mul_le_mul_of_nonneg_right h₁ (exp_pos _).le).trans ?_
   rw [liftCost,mul_assoc,mul_assoc,← exp_add,mul_assoc,mul_comm (exp (2*r))]
   have hx : -r * cells (foot w) z + r * SpatialHeat.separation e.1.1.2 a / mesh (N*2^l) ≤

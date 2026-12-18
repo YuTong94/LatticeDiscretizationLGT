@@ -33,8 +33,10 @@ theorem chart {n : ℕ} (p : Power K n A) (hn : n+1 ≤ 12001) : mesh M * A ≤ 
 theorem late_mesh : mesh M * (2*late K) ≤ (late K)⁻¹ := by
   have k := h.scale
   have hp := k.pos
-  rw [← one_div,le_div_iff₀ (show 0 < late K by unfold late; positivity),mul_assoc]
-  exact h.fits (((k.constant 2).mul (k.power 6000)).mul (k.power 6000)) (by decide)
+  have aux (n : ℕ) (hn : n+n ≤ 12001) : mesh M * (2*K^n) ≤ (K^n)⁻¹ := by
+    rw [← one_div,le_div_iff₀ (pow_pos hp n),mul_assoc]
+    exact h.fits (((k.constant 2).mul (k.power n)).mul (k.power n)) (by omega)
+  exact aux 6000 (by decide)
 
 theorem curvature (hn : N = M*m) : bend K ≤ (N:ℝ)^2 := by
   have hN : 1 ≤ (N:ℝ) := by exact_mod_cast (NeZero.one_le : 1 ≤ N)

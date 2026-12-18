@@ -53,7 +53,7 @@ theorem pairHeat_centered (hA : A.Regular) (hc : ∀ m, ColorInvariant S.μ (A.a
     (∫ ξ, pairHeat hA ρ r p q e l b u x ξ ∂R.joint) = 0 := by
   unfold pairHeat
   simp_rw [← matrix_apply]
-  rw [integral_finset_sum _ (fun z _ =>
+  rw [integral_finsetSum _ (fun z _ =>
     (shellPair_moments hA ρ r p q e z).integrable.const_mul _)]
   exact sum_eq_zero fun i _ => by rw [integral_const_mul,shellPair_centered hA hc,mul_zero]
 

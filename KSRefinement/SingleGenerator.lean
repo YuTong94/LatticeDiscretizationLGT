@@ -31,7 +31,7 @@ theorem pick_D_other (f : SU2 → ℂ) {e : Link 1} (h : e ≠ distinguished) (j
     D e j (f ∘ pick) = 0 := by
   have he : (0,0) ≠ e := Ne.symm h
   funext U
-  simp only [D,comp_apply,pick,turn,if_neg he]
+  simp only [D,comp_apply,pick,turn,ite_eq_right he]
   simp
 
 theorem component_eq (G : ℝ) (f : SU2 → ℂ) :

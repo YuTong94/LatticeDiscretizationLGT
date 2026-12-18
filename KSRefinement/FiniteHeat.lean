@@ -40,7 +40,7 @@ theorem zero : B.ClassicalPair 0 0 := by
   refine ⟨Graph.zero,by simp,?_⟩
   simp only [map_zero]
   refine ⟨continuousOn_const,fun _ _ => Graph.zero,fun t _ U => ?_⟩
-  simp only [ContinuousMap.zero_apply,neg_zero]
+  simp only [zero_apply,neg_zero]
   exact hasDerivAt_const _ _
 
 end ClassicalPair
@@ -58,11 +58,11 @@ theorem eigen_pair (i : ℕ) : B.ClassicalPair (B.φ i) ((B.energy i:ℂ) • B.
     rw [map_smul,B.diagonal_action ht.le,smul_comm (B.energy i : ℂ)]
     exact hi.smul _
   intro t ht U
-  have hd := ((((hasDerivAt_id' t).neg.mul_const (B.energy i)).exp.ofReal_comp).mul_const
+  have hd := ((((hasDerivAt_id' t).fun_neg.mul_const (B.energy i)).exp.ofReal_comp).mul_const
     (B.φ i U))
   apply (hd.congr_of_eventuallyEq ?_).congr_deriv
   · rw [map_smul,B.diagonal_action ht.le]
-    simp only [ContinuousMap.smul_apply,smul_eq_mul,Complex.ofReal_mul,
+    simp only [smul_apply,smul_eq_mul,Complex.ofReal_mul,
       Complex.ofReal_neg,Complex.ofReal_one]
     ring
   filter_upwards [lt_mem_nhds ht] with s hs

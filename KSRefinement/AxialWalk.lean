@@ -25,14 +25,14 @@ def walk (z : ℤ) (f : ℤ → SU2) :=
 
 theorem walk_succ (z : ℤ) (f : ℤ → SU2) : walk (z+1) f = walk z f * f z := by
   by_cases hz : 0 ≤ z
-  · rw [walk,walk,if_pos (by omega),if_pos hz,
+  · rw [walk,walk,ite_eq_left (by omega),ite_eq_left hz,
       show (z+1).natAbs = z.natAbs + 1 by omega,forward,show (z.natAbs:ℤ) = z by omega]
   have h : walk (z+1) f = forward (fun n => (f (-(n:ℤ)-1))⁻¹) (z+1).natAbs := by
     by_cases h : z+1 = 0
     · rw [h]
       rfl
-    rw [walk,if_neg (by omega)]
-  rw [h,walk,if_neg hz,show z.natAbs = (z+1).natAbs + 1 by omega,forward,
+    rw [walk,ite_eq_right (by omega)]
+  rw [h,walk,ite_eq_right hz,show z.natAbs = (z+1).natAbs + 1 by omega,forward,
     show -((z+1).natAbs:ℤ)-1 = z by omega]
   group
 

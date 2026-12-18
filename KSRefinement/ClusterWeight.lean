@@ -65,7 +65,7 @@ structure Bound (D : Distance X) (μ : ℝ) (f : Array X I) (A : ℝ) : Prop whe
 namespace Bound
 
 theorem entry (hf : Bound D μ f A) (i : I) (x : I → X) : D.w μ x * |f x| ≤ A := by
-  simpa only [Distance.pin,if_pos rfl] using (hf.mass i (x i)).entry x
+  simpa only [Distance.pin,ite_true] using (hf.mass i (x i)).entry x
 
 theorem mono (hf : Bound D μ f A) (h : A ≤ B) : Bound D μ f B :=
   ⟨hf.nonneg.trans h,fun i a => (hf.mass i a).mono h⟩

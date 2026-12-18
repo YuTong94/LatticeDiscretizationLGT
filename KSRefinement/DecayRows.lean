@@ -64,11 +64,11 @@ theorem SlotDecay.product (h : SlotDecay p ((n:ℝ)*η) C (n+1) f x) (hη : 0 �
     cases a using Fin.cases <;> simp [m,unit_norm]
   have he (a : Fin (n+1)) (b : I) (hb : m a = unit b) :
       |entry n f x i j| ≤ C * exp (-(n*η)*dist (p i) (p b)) := by
-    simpa only [hu,prod_const_one,mul_one,Real.norm_eq_abs] using h m 0 a i b rfl hb
+    simpa only [hu,prod_const_one,mul_one,Real.norm_eq_abs] using! h m 0 a i b rfl hb
   by_cases hn : n = 0
   · subst n
     simpa using he 0 i rfl
-  haveI : Nonempty (Fin n) := Fin.pos_iff_nonempty.mp (Nat.pos_of_ne_zero hn)
+  have : Nonempty (Fin n) := Fin.pos_iff_nonempty.mp (Nat.pos_of_ne_zero hn)
   obtain ⟨a,_,ha⟩ := exists_max_image univ (fun l => dist (p i) (p (j l))) univ_nonempty
   refine (he a.succ (j a) (by simp [m])).trans (mul_le_mul_of_nonneg_left ?_ hc)
   rw [← Real.exp_sum,exp_le_exp]

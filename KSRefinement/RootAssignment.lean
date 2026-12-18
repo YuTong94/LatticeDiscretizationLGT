@@ -85,9 +85,9 @@ theorem Assignment.step (hd : ¬d.Gaussian) {v w u : Coeff L d.k}
   have h' := hc z c
   have hk := d.minDeg
   by_cases he : d.ell = 0
-  · rw [if_pos he] at h'
+  · rw [ite_eq_left he] at h'
     exact h'.remainder (by unfold Degree.Gaussian at hd; omega)
-  rw [if_neg he] at h'
+  rw [ite_eq_right he] at h'
   exact h'.remainder (by omega)
 
 end KS.Rooted.Hierarchy

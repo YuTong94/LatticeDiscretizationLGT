@@ -81,6 +81,7 @@ theorem subdivision (T' : ℕ) [NeZero T'] (n : ℕ) :
     have h := M.diagonal t n
     rw [SlabLaw.normalize, Measure.map_smul, h.partition.tsum_eq, ENNReal.ofReal_toReal
       (slabPartition_lt_top _ _ ((M.lattice t).laws n).continuous).ne, h]
+    exact (measurable_slice _ _).aemeasurable
   exact (he T).trans (he T').symm
 
 /-- Equation (P), the bound relative to the limit, and summability, conditional

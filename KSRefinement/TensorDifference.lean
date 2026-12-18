@@ -22,7 +22,7 @@ theorem Rows.compare (P Q : Rows I J) (hC : 0 ≤ C)
   have h : P.op v - Q.op v = R.op v := by
     apply lp.ext
     funext j
-    rw [lp.coeFn_sub,Pi.sub_apply]
+    rw [FunLike.coe_sub,Pi.sub_apply]
     apply ((P.apply v j).sub (Q.apply v j)).unique
     exact (R.apply v j).congr_fun fun i => (mul_sub _ _ _).symm
   rw [h]
@@ -42,14 +42,14 @@ private theorem telescope (P Q : L → L → ℝ) (x y : Fin k → L) :
     have h₁ : ∏ i ∈ univ.erase j, f j.val i = ∏ i ∈ univ.erase j, h i := by
       apply prod_congr rfl
       intro i hi
-      simp only [f,h,changeLeg,if_neg (mem_erase.mp hi).1,Fin.lt_def]
+      simp only [f,h,changeLeg,ite_eq_right (mem_erase.mp hi).1,Fin.lt_def]
       split <;> rfl
     have h₂ : ∏ i ∈ univ.erase j, f (j.val+1) i = ∏ i ∈ univ.erase j, h i := by
       apply prod_congr rfl
       intro i hi
       have hij := (mem_erase.mp hi).1
       have he : i.val < j.val + 1 ↔ i.val < j.val := by omega
-      simp only [f,h,changeLeg,if_neg hij,Fin.lt_def,he]
+      simp only [f,h,changeLeg,ite_eq_right hij,Fin.lt_def,he]
       split <;> rfl
     change (∏ i, f j.val i) - (∏ i, f (j.val+1) i) = ∏ i, h i
     rw [← mul_prod_erase _ (f j.val) (mem_univ j),
@@ -74,15 +74,15 @@ private theorem leg_mass (hP : LiftBound r μ n C P) (hQ : LiftBound r μ n C Q)
   let c := fun i : Fin k => if i = j then D else C
   have hm (i : Fin k) : LiftBound r μ n (c i) (changeLeg P Q j i) := by
     by_cases h : i = j
-    · simpa only [changeLeg,c,if_pos h] using hD
-    simp only [changeLeg,c,if_neg h]
+    · simpa only [changeLeg,c,ite_eq_left h] using hD
+    simp only [changeLeg,c,ite_eq_right h]
     split
     · exact hQ
     exact hP
   have hc : (∏ i, c i) = D * C^(k-1) := by
     rw [← mul_prod_erase _ c (mem_univ j)]
     have e : ∏ i ∈ univ.erase j, c i = ∏ _i ∈ univ.erase j, C :=
-      prod_congr rfl fun _ hi => if_neg (mem_erase.mp hi).1
+      prod_congr rfl fun _ hi => ite_eq_right (mem_erase.mp hi).1
     simp [e,c,card_erase_of_mem]
   rw [← hc]
   exact row_tensor hk hP.decay hP.scale hm x

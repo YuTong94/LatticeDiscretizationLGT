@@ -33,7 +33,7 @@ private theorem bound (U : Config N) (z : ℂ) : ‖(F.f U : ℂ) * z‖ ≤ ‖
 private theorem integrable (x : B.sector) :
     MemLp (fun U => (F.f U : ℂ) * (x.val U)) 2 (spatialHaar N) :=
   (Lp.memLp x.val).of_le
-    ((Complex.continuous_ofReal.measurable.comp F.measurable).aestronglyMeasurable.mul (Lp.memLp x.val).1)
+    ((Complex.continuous_ofReal.measurable.comp F.measurable).aestronglyMeasurable.mul (Lp.memLp x.val).aestronglyMeasurable)
     (ae_of_all _ fun U => F.bound U _)
 
 private def act (x : B.sector) : B.sector := by

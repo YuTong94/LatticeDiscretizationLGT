@@ -46,7 +46,7 @@ theorem OuterBounds.slice (h : OuterBounds μ k F b v) (hk : 0 < k) (hv : 0 ≤ 
     have hb := (h [] Steps.nil (by simp) z).cost
     rw [List.length_nil,pow_zero,div_one] at hb
     refine hh.mono ?_
-    rw [jump,if_neg Bool.false_ne_true,div_one]
+    rw [jump,ite_eq_right Bool.false_ne_true,div_one]
     gcongr
     linarith
   | true =>
@@ -58,7 +58,7 @@ theorem OuterBounds.slice (h : OuterBounds μ k F b v) (hk : 0 < k) (hv : 0 ≤ 
       ← mul_div_assoc,← mul_div_assoc,div_right_comm] at hh
     change Root μ k (fun x => (word l * rate (N := N) [] v : Op N) (F x) z) _
     rw [word_rate,List.append_nil,rate_eq]
-    simp only [ContinuousLinearMap.neg_apply,ContinuousLinearMap.add_apply,
+    simp only [_root_.neg_apply,_root_.add_apply,
       Pi.neg_apply,Pi.add_apply]
     exact hh
 

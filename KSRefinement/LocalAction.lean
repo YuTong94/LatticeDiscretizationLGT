@@ -68,6 +68,5 @@ theorem volume_fee (N T i : ℕ) [NeZero N] (ρ C : ℝ) :
   rw [volume,fee,Tile.residual_eq,mesh]
   push_cast
   field_simp
-  ring
 
 end KS.Trial

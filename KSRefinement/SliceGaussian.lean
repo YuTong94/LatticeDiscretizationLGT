@@ -44,7 +44,7 @@ theorem normalRatio_pos (L : Matrix Y X ℝ) (ht : t ≠ 0) (z : X → ℝ) :
 theorem normalRatio_continuous (L : Matrix Y X ℝ) (t : ℝ≥0) :
     Continuous (normalRatio L t) := by
   have he : Continuous (mass (X := X)) :=
-    continuous_finset_sum _ fun i _ => (continuous_apply i).pow 2
+    continuous_finsetSum _ fun i _ => (continuous_apply i).pow 2
   exact continuous_const.mul
     (Real.continuous_exp.comp ((he.comp (mulVec_continuous (1-flatProjection L))).div_const _))
 

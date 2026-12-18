@@ -50,12 +50,12 @@ theorem Control.gradient {f : Field N} {α M : ℝ} (h : Control f α M)
     {a : Vertex N} (ha : step a) (hu : u ∈ Set.Icc (0:ℝ) 1) :
     length N u ^ (α+1) * ‖diff a (heat N u f)‖ ≤ M := by
   simpa only [List.length_cons,List.length_nil,Nat.zero_add,Nat.cast_one,evolve_cons,evolve_nil,
-    ContinuousLinearMap.mul_apply] using h [a] (Steps.nil.cons ha) le_rfl u hu
+    mul_apply_eq_comp] using h [a] (Steps.nil.cons ha) le_rfl u hu
 
 end KS.SpatialHeat
 
 namespace KS.Tile.Route
-open SpatialHeat Maximal Real
+open SpatialHeat KS.Maximal Real
 variable {N T n j k m : ℕ} [NeZero N] [NeZero T] {R : Route N T n k}
   {e : R.Readout j} {F : R.Inputs → R.Conn j} {α b M : ℝ}
 

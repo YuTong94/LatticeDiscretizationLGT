@@ -26,7 +26,7 @@ theorem derivative_of_rectify {X Y Z : Type} [Fintype X] [DecidableEq X] [Fintyp
   let K := (Matrix.toLin' (1-R*L)).toContinuousLinearMap
   refine ⟨?_,fun n => (hi.2 n).comp y K.contDiff.contDiffAt⟩
   have hd := hi.1.comp y K.hasFDerivAt
-  rw [levelMatrix,Matrix.toLin'_mul]
+  rw [levelMatrix,Matrix.toLin'_apply',Matrix.mulVecLin_mul]
   exact hd
 
 variable {N T k : ℕ} [NeZero N] [NeZero T]

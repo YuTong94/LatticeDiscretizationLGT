@@ -37,7 +37,7 @@ theorem Pure.polynomial (p : Pure V k B) (h : Admissible V D) (w : Fin n → J)
     rw [potential,mul_sum]
     exact sum_congr rfl fun _ _ => mul_left_comm ..
   simp only [insertTest,expect,he]
-  rw [integral_finset_sum _ (fun j hj => (entry_mul hi (hv j hj).bounded).const_mul _)]
+  rw [integral_finsetSum _ (fun j hj => (entry_mul hi (hv j hj).bounded).const_mul _)]
   simp_rw [integral_const_mul]
   rfl
 
@@ -74,7 +74,7 @@ theorem Perturbation.step (h : Perturbation v L r C D) (hk : 2*k ≤ r)
   · rintro (_|n) w
     · refine (Approx.const (k := k+1) (C := 1) (z := 1) (by simp)).congr ?_
       intro u _ t _ _
-      letI := (h.bounded t).prob (law J t) u
+      let := (h.bounded t).prob (law J t) u
       simp [expect,entry]
     · let i := w 0
       let w' := Fin.tail w

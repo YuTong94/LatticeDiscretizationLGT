@@ -49,7 +49,7 @@ theorem pair_of_roots (hθ : 0 ≤ θ) (hA : 0 ≤ A) (hB : 0 ≤ B)
   intro n hn w a b x
   have hd (j) (_ : j ∈ univ) : ContDiff ℝ n (F j) :=
     (h j).smooth.of_le (by exact_mod_cast hn.trans (Nat.le_succ l))
-  rw [coordinateValue,iteratedFDeriv_sum hd,sum_apply,ContinuousMultilinearMap.sum_apply]
+  rw [coordinateValue,iteratedFDeriv_sum hd,Finset.sum_apply,_root_.sum_apply]
   refine (abs_sum_le_sum_abs _ _).trans ((sum_le_sum fun j _ =>
     (h j).two hθ hA hB hn w a b x).trans ?_)
   rw [← mul_sum,mul_right_comm _ G]

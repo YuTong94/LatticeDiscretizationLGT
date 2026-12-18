@@ -33,7 +33,7 @@ private theorem cast_forth (A : Ambient N) {x y z : Vertex N}
 omit [NeZero N] in
 theorem unit_edge (A : Ambient N) (x : Vertex N) (i : Fin 2) :
     transport A (straight x i 1) = A (x,i) := by
-  rw [straight,cast_back _ _ _ (by rw [succ_nsmul]),cast_forth _ _ _ (by simp [add_assoc])]
+  rw [straight,cast_back _ _ _ (by rw [succ_nsmul]),cast_forth _ _ _ (by simp)]
   rw [transport,straight,cast_back _ _ _ (by simp),transport,transport]
   rw [one_mul,zero_smul ℕ,add_zero]
 
@@ -48,7 +48,7 @@ theorem cell (A : Ambient N) (x : Vertex N) :
 
 omit [NeZero N] in
 theorem re_comm (a b : Quat) : (a*b).re = (b*a).re := by
-  simp only [Quaternion.mul_re,mul_comm]
+  simp only [Quaternion.re_mul,mul_comm]
 
 omit [NeZero N] in
 theorem inner_left (a b c : Quat) : ⟪a*b,c⟫ = ⟪b,star a*c⟫ := by
@@ -77,14 +77,16 @@ theorem density (A : Ambient N) : ambientEnergy A =
     ∑ x, (1 - ⟪half A x 0 1,half A x 1 0⟫) := by
   simp only [ambientEnergy,cell,Quaternion.inner_def,half]
 
+omit [NeZero N] in
 theorem vary_half (A W : Ambient N) (x : Vertex N) (i j : Fin 2) :
     HasDerivAt (fun t : ℝ => half (A + t • W) x i j) (partialHalf A W x i j) 0 := by
   have h (e : Link N) :
       HasDerivAt (fun t : ℝ => (A + t • W) e) (W e) 0 := by
     simpa only [PiLp.add_apply,PiLp.smul_apply,one_smul] using
       ((hasDerivAt_id' (0:ℝ)).smul_const (W e)).const_add (A e)
-  simpa only [zero_smul,add_zero] using (h (x,i)).mul (h (x+axis i,j))
+  simpa only [zero_smul,add_zero] using! (h (x,i)).fun_mul (h (x+axis i,j))
 
+omit [NeZero N] in
 theorem vary_cell (A W : Ambient N) (x : Vertex N) :
     HasDerivAt (fun t : ℝ => 1 - ⟪half (A+t • W) x 0 1,half (A+t • W) x 1 0⟫)
       (-(⟪partialHalf A W x 1 0,half A x 0 1⟫ + ⟪partialHalf A W x 0 1,half A x 1 0⟫)) 0 := by

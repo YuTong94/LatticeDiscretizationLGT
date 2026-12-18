@@ -45,7 +45,7 @@ def quadraticField (R : Route N T n k) (hA : A.Regular) (ρ : ℝ) (j : ℕ) :
 theorem quadratic_sum (hA : A.Regular) (ρ : ℝ) (j : ℕ) (x y : R.Inputs) :
     R.quadraticField hA ρ j x y =
       R.accumulate S j (fun i => R.quadraticSource hA ρ i x y) := by
-  rw [quadraticField,ContinuousLinearMap.sum_apply,ContinuousLinearMap.sum_apply,accumulate_apply]
+  rw [quadraticField,_root_.sum_apply,_root_.sum_apply,accumulate_apply]
   refine Finset.sum_congr rfl fun i _ => ?_
   split <;> rfl
 
@@ -57,7 +57,7 @@ theorem input_congr (hA : A.Regular) (ρ : ℝ) {i : Fin R.J} {x y : R.Inputs}
     R.gaussianInput hA ρ i x = R.gaussianInput hA ρ i y := by
   have ht := gaussian_congr hA ρ (j := i.val+1) (R := R) (x := x) (y := y)
     (fun l hl => h l (Nat.le_of_succ_le hl))
-  simp only [gaussianInput,ContinuousLinearMap.prod_apply,ContinuousLinearMap.smul_apply,
+  simp only [gaussianInput,ContinuousLinearMap.prod_apply,_root_.smul_apply,
     ContinuousLinearMap.comp_apply,ContinuousLinearMap.proj_apply,ht,h i le_rfl]
 
 theorem quadratic_congr (hA : A.Regular) (ρ : ℝ) {x y : R.Inputs}

@@ -54,7 +54,7 @@ theorem ancestor_cons (hs : 0 < s) (w : Fin d → Child s) (c : Child s) (x : Si
   funext i
   have hn : (s:ℤ)^d ≠ 0 := by positivity
   simp only [ancestor,anchor,box_cons,Nat.cast_add,Nat.cast_mul,Nat.cast_pow]
-  rw [← add_assoc, mul_comm ((s:ℤ)^d),pow_succ,← Int.ediv_ediv_eq_ediv_mul _ (by positivity),
+  rw [← add_assoc, mul_comm ((s:ℤ)^d),pow_succ,← Int.ediv_ediv_of_nonneg (by positivity),
     Int.add_mul_ediv_right _ _ hn]
 
 end KS.Cover

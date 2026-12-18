@@ -32,7 +32,7 @@ instance instMeasurableSpaceSU2 : MeasurableSpace SU2 := borel SU2
 instance instBorelSpaceSU2 : BorelSpace SU2 := ⟨rfl⟩
 
 instance instSecondCountableTopologySU2 : SecondCountableTopology SU2 := by
-  haveI : SecondCountableTopology (Quaternion ℝ) :=
+  have : SecondCountableTopology (Quaternion ℝ) :=
     Quaternion.linearIsometryEquivTuple.isometry.isEmbedding.secondCountableTopology
   have emb : Topology.IsEmbedding (fun q : SU2 => (q : Quaternion ℝ)) :=
     Topology.IsEmbedding.subtypeVal
@@ -42,7 +42,7 @@ instance instSecondCountableTopologySU2 : SecondCountableTopology SU2 := by
 def normalizedTrace (q : SU2) : ℝ := (q : Quaternion ℝ).re
 
 theorem normSq_eq_one (q : SU2) : Quaternion.normSq (q : Quaternion ℝ) = 1 := by
-  rw [Quaternion.normSq_def, unitary.mul_star_self_of_mem q.property, Quaternion.one_re]
+  rw [Quaternion.normSq_def, Unitary.mul_star_self_of_mem q.property, Quaternion.re_one]
 
 /-- The two-dimensional complex representation of the unit quaternions. -/
 def fundamental (q : SU2) : Matrix (Fin 2) (Fin 2) ℂ :=
@@ -69,8 +69,7 @@ theorem fundamental_mem (q : SU2) :
   · apply Matrix.ext
     intro i j
     fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
-      simp [fundamental, Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply,
-        Matrix.one_apply, Complex.star_def] <;> ring_nf <;> linarith
+      simp [fundamental, Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply] <;> ring_nf <;> linarith
   · rw [fundamental, Matrix.det_fin_two_of]
     apply Complex.ext <;> simp <;> ring_nf
     linarith
@@ -91,16 +90,16 @@ theorem fundamental_onto {A : Matrix (Fin 2) (Fin 2) ℂ}
     left_inv_eq_right_inv hu.1 (by rw [Matrix.mul_adjugate, hd, one_smul])
   have h₁ := congrArg (fun B => B 0 0) hstar
   have h₂ := congrArg (fun B => B 1 0) hstar
-  simp [Matrix.star_apply, Matrix.adjugate_fin_two, Complex.star_def] at h₁ h₂
+  simp [Matrix.star_apply, Matrix.adjugate_fin_two] at h₁ h₂
   let u : Quaternion ℝ := ⟨(A 0 0).re, (A 0 0).im, (A 0 1).re, (A 0 1).im⟩
   have hn : Quaternion.normSq u = 1 := by
     have h := congrArg (fun B : Matrix (Fin 2) (Fin 2) ℂ => (B 0 0).re) hu.2
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply, Complex.star_def] at h
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply] at h
     rw [Quaternion.normSq_def']
     simp only [u]
     linarith
   have hunit : u ∈ unitary (Quaternion ℝ) := by
-    simp [unitary.mem_iff, Quaternion.star_mul_self, Quaternion.self_mul_star, hn]
+    simp [Unitary.mem_iff, Quaternion.star_mul_self, Quaternion.self_mul_star, hn]
   refine ⟨⟨u, hunit⟩, ?_⟩
   apply Matrix.ext
   intro i j
@@ -130,7 +129,7 @@ theorem normalizedTrace_mul_comm (p q : SU2) :
     normalizedTrace (p * q) = normalizedTrace (q * p) := by
   change ((p : Quaternion ℝ) * (q : Quaternion ℝ)).re =
     ((q : Quaternion ℝ) * (p : Quaternion ℝ)).re
-  simp only [Quaternion.mul_re, mul_comm]
+  simp only [Quaternion.re_mul, mul_comm]
 
 theorem normalizedTrace_conj (g q : SU2) :
     normalizedTrace (g * q * g⁻¹) = normalizedTrace q := by
@@ -179,13 +178,13 @@ theorem continuous_holonomy {x y : Vertex n} (p : Path x y) :
     Continuous (fun U : Config n => (holonomy U p : Quaternion ℝ)) := by
   induction p with
   | nil x => exact continuous_const
-  | edge x i => exact continuous_subtype_val.comp ((continuous_apply i).comp (continuous_apply x))
+  | edge x i => exact continuous_subtypeVal.comp ((continuous_apply i).comp (continuous_apply x))
   | rev p ih => exact ih.star
   | join p q ihp ihq => exact ihp.mul ihq
 
 theorem measurable_trace_holonomy {x y : Vertex n} (p : Path x y) :
     Measurable (fun U : Config n => normalizedTrace (holonomy U p)) := by
-  haveI : Countable (ZMod n) := by
+  have : Countable (ZMod n) := by
     cases n with
     | zero => change Countable ℤ; infer_instance
     | succ k => infer_instance
@@ -261,7 +260,7 @@ theorem abs_observable_le_one (Φ : Flow n) (loops : List (Loop n)) (U : Config 
   | cons ℓ loops ih =>
     change |loopValue Φ ℓ U * observable Φ loops U| ≤ 1
     rw [abs_mul]
-    exact mul_le_one₀ (abs_loopValue_le_one Φ ℓ U) (abs_nonneg _) ih
+    exact (mul_le_of_le_one_left (abs_nonneg _) (abs_loopValue_le_one Φ ℓ U)).trans ih
 
 theorem observable_gauge (Φ : Flow n) (hΦ : Equivariant Φ) (loops : List (Loop n))
     (g : Gauge n) (U : Config n) :

@@ -47,7 +47,7 @@ theorem fine_root_control (k : ℕ) {η U D : ℝ} (he : 0 < η) (hu : 0 < U) (h
   obtain ⟨G,hg,hv⟩ := fine_growth k hr
   refine ⟨ρ,G,G*G/((D⁻¹+D⁻¹)/2),hr,hr',hg,by positivity,?_⟩
   intro N T _ _
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hv' (i : Source N T k) : ∑ j, exp (-ρ*dist i j) ≤ G := hv N T (finePos N T k i)
   exact pair_control he hu hd hr hr' hg hq hq' hs (by unfold ρ; ring) hv'
 

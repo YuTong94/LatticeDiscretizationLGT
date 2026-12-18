@@ -68,8 +68,8 @@ theorem logarithm (h : Fields a z y R B V) (hx : ‖x‖ ≤ a.d) (hw : ‖w‖ 
     let F := fineMap k z y hz hy
     Transfers (finePos N T k) (Flat.position z) R η (2*H.normalCost η L*2) F.mat F.mat
       (matrixLog (Radii.normalMap N T k B x)) (matrixLog (Radii.normalMap M P k V w)) := by
-  letI := fineMetric N T k
-  letI := fineMetric M P k
+  let := fineMetric N T k
+  let := fineMetric M P k
   have hu := h.chart.rect_log (hx.trans a.valid.size.outer)
   have hv := h.chart'.rect_log (hw.trans a.valid.size.outer)
   exact (H.normal h hx hw he ht hl hi).1.log hv hu.regular (θ := a.η)

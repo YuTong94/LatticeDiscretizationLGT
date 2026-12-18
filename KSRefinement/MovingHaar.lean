@@ -39,7 +39,7 @@ theorem RegularPatch.density (h : RegularPatch Q A B H O f d e)
   intro a
   by_cases ha : a ∈ ball (0 : J × Fin 3 → ℝ) e
   · rw [outputTest,indicator_of_mem ha,indicator_of_mem ha]
-  rw [outputTest,indicator_of_not_mem ha,indicator_of_not_mem ha,mul_zero]
+  rw [outputTest,indicator_of_notMem ha,indicator_of_notMem ha,mul_zero]
 
 def centerValue (A : I → SU2) (L : Matrix (J × Fin 3) (I × Fin 3) ℝ)
     (f : (I × Fin 3 → ℝ) → J × Fin 3 → ℝ) (r d e : ℝ) (t : ℝ≥0)
@@ -55,7 +55,7 @@ theorem moving_density {S : Set (J → SU2)} (ho : IsOpen S)
       RegularPatch Q A B H O f d e ∧ LevelChart p L (normal L) f r η ∧
       d ≤ r ∧ Gap g (L*Lᵀ) ∧ 0 < g ∧ W B = centerValue A L f r d e t V) :
     PatchDensity (pushLaw Q V) (RP.Cut.law J) S W := by
-  letI := probability_haar (RP.Cut.law J)
+  let := probability_haar (RP.Cut.law J)
   apply PatchDensity.glue ho
   intro B hb
   obtain ⟨O,A,f,L,d,e,r,η,g,h,hl,hd,hG,hg,he⟩ := hp B hb

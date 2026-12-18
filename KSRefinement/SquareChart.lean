@@ -26,7 +26,7 @@ namespace LevelChart
 variable (h : LevelChart p L R f r η)
 include h
 
-theorem left : R*L = 1 := Matrix.mul_eq_one_comm.mp h.right
+theorem left : R*L = 1 := mul_eq_one_comm.mp h.right
 
 theorem square_rectify (x : X → ℝ) : rectify L R f x = R *ᵥ f x := by
   rw [rectify_eq,h.left,sub_self,Matrix.zero_mulVec,zero_add]

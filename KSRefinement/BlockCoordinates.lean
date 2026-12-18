@@ -47,7 +47,7 @@ theorem coarse_read (B : Bond N T → SU2) (i : Bond N T) :
 
 theorem free_read (u : Fine N T k → SU2) (i : Fine N T k) :
     freeField k u (site i.val.1,i.val.2) = u i := by
-  rw [freeField,← chart_site _ i.val,insertFree,(chart _ _).read_pack,dif_neg i.2]
+  rw [freeField,← chart_site _ i.val,insertFree,(chart _ _).read_pack,dite_eq_right i.2]
 
 theorem block_field (k : ℕ) (u : Fine N T k → SU2) :
     coarseField (blockOutput k u) = Binary.raw^[k] (freeField k u) := by

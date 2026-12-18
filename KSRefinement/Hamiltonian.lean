@@ -21,8 +21,8 @@ def axisQ (j : Fin 3) : Quaternion ℝ :=
 private theorem one_components : (1 : Quaternion ℝ) = ⟨1,0,0,0⟩ := rfl
 
 theorem axisQ_sq (j : Fin 3) : axisQ j * axisQ j = -1 := by
-  fin_cases j <;> ext <;> norm_num [axisQ, one_components, Quaternion.mul_re, Quaternion.mul_imI,
-    Quaternion.mul_imJ, Quaternion.mul_imK] <;> rfl
+  fin_cases j <;> ext <;> norm_num [axisQ, one_components, Quaternion.re_mul, Quaternion.imI_mul,
+    Quaternion.imJ_mul, Quaternion.imK_mul]
 
 def circle (j : Fin 3) (t : ℝ) : Quaternion ℝ :=
   cos (t / 2) • (1 : Quaternion ℝ) + sin (t / 2) • axisQ j
@@ -30,13 +30,13 @@ def circle (j : Fin 3) (t : ℝ) : Quaternion ℝ :=
 theorem circle_unit (j : Fin 3) (t : ℝ) : circle j t ∈ unitary (Quaternion ℝ) := by
   have h : Quaternion.normSq (circle j t) = 1 := by
     rw [Quaternion.normSq_def']
-    fin_cases j <;> simp [circle, axisQ, sq, one_components] <;>
+    fin_cases j <;> simp [circle, axisQ, sq] <;>
       nlinarith [Real.sin_sq_add_cos_sq (t / 2)]
-  simp [unitary.mem_iff, Quaternion.star_mul_self, Quaternion.self_mul_star, h]
+  simp [Unitary.mem_iff, Quaternion.star_mul_self, Quaternion.self_mul_star, h]
 
 theorem circle_deriv (j : Fin 3) : HasDerivAt (circle j) ((1/2:ℝ) • axisQ j) 0 := by
   have ht := (hasDerivAt_id (0:ℝ)).div_const 2
-  simpa [circle] using (ht.cos.smul_const (1 : Quaternion ℝ)).add
+  simpa [circle] using! (ht.cos.smul_const (1 : Quaternion ℝ)).add
     (ht.sin.smul_const (axisQ j))
 
 variable {n : ℕ}
@@ -76,7 +76,7 @@ private theorem coeff_deriv (e : Link n) (L : Quaternion ℝ →L[ℝ] ℂ) (j :
       (L (((1/2:ℝ) • axisQ j) * (U e.1 e.2 : Quaternion ℝ))) 0 := by
   have h := L.hasFDerivAt.comp_hasDerivAt (0:ℝ)
     ((circle_deriv j).mul_const (U e.1 e.2 : Quaternion ℝ))
-  simpa only [coeff, turn, Prod.mk.eta, if_true, Function.comp_def] using h
+  simpa only [coeff, turn, Prod.mk.eta, ite_true, Function.comp_def] using! h
 
 /-- The spin-1/2 test gives the eigenvalue 3/4 for each fundamental coordinate. -/
 theorem casimir_coeff (e : Link n) (L : Quaternion ℝ →L[ℝ] ℂ) (U : Config n) :
@@ -112,7 +112,7 @@ theorem bare_coupling {G a : ℝ} (ha : 0 < a) (f : Wave n) (U : Config n) :
     H G a f U = (gSq / (2*a)) • (∑ e : Link n, casimir e f U) +
       (2 / (gSq*a) * (2 * energy U)) • f U := by
   dsimp only [H]
-  rw [show G * a / (2 * a) = G / 2 by field_simp; ring,
+  rw [show G * a / (2 * a) = G / 2 by field_simp,
     show 2 / (G * a * a) * (2 * energy U) = 4 / (G * a^2) * energy U by
       rw [mul_assoc G, ← sq]; ring]
 

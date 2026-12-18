@@ -30,7 +30,7 @@ theorem tangent_le (i : Fin 3) (q : Q) : |tangentCoord i q| ≤ 2*‖q‖ := by
 theorem tangent_inv (i : Fin 3) (p : SU2) :
     tangentCoord i ((p⁻¹:SU2):Q) = -tangentCoord i p := by
   change tangentCoord i (star (p:Q)) = _
-  fin_cases i <;> simp [tangentCoord,axisQ,Quaternion.inner_def,Quaternion.mul_re]
+  fin_cases i <;> simp [tangentCoord,axisQ,Quaternion.inner_def]
 
 theorem tangent_sub (i : Fin 3) (p q : Q) :
     tangentCoord i (p-q) = tangentCoord i p - tangentCoord i q := by

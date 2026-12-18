@@ -27,8 +27,8 @@ theorem gram_regular (hu : Q.near U) : PencilRegular (gramMatrix k U) := by
   apply IsUnit.ne_zero
   refine Gap.det_unit ?_ hp
   intro v
-  rw [unitPencil_eq,quad_as_mulVec,Matrix.add_mulVec,Matrix.smul_mulVec_assoc,Matrix.one_mulVec,
-    Matrix.smul_mulVec_assoc]
+  rw [unitPencil_eq,quad_as_mulVec,Matrix.add_mulVec,Matrix.smul_mulVec,Matrix.one_mulVec,
+    Matrix.smul_mulVec]
   change _ ≤ v ⬝ᵥ ((1-t) • v + t • (gramMatrix k U *ᵥ v))
   rw [dotProduct_add,dotProduct_smul,dotProduct_smul,mass_dot,
     smul_eq_mul,smul_eq_mul,add_mul,mul_assoc t]
@@ -74,7 +74,7 @@ set_option maxHeartbeats 650000 in
 theorem correction (z : Point N T) :
     collectAt (pairRoot N T k) (correctionEntry k (readB U) (Q.solution U (Q.center m U))) z =
     collectAt (pairRoot N T k) (correctionEntry k (readB W) (Q.solution W (Q.center m W))) z := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hu := Q.solution_small h.left (Q.center_inside m U)
   have hw := Q.solution_small h.right (Q.center_inside m W)
   rw [h.free_eq] at hw ⊢
@@ -87,7 +87,7 @@ theorem correction (z : Point N T) :
 theorem morse (z : Point N T) :
     collectAt (pairRoot N T k) (morseLogEntry (Q.energy m U) (Q.center m U) 0) z =
     collectAt (pairRoot N T k) (morseLogEntry (Q.energy m W) (Q.center m W) 0) z := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have h₁ := h.average.self_of_nhds
   have h₂ := h.remainder.self_of_nhds
   rw [map_zero] at h₁ h₂

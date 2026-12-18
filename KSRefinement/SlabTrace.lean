@@ -30,7 +30,6 @@ theorem width (T : ℕ) [NeZero T] (n : ℕ) :
   have ha := p.spacing_pos
   rw [Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,aspect]
   field_simp
-  ring
 
 theorem small_aspect {ρ : ℝ} (hr : 0 < ρ) :
     ∃ T : ℕ, 0 < T ∧ SlabTime.Short (p.aspect T) ∧ p.aspect T < ρ := by
@@ -42,7 +41,7 @@ theorem small_aspect {ρ : ℝ} (hr : 0 < ρ) :
   have hs : p.aspect T < r := by
     rw [aspect,div_lt_iff₀ (mul_pos ht h₀),mul_left_comm]
     exact (div_lt_iff₀ (mul_pos h h₀)).mp hT
-  letI : NeZero T := ⟨(Nat.cast_pos.mp ht).ne'⟩
+  let : NeZero T := ⟨(Nat.cast_pos.mp ht).ne'⟩
   exact ⟨T,Nat.cast_pos.mp ht,⟨p.aspect_pos T,hs.le.trans (min_le_right _ _)⟩,
     hs.trans_le (min_le_left _ _)⟩
 

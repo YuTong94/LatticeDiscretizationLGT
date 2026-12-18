@@ -106,8 +106,8 @@ theorem comparison (μ : Measure X) (ν : Measure Z)
     |(∫ x, F x ∂μ) - ∫ z, H z ∂ν| ≤
       2 * tv (μ.map p) (ν.map q) +
       (∫ x, |F x - f (p x)| ∂μ) + (∫ z, |H z - f (q z)| ∂ν) := by
-  letI : IsProbabilityMeasure (μ.map p) := isProbabilityMeasure_map hp.aemeasurable
-  letI : IsProbabilityMeasure (ν.map q) := isProbabilityMeasure_map hq.aemeasurable
+  let : IsProbabilityMeasure (μ.map p) := (Measure.isProbabilityMeasure_map_iff hp.aemeasurable).2 inferInstance
+  let : IsProbabilityMeasure (ν.map q) := (Measure.isProbabilityMeasure_map_iff hq.aemeasurable).2 inferInstance
   have hmid := integral_le_two_tv (μ.map p) (ν.map q) hf hb
   rw [integral_map hp.aemeasurable hf.aestronglyMeasurable,
       integral_map hq.aemeasurable hf.aestronglyMeasurable] at hmid
@@ -189,10 +189,10 @@ theorem conditional_event_le {μ μ' : Measure X} [IsProbabilityMeasure μ]
     (hcond : ∀ s, MeasurableSet s → μ.real (s ∩ E) = μ'.real s * μ.real E)
     {s : Set X} (hs : MeasurableSet s) :
     |μ.real s - μ'.real s| ≤ μ.real Eᶜ := by
-  have hsum := measureReal_inter_add_diff (μ := μ) (s := s) hE
+  have hsum := measureReal_inter_add_sdiff (μ := μ) (s := s) hE
   rw [hcond _ hs] at hsum
   have hcomp := measureReal_add_measureReal_compl (μ := μ) hE
-  rw [measureReal_univ_eq_one] at hcomp
+  rw [probReal_univ] at hcomp
   have hd : μ.real (s \ E) ≤ μ.real Eᶜ := measureReal_mono (fun _ hx => hx.2)
   have hd₀ : 0 ≤ μ.real (s \ E) := measureReal_nonneg
   have h₁ := mul_le_mul_of_nonneg_right (measureReal_le_one (μ := μ') (s := s))
@@ -200,7 +200,6 @@ theorem conditional_event_le {μ μ' : Measure X} [IsProbabilityMeasure μ]
   have h₂ := mul_nonneg (measureReal_nonneg (μ := μ') (s := s))
     (measureReal_nonneg (μ := μ) (s := Eᶜ))
   have h₃ := congrArg (fun x : ℝ => μ'.real s * x) hcomp
-  dsimp only at h₃
   exact abs_le.mpr ⟨by linarith, by linarith⟩
 
 /-- Remove regularity restrictions at both endpoints after comparing the
@@ -213,8 +212,8 @@ theorem tv_le_regular {μ μ' : Measure X} {ν ν' : Measure Z}
     (hμ : ∀ s, MeasurableSet s → μ.real (s ∩ E) = μ'.real s * μ.real E)
     (hν : ∀ s, MeasurableSet s → ν.real (s ∩ D) = ν'.real s * ν.real D) :
     tv (μ.map p) (ν.map q) ≤ tv (μ'.map p) (ν'.map q) + μ.real Eᶜ + ν.real Dᶜ := by
-  letI : IsProbabilityMeasure (μ'.map p) := isProbabilityMeasure_map hp.aemeasurable
-  letI : IsProbabilityMeasure (ν'.map q) := isProbabilityMeasure_map hq.aemeasurable
+  let : IsProbabilityMeasure (μ'.map p) := (Measure.isProbabilityMeasure_map_iff hp.aemeasurable).2 inferInstance
+  let : IsProbabilityMeasure (ν'.map q) := (Measure.isProbabilityMeasure_map_iff hq.aemeasurable).2 inferInstance
   apply tv_le
   intro s hs
   have hm := event_le_tv (μ'.map p) (ν'.map q) hs

@@ -56,9 +56,9 @@ theorem generator (hf : Graph G a f h) (U : Config N) (ht : 0 ≤ t) :
   rcases ht.eq_or_lt with rfl|ht
   · refine hasDerivWithinAt_Ici_of_tendsto_deriv (s := Ioi 0)
       (fun s hs => (B.derivative hf U hs).differentiableAt.differentiableWithinAt)
-      (((B.continuous_eval f U) 0 left_mem_Ici).mono Ioi_subset_Ici_self)
+      (((B.continuous_eval f U) 0 self_mem_Ici).mono Ioi_subset_Ici_self)
       self_mem_nhdsWithin ?_
-    have hl := ((B.continuous_eval h U 0 left_mem_Ici).mono Ioi_subset_Ici_self).neg
+    have hl := ((B.continuous_eval h U 0 self_mem_Ici).mono Ioi_subset_Ici_self).neg
     exact Tendsto.congr' (eventually_mem_nhdsWithin.mono fun _ hs =>
       (B.derivative hf U hs).deriv.symm) hl
   exact (B.derivative hf U ht).hasDerivWithinAt

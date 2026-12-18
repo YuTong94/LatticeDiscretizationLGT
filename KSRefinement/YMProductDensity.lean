@@ -37,7 +37,8 @@ private lemma lprodFin {n : ℕ} {E : Fin n → Type}
             rw [W.lintegral_map_equiv]
             simp_rw [MeasurableEquiv.piFinSuccAbove_symm_apply, Fin.insertNthEquiv,
               Fin.prod_univ_succ, Fin.insertNth_zero, Equiv.coe_fn_mk, Fin.cons_succ,
-              Fin.zero_succAbove, cast_eq, Fin.cons_zero]
+              Fin.cons_zero]
+            rfl
       _ = (∫⁻ x, f 0 x ∂μ 0) * (∫⁻ x : (i : Fin n) → E (Fin.succ i),
           ∏ i : Fin n, f i.succ (x i) ∂Measure.pi (fun i ↦ μ i.succ)) :=
             lintegral_prod_mul (h 0).aemeasurable (g:=fun x : (i : Fin n) → E (Fin.succ i) => ∏ i : Fin n, f i.succ (x i)) (by apply Measurable.aemeasurable; fun_prop)

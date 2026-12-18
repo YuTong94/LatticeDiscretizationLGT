@@ -46,7 +46,7 @@ lake exe cache get
 bash verify.sh
 ```
 
-The [toolchain](lean-toolchain) pins Lean 4.19.0. The [manifest](lake-manifest.json) pins Mathlib and its dependencies. The [verification script](verify.sh) checks the source inventory, rejects placeholders, builds with warnings as errors, audits transitive dependencies and replays compiled declarations with the Lean kernel. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. See [reproduction notes](docs/Verification.md) and [GitHub Actions](.github/workflows/verify.yml).
+The [toolchain](lean-toolchain) pins Lean 4.37.1. The [manifest](lake-manifest.json) pins Mathlib and its dependencies. The [verification script](verify.sh) checks the source inventory, rejects placeholders, builds with warnings as errors, audits transitive dependencies and replays compiled declarations with the Lean kernel. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. See [reproduction notes](docs/Verification.md) and [GitHub Actions](.github/workflows/verify.yml).
 
 After the build, inspect the statement and assumptions directly.
 

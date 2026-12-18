@@ -45,7 +45,7 @@ theorem integral_by_parts {f g : Wave N} {m n : ℕ}
   have hd := hasDerivAt_integral_of_dominated_loc_of_deriv_le (x₀ := (0:ℝ))
     (μ := spatialHaar N) (bound := fun _ => C)
     (F := fun t U => I (turn e j t U)) (F' := fun t U => L (turn e j t U))
-    zero_lt_one (Eventually.of_forall fun t => (hI t).aestronglyMeasurable)
+    Filter.univ_mem (Eventually.of_forall fun t => (hI t).aestronglyMeasurable)
     ((hI 0).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))
     ((hL.comp (continuous_turn e j 0)).aestronglyMeasurable)
     (ae_of_all _ fun _ _ _ => hC _ (mem_univ _)) (integrable_const _)

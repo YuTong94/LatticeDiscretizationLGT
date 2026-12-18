@@ -44,7 +44,7 @@ theorem coordinate_root_sum (h : ∀ r, RootControlAt p (b r) a.rate a.size a.si
     cases n with
     | zero => omega
     | succ n => simp only [coordinateValue,iteratedFDeriv_succ_apply_right,fderiv_const_add]
-  rw [hv,coordinateValue,iteratedFDeriv_sum hh,sum_apply,ContinuousMultilinearMap.sum_apply]
+  rw [hv,coordinateValue,iteratedFDeriv_sum hh,Finset.sum_apply,_root_.sum_apply]
   rfl
 
 def compareCost (a : KernelCost) (l : ℕ) (A G : ℝ) :=

@@ -26,8 +26,8 @@ namespace PointControl
 theorem add (h : PointControl n p z a f x) (h' : PointControl n p z b g x) (hn : 1 ≤ n) :
     PointControl n p z (a.add b) (fun y => f y + g y) x := by
   refine ⟨h.bound.add h'.bound,fun i => ?_⟩
-  rw [Shell.partialD,fderiv_add ((h.bound.lower hn).smooth.differentiableAt (by simp))
-    ((h'.bound.lower hn).smooth.differentiableAt (by simp)),ContinuousLinearMap.add_apply]
+  rw [Shell.partialD,fderiv_fun_add ((h.bound.lower hn).smooth.differentiableAt (by simp))
+    ((h'.bound.lower hn).smooth.differentiableAt (by simp)),_root_.add_apply]
   exact (abs_add_le _ _).trans ((add_le_add (h.first i) (h'.first i)).trans (a.weight_add b _ _))
 
 theorem half (h : PointControl n p z a f x) (hn : 1 ≤ n) :
@@ -39,14 +39,14 @@ theorem half (h : PointControl n p z a f x) (hn : 1 ≤ n) :
   rw [he]
   have hh : |(1/2:ℝ)| ≤ 1 := abs_le.mpr (by norm_num)
   refine ⟨(h.bound.smul _).mono (mul_le_of_le_one_left a.nonneg hh),fun i => ?_⟩
-  have hd := ((h.bound.lower hn).smooth.differentiableAt (by simp)).hasFDerivAt.const_smul (1/2 : ℝ)
+  have hd := ((h.bound.lower hn).smooth.differentiableAt (by simp)).hasFDerivAt.fun_const_smul (1/2 : ℝ)
   change |fderiv ℝ (fun y => (1/2 : ℝ) • f y) x (unit i)| ≤ _
-  rw [hd.fderiv,ContinuousLinearMap.smul_apply,smul_eq_mul,abs_mul]
+  rw [hd.fderiv,_root_.smul_apply,smul_eq_mul,abs_mul]
   exact (mul_le_of_le_one_left (abs_nonneg _) hh).trans (h.first i)
 
 theorem zero : PointControl n p z a (fun _ => 0) x := by
   refine ⟨AtBound.const (by rw [norm_zero]; exact a.nonneg),fun i => ?_⟩
-  rw [Shell.partialD,fderiv_const_apply,ContinuousLinearMap.zero_apply,abs_zero]
+  rw [Shell.partialD,fderiv_const_apply,_root_.zero_apply,abs_zero]
   exact a.weight_nonneg _ _
 
 def chainCost (a b : KernelCost) (n : ℕ) (C : ℝ) : KernelCost :=

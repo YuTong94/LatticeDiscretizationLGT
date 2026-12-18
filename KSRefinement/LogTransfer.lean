@@ -32,11 +32,11 @@ theorem InteriorRows.integral (F : ℝ → Matrix I J ℝ)
       exact mul_le_mul_of_nonneg_left
         (intervalIntegral.abs_integral_le_integral_abs zero_le_one) (innerWeight_pos ..).le
     _ = ∫ t in (0:ℝ)..1, ∑ j, f j t :=
-      (intervalIntegral.integral_finset_sum (f := f)
+      (intervalIntegral.integral_finsetSum (f := f)
         (fun j hj => (hf j hj).intervalIntegrable)).symm
     _ ≤ ∫ _t in (0:ℝ)..1, C := by
       refine intervalIntegral.integral_mono_on zero_le_one
-        (continuousOn_finset_sum _ hf).intervalIntegrable intervalIntegrable_const ?_
+        (continuousOn_finsetSum _ hf).intervalIntegrable intervalIntegrable_const ?_
       intro t ht
       simpa only [f,mul_sum] using hr t ht i
     _ = C := by simp
@@ -84,18 +84,18 @@ theorem integrated_defect {F : ℝ → Matrix I I ℝ} {H : ℝ → Matrix J J �
       ContinuousOn (fun t => P i k * H t k j) (Set.Icc 0 1) :=
     continuousOn_const.mul (hh k j)
   have hc (i : I) (j : J) : ContinuousOn (fun t => defect P P (F t) (H t) i j) (Set.Icc 0 1) :=
-    (continuousOn_finset_sum _ (ha i j)).sub (continuousOn_finset_sum _ (hb i j))
+    (continuousOn_finsetSum _ (ha i j)).sub (continuousOn_finsetSum _ (hb i j))
   have hi := InteriorRows.integral (fun t => defect P P (F t) (H t)) hc hr
   refine Eq.mp (congrArg (InteriorRows p z R η C) ?_) hi
   ext i j
   simp only [defect,Matrix.of_apply,Matrix.sub_apply,Matrix.mul_apply]
-  have hc' := continuousOn_finset_sum _ (ha i j)
-  have hd' := continuousOn_finset_sum _ (hb i j)
+  have hc' := continuousOn_finsetSum _ (ha i j)
+  have hd' := continuousOn_finsetSum _ (hb i j)
   have hu := Set.uIcc_of_le (zero_le_one : (0:ℝ) ≤ 1)
   rw [intervalIntegral.integral_sub ((hu.symm ▸ hc').intervalIntegrable)
     ((hu.symm ▸ hd').intervalIntegrable),
-    intervalIntegral.integral_finset_sum (fun k hk => (hu.symm ▸ ha i j k hk).intervalIntegrable),
-    intervalIntegral.integral_finset_sum (fun k hk => (hu.symm ▸ hb i j k hk).intervalIntegrable)]
+    intervalIntegral.integral_finsetSum (fun k hk => (hu.symm ▸ ha i j k hk).intervalIntegrable),
+    intervalIntegral.integral_finsetSum (fun k hk => (hu.symm ▸ hb i j k hk).intervalIntegrable)]
   simp only [intervalIntegral.integral_const_mul,intervalIntegral.integral_mul_const]
 
 theorem Transfers.log [PseudoMetricSpace J] {β A : ℝ}

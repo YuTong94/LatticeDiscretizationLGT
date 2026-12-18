@@ -57,28 +57,28 @@ theorem split_eq (P : Plane) (he : ∀ i, C.side i = true → ∀ b, P.onGrid �
       P.onGrid U ∈ E i b ↔ U ∈ E (C.mirror i) b :=
     Set.ext_iff.mp (he i hi b) U
   ext U
-  simp only [halfEvent,Set.mem_inter_iff,Set.mem_setOf_eq,Set.mem_preimage]
+  simp only [halfEvent,Set.mem_inter_iff,Set.mem_ofPred_eq,Set.mem_preimage]
   constructor
   · rintro ⟨hl,hr⟩ i
     cases h : C.side i
     · have hi : C.side (C.mirror i) = true := by rw [C.flip,h]; rfl
       have hx := (hh U _ hi _).mp (hr _ hi)
-      simpa only [right,if_pos hi,C.invol] using hx
-    simpa only [left,if_pos h] using hl i h
+      simpa only [right,ite_eq_left hi,C.invol] using hx
+    simpa only [left,ite_eq_left h] using hl i h
   intro h
   constructor
   · intro i hi
-    rw [left,if_pos hi]
+    rw [left,ite_eq_left hi]
     exact h _
   intro i hi
-  rw [right,if_pos hi,hh U i hi]
+  rw [right,ite_eq_left hi,hh U i hi]
   exact h _
 
 variable [Fintype I]
 
 theorem half_measurable (hm : ∀ i b, MeasurableSet (E i b)) (w : I → Bool) :
     MeasurableSet (C.halfEvent E w) := by
-  simp only [halfEvent,Set.setOf_forall]
+  simp only [halfEvent,Set.ofPred_forall]
   exact MeasurableSet.iInter fun i => MeasurableSet.iInter fun _ => hm i _
 
 omit [Fintype I] in

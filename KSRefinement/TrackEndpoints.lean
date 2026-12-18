@@ -32,7 +32,7 @@ theorem bond_rate (x : LogField) (z : Point (i+1) (i+1)) (d : Fin 3) :
     LinearAt (fun t : ℝ => (oriented (cubeInput i (t • x)) z d : Quat)) 1
       (Cube.embed (logBond x z d)) := by
   have h (t : ℝ) : (oriented (cubeInput i (t • x)) z d : Quat) =
-      NormedSpace.exp ℝ (t • Cube.embed (logBond x z d)) := by
+      NormedSpace.exp (t • Cube.embed (logBond x z d)) := by
     rw [cubeInput,Box.periodic,oriented_pack,sub_zero,Cube.rotate_val,← map_smul]
     rfl
   simp_rw [h]
@@ -57,7 +57,7 @@ theorem end_rate (i : ℕ) (x : LogField) :
   have hs : starQ 1 = 1 := star_one _
   have ht (v : Cube.Color) : starQ (Cube.embed v) = -Cube.embed v := Cube.embed_skew v
   rw [hs,ht] at h₃
-  simp only [endFrame,base,lastSlice,Wilson.gauge,zero_add,logY,logEnd,map_sub,map_add,
+  simp only [endFrame,base,lastSlice,Wilson.gauge,zero_add,logY,logEnd,map_add,
     sub_eq_add_neg,map_neg]
   exact (h₁.mul_one h₂).mul_one h₃
 

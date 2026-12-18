@@ -23,8 +23,8 @@ variable {N : ℕ} [NeZero N] {G a t r : ℝ} {hG : 0 < G}
 theorem monotone (ht : 0 ≤ t) (h : ∀ U, (f U).re ≤ (g U).re) (U : Config N) :
     (B.S t f U).re ≤ (B.S t g U).re := by
   have he := B.positive ht (f := g-f) (fun V => by
-    rw [ContinuousMap.sub_apply,Complex.sub_re]; exact sub_nonneg.mpr (h V)) U
-  rwa [map_sub,ContinuousMap.sub_apply,Complex.sub_re,sub_nonneg] at he
+    rw [_root_.sub_apply,Complex.sub_re]; exact sub_nonneg.mpr (h V)) U
+  rwa [map_sub,_root_.sub_apply,Complex.sub_re,sub_nonneg] at he
 
 theorem real_generator (hf : Graph G a f g) (U : Config N) (ht : 0 ≤ t) :
     HasDerivWithinAt (fun s => (B.S s f U).re) (-(B.S t g U).re) (Ici 0) t :=
@@ -36,10 +36,10 @@ theorem free_one (ht : 0 ≤ t) : Q.S t 1 = 1 := by
   ext U : 1
   have h (s : ℝ) (hs : s ∈ Ici (0:ℝ)) :
       HasDerivWithinAt (fun r => Q.S r 1 U) 0 (Ici 0) s := by
-    simpa only [map_zero,ContinuousMap.zero_apply,neg_zero] using Q.generator he U hs
+    simpa only [map_zero,_root_.zero_apply,neg_zero] using Q.generator he U hs
   have hh : Q.S t 1 U = Q.S 0 1 U := by
     refine (convex_Ici (0:ℝ)).is_const_of_fderivWithin_eq_zero
-      (fun _ hs => (h _ hs).differentiableWithinAt) ?_ ht left_mem_Ici
+      (fun _ hs => (h _ hs).differentiableWithinAt) ?_ ht self_mem_Ici
     intro s hs
     rw [(h s hs).hasFDerivWithinAt.fderivWithin (uniqueDiffOn_Ici _ _ hs)]
     ext
@@ -60,11 +60,11 @@ theorem subsolution (ht : 0 ≤ t) (hf : Graph G a f g)
         (exp (s*r)*r*y s + exp (s*r)*(-z s)) (Ici 0) s := by
     have hh := (((hasDerivAt_id' s).mul_const r).exp.hasDerivWithinAt).mul
       (B.real_generator hf U hs)
-    simpa only [one_mul,y,z] using hh
+    simpa only [one_mul,y,z] using! hh
   have hm := along_mono hd (fun s hs => by
     have hh := mul_le_mul_of_nonneg_left (hz s hs) (exp_pos (s*r)).le
     linarith only [hh])
-  have he := hm left_mem_Ici ht ht
+  have he := hm self_mem_Ici ht ht
   simp only [y,initial,zero_mul,exp_zero,one_mul] at he
   rw [neg_mul,exp_neg,inv_mul_le_iff₀ (exp_pos _)]
   exact he

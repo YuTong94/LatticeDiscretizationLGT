@@ -18,7 +18,7 @@ def tone (j : ℤ) (t : ℝ) := Complex.exp ((t:ℂ)*Complex.I) ^ j
 
 @[fun_prop] theorem tone_continuous (j : ℤ) : Continuous (tone j) := by
   unfold tone
-  simp only [← Complex.exp_int_mul]
+  simp only [← Complex.exp_intCast_mul]
   fun_prop
 
 theorem tone_add (j : ℤ) (s t : ℝ) : tone j (s+t) = tone j s * tone j t := by
@@ -36,7 +36,7 @@ theorem mean_one : mean (fun _ => 1) = 1 := by
 
 theorem mean_tone (j : ℤ) : mean (tone j) = if j = 0 then 1 else 0 := by
   split_ifs with h
-  · simpa [h,tone] using mean_one
+  · simpa [h,tone] using! mean_one
   let F := fun z : ℂ => Complex.exp (z * Complex.I) ^ j
   have hp (z : ℂ) : F (z + 2*(π:ℂ)) = F z := by
     simp [F,add_mul,Complex.exp_add,Complex.exp_two_pi_mul_I]
@@ -45,7 +45,7 @@ theorem mean_tone (j : ℤ) : mean (tone j) = if j = 0 then 1 else 0 := by
   have hs := shift (F := F) (show |(1:ℝ)| < 2 by norm_num) (fun z _ => hd z) hp
   have hl (t : ℝ) : F (line t 1) = Complex.exp (-(j:ℂ)) * tone j t := by
     unfold F tone
-    rw [← Complex.exp_int_mul,← Complex.exp_int_mul,← Complex.exp_add]
+    rw [← Complex.exp_intCast_mul,← Complex.exp_intCast_mul,← Complex.exp_add]
     simp only [line,Complex.ofReal_one,one_mul,add_mul,Complex.I_mul_I]
     congr 1; ring
   simp only [hl,mean_const_mul] at hs
@@ -58,23 +58,22 @@ theorem mean_tone (j : ℤ) : mean (tone j) = if j = 0 then 1 else 0 := by
 
 theorem one_unique {f : ℝ → ℂ} (hf : Continuous f) (hp : Function.Periodic f (2*π))
     (h : ∀ j, mean (fun x => tone j x * f x) = 0) (t : ℝ) : f t = 0 := by
-  letI : Fact (0 < 2*π) := ⟨by positivity⟩
+  let : Fact (0 < 2*π) := ⟨by positivity⟩
   let g : C(AddCircle (2*π), ℂ) :=
     ⟨hp.lift,(QuotientAddGroup.isQuotientMap_mk _).continuous_iff.mpr hf⟩
   have hg (x : ℝ) : g x = f x := hp.lift_coe x
-  have he (j : ℤ) (x : ℝ) : fourier j (x:AddCircle (2*π)) = tone j x := by
-    rw [fourier_coe_apply,tone,← Complex.exp_int_mul]
+  have he (j : ℤ) (x : ℝ) : AddCircle.fourier j (x:AddCircle (2*π)) = tone j x := by
+    rw [AddCircle.fourier_coe_apply,tone,← Complex.exp_intCast_mul]
     have hh : (π:ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr pi_pos.ne'
     push_cast
     congr 1
     field_simp
-    ring
-  have hz : fourierCoeff g = 0 := by
+  have hz : AddCircle.fourierCoeff g = 0 := by
     funext j
-    rw [fourierCoeff_eq_intervalIntegral g j (-π),show -π + 2 * π = π by ring]
+    rw [AddCircle.fourierCoeff_eq_intervalIntegral g j (-π),show -π + 2 * π = π by ring]
     simp only [he,hg,smul_eq_mul,Complex.real_smul,one_div,Complex.ofReal_inv,Pi.zero_apply]
     exact h (-j)
-  have hs := has_pointwise_sum_fourier_series_of_summable
+  have hs := AddCircle.hasSum_fourier_series_apply_of_summable
     (f := g) (by rw [hz]; exact summable_zero) (t:AddCircle (2*π))
   rw [hz,hg] at hs
   exact hs.unique (by simpa only [Pi.zero_apply,zero_smul] using (hasSum_zero (α := ℂ) (β := ℤ)))

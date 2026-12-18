@@ -56,7 +56,6 @@ theorem derivative_eq (hM : 0 < M) (N : ℕ) (c : ℝ) (a : Edge) (j : Dir) (b :
       g (walk (sample a s).1 j k.val))) / M = (g (walk (sample a s).1 j M) - g (sample a s).1) * N
     rw [walk_sum,Nat.cast_mul]
     field_simp
-    ring
   simp only [pathMean,he,mean_mul,mean_sub,derivative,induced,block]
   ring
 

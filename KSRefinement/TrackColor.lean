@@ -31,7 +31,7 @@ theorem spin_gen (u v : SU2) (j : Fin 3) (x : Quat) :
     rw [← Cube.embed_apply,Cube.embed_transport]
     have hh : Cube.embed (Flat.unit j) = Axial.gen j := by
       simp [Cube.embed_apply,Flat.unit,Pi.single_apply]
-    rw [hh,Axial.adj,← unitary.coe_inv]
+    rw [hh,Axial.adj,← Unitary.coe_inv]
     rfl
   rw [← swing_mul u u v,← he,sum_mul]
   simp only [smul_mul_assoc]
@@ -44,11 +44,11 @@ theorem spin_direction (p : Data N) (e : Link N) (j : Fin 3) :
       ∑ i, (colorMatrix (g e.1)).mat i j • direction (e,i) (spinData g p) := by
   refine Prod.ext ?_ (Prod.ext ?_ ?_) <;>
     simp only [spinData_at,direction,Prod.fst_sum,Prod.snd_sum,Prod.smul_fst,Prod.smul_snd,
-    map_zero,smul_zero,sum_const_zero,Prod.mk.injEq,true_and,and_true]
+    map_zero,smul_zero,sum_const_zero]
   funext l
   by_cases hl : l = e
-  · simp only [hl,spinFrame_at,basis,if_true,sum_apply,Pi.smul_apply,spin_gen]
-  simp only [spinFrame_at,basis,if_neg hl,sum_apply,Pi.smul_apply,map_zero,smul_zero,sum_const_zero]
+  · simp only [hl,spinFrame_at,basis,ite_true,Finset.sum_apply,Pi.smul_apply,spin_gen]
+  simp only [spinFrame_at,basis,ite_eq_right hl,Finset.sum_apply,Pi.smul_apply,map_zero,smul_zero,sum_const_zero]
 
 theorem Within.spin_component (hp : Within p) (e : Link N) (j : Fin 3) :
     component (e,j) p =

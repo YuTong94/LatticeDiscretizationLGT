@@ -42,7 +42,7 @@ theorem casimir_X (e : Link N) (l : Letter N) :
   rcases l with ⟨k,v⟩
   by_cases hk : k = e
   · subst k
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     funext U
     exact casimir_coeff e (Complex.ofRealCLM.comp (innerSL ℝ v)) U
   · have hz (j : Fin 3) : D e j 0 = 0 := D_const 0 _ _
@@ -76,13 +76,13 @@ private theorem proj_pair (v w : Q) (q : SU2) :
       (⟪v,w⟫ - ⟪v,(q : Q)⟫ * ⟪w,(q : Q)⟫) / 4 := by
   have h (a b : Q) :
       ∑ j : Fin 3, ⟪a,spin j⟫ * ⟪b,spin j⟫ = (⟪a,b⟫ - a.re * b.re) / 4 := by
-    simp [Fin.sum_univ_succ,spin,axisQ,Quaternion.inner_def,Quaternion.mul_re]
+    simp [Fin.sum_univ_succ,spin,axisQ,Quaternion.inner_def]
     ring
   have hr (a b : Q) : ⟪a,b*(q : Q)⟫ = ⟪a * star (q : Q),b⟫ := by
     rw [Quaternion.inner_def,Quaternion.inner_def,star_mul,mul_assoc]
   have hi : ⟪v * star (q : Q),w * star (q : Q)⟫ = ⟪v,w⟫ := by
     rw [Quaternion.inner_def,Quaternion.inner_def,star_mul,star_star,← mul_assoc,
-      mul_assoc v,unitary.star_mul_self_of_mem q.property,mul_one]
+      mul_assoc v,Unitary.star_mul_self_of_mem q.property,mul_one]
   simp only [hr,h,hi]
   rfl
 
@@ -99,7 +99,7 @@ theorem pair_X (e : Link N) (l k : Letter N) :
       funext U
       have h := congrArg Complex.ofReal (proj_pair v w (U e.1 e.2))
       push_cast at h
-      simp only [pair,Finset.sum_apply,Pi.mul_apply,D_X,if_true,X,← spin_pair,
+      simp only [pair,Finset.sum_apply,Pi.mul_apply,D_X,ite_true,X,← spin_pair,
         Pi.smul_apply,Pi.sub_apply,smul_eq_mul, and_self]
       rw [h]
       ring
@@ -121,12 +121,12 @@ theorem pair_mon_rotate (e : Link N) (L R : Config N) (l : Letter N) (w : Word N
       by_cases he : l.1 = e ∧ k.1 = e
       · have h1 : (twisted L R l).1 = e := he.1
         have h2 : (twisted L R k).1 = e := he.2
-        rw [if_pos ⟨h1,h2⟩,if_pos he,X_twist,X_twist]
+        rw [ite_eq_left ⟨h1,h2⟩,ite_eq_left he,X_twist,X_twist]
         have h : ⟪(twisted L R l).2,(twisted L R k).2⟫ = ⟪l.2,k.2⟫ := by
           simp only [twisted,he.1,he.2,twist_inner]
         rw [h]
         rfl
-      · exact (if_neg he).trans (by rw [if_neg he]; rfl)
+      · exact (ite_eq_right he).trans (by rw [ite_eq_right he]; rfl)
     rw [List.map_cons,mon,mon,pair_mul e _ (diff_X _) (diff_mon _),
       pair_mul e (X l) (diff_X k) (diff_mon w),pp,ih,mon_twist,X_twist]
     rfl

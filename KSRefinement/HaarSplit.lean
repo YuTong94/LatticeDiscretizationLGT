@@ -20,9 +20,9 @@ def mix (p : ArrayOn I × ArrayOn I) (i : I) := if D i then p.1 i else p.2 i
 theorem cont_mix : Continuous (mix D) := by
   refine continuous_pi fun i => ?_
   by_cases h : D i
-  · simp only [mix,if_pos h]
+  · simp only [mix,ite_eq_left h]
     exact (continuous_apply i).comp continuous_fst
-  simp only [mix,if_neg h]
+  simp only [mix,ite_eq_right h]
   exact (continuous_apply i).comp continuous_snd
 
 def update (L R : ArrayOn I → ArrayOn I) (x : ArrayOn I) :=
@@ -59,7 +59,7 @@ theorem update_preserves {L R : ArrayOn I → ArrayOn I} (hl : Continuous L) (hr
     (ae_of_all (law I) fun x => (hg x).map_eq)
   have he : update D L R ∘ mix D = mix D ∘ fun p => (p.1,g p.1 p.2) := by
     funext p i
-    obtain ⟨ha,hb⟩ := hd (mix D p) p.1 (fun j h => if_pos h)
+    obtain ⟨ha,hb⟩ := hd (mix D p) p.1 (fun j h => ite_eq_left h)
     simp only [Function.comp_apply,update,g,ha,hb,mix,Pi.mul_apply]
     split <;> rfl
   refine ⟨(cont_update D hl hr).measurable,?_⟩
@@ -72,7 +72,7 @@ def free (x : ArrayOn I) (i : {j // ¬D j}) := x i
 theorem free_preserves : MeasurePreserving (free D) (law I) (law {j // ¬D j}) := by
   apply haar_preserving _ _ (continuous_pi fun i => continuous_apply _)
   · intro x
-    exact ⟨fun i => if h : D i then 1 else x ⟨i,h⟩,funext fun i => by simp [free,i.2]⟩
+    exact ⟨fun i => if h : D i then 1 else x ⟨i,h⟩,funext fun i => by simp [i.2]⟩
   exact fun _ _ => rfl
 
 
@@ -83,15 +83,15 @@ omit [Fintype I] in
 theorem free_combine (p : ({j // D j} → SU2) × ({j // ¬ D j} → SU2)) :
     free D (combine D p) = p.2 := by
   funext i
-  simp only [free,combine,dif_neg i.2]
+  simp only [free,combine,dite_eq_right i.2]
 
 omit [Fintype I] in
 theorem cont_combine : Continuous (combine D) := by
   refine continuous_pi fun i => ?_
   by_cases h : D i
-  · simp only [combine,dif_pos h]
+  · simp only [combine,dite_eq_left h]
     exact (continuous_apply _).comp continuous_fst
-  simp only [combine,dif_neg h]
+  simp only [combine,dite_eq_right h]
   exact (continuous_apply _).comp continuous_snd
 
 set_option synthInstance.maxSize 1024 in
@@ -111,7 +111,7 @@ omit [Fintype I] in
 theorem undo {L R : ArrayOn I → ArrayOn I}
     (hd : ∀ x y, (∀ i, D i → x i = y i) → L x = L y ∧ R x = R y)
     (x : ArrayOn I) : update D L R (update D L⁻¹ R⁻¹ x) = x := by
-  obtain ⟨ha,hb⟩ := hd (update D L⁻¹ R⁻¹ x) x (fun i hi => if_pos hi)
+  obtain ⟨ha,hb⟩ := hd (update D L⁻¹ R⁻¹ x) x (fun i hi => ite_eq_left hi)
   rw [update,ha,hb]
   funext i
   simp only [update,mix,Pi.mul_apply,Pi.inv_apply]

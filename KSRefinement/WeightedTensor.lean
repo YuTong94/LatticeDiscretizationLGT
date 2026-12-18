@@ -48,7 +48,7 @@ theorem LiftBound.enlarge {P : L → L → ℝ} {C : ℝ} (h : LiftBound r μ n 
   have hd' : (r i:ℝ) ≤ D := by exact_mod_cast hd
   have hl : C * loss n (r i) ≤ C * loss n D :=
     mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
-      (pow_le_pow_left₀ (by positivity) (add_le_add_left hd' 1) 2)
+      (pow_le_pow_left₀ (by positivity) (add_le_add_right hd' 1) 2)
       (by positivity : 0 ≤ n ^ (-2:ℝ))) h.constant
   refine ⟨(h.leg i).plain.mono hl,(h.leg i).weighted.mono ?_⟩
   exact mul_le_mul (exp_le_exp.mpr (div_le_div_of_nonneg_right

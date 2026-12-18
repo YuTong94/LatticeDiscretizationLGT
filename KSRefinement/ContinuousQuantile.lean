@@ -20,11 +20,11 @@ structure Full (μ : Measure ℝ) : Prop where
 variable {μ ν : Measure ℝ}
 
 theorem Full.continuous [IsFiniteMeasure μ] (h : Full μ) : Continuous (mass μ) := by
-  haveI : NoAtoms μ := ⟨fun x => h.ac (measure_singleton x)⟩
+  have : NullSingletonClass μ := ⟨fun x => h.ac (measure_singleton x)⟩
   have hi := integrable_const (μ := μ) (1 : ℝ)
   have he (x : ℝ) : mass μ x = (∫ _ in (0:ℝ)..x, (1 : ℝ) ∂μ) + mass μ 0 := by
     rw [← intervalIntegral.integral_Iic_sub_Iic (hi.integrableOn) (hi.integrableOn)]
-    simp [mass, setIntegral_const]
+    simp [mass]
   rw [funext he]
   exact (hi.continuous_primitive _).add continuous_const
 

@@ -59,7 +59,7 @@ theorem Ratio.version (he : 0 ≤ ε) (h : Ratio ε μ ν) (hf : Density μ ρ f
   obtain ⟨a,ha⟩ := h.ae_bounds hf hg
   let ok := fun x => exp (a-ε)*g x ≤ f x ∧ f x ≤ exp (a+ε)*g x
   let u := fun x => if ok x then f x else exp a * g x
-  have hu : f =ᵐ[ρ] u := ha.mono fun x hx => (if_pos (show ok x from hx)).symm
+  have hu : f =ᵐ[ρ] u := ha.mono fun x hx => (ite_eq_left (show ok x from hx)).symm
   have hn (x) : 0 ≤ u x := by
     unfold u
     split

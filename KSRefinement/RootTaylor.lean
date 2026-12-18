@@ -21,7 +21,7 @@ theorem segment_bound {f : ℝ → ℝ} {n : ℕ} {C : ℝ}
     (hb : ∀ u ∈ Set.Icc (0:ℝ) 1, |iteratedDerivWithin (n+1) f (Set.Icc 0 1) u| ≤ C) :
     |f 1 - ∑ k ∈ range (n+1), segmentJet f k| ≤ C := by
   have hc := (abs_nonneg _).trans (hb 0 ⟨le_rfl,zero_le_one⟩)
-  have h := taylor_mean_remainder_bound (n := n) (C := C) zero_le_one hf
+  have h := taylor_mean_remainder_bound (n := n) (C := C) hf
     (Set.right_mem_Icc.mpr zero_le_one) (fun u hu => (Real.norm_eq_abs _).trans_le (hb u hu))
   simp only [Real.norm_eq_abs,taylor_within_apply,sub_zero,one_pow,mul_one,smul_eq_mul] at h
   exact h.trans (div_le_self hc (by exact_mod_cast Nat.factorial_pos n))

@@ -80,7 +80,7 @@ theorem canonical_diagonal (d : Degree 5) (a : Endpoint) (m : ℕ) {v : Space Co
   refine LiftBound.canonical (S.G.H.estimate a m 0 (fun _ => c))
     (zero_lt_two.trans_le d.minDeg) ?_ h
   intro i j hj
-  exact if_pos hj
+  exact ite_eq_left hj
 
 theorem reweight_diagonal (hv : 0 < ν) (hl : ν ≤ S.μ) (d : Degree 5)
     (a : Endpoint) (m : ℕ) (v : Space Component d) :

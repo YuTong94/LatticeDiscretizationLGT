@@ -69,7 +69,7 @@ theorem cube_response (hA : A.Regular) {hp : 0 < μ} {hl : μ ≤ S.μ}
 
 theorem tangent_zero (c : ℝ) (k m i : ℕ) (hp : 0 < μ) (d : Degree 5) (x : LogField) :
     tangentBlock c k m i hp d 0 x = 0 := by
-  simp only [tangentBlock,collectAt,tangentDensity,map_zero,ContinuousMultilinearMap.zero_apply,
+  simp only [tangentBlock,collectAt,tangentDensity,map_zero,_root_.zero_apply,
     ite_self,sum_const_zero,mul_zero]
 
 end KS.Tile.ShellChart

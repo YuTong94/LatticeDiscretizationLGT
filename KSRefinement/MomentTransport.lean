@@ -53,7 +53,7 @@ theorem Moment.transport (h : M.Moment μ B G) (hi : L.i ≤ M.i) (hn : M.i ≤ 
       mul_le_mul (mul_le_mul_of_nonneg_left (L.side_mono hi) (div_nonneg hr.le hp.le))
         (L.energy_le hi hn hd U) (W_nonneg _)
           (mul_nonneg (div_nonneg hr.le hp.le) M.side_pos.le)
-    _ = _ := by field_simp; ring
+    _ = _ := by field_simp
 
 end Layout
 end KS.Tile

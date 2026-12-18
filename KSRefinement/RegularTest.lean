@@ -55,7 +55,7 @@ theorem add (h : RegularTest k F) (g : RegularTest k G) : RegularTest k (fun x =
       (abs_add_le _ _).trans (add_le_add (ha.bound x) (hb.bound x))⟩ fun i => ?_
     have he : partialD i (fun x => F x + G x) = fun x => partialD i F x + partialD i G x := by
       funext x
-      rw [partialD,((ha.1 x).hasFDerivAt.add (hb.1 x).hasFDerivAt).fderiv]
+      rw [partialD,((ha.1 x).hasFDerivAt.fun_add (hb.1 x).hasFDerivAt).fderiv]
       rfl
     rw [he]
     exact ih (c i) (hc' i) (d i) (hd' i)
@@ -72,8 +72,8 @@ theorem mul (h : RegularTest k F) (g : RegularTest k G) : RegularTest k (fun x =
     have he (i : J) : partialD i (fun x => F x * G x) =
         fun x => F x * partialD i G x + G x * partialD i F x := by
       funext x
-      rw [partialD,((h.diff x).hasFDerivAt.mul (g.diff x).hasFDerivAt).fderiv]
-      simp only [partialD,ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,smul_eq_mul]
+      rw [partialD,((h.diff x).hasFDerivAt.fun_mul (g.diff x).hasFDerivAt).fderiv]
+      simp only [partialD,_root_.add_apply,_root_.smul_apply,smul_eq_mul]
     refine succ (h.diff.mul g.diff) ⟨h.choose*g.choose,fun x => ?_⟩ fun i => ?_
     · rw [abs_mul]
       exact mul_le_mul (h.choose_spec.bound x) (g.choose_spec.bound x) (abs_nonneg _)
@@ -90,7 +90,7 @@ theorem smooth_one (h : RegularTest (k+1) F) : ContDiff ℝ 1 F := by
     ext v
     exact (Flat.fderiv_grad F x v).trans (Flat.pairing_apply _ _).symm
   rw [he]
-  exact continuous_finset_sum _ fun i _ => (h.part i).continuous.smul continuous_const
+  exact continuous_finsetSum _ fun i _ => (h.part i).continuous.smul continuous_const
 
 
 open KS.Smooth

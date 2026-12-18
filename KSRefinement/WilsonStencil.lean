@@ -55,7 +55,7 @@ theorem stencil_pair (s : Pair) :
         (patch x f s.val.1 * (patch x f s.val.2 - f (channel s.val.2) x) +
           f (channel s.val.2) x * (patch x f s.val.1 - f (channel s.val.1) x))) := by
   rw [Fintype.sum_prod_type,Fintype.sum_bool]
-  simp only [weight,term,if_true,Bool.false_eq_true,if_false]
+  simp only [weight,term,ite_true,Bool.false_eq_true,ite_false]
   rw [piece_sum f x s.val.1 s.val.2 s.property (offset N s.val.1),
     piece_sum f x s.val.2 s.val.1 s.property.symm 0,add_zero]
   simp only [patch_apply]
@@ -63,17 +63,16 @@ theorem stencil_pair (s : Pair) :
 
 theorem stencil_eval :
     (stencil N).eval f o x = (N:ℝ) * secondTerm (law o) (patch x f) := by
-  rw [Stencil.eval,sum_apply,pair_difference,mul_sum]
+  rw [Stencil.eval,Finset.sum_apply,pair_difference,mul_sum]
   simp only [Pi.smul_apply,smul_eq_mul,stencil]
   rw [Fintype.sum_prod_type]
   exact sum_congr rfl fun s _ => stencil_pair f x o s
 
 theorem stencil_scaled :
     (N:ℝ)^3 * secondTerm (law o) (mesh N • patch x f) = (stencil N).eval f o x := by
-  rw [stencil_eval,secondTerm,secondTerm,map_smul,map_smul,ContinuousLinearMap.smul_apply]
+  rw [stencil_eval,secondTerm,secondTerm,map_smul,map_smul,_root_.smul_apply]
   simp only [smul_eq_mul,mesh]
   have h : (N:ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
   field_simp
-  ring
 
 end KS.SpatialFlow.Local

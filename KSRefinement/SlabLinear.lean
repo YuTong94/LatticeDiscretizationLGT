@@ -72,14 +72,14 @@ theorem first_sum {I : Type*} {S : Finset I} {F : I → Config N → ℝ}
     (hF : ∀ i ∈ S, Regular (F i)) (e : Link N) (j : Fin 3) :
     diff e j (fun W => ∑ i ∈ S, F i W) = fun W => ∑ i ∈ S, diff e j (F i) W := by
   funext W
-  exact (HasDerivAt.sum fun i hi => (hF i hi).at_zero e j W).deriv
+  exact (HasDerivAt.fun_sum fun i hi => (hF i hi).at_zero e j W).deriv
 
 theorem second_sum {I : Type*} {S : Finset I} {F : I → Config N → ℝ}
     (hF : ∀ i ∈ S, Regular (F i)) (e : Link N) (j : Fin 3) :
     diff e j (diff e j (fun W => ∑ i ∈ S, F i W)) =
       fun W => ∑ i ∈ S, diff e j (diff e j (F i)) W := by
   rw [first_sum hF]
-  exact funext fun W => (HasDerivAt.sum fun i hi => (hF i hi).twice e j W).deriv
+  exact funext fun W => (HasDerivAt.fun_sum fun i hi => (hF i hi).twice e j W).deriv
 
 end Regular
 

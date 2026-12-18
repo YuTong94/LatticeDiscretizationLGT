@@ -40,7 +40,6 @@ theorem level_rep (v : ℕ → Row J → ℝ) (F : Row J → ℝ) (L k m n : ℕ
   intro u t _
   rw [level,mul_sum]
   refine sum_congr rfl fun w _ => ?_
-  dsimp only
   rw [pow_add]
   ring
 
@@ -88,7 +87,7 @@ theorem term_integral (v : ℕ → Row J → ℝ) (F : Row J → ℝ) (m : ℕ)
     have eq : term v F m w d = fun u =>
         ((-1:ℝ)^attachments w * u^attachments w) * act v F w 0 := by
       funext u
-      rw [term,if_pos hd,he]
+      rw [term,ite_eq_left hd,he]
     rw [eq,intervalIntegral.integral_mul_const,intervalIntegral.integral_const_mul,integral_pow]
     simp [contribution,hd,factor]
   · simp [term,contribution,hd]
@@ -102,10 +101,10 @@ theorem PairWord.series_integral (v : ℕ → Row J → ℝ) (F : Row J → ℝ)
       ∑ n ∈ range k, ∑ w : PairWord J L n, contribution v F m w d := by
   unfold series
   have hc (n : ℕ) : Continuous fun u => ∑ w : PairWord J L n, term v F m w d u :=
-    continuous_finset_sum _ fun w _ => term_continuous _ _ _ _ _
-  rw [intervalIntegral.integral_finset_sum (fun n _ => (hc n).intervalIntegrable _ _)]
+    continuous_finsetSum _ fun w _ => term_continuous _ _ _ _ _
+  rw [intervalIntegral.integral_finsetSum (fun n _ => (hc n).intervalIntegrable _ _)]
   refine sum_congr rfl fun n _ => ?_
-  rw [intervalIntegral.integral_finset_sum
+  rw [intervalIntegral.integral_finsetSum
     (fun w _ => (term_continuous v F m w d).intervalIntegrable _ _)]
   exact sum_congr rfl fun w _ => term_integral _ _ _ _ _
 
@@ -117,12 +116,12 @@ theorem Perturbation.represents (h : Perturbation v L r C D) (hk : 2*k ≤ r+1) 
     (a := fun m => series v (v m) L k m)
     (fun m hm => PairWord.represents h ((h.terms m hm).test.lower hk) hk m)) ?_
   intro u t _
-  haveI := (h.bounded t).prob (law J t) u
+  have := (h.bounded t).prob (law J t) u
   have hi (m : ℕ) (hm : m ∈ range L) :
       Integrable (fun x => (t:ℝ)^m * v m x) (tilt (law J t) (potential v L t) u) :=
     ((h.terms m hm).test.integrable _).const_mul _
   change _ = ∫ x, ∑ m ∈ range L, (t:ℝ)^m * v m x ∂tilt (law J t) (potential v L t) u
-  rw [integral_finset_sum _ hi]
+  rw [integral_finsetSum _ hi]
   simp only [integral_const_mul,expect]
 
 theorem Perturbation.formula (h : Perturbation v L r C D) (hk : 2*(k+1) ≤ r+1)
@@ -134,7 +133,7 @@ theorem Perturbation.formula (h : Perturbation v L r C D) (hk : 2*(k+1) ≤ r+1)
     (E := freeEnergy (potential v L)) (fun t => thermodynamic (h.bounded t) _) d hd]
   have hc (m : ℕ) (hm : m ∈ range L) : Continuous (series v (v m) L (k+1) m d) :=
     (PairWord.represents h ((h.terms m hm).test.lower hk) hk m).1 d
-  rw [intervalIntegral.integral_finset_sum (fun m hm => (hc m hm).intervalIntegrable _ _)]
+  rw [intervalIntegral.integral_finsetSum (fun m hm => (hc m hm).intervalIntegrable _ _)]
   exact sum_congr rfl fun m _ => series_integral _ _ _ _ _ _
 
 theorem Perturbation.loop_formula (h : Perturbation v 5 9 C D) (d : ℕ) (hd : d ≤ 4) :

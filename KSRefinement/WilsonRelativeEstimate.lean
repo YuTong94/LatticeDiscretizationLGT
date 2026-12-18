@@ -40,7 +40,7 @@ theorem Geometry.gauge_diff (h : Geometry J) (c : Fin 3) (p q : SU2)
         4*J*B*‖(p:Quat)-q‖ := by
   refine (norm_sub_le_norm_sub_add_norm_sub _
     (fderiv ℝ (Axial.component c) (p : Quat) (endpoints q v w)) _).trans ?_
-  rw [← map_sub,← ContinuousLinearMap.sub_apply]
+  rw [← map_sub,← _root_.sub_apply]
   have he := ((fderiv ℝ (Axial.component c) (p : Quat)).le_opNorm _).trans
     (mul_le_mul (h.dlog c p) (endpoints_diff p q hv hw) (norm_nonneg _) h.pos.le)
   have hd := ((fderiv ℝ (Axial.component c) (p : Quat) -

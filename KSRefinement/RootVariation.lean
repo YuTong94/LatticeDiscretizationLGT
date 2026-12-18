@@ -74,7 +74,7 @@ theorem integral_error {f h : ℝ → ℝ} {b D : ℝ}
     exact he u (Ioc_subset_Icc_self hu)
   have hs := intervalIntegral.norm_integral_le_of_norm_le_const
     (f := fun u => f u - h u - b) hb
-  rw [intervalIntegral.integral_sub (hf'.sub hh').intervalIntegrable
+  rw [intervalIntegral.integral_sub (hf'.fun_sub hh').intervalIntegrable
       intervalIntegrable_const,
     intervalIntegral.integral_sub hf'.intervalIntegrable hh'.intervalIntegrable,
     intervalIntegral.integral_const,sub_zero,one_smul,abs_one,mul_one,Real.norm_eq_abs] at hs

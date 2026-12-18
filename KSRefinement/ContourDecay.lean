@@ -31,7 +31,7 @@ theorem onAxis_holo (θ : Momentum) (i : Dir) : Differentiable ℂ (onAxis θ i)
   apply differentiableAt_pi.mpr
   intro j
   by_cases h : j = i
-  · subst j; simp [onAxis,differentiableAt_id']
+  · subst j; simp [onAxis]
   simp [onAxis,h]
 
 theorem onAxis_period (θ : Momentum) (i : Dir) (z : ℂ) :
@@ -44,7 +44,7 @@ theorem onAxis_period (θ : Momentum) (i : Dir) (z : ℂ) :
 theorem char_axis (θ : Momentum) (i : Dir) (z : ℂ) (n : Cover.Site) :
     ‖character (onAxis θ i z) n‖ = Real.exp (-z.im * (n i:ℝ)) := by
   rw [character,norm_prod,prod_eq_single i]
-  · rw [onAxis,Function.update_self,← Complex.exp_int_mul,Complex.norm_exp]
+  · rw [onAxis,Function.update_self,← Complex.exp_intCast_mul,Complex.norm_exp]
     congr 1
     simp only [Complex.mul_re,Complex.mul_im,Complex.intCast_re,Complex.intCast_im,
       Complex.I_re,Complex.I_im]
@@ -69,7 +69,7 @@ theorem decay_axis (hF : Regular R F) (hA : ∀ z, tube R z → ‖F z‖ ≤ A)
   let b := if (n i:ℝ) < 0 then -α else α
   have hb : |b| < R := by unfold b; split <;> simpa [abs_of_pos hp]
   have he : -b * (n i:ℝ) = -α * (n i).natAbs := by
-    rw [Int.cast_natAbs,Int.cast_abs]
+    rw [← Int.cast_natCast, Int.natCast_natAbs, Int.cast_abs]
     unfold b
     split
     · rename_i h; rw [abs_of_neg h]; ring

@@ -30,7 +30,7 @@ private theorem point (U : Config N) (z : ℂ) :
 private theorem mem (x : SpatialL2 N) :
     MemLp (fun U => (v U : ℂ) * x U) 2 (spatialHaar N) :=
   (Lp.memLp x).of_le_mul (c := ‖v‖)
-    ((Complex.continuous_ofReal.comp v.continuous).aestronglyMeasurable.mul (Lp.memLp x).1)
+    ((Complex.continuous_ofReal.comp v.continuous).aestronglyMeasurable.mul (Lp.memLp x).aestronglyMeasurable)
     (ae_of_all _ fun U => point v U _)
 
 private def lin : SpatialL2 N →ₗ[ℂ] SpatialL2 N where

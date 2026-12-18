@@ -43,7 +43,7 @@ def asMatrix (h : Rows F) : Matrix (Colored J) (Colored I) ℝ :=
 
 theorem matrix_action (h : Rows F) (x : Colored I → ℝ) :
     asMatrix h *ᵥ x = channels F x := by
-  rw [← Matrix.toLin'_apply,asMatrix,Matrix.toLin'_toMatrix']
+  rw [← Matrix.mulVecLin_apply,asMatrix,LinearMap.mulVecLin_toMatrix']
   rfl
 
 theorem matrix_channel (h : Rows F) (x : Colored I → ℝ) (c : Fin 3) :

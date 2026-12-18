@@ -36,16 +36,16 @@ theorem measurable_frame : Measurable (fun U => spacetimeGauge (G.pick U) U) := 
   fun_prop
 
 theorem measurable_links : Measurable G.links := by
-  letI : BorelSpace (SpaceTime N T) := Trial.borel _ _
+  let : BorelSpace (SpaceTime N T) := Trial.borel _ _
   exact continuous_lift.measurable.comp G.measurable_frame
 
 theorem measurable_logs : Measurable G.logs :=
-  measurable_pi_lambda _ fun e => (measurable_pi_apply e.2).comp
+  measurable_pi_iff.mpr fun e => (measurable_pi_apply e.2).comp
     (Cube.continuous_angle.measurable.comp
       ((measurable_pi_apply (site e.1.1,e.1.2)).comp G.measurable_links))
 
 theorem measurable_connection : Measurable G.connection :=
-  measurable_const.smul G.measurable_logs
+  measurable_const.fun_smul G.measurable_logs
 
 def Valid (C : ℝ) (z : ℝ) : Prop :=
   (∀ e, gap (G.links U e) < Chart.width/4) ∧

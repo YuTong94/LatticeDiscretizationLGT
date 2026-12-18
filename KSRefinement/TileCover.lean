@@ -56,8 +56,8 @@ theorem periodic_origin (a : Phase) (y : Site) :
 
 theorem cover {d : ℝ} (hd : 0 < d) {U : Links} (hu : Repeats (N*8) (T*8) U)
     (h : U ∉ good d) : ∃ a, ∃ z : Point N T, U ∈ bad d (corner a z) := by
-  simp only [good,Set.mem_setOf_eq] at h
-  push_neg at h
+  simp only [good,Set.mem_ofPred_eq] at h
+  push Not at h
   obtain ⟨x,i,j,he⟩ := h
   have hi : i ≠ j := by
     rintro rfl

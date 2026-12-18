@@ -23,11 +23,11 @@ theorem Bound.limit {u : ℕ → Array X I} {f : Array X I}
   have hh (x : I → X) :
       Tendsto (fun n => D.pin μ (u n) i a x) atTop (𝓝 (D.pin μ f i a x)) := by
     by_cases hx : x i = a
-    · simp only [Distance.pin,if_pos hx]
+    · simp only [Distance.pin,ite_eq_left hx]
       exact tendsto_const_nhds.mul (he x).abs
-    simp only [Distance.pin,if_neg hx]
+    simp only [Distance.pin,ite_eq_right hx]
     exact tendsto_const_nhds
-  apply le_of_tendsto (tendsto_finset_sum s (fun x _ => hh x))
+  apply le_of_tendsto (tendsto_finsetSum s (fun x _ => hh x))
   exact h.mono fun n hn => (hn.mass i a).finset s
 
 namespace Kernel

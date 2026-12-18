@@ -36,7 +36,7 @@ theorem change_scaled (ha : 0 < a) (hg : 0 < G) (hd : 0 ≤ D)
     (P.correction J G a t x - P.correction J G a t y) * (G*t) ≤
       D*s^2 + ((J:ℝ)+1)*D*(G*t) := by
   subst s
-  have he : G*a*(t/a) = G*t := by field_simp; ring
+  have he : G*a*(t/a) = G*t := by field_simp
   have h1 := sum_bound (F := fun i => P.v i (t/a) x - P.v i (t/a) y) hd
     (mul_pos hg ha) (div_pos ht ha) (he.trans_le hz) hv
   simp only [mul_sub,sum_sub_distrib] at h1
@@ -45,7 +45,7 @@ theorem change_scaled (ha : 0 < a) (hg : 0 < G) (hd : 0 ≤ D)
   refine add_le_add ?_ (mul_le_mul_of_nonneg_right ((le_abs_self _).trans h1)
     (mul_pos hg ht).le)
   rw [show -(G*a)⁻¹ * (t/a * (P.p (t/a) x - P.p (t/a) y)) * (G*t) =
-      -(P.p (t/a) x - P.p (t/a) y) * (t/a)^2 by field_simp; ring]
+      -(P.p (t/a) x - P.p (t/a) y) * (t/a)^2 by field_simp]
   exact mul_le_mul_of_nonneg_right ((neg_le_abs _).trans hp) (sq_nonneg _)
 
 omit [NeZero N] in

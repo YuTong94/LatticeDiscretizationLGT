@@ -30,7 +30,7 @@ theorem Steps.forward_ac (h : R.Steps ξ μ ρ v d A) (hm : 0 < μ) (ha : 0 ≤ 
       (R.project_measurable _)
   apply (hu.trans hv).trans
   rw [R.stopped_step ξ d hj]
-  letI : IsFiniteMeasure (forward N T (R.L j).i (R.L (j+1)).i (d (j+1))
+  let : IsFiniteMeasure (forward N T (R.L j).i (R.L (j+1)).i (d (j+1))
       (R.stopped ξ d j)) := by unfold forward; infer_instance
   exact (forward_ratio (h.stopped ha (by omega : j ≤ R.J)) _ _).ac
 

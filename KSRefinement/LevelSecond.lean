@@ -26,14 +26,14 @@ theorem d2_affine {f : E → F} {x : E} (hf : ContDiffAt ℝ 2 f x) (K : E →L[
     fderiv ℝ (fderiv ℝ (fun y => K y + R (f y))) x u v =
       R (fderiv ℝ (fderiv ℝ f) x u v) := by
   have hd := R.contDiff.contDiffAt.comp x hf
-  have h := iteratedFDeriv_add_apply' (i := 2) K.contDiff.contDiffAt hd
+  have h := fun_iteratedFDeriv_add_apply (i := 2) K.contDiff.contDiffAt hd
   have he := congrArg (fun A : ContinuousMultilinearMap ℝ (fun _ : Fin 2 => E) G =>
     A ![u,v]) h
-  simp only [ContinuousMultilinearMap.add_apply,iteratedFDeriv_two_apply,
-    Matrix.cons_val_zero,Matrix.cons_val_one,d2_linear,ContinuousLinearMap.zero_apply,
+  simp only [_root_.add_apply,iteratedFDeriv_two_apply,
+    Matrix.cons_val_zero,Matrix.cons_val_one,d2_linear,_root_.zero_apply,
     zero_add] at he
-  rw [d2_comp R.contDiff.contDiffAt hf,d2_linear,ContinuousLinearMap.zero_apply,
-    ContinuousLinearMap.zero_apply,zero_add,R.hasFDerivAt.fderiv] at he
+  rw [d2_comp R.contDiff.contDiffAt hf,d2_linear,_root_.zero_apply,
+    _root_.zero_apply,zero_add,R.hasFDerivAt.fderiv] at he
   exact he
 
 theorem d2_of_linear {g : E → F} {x : E} (K : E →L[ℝ] F)
@@ -53,8 +53,10 @@ theorem rectify_second (L : Matrix Y X ℝ) (R : Matrix X Y ℝ) (hf : ContDiffA
     (u v : X → ℝ) :
     fderiv ℝ (fderiv ℝ (rectify L R f)) z u v = R *ᵥ fderiv ℝ (fderiv ℝ f) z u v := by
   rw [show rectify L R f = _ from funext (rectify_eq L R f)]
-  exact d2_affine hf (Matrix.toLin' (1-R*L)).toContinuousLinearMap
+  have h := d2_affine hf (Matrix.toLin' (1-R*L)).toContinuousLinearMap
     (Matrix.toLin' R).toContinuousLinearMap u v
+  simp only [LinearMap.coe_toContinuousLinearMap', Matrix.toLin'_apply', Matrix.mulVecLin_apply] at h
+  exact h
 
 def levelNormal (L : Matrix Y X ℝ) (R : Matrix X Y ℝ) (f : (X → ℝ) → Y → ℝ)
     (z : X → ℝ) := (1 + liftMatrix L R f z)⁻¹ * R

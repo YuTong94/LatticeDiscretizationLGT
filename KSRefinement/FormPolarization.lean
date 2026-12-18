@@ -23,7 +23,7 @@ def Symm (F : Form E k) : Prop :=
 
 theorem Symm.sub (h : F.Symm) (h' : G.Symm) : (F-G).Symm := by
   intro σ v
-  simp only [ContinuousMultilinearMap.sub_apply,h σ v,h' σ v]
+  simp only [_root_.sub_apply,h σ v,h' σ v]
 
 private def fill (s : Finset (Fin k)) (x : Fin k → E) (v : E) (i : Fin k) :=
   if i ∈ s then x i else v
@@ -52,9 +52,9 @@ private theorem mixed (hs : F.Symm) (hz : ∀ v, F.diag v = 0) (x : Fin k → E)
     let a := F (fill (insert i s) x v)
     have hh (j : Fin k) : F (Function.update m j (w j)) = if j ∉ s then a else 0 := by
       by_cases hj : j ∈ s
-      · rw [if_neg (not_not.mpr hj)]
+      · rw [ite_eq_right (not_not.mpr hj)]
         exact F.map_coord_zero j (by simp [w,hj])
-      rw [if_pos hj]
+      rw [ite_eq_left hj]
       have hm : Function.update m j (w j) = fill (insert i s) x v ∘ Equiv.swap i j := by
         funext l
         by_cases hl : l = j

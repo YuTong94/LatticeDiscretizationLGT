@@ -33,7 +33,7 @@ variable (h : LevelChart p L R f r η)
 include h
 
 theorem diff (hz : ‖z‖ ≤ r) : DifferentiableAt ℝ f z :=
-  (h.smooth z hz 1).differentiableAt le_rfl
+  (h.smooth z hz 1).differentiableAt (by simp)
 
 theorem contraction (hx : ‖x‖ ≤ r) (hz : ‖z‖ ≤ r) :
     ‖liftError L R f x - liftError L R f z‖ ≤ 1/2 * ‖x-z‖ :=
@@ -44,13 +44,13 @@ theorem inverse (hz : ‖z‖ ≤ r) :
     D * D⁻¹ = 1 ∧ D⁻¹ * D = 1 ∧ ExpRows p p η 2 D⁻¹ ∧ ExpRows p p η 2 (D⁻¹)ᵀ := by
   obtain ⟨ha,hb,hc⟩ := (lifted_control h.decay.le (fun _ => h.diff) h.rows).2 z hz
   refine ⟨ha,hb,hc,?_⟩
-  letI : PseudoMetricSpace X := PseudoMetricSpace.induced p inferInstance
+  let : PseudoMetricSpace X := PseudoMetricSpace.induced p inferInstance
   let D := 1 + liftMatrix L R f z
   have hd : Rows η (1/2) (1-Dᵀ) := by
     rw [show D = 1 + liftMatrix L R f z from rfl,Matrix.transpose_add,Matrix.transpose_one,
       sub_add_eq_sub_sub,sub_self,zero_sub]
     intro i
-    simpa only [Matrix.neg_apply,abs_neg] using h.columns z hz i
+    simpa only [Matrix.neg_apply,abs_neg] using! h.columns z hz i
   have hi := (hd.nearIdentity h.decay.le (by norm_num)).2.2
   rw [show 1/(1-1/2) = (2:ℝ) by norm_num,← Matrix.transpose_nonsing_inv] at hi
   exact hi

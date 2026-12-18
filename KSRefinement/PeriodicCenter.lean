@@ -24,7 +24,7 @@ theorem parameter_center {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [
     (hp : AtBound (n+2) (fun p : E × (Source N T k → ℝ) => Q.energy m (V p.1) p.2)
       (x,Q.center m (V x)) D) :
     AtBound (n+1) (fun y => Q.center m (V y)) x (Q.centerCost (n+1) s D) := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hv := (Q.center_control h.self_of_nhds m).1
   have hs := hv.point _ (hv.minimum.interior.le.trans (by linarith [Q.d.radius]))
   exact minimum_bound (f := fun y => Q.center m (V y)) hp

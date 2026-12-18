@@ -67,7 +67,7 @@ theorem IntegralMode.recursion (h : IntegralMode x a d f) (n : ℕ) :
     endpointMoment f n = a / (n.factorial:ℝ) + d / ((n+1).factorial:ℝ) +
       x * endpointMoment f (n+2) := by
   have he := congrArg (fun g => prim n g 1) h
-  simpa only [map_add,map_smul,prim_J,ContinuousMap.add_apply,ContinuousMap.smul_apply,
+  simpa only [map_add,map_smul,prim_J,_root_.add_apply,_root_.smul_apply,
     smul_eq_mul,prim_constant,Set.Icc.coe_one,one_pow,mul_one,endpointMoment] using he
 
 theorem IntegralMode.moments (h : IntegralMode x a d f) (hx : 0 ≤ x) (hx' : x < 1) (n : ℕ) :

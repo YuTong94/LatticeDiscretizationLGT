@@ -11,7 +11,7 @@ noncomputable section
 namespace KS.SlabTime
 open Cover (Site Edge size)
 open Fiber (Dir)
-open Dyadic (quarter quarter_pos)
+open KS.Dyadic (quarter quarter_pos)
 open Finset Real
 
 variable {c : ℝ} {N : ℕ} {y : Site}

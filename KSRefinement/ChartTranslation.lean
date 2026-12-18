@@ -26,7 +26,7 @@ theorem move_near {ε : ℝ} (he : 0 < ε) :
     have ha : F (1,0) =ᶠ[𝓝 (0 : Color)] id := by
       filter_upwards [ball_mem_nhds (0 : Color) logRadius_pos] with x hx
       have hh := angle_rotate.choose_spec.2 x (mem_ball_zero_iff.mp hx)
-      simpa only [F,mul_one,angle,id_eq] using hh
+      simpa only [F,mul_one,angle,id_eq] using! hh
     rw [ha.fderiv_eq,fderiv_id]
   obtain ⟨r,hr,h⟩ := Metric.continuousAt_iff.mp (hd.continuousAt (x := (1,0))) ε he
   refine ⟨r/2,half_pos hr,fun g x hg hx => ?_⟩

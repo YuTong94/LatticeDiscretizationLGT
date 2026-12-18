@@ -26,7 +26,7 @@ theorem slope_from_increment (hd : 0 < δ) (hl : 0 ≤ L) (i : I)
     have hg : HasDerivAt (fun u : ℝ => u • unit i) (unit i) s := by
       simpa only [one_smul,id_eq] using (hasDerivAt_id' s).smul_const (unit i)
     exact ((hf s hs).hasFDerivAt.comp_hasDerivAt s hg).sub
-      (by simpa only [one_mul] using (hasDerivAt_id' s).mul_const (gradVec f 0 i))
+      (by simpa only [one_mul] using! (hasDerivAt_id' s).mul_const (gradVec f 0 i))
   have hb (s) (hs : s ∈ Icc 0 δ) : ‖deriv F s‖ ≤ L*δ := by
     rw [(hh s hs).deriv]
     exact (norm_le_pi_norm (gradVec f (s • unit i) - gradVec f 0) i).trans

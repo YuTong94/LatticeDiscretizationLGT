@@ -99,7 +99,7 @@ theorem coefficients (hf : Expansion k f a) (hg : Expansion k g b)
     ∀ j ≤ k, a j = b j + if j = k then d else 0 := by
   let c (j : ℕ) := if j = k then d else 0
   have he (t : ℝ) : trunc k c t = t^k * d := by
-    simp only [trunc,c,mul_ite,mul_zero,sum_ite_eq',mem_range,Nat.lt_succ_self,if_true]
+    simp only [trunc,c,mul_ite,mul_zero,sum_ite_eq',mem_range,Nat.lt_succ_self,ite_true]
   have ht : Remainder k (trunc k (a-b-c)) := by
     have h' := h.sub (Remainder.sub hf hg)
     convert h' using 1

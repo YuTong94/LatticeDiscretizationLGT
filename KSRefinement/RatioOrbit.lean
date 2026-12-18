@@ -56,7 +56,7 @@ theorem Interaction.orbit (h : A.Regular) : Orbit S A.atRatio := by
       ‖A.atRatio (S.k*n) d - A.atRatio (p+S.k*n) d‖ ≤ C * (rate S.s)^n := by
     have h' := hC d (0,p) n
     rw [A.unique_path,A.unique_path] at h'
-    simpa only [Schedule.stage,logRatio,Bool.false_eq_true,if_false,if_true,zero_add,
+    simpa only [Schedule.stage,logRatio,Bool.false_eq_true,ite_false,ite_true,zero_add,
       Nat.sub_zero] using h'
   rw [add_mul]
   refine (norm_sub_le_norm_sub_add_norm_sub _ (A.atRatio (S.k*n) d) _).trans ?_
@@ -71,7 +71,7 @@ theorem Orbit.regular (h : Orbit S X) : (realization S X).Regular := by
   intro d _
   have hi := ((h.control d).shift S.k).rule d
   have ht := (S.transport_rule d d).app ((h.control d).rule d)
-  simpa only [realization,sub_eq_add_neg,ContinuousLinearMap.neg_apply,
+  simpa only [realization,sub_eq_add_neg,_root_.neg_apply,
     ContinuousLinearMap.id_apply] using hi.add (ht.map (-ContinuousLinearMap.id ℝ _))
 
 theorem Interaction.first_step (A : Interaction S) {r : ℕ} (hr : r < S.k)
@@ -106,7 +106,7 @@ theorem Orbit.realizes (h : Orbit S X) : (realization S X).atRatio = X := by
   · rw [principal_of_gaussian d hd,principal_value,h.gaussian]
     rfl
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     by_cases hr : r < S.k
     · rw [Interaction.first_step _ hr d hd]
       rfl

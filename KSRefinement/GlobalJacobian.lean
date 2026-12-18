@@ -35,7 +35,7 @@ theorem inverse_rows (hw : ‖w‖ < u) :
     let p := finePos N T k
     let J := jacobian (fromMorse d f x) w
     ExpRows p p d.ρ (2*d.inverse) J ∧ ExpRows p p d.ρ (2*d.inverse) Jᵀ := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hs := hv.2.solve d.window (hw.trans h.room)
   have he := (hv.2.inverse_derivative d.window hs.1).1
   rw [hs.2.1] at he

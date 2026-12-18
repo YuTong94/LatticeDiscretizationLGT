@@ -48,8 +48,8 @@ theorem image_compare {p : Y → X} {q : Z → X} (hp : Measurable p) (hq : Meas
     {w : X → ℝ} (hw : Score w) (hg : Score g)
     (h : ∀ z, w (q z) ≤ g z + L) :
     (∫ x, w x ∂μ.map p) ≤ (∫ z, g z ∂ν) + L + 2*ε := by
-  letI := isProbabilityMeasure_map (μ := μ) hp.aemeasurable
-  letI := isProbabilityMeasure_map (μ := ν) hq.aemeasurable
+  let := (Measure.isProbabilityMeasure_map_iff (μ := μ) hp.aemeasurable).2 inferInstance
+  let := (Measure.isProbabilityMeasure_map_iff (μ := ν) hq.aemeasurable).2 inferInstance
   have he := (le_abs_self _).trans
     (Comparison.integral_le_two_tv (μ.map p) (ν.map q) hw.meas hw.abs)
   rw [integral_map hq.aemeasurable hw.meas.aestronglyMeasurable] at he
@@ -57,7 +57,7 @@ theorem image_compare {p : Y → X} {q : Z → X} (hp : Measurable p) (hq : Meas
     ((hg.integrable ν).add (integrable_const L)) h
   simp only [Pi.add_apply,Function.comp_apply] at hs
   rw [integral_add (hg.integrable ν) (integrable_const L),integral_const] at hs
-  simp only [measureReal_univ_eq_one,one_smul] at hs
+  simp only [probReal_univ,one_smul] at hs
   linarith only [he,hs,ht]
 
 variable [StandardBorelSpace Y] [Nonempty Y]
@@ -94,10 +94,10 @@ theorem fiber_compare {p : Y → X} {q : Z → X} (hp : Measurable p) (hq : Meas
       fun x => (hfib x).expectation (κ x) (hfib x).bound⟩
   have heq : (∫ x, w x ∂μ.map p) = ∫ y, f y ∂μ := by
     unfold w κ
-    rw [← Measure.integral_compProd (hφ.integrable _),compProd_map_condDistrib aemeasurable_id,
+    rw [← Measure.integral_compProd (hφ.integrable _),compProd_map_condDistrib hp.aemeasurable aemeasurable_id,
       integral_map (hp.prodMk measurable_id).aemeasurable hφ.meas.aestronglyMeasurable]
     apply integral_congr_ae
-    filter_upwards [show ∀ᵐ y ∂μ, y ∉ E from measure_zero_iff_ae_nmem.mp h₀] with y hy
+    filter_upwards [show ∀ᵐ y ∂μ, y ∉ E from measure_eq_zero_iff_ae_notMem.mp h₀] with y hy
     exact indicator_of_mem (show (p y,id y) ∈ D from ⟨rfl,hy⟩) _
   rw [← heq]
   apply image_compare hp hq ht hw hg
@@ -107,7 +107,7 @@ theorem fiber_compare {p : Y → X} {q : Z → X} (hp : Measurable p) (hq : Meas
   by_cases hy : (q z,y) ∈ D
   · have hh : good y := by_contra fun hn => hy.2 (he hn)
     exact (indicator_of_mem hy _).trans_le (hh z hy.1)
-  exact (indicator_of_not_mem hy _).trans_le (add_nonneg (hg.nonneg _) hl)
+  exact (indicator_of_notMem hy _).trans_le (add_nonneg (hg.nonneg _) hl)
 
 end Score
 end KS.Transport

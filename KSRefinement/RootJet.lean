@@ -19,7 +19,7 @@ def rootCost : KernelCost := ⟨Q.d.η,Q.d.root,Q.d.rate,Q.d.root_pos.le⟩
 
 theorem root_smooth (hu : Q.near U) (hv : ‖v‖ < Q.domainRadius) (m n : ℕ)
     (i j : Source N T k) : ContDiffAt ℝ n (fun z => Q.root m U z i j) v := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   exact contDiffAt_pi.mp ((Q.center_control hu m).2.root_smooth
     (hv.trans_le Q.P.top.inner_range) n) (i,j)
 
@@ -31,7 +31,7 @@ theorem root_jet (hA : A.Regular) (hR : Q.R.Adequate) (n : ℕ) :
   | zero =>
     refine ⟨Q.rootCost,?_⟩
     intro N T _ _ m U hu v hv i j
-    letI := fineMetric N T k
+    let := fineMetric N T k
     have hs : ExpRows (finePos N T k) (finePos N T k) Q.d.η Q.d.root (Q.root m U v) :=
       ((Q.center_control hu m).2.roots v (hv.le.trans Q.P.top.inner_range)).rows
     refine AtBound.zero (by simpa using Q.root_smooth hu hv m 0 i j) ?_
@@ -43,7 +43,7 @@ theorem root_jet (hA : A.Regular) (hR : Q.R.Adequate) (n : ℕ) :
     obtain ⟨V,hV⟩ := cell_profile k
     refine ⟨a.rootStep b Q.rootCost V n Q.d.decay Q.d.paired.le,?_⟩
     intro N T _ _ m U hu v hv
-    letI := fineMetric N T k
+    let := fineMetric N T k
     have hs := (Q.center_control hu m).2
     have hh : V.Controls (id : Source N T k → Source N T k) :=
       fun θ hθ i => (hV N T).1 θ hθ (finePos N T k i)

@@ -48,7 +48,7 @@ theorem TransportTangent.law (h : TransportTangent c r) : ResponseLaw c r := by
   · rw [hv]
     exact h (S := S.withWeight hp hl) hc hr m d hd v x hx
   subst v
-  simp only [tangent_zero,map_zero,ContinuousMultilinearMap.zero_apply]
+  simp only [tangent_zero,map_zero,_root_.zero_apply]
   exact tendsto_const_nhds
 
 theorem InitialJets.construct_of_tangents {v : Jets} (h : InitialJets S v)

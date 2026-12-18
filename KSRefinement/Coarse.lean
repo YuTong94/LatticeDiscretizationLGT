@@ -166,10 +166,10 @@ theorem CoarseData.tv {μ : Measure X} {ν : Measure Z} [IsProbabilityMeasure μ
     (D : CoarseData H r x y μ ν p q) (hp : Measurable p) (hq : Measurable q)
     (hc : CoeffBound H C) (ht : TailBound P t) (hy : t ≤ y) :
     Comparison.tv (μ.map p) (ν.map q) ≤ lawCost P.A C P.c x y := by
-  letI := D.first.prob
-  letI := D.second.prob
-  letI : IsProbabilityMeasure (D.first.law.map p) := isProbabilityMeasure_map hp.aemeasurable
-  letI : IsProbabilityMeasure (D.second.law.map q) := isProbabilityMeasure_map hq.aemeasurable
+  let := D.first.prob
+  let := D.second.prob
+  let : IsProbabilityMeasure (D.first.law.map p) := (Measure.isProbabilityMeasure_map_iff hp.aemeasurable).2 inferInstance
+  let : IsProbabilityMeasure (D.second.law.map q) := (Measure.isProbabilityMeasure_map_iff hq.aemeasurable).2 inferInstance
   have heq : P.A/2*exp (-2*y) + P.A*C*exp (4*y-(x-y)/8) + P.A/2*exp (-2*y)
       = logCost P.A C x y := by unfold logCost; ring
   have hn := logCost_nonneg (x := x) (y := y) P.hA hc.1

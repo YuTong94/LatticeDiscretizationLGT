@@ -70,7 +70,8 @@ theorem normalized (t : ℝ) :
     (cond (Q.freeLaw m W b t) univ).map (inserted N T k) =
       (cond (Q.freeLaw m U b t) univ).map (carried N T k g) := by
   rw [ProbabilityTheory.cond,ProbabilityTheory.cond,Measure.restrict_univ,Measure.restrict_univ,
-    Measure.map_smul,Measure.map_smul,h.total,h.free_map]
+    Measure.map_smul _ inserted_measurable.aemeasurable,
+    Measure.map_smul _ carried_measurable.aemeasurable,h.total,h.free_map]
 
 end GaugePair
 end KS.Tile.ShellChart

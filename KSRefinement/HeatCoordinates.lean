@@ -64,7 +64,7 @@ theorem row_coeff (ht : 0 < t) (U : Config N) (i : ℕ) :
     change conj (B.K t (U,V)) = B.K t (U,V)
     rw [← B.real_k ht,Complex.conj_ofReal]
   rw [← inner_conj_symm,← B.lift i,← avg_inner,hr,← Kernel.apply,← B.at_pos ht,
-    B.diagonal_action ht.le,ContinuousMap.smul_apply,smul_eq_mul,map_mul,Complex.conj_ofReal]
+    B.diagonal_action ht.le,_root_.smul_apply,smul_eq_mul,map_mul,Complex.conj_ofReal]
 
 theorem row_evolution (hs : 0 < s) (ht : 0 < t) (U : Config N) :
     B.S t ((B.K s).curry U) = (B.K (s+t)).curry U := by

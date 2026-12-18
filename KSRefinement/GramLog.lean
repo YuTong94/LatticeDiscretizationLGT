@@ -28,7 +28,7 @@ end Decay
 namespace Flat
 variable {N T k : ℕ} [NeZero N] [NeZero T] {B : Links} {r g η C : ℝ}
 
-def targetMetric (N T : ℕ) [NeZero N] [NeZero T] : PseudoMetricSpace (Target N T) :=
+@[instance_reducible] def targetMetric (N T : ℕ) [NeZero N] [NeZero T] : PseudoMetricSpace (Target N T) :=
   PseudoMetricSpace.induced (coarsePos N T) inferInstance
 
 theorem gram_log_bounds (k : ℕ) (hg : 0 < g) :
@@ -45,7 +45,7 @@ theorem gram_log_bounds (k : ℕ) (hg : 0 < g) :
   have hp : 0 < pencilCost V g := zero_lt_one.trans_le (le_max_left ..)
   refine ⟨s,q*1/2,M*M+1,pencilCost V g,hs,ht,by positivity,hp,?_⟩
   intro N T _ _ B hb r η C hh
-  letI := targetMetric N T
+  let := targetMetric N T
   let L := baseMatrix N T k B
   obtain ⟨_,hr,hc⟩ := h N T B hb 0 (by simpa using hs.le)
   have he : Rows 1 (M*M) (L*Lᵀ) := hr.mul hc zero_le_one hm.le
@@ -66,7 +66,7 @@ theorem HardChart.rect_log (h : HardChart N T k B r g η C)
     letI := fineMetric N T k
     LogBounds η (1/2) 2 (1+liftMatrix (baseMatrix N T k B)
       (hardSection N T k B) (hard N T k B) z) := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   exact small_log h.chart.decay.le (h.chart.rows _ hz) (h.chart.columns _ hz)
 
 end Flat

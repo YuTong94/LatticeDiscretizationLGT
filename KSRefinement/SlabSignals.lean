@@ -29,7 +29,7 @@ theorem signal_sum (hc : Short c) (hN : 0 < N) (ha : Slab.boundedField A)
     HasSum (fun b => A b • channel N c b x i) (signal N c A x i) := by
   obtain ⟨M,hM,h⟩ := ha
   refine Summable.hasSum ?_
-  refine Summable.of_norm_bounded _ (((weight_sum hc.1 N x).mul_left (curveCost c)).mul_left M)
+  refine Summable.of_norm_bounded (((weight_sum hc.1 N x).mul_left (curveCost c)).mul_left M)
     (fun b => ?_)
   change ‖A b • channel N c b x i‖ ≤ _
   refine (norm_smul (A b) (channel N c b x i)).le.trans ?_

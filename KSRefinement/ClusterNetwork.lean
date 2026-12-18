@@ -65,7 +65,7 @@ private theorem start (hm : 0 ≤ μ) (v : V) : M.Built D μ {v} := by
     rintro ⟨k,w,hw,i,hi⟩
     obtain rfl := mem_singleton.mp hw
     exact ⟨i,Subtype.ext hi⟩
-  letI : Nonempty (M.Used {v}) := Nonempty.map u inferInstance
+  let : Nonempty (M.Used {v}) := Nonempty.map u inferInstance
   let P := Formula.atom D μ I v
   refine ⟨inferInstance,P.restrict hm hu,fun f x => ?_,fun f => ?_⟩
   · rw [product,prod_singleton]
@@ -77,7 +77,7 @@ private theorem grow (hm : 0 ≤ μ) {s : Finset V} (hs : M.Built D μ s)
     (v : V) (hv : v ∉ s) (h : ∃ w ∈ s, ∃ i j, M.leg v i = M.leg w j) :
     M.Built D μ (insert v s) := by
   obtain ⟨hne,Q,hQ,hb⟩ := hs
-  letI : Nonempty (M.Used (insert v s)) := Nonempty.map (M.enlarge s v) hne
+  let : Nonempty (M.Used (insert v s)) := Nonempty.map (M.enlarge s v) hne
   let P := Formula.atom D μ I v
   have ho := M.overlap s v h
   refine ⟨inferInstance,P.join Q hm ho,fun f x => ?_,fun f => ?_⟩
@@ -103,7 +103,7 @@ private theorem all (hm : 0 ≤ μ) : M.Built D μ univ := by
         rw [he,card_univ] at hc
         omega
       obtain ⟨v,hv,h⟩ := M.connected s (card_pos.mp (by omega)) ne
-      exact ⟨insert v s,by rw [card_insert_of_not_mem hv,hc],M.grow D hm hs v hv h⟩
+      exact ⟨insert v s,by rw [card_insert_of_notMem hv,hc],M.grow D hm hs v hv h⟩
   have he := Nat.sub_add_cancel (Fintype.card_pos (α := V))
   obtain ⟨s,hc,hs⟩ := aux (Fintype.card V-1) he.le
   rwa [eq_univ_of_card s (hc.trans he)] at hs
@@ -142,7 +142,7 @@ theorem estimate (hm : 0 ≤ μ) (out : L → K) (f : ∀ v, Array X (I v))
   have hh : Bound D μ (M.product D μ univ g) (∏ v, A v) := by
     rw [← hP]
     apply (P.run g).bounded.mono
-    exact (hb g).trans (prod_le_prod (fun _ _ => norm_nonneg _) fun v _ =>
+    exact (hb g).trans (prod_le_prod₀ (fun _ _ => norm_nonneg _) fun v _ =>
       Kernel.norm_le (h v))
   exact ⟨hh.select_sum hm out (Classical.choice ‹Nonempty L›),hh.contract hm out⟩
 

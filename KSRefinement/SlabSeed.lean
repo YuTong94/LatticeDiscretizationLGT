@@ -34,7 +34,7 @@ theorem log_periodic (P : Config N → Fields N) (hg : 0 < G) (ha : 0 < a) (d c 
     log (slabWeight (kernel d G a c P) U) =
       T * Collar.normLog N d (G*a) c - seriesValue (G*a) ((energies c P).total U) := by
   have hpos (V W) : 0 < kernel d G a c P V W := exp_pos _
-  rw [slabWeight,Real.log_prod _ _ (fun j _ => (hpos _ _).ne')]
+  rw [slabWeight,Real.log_prod (fun j _ => (hpos _ _).ne')]
   simp_rw [log_series P hg ha,seriesValue,Coefficients.total,mul_sum]
   rw [sum_sub_distrib,sum_const,card_univ,ZMod.card,nsmul_eq_mul,sum_comm]
 

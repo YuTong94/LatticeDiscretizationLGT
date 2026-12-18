@@ -72,7 +72,7 @@ theorem momentum_difference (h : Match x y R p q) (hp : Within p) (hq : Within q
       ((h.velocity hp hq hR).center (by positivity) i)
   change |Flat.componentL j (momentum p (x,i) * star (p.2.1 (x,i))) -
     Flat.componentL j (momentum q (y,i) * star (q.2.1 (y,i)))| ≤ _
-  rw [h.final.center hR,← map_sub,← sub_mul]
+  rw [h.final.center hR,← map_sub,← sub_mul,Flat.componentL_eq]
   refine (Axial.tangent_le j _).trans ?_
   rw [norm_mul,norm_star]
   exact (mul_le_mul_of_nonneg_left

@@ -23,7 +23,7 @@ theorem Positive.section_at (hp : Positive (Function.uncurry p)) (a : A) :
 theorem Draw.scalar {p : A → ℝ → ℝ} (hp : Positive (Function.uncurry p))
     {D : ℝ} (h : ∀ a, RatioBound (p a) D) {t : ℝ≥0} (ht : t ≠ 0) (hd : 0 ≤ D) :
     Draw (gaussianReal 0 t) p (fun x y => |y-x| ≤ D*t) := by
-  letI : ∀ a, IsProbabilityMeasure (weighted (gaussianReal 0 t) (p a)) :=
+  let : ∀ a, IsProbabilityMeasure (weighted (gaussianReal 0 t) (p a)) :=
     fun a => (hp.section_at a).prob _
   have H := KS.Quantile.scalar hp h ht hd
   exact ⟨H.draw,H.measurable_draw,H.preserves,H.deviation⟩
@@ -33,9 +33,9 @@ variable [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
 theorem Draw.trivial [Subsingleton X] (hp : Positive (Function.uncurry p)) (hr : ∀ x, R x x) :
     Draw μ p R := by
   refine ⟨fun _ => id,measurable_snd,fun a => ?_,fun _ => hr⟩
-  letI := (hp.section_at a).prob μ
+  let := (hp.section_at a).prob μ
   refine preserves_of_test measurable_id fun g _ => ?_
-  letI : Nonempty X := Measure.nonempty_of_neZero μ
+  let : Nonempty X := Measure.nonempty_of_neZero μ
   let x := Classical.arbitrary X
   have he : g = fun _ => g x := funext fun y => congrArg g (Subsingleton.elim y x)
   rw [he]

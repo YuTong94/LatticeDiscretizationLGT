@@ -92,18 +92,18 @@ theorem Envelope.reverse_walk (hf : Envelope f x C r) (d : Diffusive t r)
 
 theorem Envelope.line_bound (hf : Envelope f x C r) (d : Diffusive t r)
     (ha : step a) (hC : 0 ≤ C) :
-    Envelope (NormedSpace.exp ℝ (t • line a) f) x (C*walkCost^2) r := by
+    Envelope (NormedSpace.exp (t • line a) f) x (C*walkCost^2) r := by
   intro y
   have := walkCost_pos
-  rw [line_exp,ContinuousLinearMap.mul_apply]
+  rw [line_exp,mul_apply_eq_comp]
   apply (d.forward_estimate (C := C*walkCost*exp (r*cells y x)) a (by positivity) (hf.reverse_walk d ha hC y)).trans_eq
   ring
 
 theorem Envelope.line_gradient (hf : Envelope f x C r) (d : Diffusive t r)
     (ha : step a) (hC : 0 ≤ C) :
-    r*t*|(increment a * NormedSpace.exp ℝ (t • line a)) f x| ≤ C*walkCost^2 := by
+    r*t*|(increment a * NormedSpace.exp (t • line a)) f x| ≤ C*walkCost^2 := by
   have := walkCost_pos
-  rw [line_exp,← mul_assoc,ContinuousLinearMap.mul_apply]
+  rw [line_exp,← mul_assoc,mul_apply_eq_comp]
   apply (d.forward_derivative (C := C*walkCost*exp (r*cells x x)) a (by positivity) (hf.reverse_walk d ha hC x)).trans_eq
   rw [cells_self,mul_zero,exp_zero]
   ring

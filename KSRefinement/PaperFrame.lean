@@ -24,19 +24,18 @@ theorem rotation_deriv (j : Fin 3) :
     rw [neg_zero]
     exact circle_deriv _
   have h := h₀.scomp (𝕜 := ℝ) (0 : ℝ) (hasDerivAt_neg' (0:ℝ))
-  simpa only [neg_zero,Function.comp_def,smul_smul,neg_mul,one_mul] using h
+  simpa only [neg_zero,Function.comp_def,smul_smul,neg_mul,one_mul] using! h
 
 theorem tangent_frame {x : Q} (hx : x.re = 0) :
     x = ∑ j, (4 * ⟪x,generator j⟫) • generator j := by
   ext <;> norm_num [Fin.sum_univ_succ,generator,Fin.rev,axisQ,Quaternion.inner_def,
-    Quaternion.mul_re,hx] <;> ring
+    Quaternion.re_mul,hx] <;> ring
 
 theorem frame (q : SU2) (x : Q) (hx : ⟪(q:Q),x⟫ = 0) :
     x = ∑ j, (4 * ⟪x,generator j * (q:Q)⟫) • (generator j * (q:Q)) := by
   have ha : (x * star (q:Q)).re = 0 := (real_inner_comm _ _).trans hx
   have he := congrArg (· * (q:Q)) (tangent_frame ha)
-  dsimp only at he
-  rw [mul_assoc,unitary.star_mul_self_of_mem q.property,mul_one,Finset.sum_mul] at he
+  rw [mul_assoc,Unitary.star_mul_self_of_mem q.property,mul_one,Finset.sum_mul] at he
   refine he.trans (Finset.sum_congr rfl ?_)
   intro j _
   rw [smul_mul_assoc,Quaternion.inner_def,Quaternion.inner_def,star_mul,mul_assoc]
@@ -53,7 +52,7 @@ theorem direction_tangent (e : Energy.Link n) (j : Fin 3) (U : Config n) :
   split
   · rw [real_inner_comm,Quaternion.inner_def,mul_assoc]
     change (generator j * ((U d.1 d.2:Q) * star (U d.1 d.2:Q))).re = 0
-    rw [unitary.mul_star_self_of_mem (U d.1 d.2).property,mul_one,generator_re]
+    rw [Unitary.mul_star_self_of_mem (U d.1 d.2).property,mul_one,generator_re]
   · rw [inner_zero_right]
 
 variable [NeZero n]

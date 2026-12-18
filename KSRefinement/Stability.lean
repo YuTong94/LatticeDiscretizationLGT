@@ -1,4 +1,4 @@
-import Mathlib.Data.Complex.Exponential
+import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
@@ -27,8 +27,10 @@ private theorem amplitude_aux {A : ℝ} (hA : 1 ≤ A) (k : ℕ) :
   have hp : 0 < A := by linarith
   positivity
 
-theorem amplitude_pos {A : ℝ} (hA : 1 ≤ A) : 0 < amplitude A :=
-  amplitude_aux hA _
+theorem amplitude_pos {A : ℝ} (hA : 1 ≤ A) : 0 < amplitude A := by
+  unfold amplitude
+  generalize (1000000 : ℕ) = k
+  exact amplitude_aux hA k
 
 /-- Keep the power symbolic to avoid expanding the large integer exponent. -/
 private theorem prefactor {A M z : ℝ} (k : ℕ) (hA : 1 ≤ A)
@@ -43,7 +45,7 @@ private theorem prefactor {A M z : ℝ} (k : ℕ) (hA : 1 ≤ A)
     rw [add_mul, one_mul]
     exact add_le_add hone hm
   have hpow := pow_le_pow_left₀ (by linarith : 0 ≤ 1 + M) hbase k
-  rw [mul_pow, ← Real.exp_nat_mul] at hpow
+  rw [mul_pow, ← Real.exp_natCast_mul] at hpow
   have hlin : 10 * z ≤ exp ((k : ℝ) * (10 * z)) := by
     have hle := le_mul_of_one_le_left (by positivity : 0 ≤ 10 * z) hk
     exact (hle.trans (le_add_of_nonneg_right zero_le_one)).trans (Real.add_one_le_exp _)

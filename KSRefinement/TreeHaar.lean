@@ -34,9 +34,9 @@ theorem cont_insertFree (N T s : ℕ) : Continuous (insertFree (N := N) (T := T)
   apply (chart N T).cont_back.comp
   refine continuous_pi fun e => ?_
   by_cases h : isTree s e
-  · simp only [dif_pos h]
+  · simp only [dite_eq_left h]
     exact continuous_const
-  simp only [dif_neg h]
+  simp only [dite_eq_right h]
   exact continuous_apply _
 
 def leftFrame (s : ℕ) (X : Bond N T → SU2) (e : Bond N T) :=
@@ -60,8 +60,8 @@ theorem reinsert (hs : 0 < s) (hn : s ∣ N) (ht : s ∣ T) (U : SpaceTime N T) 
   rw [insertFree,(chart N T).read_pack]
   funext e
   by_cases h : isTree s e
-  · rw [dif_pos h,chart_tree hs hn ht U e h]
-  rw [dif_neg h]
+  · rw [dite_eq_left h,chart_tree hs hn ht U e h]
+  rw [dite_eq_right h]
   rfl
 
 theorem free_fixed (hs : 0 < s) (hn : s ∣ N) (ht : s ∣ T) (X : FreeLinks N T s) :
@@ -70,14 +70,14 @@ theorem free_fixed (hs : 0 < s) (hn : s ∣ N) (ht : s ∣ T) (X : FreeLinks N T
   have he : isTree s (project N T x,i) :=
     (isTree_of_project hs hn ht (project_site _) i).mpr hi
   change (chart N T).read (insertFree X) (project N T x,i) = 1
-  rw [insertFree,(chart N T).read_pack,dif_pos he]
+  rw [insertFree,(chart N T).read_pack,dite_eq_left he]
 
 theorem take_insert (hs : 0 < s) (hn : s ∣ N) (ht : s ∣ T) (X : FreeLinks N T s) :
     takeFree s (insertFree X) = X := by
   have he : gridFix s (insertFree X) = insertFree X := by
     rw [gridFix,fixed_eq hs (free_fixed hs hn ht X),sample_lift]
   funext i
-  rw [takeFree,he,free,insertFree,(chart N T).read_pack,dif_neg i.2]
+  rw [takeFree,he,free,insertFree,(chart N T).read_pack,dite_eq_right i.2]
 
 theorem frame_dep (hs : 0 < s) (hn : s ∣ N) (ht : s ∣ T)
     (X Y : Bond N T → SU2) (he : ∀ i, isTree s i → X i = Y i) :
@@ -89,12 +89,12 @@ theorem free_update (hs : 0 < s) (hn : s ∣ N) (ht : s ∣ T) :
     takeFree (N := N) (T := T) s =
       free (isTree s) ∘ update (isTree s) (leftFrame s) (rightFrame s) ∘ (chart N T).read := by
     funext U i
-    simp only [Function.comp_apply,takeFree,free,update,mix,if_neg i.2,Pi.mul_apply,
+    simp only [Function.comp_apply,takeFree,free,update,mix,ite_eq_right i.2,Pi.mul_apply,
       leftFrame,rightFrame,(chart N T).pack_read,chart_site,grid_lift hs hn ht,fixed,Axial.gauge]
 
 theorem free_haar (hs : 0 < s) (hn : s ∣ N) (ht : s ∣ T) :
     MeasurePreserving (takeFree (N := N) (T := T) s) (productHaar N T) (RP.Cut.law (Free N T s)) := by
-  letI := product_left N T
+  let := product_left N T
   have hp := update_preserves (isTree s) (leftFrame_cont s N T) (rightFrame_cont s N T)
     (frame_dep hs hn ht)
   rw [free_update hs hn ht]

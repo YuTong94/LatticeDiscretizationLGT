@@ -29,7 +29,7 @@ theorem q_right (u v a : SU2) : q (u*a) (v*a) = q u v := by
 
 theorem q_inv (u v : SU2) : q u⁻¹ v⁻¹ = q u v := by
   rw [← q_right _ _ v,inv_mul_cancel,← q_left _ _ u⁻¹]
-  simp [q,cost_inv]
+  simp [q]
   exact q_symm v u
 
 theorem q_triangle (u v w : SU2) : q u w ≤ 2*(q u v + q v w) := by

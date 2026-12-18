@@ -37,14 +37,14 @@ theorem open_approx (hs : IsOpen s) (hc : Continuous V) (hp : ∀ x, 0 ≤ V x) 
     intro x
     by_cases hx : x ∈ s
     · have hd : 0 < infDist x sᶜ :=
-        (hs.isClosed_compl.not_mem_iff_infDist_pos he).mp (not_not.mpr hx)
+        (hs.isClosed_compl.notMem_iff_infDist_pos he).mp (not_not.mpr hx)
       obtain ⟨n,hn⟩ := exists_nat_gt (1 / infDist x sᶜ)
       filter_upwards [eventually_ge_atTop n] with m hm
       have hh : 1 ≤ m * infDist x sᶜ :=
         (div_le_iff₀ hd).mp (hn.le.trans (Nat.cast_le.mpr hm))
       unfold W
       rw [min_eq_left hh,one_mul,indicator_of_mem hx]
-    exact Eventually.of_forall fun n => (hz n x hx).trans (indicator_of_not_mem hx V).symm
+    exact Eventually.of_forall fun n => (hz n x hx).trans (indicator_of_notMem hx V).symm
   have hall (x : X) : x ∈ s := Classical.byContradiction fun h => he ⟨x,h⟩
   exact ⟨fun _ => V,fun _ => hc,fun _ => hp,fun _ x hx => False.elim (hx (hall x)),
     fun _ => monotone_const,fun x => Eventually.of_forall fun _ => (indicator_of_mem (hall x) V).symm⟩

@@ -36,7 +36,7 @@ theorem survival (ht : 0 < t) (U : Config N)
   obtain ⟨j,hj⟩ := (B.global_error P ht hε).exists
   have h := (Complex.abs_re_le_norm _).trans (((B.S t 1 -
     (P.alternate a (stepTime t j))^[j+1] 1).norm_coe_le_norm U).trans (hj 1))
-  rw [ContinuousMap.sub_apply,Complex.sub_re,norm_one,mul_one] at h
+  rw [_root_.sub_apply,Complex.sub_re,norm_one,mul_one] at h
   linarith only [(abs_le.mp h).2,P.step_average a ht U hb j]
 
 theorem damp_shift (hr : 0 ≤ r) (hv : 2*r ≤ t*(4/(G*a^2))) (U V : Config N) :

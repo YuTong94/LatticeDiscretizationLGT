@@ -26,7 +26,7 @@ theorem growth_bound (k : Scale K) (hab : a ≤ b) :
   have ht := sub_nonneg.mpr hab
   have hh : 8 ≤ Real.exp 8 := by linarith only [Real.add_one_le_exp 8]
   refine (pow_le_pow_left₀ (by norm_num) hh _).trans ?_
-  rw [← Real.exp_nat_mul,growth,Real.exp_le_exp,mul_comm]
+  rw [← Real.exp_natCast_mul,growth,Real.exp_le_exp,mul_comm]
   exact mul_le_mul_of_nonneg_left (Nat.ceil_lt_add_one (by positivity)).le (by norm_num)
 
 namespace Window

@@ -41,7 +41,7 @@ theorem step_continuous (a t : ℝ) : Continuous (uncurry (P.electricStep a t)) 
     (continuous_const.mul ((potential_cont G a).comp continuous_fst)).rexp).mul (P.continuous_k t)
 
 theorem product_continuous (a t : ℝ) (j : ℕ) : Continuous (uncurry (P.product a t j)) := by
-  letI := Projection.config_probability N
+  let := Projection.config_probability N
   exact continuous_power (P.step_continuous a t) _
 
 theorem step_apply (a : ℝ) (ht : 0 < t) (f : CF N) (U : Config N) :
@@ -51,7 +51,7 @@ theorem step_apply (a : ℝ) (ht : 0 < t) (f : CF N) (U : Config N) :
 
 theorem product_apply (a : ℝ) (ht : 0 < t) {j : ℕ} (hj : 0 < j) (f : CF N) (U : Config N) :
     (P.alternate a t)^[j] f U = ∫ V, (P.product a t j U V:ℂ) * f V ∂spatialHaar N := by
-  letI := Projection.config_probability N
+  let := Projection.config_probability N
   induction j,hj using Nat.le_induction generalizing f with
   | base => exact P.step_apply a ht f U
   | succ j hj ih =>

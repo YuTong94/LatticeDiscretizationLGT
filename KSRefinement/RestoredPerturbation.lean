@@ -40,7 +40,7 @@ theorem quadratic_error (m i : ℕ) (p q : ChartData N T k) :
     ((D x).le_opNorm y).trans (mul_le_mul_of_nonneg_right ((D.le_opNorm x).trans
       (mul_le_mul_of_nonneg_right (ht.jets N T m i).2 (norm_nonneg _))) (norm_nonneg _))
   have he : D p p - D q q = D (p-q) p + D q (p-q) := by
-    rw [map_sub,map_sub,ContinuousLinearMap.sub_apply]
+    rw [map_sub,map_sub,_root_.sub_apply]
     abel
   unfold quadraticAngle
   rw [← smul_sub,norm_smul,Real.norm_eq_abs,abs_of_pos (by norm_num : 0 < (2:ℝ)⁻¹)]

@@ -30,7 +30,7 @@ theorem cost_relative (V W : Config N) (e : Link N) :
 
 omit [NeZero N] in
 theorem relative_cont (V : Config N) (e : Link N) : Continuous (fun W => relative V W e) :=
-  ((continuous_apply e.2).comp (continuous_apply e.1)).mul continuous_const
+  ((continuous_apply e.2).comp (continuous_apply e.1)).fun_mul continuous_const
 
 def product (b : ℝ) (V W : Config N) : ℝ := ∏ e : Link N, bump b (relative V W e)
 
@@ -51,22 +51,22 @@ theorem one (hb : 0 < b) (V W : Config N) (h : ∀ e, Axial.cost (relative V W e
     product b V W = 1 := prod_eq_one fun e _ => inner hb (h e)
 
 theorem prod_cont (b : ℝ) (V : Config N) : Continuous (product b V) :=
-  continuous_finset_prod _ fun e _ =>
-    (smooth b 0).continuous.comp (continuous_subtype_val.comp (relative_cont V e))
+  continuous_finsetProd _ fun e _ =>
+    (smooth b 0).continuous.comp (continuous_subtypeVal.comp (relative_cont V e))
 
 theorem rest_cont (b : ℝ) (V : Config N) (e : Link N) : Continuous (rest b V e) :=
-  continuous_finset_prod _ fun l _ =>
-    (smooth b 0).continuous.comp (continuous_subtype_val.comp (relative_cont V l))
+  continuous_finsetProd _ fun l _ =>
+    (smooth b 0).continuous.comp (continuous_subtypeVal.comp (relative_cont V l))
 
 theorem rest_turn (b : ℝ) (V W : Config N) (e : Link N) (j : Fin 3) (z : ℝ) :
     rest b V e (turn e j z W) = rest b V e W := by
   refine prod_congr rfl fun l hl => ?_
-  simp only [relative,turn,if_neg (mem_erase.mp hl).1]
+  simp only [relative,turn,ite_eq_right (mem_erase.mp hl).1]
 
 theorem rest_take (b : ℝ) (V W Z : Config N) (e : Link N) :
     rest b V e (Bond.take e W Z) = rest b V e W := by
   refine prod_congr rfl fun l hl => ?_
-  simp only [relative,Bond.take,if_neg (mem_erase.mp hl).1]
+  simp only [relative,Bond.take,ite_eq_right (mem_erase.mp hl).1]
 
 theorem take_eq (hb : 0 < b) (V W Z : Config N) (e : Link N)
     (h : Axial.cost (relative V Z e) ≤ b) :
@@ -77,7 +77,7 @@ theorem take_eq (hb : 0 < b) (V W Z : Config N) (e : Link N)
 omit [NeZero N] in
 theorem turn_relative (V W : Config N) (e : Link N) (j : Fin 3) (z : ℝ) :
     (relative V (turn e j z W) e : Q) = circle j z * (relative V W e : Q) := by
-  simp only [relative,turn,if_true,mul_assoc,Submonoid.coe_mul]
+  simp only [relative,turn,ite_true,mul_assoc,Submonoid.coe_mul]
 
 theorem turn_deriv (b : ℝ) (V W : Config N) (e : Link N) (j : Fin 3) {F : Q → ℝ}
     (h : ContDiff ℝ 1 F) :
@@ -104,10 +104,10 @@ theorem regular (b : ℝ) (V : Config N) : Regular (product b V) := by
   refine ⟨prod_cont _ _,fun e j => ?_,fun e j => ?_,fun e j W => ?_,fun e j W => ?_⟩
   · rw [first]
     exact (rest_cont b V e).mul ((smooth_jet j (smooth b) 0).continuous.comp
-      (continuous_subtype_val.comp (relative_cont V e)))
+      (continuous_subtypeVal.comp (relative_cont V e)))
   · rw [second]
     exact (rest_cont b V e).mul ((smooth_jet j (smooth_jet j (smooth b)) 0).continuous.comp
-      (continuous_subtype_val.comp (relative_cont V e)))
+      (continuous_subtypeVal.comp (relative_cont V e)))
   · simp only [factor _ _ _ e]
     exact (turn_deriv b V W e j (smooth b 1)).differentiableAt
   · rw [first]

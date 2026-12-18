@@ -9,6 +9,7 @@ exact fine parallel transport along every coarse link.
 -/
 noncomputable section
 namespace KS.SpatialFlow.Local
+attribute [local irreducible] cutTime
 open Wilson WilsonHeat SpatialHeat Cube
 open scoped Classical
 set_option synthInstance.maxSize 4096

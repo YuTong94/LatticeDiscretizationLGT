@@ -45,7 +45,7 @@ theorem collect_children (k : ℕ) (f : Site → ℝ) :
       ∑ u : Child (2^k), f (Cover.anchor u) := by
   rw [collectAt,← (Flat.locate_bijective (N := N) (T := T) (s := 2^k)).sum_comp,
     Fintype.sum_prod_type]
-  simp only [locate_root,sum_ite_eq',mem_univ,if_true,locate_site]
+  simp only [locate_root,sum_ite_eq',mem_univ,ite_true,locate_site]
 
 theorem tangent_children (c : ℝ) (k m i : ℕ) (hμ : 0 < μ) (d : Degree 5)
     (v : Space Component d) (x : LogField) :

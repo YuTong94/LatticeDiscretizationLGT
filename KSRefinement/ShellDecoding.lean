@@ -35,7 +35,7 @@ theorem corrected_law {μ : Measure Ω} {ν : Measure X}
     disjoint_left.mpr fun _ hx hy => hy.1 hx.1.1
   rw [← measureReal_def,hp,measureReal_union hd (hs.compl.prod he),
     measureReal_prod_prod,measureReal_prod_prod,h E he,measureReal_compl hs,
-    measureReal_univ_eq_one,measureReal_univ_eq_one,← measureReal_def]
+    probReal_univ,probReal_univ,← measureReal_def]
   ring
 
 variable {J K : Type} [Fintype J] [Fintype K] {M : Measure X} {t : ℝ≥0}
@@ -56,15 +56,14 @@ theorem decode (hm : Bounded V) (hp : 0 < M.real univ) (E : Set X) (he : Measura
     rfl
   rw [hν]
   field_simp
-  ring
 
 theorem sample (hm : Bounded V) (hp : 0 < M.real univ)
     {F : Row J → Row J} (hf : MeasurePreserving F (normals J) (tilt (law J t) V 1)) :
     MeasurePreserving (corrected (F ⁻¹' s) (g ∘ F))
       ((normals J).prod (cond M univ)) (cond M univ) := by
   have h₀ := ENNReal.toReal_pos_iff.mp hp
-  letI : IsFiniteMeasure M := ⟨h₀.2⟩
-  letI := cond_isProbabilityMeasure h₀.1.ne'
+  let : IsFiniteMeasure M := ⟨h₀.2⟩
+  let := cond_isProbabilityMeasure h₀.1.ne'
   apply corrected_law (hf.measurable h.image) (h.read.comp hf.measurable)
   intro E he
   rw [Set.preimage_comp,← Set.preimage_inter,hf.measureReal_preimage

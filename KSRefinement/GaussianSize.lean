@@ -49,7 +49,6 @@ theorem scaled_normal_le (hr : 0 < ρ) {z : R.Axes j → ℝ} (hz : ‖z‖ ≤ 
   rw [← R.limit_power]
   have := R.limit_pos j
   field_simp
-  ring
 
 theorem fresh_le (hr : 0 < ρ) (h : StepControl hA k s C μ) (hj : j < R.J)
     {z : R.Axes j → ℝ} (hz : ‖z‖ ≤ R.limit j) :
@@ -63,7 +62,6 @@ theorem fresh_le (hr : 0 < ρ) (h : StepControl hA k s C μ) (hj : j < R.J)
   apply (mul_le_mul_of_nonneg_left hu (R.side_pos _).le).trans_eq
   have := R.side_pos j
   field_simp
-  ring
 
 theorem geometric_slack (p : ℕ) (hp : p ≠ 0) {X Y : ℝ}
     (hy : 0 ≤ Y) (hx : 0 ≤ X) (hs : Y ≤ shrink * X) :

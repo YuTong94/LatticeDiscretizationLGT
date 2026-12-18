@@ -36,12 +36,12 @@ theorem derivative_limit (hs : 0 < s) (hu : Subexponential u) (hb : PeriodicBoun
   obtain ⟨r,hr,a,h⟩ := H.convergence (n := 13) hs hu hb
   have h₀ := (h m l hl 0 (by simpa using hr.le)).2
   have ht : Tendsto (fun i : ℕ => a.size * exp (-a.rate*i)) atTop (𝓝 0) := by
-    simpa only [mul_zero] using (tendsto_exp_atBot.comp
+    simpa only [mul_zero] using! (tendsto_exp_atBot.comp
       (tendsto_natCast_atTop_atTop.const_mul_atTop_of_neg (neg_lt_zero.mpr a.pos))).const_mul a.size
   apply tendsto_iff_norm_sub_tendsto_zero.mpr
   refine squeeze_zero (fun _ => norm_nonneg _) (fun i => ?_) ht
   have hd := ((hb m l hl i 0 (by simpa using hs)).lower (show p ≤ 14 by omega)).smooth
-  have he := iteratedFDeriv_add_apply' ((h₀ i).lower hp).smooth hd
+  have he := fun_iteratedFDeriv_add_apply ((h₀ i).lower hp).smooth hd
   simp only [sub_add_cancel] at he
   rw [norm_sub_rev,he,add_sub_cancel_right]
   exact (h₀ i).estimate _ hp

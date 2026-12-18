@@ -67,10 +67,10 @@ theorem Success.observation (hw : M.Success T γ F ρ c b B q K D)
     (∫ U, M.discrepancy T γ n i U ∂((M.lattice T).laws n).μ) ≤
       obsCost B (Stability.amplitude B) q (level N i) (level N j) := by
   let L := (M.lattice T).family γ
-  letI := ((M.lattice T).laws n).prob
+  let := ((M.lattice T).laws n).prob
   have hE := kept_measurable N T (hj.le.trans hi) hj' S.steps c b
   have hp := mass_of_rare hq hE hf
-  letI := cond_isProbabilityMeasure hp
+  let := cond_isProbabilityMeasure hp
   obtain ⟨s,hs,hs',hs''⟩ := hw n i j hi hj hj' hd hk
   have hB : 1 ≤ B := one_le_two.trans hb
   have hb' : 0 ≤ B := zero_le_one.trans hB

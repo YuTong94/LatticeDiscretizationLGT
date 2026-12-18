@@ -80,7 +80,7 @@ theorem slice_point (hd : d ≤ r)
     rw [← hu,← ENNReal.ofReal_mul hs,← ENNReal.ofReal_mul (mul_nonneg (mul_nonneg hs hn) hw)]
     simp only [mul_assoc]
   have hy : y ∉ sliceSet L f (ball 0 d) D univ a := fun h' => he h'.2
-  rw [indicator_of_not_mem hy,rectExtend,indicator_of_not_mem he,ENNReal.ofReal_zero,mul_zero]
+  rw [indicator_of_notMem hy,rectExtend,indicator_of_notMem he,ENNReal.ofReal_zero,mul_zero]
 
 theorem slice_integral (hp : 0 < d) (hd : d ≤ r) (hv : SliceTest d V)
     (hG : Gap g (L*Lᵀ)) (hg : 0 < g) (ht : t ≠ 0) (D : Matrix Y Y ℝ) (a : Y → ℝ) :

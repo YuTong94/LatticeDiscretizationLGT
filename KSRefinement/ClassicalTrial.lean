@@ -63,6 +63,7 @@ variable {S : Schedule}
 theorem principal_power (A : Interaction S) (r : ℕ) (U : SpaceTime N T) :
     sector S.μ (A.atRatio r principal) U = SlabTime.totalPower (2^r) S.c U := by
   rw [principal_value]
-  simp only [sector,SlabTime.gaussian_value,SlabTime.totalPower]
+  simp only [sector,SlabTime.totalPower]
+  exact Finset.sum_congr rfl fun _ _ => SlabTime.gaussian_value _ _ _ _ _ _
 
 end KS.Trial

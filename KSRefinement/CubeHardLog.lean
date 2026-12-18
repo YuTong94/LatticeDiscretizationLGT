@@ -51,7 +51,7 @@ theorem correction_derivatives (n : ℕ) :
   have hr := Q.R.valid.size.box.pos.trans_le Q.R.valid.size.outer
   refine ⟨min a (min (Q.P.σ/2/12) Q.R.r),lt_min ha (lt_min Q.small_cube hr),_,
     (source_majorant k).logCost hu (Subexponential.const zero_le_two) n,fun i p hx => ?_⟩
-  letI := fineMetric (i+1) (i+1) k
+  let := fineMetric (i+1) (i+1) k
   obtain ⟨h₁,h₂⟩ := lt_min_iff.mp hx
   obtain ⟨h₃,h₄⟩ := lt_min_iff.mp h₂
   have hh := Q.chart_lift (Q.cube_near i ((norm_fst_le p).trans h₃.le))
@@ -83,7 +83,7 @@ theorem gram_derivatives (n : ℕ) :
   have hg := (source_majorant k).productCost h.base h.base (n+1)
   refine ⟨min a (min (Q.P.σ/2/12) (b/12)),lt_min ha (lt_min Q.small_cube (by positivity)),_,
     target_majorant.logCost hg (Subexponential.const hd.le) n,fun i x hx => ?_⟩
-  letI := targetMetric (i+1) (i+1)
+  let := targetMetric (i+1) (i+1)
   obtain ⟨h₁,h₂⟩ := lt_min_iff.mp hx
   obtain ⟨h₃,h₄⟩ := lt_min_iff.mp h₂
   have hh := Q.chart_lift (Q.cube_near i h₃.le)
@@ -98,7 +98,6 @@ theorem collect_bound {E I X : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (h : ∀ i, AtBound n (fun z => f z i) y C) (x : X) :
     AtBound n (fun z => collectAt p (f z) x) y (Fintype.card I*C) := by
   refine AtBound.total (f := fun i z => if p i = x then f z i else 0) fun i => ?_
-  dsimp only
   split
   · exact h i
   exact AtBound.const (by rw [norm_zero]; exact (h i).nonneg)

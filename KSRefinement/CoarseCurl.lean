@@ -28,7 +28,7 @@ include hN
 theorem faceAverage_le (θ : Momentum) (m : Alias N) (i j : Dir) :
     ‖faceAverage θ m i j‖ ≤ 1 := by
   rw [faceAverage,norm_mul]
-  exact mul_le_one₀ (box_norm_le hN _) (norm_nonneg _) (box_norm_le hN _)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (box_norm_le hN _)).trans (box_norm_le hN _)
 
 theorem curl_average (θ : Momentum) (x : Links N) (i j : Dir) :
     coarseCurl θ (L N θ x) (i,j) = ∑ m : Alias N, (vertex N (shifted θ m):ℂ) *

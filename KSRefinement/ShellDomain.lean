@@ -55,7 +55,7 @@ theorem masses [DecidableEq J] (hm : Bounded V) (hv : Differentiable ℝ V)
     (hi : box J R ⊆ s) (hj : box K Q ⊆ b) :
     exp (-(2 * exit a * Fintype.card J)) ≤ (tilt (law J t) V 1).real s ∧
     exp (-(2 * exit a * Fintype.card K)) ≤ (law K t).real b ∧ 0 < M.real univ := by
-  letI := hm.prob (law J t) 1
+  let := hm.prob (law J t) 1
   have h₁ := (tilted_box hm hv hs hd (right_mem_Icc.mpr zero_le_one) ha he ht hr).trans
     (measureReal_mono hi)
   have h₂ := (law_box K ha he ht hq).trans (measureReal_mono hj)
@@ -70,7 +70,7 @@ theorem log_error [DecidableEq J] (hm : Bounded V) (hv : Differentiable ℝ V)
     |(-log (M.real univ)) - (-log (Z (law J t) V 1))| ≤
       2 * exit a * max (Fintype.card J : ℝ) (Fintype.card K : ℝ) := by
   obtain ⟨h₁,h₂,h₀⟩ := h.masses hm hv hs hd ht ha he hr hq hi hj
-  letI := hm.prob (law J t) 1
+  let := hm.prob (law J t) 1
   have h₁' := (exp_pos _).trans_le h₁
   have h₂' := (exp_pos _).trans_le h₂
   have eq := congrArg log (h.total hm)

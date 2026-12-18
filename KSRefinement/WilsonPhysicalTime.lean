@@ -56,7 +56,7 @@ theorem curv_gauge (U : Config N) (g : Gauge N) :
     curv (gauge g U) x = carry (g x) (curv U x) := by
   rw [curv_apply,curv_apply,square_holonomy,square_holonomy,holonomy_gauge,carry_smul,carry_sub]
   have he : carry (g x) 1 = 1 := by
-    rw [carry,mul_one,unitary.mul_star_self_of_mem (g x).property]
+    rw [carry,mul_one,Unitary.mul_star_self_of_mem (g x).property]
   rw [he]
   rfl
 

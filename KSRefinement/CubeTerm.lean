@@ -28,11 +28,11 @@ theorem axis_derivatives (hA : A.Regular) (n : ℕ) :
   obtain ⟨h₁,h₂⟩ := lt_min_iff.mp hx
   by_cases hj : j = 0
   · refine ((hp m i r x h₁).add (hq m i r x h₂)).congr (Eventually.of_forall fun y => ?_)
-    simp only [cubeTerm,axis_term,if_pos hj]
+    simp only [cubeTerm,axis_term,ite_eq_left hj]
     rfl
   have hz : ‖(0:ℝ)‖ ≤ u i + v i := by rw [norm_zero]; exact (hu.add hv).nonneg _
   refine (AtBound.const hz).congr (Eventually.of_forall fun y => ?_)
-  simp only [cubeTerm,axis_term,if_neg hj]
+  simp only [cubeTerm,axis_term,ite_eq_right hj]
 
 theorem bond_derivatives (hA : A.Regular) (n : ℕ) :
     ∃ s : ℝ, 0 < s ∧ ∃ u : ℕ → ℝ, Subexponential u ∧
@@ -54,7 +54,7 @@ theorem bond_derivatives (hA : A.Regular) (n : ℕ) :
       (h _ (mem_closedBall_zero_iff.mpr hh)) hg
   have hz : ‖(0:ℝ)‖ ≤ AtBound.compCost n C (v i) := by rw [norm_zero]; exact hu.nonneg _
   refine (AtBound.const hz).congr (Eventually.of_forall fun y => ?_)
-  simp only [cubeTerm,bond_term,if_neg hj]
+  simp only [cubeTerm,bond_term,ite_eq_right hj]
 
 theorem inherited_derivatives (hA : A.Regular) (n : ℕ) :
     ∃ s : ℝ, 0 < s ∧ ∃ u : ℕ → ℝ, Subexponential u ∧

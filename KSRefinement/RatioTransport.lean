@@ -36,7 +36,6 @@ theorem comparison_pair {ρ₀ : ℝ} (h : ∃ M : ℝ, 0 ≤ M ∧ ∀ a b m c,
     refine (LiftBound.difference (H.estimate a m 0 (fun _ => c))
       (H.estimate b m 0 (fun _ => c)) (hD a b m c) hk v).trans_eq ?_
     unfold A
-    simp only [pow_one]
     ring_nf
   rw [sum_const,card_univ,nsmul_eq_mul]
   exact le_of_eq (by ring)

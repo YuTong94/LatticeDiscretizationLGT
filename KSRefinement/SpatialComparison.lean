@@ -14,7 +14,7 @@ open SpatialHeat
 open scoped Classical
 set_option synthInstance.maxSize 4096
 variable {N M m : ℕ} [NeZero N] [NeZero M] {u v t A B E : ℝ}
-open Finset Maximal
+open Finset KS.Maximal
 variable {I : Type} [Fintype I] {f : Data N}
 
 def links (f : Data N) : Wilson.Config N :=

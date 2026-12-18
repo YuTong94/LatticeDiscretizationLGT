@@ -25,7 +25,8 @@ theorem Schedule.canonical_quadratic (S : Schedule) (m : ℕ) :
     fin_cases i
     · exact h.1 hi
     exact h.2.1 hi
-  rw [quadratic,coefficient_apply,encode,scalar,if_neg hn,mul_zero]
+  refine (coefficient_apply S.short (by positivity : 0 < 2^m) S.positive S.G.decay z).trans ?_
+  rw [encode,scalar,ite_eq_right hn,mul_zero]
 
 theorem Schedule.reweight_quadratic (S : Schedule) (hp : 0 < ν) (hl : ν ≤ S.μ) (m : ℕ) :
     reweight Cover.radius hl 2 (S.quadratic m) = (S.withWeight hp hl).quadratic m := by
@@ -45,13 +46,14 @@ theorem Schedule.axial_gaussian (S : Schedule) : AxialOrbit S S.quadraticOnly.at
     by_cases hd : d.Gaussian
     · rw [principal_of_gaussian d hd,principal_value]
       exact S.canonical_quadratic m
-    rw [quadratic_at S.quadraticOnly m d,if_neg hd]
+    rw [quadratic_at S.quadraticOnly m d,ite_eq_right hd]
     exact Canonical.zero
   intro m d z b U
   by_cases hd : d.Gaussian
-  · rw [principal_of_gaussian d hd,principal_value,gaussian_value,gaussian_value]
-    exact colorPower_gauge S.short (by positivity) z _ U
-  rw [quadratic_at S.quadraticOnly m d,if_neg hd,Axial.value S.positive,Axial.value S.positive,
+  · rw [principal_of_gaussian d hd,principal_value]
+    have h := gaussian_value S.short (by positivity : 0 < 2^m) S.positive S.G.decay z
+    exact (h _).trans ((colorPower_gauge S.short (by positivity) z _ U).trans (h U).symm)
+  rw [quadratic_at S.quadraticOnly m d,ite_eq_right hd,Axial.value S.positive,Axial.value S.positive,
     map_zero]
   rfl
 

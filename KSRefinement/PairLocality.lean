@@ -29,7 +29,7 @@ theorem cost_growth (hc : 0 ≤ C) (hn : 0 ≤ D) (hg : D ≤ G * exp (θ/8 * R)
   have hG : 0 ≤ G := nonneg_of_mul_nonneg_left (hn.trans hg) (exp_pos _)
   refine (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) h6 (n+1))
     (exp_pos _).le).trans ?_
-  rw [← mul_assoc,mul_pow,mul_assoc,← exp_nat_mul,← exp_add]
+  rw [← mul_assoc,mul_pow,mul_assoc,← exp_natCast_mul,← exp_add]
   refine mul_le_mul_of_nonneg_left (exp_le_exp.mpr ?_) (by positivity)
   have hk : ((n+1:ℕ):ℝ) ≤ 4 := by exact_mod_cast (mem_range.mp hmem)
   linarith [mul_le_mul_of_nonneg_right hk (show 0 ≤ θ*R by positivity)]

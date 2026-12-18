@@ -44,7 +44,7 @@ theorem retained_moments (M : Model N) (T k : ℕ) [NeZero T]
     h.he.trans_le (le_max_left _ _),hc⟩
   obtain ⟨x,hx⟩ := cutoff_window hc b C.positive
   refine ⟨B,max x (C.threshold ρ),fun n R d hy hw he => ?_⟩
-  letI := ((M.lattice T).laws n).prob
+  let := ((M.lattice T).laws n).prob
   refine h.history (B := B) le_rfl (min_le_left _ _) (le_max_left _ _)
     hw.positive hw.lower (fun j hj hj' => ?_)
   have hl : j ≤ R.J := by omega

@@ -18,7 +18,7 @@ theorem Torus.Pattern.all {N T M L s : ℕ} {v : Site} {I : Type} [Countable I]
     Pattern v s (fun z => {U | ∀ k, U ∈ A z k}) := by
   constructor
   · intro z
-    simp only [Set.setOf_forall]
+    simp only [Set.ofPred_forall]
     exact MeasurableSet.iInter fun k => (h k).measurable z
   · intro z U V hUV
     exact forall_congr' fun k => (h k).depends _ _ _ hUV

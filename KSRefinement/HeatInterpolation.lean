@@ -24,7 +24,7 @@ theorem Graph.insertPotential {f h : CF N} (hf : Graph G 0 f h) (a : ℝ) :
     Graph G a f (h + valCF N G a * f) := by
   refine ⟨hf.domain,?_⟩
   funext U
-  rw [ContinuousMap.add_apply,ContinuousMap.mul_apply,valCF_apply,← hf.apply]
+  rw [add_apply,mul_apply,valCF_apply,← hf.apply]
   simp [H,potential,Complex.real_smul]
 
 namespace Family
@@ -39,15 +39,15 @@ def slope (t : ℝ) (f : CF N) (U : Config N) (s : ℝ) :=
 theorem bridge_eigen (i : ℕ) (U : Config N) (hs : s ∈ Icc 0 t) :
     HasDerivWithinAt (B.bridge P t (P.φ i) U) (B.slope P t (P.φ i) U s) (Icc 0 t) s := by
   have h := B.generator ((P.eigen_pair i).graph.insertPotential a) U hs.1
-  have hd := (((((hasDerivAt_id' s).const_sub t).neg.mul_const
+  have hd := (((((hasDerivAt_id' s).const_sub t).fun_neg.mul_const
     (P.energy i)).exp.ofReal_comp).hasDerivWithinAt).mul (h.mono (Icc_subset_Ici_self : Icc 0 t ⊆ Ici 0))
   have he (r : ℝ) (hr : r ∈ Icc 0 t) : B.bridge P t (P.φ i) U r =
       (exp (-(t-r)*P.energy i) : ℂ) * B.S r (P.φ i) U := by
     rw [bridge,P.diagonal_action (sub_nonneg.mpr hr.2),map_smul,
-      ContinuousMap.smul_apply,smul_eq_mul]
+      smul_apply,smul_eq_mul]
   apply (hd.congr he (he s hs)).congr_deriv
   simp only [slope,P.diagonal_action (sub_nonneg.mpr hs.2),mul_smul_comm,map_add,
-    map_smul,ContinuousMap.add_apply,ContinuousMap.smul_apply,smul_eq_mul,
+    map_smul,add_apply,smul_apply,smul_eq_mul,
     Complex.ofReal_mul,Complex.ofReal_neg,Complex.ofReal_one]
   ring
 
@@ -59,13 +59,13 @@ theorem bridge_band {f : CF N} (hf : f ∈ P.band) (U : Config N) (hs : s ∈ Ic
     obtain ⟨i,rfl⟩ := h
     exact B.bridge_eigen P i U hs
   | zero =>
-    simp only [bridge,slope,map_zero,mul_zero,ContinuousMap.zero_apply,neg_zero]
+    simp only [map_zero,mul_zero,zero_apply,neg_zero]
     exact hasDerivWithinAt_const _ _ _
   | add _ _ _ _ hf hg =>
-    simpa only [bridge,slope,map_add,mul_add,ContinuousMap.add_apply,neg_add]
-      using hf.add hg
+    simpa only [bridge,slope,map_add,mul_add,add_apply,neg_add]
+      using! hf.add hg
   | smul c _ _ hf =>
-    simpa only [bridge,slope,map_smul,mul_smul_comm,ContinuousMap.smul_apply,smul_eq_mul,mul_neg]
+    simpa only [bridge,slope,map_smul,mul_smul_comm,smul_apply,smul_eq_mul,mul_neg]
       using hf.const_mul c
 
 def tilt (t : ℝ) (f : CF N) (U : Config N) (s : ℝ) :=
@@ -81,7 +81,7 @@ theorem tilt_derivative {f : CF N} (hf : f ∈ P.band) (U : Config N) (hs : s �
     (potential G a U)).exp.ofReal_comp).hasDerivWithinAt.mul (B.bridge_band P hf U hs)
   apply h.congr_deriv
   simp only [bridge,slope,defect,sub_mul,smul_mul_assoc,one_mul,map_sub,map_smul,
-    ContinuousMap.sub_apply,ContinuousMap.smul_apply,smul_eq_mul,Complex.ofReal_mul]
+    sub_apply,smul_apply,smul_eq_mul,Complex.ofReal_mul]
   ring
 
 end Family

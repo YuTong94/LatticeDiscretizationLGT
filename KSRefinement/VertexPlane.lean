@@ -67,14 +67,14 @@ theorem bad_iff (d : ℝ) (c : Site) (U : Links) :
 theorem vector_scale (n : ℕ) : (P.scale n).vector = n • P.vector := by
   funext i
   simp only [vector,scale,Pi.smul_apply,Pi.single_apply]
-  split <;> simp [nsmul_eq_mul]
+  split <;> simp
   ring
 
 theorem scale_box (n : ℕ) (b : ℤ) (x : Site) :
     (P.scale n).box (n*b) (n • x) = n • P.box b x := by
   funext i
   simp only [box_apply,scale,Pi.smul_apply]
-  split <;> simp [nsmul_eq_mul]
+  split <;> simp
   ring
 
 theorem commutes (k : ℕ) (U : Links) :

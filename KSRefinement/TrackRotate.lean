@@ -32,7 +32,7 @@ theorem swing_mul (u v w : SU2) (x y : Quat) :
   change (u:Quat) * x * star (v:Quat) * ((v:Quat) * y * star (w:Quat)) =
     (u:Quat) * (x*y) * star (w:Quat)
   rw [← mul_assoc,← mul_assoc,mul_assoc _ (star _),
-    unitary.star_mul_self_of_mem v.property,mul_one,mul_assoc (u:Quat)]
+    Unitary.star_mul_self_of_mem v.property,mul_one,mul_assoc (u:Quat)]
 
 theorem star_swing (u v : SU2) (x : Quat) :
     star (swing u v x) = swing v u (star x) := by
@@ -67,7 +67,7 @@ theorem spinTrack_pin (u v : SU2) (f : Track Quat) :
   rw [pin_eq,pin_eq,mean_at,mean_at,spinTrack_J,spinTrack_J]
   apply ContinuousMap.ext
   intro t
-  simp only [spinTrack_at,ContinuousMap.sub_apply,flat_at,map_sub]
+  simp only [spinTrack_at,_root_.sub_apply,flat_at,map_sub]
 
 def spinFrame (g : Gauge N) : Frame N →L[ℝ] Frame N :=
   ContinuousLinearMap.pi fun e =>
@@ -115,7 +115,7 @@ theorem spin_position (X : Frame N) (P : Motion N) :
   funext e
   apply ContinuousMap.ext
   intro t
-  simp only [position,Pi.add_apply,fix_eq,int_eq,spinMotion,spinTrack_J,ContinuousMap.add_apply,
+  simp only [position,Pi.add_apply,fix_eq,int_eq,spinMotion,spinTrack_J,_root_.add_apply,
     spinTrack_at,flat_at,spinFrame_at,map_add]
 
 end KS.Microscopic.Path

@@ -57,8 +57,8 @@ def assemble (G a : ℝ) (f : CF N) (q : Diagonal N) : CF N :=
 theorem assemble_apply (G a : ℝ) (q : Diagonal N)
     (h : ∀ e j, (q e j : Wave N) = D e j (D e j f)) (U : Config N) :
     assemble G a f q U = H G a f U := by
-  simp only [assemble,ContinuousMap.add_apply,ContinuousMap.smul_apply,ContinuousMap.sum_apply,
-    ContinuousMap.neg_apply,h,ContinuousMap.mul_apply,mag,ContinuousMap.coe_mk,H,casimir]
+  simp only [assemble,add_apply,smul_apply,sum_apply,
+    neg_apply,h,mul_apply,mag,ContinuousMap.coe_mk,H,casimir]
   rfl
 
 theorem assemble_core (G a : ℝ) (p : core N) (U : Config N) :
@@ -71,8 +71,8 @@ variable {G a : ℝ} {q : Diagonal N}
 
 theorem shift_lift (hG : 0 < G) (a : ℝ) (p : core N) :
     (model N hG a).shift p = p.val + liftC N (assemble G a (rep p) (twice p)) := by
-  rw [Graded.shift_eq,add_assoc]
-  congr 1
+  rw [Graded.shift_eq (model N hG a) p,add_assoc]
+  apply congrArg (p.val + ·)
   change (model N hG a).coreOp p = _
   apply Lp.ext
   filter_upwards [core_action hG a p,lift_ae (assemble G a (rep p) (twice p))]
@@ -86,8 +86,8 @@ theorem Along.assemble_limit (hf : Along p f)
       (𝓝 (assemble G a f q)) := by
   unfold assemble
   exact (Tendsto.const_smul
-    (tendsto_finset_sum _ fun e _ =>
-      (tendsto_finset_sum _ fun j _ => hq e j).neg) _).add
+    (tendsto_finsetSum _ fun e _ =>
+      (tendsto_finsetSum _ fun j _ => hq e j).neg) _).add
         (tendsto_const_nhds.mul hf)
 
 theorem Along.resolvent (hf : Along p f)
@@ -96,7 +96,10 @@ theorem Along.resolvent (hf : Along p f)
     (model N hG a).R (liftC N f + liftC N (assemble G a f q)) = liftC N f := by
   have hs := hf.lift.add (((liftC N).continuous.tendsto _).comp (hf.assemble_limit hq G a))
   have hr := ((model N hG a).R.continuous.tendsto _).comp hs
-  simp only [Function.comp_def,← shift_lift hG a,Graded.solve] at hr
+  simp only [Function.comp_def,← shift_lift hG a] at hr
+  have he (n : ℕ) : (model N hG a).R ((model N hG a).shift (p n)) = (p n).val :=
+    (model N hG a).solve (p n)
+  simp only [he] at hr
   exact tendsto_nhds_unique hr hf.lift
 
 theorem Along.regular (hf : Along p f) {r : Diagonal N}

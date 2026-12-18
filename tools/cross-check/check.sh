@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Replay an export created by export.sh, with no access to the old Lean path.
+# Replay an export created by export.sh, without importing the library.
 set -euo pipefail
 source "$(dirname "$0")/common.sh"
 if [[ $# -lt 1 || $# -gt 2 ]]; then
@@ -8,7 +8,6 @@ if [[ $# -lt 1 || $# -gt 2 ]]; then
 fi
 cd "$1"
 work=$PWD
-export PATH="$new/bin:$PATH"
 sha256sum --check archive.sha256
 (cd "$repo" && sha256sum --quiet --check "$work/sources.sha256")
 mapfile -t roots < roots.txt
@@ -21,9 +20,9 @@ check_one() {
   local -a cmd
   case "$kind" in
     lean)
-      lean -DwarningAsError=true -c Strict36.c Strict36.lean
-      leanc -O2 -o strict36 Strict36.c
-      cmd=(./strict36 - Nat.add_comm) ;;
+      lean -DwarningAsError=true -c Strict.c Strict.lean
+      leanc -O2 -o strict Strict.c -lLeanExport
+      cmd=(./strict - Nat.add_comm) ;;
     nanoda)
       nanoda_bin --help | sed -n '1p'
       cmd=(nanoda_bin nanoda.json) ;;
@@ -51,7 +50,7 @@ check_one() {
   esac
   printf 'Checking the complete archive with %s\n' "$kind"
   case "$kind" in
-    lean) ./strict36 manifest.tsv "${roots[@]}" < proof.jsonl 2>&1 | tee "$kind.log" ;;
+    lean) ./strict manifest.tsv "${roots[@]}" < proof.jsonl 2>&1 | tee "$kind.log" ;;
     nanoda) "${cmd[@]}" < proof.jsonl 2>&1 | tee "$kind.log" ;;
     *) "${cmd[@]}" proof.jsonl 2>&1 | tee "$kind.log" ;;
   esac

@@ -49,10 +49,10 @@ theorem fresh_profile (r : Fin R.J) (e : R.Axes r) :
     InputProfile (R.oneInput hA ρ r r ⟨r,e⟩) (foot (R.shellPos r e)) h.shellRate (R.spacing r)
       (h.inputCost * R.spacing r * R.strength r) := by
   have he : R.gaussianField hA ρ (r.val+1) (R.projectShell r (R.impulse ⟨r,e⟩)) = 0 := by
-    rw [gaussian_single,if_neg (Nat.not_succ_le_self _)]
+    rw [gaussian_single,ite_eq_right (Nat.not_succ_le_self _)]
   have hi : R.oneInput hA ρ r r ⟨r,e⟩ =
       (0,√(R.variance ρ r) • Flat.unit e) := by
-    simp only [oneInput,gaussianInput,ContinuousLinearMap.prod_apply,ContinuousLinearMap.smul_apply,
+    simp only [oneInput,gaussianInput,ContinuousLinearMap.prod_apply,_root_.smul_apply,
       he,smul_zero,ContinuousLinearMap.comp_apply,ContinuousLinearMap.proj_apply,
       projectShell_self,impulse_self,normalScale,ContinuousLinearMap.id_apply]
   rw [hi]
@@ -93,7 +93,7 @@ theorem input_profile (r p : Fin R.J) (a : R.Index) :
     obtain ⟨z,hz⟩ := hz.mono hC
     have hi : R.oneInput hA ρ r p ⟨p,e⟩ =
         (R.spacing (r.val+1) • R.linearPart hA ρ (r.val+1) p (R.impulse ⟨p,e⟩),0) := by
-      simp only [oneInput,gaussianInput,ContinuousLinearMap.prod_apply,ContinuousLinearMap.smul_apply,
+      simp only [oneInput,gaussianInput,ContinuousLinearMap.prod_apply,_root_.smul_apply,
         ContinuousLinearMap.comp_apply,ContinuousLinearMap.proj_apply,
         projectShell_other hp,map_zero,linearPart]
     rw [hi]

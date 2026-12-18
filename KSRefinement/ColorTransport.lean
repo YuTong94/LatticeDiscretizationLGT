@@ -18,14 +18,14 @@ theorem embed_injective : Function.Injective embed := by
 theorem reconstruct {q : Q} (h : star q = -q) :
     embed (fun i => tangentCoord i q) = q := by
   have he := congrArg (fun z : Q => z.re) h
-  simp only [Quaternion.star_re, Quaternion.neg_re] at he
+  simp only [Quaternion.re_star, Quaternion.re_neg] at he
   have hr : q.re = 0 := by linarith only [he]
   rw [embed_apply]
   ext <;> simp [Fin.sum_univ_three,tangentCoord,gen,axisQ,Quaternion.inner_def,
-    Quaternion.mul_re,hr] <;> ring
+    hr] <;> ring
 
 theorem adj_star (g : SU2) (q : Q) : star (adj g q) = adj g (star q) := by
-  rw [adj,adj,← unitary.coe_inv]
+  rw [adj,adj,← Unitary.coe_inv]
   change star ((g:Q) * q * star (g:Q)) = (g:Q) * star q * star (g:Q)
   rw [star_mul,star_mul,star_star,mul_assoc]
 
@@ -55,10 +55,10 @@ theorem transport_norm (g : SU2) (a : Color) : ‖transport g a‖ ≤ 6 * ‖a�
 theorem transport_continuous : Continuous (fun p : SU2 × Color => transport p.1 p.2) := by
   apply continuous_pi
   intro i
-  simp only [transport,adj,← unitary.coe_inv]
-  exact (Flat.componentL i).continuous.comp
-    (((continuous_subtype_val.comp continuous_fst).mul (embed.continuous.comp continuous_snd)).mul
-      (continuous_subtype_val.comp continuous_fst).star)
+  simp only [transport,adj,← Unitary.coe_inv]
+  change Continuous (fun p : SU2 × Color => Flat.componentL i
+    ((p.1 : Q) * embed p.2 * star (p.1 : Q)))
+  fun_prop
 
 def transportCL (g : SU2) : Color →L[ℝ] Color :=
   (transportL g).mkContinuous 6 (transport_norm g)
@@ -84,12 +84,13 @@ theorem transport_angle (g h : SU2) :
     transport g (angle h) = angle (g*h*g⁻¹) := by
   apply embed_injective
   rw [embed_transport,angle_embed,angle_embed,← logQ_equivariant]
-  simp only [adj,Submonoid.coe_mul,unitary.coe_inv]
+  simp only [adj,Submonoid.coe_mul,Unitary.coe_inv]
 
 theorem rotate_transport (g : SU2) (a : Color) :
     rotate (transport g a) = g * rotate a * g⁻¹ := by
+  let _ : NormedAlgebra ℚ Q := .restrictScalars ℚ ℝ _
   apply Subtype.ext
   rw [rotate_val,embed_transport,adj,exp_conj _ _ (unit_ne g)]
-  simp only [Submonoid.coe_mul,rotate_val,unitary.coe_inv]
+  simp only [Submonoid.coe_mul,rotate_val,Unitary.coe_inv]
 
 end KS.Cube

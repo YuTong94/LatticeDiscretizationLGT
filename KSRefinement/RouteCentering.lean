@@ -35,7 +35,7 @@ theorem ColorForm.centered (h : R.ColorForm B) (e : I × Fin 3) :
   have hh := integral_map hp.measurable.aemeasurable hm
   rw [hp.map_eq] at hh
   have he (x) : B (R.turn d x) (R.turn d x) e = -(B x x e) := by
-    rw [h d,rotate,halfTurn,if_neg hd.symm]
+    rw [h d,rotate,halfTurn,ite_eq_right hd.symm]
   simp only [he,integral_neg] at hh
   linarith
 
@@ -51,7 +51,7 @@ theorem projectShell_turn (d : Fin 3) (i : Fin R.J) (x : R.Inputs) :
         (0 : R.Inputs →L[ℝ] (R.Axes j → ℝ))) x)
   split
   · rfl
-  simp only [ContinuousLinearMap.zero_apply,rotate_zero]
+  simp only [_root_.zero_apply,rotate_zero]
 
 theorem ColorForm.shells (h : R.ColorForm B) (i l : Fin R.J) :
     R.ColorForm (B.bilinearComp (R.projectShell i) (R.projectShell l)) := by

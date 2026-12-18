@@ -56,9 +56,9 @@ theorem next_same (x : Point N T) {i : Fin 3} (hi : i = P.dir) :
   funext j
   by_cases h : j = P.dir
   · subst j
-    rw [step_dir,Plane.box_apply,Plane.box_apply,step_dir,if_pos rfl,if_pos rfl]
+    rw [step_dir,Plane.box_apply,Plane.box_apply,step_dir,ite_eq_left rfl,ite_eq_left rfl]
     ring
-  rw [step_other _ h,Plane.box_apply,Plane.box_apply,if_neg h,if_neg h,step_other _ h]
+  rw [step_other _ h,Plane.box_apply,Plane.box_apply,ite_eq_right h,ite_eq_right h,step_other _ h]
 
 theorem next_diff (x : Point N T) {i : Fin 3} (hi : i ≠ P.dir) :
     next (P.send 1 x) i = P.send 1 (next x i) := by
@@ -67,7 +67,7 @@ theorem next_diff (x : Point N T) {i : Fin 3} (hi : i ≠ P.dir) :
   funext j
   by_cases h : j = i
   · subst j
-    rw [step_dir,Plane.box_apply,Plane.box_apply,step_dir,if_neg hi,if_neg hi]
+    rw [step_dir,Plane.box_apply,Plane.box_apply,step_dir,ite_eq_right hi,ite_eq_right hi]
   rw [step_other _ h,Plane.box_apply,Plane.box_apply,step_other _ h]
 
 def mirrorEdge (a : Point N T × Fin 3) : Point N T × Fin 3 :=
@@ -76,8 +76,8 @@ def mirrorEdge (a : Point N T × Fin 3) : Point N T × Fin 3 :=
 theorem invol_edge (a : Point N T × Fin 3) : mirrorEdge P (mirrorEdge P a) = a := by
   rcases a with ⟨x,i⟩
   by_cases hi : i = P.dir
-  · simp only [mirrorEdge,if_pos hi,next_same P x hi,P.send_twice]
-  simp only [mirrorEdge,if_neg hi,P.send_twice]
+  · simp only [mirrorEdge,ite_eq_left hi,next_same P x hi,P.send_twice]
+  simp only [mirrorEdge,ite_eq_right hi,P.send_twice]
 
 def edgePerm (N T : ℕ) [NeZero N] [NeZero T] : Equiv.Perm (Point N T × Fin 3) :=
   ⟨mirrorEdge P,mirrorEdge P,invol_edge P,invol_edge P⟩
@@ -90,11 +90,16 @@ def cut (h : EvenSizes N T) : (faces e).Cut where
   perm := edgePerm P _ _
   maps := by
     rintro ⟨x,i⟩
+    have he (k : Fin 3) : edgePerm P N T (x,k) = mirrorEdge P (x,k) := rfl
     by_cases hi : i = P.dir
     · right
-      simp [faces,edgePerm,mirrorEdge,Plane.perm,hi,next_same P x rfl]
+      simp [faces,Plane.perm,hi]
+      erw [he]
+      simp [mirrorEdge,next_same P x rfl]
     left
-    simp [faces,edgePerm,mirrorEdge,Plane.perm,hi,next_diff P x hi]
+    simp [faces,Plane.perm]
+    erw [he]
+    simp [mirrorEdge,hi,next_diff P x hi]
   crosses := by
     rintro ⟨x,i⟩ ha
     simp only [faces,Equiv.apply_symm_apply] at ha

@@ -57,7 +57,6 @@ theorem batch_succ (hv : Perturbation v L k C D)
   refine sum_congr rfl fun i _ => ?_
   rw [sum_comm]
   refine sum_congr rfl fun o _ => sum_congr rfl fun w _ => ?_
-  dsimp only
   rw [act_snoc,degree_snoc,attachments_snoc,
     show (0:Fin (n+1+1)) = (0:Fin (n+1)).castSucc from rfl,Fin.snoc_castSucc]
   rfl

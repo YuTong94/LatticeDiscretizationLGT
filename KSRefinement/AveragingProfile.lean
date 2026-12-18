@@ -62,7 +62,6 @@ theorem Profile.smooth (a : Profile G t p C g) (k : Kernel F t U H) :
         ring
       rw [max_eq_left h,gain,min_eq_right ((div_le_one hu).mpr h)]
       field_simp
-      ring
     rw [← he]
     exact k.column.compose a.column hh
   rcases le_total U p with h|h
@@ -73,7 +72,6 @@ theorem Profile.smooth (a : Profile G t p C g) (k : Kernel F t U H) :
   intro x z
   apply (k.entry.left a.column (by positivity) x z).trans_eq
   field_simp
-  ring
 
 theorem Profile.tensor {P : X → I → ℝ} {Q : X → J → ℝ}
     (a : Profile P t p C g) (b : Profile Q t q D h) :

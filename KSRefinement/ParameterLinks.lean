@@ -45,7 +45,7 @@ def edgeL (e : Edge) : LogField →L[ℝ] Color :=
     { toFun := fun x => angles x e
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
-    1 (fun x => by simpa only [one_mul] using angles_small (le_refl ‖x‖) e)
+    1 (fun x => by simpa only [one_mul] using! angles_small (le_refl ‖x‖) e)
 
 theorem edgeL_le (e : Edge) (x : LogField) : ‖edgeL e x‖ ≤ ‖x‖ :=
   angles_small (le_refl ‖x‖) e
@@ -124,10 +124,10 @@ theorem absolute_bound (n : ℕ) :
     by_cases ht : crosses (2^k) z a
     · refine ⟨edgeL (readEdge i (cell (2^k) z,a)),edgeL_le _,fun x => ?_⟩
       change Cube.reference (2^k) _ (z,a) = _
-      rw [Cube.reference,if_pos ht,cubeLinks_eq]
+      rw [Cube.reference,ite_eq_left ht,cubeLinks_eq]
     · refine ⟨0,fun x => by simp,fun x => ?_⟩
       change Cube.reference (2^k) _ (z,a) = _
-      rw [Cube.reference,if_neg ht,ContinuousLinearMap.zero_apply,rotate_zero]
+      rw [Cube.reference,ite_eq_right ht,_root_.zero_apply,rotate_zero]
   have hid := AtBound.unitBall hp n
   have hv : AtBound n V p 1 := hid.snd.contraction _ (fun v => extract_bound v e.1)
   have hu : AtBound n (fun q => L q.1) p 1 := hid.fst.contraction L hL

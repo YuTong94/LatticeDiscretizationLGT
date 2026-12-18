@@ -44,9 +44,12 @@ theorem child_limit (S : Schedule) (m : ℕ) (a : Child S.s) {x : LogField}
       form S.positive 0 Cover.radius n
       (S.G.H.along hn (finer m) 0 0 (fun _ => a) v) (fun _ => x) := by
     unfold Hierarchy.along
-    rw [((unrestricted S).estimate (finer m) 0 0 (fun _ => a)).substitute (p := 2) le_rfl,
-      (S.G.H.estimate (finer m) 0 0 (fun _ => a)).substitute (p := 2) le_rfl,
-      independent_field S m a hx]
+    refine (((unrestricted S).estimate (finer m) 0 0 (fun _ => a)).substitute
+      (p := 2) le_rfl hn v (fun _ => x)).trans ?_
+    refine Eq.trans ?_ ((S.G.H.estimate (finer m) 0 0 (fun _ => a)).substitute
+      (p := 2) le_rfl hn v (fun _ => x)).symm
+    rw [independent_field S m a hx]
+    rfl
   rw [he] at ht
   exact ht.congr' (Eventually.of_forall fun i => (child_evaluation S m i a x hn v).symm)
 
@@ -55,11 +58,11 @@ theorem transport_limit (S : Schedule) (m : ℕ) (d : Degree 5) (v : Space Compo
     Tendsto (fun i => tangentBlock S.c S.k m i S.positive d v x) atTop
       (𝓝 (form S.positive 0 Cover.radius d.k (S.transport d m v) (fun _ => x))) := by
   have hn : 0 < d.k := zero_lt_two.trans_le d.minDeg
-  have h := (tendsto_finset_sum univ (fun a _ => child_limit S m a hx hn v)).const_mul
+  have h := (tendsto_finsetSum univ (fun a _ => child_limit S m a hx hn v)).const_mul
     (((2:ℝ)^S.k)^((1:ℝ)-d.ell))
   have hd : S.transport d m v = S.G.H.D d (finer m) 0 v := rfl
-  rw [hd,Hierarchy.D_apply,map_smul,map_sum,ContinuousMultilinearMap.smul_apply,
-    ContinuousMultilinearMap.sum_apply,smul_eq_mul]
+  rw [hd,Hierarchy.D_apply,map_smul,map_sum,_root_.smul_apply,
+    _root_.sum_apply,smul_eq_mul]
   rw [show (S.G.s:ℝ)^((1:ℝ)-d.ell) = ((2:ℝ)^S.k)^((1:ℝ)-d.ell) by
     change ((2^S.k:ℕ):ℝ)^_ = _; push_cast; rfl]
   exact h.congr' (Eventually.of_forall fun i => (tangent_children _ _ _ _ _ _ _ _).symm)

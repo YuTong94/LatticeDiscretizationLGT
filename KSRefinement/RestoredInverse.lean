@@ -28,7 +28,7 @@ theorem uniform_free_small {r : ℝ} (hr : 0 < r) :
   have hs : 0 < s := lt_min (lt_min hd hb) (lt_min ht (half_pos Q.P.cutoff))
   refine ⟨s,hs,?_⟩
   intro N T _ _ m U hu v hv
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hx := Q.center_valid m hd.le (show δ ≤ Q.d.c from (min_le_right ..).trans
     (min_le_left ..)) (hu.weaken ((min_le_left ..).trans (min_le_left ..)))
   have hm := hc _ _ m U (hu.weaken ((min_le_left ..).trans (min_le_right ..)))
@@ -47,7 +47,7 @@ theorem uniform_free_small {r : ℝ} (hr : 0 < r) :
     (lt_of_le_of_lt ?_ (h δ hd.le (min_le_left ..)))
   calc
     _ ≤ 2*Q.d.C*(δ+originCost k*δ) :=
-      mul_le_mul_of_nonneg_left (add_le_add_right hy _) (mul_nonneg zero_le_two Q.d.bound.le)
+      mul_le_mul_of_nonneg_left (add_le_add_left hy _) (mul_nonneg zero_le_two Q.d.bound.le)
     _ = _ := by ring
 
 theorem restoration_small :

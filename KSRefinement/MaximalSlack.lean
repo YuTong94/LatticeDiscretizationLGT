@@ -37,7 +37,6 @@ theorem absorb_four (hk : 600 ≤ k) (hr : 0 < r) (hr' : r ≤ 2)
   rw [mul_pow]
   apply le_of_eq
   field_simp
-  ring
 
 theorem absorb_space_time (hk : 600 ≤ k) (hr : 0 < r) (hr' : r ≤ 2)
     (hs : 1/100 ≤ s) (hs' : s ≤ 1) (ha : 0 ≤ a) (d : ℕ) (α : ℝ) :
@@ -47,7 +46,6 @@ theorem absorb_space_time (hk : 600 ≤ k) (hr : 0 < r) (hr' : r ≤ 2)
     rw [Real.rpow_add hr,Real.rpow_add hr,Real.rpow_natCast]
     have h := Real.rpow_pos_of_pos hr α
     field_simp
-    ring
   rw [he]
   exact absorb_four hk hr hr' hs hs' ha
 

@@ -56,10 +56,10 @@ theorem GaugePair.transfer (h : Q.GaugePair m U W g b c ε)
   have hu : 0 < (Q.freeLaw m U b t).real univ := by
     rwa [measureReal_def,← h.total]
   have hm := ENNReal.toReal_pos_iff.mp hp
-  letI : IsFiniteMeasure (Q.freeLaw m W b t) := ⟨hm.2⟩
-  letI := cond_isProbabilityMeasure hm.1.ne'
+  let : IsFiniteMeasure (Q.freeLaw m W b t) := ⟨hm.2⟩
+  let := cond_isProbabilityMeasure hm.1.ne'
   have hf := (reconstruct_measurable h.left.right m).comp hF
-  letI := isProbabilityMeasure_map (μ := normals _) hf.aemeasurable
+  let := (Measure.isProbabilityMeasure_map_iff (μ := normals _) hf.aemeasurable).2 inferInstance
   refine ⟨F,hF,?_,h₁,h₂⟩
   rw [← Measure.map_map carried_measurable hr,hv hu,← h.normalized,restoration,
     Function.comp_assoc,← Measure.map_map inserted_measurable hf]

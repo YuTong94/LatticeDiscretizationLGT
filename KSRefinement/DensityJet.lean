@@ -16,7 +16,7 @@ theorem Smooth.AtBound.of_compact {E F : Type} [NormedAddCommGroup E] [NormedSpa
     ∃ C : ℝ, 0 ≤ C ∧ ∀ x ∈ K, AtBound n f x C := by
   let g (x : E) := ∑ j ∈ range (n+1), ‖iteratedFDeriv ℝ j f x‖
   have hc : ContinuousOn g K := by
-    refine continuousOn_finset_sum _ fun j hj x hx => ?_
+    refine continuousOn_finsetSum _ fun j hj x hx => ?_
     have hj' := Nat.le_of_lt_succ (mem_range.mp hj)
     exact (((hf x hx).iteratedFDeriv_right (m := 0) (i := j)
       (by rw [zero_add]; exact_mod_cast hj')).continuousAt.norm).continuousWithinAt
@@ -39,7 +39,7 @@ theorem Flat.clippedRoot_bound (S : Schedule) (A : Interaction S) (hA : A.Regula
   have hj (e) := (loopJet_bound (A.atRatio m) (j+1) e).trans (hv m e)
   have hh := h (hu N T k B) hj (t := 1) (by simp) (site z)
   refine ⟨hh.amplitude,hh.smooth.contDiffAt,fun l hl => ?_⟩
-  simpa only [one_pow,mul_one] using hh.estimate l hl x
+  simpa only [one_pow,mul_one] using! hh.estimate l hl x
 
 namespace Tile.ShellChart
 variable {S : Schedule} {A : Interaction S} {k : ℕ} (Q : ShellChart A k)

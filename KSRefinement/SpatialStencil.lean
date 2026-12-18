@@ -13,7 +13,7 @@ open SpatialHeat
 open scoped Classical
 set_option synthInstance.maxSize 4096
 variable {N M m : ℕ} [NeZero N] [NeZero M] {u v t A B E : ℝ}
-open Finset Maximal
+open Finset KS.Maximal
 variable {I : Type} [Fintype I] {f : Data N}
 
 structure Term (N : ℕ) where
@@ -43,7 +43,7 @@ def Stencil.Bounded (Q : Stencil N I) (B : ℝ) :=
   ∀ a, ∑ i, |Q.weight a i| ≤ B
 
 theorem Stencil.continuous (Q : Stencil N I) : Continuous Q.eval :=
-  continuous_pi fun a => continuous_finset_sum _
+  continuous_pi fun a => continuous_finsetSum _
     (fun i _ => (continuous_const (y := Q.weight a i)).smul (Q.term i).continuous)
 
 theorem Stencil.spatial_bound (Q : Stencil N I) (hQ : Q.Bounded B)

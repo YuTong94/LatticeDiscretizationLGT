@@ -23,9 +23,9 @@ theorem move_same (x : s.Cells) {i : Fin 3} (hi : i = P.dir) :
   funext j
   by_cases h : j = P.dir
   · subst j
-    rw [step_dir,Plane.box_apply,Plane.box_apply,step_dir,if_pos rfl,if_pos rfl]
+    rw [step_dir,Plane.box_apply,Plane.box_apply,step_dir,ite_eq_left rfl,ite_eq_left rfl]
     ring
-  rw [step_other _ h,Plane.box_apply,Plane.box_apply,if_neg h,if_neg h,step_other _ h]
+  rw [step_other _ h,Plane.box_apply,Plane.box_apply,ite_eq_right h,ite_eq_right h,step_other _ h]
 
 theorem move_diff (x : s.Cells) {i : Fin 3} (hi : i ≠ P.dir) :
     s.move (s.send P x) i = s.send P (s.move x i) := by
@@ -35,7 +35,7 @@ theorem move_diff (x : s.Cells) {i : Fin 3} (hi : i ≠ P.dir) :
   funext j
   by_cases h : j = i
   · subst j
-    rw [step_dir,Plane.box_apply,Plane.box_apply,step_dir,if_neg hi,if_neg hi]
+    rw [step_dir,Plane.box_apply,Plane.box_apply,step_dir,ite_eq_right hi,ite_eq_right hi]
   rw [step_other _ h,Plane.box_apply,Plane.box_apply,step_other _ h]
 
 def faceImage (a : s.Cells × Fin 3) : s.Cells × Fin 3 :=
@@ -44,8 +44,8 @@ def faceImage (a : s.Cells × Fin 3) : s.Cells × Fin 3 :=
 theorem faceImage_twice (a : s.Cells × Fin 3) : s.faceImage P (s.faceImage P a) = a := by
   rcases a with ⟨x,i⟩
   by_cases hi : i = P.dir
-  · simp only [faceImage,if_pos hi,s.move_same P x hi,s.twice]
-  simp only [faceImage,if_neg hi,s.twice]
+  · simp only [faceImage,ite_eq_left hi,s.move_same P x hi,s.twice]
+  simp only [faceImage,ite_eq_right hi,s.twice]
 
 def cut : s.faces.Cut where
   side := s.side P
@@ -57,9 +57,13 @@ def cut : s.faces.Cut where
     rintro ⟨x,i⟩
     by_cases hi : i = P.dir
     · right
-      simp [faces,faceImage,hi,s.move_same P x rfl]
+      change (s.faceImage P (x,i)).1 = s.send P (s.move x i) ∧
+        s.move (s.faceImage P (x,i)).1 (s.faceImage P (x,i)).2 = s.send P x
+      simp [faceImage,hi,s.move_same P x rfl]
     left
-    simp [faces,faceImage,hi,s.move_diff P x hi]
+    change (s.faceImage P (x,i)).1 = s.send P x ∧
+      s.move (s.faceImage P (x,i)).1 (s.faceImage P (x,i)).2 = s.send P (s.move x i)
+    simp [faceImage,hi,s.move_diff P x hi]
   crosses := fun a => s.crosses P a.1 a.2
 
 variable {N T : ℕ} [NeZero N] [NeZero T] {A : Type} [Fintype A]
@@ -89,7 +93,7 @@ theorem physical {n : ℕ} (M : Model N) (hn : 2 ≤ n)
     (∫ U, ∏ i, f i (v i) U ∂((M.lattice T).laws n).μ) ≤
       ∏ i, (∫ U, ∏ j, f j (v i) U ∂((M.lattice T).laws n).μ) ^
         ((Fintype.card s.Cells : ℝ)⁻¹) := by
-  letI := ((M.lattice T).laws n).prob
+  let := ((M.lattice T).laws n).prob
   exact s.chessboard (M.reflection_positive T hn) f hf hc v
 
 end KS.Reflection.Shape

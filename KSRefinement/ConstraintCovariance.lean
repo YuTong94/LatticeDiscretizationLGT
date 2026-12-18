@@ -65,6 +65,7 @@ theorem realize_move {s : ℕ} (hs : 0 < s) (v : Site) (B : Links) (Z : Coordina
   funext ⟨x,i⟩
   simp only [realize, Binary.translate,moveBy,shift_apply,reference,crosses,
     Flat.offset_add, Flat.cell_add hs]
+  congr 2
 
 theorem constraint_move (k : ℕ) (v : Site) (B : Links) (Z : Coordinates) :
     constraint k (Binary.translate v B) (moveBy ((2^k:ℕ) • v) Z) =

@@ -30,7 +30,7 @@ theorem shift_comparison (hA : A.Regular) (h : A.ComparedAt p) :
   have hd := mul_nonneg zero_le_two Q.d.inverse_pos.le
   refine ⟨min s a,lt_min hs ha,_,(Subexponential.const hd).mul hu,?_⟩
   intro i j l n y hy
-  letI := fineMetric (i+1) (i+1) k
+  let := fineMetric (i+1) (i+1) k
   let U := cubeInput i y.1
   let I := j+S.k*n
   let J := l+S.k*n

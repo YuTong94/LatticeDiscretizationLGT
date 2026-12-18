@@ -35,7 +35,7 @@ theorem projected_mean (ht : 0 < t) (U : Config N) :
     exact Parseval.gauge_integral (fun V => (B.k t U V:ℂ)) g
   rw [B.action_real ht]
   refine (integral_integral_swap hi).trans ?_
-  simp only [he,ContinuousMap.one_apply,Complex.one_re,mul_one,integral_const,
+  simp only [he,_root_.one_apply,Complex.one_re,mul_one,integral_const,
     Measure.real_def,measure_univ,ENNReal.toReal_one,one_smul]
 
 theorem partition_cycle (T : ℕ) [NeZero T] (hb : 0 < β) :
@@ -93,7 +93,7 @@ theorem partition_subsolution (T : ℕ) [NeZero T] (hb : 0 < β)
       abs_of_nonneg (h₀ _)])
   refine le_trans ?_ (B.mean_square ht U)
   change exp (-β*r)*‖f U‖^2 ≤ _
-  rw [he,show -β*r = (2:ℕ) * (-(β/2)*r) by push_cast;ring,Real.exp_nat_mul,← mul_pow]
+  rw [he,show -β*r = (2:ℕ) * (-(β/2)*r) by push_cast;ring,Real.exp_natCast_mul,← mul_pow]
   exact pow_le_pow_left₀ (mul_nonneg (exp_pos _).le (h₀ _)) hh 2
 
 end KS.Hamiltonian.Poly.Family

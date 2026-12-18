@@ -49,7 +49,6 @@ theorem join_frequency (hP : 0 < P) (hK : 0 < K) (θ : Momentum) (m : Alias K)
   have hk : 0 < (K:ℝ) := by exact_mod_cast hK
   rw [shifted_join hK,Nat.cast_mul]
   field_simp
-  ring
 
 theorem wave_join (hP : 0 < P) (hK : 0 < K) (θ : Momentum) (m : Alias K)
     (l : Alias P) (i : Dir) :

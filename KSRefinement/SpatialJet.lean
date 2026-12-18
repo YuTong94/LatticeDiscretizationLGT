@@ -78,7 +78,7 @@ theorem add (h : SpatialJet p z η k F C) (g : SpatialJet p z η k G D) :
     refine ⟨h.test.add g.test,(abs_add_le _ _).trans (add_le_add h.bound g.bound),fun i => ?_⟩
     have he : partialD i (fun x => F x + G x) = fun x => partialD i F x + partialD i G x := by
       funext x
-      rw [partialD,((h.test.diff x).hasFDerivAt.add (g.test.diff x).hasFDerivAt).fderiv]
+      rw [partialD,((h.test.diff x).hasFDerivAt.fun_add (g.test.diff x).hasFDerivAt).fderiv]
       rfl
     rw [he,add_mul]
     exact ih (h.part i) (g.part i)
@@ -100,8 +100,8 @@ theorem mul (h : SpatialJet p z η k F C) (g : SpatialJet p z η k G D) :
     have he : partialD i (fun x => F x * G x) =
         fun x => F x * partialD i G x + G x * partialD i F x := by
       funext x
-      rw [partialD,((h.test.diff x).hasFDerivAt.mul (g.test.diff x).hasFDerivAt).fderiv]
-      simp only [partialD,ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,smul_eq_mul]
+      rw [partialD,((h.test.diff x).hasFDerivAt.fun_mul (g.test.diff x).hasFDerivAt).fderiv]
+      simp only [partialD,_root_.add_apply,_root_.smul_apply,smul_eq_mul]
     rw [he]
     exact ((ih (h.lower (Nat.le_succ _)) (g.part i)).add
       (ih (g.lower (Nat.le_succ _)) (h.part i))).weaken (by rw [pow_succ]; exact le_of_eq (by ring))

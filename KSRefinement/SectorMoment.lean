@@ -24,7 +24,7 @@ theorem monomial_box (x : Tuple k) (hn : 0 ≤ δ)
   rw [Axial.monomial,abs_prod,← mul_pow,← mul_pow]
   have he (b : ℝ) : b^k = ∏ _ : Fin k, b := by simp
   rw [he]
-  refine prod_le_prod (fun _ _ => abs_nonneg _) fun i _ => ?_
+  refine prod_le_prod₀ (fun _ _ => abs_nonneg _) fun i _ => ?_
   have hi : Cover.size (x i).1.1 ≤ rangeOf x+5 :=
     (Rooted.le_radius Cover.radius x i).trans (Nat.le_add_right _ _)
   refine (component_le _ _).trans

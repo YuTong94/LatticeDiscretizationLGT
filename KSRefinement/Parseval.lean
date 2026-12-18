@@ -152,11 +152,11 @@ def GaugeBasis.realDiagonal {W : SlabLaw N T} (b : GaugeBasis S) (P : SlabKernel
       (b.realHalfHeat P hc hi he).expansion
   close := by
     intro s hms
-    letI : IsProbabilityMeasure (spatialHaar N) := Projection.config_probability N
+    let : IsProbabilityMeasure (spatialHaar N) := Projection.config_probability N
     have hdi : Continuous fun U => ∫ V, P U V ^ 2 ∂spatialHaar N := by
       simpa only [Measure.restrict_univ] using
         continuous_parametric_integral_of_continuous (μ := spatialHaar N)
-          (f := fun U V => P U V ^ 2) (hc.pow 2) isCompact_univ
+          (f := fun U V => P U V ^ 2) (hc.fun_pow 2) isCompact_univ
     have hprod (U V) : P U V * P V U = P U V ^ 2 := by rw [hs V U, sq]
     rw [hclose s hms, withDensity_apply _ hms]
     simp only [hprod]
@@ -173,8 +173,8 @@ theorem vertex_inv (N : ℕ) [NeZero N] : (vertexHaar N).IsInvInvariant := by
   constructor
   let C : TopologicalSpace.PositiveCompacts (Gauge N) :=
     ⟨⟨Set.univ, isCompact_univ⟩, by simp⟩
-  haveI : IsProbabilityMeasure (vertexHaar N).inv :=
-    isProbabilityMeasure_map measurable_inv.aemeasurable
+  have : IsProbabilityMeasure (vertexHaar N).inv :=
+    (Measure.isProbabilityMeasure_map_iff measurable_inv.aemeasurable).2 inferInstance
   exact ((Measure.haarMeasure_eq_iff C (vertexHaar N).inv).mpr measure_univ).symm.trans
     ((Measure.haarMeasure_eq_iff C (vertexHaar N)).mpr measure_univ)
 
@@ -183,7 +183,7 @@ theorem projected_symm (P : SlabKernel N)
     (hg : ∀ (g : Gauge N) U V, P (gauge g U) (gauge g V) = P U V)
     (hs : ∀ U V, P U V = P V U) (U V : Config N) :
     projectedKernel P U V = projectedKernel P V U := by
-  letI : (vertexHaar N).IsInvInvariant := vertex_inv N
+  let : (vertexHaar N).IsInvInvariant := vertex_inv N
   unfold projectedKernel
   rw [← integral_inv_eq_self (fun g => P V (gauge g U)) (vertexHaar N)]
   apply integral_congr_ae
@@ -205,7 +205,7 @@ theorem projected_continuous (P : SlabKernel N) (hc : Continuous (Function.uncur
       unfold Wilson.gauge
       fun_prop
     exact hc.comp ha
-  simpa only [Measure.restrict_univ] using
+  simpa only [Measure.restrict_univ] using!
     continuous_parametric_integral_of_continuous (μ := vertexHaar N) hf isCompact_univ
 
 end Parseval
@@ -233,21 +233,21 @@ def GaugeBasis.projectedDiagonal {W : SlabLaw N T} (b : GaugeBasis S) (P : SlabK
 namespace Parseval
 
 theorem spatial_left (N : ℕ) [NeZero N] : (spatialHaar N).IsMulLeftInvariant := by
-  haveI : IsProbabilityMeasure (Measure.pi fun _ : Fin 2 => linkHaar) :=
+  have : IsProbabilityMeasure (Measure.pi fun _ : Fin 2 => linkHaar) :=
     Measure.pi.instIsProbabilityMeasure _
-  haveI : (Measure.pi fun _ : Fin 2 => linkHaar).IsMulLeftInvariant := by infer_instance
+  have : (Measure.pi fun _ : Fin 2 => linkHaar).IsMulLeftInvariant := by infer_instance
   exact Measure.pi.isMulLeftInvariant (fun _ : Vertex N => Measure.pi fun _ : Fin 2 => linkHaar)
 
 theorem spatial_right (N : ℕ) [NeZero N] : (spatialHaar N).IsMulRightInvariant := by
-  letI : IsProbabilityMeasure (spatialHaar N) := Projection.config_probability N
-  letI := spatial_left N
+  let : IsProbabilityMeasure (spatialHaar N) := Projection.config_probability N
+  let := spatial_left N
   constructor
   intro R
   let C : TopologicalSpace.PositiveCompacts (Config N) :=
     ⟨⟨Set.univ, isCompact_univ⟩, by simp⟩
   let μ := (spatialHaar N).map (fun h => h * R)
-  haveI : IsProbabilityMeasure μ := isProbabilityMeasure_map (measurable_mul_const R).aemeasurable
-  haveI : Measure.IsMulLeftInvariant μ := by unfold μ; infer_instance
+  have : IsProbabilityMeasure μ := (Measure.isProbabilityMeasure_map_iff (measurable_mul_const R).aemeasurable).2 inferInstance
+  have : Measure.IsMulLeftInvariant μ := by unfold μ; infer_instance
   exact ((Measure.haarMeasure_eq_iff C μ).mpr measure_univ).symm.trans
     ((Measure.haarMeasure_eq_iff C (spatialHaar N)).mpr measure_univ)
 
@@ -255,9 +255,9 @@ theorem spatial_right (N : ℕ) [NeZero N] : (spatialHaar N).IsMulRightInvariant
 fixed left and right factors on every link. -/
 theorem gauge_integral (f : Config N → ℂ) (g : Gauge N) :
     (∫ V, f (gauge g V) ∂spatialHaar N) = ∫ V, f V ∂spatialHaar N := by
-  letI : IsProbabilityMeasure (spatialHaar N) := Projection.config_probability N
-  letI := spatial_left N
-  letI := spatial_right N
+  let : IsProbabilityMeasure (spatialHaar N) := Projection.config_probability N
+  let := spatial_left N
+  let := spatial_right N
   let L : Config N := fun x _ => g x
   let R : Config N := fun x i => (g (x + axis i))⁻¹
   change (∫ V, f (L * V * R) ∂spatialHaar N) = _
@@ -272,7 +272,7 @@ theorem projected_action (b : GaugeBasis S) (P : SlabKernel N)
     (hc : Continuous (Function.uncurry P)) (i : ℕ) (U : Config N) :
     (∫ V, (projectedKernel P U V : ℂ) * S.ψ i V ∂spatialHaar N) =
       ∫ V, (P U V : ℂ) * S.ψ i V ∂spatialHaar N := by
-  letI : IsProbabilityMeasure (spatialHaar N) := Projection.config_probability N
+  let : IsProbabilityMeasure (spatialHaar N) := Projection.config_probability N
   have hψ : MemLp (S.ψ i) 2 (spatialHaar N) :=
     (memLp_congr_ae (b.representative i)).mp (Lp.memLp _)
   have hfst : Integrable (fun p : Config N × Gauge N => S.ψ i p.1)
@@ -287,7 +287,7 @@ theorem projected_action (b : GaugeBasis S) (P : SlabKernel N)
         fun_prop
       exact Complex.continuous_ofReal.comp (hc.comp ha)
     obtain ⟨C, hC⟩ := isCompact_univ.exists_bound_of_continuousOn hct.continuousOn
-    exact hfst.bdd_mul hct.aestronglyMeasurable ⟨C, fun p => hC p (Set.mem_univ _)⟩
+    exact hfst.bdd_mul (c := C) hct.aestronglyMeasurable (ae_of_all _ fun p => hC p (Set.mem_univ _))
   have he (g : Gauge N) : (∫ V, f V g ∂spatialHaar N) =
       ∫ V, (P U V : ℂ) * S.ψ i V ∂spatialHaar N := by
     rw [← gauge_integral (fun V => (P U V : ℂ) * S.ψ i V) g]

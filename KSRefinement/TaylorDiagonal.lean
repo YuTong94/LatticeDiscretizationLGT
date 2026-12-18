@@ -33,8 +33,8 @@ theorem D_form (v : Coeff L d.k) (z : Fin d.k → Ambient L) :
     form H.decay 0 r d.k (H.D d a m v) z =
       s^((1:ℝ)-d.ell) * ∑ c, form H.decay p r d.k v
         (fun i => H.linearized hp a m c (z i)) := by
-  rw [D_apply,map_smul,map_sum,ContinuousMultilinearMap.smul_apply,smul_eq_mul,
-    ContinuousMultilinearMap.sum_apply]
+  rw [D_apply,map_smul,map_sum,_root_.smul_apply,smul_eq_mul,
+    _root_.sum_apply]
   congr 1
   exact sum_congr rfl fun c _ =>
     (H.estimate a m 0 (fun _ => c)).substitute hp _ v z
@@ -68,8 +68,8 @@ theorem diagonal_identity {v w u : Coeff L d.k} (hv : Symmetric v)
   have he := aggregate (s^((1:ℝ)-d.ell)) (F := fun c => F c z) (G := fun c => G c z)
     (D := fun c => (form H.decay p r d.k v).diag (H.linearized hp a m c z)) (hc z)
   have ht := coefficients hA hB he d.k le_rfl
-  rw [if_pos rfl,hw',hu'] at ht
-  rw [map_sub,Form.diag,ContinuousMultilinearMap.sub_apply,Form.diag,H.D_form d hp]
+  rw [ite_eq_left rfl,hw',hu'] at ht
+  rw [map_sub,Form.diag,_root_.sub_apply,Form.diag,H.D_form d hp]
   exact sub_eq_iff_eq_add'.mpr ht
 
 end Hierarchy

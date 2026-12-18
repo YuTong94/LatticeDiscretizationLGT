@@ -15,7 +15,7 @@ open scoped Matrix Classical
 variable {N T k : ℕ} [NeZero N] [NeZero T] {S : Schedule}
   {B : Links} {A : Interaction S} {m : ℕ} {t δ d r θ U V D M b η W : ℝ}
 
-def fineMetric (N T k : ℕ) [NeZero N] [NeZero T] : PseudoMetricSpace (Source N T k) :=
+@[instance_reducible] def fineMetric (N T k : ℕ) [NeZero N] [NeZero T] : PseudoMetricSpace (Source N T k) :=
   PseudoMetricSpace.induced (finePos N T k) inferInstance
 
 def fineFunctions (N T k : ℕ) [NeZero N] [NeZero T] (η W b U : ℝ)
@@ -36,7 +36,7 @@ theorem fine_spectrum (k : ℕ) (hθ : 0 < θ) (hu : 0 ≤ U) (hb : 0 < b) :
   have hη' : q*θ/2 ≤ θ/2 := by nlinarith
   refine ⟨q*θ/2,W,hη,hη',hw,?_⟩
   intro N T _ _ H symm gap rows
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hr : Rows θ U H := rows
   have he : Controlled (q*θ/2) W b H := by
     intro u hu'
@@ -58,7 +58,7 @@ theorem EnergyBounds.gap (h : EnergyBounds N T k B A m t δ r d θ U V D M)
     (hf : Gap b (referenceHessian N T k B (freeEnergy A m t B)))
     {y : Source N T k → ℝ} (hy : ‖y‖ ≤ d) :
     Gap (b-(V*‖y‖+D*δ)) (hessian (constrainedEnergy A m t B r) y) := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hs := hessian_symm (h.regular y hy 2)
   have hr := reference_symm N T k B A hA m ht
   refine (chartPerturb hθ (h.reference_rows ((norm_nonneg y).trans hy)) hf ?_

@@ -62,7 +62,7 @@ theorem minimize (he : EnergyBounds N T k B A m t δ r d θ U V D M)
     ∃ x : Source N T k → ℝ,
       InteriorMinimum (constrainedEnergy A m t B r) a (b/4) (2*(W/(b/4/2))*M*δ) x ∧
       flatProjection (baseMatrix N T k B) *ᵥ x = 0 := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   let f := (constrainedEnergy A m t B r : (Source N T k → ℝ) → ℝ)
   have hb : 0 < b/4 := div_pos h.lower (by norm_num)
   have hw := h.numerator

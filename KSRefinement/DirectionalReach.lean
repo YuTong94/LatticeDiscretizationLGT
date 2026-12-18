@@ -40,8 +40,8 @@ theorem iterated_slot_eq {f g : (I → ℝ) → ℝ} (hf : ContDiff ℝ n f) (hg
     iteratedFDeriv ℝ n f x m = iteratedFDeriv ℝ n g x m := by
   have ht := iterated_slot_zero (hf.sub hg) i he x m a ha
   have hv : f = fun y => (f y - g y) + g y := funext fun _ => (sub_add_cancel _ _).symm
-  conv_lhs => rw [hv,iteratedFDeriv_add_apply' (hf.sub hg).contDiffAt hg.contDiffAt,
-    ContinuousMultilinearMap.add_apply,ht,zero_add]
+  conv_lhs => rw [hv,fun_iteratedFDeriv_add_apply (hf.sub hg).contDiffAt hg.contDiffAt,
+    _root_.add_apply,ht,zero_add]
 
 variable {N T k : ℕ} [NeZero N] [NeZero T]
 

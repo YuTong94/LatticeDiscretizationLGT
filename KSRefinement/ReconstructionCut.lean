@@ -52,9 +52,9 @@ theorem retain_agrees (z : Point N T) (R : ℝ) (p : ChartData N T k) :
     DataAgrees z R p (retain k z R p) := by
   constructor
   · intro j hj
-    exact (if_pos hj).symm
+    exact (ite_eq_left hj).symm
   intro j hj
-  exact (if_pos hj).symm
+  exact (ite_eq_left hj).symm
 
 theorem retain_zero (h : DataAgrees z R p 0) : retain k z R p = 0 := by
   apply Prod.ext

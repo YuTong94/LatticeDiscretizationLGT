@@ -54,7 +54,7 @@ theorem box_diff (k : ℕ) :
   obtain ⟨r,hr,h⟩ := smooth_box k
   refine ⟨r,hr,?_⟩
   intro N T _ _ B hb x hx
-  exact (h N T B hb x hx 1).differentiableAt le_rfl
+  exact (h N T B hb x hx 1).differentiableAt (by simp)
 
 theorem in_array (x : Source N T k → ℝ) : InBox ‖x‖ (array x) := array_bound x
 

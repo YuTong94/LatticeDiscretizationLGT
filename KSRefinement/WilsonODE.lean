@@ -29,8 +29,8 @@ theorem embed_injective : Function.Injective (embed (n := n)) := by
 
 omit [NeZero n] in
 theorem continuous_embed : Continuous (embed (n := n)) := by
-  apply (PiLp.continuous_equiv_symm 2 (fun _ : Link n => Quaternion ℝ)).comp
-  exact continuous_pi fun e => continuous_subtype_val.comp
+  apply (PiLp.continuous_toLp 2 (fun _ : Link n => Quaternion ℝ)).comp
+  exact continuous_pi fun e => continuous_subtypeVal.comp
     ((continuous_apply e.2).comp (continuous_apply e.1))
 
 theorem contDiff_transport {x y : Vertex n} (p : Path x y) :
@@ -40,7 +40,7 @@ theorem contDiff_transport {x y : Vertex n} (p : Path x y) :
   | edge x i =>
     exact (PiLp.proj 2 (𝕜 := ℝ) (fun _ : Link n => Quaternion ℝ) (x, i)).contDiff
   | rev p ih =>
-    letI : StarModule ℝ (Quaternion ℝ) :=
+    let : StarModule ℝ (Quaternion ℝ) :=
       ⟨fun r q => by rw [star_trivial r]; exact Quaternion.star_smul r q⟩
     exact (starL' ℝ (A := Quaternion ℝ)).contDiff.comp ih
   | join p q ihp ihq => exact ihp.mul ihq
@@ -63,8 +63,9 @@ private theorem field_smooth (a : ℝ) : ContDiff ℝ 1 (field (n := n) a) := by
   have hg : ContDiff ℝ 1 (grad (n := n)) :=
     (InnerProductSpace.toDual ℝ (Ambient n)).symm.contDiff.comp
       (contDiff_ambientEnergy.fderiv_right (by norm_num))
-  apply ContDiff.smul contDiff_const
-  apply ContDiff.smul contDiff_const
+  unfold field
+  apply ContDiff.fun_smul contDiff_const
+  apply ContDiff.fun_smul contDiff_const
   apply (contDiff_piLp 2).mpr
   intro e
   have he : ContDiff ℝ 1 (fun A : Ambient n => A e) :=
@@ -128,7 +129,7 @@ private theorem conserved {v : Ambient n → Ambient n} (hv : ∀ A e, ⟪A e, v
       p.hasFDerivAt.comp_hasDerivWithinAt s (hu s hs)
     simpa only [hv, mul_zero] using d.norm_sq
   refine (convex_Ici (0 : ℝ)).is_const_of_fderivWithin_eq_zero
-    (fun s hs => (hd s hs).differentiableWithinAt) ?_ ht left_mem_Ici
+    (fun s hs => (hd s hs).differentiableWithinAt) ?_ ht self_mem_Ici
   intro s hs
   rw [(hd s hs).hasFDerivWithinAt.fderivWithin (uniqueDiffOn_Ici _ _ hs)]
   ext
@@ -142,7 +143,7 @@ theorem trajectory_unique (a : ℝ) (u w : ℝ → Config n) (he : u 0 = w 0)
     (hw : ∀ t, 0 ≤ t → HasDerivWithinAt (fun r => embed (w r))
       ((-(4 / a ^ 2)) • gradient (w t)) (Ici 0) t) {t : ℝ} (ht : 0 ≤ t) : u t = w t := by
   obtain ⟨v,hc,hs,hv,_⟩ := extension_exists (n := n) a
-  obtain ⟨_,hK⟩ := ContDiff.lipschitzWith_of_hasCompactSupport hs hc le_rfl
+  obtain ⟨_,hK⟩ := ContDiff.lipschitzWith_of_hasCompactSupport hs hc one_ne_zero
   apply embed_injective
   refine GlobalODE.unique (f := fun t => embed (u t)) (g := fun t => embed (w t))
     hK ?_ ?_ (congrArg embed he) ht
@@ -164,7 +165,7 @@ theorem exists_continuous_flow (n : ℕ) [NeZero n] {a : ℝ} (ha : 0 < a) :
       exact h.trans ((real_inner_self_eq_norm_sq _).symm.trans
         ((Quaternion.inner_self _).trans (normSq_eq_one (U e.1 e.2))))
     have hunit (e : Link n) : A e ∈ unitary (Quaternion ℝ) := by
-      simp [unitary.mem_iff, Quaternion.star_mul_self, Quaternion.self_mul_star, hn]
+      simp [Unitary.mem_iff, Quaternion.star_mul_self, Quaternion.self_mul_star, hn]
     exact ⟨fun x i => ⟨A (x,i), hunit _⟩, rfl⟩
   choose Ψ hΨ using hex
   refine ⟨Ψ, ⟨ha, ?_, ?_⟩, ?_⟩

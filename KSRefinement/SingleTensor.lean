@@ -15,7 +15,7 @@ open scoped RealInnerProductSpace
 variable {N : ℕ} [NeZero N]
 
 def tensor (f : Link N → C(SU2,ℂ)) : CF N :=
-  ⟨fun U => ∏ e : Link N, f e (U e.1 e.2),continuous_finset_prod _ fun e _ =>
+  ⟨fun U => ∏ e : Link N, f e (U e.1 e.2),continuous_finsetProd _ fun e _ =>
     (f e).continuous.comp ((continuous_apply _).comp (continuous_apply _))⟩
 
 def exceptAt (f : Link N → C(SU2,ℂ)) (e : Link N) (U : Config N) :=
@@ -35,21 +35,21 @@ theorem exceptAt_turn (f : Link N → C(SU2,ℂ)) (e : Link N) (j : Fin 3) (t : 
     exceptAt f e (turn e j t U) = exceptAt f e U := by
   apply prod_congr rfl
   intro b hb
-  rw [turn,Prod.mk.eta,if_neg (mem_erase.mp hb).1]
+  rw [turn,Prod.mk.eta,ite_eq_right (mem_erase.mp hb).1]
 
 theorem D_factor (f : Link N → C(SU2,ℂ)) (e : Link N) (j : Fin 3) (g : SU2 → ℂ) :
     D e j (fun U => exceptAt f e U * g (U e.1 e.2)) =
       fun U => exceptAt f e U * d j g (U e.1 e.2) := by
   funext U
   have ht (t : ℝ) : turn e j t U e.1 e.2 = shift j t (U e.1 e.2) := by
-    rw [turn,Prod.mk.eta,if_pos rfl]
+    rw [turn,Prod.mk.eta,ite_eq_left rfl]
     rfl
   simp only [D,exceptAt_turn,ht,deriv_const_mul_field,d]
 
 theorem tensor_energy (G : ℝ) (f : Link N → C(SU2,ℂ)) (hf : ∀ e, Good (f e)) :
     electric G (tensor f) = ⇑(∑ e, tensor (update f e ((hf e).generator G))) := by
   funext U
-  rw [electric_apply,ContinuousMap.sum_apply,Finset.smul_sum]
+  rw [electric_apply,sum_apply,Finset.smul_sum]
   apply sum_congr rfl
   intro e _
   have he : (tensor f : Wave N) = fun U => exceptAt f e U * f e (U e.1 e.2) :=
@@ -60,7 +60,7 @@ theorem tensor_energy (G : ℝ) (f : Link N → C(SU2,ℂ)) (hf : ∀ e, Good (f
   ring
 
 def letter (v : Q) : C(SU2,ℂ) := ⟨fun u => (⟪v,(u:Q)⟫ : ℂ),
-  Complex.continuous_ofReal.comp (continuous_const.inner continuous_subtype_val)⟩
+  Complex.continuous_ofReal.comp (continuous_const.inner continuous_subtypeVal)⟩
 
 theorem good_letter (v : Q) : Good (letter v) := ⟨1,X_mem (distinguished,v)⟩
 
@@ -79,7 +79,7 @@ theorem tensor_word (w : Word N) :
       rw [update_of_ne he]
       exact hf e
     change X l U * wordCF w U = _
-    rw [hw,split_tensor f l.1,tensor_update,ContinuousMap.mul_apply]
+    rw [hw,split_tensor f l.1,tensor_update,_root_.mul_apply]
     change letter l.2 (U l.1.1 l.1.2) * _ = _
     ring
 

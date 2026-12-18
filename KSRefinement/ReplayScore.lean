@@ -47,7 +47,7 @@ theorem chance_integral (hm : 0 < μ) (ρ : ℝ) (v : ℕ → Jets)
     rw [reverseLaw,measureReal_def,Measure.map_apply R.home_measurable hE]
     exact integral_indicator_one (μ := R.replay ξ d hm ρ v 0) (R.home_measurable hE)
   | succ j ih =>
-    letI := replay_probability (ρ := ρ) (v := v) hm hp hj
+    let := replay_probability (ρ := ρ) (v := v) hm hp hj
     rw [chance,(R.chance_score d hm ρ v hE j).integral_reverse,← R.sampling ξ d hm ρ v hj]
     exact ih (by omega)
 

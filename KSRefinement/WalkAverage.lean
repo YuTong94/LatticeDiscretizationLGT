@@ -14,7 +14,7 @@ variable {u v t : ℝ}
 variable {A : Type} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
   {S T : A}
 
-def forward (S : A) (u : ℝ) := exp ℝ (u • (S - 1))
+def forward (S : A) (u : ℝ) := exp (u • (S - 1))
 
 omit [CompleteSpace A] in
 theorem forward_zero (S : A) : forward S 0 = 1 := by rw [forward,zero_smul,exp_zero]
@@ -22,11 +22,13 @@ theorem forward_zero (S : A) : forward S 0 = 1 := by rw [forward,zero_smul,exp_z
 theorem forward_add (S : A) (u v : ℝ) :
     forward S (u+v) = forward S u * forward S v := by
   simp only [forward,add_smul]
+  let _ : NormedAlgebra ℚ A := .restrictScalars ℚ ℝ A
   exact exp_add_of_commute (((Commute.refl _).smul_left u).smul_right v)
 
 theorem forward_exp (S : A) (u : ℝ) :
-    forward S u = Real.exp (-u) • exp ℝ (u • S) := by
+    forward S u = Real.exp (-u) • exp (u • S) := by
   have he : u • (S-1) = (-u) • (1:A) + u • S := by rw [smul_sub,neg_smul,add_comm,sub_eq_add_neg]
+  let _ : NormedAlgebra ℚ A := .restrictScalars ℚ ℝ A
   rw [forward,he,exp_add_of_commute (((Commute.one_left S).smul_left (-u)).smul_right u),
     ← Algebra.algebraMap_eq_smul_one,← algebraMap_exp_comm,← Real.exp_eq_exp_ℝ,
     ← Algebra.smul_def]

@@ -40,7 +40,7 @@ theorem phase_neg (x : ℝ) : phase (-x) = conj (phase x) := by
   simp [phase, ← Complex.exp_conj]
 
 theorem phase_pow (x : ℝ) (m : ℕ) : phase x ^ m = phase (m*x) := by
-  rw [phase, ← Complex.exp_nat_mul, phase, Complex.ofReal_mul, Complex.ofReal_natCast,
+  rw [phase, ← Complex.exp_natCast_mul, phase, Complex.ofReal_mul, Complex.ofReal_natCast,
     mul_assoc]
 
 theorem chord (x : ℝ) : ‖phase x - 1‖ = 2 * |sin (x/2)| := by
@@ -100,7 +100,7 @@ theorem tent_formula (hN : 0 < N) {x : ℝ} (hx : |x| ≤ π) :
     tent N x = if x = 0 then 1 else (sin (x/2) / (N * sin (x/(2*N))))^2 := by
   by_cases he : x = 0
   · simp [tent, he, box_zero hN]
-  rw [if_neg he, tent]
+  rw [ite_eq_right he, tent]
   have hn : 0 < (N:ℝ) := by exact_mod_cast hN
   have hn' : 1 ≤ (N:ℝ) := by exact_mod_cast hN
   have hne : 0 < ‖phase (x/N) - 1‖ :=
@@ -133,7 +133,7 @@ theorem vertex_nonneg (N : ℕ) (θ : Fin 3 → ℝ) : 0 ≤ vertex N θ :=
   Finset.prod_nonneg fun _ _ => sq_nonneg _
 
 theorem vertex_le (hN : 0 < N) (θ : Fin 3 → ℝ) : vertex N θ ≤ 1 :=
-  Finset.prod_le_one (fun _ _ => sq_nonneg _) fun i _ =>
+  Finset.prod_le_one₀ (fun _ _ => sq_nonneg _) fun i _ =>
     pow_le_one₀ (norm_nonneg _) (box_norm_le hN (θ i))
 
 theorem vertex_formula (hN : 0 < N) {θ : Fin 3 → ℝ} (hθ : ∀ i, |θ i| ≤ π) :
@@ -144,7 +144,7 @@ theorem vertex_formula (hN : 0 < N) {θ : Fin 3 → ℝ} (hθ : ∀ i, |θ i| �
 theorem vertex_lower (hN : 0 < N) {θ : Fin 3 → ℝ} (hθ : ∀ i, |θ i| ≤ π) :
     (2/π)^6 ≤ vertex N θ := by
   have h : (∏ _ : Fin 3, (2/π)^2) ≤ vertex N θ :=
-    Finset.prod_le_prod (fun _ _ => sq_nonneg _) fun i _ =>
+    Finset.prod_le_prod₀ (fun _ _ => sq_nonneg _) fun i _ =>
       pow_le_pow_left₀ (by positivity : 0 ≤ 2/π) (box_lower hN (hθ i)) 2
   simpa only [Finset.prod_const, card_univ, Fintype.card_fin, ← pow_mul] using h
 
@@ -171,7 +171,7 @@ private theorem orthogonal (hN : 0 < N) {j k : ℕ} (hj : j < N) (hk : k < N) :
     ∑ m ∈ range N, phase (((j:ℝ)-k)*(2*π/N)) ^ m = if j = k then (N:ℂ) else 0 := by
   by_cases hjk : j = k
   · simp [hjk]
-  rw [if_neg hjk]
+  rw [ite_eq_right hjk]
   let d : ℝ := ((j:ℝ)-k)*(2*π/N)
   have hn : (0:ℝ) < N := by exact_mod_cast hN
   have he : phase d ^ N = 1 := by

@@ -43,9 +43,9 @@ theorem propagate_rotate (S : Block.Schedule) (i : ℕ) (d : Fin 3) (v : R.Conn 
     rw [propagate,interpolate_apply,interpolate_apply,physicalChannel,physicalChannel,h]
   change _ = halfTurn d e.2 (R.propagate S i j v e)
   by_cases he : e.2 = d
-  · rw [halfTurn,if_pos he]
+  · rw [halfTurn,ite_eq_left he]
     exact hh (by funext a; simp [channel,rotate,halfTurn,he])
-  rw [halfTurn,if_neg he,← Pi.neg_apply,← map_neg]
+  rw [halfTurn,ite_eq_right he,← Pi.neg_apply,← map_neg]
   exact hh (by funext a; simp [channel,rotate,halfTurn,he])
 
 theorem insert_rotate (d : Fin 3)
@@ -68,7 +68,7 @@ theorem normalScale_rotate (ρ : ℝ) (d : Fin 3) (z : R.Axes j → ℝ) :
 theorem fresh_rotate (hA : A.Regular) (hc : ∀ m, ColorInvariant S.μ (A.atRatio m))
     (ρ : ℝ) (d : Fin 3) (z : R.Axes j → ℝ) :
     R.fresh hA ρ j (rotate d z) = rotate d (R.fresh hA ρ j z) := by
-  simp only [fresh,ContinuousLinearMap.smul_apply,ContinuousLinearMap.comp_apply,
+  simp only [fresh,_root_.smul_apply,ContinuousLinearMap.comp_apply,
     normalScale_rotate,(R.rule hA j).noise_half hA (charts_adequate A hA _) (hc _),
     insert_rotate,rotate_smul]
 

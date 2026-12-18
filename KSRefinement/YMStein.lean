@@ -43,7 +43,7 @@ theorem weighted_stein (ht : t ≠ 0) (w : Row J) (g : Row J → ℝ) (h : Diffe
     (∫ x, pair w x * g x ∂law J t) = (t : ℝ) * ∫ x, fderiv ℝ g x w ∂law J t := by
   have he (x : Row J) : fderiv ℝ (density t) x w * g x =
       -(t : ℝ)⁻¹ * (density t x * (pair w x * g x)) := by
-    rw [(density_deriv t x).fderiv, ContinuousLinearMap.smul_apply, plane_read,
+    rw [(density_deriv t x).fderiv, _root_.smul_apply, plane_read,
       pair_comm x w, smul_eq_mul]
     ring
   have hp : Integrable (fun x => fderiv ℝ (density t) x w * g x) := by
@@ -51,7 +51,7 @@ theorem weighted_stein (ht : t ≠ 0) (w : Row J) (g : Row J → ℝ) (h : Diffe
     exact ((density_transfer ht _).1.mp hi).const_mul _
   have hk := integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable hp
     ((density_transfer ht _).1.mp hd) ((density_transfer ht _).1.mp hg)
-    (fun x => (density_deriv t x).differentiableAt) h
+    (fun x _ => (density_deriv t x).differentiableAt) (fun x _ => h x)
   rw [(density_transfer ht _).2, (density_transfer ht _).2, hk]
   simp_rw [he, integral_const_mul]
   have ht' : (t : ℝ) ≠ 0 := by exact_mod_cast ht

@@ -69,7 +69,7 @@ theorem solve_small {r : ℝ} (hr : 0 < r) :
   refine (hx.1.solve p.2 hy).size.trans_lt (lt_of_le_of_lt ?_ (h δ hd.le (min_le_left ..)))
   calc
     _ ≤ 2*Q.d.C*(δ+originCost k*δ) :=
-      mul_le_mul_of_nonneg_left (add_le_add_right hv _) (mul_nonneg zero_le_two Q.d.bound.le)
+      mul_le_mul_of_nonneg_left (add_le_add_left hv _) (mul_nonneg zero_le_two Q.d.bound.le)
     _ = _ := by ring
 
 theorem solve_chart {r : ℝ} (hr : 0 < r) :

@@ -23,7 +23,7 @@ theorem iterated_slope (hf : ContDiffAt ℝ (↑(n+1 : ℕ)) f x) (m : Fin n →
   have hd : DifferentiableAt ℝ (iteratedFDeriv ℝ n f) x := by
     rw [← differentiableWithinAt_univ,← iteratedFDerivWithin_univ]
     exact (hf.contDiffWithinAt (s := Set.univ)).differentiableWithinAt_iteratedFDerivWithin
-      (by exact_mod_cast Nat.lt_succ_self n) (by simpa using uniqueDiffOn_univ (𝕜 := ℝ) (E := I → ℝ))
+      (by exact_mod_cast Nat.lt_succ_self n) (by simp)
   let L := ContinuousMultilinearMap.apply ℝ (fun _ : Fin n => I → ℝ) ℝ m
   have he := L.hasFDerivAt.comp x hd.hasFDerivAt
   refine ⟨he.differentiableAt,?_⟩

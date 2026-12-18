@@ -41,10 +41,10 @@ theorem balanced_pi {X : Type} {f : Edge → X → E} :
     Balanced f ↔ ∀ x, Balanced (fun b => f b x) := by
   constructor
   · intro h x y
-    simpa only [sum_apply] using congrFun (h y) x
+    simpa only [sum_apply] using! congrFun (h y) x
   intro h y
   funext x
-  rw [sum_apply,sum_apply,h x y]
+  simpa only [Finset.sum_apply] using h x y
 
 theorem Balanced.atIndex {X : Type} {f : Edge → X → E} (h : Balanced f) (x : X) :
     Balanced (fun b => f b x) := balanced_pi.mp h x
@@ -67,7 +67,7 @@ theorem incoming (w : Cover.Field) (x : Site) :
       rintro rfl
       exact hy ⟨i,by simp [p]⟩
     simp [spike,h]
-  simpa only [Function.comp_def,p,step_back,spike,if_true,mul_one] using
+  simpa only [Function.comp_def,p,step_back,spike,ite_true,mul_one] using
     hasSum_fintype (fun i => w (back x i,i))
 
 theorem outgoing (w : Cover.Field) (x : Site) :
@@ -78,7 +78,7 @@ theorem outgoing (w : Cover.Field) (x : Site) :
   · rintro ⟨y,i⟩ hy
     have h : y ≠ x := by rintro rfl; exact hy ⟨i,rfl⟩
     simp [spike,h]
-  simpa only [Function.comp_def,p,spike,if_true,mul_one] using
+  simpa only [Function.comp_def,p,spike,ite_true,mul_one] using
     hasSum_fintype (fun i => w (x,i))
 
 theorem balanced_iff {w : Cover.Field} : Balanced w ↔ ClosedRow w := by

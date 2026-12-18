@@ -40,7 +40,7 @@ theorem countWeight_sum (hm : 0 < μ) : Summable (countWeight μ) := by
     simp only [Box,Fintype.card_fun,Fintype.card_fin,Nat.cast_pow]
     push_cast
     exact pow_le_pow_left₀ (by positivity) (by linarith [Nat.cast_nonneg (α := ℝ) d]) _
-  rw [countWeight,← exp_nat_mul]
+  rw [countWeight,← exp_natCast_mul]
   rw [mul_pow] at hc
   have h := hc.trans (mul_le_mul_of_nonneg_left (Rooted.allowance_bound (half_pos hm) 3 d)
     (by positivity))

@@ -37,9 +37,9 @@ theorem circulation {I V : Type*} [Fintype I] [NormedAddCommGroup V] [NormedSpac
   calc
     _ ≤ (∑ i, w i * ‖u i‖) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) ht _
     _ ≤ (∑ i, w i) * ∑ i, w i * ‖u i‖ ^ 2 :=
-      sum_sq_le_sum_mul_sum_of_sq_eq_mul _
+      sum_sq_le_sum_mul_sum_of_sq_le_mul _
         (fun i _ => hw i) (fun i _ => mul_nonneg (hw i) (sq_nonneg _))
-        (fun i _ => by ring)
+        (fun i _ => by exact le_of_eq (by ring))
     _ ≤ n ^ 2 * ((1 / n) * ∑ i, ‖u i‖ ^ 2) := by
       rw [htot]
       apply mul_le_mul_of_nonneg_left _ (sq_nonneg _)
@@ -72,7 +72,7 @@ theorem weight_nonneg (μ : ℝ) (k d : ℕ) : 0 ≤ weight μ k d :=
 theorem weight_summable {μ : ℝ} (hμ : 0 < μ) (k : ℕ) :
     Summable (weight μ k) := by
   have h := (summable_nat_add_iff 1).mpr (Real.summable_pow_mul_exp_neg_nat_mul k hμ)
-  simpa only [Nat.cast_add, Nat.cast_one, weight] using h
+  simpa only [Nat.cast_add, Nat.cast_one, weight] using! h
 
 def radial (μ : ℝ) (B : ℕ → P → P → ℝ) (w : P → ℝ) (p : P) : ℝ :=
   ∑' d, weight μ 12 d * ∑ q, B d p q * w q
@@ -231,6 +231,6 @@ theorem regular_moment {X : Type*} [MeasurableSpace X] {ρ : Measure X}
     rw [← Real.exp_add, Real.exp_le_exp]
     linarith [coercive x hx]
   have ht := integral_mono hint (integrable_const (Real.exp (L + B + H + 2 * ε))) hup
-  simpa only [integral_const, measureReal_univ_eq_one, one_smul] using ht
+  simpa only [integral_const, probReal_univ, one_smul] using ht
 
 end KS.Coercivity

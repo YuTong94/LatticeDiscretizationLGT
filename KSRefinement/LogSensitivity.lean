@@ -47,7 +47,7 @@ theorem matDir_logKernel {H : E → Matrix I I ℝ} {x : E}
     (fun i j => (inv_smooth_entry hp hd i j).differentiableAt (by simp)),matDir_inv hp hd,hb,ha]
   calc
     _ = (1 - t • (F x * (P x)⁻¹)) * matDir H u x * (P x)⁻¹ := by
-      simp only [Matrix.sub_mul,Matrix.one_mul,Matrix.mul_neg,Matrix.mul_smul,Matrix.smul_mul,
+      simp only [Matrix.one_mul,Matrix.mul_neg,Matrix.mul_smul,Matrix.smul_mul,
         Matrix.mul_assoc,sub_eq_add_neg,Matrix.add_mul,Matrix.neg_mul,add_comm]
     _ = _ := by rw [he]
 

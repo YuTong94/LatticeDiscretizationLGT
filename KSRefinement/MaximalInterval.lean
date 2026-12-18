@@ -40,7 +40,7 @@ theorem peak_continuous {X : Type} [TopologicalSpace X] {f : ℝ → X → ℝ}
     (h : Continuous (fun p : ℝ × X => f p.1 p.2)) :
     Continuous (fun x => peak (fun t => f t x)) := by
   let F : C(X × unitInterval, ℝ) :=
-    ⟨fun p => f p.2 p.1,h.comp ((continuous_subtype_val.comp continuous_snd).prodMk continuous_fst)⟩
+    ⟨fun p => f p.2 p.1,h.comp ((continuous_subtypeVal.comp continuous_snd).prodMk continuous_fst)⟩
   have hh : (fun x => peak (fun t => f t x)) = fun x => ‖F.curry x‖ := by
     ext x
     rw [ContinuousMap.norm_eq_iSup_norm]

@@ -33,7 +33,7 @@ theorem primitive_sub {y : Track Quat} {w : ℝ → Quat} (hx : Primitive x v) (
   intro t
   have hm : Ioc (0:ℝ) t.val ⊆ Ioc 0 1 := Ioc_subset_Ioc_right t.property.2
   rw [integral_sub (IntegrableOn.mono_set hv hm) (IntegrableOn.mono_set hw hm),hx t,hy t,
-    ContinuousMap.sub_apply,ContinuousMap.sub_apply]
+    _root_.sub_apply,_root_.sub_apply]
   abel
 
 theorem int_continuous {E : Type*} [NormedAddCommGroup E] (f : Track E) : Integrable (extend f) dt :=
@@ -75,8 +75,8 @@ theorem parts (h : Slope f g) (hv : Integrable v dt) (hx : Primitive x v) (hz : 
       by_cases hst : s ≤ t
       · rw [indicator_of_mem (show s ∈ Iic t from hst),
           indicator_of_mem (show t ∈ Ici s from hst),real_inner_comm]
-      rw [indicator_of_not_mem (show s ∉ Iic t from hst),
-        indicator_of_not_mem (show t ∉ Ici s from hst)]
+      rw [indicator_of_notMem (show s ∉ Iic t from hst),
+        indicator_of_notMem (show t ∉ Ici s from hst)]
     have hm : Ioc (0:ℝ) 1 ∩ Ici s = Icc s 1 := by
       ext t
       exact ⟨fun h => ⟨h.2,h.1.2⟩,fun h => ⟨⟨hs.1.trans_le h.1,h.2⟩,h.1⟩⟩

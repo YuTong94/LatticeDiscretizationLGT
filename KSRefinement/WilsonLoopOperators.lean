@@ -24,7 +24,7 @@ theorem insertion_append (U : Config (N*2^n)) :
 theorem insertionOperator_nil : M.insertionOperator [] n = 1 := by
   apply ContinuousLinearMap.ext
   intro x
-  rw [ContinuousLinearMap.one_apply]
+  rw [one_apply_eq_self]
   apply Subtype.ext
   apply Lp.ext
   filter_upwards [(M.loop [] n).multiplier_apply (M.spectrum n) x] with U h
@@ -34,7 +34,7 @@ theorem insertionOperator_append :
     M.insertionOperator (γ ++ η) n = M.insertionOperator γ n * M.insertionOperator η n := by
   apply ContinuousLinearMap.ext
   intro x
-  rw [ContinuousLinearMap.mul_apply]
+  rw [mul_apply_eq_comp]
   apply Subtype.ext
   apply Lp.ext
   filter_upwards [(M.loop (γ ++ η) n).multiplier_apply (M.spectrum n) x,

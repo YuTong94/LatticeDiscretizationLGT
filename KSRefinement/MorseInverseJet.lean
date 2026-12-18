@@ -44,7 +44,7 @@ theorem trimBox_bound (hu : 0 < u) (n : ℕ) :
   rw [L.iteratedFDeriv_comp_right (trim.smooth u n) w (by exact_mod_cast hl)]
   refine (ContinuousMultilinearMap.norm_compContinuousLinearMap_le ..).trans
     ((mul_le_of_le_one_right (norm_nonneg _) ?_).trans ?_)
-  · exact Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun _ _ => hL)
+  · exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun _ _ => hL)
   simpa using h.estimate l hl (L w)
 
 end Flat
@@ -79,7 +79,7 @@ theorem jacobian_jet (hA : A.Regular) (hR : Q.R.Adequate) (n : ℕ) :
 
 theorem backward_inner (hu : Q.near U) (hw : ‖w‖ < 3/4*Q.P.u) (m : ℕ) :
     ‖Q.backward m U w‖ < Q.innerRadius := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hu' : 3/4*Q.P.u < Q.P.u := by linarith [Q.P.cutoff]
   have hf := (Q.center_control hu m).2
   refine (hf.inverse_size Q.d.window (hw.trans (hu'.trans Q.P.top.room))).trans_lt ?_
@@ -89,7 +89,7 @@ theorem backward_inner (hu : Q.near U) (hw : ‖w‖ < 3/4*Q.P.u) (m : ℕ) :
 theorem backward_jacobian (hu : Q.near U) (hw : ‖w‖ < Q.P.u) (m : ℕ) :
     jacobian (Q.backward m U) =ᶠ[𝓝 w]
       (fun v => (jacobian (Q.forward m U) v)⁻¹) ∘ Q.backward m U := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hf := (Q.center_control hu m).2
   filter_upwards [continuousAt_id.norm.eventually (gt_mem_nhds hw)] with z hz
   exact jacobian_derivative (hf.inverse_on_ball Q.d.window
@@ -106,7 +106,7 @@ theorem backward_bound (hA : A.Regular) (hR : Q.R.Adequate) (n : ℕ) :
   let b := a.inverse Q.jacobianCost V n
   refine ⟨b.implicitCost V Q.domainRadius n,b.implicit_nonneg _ _ Q.domainRadius_pos.le,?_⟩
   intro N T _ _ m U hu w hw
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hu' : 3/4*Q.P.u < Q.P.u := by linarith [Q.P.cutoff]
   have hf := (Q.center_control hu m).2
   have hv := Q.backward_inner hu hw m

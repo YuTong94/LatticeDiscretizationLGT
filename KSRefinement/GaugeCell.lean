@@ -23,7 +23,7 @@ theorem Shape.bound (hb : Shape s b) (hs : 0 < s) (hx : x ∈ Set.Icc 0 b) :
   obtain ⟨i,_,hi⟩ := Finset.univ.exists_mem_eq_sup Finset.univ_nonempty
     (fun i => (x i).natAbs)
   have hl : 0 ≤ x i := hx.1 i
-  rw [size,hi,Int.cast_natAbs,abs_of_nonneg hl]
+  rw [size,hi,← Int.cast_natCast (R := ℝ),Int.natCast_natAbs,abs_of_nonneg hl]
   apply (Int.cast_le (R := ℝ) |>.mpr (hx.2 i)).trans
   rcases hb i with he|he
   · rw [he,Int.cast_zero]; positivity

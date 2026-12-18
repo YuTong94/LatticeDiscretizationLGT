@@ -46,7 +46,7 @@ theorem eventually (h : Along n f q) : ∀ᶠ p in 𝓝 q, Along n f p :=
 theorem eval (h : Along n f q) (t : Time) : lift f q t = f (q t) := by
   have hc : Continuous (fun t => f (q t)) := continuous_iff_continuousAt.mpr fun t =>
     (h t).continuousAt.comp q.continuous.continuousAt
-  rw [lift,dif_pos hc]
+  rw [lift,dite_eq_left hc]
   rfl
 
 theorem df (h : Along (n+1) f q) : Along n (fderiv ℝ f) q :=
@@ -118,7 +118,7 @@ theorem derivative (h : Along 1 f q) :
       (by simpa using h.eventually)
   filter_upwards [ball_mem_nhds (0:Track E) hδ,he'] with v hv hv'
   refine (ContinuousMap.norm_le _ (mul_nonneg he.le (norm_nonneg _))).mpr fun t => ?_
-  simp only [ContinuousMap.sub_apply,applyOne_eq,hv'.eval,h.eval,h.df.eval,ContinuousMap.add_apply]
+  simp only [_root_.sub_apply,applyOne_eq,hv'.eval,h.eval,h.df.eval,_root_.add_apply]
   have hy (z : E) (hz : z ∈ ball (q t) δ) :=
     hh (z - q t) (mem_ball_zero_iff.mpr (by rwa [mem_ball,dist_eq_norm] at hz))
   have hd (z : E) (hz : z ∈ ball (q t) δ) : DifferentiableAt ℝ f z := by

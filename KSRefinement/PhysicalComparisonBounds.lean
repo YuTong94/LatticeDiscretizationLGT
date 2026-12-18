@@ -75,11 +75,12 @@ theorem observable_tail :
   let bad := {U | threshold < p.model.discrepancy T γ m i U}
   have hbad : MeasurableSet bad :=
     measurableSet_lt measurable_const
-      ((L.measurable m).sub ((L.measurable i).comp (Binary.measurable_endpoint N T m i))).abs
-  letI := ((p.model.lattice T).laws m).prob
+      (continuous_abs.measurable.comp
+        ((L.measurable m).sub ((L.measurable i).comp (Binary.measurable_endpoint N T m i))))
+  let := ((p.model.lattice T).laws m).prob
   have hE := kept_measurable N T (hj.le.trans hi) hj' R.S.steps c (R.width c)
   have hp := mass_of_rare hδ hE hf'
-  letI : IsProbabilityMeasure ζ := Model.replay_prob _ _ hp
+  let : IsProbabilityMeasure ζ := Model.replay_prob _ _ hp
   obtain ⟨s,_,hs,hs'⟩ := he m i j hi hj hj' hD hk'
   have htail : ζ.real bad ≤ A * rare δ (level N j) := by
     have hsub : bad ⊆ sᶜ := by
@@ -88,7 +89,7 @@ theorem observable_tail :
         (Trial.nonneg _ _) (Trial.nonneg _ _))) hu
     exact (measureReal_mono (μ := ζ) hsub).trans hs
   refine ⟨hbad,htail,?_,he.observation h ha hA hδ hi hj hj' h₀ hD hk' ha' ht hf'⟩
-  letI := ProbabilityTheory.cond_isProbabilityMeasure hp
+  let := ProbabilityTheory.cond_isProbabilityMeasure hp
   have hcond := Comparison.conditional_event_le hE
     (fun t _ => Transport.conditional_real hp hE t) hbad
   have hr := Model.replay_event (F := R.evolution.F) (ρ := p.G*p.L) h ha hA _ _ h₀ ha' hp bad

@@ -17,18 +17,18 @@ theorem axial_line (s : ℕ) (z : Site) (U : Links) (i : Fin 3) :
       walk s (fun n => U (z + Pi.single i n,i)) := by
   have he (a : ℤ) : (Pi.single (0:Fin 3) a : Site) = point a 0 0 := by
     funext j
-    fin_cases j <;> simp [point,Pi.single_apply]
+    fin_cases j <;> simp [point]
   have hf (a : ℤ) : (Pi.single (1:Fin 3) a : Site) = point 0 a 0 := by
     funext j
-    fin_cases j <;> simp [point,Pi.single_apply]
+    fin_cases j <;> simp [point]
   have hg (a : ℤ) : (Pi.single (2:Fin 3) a : Site) = point 0 0 a := by
     funext j
-    fin_cases j <;> simp [point,Pi.single_apply]
+    fin_cases j <;> simp [point]
   have hi : s • (Pi.single i (1:ℤ) : Site) = Pi.single i (s:ℤ) := by
     funext j
     by_cases h : j = i
     · subst j; simp [Pi.smul_apply]
-    simp [Pi.single_apply,h,Pi.smul_apply]
+    simp [h,Pi.smul_apply]
   rw [hi]
   fin_cases i <;> simp [he,hf,hg,Axial.path_at]
 
@@ -42,7 +42,7 @@ theorem on_line (z : Site) (i : Fin 3) {n : ℕ} (hn : n < s) :
       cell s (s • z + Pi.single i (n:ℤ)) j = z j ∧
       offset s (s • z + Pi.single i (n:ℤ)) j = (Pi.single i (n:ℤ) : Site) j := by
     apply (Int.ediv_emod_unique hs).mpr
-    simp only [Pi.add_apply,Pi.smul_apply,nsmul_eq_mul]
+    simp only [Pi.add_apply,nsmul_eq_mul]
     exact ⟨add_comm ..,by simp only [Pi.single_apply]; split <;> omega⟩
   refine ⟨funext (fun j => (he j).1),?_⟩
   rw [crosses,(he i).2,Pi.single_eq_same]

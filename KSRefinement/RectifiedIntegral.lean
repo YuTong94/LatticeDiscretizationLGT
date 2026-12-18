@@ -45,7 +45,7 @@ theorem inverse_continuous (hs : ∀ z ∈ s, ‖z‖ ≤ r) :
 theorem abs_det {z : X → ℝ} (hz : ‖z‖ ≤ r) :
     |(rectLinear L R f z).det| = rectDet L R f z := by
   change |LinearMap.det (Matrix.toLin' (1 + liftMatrix L R f z))| = _
-  rw [LinearMap.det_toLin']
+  rw [Matrix.toLin'_apply',Matrix.det_mulVecLin]
   exact abs_of_pos (h.rect_pos hz)
 
 theorem rectified_lintegral (hm : MeasurableSet s) (hs : ∀ z ∈ s, ‖z‖ ≤ r)
@@ -55,7 +55,7 @@ theorem rectified_lintegral (hm : MeasurableSet s) (hs : ∀ z ∈ s, ‖z‖ �
       ENNReal.ofReal (rectDet L R f z)⁻¹ * U (L *ᵥ u) z := by
   rw [lintegral_image_eq_lintegral_abs_det_fderiv_mul volume hm
     (h.on_set hs).1 (h.on_set hs).2]
-  refine setLIntegral_congr_fun hm (Filter.Eventually.of_forall fun z hz => ?_)
+  refine setLIntegral_congr_fun hm (fun {z} hz => ?_)
   dsimp only
   have hr := hs z hz
   have hp := h.rect_pos hr

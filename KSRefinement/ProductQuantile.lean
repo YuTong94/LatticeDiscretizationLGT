@@ -102,6 +102,6 @@ theorem draw {p : A → Row J → ℝ} (ht : t ≠ 0) (hd : 0 ≤ D) (h : Regula
       unfold distance
       rw [← e.sum_comp]
       simp_rw [he]
-    simpa only [hd'] using h.ratio a (w x) (w y)
+    simpa only [hd'] using! h.ratio a (w x) (w y)
 
 end KS.Quantile

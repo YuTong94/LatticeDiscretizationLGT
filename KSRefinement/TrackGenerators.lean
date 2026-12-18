@@ -44,9 +44,9 @@ theorem Within.direction_jet (h : Within p) (i : Link N × Fin 3) (n : ℕ) :
     ((AtBound.pi (by positivity) ?_).prod (AtBound.const (norm_zero (E := ℝ)).le))
   intro l
   by_cases hl : l = i.1
-  · simp only [basis,if_pos hl]
+  · simp only [basis,ite_eq_left hl]
     exact (AtBound.const (Axial.gen_norm _)).ringMul (hi.snd.fst.proj i.1)
-  simp only [basis,if_neg hl]
+  simp only [basis,ite_eq_right hl]
   exact AtBound.const (by rw [norm_zero]; positivity)
 
 def starQ : Quat →L[ℝ] Quat :=
@@ -100,7 +100,7 @@ theorem turn_rate (h : Good H) (hp : Safe (inputs U W s)) (e : Link N) (j : Fin 
     (hasDerivAt_const 0 (base U)).prodMk ((turn_base W e j).prodMk (hasDerivAt_const _ _))
   have hc := (h.diff (p := inputs U (turn e j 0 W) s)
     (by rw [turn_zero]; exact hp)).hasFDerivAt.comp_hasDerivAt 0 hi
-  simpa only [turn_zero] using hc
+  simpa only [turn_zero] using! hc
 
 theorem clock_rate (h : Good H) (hp : Safe (inputs U W s)) :
     HasDerivAt (fun t => H (inputs U W t)) (clockD H (inputs U W s)) s :=

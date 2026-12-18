@@ -40,7 +40,7 @@ theorem same_layer (h : EarlierLayers A B m n) {l : ℕ} (hl : l < n) (z : Site)
   rw [loopJet_density,loopJet_density]
   by_cases he : e.ell = l
   · rw [(h e (he ▸ hl)).density S.positive W.positive]
-  rw [if_neg he,if_neg he]
+  rw [ite_eq_right he,ite_eq_right he]
 
 namespace SameSlice
 variable {Q : ShellChart A k} {P : ShellChart B k} (h : Q.SameSlice P m U)
@@ -50,7 +50,7 @@ theorem costs :
     Q.R.jacobianCost (readB U) Q.d (Q.energy m U) (Q.center m U) =ᶠ[𝓝 (Q.center m U)]
     P.R.jacobianCost (readB U) P.d (P.energy m U) (P.center m U) := by
   have ht : Tendsto (fun y => y-Q.center m U) (𝓝 (Q.center m U)) (𝓝 0) := by
-    simpa only [sub_self] using ((tendsto_id (α := Source N T k → ℝ)
+    simpa only [sub_self] using! ((tendsto_id (α := Source N T k → ℝ)
       (x := 𝓝 (Q.center m U))).sub (tendsto_const_nhds (x := Q.center m U)))
   have he := Q.R.valid.size.box.jac_eq P.R.valid.size.box
   filter_upwards [h.solve,ht.eventually (det_germ h.energy)] with y hy hd

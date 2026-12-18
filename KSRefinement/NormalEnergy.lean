@@ -18,8 +18,8 @@ def normalPair (P : Matrix J I ℝ) : (I → ℝ) →L[ℝ] (I → ℝ) →L[ℝ
 
 theorem normalPair_apply (P : Matrix J I ℝ) (x y : I → ℝ) :
     normalPair P x y = (P *ᵥ x) ⬝ᵥ (P *ᵥ y) := by
-  simp only [normalPair,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smulRight_apply,
-    ContinuousLinearMap.smul_apply,smul_eq_mul]
+  simp only [normalPair,_root_.sum_apply,ContinuousLinearMap.smulRight_apply,
+    _root_.smul_apply,smul_eq_mul]
   rfl
 
 variable [DecidableEq J]
@@ -34,20 +34,20 @@ theorem normalEnergy_pair (P : Matrix J I ℝ) :
 theorem normalEnergy_smooth (P : Matrix J I ℝ) (n : ℕ) :
     ContDiff ℝ n (normalEnergy P) := by
   rw [normalEnergy_pair]
-  exact contDiff_const.smul ((normalPair (flatProjection P)).contDiff.clm_apply contDiff_id)
+  exact contDiff_const.fun_smul ((normalPair (flatProjection P)).contDiff.clm_apply contDiff_id)
 
 theorem normalEnergy_gradient (P : Matrix J I ℝ) :
     fderiv ℝ (normalEnergy P) = normalPair (flatProjection P) := by
   funext x
   rw [normalEnergy_pair]
-  have he := ((normalPair (flatProjection P)).hasFDerivAt.clm_apply (hasFDerivAt_id (𝕜 := ℝ) x)).const_smul
+  have he := ((normalPair (flatProjection P)).hasFDerivAt.clm_apply (hasFDerivAt_id (𝕜 := ℝ) x)).fun_const_smul
     (1/2 : ℝ)
   simp only [id_eq] at he
   rw [he.fderiv]
   ext y
-  simp only [ContinuousLinearMap.smul_apply,ContinuousLinearMap.add_apply,
+  simp only [_root_.smul_apply,_root_.add_apply,
     ContinuousLinearMap.comp_apply,ContinuousLinearMap.id_apply,ContinuousLinearMap.flip_apply,
-    id_eq,normalPair_apply,smul_eq_mul]
+    normalPair_apply,smul_eq_mul]
   rw [dotProduct_comm (flatProjection P *ᵥ y)]
   ring
 
@@ -57,5 +57,6 @@ theorem normalEnergy_hessian (P : Matrix J I ℝ) (x : I → ℝ) :
   rw [hessian,normalEnergy_gradient,(normalPair (flatProjection P)).hasFDerivAt.fderiv,normalPair_apply]
   simp only [unit,Matrix.mulVec_single,Matrix.mul_apply,Matrix.transpose_apply,dotProduct,
     MulOpposite.op_one,one_smul]
+  rfl
 
 end KS.Flat

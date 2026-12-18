@@ -44,7 +44,7 @@ theorem limit_power (R : Route N T n k) (j : ℕ) :
 omit [NeZero T] in
 theorem initial_power (R : Route N T n k) :
     R.limit R.J ^ 160 = exp (4/5*R.final) := by
-  rw [limit_exp,← exp_nat_mul,final]
+  rw [limit_exp,← exp_natCast_mul,final]
   congr 1
   push_cast
   ring

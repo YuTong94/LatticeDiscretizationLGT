@@ -32,12 +32,12 @@ private theorem dense_subtype : DenseRange (LinearMap.range H.shift).subtypeL :=
   exact H.dense_shift
 
 def R : E →L[ℂ] E :=
-  H.inverse.extend _ H.dense_subtype isUniformEmbedding_subtype_val.isUniformInducing
+  H.inverse.extend H.shift.range.subtypeL
 
 @[simp] theorem solve (p : H.D) : H.R (H.shift p) = p.val := by
   let e := LinearEquiv.ofInjective H.shift H.shift_injective
-  have h := H.inverse.extend_eq _ H.dense_subtype
-    isUniformEmbedding_subtype_val.isUniformInducing (e p)
+  have h := H.inverse.extend_eq H.dense_subtype
+    isUniformEmbedding_subtypeVal.isUniformInducing (e p)
   change H.R (H.shift p) = (e.symm (e p)).val at h
   rwa [e.symm_apply_apply] at h
 
@@ -91,7 +91,7 @@ theorem R_high (n : ℕ) (x : E) :
       (⟪q.val,q.val + H.A q⟫_ℂ).re := by
     rw [inner_add_right, Complex.add_re, show (⟪q.val,q.val⟫_ℂ).re = ‖q.val‖^2 from
       inner_self_eq_norm_sq (𝕜 := ℂ) q.val]
-    exact add_le_add_left (H.high n q hq) _
+    exact add_le_add_right (H.high n q hq) _
   have hperp (z : E) (hz : z ∈ H.F n) : ⟪q.val,z⟫_ℂ = 0 :=
     inner_eq_zero_symm.mpr (hq _ hz)
   have htest : ⟪q.val,q.val + H.A q⟫_ℂ = ⟪q.val,H.hi n (p.val + H.A p)⟫_ℂ := by
@@ -118,7 +118,7 @@ theorem R_approx (n : ℕ) :
   rw [div_mul_eq_mul_div, le_div_iff₀ hpos, mul_comm _ (1 + H.gap * n)]
   refine (H.R_high n x).trans ((H.hi_le _ _).trans ((norm_sub_le _ _).trans ?_))
   rw [add_mul, one_mul]
-  exact add_le_add_left ((H.V.le_opNorm _).trans (mul_le_mul_of_nonneg_left
+  exact add_le_add_right ((H.V.le_opNorm _).trans (mul_le_mul_of_nonneg_left
     (H.R_le x) (norm_nonneg _))) _
 
 theorem R_compact : IsCompactOperator H.R := by
@@ -135,10 +135,10 @@ theorem R_compact : IsCompactOperator H.R := by
   refine isCompactOperator_of_tendsto ht (Eventually.of_forall ?_)
   intro n
   have hid : IsCompactOperator (id : H.F n → H.F n) := by
-    haveI : ProperSpace (H.F n) := FiniteDimensional.proper ℂ _
+    have : ProperSpace (H.F n) := FiniteDimensional.proper ℂ _
     exact ⟨Metric.closedBall 0 1, isCompact_closedBall _ _, Metric.closedBall_mem_nhds _
       zero_lt_one⟩
-  exact (hid.comp_clm ((H.F n).orthogonalProjection.comp H.R)).clm_comp (H.F n).subtypeL
+  exact (hid.comp_clm ((H.F n).orthogonalProjectionOnto.comp H.R)).clm_comp (H.F n).subtypeL
 
 /-- The resolvent commutes with any bounded symmetry of the polynomial core. -/
 theorem commute (U : E →L[ℂ] E)

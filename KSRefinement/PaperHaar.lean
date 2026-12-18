@@ -25,7 +25,7 @@ private theorem continuous_pair {X : Type} [TopologicalSpace X] {a b : X → ℝ
 theorem continuous_fundamental : Continuous fundamental := by
   apply continuous_matrix
   intro i j
-  have hc : Continuous (fun q : SU2 => q.val) := continuous_subtype_val
+  have hc : Continuous (fun q : SU2 => q.val) := continuous_subtypeVal
   have hr := Quaternion.continuous_re.comp hc
   have hi := Quaternion.continuous_imI.comp hc
   have hj := Quaternion.continuous_imJ.comp hc
@@ -53,15 +53,15 @@ private theorem image_invariant {G H : Type} [Mul G] [Mul H] [TopologicalSpace G
   constructor
   intro h
   obtain ⟨g,rfl⟩ := e.surjective h
-  rw [Measure.map_map (continuous_mul_left _).measurable he.measurable]
+  rw [Measure.map_map (continuous_const_mul _).measurable he.measurable]
   have heq : (e g * ·) ∘ e = e ∘ (g * ·) := by
     funext x
     exact (map_mul e g x).symm
-  rw [heq, ← Measure.map_map he.measurable (continuous_mul_left g).measurable,
+  rw [heq, ← Measure.map_map he.measurable (continuous_const_mul g).measurable,
     map_mul_left_eq_self]
 
 theorem matrix_probability : IsProbabilityMeasure (linkHaar.map fundamentalEquiv) :=
-  isProbabilityMeasure_map fundamental_continuous.measurable.aemeasurable
+  (Measure.isProbabilityMeasure_map_iff fundamental_continuous.measurable.aemeasurable).2 inferInstance
 
 theorem matrix_invariant : (linkHaar.map fundamentalEquiv).IsMulLeftInvariant :=
   image_invariant fundamentalEquiv fundamental_continuous linkHaar
@@ -70,9 +70,9 @@ theorem matrix_invariant : (linkHaar.map fundamentalEquiv).IsMulLeftInvariant :=
 theorem matrix_haar (μ : Measure MatrixGroup) [IsProbabilityMeasure μ]
     [μ.IsMulLeftInvariant] : linkHaar.map fundamentalEquiv = μ := by
   let ν := μ.map fundamentalEquiv.symm
-  letI : IsProbabilityMeasure ν :=
-    isProbabilityMeasure_map fundamental_inverse.measurable.aemeasurable
-  letI : ν.IsMulLeftInvariant := image_invariant fundamentalEquiv.symm fundamental_inverse μ
+  let : IsProbabilityMeasure ν :=
+    (Measure.isProbabilityMeasure_map_iff fundamental_inverse.measurable.aemeasurable).2 inferInstance
+  let : ν.IsMulLeftInvariant := image_invariant fundamentalEquiv.symm fundamental_inverse μ
   let K : PositiveCompacts SU2 := ⟨⟨Set.univ, isCompact_univ⟩, by simp⟩
   have hh (m : Measure SU2) [IsProbabilityMeasure m] [m.IsMulLeftInvariant] :
       m = Measure.haarMeasure K := by

@@ -42,7 +42,7 @@ theorem left : R.matᵀ * R.mat = 1 := by
   rw [dot]
   simp [Flat.unit,Matrix.one_apply,Pi.single_apply,dotProduct,eq_comm]
 
-theorem right : R.mat * R.matᵀ = 1 := Matrix.mul_eq_one_comm.mp R.left
+theorem right : R.mat * R.matᵀ = 1 := mul_eq_one_comm.mp R.left
 
 def Preserves (p : J → ℝ) : Prop :=
   ∀ i j, p i ≠ p j → R.mat i j = 0

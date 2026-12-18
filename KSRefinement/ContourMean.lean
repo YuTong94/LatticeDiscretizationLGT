@@ -58,7 +58,7 @@ theorem mean_swap {f : ℝ → ℝ → ℂ} (hf : Continuous (Function.uncurry f
     rw [Measure.prod_restrict]
     exact (hf.continuousOn.integrableOn_compact (isCompact_Icc.prod isCompact_Icc)).mono_set
       (Set.prod_mono Ioc_subset_Icc_self Ioc_subset_Icc_self)
-  simp only [mean,intervalIntegral.integral_const_mul,intervalIntegral.integral_of_le endpoints,
+  simp only [mean,intervalIntegral.integral_of_le endpoints,
     integral_const_mul]
   rw [integral_integral_swap hi]
 

@@ -21,8 +21,8 @@ private theorem kinetic_difference (P R : Motion N) :
     kinetic R = kinetic P + (2:ℝ) • pairing P (R-P) + kinetic (R-P) := by
   apply ContinuousMap.ext
   intro t
-  simp only [ContinuousMap.add_apply,ContinuousMap.smul_apply,smul_eq_mul,kinetic_at,pairing_at,
-    innerSum,at_time,Pi.sub_apply,ContinuousMap.sub_apply,mul_sum,← sum_add_distrib]
+  simp only [_root_.add_apply,_root_.smul_apply,smul_eq_mul,kinetic_at,pairing_at,
+    innerSum,at_time,Pi.sub_apply,_root_.sub_apply,mul_sum,← sum_add_distrib]
   refine sum_congr rfl fun e _ => ?_
   rw [norm_sub_sq_real,inner_sub_right,real_inner_self_eq_norm_sq,real_inner_comm (P e t) (R e t)]
   ring

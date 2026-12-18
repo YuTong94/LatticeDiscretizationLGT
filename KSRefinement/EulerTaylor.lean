@@ -17,7 +17,7 @@ theorem quadratic_remainder (D : E →L[ℝ] F) (hc : 0 ≤ C) (h0 : f 0 = 0)
     (h : ∀ y, ‖y‖ ≤ ‖x‖ → ∀ v, ‖fderiv ℝ f y v - D v‖ ≤ C*‖y‖*‖v‖) :
     ‖f x-D x‖ ≤ C*‖x‖^2 := by
   have hh (y) (hy : y ∈ closedBall 0 ‖x‖) :=
-    (hd y (mem_closedBall_zero_iff.mp hy)).hasFDerivAt.sub D.hasFDerivAt
+    (hd y (mem_closedBall_zero_iff.mp hy)).hasFDerivAt.fun_sub D.hasFDerivAt
   have hb (y) (hy : y ∈ closedBall 0 ‖x‖) :
       ‖fderiv ℝ (fun u => f u-D u) y‖ ≤ C*‖x‖ := by
     rw [(hh y hy).fderiv]
@@ -61,7 +61,7 @@ theorem flat_grad_error {S : Schedule} (A : Interaction S) (hA : A.Regular) (k :
   have h0 := classical_hessian A hA N T k m
   have he : gradVec f 0 = 0 := by
     funext i
-    simp only [gradVec,f,freeEnergy_one,h0.2.1,ContinuousLinearMap.zero_apply]
+    simp only [gradVec,f,freeEnergy_one,h0.2.1,_root_.zero_apply]
     rfl
   have hd (y : Source N T k → ℝ) (hy : ‖y‖ ≤ ‖x‖) :=
     gradVec_derivative (freeEnergy_smooth A hA m 2 (by norm_num : |(0:ℝ)| ≤ 1)

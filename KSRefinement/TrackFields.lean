@@ -62,7 +62,7 @@ theorem frameLog_eq (U W : Config N) : frameLog U (base W) = velocity U W := rfl
 
 theorem frameLog_smooth (U : Config N) (n : ℕ) : ContDiff ℝ n (frameLog U) :=
   contDiff_pi.mpr fun i => (Axial.component_smooth _ n).comp
-    ((contDiff_apply ℝ Quat i.1).mul contDiff_const)
+    ((contDiff_apply ℝ (fun _ => Quat) i.1).mul contDiff_const)
 
 def phaseFrame (U : Config N) (z : ℝ × Frame N) :=
   Shell.squares (frameLog U z.2) / 2 / z.1 + z.1 * (fields U).p z.1 (frameLog U z.2)
@@ -98,7 +98,8 @@ theorem phase_smooth (U : Config N) : TimeSmooth (phaseFrame U) := by
 
 theorem coeff_smooth (U : Config N) (k : ℕ) : TimeSmooth (coeffFrame U k) := by
   have hc (n : ℕ) : ContDiff ℝ n (coeffFrame U k) :=
-    (v_smooth U k n).comp (contDiff_fst.prodMk ((frameLog_smooth U n).comp contDiff_snd))
+    (v_smooth U k n).comp (f := fun z : ℝ × Frame N => (z.1,frameLog U z.2))
+      (contDiff_fst.prodMk ((frameLog_smooth U n).comp contDiff_snd))
   exact ⟨fun _ n => (hc n).comp (contDiff_const.prodMk contDiff_id),
     fun _ n => (hc n).contDiffAt⟩
 

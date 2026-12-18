@@ -103,7 +103,7 @@ theorem ObservableData.bound {P : Parameters} {y t : ℝ} {F G : X → ℝ}
     (window : TimeWindow P.A P.c y z 1000000)
     (hF : Measurable F) (hG : Measurable G) (bF : ∀ u, |F u| ≤ 1) (bG : ∀ u, |G u| ≤ 1) :
     (∫ u, |F u - G u| ∂μ) ≤ obsCost P.A (Stability.amplitude P.A) P.c y z := by
-  letI := D.regular.prob
+  let := D.regular.prob
   have ha : 0 ≤ P.A := zero_le_one.trans P.hA
   have hz₀ := ha.trans hz
   have hcost : 0 ≤ (P.A+3) * growth (Stability.amplitude P.A) y z := by

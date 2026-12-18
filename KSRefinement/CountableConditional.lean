@@ -18,7 +18,7 @@ theorem open_system (Z : Type) [MeasurableSpace Z]
     [TopologicalSpace Z] [SecondCountableTopology Z] [BorelSpace Z] :
     ∃ C : Set (Set Z), C.Countable ∧ IsPiSystem C ∧
       ‹MeasurableSpace Z› = MeasurableSpace.generateFrom C ∧ ∀ E ∈ C, IsOpen E := by
-  letI : Countable (countableBasis Z) := (countable_countableBasis Z).to_subtype
+  let : Countable (countableBasis Z) := (countable_countableBasis Z).to_subtype
   let f := fun F : Finset (countableBasis Z) => ⋂ U ∈ (F : Set (countableBasis Z)), (U : Set Z)
   refine ⟨range f,countable_range _,?_,?_,?_⟩
   · rintro _ ⟨A,rfl⟩ _ ⟨B,rfl⟩ _

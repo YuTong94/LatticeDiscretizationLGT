@@ -21,7 +21,7 @@ theorem Initial.history (h : M.Initial T r C) (hw : k*200 ≤ B.D)
     (hs : ∀ j, 0 < j → j ≤ R.J-200 →
       (R.L j).Moment ((M.lattice T).laws n).μ B (R.passes d (j+1))) :
     R.Moments ((M.lattice T).laws n).μ d B := by
-  letI := ((M.lattice T).laws n).prob
+  let := ((M.lattice T).laws n).prob
   refine ⟨hw,hp,hd,fun j hj => ?_⟩
   rw [Route.before]
   split
@@ -33,7 +33,7 @@ theorem Initial.fixed (h : M.Initial T r C) (hc : 0 < c) {D : ℕ}
     (hw : k*200 ≤ D) (he : k*(R.J-200) ≤ D)
     (hp : ∀ j, 0 < d j) (hd : ∀ j ≤ R.J, c * scale (R.side j) / R.side j ≤ d j) :
     R.Moments ((M.lattice T).laws n).μ d (h.budget D hc).moved := by
-  letI := ((M.lattice T).laws n).prob
+  let := ((M.lattice T).laws n).prob
   refine ⟨hw,hp,hd,fun j hj => ?_⟩
   have hu := R.span (Nat.zero_le j) (by omega)
   rw [Nat.sub_zero] at hu

@@ -40,11 +40,11 @@ theorem line_succ (z : ℤ) (f : ℤ → ℝ) : line (z+1) f = line z f + f z :=
     simp only [segment,mem_Ico,mem_insert]
     omega
   have hn : z ∉ segment (z+1) := by rw [segment,mem_Ico]; omega
-  conv_rhs => rw [line,if_neg (not_le.mpr h),he,sum_insert hn]
+  conv_rhs => rw [line,ite_eq_right (not_le.mpr h),he,sum_insert hn]
   by_cases h₀ : z+1 = 0
   · rw [h₀,line_zero]
     simp [segment]
-  rw [line,if_neg (by omega)]
+  rw [line,ite_eq_right (by omega)]
   abel
 
 theorem line_diff (z : ℤ) (f : ℤ → ℝ) :

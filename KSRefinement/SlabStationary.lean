@@ -40,7 +40,7 @@ theorem Square.integral (hf : Square F) : Square (fun x => J (F x)) :=
 
 theorem Square.product (hf : Square F) (hg : Square G) :
     Summable (fun x => pairing (F x) (G x)) := by
-  refine Summable.of_norm_bounded _ (Summable.add hf hg) ?_
+  refine Summable.of_norm_bounded (Summable.add hf hg) ?_
   intro x
   rw [Real.norm_eq_abs]
   linarith only [pairing_le (F x) (G x),abs_nonneg (pairing (F x) (G x))]
@@ -64,7 +64,9 @@ theorem squareSpeed.sub (h : squareSpeed V) (g : squareSpeed H) : squareSpeed (V
 theorem zero_difference {f : Site → ℝ} (hf : Summable f) (i : Dir) :
     HasSum (fun x => f (step x i) - f x) 0 := by
   have hh := (Equiv.addRight (Pi.single i 1)).hasSum_iff.mpr hf.hasSum
-  simpa only [sub_self] using hh.sub hf.hasSum
+  have h := hh.sub hf.hasSum
+  rw [sub_self] at h
+  exact h
 
 def current (W : Flux) (Y : Flux) (i : Dir) (x : Site) :=
   pairing (W (back x i)) (J (Y x))

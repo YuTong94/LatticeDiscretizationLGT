@@ -63,11 +63,11 @@ theorem DoubleData.first (h : DoubleData μ (2*m) Y b) (hm : 300 ≤ m)
   let L := outer N j v
   have h₀ (u) (hu : u ∈ Icc (0:ℝ) 1) := h.inner hm false j hu hv
   have h₁ (u) (hu : u ∈ Icc (0:ℝ) 1) := h.inner hm true j hu hv
-  simp only [jump,if_false,Bool.false_eq_true,if_true,mul_one] at h₀ h₁
+  simp only [jump,ite_false,Bool.false_eq_true,ite_true,mul_one] at h₀ h₁
   have ht (i : Bool) (x : Ω) (z : Vertex N) : Continuous (fun t => L (Y i t x) z) :=
     (continuous_apply _).comp (L.continuous.comp (h.time_cont i x))
   have hd (u : ℝ) (x : Ω) : HasDerivAt (fun t => L (Y false t x)) (L (Y true u x)) u := by
-    simpa only [ContinuousLinearMap.zero_apply,zero_add] using
+    simpa only [_root_.zero_apply,zero_add] using
       (hasDerivAt_const u L).clm_apply (h.deriv u x)
   have hh := time_bound (F := fun t x => L (Y false t x)) (G := fun t x => L (Y true t x))
     (A := fun u => height Y false j u v) (D := fun u => height Y true j u v)

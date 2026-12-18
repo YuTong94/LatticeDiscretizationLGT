@@ -49,7 +49,7 @@ theorem Gap.inv_mul (h : Gap g H) (hg : 0 < g) : H⁻¹ * H = 1 :=
 
 theorem quad_shift (H : Matrix X X ℝ) (u : ℝ) (v : X → ℝ) :
     quad (shift H u) v = quad H v + u * mass v := by
-  rw [quad_as_mulVec, quad_as_mulVec, shift, Matrix.add_mulVec, Matrix.smul_mulVec_assoc,
+  rw [quad_as_mulVec, quad_as_mulVec, shift, Matrix.add_mulVec, Matrix.smul_mulVec,
     Matrix.one_mulVec, mass, Finset.mul_sum, ← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro i _

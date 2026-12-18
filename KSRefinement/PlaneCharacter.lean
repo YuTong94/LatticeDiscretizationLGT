@@ -25,12 +25,11 @@ theorem wave_inv (z : Point) (m : Alias N) (i : Dir) :
 theorem wave_N (hN : 0 < N) (z : Point) (m : Alias N) (i : Dir) :
     wave false z m i ^ N = Complex.exp (z i * Complex.I) := by
   have hn : (N:ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hN.ne'
-  rw [wave,← Complex.exp_nat_mul]
+  rw [wave,← Complex.exp_natCast_mul]
   apply Complex.exp_eq_exp_iff_exists_int.mpr
   refine ⟨(m i).val,?_⟩
   simp only [momentum,direction,Bool.false_eq_true,↓reduceIte,Int.cast_natCast]
   field_simp
-  ring
 
 @[simp] theorem character_zero (z : Point) : character z 0 = 1 := by simp [character]
 @[simp] theorem plane_zero (z : Point) (m : Alias N) : plane z m 0 = 1 := by simp [plane]
@@ -51,7 +50,7 @@ theorem plane_add (z : Point) (m : Alias N) (x y : Site) :
 
 theorem plane_axis (z : Point) (m : Alias N) (i : Dir) (k : ℤ) :
     plane z m (Pi.single i k) = wave false z m i ^ k := by
-  simp [plane,Pi.single_apply,apply_ite (fun a : ℤ => _ ^ a)]
+  simp [plane,Pi.single_apply]
 
 theorem plane_step (z : Point) (m : Alias N) (x : Site) (i : Dir) :
     plane z m (step x i) = plane z m x * wave false z m i := by
@@ -81,7 +80,7 @@ theorem wave_zpow (hN : 0 < N) (h : z ∈ ball (center θ) 1) (m : Alias N) (i :
 theorem plane_bound (hN : 0 < N) (h : z ∈ ball (center θ) 1) (m : Alias N)
     {x : Site} (hx : ∀ i, (x i).natAbs ≤ N) : ‖plane z m x‖ ≤ 27 := by
   rw [plane,norm_prod]
-  exact (prod_le_prod (fun _ _ => norm_nonneg _) (fun i _ => wave_zpow hN h m i (hx i))).trans_eq
+  exact (prod_le_prod₀ (fun _ _ => norm_nonneg _) (fun i _ => wave_zpow hN h m i (hx i))).trans_eq
     (by norm_num [Dir])
 
 end KS.Strip

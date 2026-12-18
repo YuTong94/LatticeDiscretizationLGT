@@ -129,7 +129,6 @@ theorem denominator (hN : 0 < N) (h : z ∈ ball (center θ) (seriesRadius c)) (
   refine Disk.away (f := fun u => oscill c 1 u m) (x := center θ) zero_lt_one (seriesCost_pos c) zero_lt_one
     (fun u _ => oscill_holo c 1 m u) (fun _ hu => oscill_bound hN hu c le_rfl m) ?_ h
   have hx := Slab.series_one (mul_nonneg (sq_nonneg c) (Slab.spatial_bounds θ m).1)
-  dsimp only
   rw [oscill_real,Complex.norm_real,Real.norm_of_nonneg (zero_le_one.trans hx)]
   exact hx
 

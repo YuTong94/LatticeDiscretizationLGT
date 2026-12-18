@@ -25,7 +25,7 @@ variable {i : Link N × Fin 3}
 theorem recover_coord (v : Quat) (hv : v.re = 0) :
     ∑ j, Axial.tangentCoord j v • Axial.gen j = v := by
   ext <;> simp [Fin.sum_univ_three,Axial.gen,Axial.tangentCoord,axisQ,Quaternion.inner_def,
-    Quaternion.mul_re,hv] <;> ring
+    hv] <;> ring
 
 theorem tangent_decomposition (q : SU2) (v : Quat) (ht : ⟪(q:Quat),v⟫ = 0) :
     ∑ j, Axial.tangentCoord j (v * star (q:Quat)) • (Axial.gen j * q) = v := by
@@ -39,7 +39,7 @@ theorem Within.momentum_basis (h : Within (inputs U W s)) :
       momentum (inputs U W s) := by
   funext l
   rw [Finset.sum_apply,Finset.sum_eq_single l]
-  · simp only [Finset.sum_apply,Pi.smul_apply,basis,if_true,drive]
+  · simp only [Finset.sum_apply,Pi.smul_apply,basis,ite_true,drive]
     exact tangent_decomposition (W l.1 l.2) _ (h.terminal_tangent l)
   · intro e _ he
     simp [Finset.sum_apply,basis,Ne.symm he]

@@ -37,7 +37,7 @@ theorem NormalGaussian.indicator (h : NormalGaussian P t F) {s : Set (X → ℝ)
   intro v w
   by_cases hv : v ∈ s
   · rw [indicator_of_mem ((hs _ _).mpr hv),indicator_of_mem hv,h v w]
-  rw [indicator_of_not_mem (mt (hs _ _).mp hv),indicator_of_not_mem hv,zero_mul,zero_mul]
+  rw [indicator_of_notMem (mt (hs _ _).mp hv),indicator_of_notMem hv,zero_mul,zero_mul]
 
 def normalWindow (P : Matrix X X ℝ) (r : ℝ) := P.mulVec ⁻¹' closedBall 0 r
 
@@ -70,16 +70,16 @@ theorem OrthogonalSplit.fraction (h : OrthogonalSplit P)
     rw [Shell.law_density ht,withDensity_apply _ MeasurableSet.univ,Measure.restrict_univ] at hi
     exact hi
   let H (z : (X → ℝ) × (X → ℝ)) := F z.1 * s.indicator g z.2
-  have hh : Measurable H := (hf.comp measurable_fst).mul ((hg.indicator hs).comp measurable_snd)
+  have hh : Measurable H := (hf.comp measurable_fst).fun_mul ((hg.indicator hs).comp measurable_snd)
   have hx (z : (X → ℝ) × (X → ℝ)) : H (swapNormal P z) = s.indicator F z.1 * g z.2 := by
     have hz : mixNormal P z.2 z.1 ∈ s ↔ z.1 ∈ s := by
-      change P *ᵥ mixNormal P z.2 z.1 ∈ closedBall 0 r ↔ P *ᵥ z.1 ∈ closedBall 0 r
+      simp only [s,normalWindow,Set.mem_preimage]
       rw [h.projected]
     change F (mixNormal P z.1 z.2) * s.indicator g (mixNormal P z.2 z.1) = _
     by_cases h₁ : z.1 ∈ s
     · rw [indicator_of_mem (hz.mpr h₁),indicator_of_mem h₁]
       exact hn _ _
-    rw [indicator_of_not_mem (mt hz.mp h₁),indicator_of_not_mem h₁,mul_zero,zero_mul]
+    rw [indicator_of_notMem (mt hz.mp h₁),indicator_of_notMem h₁,mul_zero,zero_mul]
   have hw := h.preserving.lintegral_comp hh
   simp only [hx] at hw
   change _ = (∫⁻ z, F z.1 * s.indicator g z.2 ∂volume.prod volume) at hw

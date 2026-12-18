@@ -39,8 +39,8 @@ theorem integral {F G : ℝ → Matrix J J ℝ}
     rw [uIcc_of_le zero_le_one] at ht
     rw [h t ht]
   simp only [Matrix.mul_apply] at he
-  rw [intervalIntegral.integral_finset_sum (fun k hk => (ha k hk).intervalIntegrable),
-    intervalIntegral.integral_finset_sum (fun k hk => (hb k hk).intervalIntegrable)] at he
+  rw [intervalIntegral.integral_finsetSum (fun k hk => (ha k hk).intervalIntegrable),
+    intervalIntegral.integral_finsetSum (fun k hk => (hb k hk).intervalIntegrable)] at he
   simpa only [intervalIntegral.integral_const_mul,intervalIntegral.integral_mul_const,
     Matrix.mul_apply,Matrix.of_apply] using he
 
@@ -52,21 +52,17 @@ theorem Carries.log (h : R.Carries R A B) (ha : PencilRegular A) :
   exact integral ha.continuous hb.continuous fun t _ =>
     (h.sub (carries_one R)).mul (he t).inverse
 
+open scoped MatrixOrder in
 theorem Carries.root (h : R.Carries R A B) (ha : (positiveRoot A).PosDef)
     (hs : positiveRoot A * positiveRoot A = A) (hb : (positiveRoot B).PosDef)
     (ht : positiveRoot B * positiveRoot B = B) :
     R.Carries R (positiveRoot A) (positiveRoot B) := by
   have he := ha.posSemidef.mul_mul_conjTranspose_same R.mat
   rw [Matrix.conjTranspose_eq_transpose_of_trivial] at he
-  have hp : B.PosSemidef := by
-    rw [← ht]
-    refine ⟨by rw [Matrix.IsHermitian,Matrix.conjTranspose_mul,hb.isHermitian.eq],fun v => ?_⟩
-    rw [star_trivial,← Matrix.mulVec_mulVec,Matrix.dotProduct_mulVec,← Matrix.mulVec_transpose,
-      transpose_posDef hb,mass_dot]
-    exact Finset.sum_nonneg fun i _ => sq_nonneg _
-  rw [carries_iff,positiveRoot,dif_pos hp]
-  refine (he.eq_sqrt_of_sq_eq hp ?_).symm
-  rw [pow_two,← Matrix.mul_assoc,← Matrix.mul_assoc,Matrix.mul_assoc (R.mat * positiveRoot A) R.matᵀ R.mat,
+  have hp := Matrix.posSemidef_conjTranspose_mul_self (positiveRoot B)
+  rw [hb.isHermitian.eq,ht] at hp
+  rw [carries_iff,positiveRoot,ite_eq_left hp,CFC.sqrt_eq_iff _ _ hp.nonneg he.nonneg]
+  rw [← Matrix.mul_assoc,← Matrix.mul_assoc,Matrix.mul_assoc (R.mat * positiveRoot A) R.matᵀ R.mat,
     R.left,Matrix.mul_one,Matrix.mul_assoc R.mat (positiveRoot A),hs,carries_iff.mp h]
 
 end Rotation

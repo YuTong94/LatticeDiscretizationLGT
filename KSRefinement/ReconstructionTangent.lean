@@ -47,7 +47,7 @@ theorem first_background (hA : A.Regular) (ha : Q.R.Adequate)
   let z := pairRoot N T k e
   let p : ChartData N T k := (v,0)
   have ht := (hasDerivAt_id' (0:ℝ)).smul_const p
-  simp only [zero_smul,one_smul] at ht
+  simp only [one_smul] at ht
   have hd := (h N T m i 0 (by rwa [norm_zero])).smooth.differentiableAt (by simp)
   have hd' : HasFDerivAt (Q.localAngles m i) (Q.firstAngle N T m i) ((0:ℝ) • p) := by
     rw [zero_smul]

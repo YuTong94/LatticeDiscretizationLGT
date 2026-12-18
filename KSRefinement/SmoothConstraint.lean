@@ -18,10 +18,10 @@ theorem array_smooth (e : Edge) (n : ℕ) : ContDiffAt ℝ n (fun y => array y e
   simp only [array,inflate]
   split
   · exact contDiffAt_const
-  exact (contDiff_apply ℝ ℝ _).contDiffAt
+  exact (contDiff_apply ℝ (fun _ => ℝ) _).contDiffAt
 
 theorem rotate_smooth (n : ℕ) (u : Color) : SmoothLink n rotate u := by
-  have he : ContDiffAt ℝ ω (exp ℝ) (embed u) := (exp_analytic _).contDiffAt
+  have he : ContDiffAt ℝ ω (exp) (embed u) := (exp_analytic _).contDiffAt
   simp only [SmoothLink,rotate_val]
   exact (he.of_le (by exact le_top)).comp u embed.contDiff.contDiffAt
 
@@ -63,10 +63,10 @@ theorem derivative_value {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem hard_derivative (v : Source N T k → ℝ) :
     fderiv ℝ (hard N T k 1) 0 v = constraintMatrix N T k *ᵥ v :=
-  derivative_value ((hard_smooth_zero _ _ _ 1).differentiableAt (by exact le_rfl)) (hard_rate v)
+  derivative_value ((hard_smooth_zero _ _ _ 1).differentiableAt (by simp)) (hard_rate v)
 
 theorem plaquette_derivative (v : Source N T k → ℝ) :
     fderiv ℝ (plaquettes N T k 1) 0 v = curlMatrix N T k *ᵥ v :=
-  derivative_value ((plaquettes_smooth 1).differentiableAt (by exact le_rfl)) (plaquette_rate v)
+  derivative_value ((plaquettes_smooth 1).differentiableAt (by simp)) (plaquette_rate v)
 
 end KS.Flat
