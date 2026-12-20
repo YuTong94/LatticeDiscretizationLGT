@@ -11,8 +11,9 @@ work=$(cd "$1" && pwd)
 cd "$repo"
 # Validate freshness of the local build without changing its compiler or pins.
 lake build
-sha256sum lean-toolchain lakefile.toml lake-manifest.json KSRefinement.lean KSRefinement/*.lean \
-  Audit.lean ProofDependencies.lean KernelReplay.lean verify.sh tools/cross-check/* > "$work/sources.sha256"
+shopt -s globstar
+sha256sum lean-toolchain lakefile.toml lake-manifest.json KSRefinement.lean KSRefinement/**/*.lean \
+  Audit.lean RealTimeAudit.lean ProofDependencies.lean KernelReplay.lean verify.sh tools/cross-check/* > "$work/sources.sha256"
 cp "$tools"/{ExportProject.lean,Strict.lean,roots.txt,nanoda.json} "$work/"
 cd "$work"
 lean -DwarningAsError=true -c ExportProject.c ExportProject.lean

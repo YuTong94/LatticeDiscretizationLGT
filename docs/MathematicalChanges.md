@@ -2,12 +2,22 @@
 
 The original draft of 13 December 2026 is available in [commit `cd5cc7a`](https://github.com/YuTong94/LatticeDiscretizationLGT/commit/cd5cc7a693513104bdac05c2480533a42b8e4fd6). The SHA-256 of the TeX source is `77c3644f278855c2ebebbefdb23b54c5fc04395594cff75047541047fd8fa601`. The PDF has SHA-256 `60ba9b6b198fefa64409d7683656587a46c008acb3ac11ad339f56076f383ff0`. The [paper checker](../paper/check.py) uses the digest of the original statement through (P) and the [original labels](../paper/original-labels.txt), in source order. Section and equation identifiers below refer to the original unless indicated otherwise.
 
+## Extension to different real times
+
+[Theorem 1.2](../paper/sections/01-model.tex#L165) and the current §§11–12 follow [the real-time proof](../KSRefinement/RealTime.lean) added in `22ccb65`. They occupy new sections after the proof of (P). The archived §§11–12 discussed an alternative response argument and a question about improving the rate. Those topics remain outside the paper. The [proof map](RealTime.md#proof-map) matches the new sections to equations (1)–(13) of the research note `KS_real_time.tex`.
+
+* **Statement.** Equation (1) of the note was a conditional comparison for $m\ge2$. The paper also treats zero and one insertion and derives the Euclidean inputs from the same physical data as (P). Each flowed rectangle has an independent real time, with no change to operator order. One continuous complex limit works on all bounded time boxes. The bounds against every finer level and that limit use $1+\lfloor m/2\rfloor$ iterated logarithms for $m$ factors. On the diagonal they agree with the original quantities, so the single-logarithm estimate still applies.
+* **Euclidean comparison.** [Section 11](../paper/sections/11-euclidean.tex) allows zero gaps and a full turn of the Euclidean time circle. It compares products on one common grid. For the increment bound, both fine slices are compared with a single time-zero coarse field in the same spacetime gauge. This second comparison uses a cell chosen from the displacement.
+* **Continuation.** [Section 12](../paper/sections/12-real-time.tex) first treats two factors by pairing energy transfers. The proof for general products uses a fixed grid length $2D$ with $4mD<\beta$, leaving heat time for the domains of the Euclidean evolutions. The common coefficients come from interpolation, propagation of smallness and Hahn–Banach. This replaces the note’s finite Blaschke construction. Advancing at both ends, including a split at zero in the last even step, costs one logarithm per pair. A [separate scalar argument](../KSRefinement/RealTime/Result.lean#L19) verifies the same comparison.
+
+The new result leaves [the equal-time statement](../KSRefinement/PaperStatement.lean) intact. The fixed-lattice proposition is now Proposition 1.3. The numbered changes below document the earlier revision of the equal-time proof.
+
 ## Invariants of the revision
 
 * The physical data, periodic square, Gauss law, full link Hilbert spaces, coupling and both Hamiltonian coefficients remain as in §1.1. The same plaquette potential generates the flow in the Casimir metric.
 * The observable is the normalized physical thermal trace of the product of flowed Wilson multipliers in §1.2. A single initial spatial slice is used at each level. Contours lie on the initial grid and each flow time is positive and fixed.
 * Both bounds in §1.3 hold with the same constants for all finer dyadic levels and for the limit. The statement retains the exponent $10^{-11}$. The library also contains a separate sharper bound.
-* The [model audit](ModelAudit.md) explains how the formal definitions realize these conventions. No estimate on the renormalization, reconstruction or flow is a hypothesis of the physical theorem. No revision of the main statement has been required.
+* The [model audit](ModelAudit.md) explains how the formal definitions realize these conventions. No estimate on the renormalization, reconstruction or flow is a hypothesis of the physical theorem. The original equal-time statement is unchanged.
 
 ## Physical statement and normalization
 
@@ -109,7 +119,7 @@ Two independent type checks in [Audit.lean](../Audit.lean) now expand the numera
 
 The publication revision now reproduces the statement of (P) and its boxed inequality verbatim from the archive. It keeps the positive-time insertion and the same limit bound with $\kappa=10^{-11}$. The [checker](../paper/check.py) compares that text, fingerprints the physical definitions through the rate, and requires an explicit [reason](../paper/omissions.tsv) for every archived label removed. In a separate copy, changes to the finer-level quantifier, exponent, flow time, half trace, magnetic coefficient and flow coefficient each failed the check. Changing an omitted label and citing a nonexistent theorem also failed.
 
-The paper now ends the proof at the stated rate. It omits the connected-correlation and stronger-rate corollaries, a variable-rate discussion, the conditional response approach and the speculative power-law argument. The separate Lean results for cumulants and the larger exponent remain in the library. Section 1 uses the coordinate product rule for the Casimir and the verified electric lower bound $Gd/8$ outside degree $d$. No decomposition into spins or formal passage of a heat multiplier to the continuum enters the proof.
+Section 10 ends the equal-time proof at the stated rate. It omits the connected-correlation and stronger-rate corollaries, a variable-rate discussion, the conditional response approach and the speculative power-law argument. The separate Lean results for cumulants and the larger exponent remain in the library. Section 1 uses the coordinate product rule for the Casimir and the verified electric lower bound $Gd/8$ outside degree $d$. No decomposition into spins or formal passage of a heat multiplier to the continuum enters the proof.
 
 ### 23. A single heat kernel argument and the periodic gauge, §§6–7
 
@@ -225,4 +235,4 @@ Proposition 6.1 states the bound at an arbitrary chosen endpoint. The event incl
 
 ## Scope of the machine checks
 
-The axiom and dependency tests cover the new interface and the earlier proof. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. The alternative in Section 11 of the archive is omitted from the revision. The dependency audit checks independence of that approach.
+The axiom and dependency tests cover both physical theorems, the two alternative continuation proofs and every cited declaration. The [kernel report](KernelChecks.md) distinguishes the pinned elaboration, rechecking across versions and independent checking. The dependency audit excludes the response argument from §11 of the archive. The Euclidean comparison in the present §11 is used by the real-time theorem.

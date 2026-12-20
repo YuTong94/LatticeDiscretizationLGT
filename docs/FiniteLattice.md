@@ -2,7 +2,7 @@
 
 The entry point is [`PhysicalExistence.lean`](../KSRefinement/PhysicalExistence.lean). Given positive period, spacing, inverse temperature and coupling, with a positive integral spatial side count equal to period divided by spacing, `KS.PhysicalParameters.model` supplies the full dyadic sequence. The theorem `KS.PhysicalParameters.exact_trace` proves positivity of the partition trace and the Euclidean identity for any positive time subdivision. It has no spectral, heat or multiscale hypotheses. The Wilson flow is the one solved in [`WilsonODE.lean`](../KSRefinement/WilsonODE.lean).
 
-The [physical-model audit](ModelAudit.md) checks the matrix generators, plaquette and flow normalizations, the trace sums and the input quantifiers. [The paper statement](../KSRefinement/PaperStatement.lean) presents these inputs without an assumed spectrum or transfer law.
+The [physical-model audit](ModelAudit.md) checks the matrix generators, plaquette and flow normalizations, the trace sums and the input quantifiers. [The equal-time](../KSRefinement/PaperStatement.lean) and [real-time](../KSRefinement/RealTime.lean) statements present these inputs without an assumed spectrum or transfer law.
 
 ## Spectrum
 
@@ -36,11 +36,21 @@ The regularity and summability bounds here concern one fixed lattice. In particu
 * `Model.insertionOperator_prod` proves that multiplication by the observable agrees with the product of these operators. All factors use the same configuration. Repeated loops and distinct flow times are allowed.
 * `Model.product_trace_ratio` identifies the normalized trace of the resulting operator product with the real spectral correlation, embedded in the complex numbers.
 
+### Real-time products and Euclidean slices
+
+[The physical energy basis](../KSRefinement/RealTime/Physical.lean#L47) defines the strongly continuous unitaries $U(t)$ by $e^{-itE}$. The ordered numerator in [`RealTime.timeTrace_formula`](../KSRefinement/RealTime.lean#L24) is the trace of the Gibbs operator times the product of $U(-t_j)A_j U(t_j)$. Each $A_j$ is the single flowed multiplier above. Boundedness of the product and summability of the Gibbs weights give a [basis-independent complex numerator](../KSRefinement/RealTime/Physical.lean#L79). The partition trace is unchanged.
+
+[`euclidean_trace` and `euclidean_formula`](../KSRefinement/RealTime/FullTransfer.lean#L75) identify the ordered product with heat gaps on a grid with its spacetime expectation. Each entry records the number of Euclidean steps before the insertion. A zero gap repeats a slice and total elapsed time may equal $\beta$. [Section 11](../paper/sections/11-euclidean.tex) compares these expectations across levels. [Section 12](../paper/sections/12-real-time.tex) continues the comparison to real times using a uniform increment bound.
+
 ## The limit in §1.3
 
-The main result [PhysicalParameters.spatial_refinement](../KSRefinement/PhysicalSpatialRefinement.lean) applies at every positive integral initial side count. [PhysicalCorrelations](../KSRefinement/PhysicalCorrelations.lean) specializes to the constructed eigenbasis and defines `limitValue` as the limit of the resulting spectral correlations. It proves convergence to that same real number in any sequence of countable bases.
+[`RealTime.theorem_real_time`](../KSRefinement/RealTime.lean#L38) gives a continuous complex limit for any fixed ordered family, uniformly on each bounded real-time box. The bound against every finer level and against the limit has $1+\lfloor m/2\rfloor$ iterated logarithms for $m$ factors. [Common time translations](../KSRefinement/RealTime/Stationarity.lean) leave both the finite correlations and their limit unchanged. On the diagonal these quantities agree with the ones below.
 
-[PhysicalTraceBounds](../KSRefinement/PhysicalTraceBounds.lean) states (P) and the bound against the limit in complex norm. In `PhysicalParameters.theorem_P`, the constants $C,c,n_0$ precede the levels $m\ge n\ge n_0$ and both basis choices. The exponent is $10^{-11}$. The two series of norms are summable by `trace_summable`. `product_refinement` writes the numerator as the product of individual multiplication operators after the Gibbs factor.
+### Equal-time estimates
+
+The equal-time result [PhysicalParameters.spatial_refinement](../KSRefinement/PhysicalSpatialRefinement.lean) applies at every positive integral initial side count. [PhysicalCorrelations](../KSRefinement/PhysicalCorrelations.lean) specializes to the constructed eigenbasis and defines `limitValue` as the limit of the resulting spectral correlations. It proves convergence to that same real number in any sequence of countable bases.
+
+[PhysicalTraceBounds](../KSRefinement/PhysicalTraceBounds.lean) states (P) and the bound against the limit in complex norm. In `PhysicalParameters.theorem_P`, the constants $C,c,n_0$ precede the levels $m\ge n\ge n_0$ and both basis choices. The exponent is $10^{-11}$. The two series of norms are summable by `trace_summable`. `product_refinement` writes the numerator as the Gibbs operator applied to the product of individual multiplication operators.
 
 [PhysicalConnected](../KSRefinement/PhysicalConnected.lean) applies the result to two lists of loops and their concatenation. Their covariance converges to the joint limit minus the product of the individual limits. The error is bounded by the sum of the three separate errors. `PhysicalParameters.connected_refinement` gives the two-loop example of §1.3 with both rates and both summability conclusions.
 
@@ -48,7 +58,7 @@ The main result [PhysicalParameters.spatial_refinement](../KSRefinement/Physical
 
 [ModelRefinement](../KSRefinement/ModelRefinement.lean) transfers the result to every `Model` with the same prescribed physical data. Kernel uniqueness and trace independence in [Identification](../KSRefinement/Identification.lean) identify its correlation at every level with the one from the physical construction. The resulting `Model.physical_trace_refinement` has no further comparison assumptions.
 
-### Higher connected correlations
+### Higher connected correlations at equal time
 
 [RefinementAlgebra](../KSRefinement/RefinementAlgebra.lean) proves closure under finite sums and products, retaining the limiting values and the exponent. A convergent real sequence is bounded, so the product estimate follows by adding and subtracting one mixed product. Taking the minimum of the two positive decay constants controls both summands.
 

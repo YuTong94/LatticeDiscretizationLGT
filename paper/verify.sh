@@ -17,11 +17,11 @@ python3 paper/test_check.py "$manifest"
 cp paper/statements.tsv "$work/optional.tsv"
 printf '\ncontrol\tChecked\tNegative control\tKS.Response.q1\n' >> "$work/optional.tsv"
 if "${audit[@]}" "$work/invalid.tsv" "$work/optional.tsv" > "$work/control.log" 2>&1; then
-  echo "The audit accepted a citation from Section 11" >&2
+  echo "The audit accepted a citation from the archived response argument" >&2
   exit 1
 fi
 if ! grep -qF 'Unexpected dependency on Section 11 at' "$work/control.log"; then
   cat "$work/control.log" >&2
   exit 1
 fi
-echo "Section 11 control passed."
+echo "Archived Section 11 control passed."

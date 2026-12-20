@@ -476,3 +476,7 @@ $$
 These imply (H1) with $2M$ and give the quadratic hypothesis used in the [Picard estimates](../KSRefinement/Flow.lean). The mismatch is at most $M b^{149/1000}$ on this same event. [StencilCost](../KSRefinement/StencilCost.lean) gives the common size bound, and [StencilEvent](../KSRefinement/StencilEvent.lean) uses the distinct-color product theorem to control every term. No assumption of centering a nonlinear correction is necessary.
 
 [WilsonStencil](../KSRefinement/WilsonStencil.lean) gives the finite family used for the lattice Wilson vector field. Its [derivation from the quadratic term](WilsonFlow.md#the-quadratic-wilson-stencil) proves the color separation and uniform coefficient bound. [WilsonSpatialEstimate](../KSRefinement/WilsonSpatialEstimate.lean) proves the deterministic nonlinear comparison for this family. Applying the criterion yields [the physical spatial refinement theorem](../KSRefinement/PhysicalSpatialRefinement.lean).
+
+## Two different Euclidean slices
+
+[Section 11.3](../paper/sections/11-euclidean.tex#L41) uses [the slice estimates at an arbitrary time offset](../KSRefinement/RealTime/Slice.lean). A union bound controls two readouts of the same normal draws. [Time differences of the retained field](../KSRefinement/RealTime/TimeStep.lean) are estimated in one spacetime gauge. [The resulting comparison](../KSRefinement/RealTime/TimePair.lean) puts both fine readouts against the same coarse slice at time zero. This is the input to the Wilson estimate for [short Euclidean increments](RealTime.md#time-regularity).

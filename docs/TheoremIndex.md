@@ -1,8 +1,19 @@
 # Additional theorem index
 
-The [main result](../KSRefinement/PhysicalSpatialRefinement.lean) uses the physical parameters and a list of rectangles. The [trace bounds](../KSRefinement/PhysicalTraceBounds.lean) give the explicit estimates in §1.3. This index records the scopes of earlier results, including alternative conditional reductions. A hypothesis in one of these reductions is local to that theorem. See the [status guide](Status.md) for the sequence of proofs used for (P).
+[Theorem 1.2](../KSRefinement/RealTime.lean#L38) and [Theorem 1.1](../KSRefinement/PaperStatement.lean#L33) take physical parameters and an ordered family or list of rectangles. See the [real-time guide](RealTime.md) for (RT) and the [status guide](Status.md) for the shared estimates and (P). A hypothesis of an earlier conditional reduction is local to that theorem.
 
-## Construction and spatial estimates
+## Real-time correlations
+
+| Declaration in `KS.RealTime` | Scope |
+| --- | --- |
+| [`timeTrace_formula`](../KSRefinement/RealTime.lean#L24) and [`theorem_real_time`](../KSRefinement/RealTime.lean#L38) | The ordered Heisenberg product (CT), independent trace bases, positive partition function, continuous complex limit and both estimates (RT). |
+| [`trace_bound`, `sup_bound` and `uniform_trace`](../KSRefinement/RealTime/Result.lean#L39) | Bounds at a tuple or on a time box and uniform convergence for any two basis sequences. |
+| [`value_shift`, `limit_shift`, `value_diagonal` and `limit_diagonal`](../KSRefinement/RealTime/Stationarity.lean#L37) | Common real-time translations and recovery of the real equal-time correlation and limit. |
+| [`euclidean_formula`](../KSRefinement/RealTime/FullTransfer.lean), [`common_expectations`](../KSRefinement/RealTime/CommonGrid.lean#L58) and [`increment_bound`](../KSRefinement/RealTime/Increment.lean#L52) | Products on the time circle, grid comparison for a physical trajectory and the one-loop modulus for all sufficiently large initial time counts. |
+| [`Transfer.word_displacement`](../KSRefinement/RealTime/Reflection.lean#L76) and [`Sampling.endpoint_samples`](../KSRefinement/RealTime/EndpointSamples.lean#L85) | From Euclidean transfer and increments to end-vector control, then one set of nodes and coefficients for all systems with that control. |
+| [`refinement`](../KSRefinement/RealTime/SampleResult.lean#L16), [`direct_refinement`](../KSRefinement/RealTime/Result.lean#L19) and [`twoPoint_bound`](../KSRefinement/RealTime/TwoPointComparison.lean#L119) | The common-sample and direct scalar proofs for fixed products and a separate spectral comparison for two insertions. All three apply to the physical model. |
+
+## Construction and equal-time estimates
 
 | Status | Lean declaration | Scope |
 | --- | --- | --- |

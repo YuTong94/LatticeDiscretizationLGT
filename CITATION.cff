@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 type: software
-title: "KS Spatial Refinement — Lean formalization of equal-time thermal Wilson loops"
+title: "KS Spatial Refinement — Lean formalization of real-time thermal Wilson loops"
 message: >-
   Please cite the manuscript for the mathematical results. If you also
   use the Lean formalization, cite the software and identify the commit used.
@@ -12,22 +12,24 @@ preferred-citation:
   authors:
     - family-names: Tong
       given-names: Yu
-  title: "Spatial Discretization Error Bounds for Equal-Time Thermal Correlations in Kogut–Susskind Lattice Gauge Theory"
+  title: "Spatial Discretization Error Bounds for Real-Time Thermal Correlations in Kogut–Susskind Lattice Gauge Theory"
   year: 2026
   month: 12
   notes: Manuscript
-  url: https://github.com/YuTong94/LatticeDiscretizationLGT/blob/f9347f308a752156a09064aaab1076082c76b165/paper/KS_spatial_refinement.pdf
+  url: https://github.com/YuTong94/LatticeDiscretizationLGT/blob/RealTimeCorrelation/paper/KS_spatial_refinement.pdf
 abstract: >-
   A Lean 4 project for the SU(2) Kogut–Susskind Hamiltonian in two spatial
   dimensions. It constructs the finite-lattice spectrum and heat kernel,
-  identifies thermal traces with Euclidean expectations, and proves
-  quantitative dyadic convergence of equal-time thermal correlations of
-  rectangular Wilson loops at positive flow times from the physical
-  parameters. The proof includes absolute summability and the corresponding
-  estimates for connected correlations.
+  identifies Euclidean products with ordered heat traces, and proves
+  quantitative dyadic convergence of thermal correlations of rectangular
+  Wilson loops at fixed positive spatial flow times. For any fixed operator
+  order the complex correlations converge uniformly on bounded boxes of
+  real times to one continuous limit. The equal-time results include a
+  stronger rate, absolute summability and connected correlations.
 keywords:
   - Lean 4
   - formal verification
   - lattice gauge theory
   - Kogut–Susskind Hamiltonian
   - Wilson loops
+  - real-time thermal correlations

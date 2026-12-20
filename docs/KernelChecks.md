@@ -4,6 +4,24 @@ The [ordinary build](Verification.md) and the [current export checks](#reproduce
 
 ## Lean 4.37.1 export
 
+### Real-time manuscript
+
+The [source inventory](../tools/cross-check/export.sh) matched 1,758 files, including all 68 modules under `KSRefinement/RealTime/`, the public entry point and the [real-time audit](../RealTimeAudit.lean). The export contained **27,527 project declarations** in 1,739 modules, including **20,162 theorem entries** and 88 repeated proofs. With logical dependencies it contained **102,761 declarations**, including **77,414 theorems**. The [term comparison](#comparing-terms-with-the-compiled-project) matched every one against the pinned build. All 1,936 manuscript citations matched the manifest.
+
+Lean 4.37.1 replayed the entire archive from an empty environment and verified all [41 named roots](../tools/cross-check/roots.txt). These include `KS.RealTime.theorem_real_time`, `KS.RealTime.direct_refinement` and `KS.RealTime.twoPoint_bound`. Nanoda 0.4.31 independently accepted all 102,761 declarations. Both reported only `propext`, `Classical.choice` and `Quot.sound`. The bundled `leanchecker-paranoid` also accepted the archive. All three runs accepted the valid control and rejected the incorrect proof. The term comparison rejected both type-correct changes to the control.
+
+The local proof file occupied 959,365,447 bytes. The [82-page manuscript](../paper/KS_spatial_refinement.pdf) built identically with the original and updated build scripts using pdfTeX 1.40.26 and latexmk 4.86. The first four SHA-256 digests below identify the export files. The last identifies the PDF from this run.
+
+```text
+2046c3c9e15fb76cdbfa9e080c47426be265e5ab728e04aea3e3394d5290d6d0  proof.jsonl
+f058eb02061c84b6b25ec19727e5228ca15b9b0bcab0f12fd034ce20d5d9b68a  manifest.tsv
+5c080eec97988888694831b895c2d0abd639afb0216b853201cd3a6120a6b66f  roots.txt
+92ec2683bb7b595e5931c7848a619161d47b37df7e7dac867232fd651656a681  sources.sha256
+9e7f58a12125483f0be0009283aa8536943066a04bcc8be6e00f2691070aca1d  paper/KS_spatial_refinement.pdf
+```
+
+### Earlier equal-time export
+
 The migrated project exported **26,387 declarations**, including **19,380 theorem entries** and 87 repeated proofs. The full archive with dependencies contained **101,389 declarations**, including **76,425 theorems**. The [term comparison](#comparing-terms-with-the-compiled-project) matched every declaration against the migrated build. The manuscript checker located all 1,733 citations in the export manifest. The comparison checks preservation of terms during export. It does not compare the new proof terms with the Lean 4.19.0 build.
 
 Lean 4.37.1 replayed the entire archive from an empty kernel environment and verified all 38 named roots. Nanoda 0.4.31 independently accepted all 101,389 declarations. Both checks found exactly `propext`, `Classical.choice` and `Quot.sound`. Both accepted the valid control and rejected the incorrect proof. The term comparison also rejected type-correct modifications to the control statement and proof.
@@ -12,7 +30,7 @@ The bundled `leanchecker-paranoid` also accepted the archive after passing the c
 
 ## Final proof and revised paper
 
-The check used commit `fa2931acaba9192077abcb624c399bdd66d75fd9`. It includes [the physical theorem](../KSRefinement/PaperStatement.lean#L33), [the change of units](../KSRefinement/PaperUnits.lean#L156) and [the uniform choice of thresholds](../KSRefinement/PaperHistory.lean#L97). The 1,687 files in `sources.sha256` matched the contents of that commit. All 38 theorem names in [the export list](../tools/cross-check/roots.txt) agreed with the set checked for independence of Section 11 in [the pinned audit](../Audit.lean).
+This earlier check of the equal-time manuscript used commit `fa2931acaba9192077abcb624c399bdd66d75fd9`. It includes [the physical theorem](../KSRefinement/PaperStatement.lean#L33), [the change of units](../KSRefinement/PaperUnits.lean#L156) and [the uniform choice of thresholds](../KSRefinement/PaperHistory.lean#L97). The 1,687 files in `sources.sha256` matched the contents of that commit. All 38 theorem names in the export list at that revision agreed with the set checked for independence of the archived Section 11 in [the pinned audit](../Audit.lean).
 
 | Check | Scope and outcome |
 | --- | --- |
@@ -25,7 +43,7 @@ The check used commit `fa2931acaba9192077abcb624c399bdd66d75fd9`. It includes [t
 
 Each checker accepted an unmodified proof of `Nat.add_comm` and rejected the invalid control before reading the research proof. The two Lean 4.36.0 runs use the same kernel through different drivers. Nanoda supplies the independent implementation. The term comparison also rejected two type-correct changes to that control, one in its statement and one in its proof.
 
-The [manuscript index](Correspondence.md) checked 260 labels and matched all 1,733 cited declarations to the export by original name, module and kind. The [statement guide](StatementAudit.md) distinguishes the 1,530 citations used by the theorem itself from the 203 checked separately.
+The [manuscript index](Correspondence.md) checked 260 labels and matched all 1,733 cited declarations to the export by original name, module and kind. Of those citations, 1,530 occurred in the dependencies of (P) and 203 were checked separately.
 
 These SHA-256 digests identify the files used in this run. The first four are in the archive written by [the export script](../tools/cross-check/export.sh). The last is the [paper at the time of the audit](https://github.com/YuTong94/LatticeDiscretizationLGT/blob/e809653e375ffe59c275e77656ab977e084855c9/paper/KS_spatial_refinement.pdf), produced by two matching builds.
 

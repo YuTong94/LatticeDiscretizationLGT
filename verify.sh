@@ -39,3 +39,6 @@ lake env lean -DwarningAsError=true Audit.lean
 
 # Recheck the compiled declarations in a fresh kernel environment.
 lake env lean -DwarningAsError=true --run KernelReplay.lean
+
+# Check the ordered trace, time boxes and three continuation arguments.
+lake env lean -DwarningAsError=true RealTimeAudit.lean

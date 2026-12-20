@@ -8,8 +8,9 @@
 \usepackage{xcolor,microtype,fancyhdr,needspace}
 \definecolor{ink}{HTML}{163F56}
 \definecolor{cite}{HTML}{115852}
-\usepackage[colorlinks=true,linkcolor=ink,citecolor=cite,urlcolor=cite,bookmarksnumbered=true]{hyperref}
-\hypersetup{pdftitle={Spatial Discretization Error Bounds for Equal-Time Thermal Correlations in Kogut--Susskind Lattice Gauge Theory},
+% Custom equation tags can reuse a counter value. Give every link its own destination.
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=cite,urlcolor=cite,bookmarksnumbered=true,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Spatial Discretization Error Bounds for Real-Time Thermal Correlations in Kogut--Susskind Lattice Gauge Theory},
  pdfauthor={Yu Tong},
  pdfsubject={The SU(2) Kogut--Susskind Hamiltonian in two spatial dimensions}}
 \numberwithin{equation}{section}
@@ -44,7 +45,7 @@
 \raggedbottom
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\itshape Spatial discretization error bounds for equal-time thermal correlations}
+\fancyhead[L]{\small\itshape Spatial discretization error bounds for real-time thermal correlations}
 \fancyhead[R]{\small\scshape\nouppercase{\leftmark}}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{.26pt}
@@ -55,7 +56,7 @@
 
 \begin{center}
   {\LARGE\bfseries Spatial Discretization Error Bounds for\\[2pt]
-    Equal-Time Thermal Correlations in\\[2pt]
+    Real-Time Thermal Correlations in\\[2pt]
     Kogut--Susskind Lattice Gauge Theory\par}
   \vspace{.5em}
   {\large Pure \(\SU(2)\) theory in two spatial dimensions\par}
@@ -64,8 +65,9 @@
   {\large Yu Tong\footnote{All work was done by GPT-6.3.}\par}
 \end{center}
 \begin{abstract}
-We consider equal-time thermal correlations of rectangular Wilson loops on a periodic square. We successively halve the lattice spacing, keeping the side length, coupling, inverse temperature, contours and positive spatial flow times fixed. We prove that the correlation on a sufficiently fine lattice of spacing \(a\) differs from that on \emph{every} finer dyadic lattice by at most \(C\exp[-c\{\log(L/a)\}^{\kappa}]\) with \(\kappa=10^{-11}\). In particular, the correlations converge, and the same bound holds for the error relative to the limit.
-To our knowledge, this is the first rigorous quantitative bound on spatial discretization error for an interacting Kogut--Susskind lattice gauge theory in more than one spatial dimension at arbitrary fixed physical coupling.
+We prove convergence of thermal correlations of \(m\) rectangular Wilson loops on a periodic square of side \(L\). The operator order is fixed, and the real times may coincide or occur in any order. We halve the lattice spacing at fixed volume, coupling, inverse temperature, contours and positive spatial flow times. Uniformly on each bounded time box, the complex correlation at spacing \(a\) differs from that at every finer dyadic spacing and from its continuous limit by at most
+\(C\exp[-c\{\log^{\circ(1+\lfloor m/2\rfloor)}(L/a)\}^{\kappa}]\),
+where \(\kappa=10^{-11}\) and the superscript counts successive logarithms. At equal times one logarithm suffices for every \(m\). The proof compares Euclidean products on a common grid and controls the change of a loop between nearby slices. These estimates allow us to continue both ends of the ordered product to real time together.
 \end{abstract}
 \begingroup
 \small
@@ -73,8 +75,9 @@ To our knowledge, this is the first rigorous quantitative bound on spatial discr
 \endgroup
 \vfill
 \noindent\small
-The proof of \eqref{eq:P} concludes in \secref{the-quantitative-cauchy-bound}.
-The \hyperref[where-to-check-the-argument]{verification notes} identify the formal statement.
+\hyperref[thm:main]{Theorem~\ref*{thm:main} (equal times)}\hfill
+\hyperref[thm:real-time]{Theorem~\ref*{thm:real-time} (arbitrary real times)}\hfill
+\hyperref[where-to-check-the-argument]{Verification in Lean}
 \normalsize
 \clearpage
 
@@ -88,12 +91,14 @@ The \hyperref[where-to-check-the-argument]{verification notes} identify the form
 \input{sections/08-reconstruction}
 \input{sections/09-flow}
 \input{sections/10-comparison}
-\input{sections/notes}
-\clearpage
-\phantomsection
-\addcontentsline{toc}{section}{References}
+\input{sections/11-euclidean}
+\Needspace{12\baselineskip}
+\input{sections/12-real-time}
 \begingroup
 \small
+\input{sections/notes}
+\phantomsection
+\addcontentsline{toc}{section}{References}
 \input{references}
 \endgroup
 \end{document}

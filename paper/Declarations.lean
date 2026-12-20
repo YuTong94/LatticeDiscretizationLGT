@@ -3,9 +3,8 @@ import ProofDependencies
 /-!
 # Verify the sources cited in the manuscript
 
-Traverse both the proof of (P) and the union of the cited declarations.
-The manifest distinguishes actual dependencies of (P) from separately
-proved statements about the model and the intermediate estimates.
+Traverse the proofs of (P) and (RT) separately, then the union of the
+cited declarations. Record which main results use each citation.
 -/
 open Lean
 
@@ -22,6 +21,7 @@ private def citations (table : System.FilePath) : IO (Std.HashSet String) := do
       if printed.isEmpty then failIO s!"Empty declaration name at {label}"
       names := names.insert printed
   unless names.contains "KS.Paper.theorem_P" do failIO "Missing paper theorem"
+  unless names.contains "KS.RealTime.theorem_real_time" do failIO "Missing real-time theorem"
   return names
 
 private def dependencies (env : Environment) (roots : Array Name) : IO NameSet := do
@@ -35,7 +35,7 @@ private def dependencies (env : Environment) (roots : Array Name) : IO NameSet :
     if (env.getModuleIdxFor? n).any (fun i => optional.contains env.header.moduleNames[i]!) ||
         n == `KS.Model.response_trace_refinement ||
         n == `KS.PhysicalParameters.response_trace_refinement then
-      failIO s!"Unexpected dependency on Section 11 at {n}"
+      failIO s!"Unexpected dependency on Section 11 at {n} (archived response argument)"
   return visited
 
 /-- Syntactic result heads, ignoring assumptions. Follow the positive
@@ -88,13 +88,18 @@ def main (args : List String) : IO Unit := do
   for n in repeated do
     unless seen.contains n do failIO s!"Missing imported proof {n}"
   unless missing.isEmpty do failIO s!"Missing Lean declarations {missing.toList}"
-  let used ← dependencies env #[`KS.Paper.theorem_P]
+  let equal ← dependencies env #[`KS.Paper.theorem_P]
+  let real ← dependencies env #[`KS.RealTime.theorem_real_time]
   let _ ← dependencies env roots
-  let count := (roots.filter used.contains).size
-  IO.println s!"Checked {roots.size} citations independently of Section 11. {count} occur in the dependency closure of (P)."
+  IO.println s!"Checked {roots.size} citations independently of the archived response argument."
+  IO.println s!"Cited dependencies of (P): {(roots.filter equal.contains).size}, of (RT): {(roots.filter real.contains).size}."
   IO.FS.withFile path .write fun out => do
     for (m, kind, n) in entries do
-      let role := if used.contains n then "P" else if requested.contains n.toString then "separate" else "-"
+      let role := match equal.contains n, real.contains n with
+        | true, true => "both"
+        | true, false => "P"
+        | false, true => "RT"
+        | false, false => if requested.contains n.toString then "separate" else "-"
       let field := (env.getProjectionStructureName? n).map toString |>.getD "-"
       let mut results := "-"
       if field == "-" && kind == "theorem" && requested.contains n.toString then

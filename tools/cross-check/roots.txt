@@ -36,3 +36,6 @@ KS.Paper.scaled_kernel
 KS.Paper.scaled_law
 KS.Paper.scaled_flow
 KS.Paper.scaled_thermal
+KS.RealTime.theorem_real_time
+KS.RealTime.direct_refinement
+KS.RealTime.twoPoint_bound

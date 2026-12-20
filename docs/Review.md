@@ -2,6 +2,8 @@
 
 Section 12 of the [original draft](MathematicalChanges.md) singles out three places to check. The following are entry points into the proof of [`KS.PhysicalParameters.theorem_P`](../KSRefinement/PhysicalTraceBounds.lean). Names are relative to `KS`. The library sometimes proves a different intermediate estimate that suffices for the same conclusion.
 
+For the additional real-time result, the key checks are [the uniform choice of the time grid and increment constants](RealTime.md#time-regularity), [the placement of the common coefficients before either Hilbert space](RealTime.md#the-common-sample-proof-used-by-the-main-theorem) and [the sign, order and scope of Theorem 1.2](StatementAudit.md#theorem-12-real-time-spatial-refinement). The new §12 of the paper gives the continuation proof.
+
 ## One cell and one coefficient in (14)–(17)
 
 Stationarity of the sum of the fine energies does not imply stationarity at one fine site. Let $x$ be the actual center and $x_0$ the center for the quadratic reference. At site $i$ the Lean calculation uses

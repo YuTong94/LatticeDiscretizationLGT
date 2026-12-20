@@ -1,4 +1,4 @@
-\section{The model and the refinement theorem}\label{the-result-and-the-two-comparisons}
+\section{The model and the refinement theorems}\label{the-result-and-the-two-comparisons}
 
 The Yang--Mills existence and mass gap problem has two parts. For each compact simple gauge group, Jaffe and Witten~\cite{JW} ask for a construction of a nontrivial quantum Yang--Mills theory in four spacetime dimensions and a proof that its energy spectrum has a positive gap above the vacuum. OpenAI recently addressed the existence question with a construction formalized in Lean~\cite{YM}, starting from Wilson's four-dimensional lattice gauge theory~\cite{Wilson}.
 
@@ -14,9 +14,11 @@ The step from one to two spatial dimensions introduces the magnetic interaction.
 
 Several Euclidean results concern the joint refinement of space and time. For \(\mathrm{U}(1)\), Gross~\cite{Gross} proved convergence to the free electromagnetic field in three dimensions for the Villain action. In four dimensions Driver~\cite{Driver} obtained a renormalized free-field limit for current observables under suitable conditions on the coupling.
 
-The closest result at arbitrary fixed coupling gives no quantitative bound on the discretization error. The manuscripts~\cite[Part~IV, Theorem~29.28 and Remark~29.29]{AL} report convergence of the joint distributions of smoothed Wilson loops along certain refinement sequences. This convergence result does not apply directly to the Kogut--Susskind Hamiltonian. It concerns the Wilson measure on a three-dimensional Euclidean \(\SU(2)\) lattice, where space and time are refined together and Wilson flow~\cite{Luscher} smooths the field in all three directions. In the Kogut--Susskind formulation time is continuous from the outset, and we smooth the field only in space to keep the loops on a single time slice.
+The closest result at arbitrary fixed coupling gives no quantitative bound on the discretization error. The manuscripts~\cite[Part~IV, Theorem~29.28 and Remark~29.29]{AL} report convergence of the joint distributions of smoothed Wilson loops along certain refinement sequences. This convergence result does not apply directly to the Kogut--Susskind Hamiltonian. It concerns the Wilson measure on a three-dimensional Euclidean \(\SU(2)\) lattice, where space and time are refined together and Wilson flow~\cite{Luscher} smooths the field in all three directions. In the Kogut--Susskind formulation time is continuous from the outset, and each loop is smoothed in space on its own time slice.
 
-Our bound applies to equal-time thermal correlations of rectangular Wilson loops on a periodic square, with the contours and positive spatial flow times held fixed. To our knowledge, even convergence of these correlations under spatial refinement was previously open. We prove convergence and give a single estimate for the error relative to every finer dyadic lattice and to the limit. The bound need not be tight and gives no practical estimate of the resources needed for a simulation at a prescribed accuracy.
+Our observables are rectangular Wilson loops on a periodic square. We can smooth each loop for a different positive flow time and measure it at a different real time. For example, a three-loop correlation may have the operator order \(A_1(t)A_2(0)A_3(t)\). Moving the last factor next to the first would change the question. We keep the prescribed order throughout the proof.
+
+We first treat equal times, when the product acts by multiplication on a single spatial configuration. To our knowledge, even convergence of these equal-time correlations under spatial refinement was previously open. We then prove convergence of the full complex correlation, uniformly as the real times vary in a bounded interval. In both cases one estimate bounds the error relative to every finer dyadic lattice and to the limit. The rates are asymptotic and give no practical estimate of the resources needed for a prescribed accuracy.
 
 \subsection{Defining the thermal state at fixed physical parameters}\label{sec:hamiltonian}
 
@@ -149,11 +151,45 @@ One may take \(\kappa=10^{-11}\).
 
 The important point in \eqref{eq:P} is that the same bound holds for all \(n'\ge n\). Once we fix the coarser lattice, we may halve the spacing once or arbitrarily many times without changing the estimate. Since \(\log(L/a_n)=\log N_0+n\log 2\) tends to infinity, the correlations form a Cauchy sequence. Letting \(n'\to\infty\) at fixed \(n\) gives \eqref{eq:Plimit} with the same constants. The proof gives no numerical threshold for a prescribed error.
 
-The limit describes these equal-time correlations along the specified dyadic sequence. We leave open the construction of a continuum Gibbs operator, independence of the regulator or refinement sequence, the case of zero flow time and convergence of dynamical correlations.
+\paragraph{Measurements at different real times.}\label{sec:real-statement}
+Write \(f_{j,a}=\mathcal W_{\gamma_j,s_j}^a\) and \(A_{j,a}=M_{f_{j,a}}\) on the physical space. Each \(A_{j,a}\) is a self-adjoint contraction. The flow time \(s_j>0\) specifies the observable. Its real time \(t_j\in\mathbb R\) specifies the Heisenberg evolution under \eqref{eq:hamiltonian}. With \(Z_a=\Tr(e^{-\beta H_a})\), define
+\begin{equation}\tag{CT}\label{eq:CT}
+\begin{aligned}
+ A_{j,a}(t_j)&=e^{i t_jH_a}A_{j,a}e^{-i t_jH_a},\\
+ \mathcal C_a(\mathbf t)&=Z_a^{-1}\Tr\!\left(e^{-\beta H_a}
+               A_{1,a}(t_1)\cdots A_{m,a}(t_m)\right).
+\end{aligned}
+\end{equation}
+Both traces are over \(\mathcal H_a^{\rm phys}\). The indices prescribe the product order. There is no sorting by time or averaging over a time interval.
+
+\begin{theorem}[Real-time spatial refinement]\label{thm:real-time}
+Fix the physical data of Theorem~\ref{thm:main} and an ordered list of \(m\) loops, including their positive spatial flow times. At every level and every \(\mathbf t\in\mathbb R^m\), the two diagonal sums in \eqref{eq:CT} converge in independently chosen orthonormal bases, with basis-independent values and \(Z_a>0\).
+
+There is a continuous function \(\mathcal C_\infty:\mathbb R^m\to\mathbb C\) with \(|\mathcal C_\infty|\le1\). For each \(H\ge0\) there exist \(C,c>0\) and \(n_0\) such that for every \(n'\ge n\ge n_0\), with \(a=a_n\), \(h=a_{n'}\), \(q=\lfloor m/2\rfloor\) and \(\kappa=10^{-11}\),
+\begin{equation}\tag{RT}\label{eq:RT}
+ \boxed{\displaystyle
+ \sup_{\mathbf t\in[-H,H]^m}
+ \max\big\{|\mathcal C_a(\mathbf t)-\mathcal C_h(\mathbf t)|,\,
+             |\mathcal C_a(\mathbf t)-\mathcal C_\infty(\mathbf t)|\big\}
+ \le C\exp\!\left[-c\{\log^{\circ(1+q)}(L/a)\}^{\kappa}\right].}
+\end{equation}
+Here \(\log^{\circ k}\) means \(k\) successive natural logarithms. The constants and threshold are independent of both levels, all four bases and the time tuple. The times can coincide and need satisfy no ordering condition.
+\end{theorem}
+
+The estimate gives uniform convergence on every bounded time box to the same function. Two or three insertions give \(\log\log(L/a)\), and four or five give three logarithms. A common translation of all real times conjugates the product by a unitary commuting with the Gibbs operator. Thus \(\mathcal C_a\) is stationary, and so is its limit. On the whole diagonal,
+\[
+ \mathcal C_a(t,\ldots,t)=C_a,\qquad
+ \mathcal C_\infty(t,\ldots,t)=C_\infty .
+\]
+Consequently \eqref{eq:P} and \eqref{eq:Plimit} give the stronger single-logarithm bounds there, even for arbitrarily large common times. A single insertion is stationary and the empty product has correlation one.
+
+The equal-time estimate alone gives no control on how rapidly the loops change in time. In \secref{sec:euclidean-times} we use the full spacetime law to compare products on different slices and derive a uniform bound on short Euclidean increments. In \secref{sec:real-products} this bound controls the error in reaching the boundary of a strip of analyticity. Approximating two ends of the product in one step accounts for the integer \(q\) in \eqref{eq:RT}.
+
+These are limits of scalar correlations along the specified dyadic sequence. We leave open the construction of a continuum Hamiltonian or Gibbs operator, independence of the regulator or refinement sequence, and the case of zero spatial flow time.
 
 \subsection{The physical trace and its Euclidean representation}\label{exact-spacetime-representation}
 
-At fixed lattice spacing \(r\), the thermal trace over physical states is well defined and admits an exact Euclidean representation. In this representation we average over gauge fields on a sequence of time slices and evaluate all the loops on a single slice. We can choose the number of slices freely without changing the correlation.
+At fixed lattice spacing \(r\), the thermal trace over physical states is well defined and admits an exact Euclidean representation. For \eqref{eq:correlation} we average over gauge fields on a sequence of time slices and evaluate all the loops on a single slice. We can choose the number of slices freely without changing this correlation. We will retain several slices in \secref{sec:euclidean-times}.
 
 The first issue is convergence of the trace. Even a single link admits infinitely many electric excitations. Write \(H_r=E+V\), with \(E\) electric and \(V\) the magnetic multiplication operator. We use the growth of the electric energy to prove summability of the Gibbs weights and to construct the heat kernel of the interacting Hamiltonian. The constants in this subsection may depend on the number of links.
 
@@ -279,7 +315,7 @@ Absolute convergence makes the thermal average independent of the basis used to 
                   |\langle M^*\phi_j,e_i\rangle|^2\bigr)
  \le 1+\|M^*\|^2.
 \]
-Multiplying by \(e^{-\beta E_j}\) and summing in \(j\) justifies interchanging the sums in the trace of \(e^{-\beta H_r}M\). With \(M=M_{F_r}\) the resulting sum integrates the loop product against the time-zero density above. Dividing by the partition function gives \(C_r=\E_{r,T} F_r(U_0)\), independently of the bases in \eqref{eq:correlation}.
+Multiplying by \(e^{-\beta E_j}\) and summing in \(j\) justifies interchanging the sums in the trace of \(e^{-\beta H_r}M\). This proves the trace assertions in Theorem~\ref{thm:real-time} since the product in \eqref{eq:CT} is contractive. With \(M=M_{F_r}\) the resulting sum integrates the loop product against the time-zero density above. Dividing by the partition function gives \(C_r=\E_{r,T} F_r(U_0)\), independently of the bases in \eqref{eq:correlation}.
 
 \subsection{Comparing the Gibbs measures and the Wilson loops}\label{why-a-common-intermediate-scale-helps}
 
@@ -302,8 +338,8 @@ The first term measures how much the fine fluctuations affect the distribution o
 \paragraph{The change of observable.}\label{sec:change-observable}
 The last two terms measure how much of the discarded field the loops can still detect after smoothing. Although diffusion damps short wavelengths, the nonlinear flow can mix them into longer wavelengths before they decay. In Sections~7--9 we condition on the links of a coarser mesh \(S\) and reconstruct the fine field one scale at a time. We estimate spatial heat averages of the linear and quadratic terms in this reconstruction. An estimate over a short initial interval followed by stability of the nonlinear flow bounds the error outside an exceptional set. The choice of \(S\) in \secref{the-quantitative-cauchy-bound} balances the stability factor against the probability of this set.
 
-\paragraph{Rescaling the two times.}\label{sec:length-units}
-The comparisons simplify on a unit square, provided we rescale Euclidean time as a length and spatial flow time as a length squared. After the short-time calculation we take \(L\) as the unit of length. Write a prime for the model with side \(1\), spacing \(r/L\), coupling \(GL\) and inverse temperature \(\beta/L\). The vertices and the link variables are unchanged. On test functions \eqref{eq:hamiltonian} gives \(H'_{r/L}=L H_r\). Thus
+\paragraph{Rescaling Euclidean time and spatial flow time.}\label{sec:length-units}
+After the short-time calculation we take \(L\) as the unit of length. Euclidean time scales as a length and spatial flow time as a length squared. Write a prime for the model with side~\(1\), spacing \(r/L\), coupling \(GL\) and inverse temperature \(\beta/L\). The vertices and the link variables are unchanged. On test functions \eqref{eq:hamiltonian} gives \(H'_{r/L}=L H_r\). Thus
 \[
  K'_{r/L}(t;U,V)=K_r(Lt;U,V),\qquad
  (\Phi')^{r/L}_{s/L^2}(U)=\Phi_s^r(U)

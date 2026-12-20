@@ -1,12 +1,12 @@
 # Checking the statements of the revised proof
 
-This is a reading guide to the theorem and the seven named intermediate results in the [paper](../paper/KS_spatial_refinement.pdf). The names below are relative to `KS`. The [index](Correspondence.md) gives the full set of citations for every heading, result and numbered display. The [model audit](ModelAudit.md) follows the operators back to their physical definitions.
+This is a reading guide to the two refinement theorems and the nine named intermediate results in the [paper](../paper/KS_spatial_refinement.pdf). The names below are relative to `KS`. The [index](Correspondence.md) gives the full set of citations for every heading, result and numbered display. The [model audit](ModelAudit.md) follows the operators back to their physical definitions.
 
-The mathematical identifications here come from comparing formulas and quantifiers. Lean checks the cited declarations and their applications in the proof of (P). Some identifications have their own proofs outside that dependency chain. The index marks those declarations with †. Neither the index nor the kernel interprets TeX.
+The mathematical identifications here come from comparing formulas and quantifiers. Lean checks the cited declarations and their applications in the proofs of (P) and (RT). Some identifications and alternative arguments have proofs outside both dependency chains. The index marks those declarations with †. Neither the index nor the kernel interprets TeX.
 
-## Which results enter the theorem directly?
+## Which results enter the two proofs?
 
-The [citation audit](../paper/Declarations.lean) follows constants occurring in types and proof terms. For this snapshot 1,530 of the 1,733 citations occur in the transitive dependencies of `Paper.theorem_P`, counting the theorem itself. The other 203 are checked separately. A result with a † in the index can establish a physical identification, state an estimate in the paper’s notation or combine several steps already used individually.
+The [citation audit](../paper/Declarations.lean) follows constants occurring in types and proof terms. Of the 1,936 citations, 1,530 occur in the dependencies of `Paper.theorem_P` and 1,663 in those of `RealTime.theorem_real_time`, counting each root itself. The two sets share 1,513 unmarked citations. The index marks the 17 unique to the equal-time proof with **(P)**, the 150 unique to the real-time proof with **(RT)** and the remaining 256 with **†**. A result with a † in the index can establish a physical identification, state an estimate in the paper’s notation or combine several steps already used individually.
 
 | Part of the proof | Used by `Paper.theorem_P` | Separately verified formulation |
 | --- | --- | --- |
@@ -16,9 +16,9 @@ The [citation audit](../paper/Declarations.lean) follows constants occurring in 
 | Laws and exceptional histories | [`Model.grid_tv_regular`](../KSRefinement/PhysicalGrid.lean#L25) and [failure with the common rate of §10](../KSRefinement/PhysicalTrajectory.lean#L62) | [`Paper.regular_comparison`](../KSRefinement/PaperHistory.lean#L97) retains the full power $1/50$ alongside the bound on the conditioned laws |
 | Combining the estimates | [Rounding the scales](../KSRefinement/Scales.lean#L95), [the observable bound](../KSRefinement/ReplayObservation.lean#L59) and [the comparison inequality](../KSRefinement/ReplayBalance.lean#L29) | [`PhysicalParameters.comparison_bounds`](../KSRefinement/PhysicalComparisonBounds.lean#L116) states the two estimates at one pair of common levels |
 
-The theorem itself uses the [periodic gauge](../KSRefinement/GaugePeriodic.lean#L77), [the joint normal event](../KSRefinement/StencilPair.lean#L62) and [the deterministic Wilson estimate](../KSRefinement/WilsonSpatialEstimate.lean#L36). The axiom and Section 11 checks cover both columns.
+The equal-time proof uses the [periodic gauge](../KSRefinement/GaugePeriodic.lean#L77), [the joint normal event](../KSRefinement/StencilPair.lean#L62) and [the deterministic Wilson estimate](../KSRefinement/WilsonSpatialEstimate.lean#L36). The [real-time audit](../RealTimeAudit.lean) follows the Euclidean comparison, the time increments and the common-sample proof. It also checks the direct scalar proof for arbitrary product length and the independent two-point proof. All cited declarations pass the axiom check and are independent of the optional response argument in the archived draft’s §11.
 
-## Theorem 1.1, spatial refinement
+## Theorem 1.1, equal-time spatial refinement
 
 [Read the theorem](../KSRefinement/PaperStatement.lean#L33) together with the [two diagonal sums](../KSRefinement/PaperTrace.lean#L26). The input is a positive integer $N$, four positive reals with $L/a_0=N$, and a list of rectangles with positive flow times. The list is fixed before refinement. [Signed coordinates](../KSRefinement/PaperContour.lean#L49) give one choice of initial representatives for all levels.
 
@@ -27,7 +27,18 @@ The theorem itself uses the [periodic gauge](../KSRefinement/GaugePeriodic.lean#
 * The constants, real limit and threshold precede the choices of $n$, $m\ge n$ and all four bases in the two bounds. The exponent $1/100000000000$ has type real. Both bounds use $\log(L/(a_0/2^n))$ at the coarser level.
 * [The joint statement of §10](../KSRefinement/PhysicalComparisonBounds.lean#L116) fixes the two auxiliary grids for each sufficiently fine $n$ **before** quantifying over $m\ge n$. The grouping constraints refer to the auxiliary grids. There is no divisibility condition on $m-n$.
 
-## Proposition 1.2, fixed lattice
+## Theorem 1.2, real-time spatial refinement
+
+[The statement](../KSRefinement/RealTime.lean#L38) takes the same physical parameters and an ordered family of $m$ rectangles. It requires no hypothesis on a Euclidean grid, modulus of continuity or analytic continuation. [The trace expansion](../KSRefinement/RealTime.lean#L24) fixes the sign and order. With $U(t)=e^{-itH_a}$ each factor is $U(-t_j)A_{j,a}U(t_j)$, and the leftmost operator is the Gibbs factor.
+
+* The product runs in index order, even for decreasing, repeated or negative real times. The positive spatial flow times belong to the rectangles. The product may be empty.
+* At each level and time tuple, the numerator and denominator sums converge to basis-independent values. The denominator is real and strictly positive. The numerator may be complex.
+* One continuous function $v:\mathbb R^m\to\mathbb C$ with $|v|\le1$ is chosen **before** the horizon $H\ge0$. On $[-H,H]^m$ every pair of basis sequences gives uniform convergence to $v$.
+* The constants and threshold precede $n'\ge n\ge n_0$ and the four basis choices. [The two suprema](../KSRefinement/RealTime/Result.lean#L64) use the same bound, with $1+\lfloor m/2\rfloor$ successive logarithms of $L/a_n$ and exponent $10^{-11}$. Bounding both suprema is equivalent to bounding the supremum of the maximum in (RT).
+
+[Stationarity and diagonal agreement](../KSRefinement/RealTime/Stationarity.lean) hold both before and after taking the limit. When all real times coincide, Theorem 1.1 gives its single-logarithm estimate at any common time. See [the proof map](RealTime.md#proof-map) for the comparison with the original note.
+
+## Proposition 1.3, fixed lattice
 
 The [graph closure](../KSRefinement/Realization.lean#L120) identifies the polynomial operator with the inverse-resolvent construction. [Positivity of the resolvent](../KSRefinement/Resolvent.lean#L50) is the inequality used for [nonnegativity of the Hamiltonian](../KSRefinement/Realization.lean#L51). [Self-adjointness](../KSRefinement/LatticeOperator.lean#L142) holds on the full space. [Commutation with vertex gauges](../KSRefinement/PhysicalSector.lean#L101) gives invariance of the physical sector, and symmetry gives invariance of its orthogonal complement.
 
@@ -62,3 +73,15 @@ In length units $L=1$, write $z=\log(1/S)$. The level constraint $3z\le\log(1/b)
 ## Proposition 9.1, Wilson comparison
 
 [`SpatialFlow.Local.heat_to_loops`](../KSRefinement/WilsonSpatialEstimate.lean#L36) takes exactly this pair of prepared fields with the Wilson stencils. Its constant precedes both levels, the initial fields and $M$. The implication uses $\delta=b^{1/10}$ and $K=C(1+M)$ with $\delta K^{12001}\le 1$. Its conclusion is $\exp(K^{1000000})\delta^{17/100}$ for the difference of the two flowed insertions. [The unit conversion](../KSRefinement/PaperUnits.lean#L141) preserves the whole insertion with observation times divided by $L^2$. [The dependency audit](../Audit.lean) checks that this comparison occurs in the proof of the physical theorem.
+
+## Proposition 11.1, Euclidean increments
+
+[The increment estimate](../KSRefinement/RealTime/Increment.lean#L52) concerns a mean absolute difference under a single physical spacetime law. For any sufficiently large initial time count, the constants work for every level, every loop in the fixed finite family and every starting slice. The separation $u$ must be positive, sufficiently small and an integer multiple of that lattice’s Euclidean step. The estimate is $2\exp(-c[\log(\beta/u)]^\kappa)$ with $\kappa=10^{-11}$.
+
+[The offset comparison](../KSRefinement/RealTime/TimePair.lean) and [the transfer to the physical law](../KSRefinement/RealTime/OffsetCost.lean) compare both slices with one coarse field at time zero. The comparison cell depends on $u$. [The common grid for expectations](../KSRefinement/RealTime/CommonGrid.lean) is chosen separately, before the finer cutoff.
+
+## Lemma 12.1, common Euclidean samples
+
+In [the sampling statement](../KSRefinement/RealTime/EndpointSamples.lean#L85), $N$ counts nodes. For large $N$ with $N\Delta\le\min(D/6,1)$, the nodes are fixed in the middle third of $[0,D]$. For each signed gap $|t|\le2H$ the coefficients are chosen before the system and the end vector. Their absolute sum is at most $e^{41N}$. The same formula on both lattices is what allows the [two-end comparison](../KSRefinement/RealTime/PairSamples.lean) to use the scalar Euclidean estimates.
+
+[The total error](../KSRefinement/RealTime/SampleError.lean#L68) charges each approximation only for the coefficient sums of earlier steps. [The degree choice](../KSRefinement/RealTime/SampleDegrees.lean) works backwards. Pairing the ends takes $\lfloor m/2\rfloor$ steps, including the final split for even $m$.

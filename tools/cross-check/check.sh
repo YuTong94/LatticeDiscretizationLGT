@@ -13,6 +13,7 @@ sha256sum --check archive.sha256
 mapfile -t roots < roots.txt
 [[ ${#roots[@]} -gt 0 ]]
 grep -Fxq 'KS.PhysicalParameters.theorem_P' roots.txt
+grep -Fxq 'KS.RealTime.theorem_real_time' roots.txt
 lean --version
 
 check_one() {
