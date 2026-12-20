@@ -10,9 +10,9 @@ Fix $G,L,\beta,a_0>0$ and a positive integer $N=L/a_0$. Write $a_n=a_0/2^n$, $H_
 
 ```math
 C_n(\mathbf t)=
-\frac{\operatorname{Tr}\left(e^{-\beta H_n}
+\frac{\mathrm{Tr}\left(e^{-\beta H_n}
 \prod_{j=1}^m\bigl(e^{i t_j H_n} A_{j,n} e^{-i t_j H_n}\bigr)\right)}
-{\operatorname{Tr}(e^{-\beta H_n})}.
+{\mathrm{Tr}(e^{-\beta H_n})}.
 ```
 
 The [spectral unitary](../KSRefinement/RealTime/Diagonal.lean) `U t` acts by $e^{-itE}$. Thus each insertion uses `U (-t) * A * U t`. The Hamiltonian spectrum, physical Hilbert space, Gibbs operator and loop multiplication operators come from the [same model as at equal time](ModelAudit.md). [Both sums converge](../KSRefinement/RealTime/Physical.lean) independently of the orthonormal bases `b` and `d`. The denominator is real and strictly positive.

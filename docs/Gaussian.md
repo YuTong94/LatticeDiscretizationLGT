@@ -56,7 +56,7 @@ For a second identity, subtract from the tree-fixed field the reference lift of 
 * The [two moments of the pinned equation](../KSRefinement/PinnedOscillator.lean) and [summation of the endpoint energies](../KSRefinement/EndpointPower.lean) in §3 give the actual face weights at all frequencies. [The physical Taylor coefficient](../KSRefinement/TrackQuadratic.lean) is computed from the first variations of the short solution. An additional [oscillator calculation](../KSRefinement/SlabModes.lean) in the library checks the expression from the archived §3.
 * [Slab.G2](../KSRefinement/SlabHessian.lean) gives existence and uniqueness of the inverse and a uniform bound on the $H^2$ norm of the field and the Euclidean norm of the multiplier. Its only parameter restrictions are $c>0$, $N>0$, and the real momentum box. The constant depends on $c$.
 
-For a time phase $p$, spatial lattice eigenvalue $r\in[0,8]$, and aspect ratio $c$, put $u=1-\operatorname{Re}p$ and $S_j(x)=\sum_{n\ge0}x^n/(2n+j)!$. The [oscillator calculation](../KSRefinement/OscillatorForm.lean) yields electric weight $1/c$ and magnetic weight
+For a time phase $p$, spatial lattice eigenvalue $r\in[0,8]$, and aspect ratio $c$, put $u=1-\mathrm{Re}\,p$ and $S_j(x)=\sum_{n\ge0}x^n/(2n+j)!$. The [oscillator calculation](../KSRefinement/OscillatorForm.lean) yields electric weight $1/c$ and magnetic weight
 
 $$
  2c\,\frac{S_2(c^2r)-uS_3(c^2r)}{S_1(c^2r)}.

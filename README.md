@@ -12,9 +12,9 @@ Fix $G,L,\beta,a_0>0$ with $N=L/a_0$ a positive integer. Fix an ordered family o
 
 ```math
 \mathcal C_{a_n}(\mathbf t)=
-\frac{\operatorname{Tr}\left(e^{-\beta H_n}
+\frac{\mathrm{Tr}\left(e^{-\beta H_n}
 \prod_{j=1}^{m}\bigl(e^{i t_j H_n} A_{j,n} e^{-i t_j H_n}\bigr)\right)}
-{\operatorname{Tr}(e^{-\beta H_n})}.
+{\mathrm{Tr}(e^{-\beta H_n})}.
 ```
 
 [Theorem 1.2](KSRefinement/RealTime.lean#L38) gives a single continuous function $\mathcal C_\infty:\mathbb R^m\to\mathbb C$ with $|\mathcal C_\infty|\le1$. For every horizon $H\ge0$ there are $C,c>0$ and $n_0$ such that, for all $n'\ge n\ge n_0$ and $q=\lfloor m/2\rfloor$,

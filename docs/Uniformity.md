@@ -352,7 +352,7 @@ Here $Y_a$ is defined by $DLy\in W$ and $Ky+Ra\in\zeta(S)$, and $z_a(y)=\zeta^{-
 
 [The single-link determinant](../KSRefinement/LinkJacobian.lean) is
 $$
-J(x)=\det D_{v=x}\big[\operatorname{angle}(\operatorname{rotate}(v)\operatorname{rotate}(x)^{-1})\big].
+J(x)=\det D_{v=x}\big[\,\mathrm{angle}(\mathrm{rotate}(v)\,\mathrm{rotate}(x)^{-1})\big].
 $$
 It is smooth and $J(0)=1$. On a small box $1/2<J<2$. The chain rule makes $J(x)\,dx$ [invariant on overlaps](../KSRefinement/LinkOverlap.lean). [Averaging over translations](../KSRefinement/LocalHaarVolume.lean) gives the exact positive normalization $j=cJ$ for the project's probability Haar measure. [The same $j$](../KSRefinement/HaarLinkChart.lean) works for every reference link.
 
@@ -376,8 +376,8 @@ An identity integrated over $a$ determines a density only almost everywhere. To 
 
 [The tree average](../KSRefinement/TreeWeight.lean) separates the sharp input event, which is invariant along restored trees, from the continuous weight, which is averaged exactly. This requires no symmetry of the trial jets. [Repacking the coarse links](../KSRefinement/SpaceTimeDensity.lean) returns a density over spacetime product Haar measure. For each group length $k$ there are radii $r,d,\sigma>0$ independent of both periods, the input level and the jets. [The uniform disintegration theorem](../KSRefinement/TrialDisintegration.lean) proves
 $$
- \operatorname{forward}_{i,j,c}(\operatorname{raw}_{i,b})
- = \operatorname{base}_j\, W_{i,j,b,c},\qquad k=i-j,
+ \mathrm{forward}_{i,j,c}(\mathrm{raw}_{i,b})
+ = \mathrm{base}_j\,\,W_{i,j,b,c},\qquad k=i-j,
 $$
 for $j\le i$, $2b,2c\le\sigma^2$, positive decay parameter and arbitrary positive auxiliary variance. Here $W$ is the explicit zero-slice density with the averaged trial weight.
 
@@ -441,7 +441,7 @@ The second matrix differs from identity by at most $1/2$ in both weighted norms.
 
 $$
  \mathcal L(A)=\int_0^1 (A-I)(I+t(A-I))^{-1}\,dt,\qquad
- \operatorname{Tr}\mathcal L(A)=\log\det A
+ \mathrm{Tr}\,\mathcal L(A)=\log\det A
 $$
 
 when the segment stays invertible. [Both matrices](../KSRefinement/LogRows.lean) have this property and the logarithms have uniform exponential row and column bounds. The exact [sum of diagonal terms](../KSRefinement/MorseTrace.lean) for the forward log determinant is $\sum_i(\mathcal L(H)_{ii}/2+\mathcal L(I+S^{-1}B)_{ii})$. Each term has a volume-independent absolute bound. [Locality of the logarithm](../KSRefinement/LogLocal.lean) uses a two-matrix resolvent identity. Exact agreement of the input matrices on the radius-$M$ box gives an error at the central diagonal entry bounded by a constant times $e^{-\eta M}$. Applying it to fields that agree on a box also requires estimates on the matrices induced by those fields.
