@@ -39,12 +39,12 @@ theorem bound {f : Array Y I} (hf : Bound P ν f A) (hm : 0 ≤ μ) (he : μ ≤
   apply (hf.mass i (S.atSlot i a)).inject _ S.push_injective (D.pin_nonneg _ _ _ _)
   intro x
   by_cases h : x i = a
-  · rw [Distance.pin,if_pos h,Distance.pin,
-      if_pos (show S.push x i = S.atSlot i a from congrArg _ h)]
+  · rw [Distance.pin,ite_eq_left h,Distance.pin,
+      ite_eq_left (show S.push x i = S.atSlot i a from congrArg _ h)]
     apply mul_le_mul_of_nonneg_right _ (abs_nonneg _)
     exact exp_le_exp.mpr (mul_le_mul he (Nat.cast_le.mpr (S.diameter x)) (Nat.cast_nonneg _)
       (hm.trans he))
-  rw [Distance.pin,if_neg h]
+  rw [Distance.pin,ite_eq_right h]
   exact P.pin_nonneg _ _ _ _ _
 
 variable [Nonempty I]
@@ -93,7 +93,7 @@ theorem assigned_entry {k : ℕ} (hs : 0 < s) (u : Slots k → Child s) (hm : 0 
 
 theorem assigned_norm {k : ℕ} (hs : 0 < s) (u : Slots k → Child s) (hm : 0 ≤ μ)
     (he : μ ≤ ν) : ‖assigned hs u hm he‖ ≤ 1 :=
-  (ContinuousLinearMap.opNorm_comp_le _ _).trans (mul_le_one₀
-    (output_norm _ _ hm _) (norm_nonneg _) ((childSlice hs u).op_norm hm he))
+  (ContinuousLinearMap.opNorm_comp_le _ _).trans ((mul_le_of_le_one_left (norm_nonneg _)
+    (output_norm _ _ hm _)).trans ((childSlice hs u).op_norm hm he))
 
 end KS.Cluster

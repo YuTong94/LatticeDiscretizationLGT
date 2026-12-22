@@ -20,7 +20,7 @@ variable {N T k : ℕ} [NeZero N] [NeZero T]
 theorem pack_density {W : (Bond N T → SU2) → ℝ≥0∞} (hw : Measurable W) :
     ((RP.Cut.law (Bond N T)).withDensity W).map (Torus.chart N T).pack =
       (productHaar N T).withDensity (fun U => W ((Torus.chart N T).read U)) := by
-  letI := product_left N T
+  let := product_left N T
   have h := (Torus.chart N T).pack_preserves (productHaar N T)
   ext1 E he
   rw [Measure.map_apply h.measurable he,withDensity_apply _ (h.measurable he),withDensity_apply _ he,
@@ -32,7 +32,7 @@ theorem pack_density {W : (Bond N T → SU2) → ℝ≥0∞} (hw : Measurable W)
   by_cases hu : (Torus.chart N T).pack u ∈ E
   · rw [indicator_of_mem hu,indicator_of_mem (show u ∈ (Torus.chart N T).pack ⁻¹' E from hu),
       (Torus.chart N T).read_pack]
-  rw [indicator_of_not_mem hu,indicator_of_not_mem (show u ∉ (Torus.chart N T).pack ⁻¹' E from hu)]
+  rw [indicator_of_notMem hu,indicator_of_notMem (show u ∉ (Torus.chart N T).pack ⁻¹' E from hu)]
 
 def freeEndpoint (N T k : ℕ) (u : Fine N T k → SU2) :=
   sample N T (Binary.raw^[k] (freeField k u))
@@ -66,6 +66,6 @@ theorem spaceValue_off (V : SpaceTime (N*2^k) (T*2^k) → ℝ)
     spaceValue N T k r d b c t V U = 0 := by
   have hn : (Torus.chart N T).read U ∉ retainedOutput N T c := by
     simpa only [retainedOutput,mem_preimage,(Torus.chart N T).pack_read] using hu
-  rw [spaceValue,outputValue,indicator_of_not_mem hn]
+  rw [spaceValue,outputValue,indicator_of_notMem hn]
 
 end KS.Flat

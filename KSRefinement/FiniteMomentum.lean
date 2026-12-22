@@ -62,7 +62,7 @@ def aliasChar (χ : Frequency N T) (m : Alias M) : Frequency (N*M) (T*M) where
   map_zero_eq_one' := by
     have h := SlabTime.plane_recurrent (NeZero.pos M) (recurrent χ) m
     rw [h (show project (N*M) (T*M) (site 0) = project (N*M) (T*M) 0 by
-      rw [project_site]; simp [project]),Strip.plane_zero]
+      rw [project_site]; simp [project]; rfl),Strip.plane_zero]
   map_add_eq_mul' x y := by
     have h := SlabTime.plane_recurrent (NeZero.pos M) (recurrent χ) m
     rw [← Strip.plane_add]

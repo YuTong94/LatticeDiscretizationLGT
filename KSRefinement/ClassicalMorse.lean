@@ -23,7 +23,7 @@ theorem EnergyWell.morse_data (h : EnergyWell N T k B f r C δ a b L η W U x)
     (hc : FineRootControl k η (U*(W/sqrt (b/2))) (W/sqrt (b/2)) ρ G Q) :
     letI := fineMetric N T k
     MorseData f x a η (U*(W/sqrt (b/2))) (W/sqrt (b/2)) ρ G Q V := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hf (v : Source N T k → ℝ) (hv : ‖v‖ ≤ a) : Functions η W b U (morseMatrix f x v) :=
     h.average v hv
   refine ⟨ha,h.minimum.interior.le,hc N T,h.smooth,

@@ -35,10 +35,8 @@ theorem length_weights (hU : 0 < U) (hV : 0 < V) :
   rcases le_total (U^(2/5:ℝ)) (V^(2/5:ℝ)) with h|h
   · rw [min_eq_right ((div_le_one hq).mpr h),min_eq_left ((one_le_div hp).mpr h)]
     field_simp
-    ring
   rw [min_eq_left ((one_le_div hq).mpr h),min_eq_right ((div_le_one hp).mpr h)]
   field_simp
-  ring
 
 theorem four_ratio (hk : 600 ≤ k) (h : 0 < r) :
     (min 1 (r^(2/5:ℝ)))^k ≤ r^4 := by
@@ -60,7 +58,6 @@ theorem double_slack (hk : 600 ≤ k) (hU : 0 < U) (hu : U ≤ 2) (hV : 0 < V) :
       (by positivity)).trans ?_
   apply le_of_eq
   field_simp
-  ring
 
 def jump (i : Bool) (r : ℝ) := if i then r^2 else 1
 
@@ -83,7 +80,6 @@ theorem double_adjust (hk : 600 ≤ k) (hU : 0 < U) (hu : U ≤ 2) (hV : 0 < V)
       4*b * (U^(83/50:ℝ) * V^(2/5:ℝ) * (attenuation U V / U^2)) := by
     unfold price
     field_simp
-    ring
   rw [he,mul_pow (4*b)]
   refine (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
     (double_slack hk hU hu hV) (by positivity)) (sq_nonneg _)).trans ?_
@@ -91,6 +87,5 @@ theorem double_adjust (hk : 600 ≤ k) (hU : 0 < U) (hu : U ≤ 2) (hV : 0 < V)
   unfold spaceCost
   rw [show (8:ℝ)*b = 4*b*2 by ring,mul_pow (4*b)]
   field_simp
-  ring
 
 end KS.Maximal

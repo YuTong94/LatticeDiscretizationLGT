@@ -48,7 +48,7 @@ theorem original : (R.full ξ d 0).map R.home = ξ.restrict (R.past d) := by
 
 theorem terminal_law :
     R.replay ξ d hm ρ v R.J = (cond ξ (R.past d)).map (R.projectTo R.J) := by
-  rw [replay,terminal_rebuilt,full,ProbabilityTheory.cond,Measure.map_smul]
+  rw [replay,terminal_rebuilt,full,ProbabilityTheory.cond,Measure.map_smul _ (R.project_measurable _).aemeasurable]
 
 theorem sampling (hj : j+1 ≤ R.J) :
     R.replay ξ d hm ρ v j = R.reverse d hm ρ v j ∘ₘ R.replay ξ d hm ρ v (j+1) := by
@@ -59,13 +59,13 @@ variable {R ξ d ρ v} [IsFiniteMeasure ξ]
 theorem replay_probability (hp : ξ (R.past d) ≠ 0) (hj : j ≤ R.J) :
     IsProbabilityMeasure (R.replay ξ d hm ρ v j) := by
   constructor
-  rw [replay,Measure.smul_apply,smul_eq_mul,R.rebuilt_mass ξ d hm ρ v hj,
+  rw [replay,_root_.smul_apply,smul_eq_mul,R.rebuilt_mass ξ d hm ρ v hj,
     ENNReal.inv_mul_cancel hp (measure_ne_top _ _)]
 
 theorem reverse_probability (hp : ξ (R.past d) ≠ 0) :
     IsProbabilityMeasure (R.reverseLaw ξ d hm ρ v) := by
-  letI := replay_probability (ρ := ρ) (v := v) hm hp (Nat.zero_le R.J)
-  exact isProbabilityMeasure_map R.home_measurable.aemeasurable
+  let := replay_probability (ρ := ρ) (v := v) hm hp (Nat.zero_le R.J)
+  exact (Measure.isProbabilityMeasure_map_iff R.home_measurable.aemeasurable).2 inferInstance
 
 theorem Steps.marginal (h : R.Steps ξ μ ρ v d A) (ha : 0 ≤ A) (hj : j ≤ R.J) :
     (R.reverseLaw ξ d hm ρ v).map (R.projectTo j) = R.replay ξ d hm ρ v j := by
@@ -75,7 +75,7 @@ theorem Steps.marginal (h : R.Steps ξ μ ρ v d A) (ha : 0 ≤ A) (hj : j ≤ R
       R.home_right,Measure.map_id]
   | succ j ih =>
     rw [← R.project_step hj,← Measure.map_map (R.step_measurable _) (R.project_measurable _),
-      ih (by omega),replay,replay,Measure.map_smul,h.rebuilt_map hm ha hj]
+      ih (by omega),replay,replay,Measure.map_smul _ (R.step_measurable _).aemeasurable,h.rebuilt_map hm ha hj]
 
 theorem Steps.terminal (h : R.Steps ξ μ ρ v d A) (ha : 0 ≤ A) :
     (R.reverseLaw ξ d hm ρ v).map (R.projectTo R.J) =
@@ -85,9 +85,8 @@ theorem Steps.terminal (h : R.Steps ξ μ ρ v d A) (ha : 0 ≤ A) :
 theorem Steps.two_sided (h : R.Steps ξ μ ρ v d A) (ha : 0 ≤ A) :
     TwoWay (A * Real.exp (-2*R.final)) (cond ξ (R.past d)) (R.reverseLaw ξ d hm ρ v) := by
   have hu := ((h.backward hm ha (Nat.zero_le R.J)).smul (ξ (R.past d))⁻¹).map R.home_measurable
-  rw [Measure.map_smul,original] at hu
+  rw [Measure.map_smul _ R.home_measurable.aemeasurable,original] at hu
   refine hu.weaken ?_
-  change 2 * (R.fee A R.J - R.fee A 0) ≤ _
   have he : A * Real.exp (-2*R.final) = 2 * R.fee A R.J := by rw [fee,final]; ring
   rw [he]
   exact mul_le_mul_of_nonneg_left (sub_le_self _ (R.fee_nonneg ha _)) zero_le_two

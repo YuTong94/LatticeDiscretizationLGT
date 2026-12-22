@@ -113,12 +113,12 @@ theorem Cut.decrease (e₀ : G.E) (h : C.side (G.s e₀) ≠ C.side (G.t e₀))
     · exact (C.same v e he).le
     rw [C.across v e he]
     exact Nat.zero_le _
-  · rw [C.across v e₀ h, edge, if_neg hv]
+  · rw [C.across v e₀ h, edge, ite_eq_right hv]
     omega
 
 theorem Cut.left_left : C.left (C.left v) = C.left v := by
   funext i
-  cases h : C.side i <;> simp [Cut.left, h, C.flip, C.invol]
+  cases h : C.side i <;> simp [Cut.left, h, C.flip]
 
 theorem Cut.right_left : C.right (C.left v) = C.left v := by
   funext i
@@ -126,7 +126,7 @@ theorem Cut.right_left : C.right (C.left v) = C.left v := by
 
 theorem Cut.right_right : C.right (C.right v) = C.right v := by
   funext i
-  cases h : C.side i <;> simp [Cut.right, h, C.flip, C.invol]
+  cases h : C.side i <;> simp [Cut.right, h, C.flip]
 
 theorem Cut.left_right : C.left (C.right v) = C.right v := by
   funext i
@@ -190,7 +190,7 @@ def fine (μ : Measure Ω) (A : Fin r → Set Ω) (v : Fin r → Bool) : ℝ :=
 theorem subset_bound [IsProbabilityMeasure μ] (A : Fin r → Set Ω) (hr : 0 < r)
     (hc : Board (fine μ A)) {u : ℝ} (hu : 0 ≤ u) (ha : μ.real (allTiles A) ≤ u ^ r)
     (s : Finset (Fin r)) : μ.real {ω | ∀ i ∈ s, ω ∈ A i} ≤ u ^ s.card := by
-  haveI : Nonempty (Fin r) := ⟨⟨0,hr⟩⟩
+  have : Nonempty (Fin r) := ⟨⟨0,hr⟩⟩
   obtain ⟨D,h⟩ := hc.step
   have ht : fine μ A (fun _ => false) = 1 := by simp [fine, Measure.real]
   have hh : fine μ A (fun _ => true) ≤ u ^ Fintype.card (Fin r) := by
@@ -226,7 +226,7 @@ theorem Grouping.mixed [IsProbabilityMeasure μ] {A : Fin (8*m) → Set Ω}
     intro ω hω c
     by_cases he : c = G.exceptional
     · simpa [he,G.image_eq] using hω.2
-    · simp only [he, if_false, Bool.false_eq_true, Set.mem_setOf_eq]
+    · simp only [he, ite_false, Bool.false_eq_true, Set.mem_ofPred_eq]
       exact fun k => hω.1 _
   · have hs := subset_bound B hr hc hv hB (univ.map G.image)
     simp only [card_map, card_univ] at hs
@@ -239,7 +239,7 @@ theorem Grouping.mixed [IsProbabilityMeasure μ] {A : Fin (8*m) → Set Ω}
     intro ω hω i
     obtain ⟨c,k,rfl⟩ := G.covers i
     have hh := hω c
-    simp only [Bool.false_eq_true, if_false, Set.mem_setOf_eq] at hh
+    simp only [Bool.false_eq_true, ite_false, Set.mem_ofPred_eq] at hh
     exact hh k
 
 /-- Each level has eight tilings, each made of eight tiles per supercell. -/
@@ -289,7 +289,7 @@ theorem RegularMoment.bound [IsFiniteMeasure μ] {A : Set Ω} {R : ℕ} {z : ℝ
   let q := H.rate * (H.threshold * R / H.K)
   have h : μ.real A * exp q ≤ exp H.L := by
     rw [← smul_eq_mul, ← setIntegral_const]
-    refine le_trans (setIntegral_mono_on (integrableOn_const.mpr (Or.inr (measure_lt_top _ _)))
+    refine le_trans (setIntegral_mono_on (integrableOn_const (measure_lt_top _ _).ne)
       (H.integrable.mono_set H.subset) H.measurable ?_) ?_
     · intro ω hω
       apply exp_le_exp.mpr
@@ -299,7 +299,7 @@ theorem RegularMoment.bound [IsFiniteMeasure μ] {A : Set Ω} {R : ℕ} {z : ℝ
     · exact (setIntegral_mono_set H.integrable (Eventually.of_forall fun _ => (exp_pos _).le)
         (Eventually.of_forall fun _ hω => H.subset hω)).trans H.moment
   rw [← le_div_iff₀ (exp_pos q), ← exp_sub] at h
-  rw [← exp_nat_mul]
+  rw [← exp_natCast_mul]
   exact h.trans (exp_le_exp.mpr H.balance)
 
 

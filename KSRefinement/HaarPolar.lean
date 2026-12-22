@@ -46,7 +46,7 @@ theorem coord_equiv (q : Q) : coords q =
 theorem coord_volume : MeasurePreserving coords volume volume := by
   rw [funext coord_equiv]
   exact (volume_preserving_piFinSuccAbove (fun _ : Fin 4 => ℝ) 0).comp
-    ((PiLp.volume_preserving_equiv (Fin 4)).comp Quaternion.linearIsometryEquivTuple.measurePreserving)
+    ((PiLp.volume_preserving_ofLp (Fin 4)).comp Quaternion.linearIsometryEquivTuple.measurePreserving)
 
 theorem coord_injective : Function.Injective coords := by
   intro q p h
@@ -79,10 +79,10 @@ theorem smooth : ContDiff ℝ 1 chart := by
   exact coords.contDiff.comp (contDiff_fst.smul (hr.comp contDiff_snd))
 
 theorem jac_continuous : Continuous jac :=
-  (ContinuousLinearMap.continuous_det.comp (smooth.continuous_fderiv le_rfl)).abs
+  (ContinuousLinearMap.continuous_det.comp (smooth.continuous_fderiv (by simp))).abs
 
 theorem rotate_at_zero : HasFDerivAt (fun x => (rotate x : Q)) embed 0 := by
-  have he : HasFDerivAt (NormedSpace.exp ℝ) (1 : Q →L[ℝ] Q) (embed 0) :=
+  have he : HasFDerivAt (NormedSpace.exp) (1 : Q →L[ℝ] Q) (embed 0) :=
     by rw [map_zero]; exact hasFDerivAt_exp_zero
   simp_rw [rotate_val]
   exact he.comp 0 embed.hasFDerivAt

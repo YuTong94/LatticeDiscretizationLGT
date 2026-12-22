@@ -50,7 +50,7 @@ theorem row_positive (k : CF N) (h : ∀ f : CF N, (∀ V, 0 ≤ (f V).re) →
   let r := fun V => -((k*f) V).re
   have hc : Continuous r := (Complex.continuous_re.comp (k*f).continuous).neg
   have hpos : 0 < ∫ W, r W ∂spatialHaar N :=
-    hc.integral_pos_of_hasCompactSupport_nonneg_nonzero (HasCompactSupport.of_compactSpace _)
+    hc.integral_pos_of_hasCompactSupport_nonneg_ne_zero (HasCompactSupport.of_compactSpace _)
       (fun W => neg_nonneg.mpr (probe_le (k W))) (x := V) (neg_ne_zero.mpr hn)
   rw [avg_eq] at h₀
   have hr : (∫ W, ((k*f) W).re ∂spatialHaar N) = (∫ W, (k*f) W ∂spatialHaar N).re :=
@@ -91,7 +91,7 @@ theorem evolution (ht : 0 ≤ t) (f : CF N) (U : Config N) :
     evolve B.k f t U = B.S t f U := by
   rcases ht.eq_or_lt with rfl|ht
   · simp [evolve]
-  rw [evolve,if_neg ht.ne',B.action ht]
+  rw [evolve,ite_eq_right ht.ne',B.action ht]
   exact integral_congr_ae (ae_of_all _ fun V => by dsimp only; rw [B.real_k ht])
 
 end Family

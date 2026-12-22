@@ -24,7 +24,6 @@ theorem coupling_at (i : ℕ) : p.G * p.L / exp (level N i) = p.G * (p.a₀/2^i)
   have := p.spacing_pos
   have := p.length_pos
   field_simp
-  ring
 
 variable (γ : List Rectangle) (P : Parameters) (ht : SlabTime.Short (p.aspect T))
   {μ : ℝ} (hp : 0 < μ) (hd : μ < SlabTime.exponent (p.aspect T) / 2)

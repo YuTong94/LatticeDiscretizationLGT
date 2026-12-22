@@ -33,11 +33,11 @@ theorem safe_diagonal (U : Config N) : Safe (inputs U U 0) :=
 theorem free_run (U : Config N) {x : Angular N} (hx : ‖x‖ < 1/384) :
     run (inputs U (terminal U x) 0) = reference U x :=
   sub_eq_zero.mp (norm_le_zero_iff.mp (by simpa only [ne_eq,OfNat.ofNat_ne_zero,not_false_eq_true,
-    zero_pow,mul_zero] using quadratic_velocity U hx (s := 0) (by norm_num)))
+    zero_pow,mul_zero] using! quadratic_velocity U hx (s := 0) (by norm_num)))
 
 theorem free_tangent (q : SU2) (y : Color) :
     tangent q y 1 = Cube.embed y * ((rotate y * q : SU2) : Quat) := by
-  rw [tangent,one_smul,Submonoid.coe_mul,rotate_val,((Commute.refl _).exp_left ℝ).eq,mul_assoc]
+  rw [tangent,one_smul,Submonoid.coe_mul,rotate_val,((Commute.refl _).exp_left).eq,mul_assoc]
 
 theorem free_component (U : Config N) {x : Angular N} (hx : ‖x‖ < 1/384)
     (i : Link N × Fin 3) : component i (inputs U (terminal U x) 0) = x i := by
@@ -61,6 +61,7 @@ theorem single_embed (i : Link N × Fin 3) (l : Link N) :
     simp [embed_apply,colors,singleAxis,ite_smul]
   simp [embed_apply,colors,singleAxis,hl]
 
+omit [NeZero N] in
 theorem single_rate (U : Config N) (i : Link N × Fin 3) :
     HasDerivAt (fun t : ℝ => base (terminal U (t • singleAxis i))) (basis (base U) i.1 i.2) 0 := by
   rw [hasDerivAt_pi]
@@ -72,8 +73,8 @@ theorem single_rate (U : Config N) (i : Link N × Fin 3) :
   rw [tangent,zero_smul,NormedSpace.exp_zero,one_mul,single_embed] at hh
   by_cases hl : l = i.1
   · subst l
-    simpa only [basis,if_true,base] using hh
-  simpa only [basis,if_neg hl,zero_mul] using hh
+    simpa only [basis,ite_true,base] using hh
+  simpa only [basis,ite_eq_right hl,zero_mul] using hh
 
 theorem diagonal_component (U : Config N) (i : Link N × Fin 3) :
     leftD i (component i) (inputs U U 0) = 1 := by

@@ -25,16 +25,16 @@ theorem orbit (f : I → X → ℝ) (σ : I → I) (side : I → Prop)
     unfold p
     by_cases hi : side i
     · by_cases hj : side (σ i)
-      · simp only [if_pos hi,if_pos hj]; exact (hc i).sqrt
-      simp only [if_pos hi,if_neg hj]; exact hc i
-    simp only [if_neg hi]; exact continuous_const
-  apply pair (f := fun x => ∏ i, p i x) (continuous_finset_prod _ fun i _ => hf i)
+      · simp only [ite_eq_left hi,ite_eq_left hj]; exact (hc i).sqrt
+      simp only [ite_eq_left hi,ite_eq_right hj]; exact hc i
+    simp only [ite_eq_right hi]; exact continuous_const
+  apply pair (f := fun x => ∏ i, p i x) (continuous_finsetProd _ fun i _ => hf i)
   · intro x y hxy
     apply Finset.prod_congr rfl
     intro i _
     by_cases hi : side i
     · simp only [p,hl i hi _ _ hxy]
-    simp only [p,if_neg hi]
+    simp only [p,ite_eq_right hi]
   intro x
   rw [← Equiv.prod_comp (hs.toPerm σ) (fun i => p i (C.θ x)),← Finset.prod_mul_distrib]
   apply Finset.prod_congr rfl
@@ -42,9 +42,9 @@ theorem orbit (f : I → X → ℝ) (σ : I → I) (side : I → Prop)
   change f i x = p i x * p (σ i) (C.θ x)
   by_cases hi : side i
   · by_cases hj : side (σ i)
-    · simp only [p,hi,hj,hs i,he,if_true,Real.mul_self_sqrt (hp i x)]
-    simp only [p,hi,hj,hs i,if_false,if_true,mul_one]
+    · simp only [p,hi,hj,hs i,he,ite_true,Real.mul_self_sqrt (hp i x)]
+    simp only [p,hi,hj,hs i,ite_false,ite_true,mul_one]
   have hj := (hcover i).resolve_left hi
-  simp only [p,hi,hj,hs i,he,if_false,if_true,one_mul]
+  simp only [p,hi,hj,hs i,he,ite_false,ite_true,one_mul]
 
 end KS.RP.Factors

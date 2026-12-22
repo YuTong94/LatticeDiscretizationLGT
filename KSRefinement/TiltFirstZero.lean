@@ -61,7 +61,7 @@ theorem potential_first_zero (hc : ColorInvariant S.μ (A.atRatio m)) (hu : lift
   have h (j : ℕ) : HasFDerivAt (𝕜 := ℝ) (Q.tilt m U j) 0 0 := by
     rw [← Q.tilt_first_zero hc hu j]
     exact ((Q.tilt_smooth he m j 1).differentiable (by simp) _).hasFDerivAt
-  have hs := HasFDerivAt.sum (u := Finset.range 5) (fun j _ => (h j).const_mul ((t:ℝ)^j))
-  simpa only [Shell.potential,smul_zero,Finset.sum_const_zero] using hs.fderiv
+  have hs := HasFDerivAt.fun_sum (u := Finset.range 5) (fun j _ => (h j).const_mul ((t:ℝ)^j))
+  simpa only [Shell.potential,smul_zero,Finset.sum_const_zero] using! hs.fderiv
 
 end KS.Tile.ShellChart

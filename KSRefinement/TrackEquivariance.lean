@@ -28,7 +28,7 @@ theorem spin_staple (P : Motion N) :
   apply ContinuousMap.ext
   intro t
   simp only [staple,Pi.add_apply,Pi.mul_apply,Pi.star_apply,Function.comp_apply,
-    ContinuousMap.add_apply,ContinuousMap.mul_apply,ContinuousMap.star_apply,
+    _root_.add_apply,_root_.mul_apply,ContinuousMap.star_apply,
     spinMotion_at,up₁,up₂,up₃,low₁,low₂,low₃,star_swing,map_add,
     add_right_comm e.1 (axis e.2) (axis (across e)),sub_add_cancel,
     add_right_comm (e.1-axis (across e)) (axis e.2) (axis (across e)),swing_mul]
@@ -41,7 +41,7 @@ theorem spin_accel (s : ℝ) (Q P : Motion N) :
   apply ContinuousMap.ext
   intro t
   simp only [acceleration,force,projection,spin_staple,Pi.sub_apply,Pi.smul_apply,Pi.mul_apply,
-    Pi.star_apply,ContinuousMap.sub_apply,ContinuousMap.smul_apply,ContinuousMap.mul_apply,
+    Pi.star_apply,_root_.sub_apply,_root_.smul_apply,_root_.mul_apply,
     ContinuousMap.star_apply,spinMotion_at,star_swing,swing_mul,map_smul,map_sub]
 
 omit [NeZero N] in
@@ -53,7 +53,7 @@ theorem spin_step (X Y : Frame N) (s : ℝ) (P : Motion N) :
   apply ContinuousMap.ext
   intro t
   simp only [Pi.add_apply,green_eq,spinMotion,spinTrack_pin,fix_eq,spinFrame_at,spinTrack_at,
-    ContinuousMap.add_apply,flat_at,map_add]
+    _root_.add_apply,flat_at,map_add]
 
 theorem Within.spin (hp : Within p) : Within (spinData g p) := by
   rw [spinData_at]
@@ -103,7 +103,7 @@ theorem spin_square (P : Motion N) (x : Vertex N) :
     square (spinMotion g P) x = square P x := by
   apply ContinuousMap.ext
   intro t
-  simp only [square,face,ContinuousMap.sub_apply,dot_eq,ContinuousMap.mul_apply,
+  simp only [square,face,_root_.sub_apply,dot_eq,_root_.mul_apply,
     spinMotion_at,swing_mul,add_right_comm x (axis 1) (axis 0),LinearIsometry.inner_map_map]
 
 end KS.Microscopic.Path

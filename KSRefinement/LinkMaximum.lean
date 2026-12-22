@@ -39,7 +39,7 @@ theorem laplace_at_min {f : Wave N} (hf : Domain f) (hm : ∀ V, (f U).re ≤ (f
     (e : Link N) (j : Fin 3) : 0 ≤ (D e j (D e j f) U).re := by
   exact second_at_min (f := fun t => (f (turn e j t U)).re)
     (g := fun t => (D e j f (turn e j t U)).re)
-    (fun t => by dsimp only; rw [turn_zero]; exact hm _) (fun t => real_deriv (hf.along.at_time _ _ _ t))
+    (fun t => by rw [turn_zero]; exact hm _) (fun t => real_deriv (hf.along.at_time _ _ _ t))
     (real_deriv (hf.twice e j U))
 
 variable [NeZero N] {G a : ℝ} {f h : CF N}
@@ -78,7 +78,7 @@ theorem Graph.shift_min (hf : Graph G a f h) (hG : 0 < G) {B : ℝ} (hB : 0 ≤ 
   by_cases hv : (f V).re ≤ 0
   · have hh := hf.minimum hG hmin hv
     have h' := hb V
-    rw [ContinuousMap.add_apply,Complex.add_re] at h'
+    rw [add_apply,Complex.add_re] at h'
     linarith
   linarith
 
@@ -89,7 +89,7 @@ theorem Graph.shift_norm (hf : Graph G a f h) (hG : 0 < G) : ‖f‖ ≤ ‖f+h�
   intro c
   apply (hf.smul c).shift_min hG (mul_nonneg (norm_nonneg _) (norm_nonneg _)) _ U
   intro V
-  rw [← smul_add,ContinuousMap.smul_apply,smul_eq_mul]
+  rw [← smul_add,smul_apply,smul_eq_mul]
   exact phase_bound _ _ ((f+h).norm_coe_le_norm V)
 
 end KS.Hamiltonian.Poly

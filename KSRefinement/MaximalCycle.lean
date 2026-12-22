@@ -45,7 +45,6 @@ theorem row_bound {F G : ZMod N → Ω → ℝ} (k : ℕ) (hr : 0 < r) (hr' : r 
   apply h.mono
   rw [rowCost]
   field_simp
-  rw [div_le_div_iff_of_pos_right hr]
   linarith only [mul_le_mul_of_nonneg_right hr' hb]
 
 end KS.Maximal

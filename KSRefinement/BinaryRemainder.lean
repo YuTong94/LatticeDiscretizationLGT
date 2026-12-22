@@ -27,7 +27,7 @@ theorem connector_error (h : ∀ e, gap (U e) ≤ L) (i : Fin 3) (z : Site) (b :
     LinearWord i (connector U z b) (pathCoord U i z b) (3*L) := by
   have hn : NearLinks U (2 • z) 1 L := fun y _ j => h _
   have hl := (gap_nonneg _).trans (h (z,i))
-  simpa only [Nat.cast_one,mul_one] using hn.path hl i (offset_le b)
+  simpa only [Nat.cast_one,mul_one] using! hn.path hl i (offset_le b)
 
 theorem frame_error (h : ∀ e, gap (U e) ≤ L) (i : Fin 3) (z : Site) :
     LinearWord i (frame U z) (frameCoord U i z) (6*L) := by

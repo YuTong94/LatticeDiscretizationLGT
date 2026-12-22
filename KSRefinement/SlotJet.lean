@@ -23,7 +23,7 @@ theorem SlotDecay.units (h : SlotDecay p η C n f x) (hc : 0 ≤ C)
     (a b : Fin n) (i j : I) (hi : m a = unit i) (hj : m b = unit j) :
     ‖iteratedFDeriv ℝ n f x m‖ ≤ C * exp (-η * dist (p i) (p j)) :=
   (h m a b i j hi hj).trans (mul_le_of_le_one_right (by positivity)
-    (prod_le_one (fun _ _ => norm_nonneg _) (fun i _ => hm i)))
+    (prod_le_one₀ (fun _ _ => norm_nonneg _) (fun i _ => hm i)))
 
 theorem SlotDecay.gradient_jet (hc : 0 ≤ C)
     (hs : ∀ k : ℕ, ContDiffAt ℝ k f x)

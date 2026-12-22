@@ -60,7 +60,7 @@ theorem mem_sector {x : SpatialL2 N} : x ∈ sector N ↔ ∀ g, action g x = x 
 theorem closed_sector (N : ℕ) [NeZero N] : IsClosed (sector N : Set (SpatialL2 N)) := by
   have h : (sector N : Set (SpatialL2 N)) = ⋂ g, {x | action g x = x} := by
     ext
-    simp only [SetLike.mem_coe,mem_sector,mem_iInter,mem_setOf_eq]
+    simp only [SetLike.mem_coe,mem_sector,mem_iInter,mem_ofPred_eq]
   rw [h]
   exact isClosed_iInter fun g => isClosed_eq (action g).continuous continuous_id
 
@@ -108,7 +108,9 @@ theorem commute_action (g : Gauge N) (hG : 0 < G) (a : ℝ) (x : SpatialL2 N) :
   have hx : action g p.val = q.val := pull_rep _ _ hq
   have hk : action g (K G p).val = (K G q).val := by
     apply pull_rep
-    rw [K_rep,K_rep,hq,electric_rotate hd]
+    refine (K_rep G q).trans ((congrArg (electric G) hq).trans ?_)
+    exact (electric_rotate hd (left g) (right g) G).trans
+      (congrArg (fun f : Wave N => f ∘ rotate (left g) (right g)) (K_rep G p).symm)
   refine ⟨q,hx,?_⟩
   change action g (p.val + (K G p).val + V N G a p.val) =
     q.val + (K G q).val + V N G a q.val

@@ -24,7 +24,7 @@ theorem canonical_full (N T : ℕ) (hi : i ≤ n) (hi' : 5 ≤ i) (hk : 0 < k) :
   intro j hj hj'
   change j+1 ≤ depth n i hk at hj'
   change atStep n i hk j = atStep n i hk (j+1) + k
-  rw [atStep,atStep,if_neg hj.ne',if_neg (Nat.succ_ne_zero _),
+  rw [atStep,atStep,ite_eq_right hj.ne',ite_eq_right (Nat.succ_ne_zero _),
     show depth n i hk-j = depth n i hk-(j+1)+1 by omega,mul_add,mul_one,add_assoc]
 
 def firstFactor (c b : ℝ) :=
@@ -33,15 +33,15 @@ def firstFactor (c b : ℝ) :=
 def cuts (c b : ℝ) := R.thresholds c (R.firstFactor c b)
 
 theorem cuts_zero (c b : ℝ) : R.cuts c b 0 = width N n (R.firstFactor c b) := by
-  simp only [cuts,thresholds,if_true,if_pos rfl,side,Layout.side,R.start,width]
+  simp only [cuts,thresholds,ite_true,side,Layout.side,R.start,width]
 
 theorem cuts_pos (c b : ℝ) (hj : 0 < j) : R.cuts c b j = width N (R.L j).i c := by
-  rw [cuts,thresholds,if_neg hj.ne']
+  rw [cuts,thresholds,ite_eq_right hj.ne']
   rfl
 
 theorem cuts_last (c b : ℝ) : R.cuts c b R.J = width N (R.L R.J).i c := by
   rcases Nat.eq_zero_or_pos R.J with h|h
-  · simp only [h,R.cuts_zero,R.start,firstFactor,lt_self_iff_false,false_and,if_false]
+  · simp only [h,R.cuts_zero,R.start,firstFactor,lt_self_iff_false,false_and,ite_false]
   exact R.cuts_pos c b h
 
 theorem factor (c b : ℝ) : R.firstFactor c b = c ∨ R.firstFactor c b = b := by
@@ -52,7 +52,7 @@ theorem full_cut (c b : ℝ) (he : (R.L j).i = (R.L (j+1)).i+k) :
     R.cuts c b j = width N (R.L j).i c := by
   rcases Nat.eq_zero_or_pos j with rfl|hj
   · rw [R.start] at he
-    rw [cuts_zero,R.start,firstFactor,if_neg (fun h => (ne_of_lt h.2) he)]
+    rw [cuts_zero,R.start,firstFactor,ite_eq_right (fun h => (ne_of_lt h.2) he)]
   exact R.cuts_pos c b hj
 
 theorem short_cut (c b : ℝ) (hj : j+1 ≤ R.J)
@@ -63,7 +63,7 @@ theorem short_cut (c b : ℝ) (hj : j+1 ≤ R.J)
     exact (ne_of_lt he) (hf j (by omega) hj)
   subst j
   rw [R.start] at he
-  rw [R.start,cuts_zero,firstFactor,if_pos ⟨by omega,he⟩]
+  rw [R.start,cuts_zero,firstFactor,ite_eq_left ⟨by omega,he⟩]
   exact ⟨rfl,rfl⟩
 
 variable [NeZero N]

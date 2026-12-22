@@ -36,7 +36,7 @@ theorem pair_moment (w : Row J) (p : ℕ) :
   let g (x : Row J) := pair w x ^ (p+1)
   have hg := moments_pair 1 w
   have he (x) : fderiv ℝ g x w = ((p:ℝ)+1) * squares w * pair w x ^ p := by
-    rw [(power_deriv (pair_deriv w x) p).fderiv,ContinuousLinearMap.smul_apply,smul_eq_mul,
+    rw [(power_deriv (pair_deriv w x) p).fderiv,_root_.smul_apply,smul_eq_mul,
       plane_read,pair_self]
     ring
   have hd : Integrable (fun x => fderiv ℝ g x w) (law J 1) := by

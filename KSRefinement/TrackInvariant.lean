@@ -49,12 +49,12 @@ theorem VectorRule.trace {H : Fin 3 → Data N → ℝ} (h : VectorRule e H)
     (fun i l => leftD (e,l) (H i) (spinData g p)))
   refine sum_congr rfl fun j _ => ?_
   let c (i : Fin 3) := (colorMatrix (g e.1)).mat i j
-  have hd := HasFDerivAt.sum (u := univ) (fun i _ =>
+  have hd := HasFDerivAt.fun_sum (u := univ) (fun i _ =>
     (((hh i).diff (hp.spin g)).hasFDerivAt.comp p (spinData g).hasFDerivAt).const_smul (c i))
   have he : H j =ᶠ[𝓝 p] (fun q => ∑ i, c i • (H i ∘ spinData g) q) :=
     hp.eventually.mono fun _ hb => h hb g j
-  rw [leftD,(hd.congr_of_eventuallyEq he).fderiv,ContinuousLinearMap.sum_apply]
-  simp only [ContinuousLinearMap.smul_apply,ContinuousLinearMap.comp_apply,spin_direction,
+  rw [leftD,(hd.congr_of_eventuallyEq he).fderiv,_root_.sum_apply]
+  simp only [_root_.smul_apply,ContinuousLinearMap.comp_apply,spin_direction,
     map_sum,map_smul,smul_eq_mul,c,leftD]
 
 theorem VectorRule.pair {H L : Fin 3 → Data N → ℝ} (h : VectorRule e H)
@@ -102,7 +102,7 @@ theorem Invariant.next (h : Invariant F) (hf : Good F) (n : ℕ) : Invariant (ne
 
 theorem layer_invariant (n : ℕ) (e : Link N) : Invariant (layers N n e) := by
   induction n using Nat.strong_induction_on generalizing e with
-  | h n ih =>
+  | ind n ih =>
     cases n with
     | zero =>
       rw [layer_zero]

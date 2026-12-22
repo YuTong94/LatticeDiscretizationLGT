@@ -38,7 +38,7 @@ omit [BorelSpace Y] in
 theorem agree (h : PatchDensity μ ν s f) (he : EqOn g f s) : PatchDensity μ ν s g := by
   refine ⟨h.domain,h.continuous.congr he,fun e hm hs => ?_⟩
   rw [h.event e hm hs]
-  exact setLIntegral_congr_fun hm (Filter.Eventually.of_forall fun _ hy => (he (hs hy)).symm)
+  exact setLIntegral_congr_fun hm (fun {_} hy => (he (hs hy)).symm)
 
 variable [ν.IsOpenPosMeasure] [SigmaFinite ν]
 

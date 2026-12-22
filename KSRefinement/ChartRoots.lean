@@ -53,7 +53,7 @@ theorem minimum_sum (hu : Q.near U) (m : ℕ) :
   rfl
 
 theorem input_origin (hu : Q.near U) (m : ℕ) : Q.input m U 0 = Q.center m U := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hv := Q.center_control hu m
   have hd : ‖Q.center m U - Q.center m U‖ ≤ Q.d.domain := by
     simpa using Q.d.domain_pos.le

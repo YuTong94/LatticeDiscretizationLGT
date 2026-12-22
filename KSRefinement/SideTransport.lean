@@ -88,7 +88,6 @@ theorem OnMesh.sides_eq {V : Config (N * 2^j)} (h : OnMesh c N j V) (ha : 0 ≤ 
   have hl (k : ℕ) : ((k*2^j:ℕ):ℝ)*(a/2^j) = k*a := by
     push_cast
     field_simp
-    ring
   unfold exactSides sides
   rw [h.bottom.side_eq hr (hl _), h.right.side_eq hr (hl _), h.left.side_eq hr (hl _),
     h.top.side_eq hr (hl _)]

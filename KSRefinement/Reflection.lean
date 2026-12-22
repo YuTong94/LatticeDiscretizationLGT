@@ -117,7 +117,7 @@ theorem chessboard_pow [Fintype I] [Fintype A]
     (v : I → A) : F v ^ Fintype.card I ≤ ∏ i, F (fun _ => v i) := by
   let P := fun e : ℝ => ∏ i, (F (fun _ => v i) + e)
   have hP : Continuous P :=
-    continuous_finset_prod univ fun _ _ => continuous_const.add continuous_id
+    continuous_finsetProd univ fun _ _ => continuous_const.add continuous_id
   have hp : ∀ᶠ e : ℝ in 𝓝[>] 0, 0 < e := self_mem_nhdsWithin
   have hlim : Filter.Tendsto P (𝓝[>] 0) (𝓝 (P 0)) := hP.continuousWithinAt
   have hbound : F v ^ Fintype.card I ≤ P 0 := by
@@ -150,12 +150,12 @@ theorem one_exception [Fintype I] [DecidableEq I] [Fintype A]
       F (fun _ => b) ^ (Fintype.card I - 1) * F (fun _ => a) := by
   refine (chessboard_pow F D hn hs (fun i => if i = i₀ then a else b)).trans_eq ?_
   rw [← prod_erase_mul univ _ (mem_univ i₀)]
-  simp only [if_true]
+  simp only [ite_true]
   congr 1
   rw [← card_univ, ← card_erase_of_mem (mem_univ i₀)]
   apply prod_eq_pow_card
   intro i hi
-  rw [if_neg (mem_erase.mp hi).1]
+  rw [ite_eq_right (mem_erase.mp hi).1]
 
 /-- Disseminating any selected subset of tiles gives one factor of `u` per
 selected tile when the other label represents the constant function one. -/

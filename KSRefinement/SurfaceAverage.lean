@@ -59,7 +59,6 @@ theorem surface_diff (hN : 0 < N) (z : Site) (i j : Dir) (A : Field) :
   have hn : (0:ℝ) < N := Nat.cast_pos.mpr hN
   simp only [surface,patch_line,← mul_sum,sum_sub_distrib,block,mean,Fintype.sum_prod_type]
   field_simp
-  ring
 
 def scaledCurl (N : ℕ) (A : Field) (i j : Dir) (x : Site) :=
   Slab.derivative N A (x,j) i - Slab.derivative N A (x,i) j

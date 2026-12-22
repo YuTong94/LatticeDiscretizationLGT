@@ -28,7 +28,7 @@ theorem box_holo (rev : Bool) (m : Alias N) (i : Dir) :
   unfold box
   simp only [div_eq_mul_inv]
   apply Differentiable.mul_const
-  exact Differentiable.sum (fun j _ => (wave_holo rev m i).pow j)
+  exact Differentiable.fun_sum (fun j _ => (wave_holo rev m i).pow j)
 
 theorem vertex_holo (m : Alias N) : Differentiable ℂ (fun z => vertex z m) := by
   unfold vertex
@@ -99,7 +99,7 @@ theorem vertex_bound (hN : 0 < N) (h : z ∈ ball (center θ) 1) (m : Alias N) :
     rw [norm_mul,sq,mul_mul_mul_comm]
     exact mul_le_mul (box_weight hN h _ _ _) (box_weight hN h _ _ _)
       (by positivity) (by norm_num)
-  exact (prod_le_prod (fun _ _ => by positivity) (fun i _ => hh i)).trans_eq
+  exact (prod_le_prod₀ (fun _ _ => by positivity) (fun i _ => hh i)).trans_eq
     (by rw [prod_const,card_univ,Fintype.card_fin]; rfl)
 
 theorem link_bound (hN : 0 < N) (h : z ∈ ball (center θ) 1)

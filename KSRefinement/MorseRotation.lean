@@ -65,7 +65,7 @@ theorem average :
 
 theorem roots :
     ∀ᶠ v in 𝓝 (0 : Source N T k → ℝ), (Φ).Carries Φ (Q.root m U v) (Q.root m W ((Φ).op v)) := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hu := (Q.center_control h.left m).2
   have hw := (Q.center_control h.right m).2
   filter_upwards [h.average,small_pair (N := N) (T := T) (k := k) (g := g) Q.d.radius] with v hv h'
@@ -80,7 +80,7 @@ theorem forward :
 theorem jacobian :
     ∀ᶠ v in 𝓝 (0 : Source N T k → ℝ),
     (Φ).Carries Φ (Flat.jacobian (Q.forward m U) v) (Flat.jacobian (Q.forward m W) ((Φ).op v)) := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   filter_upwards [h.forward.eventuallyEq_nhds,small_pair (N := N) (T := T) (k := k) (g := g) Q.d.radius] with v hv h'
   exact Rotation.carries_jacobian hv
     (((Q.center_control h.left m).2.forward_smooth h'.1 1).differentiableAt (by simp))
@@ -90,7 +90,7 @@ theorem remainder :
     ∀ᶠ v in 𝓝 (0 : Source N T k → ℝ),
     (Φ).Carries Φ (1 + morseRemainder (Q.energy m U) (Q.center m U) v)
       (1 + morseRemainder (Q.energy m W) (Q.center m W) ((Φ).op v)) := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   filter_upwards [h.jacobian,h.roots,small_pair (N := N) (T := T) (k := k) (g := g) Q.d.radius] with v hv hr h'
   have hc := hv.sub hr
   simp only [ShellChart.forward,ShellChart.root,

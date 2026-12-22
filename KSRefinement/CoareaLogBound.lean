@@ -29,8 +29,8 @@ theorem HardChart.log_weight_bound (h : HardChart N T k B r g η C)
           let L := baseMatrix N T k B
           LogBounds θ A D (L*Lᵀ)) :
     |log (hardWeight N T k B z)| ≤ Fintype.card (Source N T k) * (A*D/2+1) := by
-  letI := targetMetric N T
-  letI := fineMetric N T k
+  let := targetMetric N T
+  let := fineMetric N T k
   have ha := hh.total.trans (mul_le_mul_of_nonneg_right h.target_card (mul_nonneg hh.size hh.cost))
   have hb := (h.rect_log hz).total
   rw [h.log_weight hz]

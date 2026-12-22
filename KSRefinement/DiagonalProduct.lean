@@ -27,7 +27,7 @@ theorem D_apply (a : ι) (m : ℕ) (v : Coeff L d.k) :
     H.D d a m v = s ^ ((1:ℝ) - d.ell) • ∑ c : Child,
       H.along (lt_of_lt_of_le zero_lt_two d.minDeg) a m 0 (fun _ => c) v := by
   change H.diagonal d a m v = _
-  rw [diagonal,ContinuousLinearMap.smul_apply,ContinuousLinearMap.sum_apply]
+  rw [diagonal,_root_.smul_apply,_root_.sum_apply]
 
 private theorem split_paths {Y : Type} [AddCommMonoid Y] {l : ℕ}
     (F : (Fin (l+1) → Child) → Y) :

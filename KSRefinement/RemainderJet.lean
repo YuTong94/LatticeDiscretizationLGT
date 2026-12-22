@@ -53,7 +53,7 @@ def remainder (m : ℕ) (U : SpaceTime N T) (v : Source N T k → ℝ) :=
 
 theorem factor (hu : Q.near U) (hv : ‖v‖ < Q.innerRadius) (m : ℕ) :
     jacobian (Q.forward m U) =ᶠ[𝓝 v] (fun z => Q.root m U z * Q.remainder m U z) := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hx := (hv.trans Q.inner_lt).trans_le Q.P.top.inner_range
   filter_upwards [continuousAt_id.norm.eventually (gt_mem_nhds hx)] with w hw
   exact (Q.center_control hu m).2.factor hw
@@ -67,7 +67,7 @@ theorem remainder_jet (hA : A.Regular) (hR : Q.R.Adequate) (n : ℕ) :
   obtain ⟨b,hb⟩ := Q.jacobian_jet hA hR n
   refine ⟨(a.inverse Q.d.rootInverse V n).product b V n,?_⟩
   intro N T _ _ m U hu v hv
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hf := (Q.center_control hu m).2
   have hx := hv.trans Q.inner_lt
   have hh := hf.roots _ (hx.le.trans Q.P.top.inner_range)
@@ -83,7 +83,7 @@ theorem remainder_jet (hA : A.Regular) (hR : Q.R.Adequate) (n : ℕ) :
 theorem root_response (hu : Q.near U) (hv : ‖v‖ < Q.innerRadius) (m : ℕ) :
     letI := fineMetric N T k
     RowResponse Q.d.rootResponse (Q.root m U) v := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hf := (Q.center_control hu m).2
   have hx := (hv.trans Q.inner_lt).trans_le Q.P.top.inner_range
   apply RowResponse.velocity ((hf.root_smooth hx 1).differentiableAt (by simp))
@@ -94,7 +94,7 @@ theorem root_response (hu : Q.near U) (hv : ‖v‖ < Q.innerRadius) (m : ℕ) :
 theorem average_response (hu : Q.near U) (hv : ‖v‖ < Q.innerRadius) (m : ℕ) :
     letI := fineMetric N T k
     RowResponse Q.d.averageResponse (morseMatrix (Q.energy m U) (Q.center m U)) v := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hf := (Q.center_control hu m).2
   have hx := (hv.trans Q.inner_lt).trans_le Q.P.top.inner_range
   apply RowResponse.velocity ((morse_smooth hf.smooth hf.center hx 1).differentiableAt (by simp))
@@ -112,7 +112,7 @@ theorem remainder_response {a b : KernelCost}
     (hr : MatrixJet 1 (finePos N T k) (finePos N T k) b (Q.remainder m U) v) :
     letI := fineMetric N T k
     RowResponse (Q.factorResponse a) (Q.remainder m U) v := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hf := (Q.center_control hu m).2
   have hx := (hv.trans Q.inner_lt).trans_le Q.P.top.inner_range
   have hd := (hv.trans Q.inner_lt).trans Q.domain_lt
@@ -141,7 +141,7 @@ theorem morse_control (hA : A.Regular) (hR : Q.R.Adequate) {n : ℕ} (hn : 1 ≤
   let e := b.logCost Q.d.remainderPencil (Q.factorResponse c) V n
   refine ⟨d.add e,?_⟩
   intro N T _ _ m U hu v hv i
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hp : V.Controls (id : Source N T k → Source N T k) :=
     fun θ hθ l => (hV N T).1 θ hθ (finePos N T k l)
   obtain ⟨h1,h2⟩ := (Q.center_control hu m).logarithms

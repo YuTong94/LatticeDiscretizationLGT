@@ -81,8 +81,8 @@ theorem remainder_transfer {F : Matrix (Source N T k) (Source M P k) ℝ}
       (Q.root m U v) (Q.root m W w)) :
     Transfers (finePos N T k) (Flat.position z) R η (Q.d.inverse*(D+C*(1+1/2))) F F
       (Q.remainder m U v) (Q.remainder m W w) := by
-  letI := fineMetric N T k
-  letI := fineMetric M P k
+  let := fineMetric N T k
+  let := fineMetric M P k
   have hx := (Q.center_control hu m).2.roots v
     (((hv.trans Q.inner_lt).trans Q.domain_lt).le.trans Q.d.window.inside.le)
   have hy := ((Q.center_control hw m).2.bracket Q.d.window

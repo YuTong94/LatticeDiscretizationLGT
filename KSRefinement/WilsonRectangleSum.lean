@@ -77,12 +77,12 @@ theorem block_normalized [NeZero N] [NeZero M] (hn : N = M*m) (z : Vertex M)
     intro hm; rw [hm,mul_zero] at hn; exact NeZero.ne _ hn)
   have hM : (M:ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne _)
   have he : (N:ℝ) = M*m := by exact_mod_cast hn
-  have hs : (m:ℝ)⁻¹^2 * (N:ℝ)^2 = (M:ℝ)^2 := by rw [he]; field_simp; ring
+  have hs : (m:ℝ)⁻¹^2 * (N:ℝ)^2 = (M:ℝ)^2 := by rw [he]; field_simp
   rw [curv_apply,curv,tileSum_smul,smul_smul,hs,← smul_sub,norm_smul,
     Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _)]
   refine (mul_le_mul_of_nonneg_left (block_linear U hn z (curv_le_iff.mp hk))
     (sq_nonneg (M:ℝ))).trans_eq ?_
   rw [he,mesh]
-  field_simp; ring
+  field_simp
 
 end KS.WilsonHeat

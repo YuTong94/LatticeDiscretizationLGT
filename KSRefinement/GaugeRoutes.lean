@@ -76,7 +76,7 @@ theorem EdgeBound.face (hf : EdgeBound f P A) (ha : 0 ≤ A)
     have hb (i : Fin 3) : ((x i - (x ⊓ y) i : ℤ):ℝ) + ((y i - (x ⊓ y) i : ℤ):ℝ) ≤
         dist x y := by
       apply le_trans _ (dist_le_pi_dist x y i)
-      simp only [Pi.inf_apply,Int.cast_sub,Int.dist_eq,show ∀ a b : ℤ, a ⊓ b = min a b from fun _ _ => rfl,Int.cast_min]
+      simp only [Pi.inf_apply,Int.cast_sub,Int.dist_eq,Int.cast_min]
       rcases le_total (x i:ℝ) (y i:ℝ) with h|h
       · rw [min_eq_left h,abs_of_nonpos (sub_nonpos.mpr h)]; linarith
       rw [min_eq_right h,abs_of_nonneg (sub_nonneg.mpr h)]; linarith
@@ -141,12 +141,12 @@ theorem EdgeBound.rim_lip (hf : EdgeBound f (rim b) (A/s)) (ha : 0 ≤ A) (hs : 
     intro k
     by_cases hk : k = j
     · subst k; simpa [z] using dist_le_pi_dist x y j
-    simpa [z,hk]
+    simp [z,hk]
   have hd₂ : dist y z ≤ dist x y := by
     apply (dist_pi_le_iff hd).mpr
     intro k
     by_cases hk : k = j
-    · subst k; simpa [z]
+    · subst k; simp [z]
     simpa [z,hk,dist_comm (y k)] using dist_le_pi_dist x y k
   have hn : 0 ≤ 3*(A/s) := by positivity
   apply le_trans _ hm

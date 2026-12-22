@@ -49,7 +49,7 @@ theorem recurrence_of_mixed (R : ℕ → ℕ) (u : ℕ → ℝ) (j k : ℕ)
     (hsplit : u j ^ R j ≤ base + ∑ i ∈ range k, ∑ t ∈ range (8 * R i), p i t)
     (hmixed : ∀ i < k, ∀ t < 8 * R i, p i t ≤ u j ^ (R j - 8) * u i) :
     u j ^ R j ≤ base + u j ^ (R j - 8) * mass R u k := by
-  refine hsplit.trans (add_le_add_left ?_ _)
+  refine hsplit.trans (add_le_add_right ?_ _)
   rw [mass, mul_sum]
   apply sum_le_sum
   intro i hi
@@ -74,7 +74,7 @@ theorem absorb {r : ℕ} {u x s : ℝ} (hr : 8 ≤ r) (hx : 1 ≤ x)
   have hu : 0 ≤ u := (Real.exp_pos _).le.trans hlt.le
   have hr' : 8 ≤ (r : ℝ) := by exact_mod_cast hr
   have hb : exp (-4 * x) ^ r ≤ exp (-2 * x) ^ r / 2 := by
-    rw [← Real.exp_nat_mul, ← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul]
     apply half_exp
     linarith [mul_le_mul_of_nonneg_left hx (Nat.cast_nonneg (α := ℝ) r)]
   have hs' : s ≤ u ^ 8 / 2 :=
@@ -99,13 +99,13 @@ theorem uniform_induction (J K : ℕ) (hK : 0 < K)
     ∀ j ≤ J, u j ≤ exp (-2 * x j) ∧ mass R u (j + 1) ≤ exp (-(x j)) / 2 := by
   intro j
   induction j using Nat.strong_induction_on with
-  | h j ih =>
+  | ind j ih =>
     intro hj
     have hs : mass R u (j + 1 - K) ≤ exp (-2 * x j) ^ 8 / 2 := by
       by_cases hjk : K ≤ j
       · rw [show j + 1 - K = j - K + 1 by omega]
         refine (ih (j - K) (by omega) (by omega)).2.trans ?_
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
         apply div_le_div_of_nonneg_right _ (by norm_num)
         apply Real.exp_le_exp.mpr
         have h := hskip (j - K) (by omega)
@@ -153,6 +153,7 @@ private theorem growth_iterate {J : ℕ} {x : ℕ → ℝ} {q : ℝ} (hq : 0 ≤
     exact (mul_le_mul_of_nonneg_left (h (i + k) hi) (pow_nonneg hq k)).trans
       (ih (by omega))
 
+set_option maxRecDepth 4096 in
 /-- The cost of all tiles is eventually absorbed in a single exponential.
 The threshold depends only on the fixed constants and not on the hierarchy. -/
 private theorem threshold (d C : ℝ) (hd : 0 < d) :
@@ -182,7 +183,7 @@ private theorem threshold (d C : ℝ) (hd : 0 < d) :
   · rw [mul_comm (scale 2 - 1), ← div_le_iff₀ hq']
     exact (le_max_of_le_right (le_max_right _ _)).trans hy
   · have hbx : B ≤ d * scale n := (le_max_of_le_right (le_max_left _ _)).trans hy
-    have h := (le_div_iff₀ (pow_pos hx' 150)).mp (hB _ hbx)
+    have h := (le_div_iff₀ (pow_pos hx' 150)).mp (hB (d * scale n) hbx)
     have hp : (d * scale n) ^ 150 = d ^ 150 * n ^ 3 := by
       rw [mul_pow, show 150 = 50 * 3 by rfl, pow_mul (scale n), scale_fifty hn']
     rw [hp, ← mul_assoc, div_mul_cancel₀ _ (pow_ne_zero _ hd.ne'), mul_assoc] at h

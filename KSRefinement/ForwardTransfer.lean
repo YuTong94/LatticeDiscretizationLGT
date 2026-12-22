@@ -58,8 +58,8 @@ theorem root_transfer (G : MixedControl k Q.d.η Q.d.root Q.d.inverse)
       (morseMatrix (Q.energy m W) (Q.center m W) w)) :
     Transfers (finePos N T k) (Flat.position z) R η (G.cost*D) F F
       (Q.root m U v) (Q.root m W w) := by
-  letI := fineMetric N T k
-  letI := fineMetric M P k
+  let := fineMetric N T k
+  let := fineMetric M P k
   have ha := (Q.center_control hu m).2
   have hb := (Q.center_control hw m).2
   have h₁ := (hv.trans Q.buffer_lt).le.trans Q.P.top.inner_range
@@ -90,7 +90,7 @@ theorem forward_transfer (hA : A.Regular) (ha : Q.R.Adequate) (B : Q.ComparisonS
   have := Q.d.radius
   refine ⟨Q.d.root*L + B.mixed.cost*(2*D)*Q.d.a,by positivity,?_⟩
   intro N T M P _ _ _ _ m U W hu hw z y R hz hy he v w hv hw' F hi
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hu' : Q.near U := hu.weaken B.near
   have hw₀ : Q.near W := hw.weaken B.near
   have hc := (B.center N T M P m U W hu hw z y R hz hy he).weaken hη ht le_rfl le_rfl

@@ -35,7 +35,7 @@ theorem site_bound (hA : A.Regular) (ha : Q.R.Adequate) (n : ℕ) :
   have hh := h (hu N T k (lift U)) (hv m) (t := 0) (by simp) (site z)
   have hf : AtBound n (clippedRoot N T k S.μ 0 (A.atRatio m) (lift U) z) (Q.solution U x) (M*C) :=
     ⟨hh.amplitude,hh.smooth.contDiffAt,fun l hl => by
-      simpa only [one_pow,mul_one] using hh.estimate l hl (Q.solution U x)⟩
+      simpa only [one_pow,mul_one] using! hh.estimate l hl (Q.solution U x)⟩
   apply (hf.comp (hd N T m U hU x hx)).congr
   filter_upwards [Q.inside_nhds hx] with w hw
   rw [siteEnergy,Q.planted_clipped hU hw]
@@ -51,15 +51,15 @@ theorem sum_slope (hA : A.Regular) (ha : Q.R.Adequate) (hu : Q.near U)
   let L := baseMatrix N T k (coarseField (readB U))
   have hv := (Q.center_control hu m).1
   have he : Q.energy m U = fun x => (∑ z, Q.siteEnergy m U z x) + normalEnergy L x := rfl
-  have hs := HasFDerivAt.sum (u := univ) (fun z _ =>
+  have hs := HasFDerivAt.fun_sum (u := univ) (fun z _ =>
     (Q.site_diff hA ha hu m z).hasFDerivAt)
   have hn := ((normalEnergy_smooth L 1).differentiable (by simp) (Q.center m U)).hasFDerivAt
   have hh : fderiv ℝ (Q.energy m U) (Q.center m U) v = 0 := by
     rw [fderiv_grad,hv.minimum.stationary,dotProduct_zero]
-  rw [he,(hs.add hn).fderiv,ContinuousLinearMap.add_apply,normalEnergy_gradient,
+  rw [he,(hs.fun_add hn).fderiv,_root_.add_apply,normalEnergy_gradient,
     normalPair_apply] at hh
   have hk : flatProjection L *ᵥ Q.center m U = 0 := hv.kernel
-  rw [hk,zero_dotProduct,add_zero,ContinuousLinearMap.sum_apply] at hh
+  rw [hk,zero_dotProduct,add_zero,_root_.sum_apply] at hh
   exact hh
 
 end KS.Tile.ShellChart

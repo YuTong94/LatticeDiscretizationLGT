@@ -31,7 +31,7 @@ theorem finite_rayleigh {E : Type*} [NormedAddCommGroup E] [InnerProductSpace �
       mul_left_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq, ← Complex.ofReal_mul,
       Complex.ofReal_re,Complex.norm_conj]
   change a * ‖y‖ ^ 2 ≤ (⟪y,A y⟫_ℂ).re ∧ (⟪y,A y⟫_ℂ).re ≤ b * ‖y‖ ^ 2
-  rw [hp',← v.sum_sq_norm_inner y,Finset.mul_sum,Finset.mul_sum]
+  rw [hp',← v.sum_sq_norm_inner_right y,Finset.mul_sum,Finset.mul_sum]
   exact ⟨Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_right (vb i).1 (sq_nonneg _),
     Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_right (vb i).2 (sq_nonneg _)⟩
 

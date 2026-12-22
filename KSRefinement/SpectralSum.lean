@@ -46,12 +46,12 @@ theorem projection (n : ℕ) :
     HasSum (fun i => ‖H.lo n (B.b i)‖^2) (finrank ℂ (H.F n) : ℝ) := by
   let b := stdOrthonormalBasis ℂ (H.F n)
   have hm (k : Fin (finrank ℂ (H.F n))) :
-      HasSum (fun i => ‖⟪b k,(H.F n).orthogonalProjection (B.b i)⟫_ℂ‖^2) 1 := by
-    simp only [Submodule.inner_orthogonalProjection_eq_of_mem_left]
+      HasSum (fun i => ‖⟪b k,(H.F n).orthogonalProjectionOnto (B.b i)⟫_ℂ‖^2) 1 := by
+    simp only [Submodule.inner_orthogonalProjectionOnto_eq_of_mem_left]
     have hn : ‖(b k).val‖ = 1 := b.orthonormal.norm_eq_one k
     simpa only [hn,one_pow] using parseval B.b (b k).val
   have h := hasSum_sum (s := Finset.univ) (fun k _ => hm k)
-  simp only [b.sum_sq_norm_inner, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+  simp only [b.sum_sq_norm_inner_right, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
     nsmul_eq_mul,mul_one] at h
   exact h
 

@@ -49,7 +49,7 @@ theorem identity_block (v : Edge → ℝ) (e : Edge) : Block.block 1 v e = v e :
     simp [anchor]
   have he (s : Block.Sample 1) : Block.sample e s = e := by
     simp [Block.sample,Block.offset,ha]
-  simp [Block.block,Block.mean,he,Block.sample_card]
+  simp [Block.block,Block.mean,he]
 
 theorem linear_group (p : Q →ₗ[ℝ] ℝ) (A : Variation) (k : ℕ) (e : Edge) :
     p (linear^[k] A e) = (2:ℝ)^k * Block.block (2^k) (fun d => p (A d)) e := by

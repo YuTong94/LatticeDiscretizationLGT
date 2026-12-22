@@ -57,9 +57,9 @@ theorem local_displacement (hA : A.Regular) (hB : B.Regular) (m i : ℕ) :
     have he : fderiv ℝ (fun w => P.cubeEnergy m i (x,w)) y (unit e) = 0 :=
       congrFun (P.center_control hV m).1.minimum.stationary e
     unfold H at hh
-    rw [fderiv_sub df dg,ContinuousLinearMap.sub_apply,← slice_direction df,
+    rw [fderiv_fun_sub df dg,_root_.sub_apply,← slice_direction df,
       ← slice_direction dg,he,sub_zero,Real.norm_eq_abs] at hh
-    simpa only [innerWeight,zero_mul,exp_zero,one_mul,gradVec] using hh
+    simpa only [innerWeight,zero_mul,exp_zero,one_mul,gradVec] using! hh
   have hw := Q.displacement_from_gradient hU hi le_rfl Q.d.decay.le hL hz
   have hv := Q.d.inverse_pos
   have hh : ‖y - Q.center m U‖ ≤ Q.d.inverse*(2*Q.d.inverse*L) :=

@@ -58,7 +58,7 @@ theorem single (hμ : Plane.Positive μ) (h : EvenSizes M L)
   funext w
   congr 1
   ext U
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   exact forall_congr' fun i => by cases hw : w i <;> simp
 
 end KS.Torus

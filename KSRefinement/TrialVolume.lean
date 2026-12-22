@@ -32,7 +32,7 @@ theorem tiny_measurable (N T : ℕ) [NeZero N] [NeZero T] : MeasurableSet (tiny 
 theorem tiny_mass (N T : ℕ) [NeZero N] [NeZero T] :
     (productHaar N T).real (tiny N T) =
       linkHaar.real (ball (2/N)) ^ Fintype.card (Torus.Bond N T) := by
-  letI := Torus.product_left N T
+  let := Torus.product_left N T
   have hp := (Torus.chart N T).read_preserves (productHaar N T)
   have hs : MeasurableSet (univ.pi fun _ : Torus.Bond N T => ball (2/N)) :=
     MeasurableSet.pi countable_univ (fun _ _ => measurable_ball _)
@@ -48,15 +48,15 @@ theorem link_log (N : ℕ) [NeZero N] :
   push_cast at h
   refine le_trans (b := exp (-((4:ℕ)*log (2*(N:ℝ)+1)))) (exp_le_exp.mpr ?_) ?_
   · push_cast; linarith only [h]
-  rw [exp_neg,exp_nat_mul,exp_log (by positivity)]
+  rw [exp_neg,exp_natCast_mul,exp_log (by positivity)]
   exact link_volume (NeZero.pos _)
 
 theorem tiny_volume (N T : ℕ) [NeZero N] [NeZero T] :
     exp (-(24 * cells N T * log (2+(N:ℝ)))) ≤ (productHaar N T).real (tiny N T) := by
   rw [tiny_mass]
   refine le_trans (le_of_eq ?_) (pow_le_pow_left₀ (exp_pos _).le (link_log N) _)
-  rw [← exp_nat_mul,cells]
-  simp only [Torus.Bond,Fintype.card_prod,Grid.count,Fintype.card_fin,ZMod.card]
+  rw [← exp_natCast_mul,cells]
+  simp only [Torus.Bond,Fintype.card_prod,Fintype.card_fin,ZMod.card]
   push_cast
   congr 1
   ring

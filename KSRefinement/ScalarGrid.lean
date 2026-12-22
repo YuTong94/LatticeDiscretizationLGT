@@ -41,9 +41,9 @@ theorem includeFree_rows (N T s : ℕ) :
     Rows (includeFree (N := N) (T := T) (s := s)) := by
   intro e
   by_cases h : isTree s e
-  · simp only [includeFree,dif_pos h]
+  · simp only [includeFree,dite_eq_left h]
     exact Form.zero
-  simp only [includeFree,dif_neg h]
+  simp only [includeFree,dite_eq_right h]
   exact Form.read _
 
 theorem extend_rows (N T s : ℕ) : Rows (extend (N := N) (T := T) (s := s)) :=
@@ -60,16 +60,16 @@ theorem lift_read {A : Site × I → ℝ} (h : Periodic N T A) : liftGrid (readG
 
 theorem read_extend (A : Free N T s → ℝ) : readFree N T s (extend A) = A := by
   funext e
-  rw [readFree,extend,read_lift,includeFree,dif_neg e.2]
+  rw [readFree,extend,read_lift,includeFree,dite_eq_right e.2]
 
 theorem extend_read {A : Cochain} (h : Periodic N T A) (ha : OnSlice s A) :
     extend (readFree N T s A) = A := by
   have he : includeFree (readFree N T s A) = readGrid N T A := by
     funext e
     by_cases hi : isTree s e
-    · rw [includeFree,dif_pos hi]
+    · rw [includeFree,dite_eq_left hi]
       exact (ha _ hi).symm
-    rw [includeFree,dif_neg hi]
+    rw [includeFree,dite_eq_right hi]
     rfl
   rw [extend,he,lift_read h]
 
@@ -78,7 +78,7 @@ theorem extend_slice (hs : 0 < s) (hn : s ∣ N) (ht : s ∣ T)
   rintro ⟨x,i⟩ hi
   have he : isTree s (project N T x,i) :=
     (isTree_of_project hs hn ht (project_site _) i).mpr hi
-  simp only [extend,liftGrid,includeFree,dif_pos he]
+  simp only [extend,liftGrid,includeFree,dite_eq_left he]
 
 theorem lift_mass [Fintype I] (A : Point N T × I → ℝ) :
     energy N T (liftGrid A) = Decay.mass A := by
@@ -89,8 +89,8 @@ theorem include_mass (A : Free N T s → ℝ) :
     Decay.mass (includeFree A) = Decay.mass A := by
   unfold Decay.mass
   rw [← Fintype.sum_subtype_add_sum_subtype (isTree s)]
-  have ht (e : {e : Bond N T // isTree s e}) : includeFree A e = 0 := dif_pos e.2
-  have hf (e : Free N T s) : includeFree A e = A e := dif_neg e.2
+  have ht (e : {e : Bond N T // isTree s e}) : includeFree A e = 0 := dite_eq_left e.2
+  have hf (e : Free N T s) : includeFree A e = A e := dite_eq_right e.2
   simp only [ht,hf,ne_eq,OfNat.ofNat_ne_zero,not_false_eq_true,zero_pow,sum_const_zero,zero_add]
 
 theorem extend_mass (A : Free N T s → ℝ) : energy N T (extend A) = Decay.mass A := by

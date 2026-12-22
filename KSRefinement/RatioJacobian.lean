@@ -17,7 +17,7 @@ theorem jacobian_change {I : Type} [Fintype I] [DecidableEq I]
     (hf : DifferentiableAt ℝ f x) (hg : DifferentiableAt ℝ g x)
     (i j : I) (h : AtBound 1 (fun y => f y i - g y i) x C) :
     ‖jacobian f x i j - jacobian g x i j‖ ≤ C := by
-  have hd := hasFDerivAt_pi'.mp (hf.hasFDerivAt.sub hg.hasFDerivAt) i
+  have hd := hasFDerivAt_pi'.mp (hf.hasFDerivAt.fun_sub hg.hasFDerivAt) i
   have he := (h.fixedDir_le (Flat.unit_norm j).le).value
   change ‖fderiv ℝ (fun y => (f y - g y) i) x (unit j)‖ ≤ C at he
   rw [hd.fderiv] at he

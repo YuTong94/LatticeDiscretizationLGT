@@ -17,6 +17,7 @@ structure ScalePair (U X : ℝ) : Prop where
   le : U ≤ X
 
 namespace ScalePair
+set_option maxRecDepth 4096
 
 def total (U X : ℝ) := U^160 + X^101
 def drift (U X : ℝ) := U^160 + X^3
@@ -60,7 +61,7 @@ theorem angle_le : total U X / X^200 ≤ 2 / U := by
       (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ h.fine (by decide)) zero_le_two)
   apply (div_le_div_of_nonneg_right hs (pow_nonneg hx.le _)).trans
   apply le_trans _ (div_le_div_of_nonneg_left zero_le_two h.start h.le)
-  exact le_of_eq (by field_simp; ring)
+  exact le_of_eq (by field_simp)
 
 theorem total_mixed : total U X ≤ 2*U^160*X^101 := by
   have h₁ := le_mul_of_one_le_right (pow_nonneg h.start.le 160) (one_le_pow₀ h.fine (n := 101))
@@ -78,7 +79,7 @@ theorem angle_slip : total U X / X^200 ≤ 2 * slip U X := by
   have hx := h.pos
   apply (div_le_div_of_nonneg_right h.total_mixed (pow_nonneg hx.le _)).trans
   calc
-    _ = 2 * (U^160 / X^99) := by field_simp; ring
+    _ = 2 * (U^160 / X^99) := by field_simp
     _ ≤ _ := mul_le_mul_of_nonneg_left
       (div_le_div_of_nonneg_left (pow_nonneg h.start.le _) (pow_pos hx _)
         (pow_le_pow_right₀ h.fine (by decide))) zero_le_two

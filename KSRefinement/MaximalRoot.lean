@@ -20,7 +20,7 @@ structure Root (μ : Measure Ω) (k : ℕ) (f : Ω → ℝ) (b : ℝ) : Prop whe
 theorem Root.int (h : Root μ k f b) (hf : Measurable f) :
     MeanBound μ (fun x => |f x|^k) (b^k) := by
   obtain ⟨g,hg,hle⟩ := h.cover
-  exact hg.major (hf.abs.pow_const _) (fun _ => by positivity) hle
+  exact hg.major ((continuous_abs.measurable.comp hf).pow_const _) (fun _ => by positivity) hle
 
 theorem Root.mono (h : Root μ k f b) (hb : b ≤ c) : Root μ k f c := by
   obtain ⟨g,hg,hle⟩ := h.cover
@@ -67,7 +67,7 @@ theorem Root.add (hf : Root μ k f b) (hg : Root μ k g b) (hk : 0 < k) :
 end KS.Maximal
 
 namespace KS.Tile.Route
-open Maximal
+open KS.Maximal
 variable {N T n k m : ℕ} [NeZero N] [NeZero T] {R : Route N T n k}
   {f : R.Inputs → ℝ} {C : ℝ}
 

@@ -45,8 +45,8 @@ theorem morse_log_transfer (B : Q.ComparisonScale)
     |morseLogEntry (Q.energy m U) (Q.center m U) v i -
       morseLogEntry (Q.energy m W) (Q.center m W) w (copyAxis k z y i)| ≤
       Q.morseCompareCost B C D * exp (-η*(R-dist (Flat.position z) (finePos N T k i))) := by
-  letI := fineMetric N T k
-  letI := fineMetric M P k
+  let := fineMetric N T k
+  let := fineMetric M P k
   let F := fineMap k z y hz hy
   have hs := Q.root_transfer B.mixed he (ht.trans B.pair) hc hu hw
     (hv.trans Q.inner_buffer) (hw'.trans Q.inner_buffer) ha

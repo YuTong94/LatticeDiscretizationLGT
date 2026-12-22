@@ -38,7 +38,7 @@ theorem identity (V : Config N) (J : ℕ) (d G : ℝ) (ha : 0 < a) :
     Collar.candidate d G V (P.correction J G a) =
       fun t => value J d (G*a) (P.action V) (P.coeff V) (t/a) := by
   funext t W
-  have he : G*a*(t/a) = G*t := by field_simp; ring
+  have he : G*a*(t/a) = G*t := by field_simp
   have hi : (G*a)⁻¹ * (t/a)⁻¹ = (G*t)⁻¹ := by rw [← mul_inv,he]
   simp only [Collar.candidate,value,series,terms,Collar.normLog,action,coeff,correction,he]
   have hx (x : ℝ) : (G*a)⁻¹ * (x/(t/a)) = x/(G*t) := by
@@ -62,7 +62,7 @@ theorem Admissible.cont (G a : ℝ) : Continuous (uncurry (P.correction J G a)) 
   have hc : Continuous (fun p : ℝ × Angular N => (p.1/a,p.2)) :=
     (continuous_fst.div_const _).prodMk continuous_snd
   exact (continuous_const.mul ((continuous_fst.div_const a).mul (H.p.comp hc))).add
-    (continuous_finset_sum _ fun i hi => continuous_const.mul
+    (continuous_finsetSum _ fun i hi => continuous_const.mul
       ((H.v i (Nat.le_of_lt_succ (mem_range.mp hi))).comp hc))
 
 include H in

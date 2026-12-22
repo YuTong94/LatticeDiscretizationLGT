@@ -55,7 +55,7 @@ variable {N T : ℕ} [NeZero N] [NeZero T]
 
 theorem SlabLaw.raw (W : SlabLaw N T) :
     Density (unnormalized T W.kernel) (productHaar N T) (slabWeight W.kernel) := by
-  letI := Trial.borel N T
+  let := Trial.borel N T
   exact Density.of_integrable (fun x => (slabWeight_pos _ W.positive x).le)
     ((continuous_slabWeight W.kernel W.continuous).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _))
@@ -65,7 +65,7 @@ theorem SlabLaw.zero_cost (W : SlabLaw N T) :
   have hp := ENNReal.toReal_pos (slabPartition_pos T W.kernel W.continuous W.positive).ne'
     (slabPartition_lt_top T W.kernel W.continuous).ne
   refine Ratio.of_mul (inv_pos.mpr hp) fun s _ => ?_
-  rw [W.normalize,measureReal_def,Measure.smul_apply,smul_eq_mul,
+  rw [W.normalize,measureReal_def,_root_.smul_apply,smul_eq_mul,
     ENNReal.toReal_mul,ENNReal.toReal_inv]
   rfl
 

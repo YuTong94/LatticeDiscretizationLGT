@@ -22,7 +22,7 @@ theorem split_decay (hm : 0 ≤ μ) (hd : 0 ≤ D)
   rw [mul_assoc,← exp_add]
   rcases le_total y x with h|h
   · refine he.trans (mul_le_mul_of_nonneg_left (exp_le_exp.mpr ?_) hd)
-    nlinarith only [mul_le_mul_of_nonneg_left (hz.trans (add_le_add_left h x)) hm]
+    nlinarith only [mul_le_mul_of_nonneg_left (hz.trans (add_le_add_right h x)) hm]
   refine hf.trans (mul_le_mul_of_nonneg_left (exp_le_exp.mpr ?_) hd)
   nlinarith only [mul_le_mul_of_nonneg_left hz hm,mul_le_mul_of_nonneg_left h hm]
 
@@ -59,7 +59,7 @@ theorem trial_decay (hm : 0 < μ) (k n : ℕ) :
     exact hz b j hj
   have hs (z) (_ : z ∈ univ) : ContDiff ℝ n (f z) := (hu N T k B hv ht z).1
   change ‖iteratedFDeriv ℝ n (fun y => ∑ z, f z y) x m‖ ≤ _
-  rw [iteratedFDeriv_sum hs,sum_apply,ContinuousMultilinearMap.sum_apply]
+  rw [iteratedFDeriv_sum hs,Finset.sum_apply,_root_.sum_apply]
   refine (norm_sum_le _ _).trans ((sum_le_sum fun z _ => he z).trans ?_)
   rw [← mul_sum]
   exact (mul_le_mul_of_nonneg_left (hw N T (p i)) (by positivity :

@@ -311,7 +311,7 @@ By the triangle inequality one can transfer the output weight to both heat rows 
 
 For a regular interaction and positive coupling $\rho$, [RouteT4](../KSRefinement/RouteT4.lean) proves `KS.Tile.Route.uniform_T4`. For each fixed $m\in\mathbb N$ a single $C_m>0$ works for both $j=0,1$, all spatial and temporal periods, all routes and shells with spacing $p\ge t$, and $0\le u\le1$. For any two on-site component readouts $e,f$, the same signed difference word of length $j$ and any two sites,
 $$
- \left|\operatorname{Cov}\big((H_j Z_{t,p}^e)(x),(H_j Z_{t,p}^f)(y)\big)\right|
+ \left|\mathrm{Cov}\,\big((H_j Z_{t,p}^e)(x),(H_j Z_{t,p}^f)(y)\big)\right|
  \le \frac{C_m}{U^{2j}p}\min(1,p/U)^2
  \big(1+d(x,y)/\max(p,U)\big)^{-m}.
 $$
@@ -341,7 +341,7 @@ The constant is uniform in the mesh, word, sites and time. Time derivatives are 
 
 [RoutePairCovariance](../KSRefinement/RoutePairCovariance.lean) proves `Route.uniform_pair_decay` for the quadratic shell contribution immediately following (T4). Fix the generation scale $r$, the two input scales $p\ge q\ge r$ and the output mesh $t\le r$. Let $J_{r,p,q}$ denote this ordered contribution including its prolongation to $t$. For any pair of on-site component readouts,
 $$
- \left|\operatorname{Cov}\big(J_{r,p,q}^e(x),J_{r,p,q}^f(y)\big)\right|
+ \left|\mathrm{Cov}\,\big(J_{r,p,q}^e(x),J_{r,p,q}^f(y)\big)\right|
  \le C\,\frac{r^2}{pq}\exp\!\left(-c\,d(x,y)/p\right).
 $$
 The theorem needs only $p\ge r$. An input finer than $r$ contributes zero. A single pair of constants works for all periods, histories of scales and spatial sites at fixed regular interaction and positive coupling.
@@ -476,3 +476,7 @@ $$
 These imply (H1) with $2M$ and give the quadratic hypothesis used in the [Picard estimates](../KSRefinement/Flow.lean). The mismatch is at most $M b^{149/1000}$ on this same event. [StencilCost](../KSRefinement/StencilCost.lean) gives the common size bound, and [StencilEvent](../KSRefinement/StencilEvent.lean) uses the distinct-color product theorem to control every term. No assumption of centering a nonlinear correction is necessary.
 
 [WilsonStencil](../KSRefinement/WilsonStencil.lean) gives the finite family used for the lattice Wilson vector field. Its [derivation from the quadratic term](WilsonFlow.md#the-quadratic-wilson-stencil) proves the color separation and uniform coefficient bound. [WilsonSpatialEstimate](../KSRefinement/WilsonSpatialEstimate.lean) proves the deterministic nonlinear comparison for this family. Applying the criterion yields [the physical spatial refinement theorem](../KSRefinement/PhysicalSpatialRefinement.lean).
+
+## Two different Euclidean slices
+
+[Section 11.3](../paper/sections/11-euclidean.tex#L41) uses [the slice estimates at an arbitrary time offset](../KSRefinement/RealTime/Slice.lean). A union bound controls two readouts of the same normal draws. [Time differences of the retained field](../KSRefinement/RealTime/TimeStep.lean) are estimated in one spacetime gauge. [The resulting comparison](../KSRefinement/RealTime/TimePair.lean) puts both fine readouts against the same coarse slice at time zero. This is the input to the Wilson estimate for [short Euclidean increments](RealTime.md#time-regularity).

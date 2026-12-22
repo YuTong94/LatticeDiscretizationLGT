@@ -22,7 +22,7 @@ variable {I J : Type} [Fintype J] {D u : ℝ} {t : ℝ≥0} {V : Row J → ℝ}
 theorem normal_scalar (D : ℝ) (n : ℕ) (i : J) :
     Integrable (fun z : Row J => (|z i|+D)^n) (normals J) ∧
     (∫ z : Row J, (|z i|+D)^n ∂normals J) = constant D n := by
-  refine ⟨((Moments.normal (coordinate_law i)).abs.add (Moments.const _)) n, ?_⟩
+  refine ⟨((Moments.normal ⟨(measurable_pi_apply i).aemeasurable, coordinate_law i⟩).abs.add (Moments.const _)) n, ?_⟩
   unfold constant
   rw [← coordinate_law i, integral_map_of_stronglyMeasurable (measurable_pi_apply i) (by apply Measurable.stronglyMeasurable; fun_prop)]
 
@@ -58,7 +58,7 @@ theorem abs_prod_bound (s : Finset I) (v : I → ℝ) (h : s.Nonempty) :
   obtain ⟨i,hi,he⟩ := s.exists_max_image (fun j => |v j|) h
   rw [Finset.abs_prod]
   calc
-    _ ≤ ∏ _ ∈ s, |v i| := prod_le_prod (fun _ _ => abs_nonneg _) he
+    _ ≤ ∏ _ ∈ s, |v i| := prod_le_prod₀ (fun _ _ => abs_nonneg _) he
     _ = |v i| ^ s.card := Finset.prod_const _
     _ ≤ _ := single_le_sum (f := fun j => |v j| ^ s.card) (fun j _ => pow_nonneg (abs_nonneg _) _) hi
 
@@ -67,14 +67,14 @@ theorem mixed_moment (hm : Bounded V) (hv : Differentiable ℝ V) (hs : Slope V 
     (s : Finset I) (v : I → J) :
     (∫ x, |∏ i ∈ s, x (v i)| ∂tilt (law J t) V u) ≤
       √(t:ℝ) ^ s.card * (1 + s.card * constant D s.card) := by
-  haveI := hm.prob (law J t) u
+  have := hm.prob (law J t) u
   rcases s.eq_empty_or_nonempty with he|he
   · simp [he]
   have h₀ := hm.integrable_tilt u (Moments.prod s (fun i => moments_coord t (v i))).integrable
   have h₁ (i : I) (_ : i ∈ s) := moment_integrable (t := t) hm u s.card (v i)
-  refine (integral_mono h₀.abs (integrable_finset_sum _ h₁)
+  refine (integral_mono h₀.abs (integrable_finsetSum _ h₁)
     (fun x => abs_prod_bound s (fun i => x (v i)) he)).trans ?_
-  rw [integral_finset_sum _ h₁]
+  rw [integral_finsetSum _ h₁]
   refine (sum_le_sum fun i _ => moment hm hv hs hd ht ht' hu s.card (v i)).trans ?_
   rw [sum_const,nsmul_eq_mul]
   linarith [pow_nonneg (Real.sqrt_nonneg (t:ℝ)) s.card]

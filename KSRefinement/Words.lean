@@ -83,7 +83,7 @@ theorem mul_mem {f g : Wave N} {d k : ℕ} (hf : f ∈ space N d) (hg : g ∈ sp
 theorem cont_X (l : Letter N) : Continuous (X l) := by
   unfold X
   exact Complex.continuous_ofReal.comp (continuous_const.inner
-    (continuous_subtype_val.comp ((continuous_apply _).comp (continuous_apply _))))
+    (continuous_subtypeVal.comp ((continuous_apply _).comp (continuous_apply _))))
 
 theorem cont_mon (w : Word N) : Continuous (mon w) := by
   induction w with
@@ -119,7 +119,7 @@ def twisted (L R : Config N) (l : Letter N) : Letter N :=
   (l.1, star (L l.1.1 l.1.2 : Q) * l.2 * star (R l.1.1 l.1.2 : Q))
 
 theorem re_comm (p q : Q) : (p*q).re = (q*p).re := by
-  simp only [Quaternion.mul_re,mul_comm]
+  simp only [Quaternion.re_mul,mul_comm]
 
 theorem twist_pair (a b : SU2) (v q : Q) :
     ⟪star (a : Q) * v * star (b : Q),q⟫ = ⟪v,(a : Q) * q * (b : Q)⟫ := by
@@ -151,7 +151,7 @@ theorem rotate_mem {f : Wave N} {d : ℕ} (hf : f ∈ space N d) (L R : Config N
 theorem twist_inner (a b : SU2) (v w : Q) :
     ⟪star (a : Q) * v * star (b : Q),star (a : Q) * w * star (b : Q)⟫ = ⟪v,w⟫ := by
   rw [twist_pair, ← mul_assoc (a : Q), ← mul_assoc (a : Q),
-    unitary.mul_star_self_of_mem a.property, one_mul, mul_assoc,
-    unitary.star_mul_self_of_mem b.property,mul_one]
+    Unitary.mul_star_self_of_mem a.property, one_mul, mul_assoc,
+    Unitary.star_mul_self_of_mem b.property,mul_one]
 
 end KS.Hamiltonian.Poly

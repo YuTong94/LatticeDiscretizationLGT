@@ -40,7 +40,7 @@ theorem Minimizes.derivative (h : Minimizes q δ m)
     HasDerivWithinAt (value q δ m) (δ (m u)) (Icc 0 1) u := by
   rw [hasDerivWithinAt_iff_tendsto_slope]
   have hh := (hc u hu).tendsto.mono_left
-    (nhdsWithin_mono u (Set.diff_subset (s := Icc (0:ℝ) 1) (t := {u})))
+    (nhdsWithin_mono u (Set.sdiff_subset (s := Icc (0:ℝ) 1) (t := {u})))
   have h₁ := (tendsto_const_nhds (x := δ (m u))).min hh
   have h₂ := (tendsto_const_nhds (x := δ (m u))).max hh
   simp only [Function.comp_apply,min_self,max_self] at h₁ h₂
@@ -58,7 +58,7 @@ theorem Minimizes.integral (h : Minimizes q δ m) (hc : ContinuousOn (δ ∘ m) 
   have he := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le zero_le_one hv
     (fun u hu => (h.derivative hc (Ioo_subset_Icc_self hu)).hasDerivAt
       (Icc_mem_nhds hu.1 hu.2)) hi.intervalIntegrable
-  simp only [value,Function.comp_def,one_mul,zero_mul,add_zero] at he
+  simp only [value,one_mul,zero_mul,add_zero] at he
   rw [he]
   ring
 
@@ -73,10 +73,10 @@ theorem assignment (s : ℝ) (h : Minimizes (total Q) (total D) m)
     (hc : ∀ i, ContinuousOn (D i ∘ m) (Icc 0 1)) :
     s * (total Q (m 1) + total D (m 1)) = s * ∑ i, assigned Q D m i := by
   have hd : ContinuousOn (total D ∘ m) (Icc 0 1) :=
-    continuousOn_finset_sum _ (fun i _ => hc i)
+    continuousOn_finsetSum _ (fun i _ => hc i)
   rw [h.integral hd]
   unfold total assigned
-  rw [Finset.sum_add_distrib,intervalIntegral.integral_finset_sum (fun i _ => ?_)]
+  rw [Finset.sum_add_distrib,intervalIntegral.integral_finsetSum (fun i _ => ?_)]
   have hh : ContinuousOn (D i ∘ m) (uIcc 0 1) := by rw [uIcc_of_le zero_le_one]; exact hc i
   exact hh.intervalIntegrable
 

@@ -44,7 +44,7 @@ theorem Perturbation.slope_change (h : Perturbation v k (n+1) C D) (ht : (t:ℝ)
   · simp [mul_assoc]
   intro j hj
   rw [← mul_sub,abs_mul,abs_of_nonneg (by positivity : 0 ≤ (t:ℝ)^j)]
-  exact (mul_le_of_le_one_left (abs_nonneg _) (pow_le_one₀ t.property ht)).trans
+  exact (mul_le_of_le_one_left (abs_nonneg _) (pow_le_one₀ t.val_nonneg ht)).trans
     ((h.deriv j hj i).change x y)
 
 theorem Perturbation.slope_small (h : Perturbation v k (n+1) C D) (ht : (t:ℝ) ≤ 1)
@@ -78,6 +78,6 @@ theorem uniform_draw (hD : 0 ≤ D) (hc : 0 < c) :
   obtain ⟨hm,hv,hg⟩ := h.admissible.smooth t ht ht₁
   apply ho.shrinking_draw hm hv hg hi hj ht ht₁ hc hp hx hs _ (by positivity) hd
   intro w _ i
-  simpa using h.slope_small ht₁ h₀ hd hH w i
+  simpa using! h.slope_small ht₁ h₀ hd hH w i
 
 end KS.Shell

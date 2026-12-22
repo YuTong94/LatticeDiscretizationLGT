@@ -61,7 +61,7 @@ theorem noise_pull (z : Point N T) (v : Source N T k → ℝ) :
   have he : project (N*2^k) (T*2^k) (liftNoise k z (noiseIndex z i)).1 = i.1.val.1 :=
     noiseIndex_project z i
   simp only [array,inflate,he,show (liftNoise k z (noiseIndex z i)).2 = i.1.val.2 from rfl]
-  rw [dif_neg i.1.property]
+  rw [dite_eq_right i.1.property]
 
 abbrev ChartData (N T k : ℕ) := (Target N T → ℝ) × (Source N T k → ℝ)
 
@@ -71,13 +71,13 @@ def pullData (k : ℕ) (z : Point N T) :
     { toFun := fun p => (pullCoarse z p.1,pullNoise z p.2)
       map_add' := by
         intro p q
-        refine Prod.ext rfl (Subtype.ext (funext fun c => ?_))
+        refine Prod.ext rfl (lp.ext (funext fun c => ?_))
         change array (p.2 + q.2) (liftNoise k z c) c.2 = _
         rw [array_add]
         rfl
       map_smul' := by
         intro t p
-        refine Prod.ext rfl (Subtype.ext (funext fun c => ?_))
+        refine Prod.ext rfl (lp.ext (funext fun c => ?_))
         change array (t • p.2) (liftNoise k z c) c.2 = _
         rw [array_smul]
         rfl }

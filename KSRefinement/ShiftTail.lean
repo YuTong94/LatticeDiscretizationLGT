@@ -20,7 +20,7 @@ theorem shift_self (U : Config N) : shiftCost U U = 0 := by
   simp [shiftCost,localCost,q]
 
 theorem shift_cont (U : Config N) : Continuous (shiftCost U) :=
-  continuous_finset_sum _ fun e _ => Tile.cost_continuous.comp
+  continuous_finsetSum _ fun e _ => Tile.cost_continuous.comp
     (continuous_const.mul ((continuous_apply e.2).comp (continuous_apply e.1)))
 
 theorem expShift (U : Config N) (r : ℝ) :
@@ -44,7 +44,7 @@ theorem shift_tail (ht : 0 < t) (hr : 0 ≤ r) (hc : r * (G*t) ≤ 1/2) (U : Con
   simp_rw [he]
   rw [link_product_integral f]
   apply le_trans (b := ∏ _e : Link N, (2:ℝ))
-  · exact Finset.prod_le_prod (fun e _ => integral_nonneg fun v =>
+  · exact Finset.prod_le_prod₀ (fun e _ => integral_nonneg fun v =>
       mul_nonneg (B.single_pos ht _ _).le (exp_pos _).le)
       (fun e _ => B.single_tail ht hr hc (U e.1 e.2))
   simp [edges]
@@ -56,6 +56,6 @@ theorem half_tail (ht : 0 < t) (hr : 0 ≤ r) (hc : r * (G*t) ≤ 1/2) (U : Conf
 theorem real_action_one (ht : 0 < t) (U : Config N) :
     (∫ V, P.k t U V ∂spatialHaar N) = 1 := by
   have hh := P.action_real ht 1 U
-  simpa only [P.free_one ht.le,ContinuousMap.one_apply,Complex.one_re,mul_one] using hh.symm
+  simpa only [P.free_one ht.le,_root_.one_apply,Complex.one_re,mul_one] using hh.symm
 
 end KS.Hamiltonian.Poly.Family

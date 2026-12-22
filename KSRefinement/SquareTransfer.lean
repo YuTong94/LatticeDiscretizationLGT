@@ -90,8 +90,8 @@ theorem mixed_control (k : ℕ) {θ U D : ℝ} (he : 0 < θ) (hd : 0 < D) :
   have hc : 0 ≤ Mixed.inverseCost G D := by unfold Mixed.inverseCost; positivity
   refine ⟨⟨ρ,G*(G*Mixed.inverseCost G D),hr,by positivity,?_⟩⟩
   intro N T M P _ _ _ _ A B hA hB F z R η C hη hη' hC h
-  letI := fineMetric N T k
-  letI := fineMetric M P k
+  let := fineMetric N T k
+  let := fineMetric M P k
   have hx (i : Source N T k) : ∑ j, exp (-ρ*dist i j) ≤ G := hv N T (finePos N T k i)
   have hy (i : Source M P k) : ∑ j, exp (-ρ*dist i j) ≤ G := hv M P (finePos M P k i)
   have hi := Mixed.inverse_rows hA hB he hd hr hq hq' hs (by unfold ρ; ring) hx hy

@@ -76,7 +76,6 @@ theorem differences (hc : 0 < c) (hM : 0 < M) (hN : 0 < N) :
       derivative M N c (x,j) i b / N^2 := by
     simp only [angles,derivative]
     field_simp
-    ring
   rw [he,abs_div,abs_of_pos (by positivity : (0:ℝ) < (N:ℝ)^2),Real.rpow_neg hn.le,
     Real.rpow_two,div_eq_mul_inv,mul_right_comm (gradientCost c)]
   exact mul_le_mul_of_nonneg_right (derivative_bound hc hM hN (x,j) i b) (by positivity)

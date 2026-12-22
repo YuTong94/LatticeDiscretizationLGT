@@ -56,7 +56,7 @@ def patch0 (a b c : ℤ) : Patch (point a b c,0) where
       ((segment_abs (inr_mem_disjSum.mp hi)).trans (coord_le (point a b c) 2))
   stokes := by
     intro A
-    rw [tree0,sum_disj_sum]
+    rw [tree0,sum_disjSum]
     refine (abs_sub _ _).trans ?_
     rw [abs_neg]
     exact add_le_add (abs_line _ _) (abs_line _ _)
@@ -74,7 +74,7 @@ def patch1 (a b c : ℤ) : Patch (point a b c,1) where
       ((segment_abs (inr_mem_disjSum.mp hi)).trans (coord_le (point a b c) 2))
   stokes := by
     intro A
-    rw [tree1,abs_neg,sum_disj_sum,sum_empty,zero_add]
+    rw [tree1,abs_neg,sum_disjSum,sum_empty,zero_add]
     exact abs_line _ _
 
 def patch2 (a b c : ℤ) : Patch (point a b c,2) where
@@ -108,7 +108,7 @@ private theorem div_bound {n : ℕ} (hn : 0 < n) (u : Fin n) (x : ℤ) :
     ((x + (u.val : ℤ)) / (n:ℤ)).natAbs * n ≤ x.natAbs + n := by
   let a := x + (u.val:ℤ)
   have hp : (0:ℤ) < n := by exact_mod_cast hn
-  have h := Int.ediv_add_emod a n
+  have h := Int.mul_ediv_add_emod a n
   have hm := Int.emod_nonneg a hp.ne'
   have ht := Int.emod_lt_of_pos a hp
   have h₁ : (n:ℤ) * (a / n) = a - a % n := by omega
@@ -144,7 +144,7 @@ theorem center_bound {n : ℕ} (hn : 0 < n) (u : Child n) (f : Face) (e : Edge)
   rw [add_assoc]
   refine le_trans (by exact_mod_cast h :
     (edgeRadius e:ℝ) ≤ distTo u f e + (size (ancestor u f.1) : ℝ)) ?_
-  exact add_le_add_left ((ancestor_bound hn u f.1).trans (add_le_add_right
+  exact add_le_add_right ((ancestor_bound hn u f.1).trans (add_le_add_left
     (div_le_div_of_nonneg_right (by exact_mod_cast hd) (by positivity)) _)) _
 
 end KS.Cover

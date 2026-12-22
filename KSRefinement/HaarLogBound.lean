@@ -30,7 +30,7 @@ theorem LinkBox.array_bound (h : LinkBox d) (ha : a < d) :
   have hi (i : I) : ‖colors x i‖ ≤ a := by
     refine (pi_norm_le_iff_of_nonneg ((norm_nonneg _).trans hx)).mpr fun j => ?_
     exact (norm_le_pi_norm x (i,j)).trans hx
-  rw [arrayJac,Real.log_prod _ _ (fun i _ => (h.jac_pos ((hi i).trans_lt ha)).ne')]
+  rw [arrayJac,Real.log_prod (fun i _ => (h.jac_pos ((hi i).trans_lt ha)).ne')]
   refine (abs_sum_le_sum_abs _ _).trans ((sum_le_sum fun i _ => hD _ (hi i)).trans_eq ?_)
   rw [sum_const,card_univ,nsmul_eq_mul]
 

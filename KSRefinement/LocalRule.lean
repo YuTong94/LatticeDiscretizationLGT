@@ -106,7 +106,7 @@ theorem app {L : Rule d (E →L[ℝ] F)} (hL : Local S L) (hf : Local S f) :
   let b := j + S.k*n
   have eq : L a z (f a z) - L b w (f b w) =
       L a z (f a z - f b w) + (L a z - L b w) (f b w) := by
-    rw [map_sub,ContinuousLinearMap.sub_apply]
+    rw [map_sub,_root_.sub_apply]
     abel
   rw [eq,add_mul,mul_assoc,mul_right_comm A]
   exact (norm_add_le _ _).trans (add_le_add

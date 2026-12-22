@@ -34,7 +34,6 @@ theorem weight_deriv (N : ℕ) [NeZero N] (p : ℝ) (hu : 0 ≤ u) :
   convert hl.rpow_const (p := p) (.inl hn.ne') using 1
   rw [Real.rpow_sub_one hn.ne']
   field_simp
-  left; ring
 
 def growth (k : ℕ) (s w A D : ℝ) :=
   (k:ℝ) * (3 * (w*A)^k + (w*s*D)^k) / s

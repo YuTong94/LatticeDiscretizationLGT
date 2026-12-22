@@ -47,9 +47,9 @@ theorem probe [DecidableEq L] (hμ : 0 < μ) (r : L → ℕ) (v : Coeff L k) (x 
   intro y
   by_cases he : y = x
   · subst y
-    simp [growth,lp.single_apply_self]
+    simp [growth]
   obtain ⟨i,hi⟩ := Function.ne_iff.mp he
-  rw [if_neg he,prod_eq_zero (mem_univ i) (by
+  rw [ite_eq_right he,prod_eq_zero (mem_univ i) (by
     rw [lp.single_apply_ne _ _ _ hi,mul_zero]),mul_zero,mul_zero]
 
 theorem form_injective (hμ : 0 < μ) (r : L → ℕ) (k : ℕ) :

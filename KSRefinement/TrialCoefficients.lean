@@ -62,7 +62,7 @@ theorem decode_right {n m i l : ℕ} (hm : n ≤ m) (hl : n = i + P.k * l) :
   change A.common.x d ((n,m),true) l = _
   rw [A.unique_path]
   have he : S.stage ((n,m),true) l = m-i := by
-    simp only [Schedule.stage,logRatio,if_true,hk]
+    simp only [Schedule.stage,logRatio,ite_true,hk]
     omega
   rw [he]
 

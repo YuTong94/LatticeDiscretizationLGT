@@ -52,15 +52,15 @@ theorem layer_classical (μ : ℝ) (a : Jets) (z : Site) (U : Links) :
   refine sum_congr rfl fun d _ => ?_
   rw [loopJet_density,one_pow,one_mul]
   by_cases he : d.ell = 0
-  · rw [if_pos he,he,pow_zero,one_mul]
-  rw [if_neg he,zero_pow he,zero_mul]
+  · rw [ite_eq_left he,he,pow_zero,one_mul]
+  rw [ite_eq_right he,zero_pow he,zero_mul]
 
 theorem scaled_empty (hμ : 0 < μ) (z : Site) (U : Links) :
     scaledRoot μ 0 (fun _ => 0) z U = 0 := by
   unfold scaledRoot
   apply sum_eq_zero
   intro d _
-  rw [Axial.value hμ,map_zero,ContinuousMultilinearMap.zero_apply,mul_zero]
+  rw [Axial.value hμ,map_zero,_root_.zero_apply,mul_zero]
 
 theorem layer_limit (hA : A.Regular) (m i : ℕ) (x : LogField) (z : Site)
     (hμ : 0 < μ) (hν : 0 < ν) (h : LayerChange μ ν a b d v) :
@@ -75,21 +75,21 @@ theorem layer_limit (hA : A.Regular) (m i : ℕ) (x : LogField) (z : Site)
   have hf (e : Degree 5) : Tendsto (F e) (𝓝[≠] 0) (𝓝 (if e = d then c else 0)) := by
     by_cases he : e = d
     · subst e
-      simp only [F,if_true,h.2]
+      simp only [F,ite_true,h.2]
       exact Q.density_limit hA m i x hν v z
-    rw [if_neg he]
+    rw [ite_eq_right he]
     by_cases hl : e.ell = d.ell
-    · simp only [F,if_pos hl]
+    · simp only [F,ite_eq_left hl]
       rcases lt_trichotomy e.k d.k with hk|hk|hk
       · simp only [(h.1 e hl hk).density hμ hν,sub_self,zero_div]
         exact tendsto_const_nhds
       · exact False.elim (he (rank_unique (by unfold Degree.rank; rw [hl,hk])))
       simpa only [← sub_div,sub_zero,U] using
         (Q.higher_limit hA m i x hν (b e) z hk).sub (Q.higher_limit hA m i x hμ (a e) z hk)
-    simp only [F,if_neg hl,zero_div]
+    simp only [F,ite_eq_right hl,zero_div]
     exact tendsto_const_nhds
-  have hs := tendsto_finset_sum univ (fun e _ => hf e)
-  rw [sum_ite_eq',if_pos (mem_univ _)] at hs
+  have hs := tendsto_finsetSum univ (fun e _ => hf e)
+  rw [sum_ite_eq',ite_eq_left (mem_univ _)] at hs
   refine hs.congr' (Eventually.of_forall fun t => ?_)
   simp only [layer,scaledRoot,one_pow,one_mul,loopJet_density,← sum_sub_distrib,
     Finset.sum_div,F,U]

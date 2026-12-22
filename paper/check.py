@@ -4,10 +4,11 @@
 import argparse
 import csv
 import hashlib
-from functools import cache
-from typing import NamedTuple
-from pathlib import Path
 import re
+from collections import Counter
+from functools import cache
+from pathlib import Path
+from typing import NamedTuple
 
 PAPER = Path(__file__).resolve().parent
 REPO = PAPER.parent
@@ -16,6 +17,14 @@ SOURCE = PAPER / "KS_spatial_refinement.tex"
 STATUS = {
     "Checked": "The declarations prove the result in the stated scope or justify the indicated setup.",
     "Context": "Background or bibliographic discussion in the closing notes.",
+}
+MARKERS = {"both": "", "P": " (P)", "RT": " (RT)", "separate": "†"}
+# Keep each main result linked to its precise statement even after regenerating the index.
+REQUIRED = {
+    "thm:main": "KS.Paper.theorem_P",
+    "eq:CT": "KS.RealTime.timeTrace_formula",
+    "thm:real-time": "KS.RealTime.theorem_real_time",
+    "eq:RT": "KS.RealTime.sup_bound",
 }
 HEADING = re.compile(r"\\(section|subsection|subsubsection|paragraph|subparagraph)\b")
 LABEL = re.compile(r"\\label\{([^}]+)\}")
@@ -37,6 +46,9 @@ def require(ok, message):
 # Covers the physical definitions, the insertion, the original (P),
 # the limit bound and the exponent. Review any change against ModelAudit.
 MODEL = "e381bd58f196bff3046e02ebaa659d33e97b10d523179906add59b96f631b479"
+# The second statement is outside the original block. Cover the signs in
+# (CT), the time box, both errors, the rate and the diagonal specialization.
+REAL_TIME = "30308fca42cf97028e1a54344bc164c410a34a25d7572c610898f60ef743baa1"
 
 
 def check_statement():
@@ -48,6 +60,10 @@ def check_statement():
     end = model.index(r"\end{theorem}", begin)
     require(hashlib.sha256(model[begin:end].encode()).hexdigest() == MODEL,
             "Review the physical definitions, quantifiers, limit and rate against the model audit")
+    start = model.find(r"\paragraph{Measurements at different real times.}", end)
+    stop = model.find(r"\subsection{", start)
+    require(0 <= start < stop and hashlib.sha256(model[start:stop].encode()).hexdigest() == REAL_TIME,
+            "Review the real-time trace, quantifiers, rate and diagonal against the model audit")
 
 
 def omitted():
@@ -115,7 +131,7 @@ def library(manifest):
     for row in csv.reader(manifest.open(), delimiter="\t", quoting=csv.QUOTE_NONE):
         require(len(row) == 9, "Rerun paper/Declarations.lean to obtain source positions")
         mod, kind, name, role, structure, line, start, end, results = row
-        require(role in ("P", "separate", "-"), f"Run paper/Declarations.lean again for {name}")
+        require(role in MARKERS or role == "-", f"Run paper/Declarations.lean again for {name}")
         require(kind in ("theorem", "other") and mod.startswith("KSRefinement."), row)
         require(name not in result, f"Ambiguous name {name}")
         result[name] = Declaration(
@@ -172,6 +188,8 @@ def render(manifest, export=None):
                 f"Main proof entry {key} must be checked")
         require(len(names.split()) == len(set(names.split())),
                 f"Repeated declaration within {key}")
+        if key in REQUIRED:
+            require(REQUIRED[key] in names.split(), f"Missing {REQUIRED[key]} at {key}")
         links = []
         proof = False
         fields, results = set(), set()
@@ -180,7 +198,7 @@ def render(manifest, export=None):
             decl = decls[name]
             require(decl.role != "-", f"Rerun the Lean dependency audit for {name}")
             check_source(name, decl)
-            marker = "†" if decl.role == "separate" else ""
+            marker = MARKERS[decl.role]
             if decl.structure != "-":
                 fields.add(decl.structure)
                 marker += " (field)"
@@ -194,7 +212,7 @@ def render(manifest, export=None):
         data[key] = (status, explanation, "<br>".join(links) or "—")
     missing = set(labels).difference(data)
     require(not missing, f"Missing correspondence for {sorted(missing)}")
-    used = sum(decls[n].role == "P" for n in cited)
+    roles = Counter(decls[n].role for n in cited)
     projections = sum(decls[n].structure != "-" for n in cited)
     proofs = sum(decls[n].kind == "theorem" and decls[n].structure == "-" for n in cited)
     if export is not None:
@@ -208,11 +226,14 @@ def render(manifest, export=None):
     ]
     out.extend([f"The index covers {len(data)} labels and {len(cited):,} distinct declarations, "
                 f"including {proofs:,} theorems apart from {projections} structure fields. "
-                "All named headings, stated results and numbered equations in Sections 1–10 cite at least one compiled theorem.", ""])
-    out.extend([f"Of these, {used:,} occur in the transitive dependencies of `KS.Paper.theorem_P`, "
-                f"including the theorem itself. The other {len(cited) - used} carry a **†**. "
-                "They include separate proofs of the physical identifications and paper-specific statements of estimates. "
-                "[Lean checks](../paper/Declarations.lean) the axioms and independence from Section 11 for the entire cited set. "
+                "All named headings, stated results and numbered equations in the main text cite at least one compiled theorem.", ""])
+    out.extend(["[Lean](../paper/Declarations.lean) follows the types and proof terms of "
+                "`KS.Paper.theorem_P` and `KS.RealTime.theorem_real_time`, counting each theorem itself. "
+                f"Their dependency sets share {roles['both']:,} unmarked citations. "
+                f"**(P)** marks {roles['P']:,} used only by the equal-time proof, "
+                f"**(RT)** marks {roles['RT']:,} used only by the real-time proof, "
+                f"and **†** marks {roles['separate']:,} checked separately, including the alternative continuation arguments. "
+                "All citations are audited for axioms and independence from the archived response argument. "
                 "Dependency membership alone does not establish that a formula matches the manuscript.", ""])
     out.extend(["A **field** states part of a structure. Each row citing a field also links to a theorem "
                 "whose conclusion includes the corresponding structure. This syntactic check leaves the "
@@ -230,7 +251,7 @@ def render(manifest, export=None):
         short = "(" + key[3:] + ")" if key.startswith("eq:") else key
         out.append(f"| [{short}](../{source.relative_to(REPO)}#L{line}) | {state} | {desc} | {links} |")
     out += ["", "## Scope of the revision", "",
-            "The checker verifies the original wording of (P), the reviewed physical definitions "
+            "The checker verifies the original wording of (P), the reviewed physical definitions, the real-time statement (CT)–(RT) "
             "and coverage of the [original labels](../paper/original-labels.txt) using SHA-256 digests. "
             "The following archival labels have no counterpart in the revised argument.", "",
             "| Archived labels | Reason |", "| --- | --- |"]

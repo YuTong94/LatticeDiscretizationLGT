@@ -24,7 +24,7 @@ theorem treeWeight_continuous (s : ℕ) (hc : Continuous V) : Continuous (treeWe
   have he : Continuous (Function.uncurry (fun u : FreeLinks M P s =>
       fun y : TreeLinks M P s => V (restore (y,u)))) :=
     hc.comp ((cont_restore M P s).comp continuous_swap)
-  simpa only [Measure.restrict_univ,treeWeight] using
+  simpa only [Measure.restrict_univ,treeWeight] using!
     (continuous_parametric_integral_of_continuous (μ := RP.Cut.law (Branch M P s))
       he isCompact_univ)
 
@@ -55,9 +55,9 @@ theorem treeWeight_event (hs : 0 < s) (hm : s ∣ M) (hp : s ∣ P)
   · rw [indicator_of_mem (show u ∈ insertFree ⁻¹' Trial.support M P b from hu),
       treeWeight_integral s hc hv]
     exact lintegral_congr fun y => by simp only [indicator_of_mem ((restore_support hs hm hp b y u).mpr hu)]
-  rw [indicator_of_not_mem (show u ∉ insertFree ⁻¹' Trial.support M P b from hu),ENNReal.ofReal_zero]
+  rw [indicator_of_notMem (show u ∉ insertFree ⁻¹' Trial.support M P b from hu),ENNReal.ofReal_zero]
   have he (y : TreeLinks M P s) : restore (y,u) ∉ Trial.support M P b :=
     fun h => hu ((restore_support hs hm hp b y u).mp h)
-  simp only [treeAverage,indicator_of_not_mem (he _),ENNReal.ofReal_zero,lintegral_zero]
+  simp only [treeAverage,indicator_of_notMem (he _),ENNReal.ofReal_zero,lintegral_zero]
 
 end KS.Cube

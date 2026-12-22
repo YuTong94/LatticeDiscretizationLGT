@@ -61,7 +61,7 @@ theorem extend_bound (k : ℕ) (L : H.D →ₗ[ℂ] Y)
   refine ⟨y,hy,?_⟩
   have h₀ : ‖f 0‖ ≤ 1 := by
     refine (hL 0 _ (H.trunc_mem 0 u)).trans ?_
-    simpa only [Nat.cast_zero,add_zero,one_pow,one_mul,hu.norm] using H.lo_le 0 u
+    simpa only [Nat.cast_zero,add_zero,one_pow,one_mul,hu.norm] using! H.lo_le 0 u
   have h₁ := dist_le_tsum_of_dist_le_of_tendsto d hi hd hy 0
   simp only [zero_add,d,tsum_mul_left] at h₁
   have hh : 1 ≤ (1+e)^(k+2) := one_le_pow₀ (by linarith)

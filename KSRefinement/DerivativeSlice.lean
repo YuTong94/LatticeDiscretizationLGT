@@ -25,11 +25,11 @@ theorem Bound.slice_change (hf : Bound (n+1) f A 1) (s : ℝ) (m : Fin n → E) 
     ‖iteratedFDeriv ℝ n (fun x : E => f (x,s)) 0 m -
       iteratedFDeriv ℝ n (fun x : E => f (x,0)) 0 m‖ ≤ A * |s| * ∏ i, ‖m i‖ := by
   have hs : ContDiff ℝ n f := hf.smooth.of_le (by exact_mod_cast Nat.le_succ n)
-  rw [slice_derivative hs,slice_derivative hs,← ContinuousMultilinearMap.sub_apply]
+  rw [slice_derivative hs,slice_derivative hs,← _root_.sub_apply]
   have hd := Flat.iterated_change (f := f) (n := n) (C := A) (convex_univ : Convex ℝ (Set.univ : Set (E × ℝ)))
     (fun v _ => ⟨hf.smooth.contDiffAt,by simpa using hf.estimate (n+1) le_rfl v⟩)
     (Set.mem_univ (0,0)) (Set.mem_univ (0,s))
-  simp only [Prod.mk_sub_mk,sub_zero,Prod.norm_def,norm_zero,max_eq_right (norm_nonneg _),
+  simp only [Prod.mk_sub_mk,sub_zero,Prod.norm_def,norm_zero,
     Real.norm_eq_abs,max_eq_right (abs_nonneg s)] at hd
   exact (ContinuousMultilinearMap.le_opNorm _ _).trans
     ((mul_le_mul_of_nonneg_right hd (by positivity)).trans_eq (by

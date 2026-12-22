@@ -8,6 +8,7 @@ The difference estimate uses the slower growth of the non-Gaussian
 field, while the second coordinate has a stronger coupling bound.
 -/
 noncomputable section
+set_option maxRecDepth 4096
 namespace KS.Tile.Route
 open Flat Axial KS.Grid Trial Cover Real Reconstruction ShellChart
 open scoped Classical

@@ -36,8 +36,8 @@ theorem covariance_sum_left {I : Type} [Fintype I] {f : I → R.Inputs → ℝ}
       ∑ i, c i * R.jointCovariance (f i) g := by
   unfold jointCovariance
   simp_rw [sum_mul,mul_assoc]
-  rw [integral_finset_sum _ (fun i _ => ((hf i).mul hg).integrable.const_mul _),
-    integral_finset_sum _ (fun i _ => (hf i).integrable.const_mul _),sum_mul,
+  rw [integral_finsetSum _ (fun i _ => ((hf i).mul hg).integrable.const_mul _),
+    integral_finsetSum _ (fun i _ => (hf i).integrable.const_mul _),sum_mul,
     ← sum_sub_distrib]
   refine sum_congr rfl fun i _ => ?_
   rw [integral_const_mul,integral_const_mul]

@@ -90,6 +90,5 @@ theorem laplace_apply :
   have h : (N:ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
   rw [mesh]
   field_simp
-  ring
 
 end KS.SpatialFlow.Local

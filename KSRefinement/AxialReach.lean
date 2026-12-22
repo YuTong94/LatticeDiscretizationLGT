@@ -44,7 +44,7 @@ theorem Within.vanish (h : Within z r f) (e : Component) (he : r < size (e.1.1-z
     apply h
     intro b hb
     have hne : b ≠ e.1 := by rintro rfl; exact (not_le.mpr he) hb
-    rw [turn,if_neg hne]
+    rw [turn,ite_eq_right hne]
   rw [D,hh]
   exact deriv_const _ _
 
@@ -78,7 +78,7 @@ theorem step_size (x : Site) (i : Fin 3) : size (step x i) ≤ size x + 1 := by
     change ((Pi.single i (1:ℤ) : Site) i).natAbs ≤ 1
     simp
   change ((Pi.single i (1:ℤ) : Site) j).natAbs ≤ 1
-  simp [Pi.single_apply,h]
+  simp [h]
 
 theorem path_reach (z x : Site) : Within z (size x) (fun U => path z U x) := by
   intro U V hv

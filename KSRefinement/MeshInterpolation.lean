@@ -20,7 +20,7 @@ theorem Subexponential.dilated (h : Subexponential u) (b : ℕ) (hb : 0 < b)
   have hb' : 0 < (b:ℝ) := by exact_mod_cast hb
   have hd : 0 < δ := div_pos (sub_pos.mpr hq) hb'
   have hn (i : ℕ) : 0 ≤ u i * exp (-δ*i) := mul_nonneg (h.nonneg _) (exp_pos _).le
-  refine ⟨_,tsum_nonneg hn,fun n => ?_⟩
+  refine ⟨∑' i, u i * exp (-δ*i),tsum_nonneg hn,fun n => ?_⟩
   refine le_trans ?_ (mul_le_mul_of_nonneg_right ((h.summable δ hd).le_tsum (b*n) (fun i _ => hn i))
     (exp_pos _).le)
   rw [mul_assoc,← exp_add,Nat.cast_mul]
@@ -88,7 +88,7 @@ theorem Schedule.logRate_lt (S : Schedule) (h : q < p) : S.logRate q < S.logRate
 
 theorem Schedule.logRate_exp (S : Schedule) (p : ℝ) (n : ℕ) :
     exp (-S.logRate p*n) = ((S.s:ℝ)^(-p))^n := by
-  rw [rpow_def_of_pos (zero_lt_one.trans S.large),← exp_nat_mul]
+  rw [rpow_def_of_pos (zero_lt_one.trans S.large),← exp_natCast_mul]
   unfold logRate
   ring_nf
 

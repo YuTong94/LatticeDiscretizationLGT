@@ -8,6 +8,7 @@ namespace KS.SpatialFlow.Local
 open Wilson WilsonHeat SpatialHeat Cube Set
 open scoped Classical
 set_option synthInstance.maxSize 4096
+set_option maxRecDepth 4096
 variable {K A B C E r t : ℝ} {n m : ℕ}
 
 def cutTime (K : ℝ) := (K^60)⁻¹

@@ -76,6 +76,5 @@ theorem axes_bound (hj : j < R.J) :
   rw [spacing,inv_pow,div_inv_eq_mul,R.exponential,Trial.mesh,Trial.volume]
   push_cast
   field_simp
-  ring
 
 end KS.Tile.Route

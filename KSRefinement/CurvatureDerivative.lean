@@ -26,7 +26,7 @@ theorem carry_deriv {r : ℝ} (ha : Moves a v r s t) (hv : star v = -v)
   rw [Quaternion.star_smul,star_mul,hv,mul_neg,smul_neg,mul_neg,add_mul,smul_mul_assoc,
     smul_mul_assoc,mul_smul_comm,add_comm _ ((a t:Quat)*w*star (a t:Quat)),
     add_assoc,← sub_eq_add_neg,← smul_sub] at hh
-  simp only [carry,mul_assoc] at hh ⊢
+  simp only [carry,Pi.mul_apply,mul_assoc] at hh ⊢
   exact hh
 
 def bracket (W Z : Section N) := W*Z - Z*W

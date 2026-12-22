@@ -18,7 +18,7 @@ variable {N : ℕ}
 theorem circle_add (j : Fin 3) (s t : ℝ) : circle j (s+t) = circle j s * circle j t := by
   unfold circle
   rw [add_div,cos_add,sin_add,add_mul,mul_add,mul_add]
-  simp only [mul_add,add_mul,smul_mul_assoc,mul_smul_comm,one_mul,mul_one,
+  simp only [smul_mul_assoc,mul_smul_comm,one_mul,mul_one,
     axisQ_sq,smul_smul,smul_neg,sub_smul,add_smul, @mul_comm ℝ _]
   abel
 
@@ -28,7 +28,7 @@ theorem turn_add (e : Link N) (j : Fin 3) (s t : ℝ) (U : Config N) :
       (⟨circle j s,circle_unit _ _⟩ : SU2) * ⟨circle j t,circle_unit _ _⟩ :=
     Subtype.ext (circle_add j s t)
   funext x i
-  by_cases he : (x,i) = e <;> simp only [turn,he,h,mul_assoc,if_true,if_false]
+  by_cases he : (x,i) = e <;> simp only [turn,he,h,mul_assoc,ite_true,ite_false]
 
 def Diff (f : Wave N) : Prop :=
   ∀ (e : Link N) (j : Fin 3) U, DifferentiableAt ℝ (fun t => f (turn e j t U)) 0
@@ -44,7 +44,7 @@ theorem at_zero (hf : Diff f) (e : Link N) (j : Fin 3) U :
 theorem at_time (hf : Diff f) (e : Link N) (j : Fin 3) (U : Config N) (t : ℝ) :
     HasDerivAt (fun s => f (turn e j s U)) (D e j f (turn e j t U)) t := by
   have h := (hasDerivAt_id t).sub_const t
-  simp only [id_eq, sub_self] at h
+  simp only [id_eq] at h
   have he : HasDerivAt (fun s => f (turn e j s (turn e j t U)))
       (D e j f (turn e j t U)) (t-t) := by rw [sub_self]; exact hf.at_zero _ _ _
   simpa only [Function.comp_def, ← turn_add, sub_add_cancel, one_smul] using he.scomp (h := fun s => s - t) t h
@@ -100,12 +100,12 @@ theorem DX (e : Link N) (j : Fin 3) (l : Letter N) (U : Config N) :
     have hv := L.hasFDerivAt.comp_hasDerivAt (0:ℝ)
       ((circle_deriv j).mul_const (U e.1 e.2 : Q))
     have hw := hv.ofReal_comp
-    simp only [L, Function.comp_def, innerSL_apply] at hw
-    simp only [X,turn,Prod.mk.eta, if_true]
+    simp only [L, Function.comp_def, innerSL_apply_apply] at hw
+    simp only [X,turn,Prod.mk.eta, ite_true]
     unfold spin
     rw [← spin_pair]
     exact hw
-  · simp only [X,turn,Prod.mk.eta,h,if_false]
+  · simp only [X,turn,Prod.mk.eta,h,ite_false]
     exact hasDerivAt_const _ _
 
 theorem diff_X (l : Letter N) : Diff (X l) :=

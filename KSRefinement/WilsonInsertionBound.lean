@@ -5,6 +5,7 @@ import KSRefinement.WilsonObservation
 -/
 noncomputable section
 namespace KS.SpatialFlow.Local
+attribute [local irreducible] cutTime
 open Wilson WilsonHeat SpatialHeat Cube Set FlowTransfer
 open scoped Classical
 set_option synthInstance.maxSize 4096
@@ -56,6 +57,6 @@ theorem amplified_absorb (k : Scale K) (hd : 0 < δ) :
   have hh := growth_absorb k
   rw [show 6081 = 6001 + (80:ℕ) by rfl,pow_add] at hh
   refine le_trans ?_ (mul_le_mul_of_nonneg_right hh (by positivity : 0 ≤ δ^(17/100:ℝ)))
-  exact le_of_eq (by ac_rfl)
+  exact le_of_eq (by simp only [mul_assoc]; rw [mul_left_comm (growth _ _ _)])
 
 end KS.SpatialFlow.Local

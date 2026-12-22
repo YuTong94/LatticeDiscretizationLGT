@@ -31,7 +31,7 @@ theorem Letter.linear {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   rw [L.iteratedFDeriv_comp_right hu.smooth x (by exact_mod_cast hj)]
   refine (ContinuousMultilinearMap.norm_compContinuousLinearMap_le ..).trans
     ((mul_le_of_le_one_right (norm_nonneg _) ?_).trans (hu.estimate j hj _))
-  exact prod_le_one (fun _ _ => norm_nonneg _) (fun _ _ => hL)
+  exact prod_le_one₀ (fun _ _ => norm_nonneg _) (fun _ _ => hL)
 
 def clip (a : Color) := Cube.rotate (Real.smoothTransition (2 - ‖Cube.embed a‖^2) • a)
 
@@ -61,7 +61,7 @@ theorem clip_bound (n : ℕ) : ∃ a : ℝ, 1 ≤ a ∧ Letter n clip a := by
   intro j hj x
   by_cases hj' : j = 0
   · subst j
-    simp [unit_norm]
+    simp
   rw [one_mul]
   by_cases hx : ‖x‖ ≤ 4
   · exact (h j hj _ (by rwa [Metric.mem_closedBall,dist_zero_right])).trans (le_self_pow₀ ha hj')

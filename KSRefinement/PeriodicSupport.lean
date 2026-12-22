@@ -38,12 +38,12 @@ theorem eraseLog_self (e : Component) : eraseLog e (freeBasis e) = 0 := by
   split
   · exact map_zero _
   rw [eraseLog_apply]
-  simp [basisField,lp.single_apply_self]
+  simp [basisField]
 
 theorem eraseLog_other (e f : Component) (hne : f ≠ e) (x : LogField) :
     eraseLog e x f = x f := by
   rw [eraseLog_apply]
-  simp [basisField,Pi.single_apply,hne]
+  simp [basisField,hne]
 
 end Axial
 
@@ -111,9 +111,9 @@ theorem CoverControl.leg_decay (H : CoverControl Y) {s : ℝ} {u : ℕ → ℝ}
   | succ i =>
     have hg := (hb m l hl i 0 (by simpa using hs)).lower (show n ≤ 14 by omega)
     have hp := (h₀ i).lower hn
-    have he := iteratedFDeriv_add_apply' hp.smooth hg.smooth
+    have he := fun_iteratedFDeriv_add_apply hp.smooth hg.smooth
     simp only [sub_add_cancel] at he
-    rw [he,ContinuousMultilinearMap.add_apply,Y.support hg.smooth z (by omega),add_zero]
+    rw [he,_root_.add_apply,Y.support hg.smooth z (by omega),add_zero]
     refine (hp.apply le_rfl hz).trans ?_
     change _ ≤ (a.size * exp a.rate + (a.size+u 0)) * exp (-a.rate * ((i+1:ℕ):ℝ))
     refine le_trans ?_ (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right h₂)

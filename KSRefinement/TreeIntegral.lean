@@ -46,8 +46,8 @@ theorem weighted_free (hs : 0 < s) (hn : s ∣ N) (ht : s ∣ T)
       (hm.comp hp.measurable).aemeasurable]
   refine lintegral_congr fun X => ?_
   by_cases he : X ∈ E
-  · simp only [Set.indicator,Set.mem_preimage,restore_free hs hn ht,if_pos he,treeAverage]
-  simp only [Set.indicator,Set.mem_preimage,restore_free hs hn ht,if_neg he,lintegral_zero]
+  · simp only [Set.indicator,Set.mem_preimage,restore_free hs hn ht,ite_eq_left he,treeAverage]
+  simp only [Set.indicator,Set.mem_preimage,restore_free hs hn ht,ite_eq_right he,lintegral_zero]
 
 def freeLaw (s : ℕ) (w : SpaceTime N T → ℝ≥0∞) :=
   (RP.Cut.law (Free N T s)).withDensity (treeAverage s w)
@@ -72,7 +72,7 @@ theorem trial_forward (N T : ℕ) [NeZero N] [NeZero T] {μ : ℝ} (hm : 0 < μ)
       ((freeLaw (2^(n-j)) (fun U : States N T n =>
         ENNReal.ofReal (weight μ ρ n (support _ _ d) v U))).map
           (Binary.endpoint N T n j ∘ insertFree)).restrict (support _ _ b) := by
-  letI : BorelSpace (States N T n) := Trial.borel _ _
+  let : BorelSpace (States N T n) := Trial.borel _ _
   have hw : Measurable (weight (N := N) (T := T) μ ρ n (support _ _ d) v) :=
     (logDensity_continuous hm ρ n v).rexp.measurable.indicator (support_measurable _ _ _)
   rw [Tile.forward,Trial.raw,weighted_endpoint j hw.ennreal_ofReal]

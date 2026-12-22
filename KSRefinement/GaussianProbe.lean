@@ -24,7 +24,7 @@ theorem channelPair_sum (hc : Short c) (hN : 0 < N) (a : Component → ℝ) (i :
     HasSum (channelPair (rooted N c 0) a i) (assigned N c 0 (Flat.channel a i)) := by
   refine ((pairAt_inj i).hasSum_iff ?_).mp ?_
   · intro x hx
-    rw [channelPair,if_neg]
+    rw [channelPair,ite_eq_right]
     intro h
     refine hx ⟨((x 0).1,(x 1).1),?_⟩
     funext j
@@ -62,7 +62,6 @@ theorem probe_quadratic (hc : Short c) (hN : 0 < N) (hm : 0 < μ) (hg : μ < exp
   simp only [channelPair_eq _ a ha,hx,coefficient_apply,encode,Fin.prod_univ_two]
   have hw := (Rooted.weight_pos μ (Rooted.radius Cover.radius) z).ne'
   field_simp
-  ring
 
 end KS.SlabTime
 

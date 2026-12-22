@@ -41,8 +41,8 @@ theorem second_natural (hf : ContDiffAt ℝ 2 f 0) (L : G →L[ℝ] E)
     P.contDiff.contDiffAt.comp _ ((show ContDiffAt ℝ 2 f (L 0) by rwa [map_zero]).comp _
       L.contDiff.contDiffAt)
   have hd : DifferentiableAt ℝ (fderiv ℝ (P ∘ f ∘ L)) 0 :=
-    (hs.fderiv_right (m := 1) (by norm_num)).differentiableAt le_rfl
-  have hf' := (hf.fderiv_right (m := 1) (by norm_num)).differentiableAt le_rfl
+    (hs.fderiv_right (m := 1) (by norm_num)).differentiableAt (by simp)
+  have hf' := (hf.fderiv_right (m := 1) (by norm_num)).differentiableAt (by simp)
   have hh := DFunLike.congr_fun (he.fderiv_eq (𝕜 := ℝ)) u
   rw [fderiv_comp _ B.differentiableAt hd,ContinuousLinearMap.fderiv,first_natural hf'] at hh
   exact hh
@@ -55,7 +55,7 @@ theorem second_sub (hf : ContDiffAt ℝ 2 f x) (hg : ContDiffAt ℝ 2 g x) :
     filter_upwards [hf.eventually (by simp),hg.eventually (by simp)] with y hy hz
     exact fderiv_sub (hy.differentiableAt (by norm_num)) (hz.differentiableAt (by norm_num))
   rw [he.fderiv_eq]
-  exact fderiv_sub ((hf.fderiv_right (m := 1) (by norm_num)).differentiableAt le_rfl)
-    ((hg.fderiv_right (m := 1) (by norm_num)).differentiableAt le_rfl)
+  exact fderiv_sub ((hf.fderiv_right (m := 1) (by norm_num)).differentiableAt (by simp))
+    ((hg.fderiv_right (m := 1) (by norm_num)).differentiableAt (by simp))
 
 end KS.Smooth

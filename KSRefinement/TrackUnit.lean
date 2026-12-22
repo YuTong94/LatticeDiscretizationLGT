@@ -46,7 +46,7 @@ theorem unit_track {x v a z : Track Quat} (h : Slope x v) (k : Slope v a)
   have he := norm_eq_zero.mp (show ‖defect x‖ = 0 by linarith [norm_nonneg (defect x)])
   intro t
   have ht := defect_at x t
-  rw [he,ContinuousMap.zero_apply] at ht
+  rw [he,_root_.zero_apply] at ht
   nlinarith [norm_nonneg (x t)]
 
 theorem Solves.unit (h : Solves (base U) (base V) s P) (e : Link N) (t : Time) :
@@ -61,7 +61,7 @@ theorem Solves.unit (h : Solves (base U) (base V) s P) (e : Link N) (t : Time) :
 
 def onGroup {q : Quat} (hq : ‖q‖ = 1) : SU2 :=
   ⟨q,by
-    rw [unitary.mem_iff,Quaternion.star_mul_self,Quaternion.self_mul_star,
+    rw [Unitary.mem_iff,Quaternion.star_mul_self,Quaternion.self_mul_star,
       Quaternion.normSq_eq_norm_mul_self,hq,one_mul,Quaternion.coe_one]
     exact ⟨rfl,rfl⟩⟩
 

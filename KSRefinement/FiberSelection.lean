@@ -51,10 +51,10 @@ theorem selectedDensity_eq (A : I → SU2) (L : Matrix (J × Fin 3) (I × Fin 3)
       rw [fiberRead_eq A r hy] at he
       simp only [fiberWeight,inputTest,indicator_of_mem he]
     have hz : y ∉ fiberSelection A L f r d E := fun hh => he hh.2
-    rw [indicator_of_not_mem hz]
+    rw [indicator_of_notMem hz]
     rw [fiberRead_eq A r hy] at he
-    simp [fiberWeight,inputTest,indicator_of_not_mem he]
-  rw [selectedDensity,indicator_of_not_mem hy,indicator_of_not_mem
+    simp [fiberWeight,inputTest,indicator_of_notMem he]
+  rw [selectedDensity,indicator_of_notMem hy,indicator_of_notMem
     (show y ∉ fiberSelection A L f r d E from fun hh => hy hh.1)]
 
 variable (h : LevelChart p L (normal L) f r η) (hr : d ≤ r)

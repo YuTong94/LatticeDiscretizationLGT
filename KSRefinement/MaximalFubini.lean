@@ -19,7 +19,7 @@ theorem MeanBound.integral {F : ℝ → Ω → ℝ}
   let ν : Measure ℝ := volume.restrict (Ioc 0 1)
   have ht : ∀ᵐ t ∂ν, t ∈ Icc (0:ℝ) 1 :=
     (ae_restrict_mem measurableSet_Ioc).mono fun _ ht => Ioc_subset_Icc_self ht
-  haveI : IsFiniteMeasure ν := by unfold ν; infer_instance
+  have : IsFiniteMeasure ν := by unfold ν; infer_instance
   have hi : Integrable (Function.uncurry F) (ν.prod μ) := by
     refine (integrable_prod_iff hc.aestronglyMeasurable).mpr
       ⟨ht.mono fun t h' => (h t h').int, ?_⟩
@@ -37,6 +37,6 @@ theorem MeanBound.integral {F : ℝ → Ω → ℝ}
   rw [← integral_integral_swap hi]
   refine (integral_mono_ae hi.integral_prod_left (integrable_const b)
     (ht.mono fun t hh => (h t hh).bound)).trans ?_
-  simp [ν,setIntegral_const,Real.volume_real_Ioc]
+  simp [ν,Real.volume_real_Ioc]
 
 end KS.Maximal

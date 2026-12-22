@@ -25,11 +25,13 @@ theorem constant_solves (s : ℝ) :
     rw [position,map_zero,add_zero]
     rfl
   have hz : staple (1 : Motion N) = 1+1 := by
-    funext e
+    ext e t : 2
     simp [staple]
   refine ⟨by norm_num,?_⟩
-  simp only [step,rhs,hq,acceleration,force,projection,hz,sub_self,star_one,star_add,
-    mul_one,one_mul,zero_mul,smul_zero,map_zero,sub_zero,add_zero]
+  have hs : star (1 : Motion N) = 1 := star_one (Motion N)
+  have h0 (t : ℝ) : t • (0 : Motion N) = 0 := by ext e u : 2; simp
+  simp only [step,rhs,hq,acceleration,force,projection,hz,sub_self,star_add,
+    mul_one,one_mul,zero_mul,hs,h0,map_zero,add_zero]
 
 theorem constant_run (hs : |s| < radius) :
     run ((1,1,s) : Data N) = 0 := by
@@ -69,7 +71,7 @@ theorem tangent_test {f : ℝ → Data N} {d : Data N}
     (hf.continuousAt.tendsto.eventually hp.eventually).mono fun _ h =>
       (Window.solves h).equation)
   have h₂ : HasFDerivAt update (fderiv ℝ Path.update (f 0,run (f 0))) (f 0,(0:ℝ) • P) := by
-    rwa [zero_smul,← hz]
+    rwa [show (0:ℝ) • P = 0 from zero_smul ℝ P,← hz]
   have he' := h₂.comp_hasDerivAt (0:ℝ) (hf.prodMk hk)
   have hu := hp.unique_tangent ((hh.congr_of_eventuallyEq h₁.symm).unique hr) (he'.unique he)
   rw [← hu]

@@ -99,7 +99,7 @@ theorem higher (hf : Parametric (n+1) f p) (m : Fin n → E) :
   have hd : DifferentiableAt ℝ (iteratedFDeriv ℝ n H) (v p) := by
     rw [← differentiableWithinAt_univ,← iteratedFDerivWithin_univ]
     exact (hh.contDiffWithinAt (s := Set.univ)).differentiableWithinAt_iteratedFDerivWithin
-      (by exact_mod_cast Nat.lt_succ_self n) (by simpa using uniqueDiffOn_univ (𝕜 := ℝ) (E := D × E))
+      (by exact_mod_cast Nat.lt_succ_self n) (by simp)
   let A := ContinuousMultilinearMap.apply ℝ (fun _ : Fin n => D × E) F (fun i => L (m i))
   refine (A.continuous.continuousAt.comp (hd.continuousAt.comp hv)).congr_of_eventuallyEq ?_
   filter_upwards [he,hv.eventually (hh.eventually (by simp))] with q hq hh'

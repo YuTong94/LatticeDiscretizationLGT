@@ -35,14 +35,14 @@ theorem identified (hc : 0 < c) (hN : 0 < N) {θ : Momentum} {x : Links N} {w : 
   have hh : system N c (center θ) (x,w) = (0,L N θ x) := by
     rw [system_real,saddle_apply,fixed_apply]
     simp only [hd,projected hN,map_zero,add_zero,he]
-  rw [lift,response,inverse,← hh,← ContinuousLinearMap.mul_apply,Ring.inverse_mul_cancel _ hu]
+  rw [lift,response,inverse,← hh,← mul_apply_eq_comp,Ring.inverse_mul_cancel _ hu]
   rfl
 
 theorem constraints (hc : 0 < c) (hN : 0 < N) (θ : Momentum) (v : Vector) :
     L N θ (lift N c (center θ) v) = v := by
   have hu := real_unit_system hc hN θ
   have hh : system N c (center θ) (response N c (center θ) v) = (0,v) := by
-    rw [response,inverse,← ContinuousLinearMap.mul_apply,Ring.mul_inverse_cancel _ hu]; rfl
+    rw [response,inverse,← mul_apply_eq_comp,Ring.mul_inverse_cancel _ hu]; rfl
   rw [system_real,saddle_apply] at hh
   exact congrArg Prod.snd hh
 

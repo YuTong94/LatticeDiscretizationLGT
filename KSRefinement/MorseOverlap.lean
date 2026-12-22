@@ -69,7 +69,7 @@ theorem event (ht : t ≠ 0) (hu : Measurable u) (hW : Measurable W)
     (ae_of_all _ fun _ => (exp_pos _).le) hw.aestronglyMeasurable,
     h.gaussian hs' hm' ht hw.ennreal_ofReal]
   exact congrArg ENNReal.toReal (setLIntegral_congr_fun hm'
-    (Filter.Eventually.of_forall fun y hy => heq y hy.1))
+    (fun {y} hy => heq y hy.1))
 
 theorem overlap {P : Matrix I I ℝ} {F : (I → ℝ) → ℝ≥0∞} {r : ℝ}
     (ht : t ≠ 0) (hl : SplitLaw P t F u) (hW : Measurable W)

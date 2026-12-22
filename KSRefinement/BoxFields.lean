@@ -79,14 +79,14 @@ theorem Matches.array (h : Matches z y R x w) (hz : Fits N T R)
   · simp only [moveBy,Flat.array,inflate,shift_apply]
     have he' := ht.mp he
     unfold fineSite at he he'
-    rw [dif_pos he,dif_pos he']
+    erw [dite_eq_left he,dite_eq_left he']
   have he' := mt ht.mpr he
   let a : Fine N T k := ⟨(fineSite k z v,i),he⟩
   let b : Fine M P k := ⟨(fineSite k y v,i),he'⟩
   have hb : copyFree k z y a = b := Subtype.ext (Prod.ext (copyFine_origin hz z y ha) rfl)
   simp only [moveBy,Flat.array,inflate,shift_apply]
   unfold fineSite at he he'
-  rw [dif_neg he,dif_neg he']
+  erw [dite_eq_right he,dite_eq_right he']
   funext c
   have hc := h (a,c) ((fineSite_dist k z v).trans ha)
   simp only [copyAxis,hb] at hc

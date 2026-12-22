@@ -82,7 +82,7 @@ theorem iterate_reach {F : Links → Links} (hf : ∀ e : Edge, Within (2 • e.
   induction k generalizing e with
   | zero =>
     intro U V h
-    exact h e (by simp only [pow_zero,one_smul,sub_self,mul_zero]; exact le_of_eq rfl)
+    exact h e (by simp only [pow_zero,one_smul,sub_self]; exact le_of_eq rfl)
   | succ k ih =>
     intro U V h
     simp only [Function.iterate_succ_apply']

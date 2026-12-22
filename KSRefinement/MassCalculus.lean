@@ -41,7 +41,7 @@ theorem point (x : X) (h : 0 ≤ A) : Mass (fun i => if x = i then A else 0) A :
   refine ⟨fun i => by split <;> first | exact h | exact le_rfl,?_,?_⟩
   · exact summable_of_ne_finset_zero (s := {x}) (fun i hi => by
       rw [mem_singleton] at hi
-      exact if_neg (Ne.symm hi))
+      exact ite_eq_right (Ne.symm hi))
   simp only [@eq_comm _ x,tsum_ite_eq,le_refl]
 
 theorem pair {F : X → Y → ℝ} (h : Mass f A) (hf : ∀ x, Mass (F x) (f x)) :

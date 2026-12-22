@@ -70,7 +70,7 @@ theorem action_upper (hm : 0 < μ) (ht : 0 < t) (ht' : t ≤ 1) (hn : 0 ≤ δ)
   rw [scaled ht,totalPrice,sum_mul]
   refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun d _ => ?_)
   have ha : t^d.ell * δ^(d.k-2) ≤ 1 :=
-    mul_le_one₀ (pow_le_one₀ ht.le ht') (by positivity) (pow_le_one₀ hn hd)
+    (mul_le_of_le_one_left (by positivity) (pow_le_one₀ ht.le ht')).trans (pow_le_one₀ hn hd)
   simpa only [mul_one] using piece_bound hm ht hn h hv d ha
 
 theorem extra (ht : 0 < t) (hd : t ≤ δ) (hd' : δ ≤ 1)

@@ -27,7 +27,7 @@ def retained (p : I → Z) (z : Z) (R : ℝ) (w : PairWord I L n) :=
 omit [Fintype I] [DecidableEq I] in
 theorem outside {R : ℝ} {w : PairWord I L n} (hw : ¬retained p z R w) : R < reach p z w := by
   unfold retained at hw
-  push_neg at hw
+  push Not at hw
   obtain ⟨a,ha⟩ := hw
   exact ha.trans_le (single_le_sum (f := fun b => dist z (p (w b).1)) (fun _ _ => dist_nonneg)
     (mem_univ a))
@@ -36,7 +36,7 @@ omit [DecidableEq I] in
 theorem reach_sum (hg : GrowthAt p η G) (hG : 0 ≤ G) (z : Z) (n L : ℕ) :
     ∑ w : PairWord I L n, exp (-η * reach p z w) ≤ ((L+1:ℝ)*G)^n := by
   induction n with
-  | zero => simp [reach,Fintype.sum_unique]
+  | zero => simp [reach]
   | succ n ih =>
     have hb : (∑ a : Contraction I L, exp (-η * dist z (p a.1))) ≤ (L+1:ℝ)*G := by
       rw [Fintype.sum_prod_type]
@@ -123,7 +123,7 @@ theorem source_tail (anchor : I → X) (p : I → Z) (z : Z) (v : ℕ → Row I 
     (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun n _ =>
       (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun w _ => ?_)))
   by_cases he : anchor (w 0).1 = x
-  · simp only [he,if_true,true_and]
+  · simp only [he,ite_true,true_and]
     split
     · rw [sub_self,abs_zero]
       positivity

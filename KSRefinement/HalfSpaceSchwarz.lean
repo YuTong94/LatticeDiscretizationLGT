@@ -31,7 +31,8 @@ theorem Half.integrable (hf : P.Half f) (hg : P.Half g) (z : ℂ) :
   have hi : Integrable (fun U => g (P.onGrid U)) μ :=
     (integrable_const B).mono' (hg.meas.comp P.measurable_onGrid).aestronglyMeasurable
       (Eventually.of_forall fun U => hB _)
-  exact (hi.bdd_mul hf.meas.aestronglyMeasurable hf.bound).ofReal.const_mul _
+  obtain ⟨C,hC⟩ := hf.bound
+  exact (hi.bdd_mul (c := C) hf.meas.aestronglyMeasurable (ae_of_all _ hC)).ofReal.const_mul _
 
 theorem Positive.two (h : Positive μ) (hf : P.Half f) (hg : P.Half g) (z : ℂ) :
     0 ≤ conj z * z * (P.pair μ f f : ℂ) + conj z * (P.pair μ f g : ℂ) +
@@ -64,12 +65,12 @@ theorem Positive.two (h : Positive μ) (hf : P.Half f) (hg : P.Half g) (z : ℂ)
     ring
   simp_rw [he]
   erw [integral_add ((h₁.add h₂).add h₃) h₄,integral_add (h₁.add h₂) h₃,integral_add h₁ h₂]
-  simp only [Pi.add_apply,integral_const_mul,integral_complex_ofReal,one_mul,pair]
+  simp only [integral_const_mul,integral_complex_ofReal,one_mul,pair]
 
 theorem Positive.schwarz (h : Positive μ) (hf : P.Half f) (hg : P.Half g) :
     P.pair μ f g ^ 2 ≤ P.pair μ f f * P.pair μ g g := by
   have hi := (Complex.nonneg_iff.mp (h.two hf hg Complex.I)).2
-  simp [Complex.mul_im,Complex.mul_re] at hi
+  simp [Complex.mul_im] at hi
   have hsym : P.pair μ f g = P.pair μ g f := by linarith
   have hq (x : ℝ) : 0 ≤ P.pair μ f f * (x*x) + (2*P.pair μ f g) * x + P.pair μ g g := by
     have ht := (Complex.nonneg_iff.mp (h.two hf hg x)).1

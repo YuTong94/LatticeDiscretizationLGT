@@ -30,6 +30,7 @@ theorem RegularTest.ray_congr (h : F =ᶠ[𝓝 0] G) (m : ℕ) :
 def SameGradient (F G : Row J → ℝ) :=
   ∀ i, partialD i F =ᶠ[𝓝 0] partialD i G
 
+omit [Fintype J] in
 theorem SameGradient.of_eq (h : F =ᶠ[𝓝 0] G) : SameGradient F G := by
   intro i
   filter_upwards [show fderiv ℝ F =ᶠ[𝓝 0] fderiv ℝ G from h.fderiv] with x hx
@@ -71,7 +72,7 @@ theorem contribution_congr (w : PairWord J L (n+1))
 
 theorem empty_sum (v : ℕ → Row J → ℝ) (m d : ℕ) :
     (∑ w : PairWord J 5 0, contribution v (v m) m w d) = if d = m then v m 0 else 0 := by
-  simp [Fintype.sum_unique,contribution,degree,attachments,act,factor]
+  simp [contribution,degree,attachments,act,factor]
 
 end PairWord
 
@@ -109,7 +110,7 @@ theorem Perturbation.triangular (h : Perturbation v 5 9 C D) (anchor : J → X)
     rw [sum_range_succ',empty_sum,add_comm]
   have hm : d < 5 := by omega
   simp_rw [he]
-  rw [sum_add_distrib,sum_ite_eq,if_pos (mem_range.mpr hm)]
+  rw [sum_add_distrib,sum_ite_eq,ite_eq_left (mem_range.mpr hm)]
   unfold loopSource
   rw [sum_comm (s := univ)]
   refine congrArg (_ + ·) (sum_congr rfl fun m _ => ?_)

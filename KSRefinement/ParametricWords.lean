@@ -39,7 +39,7 @@ def WordFamily (n : ℕ) (U : P → E → Links) (p : P) :=
 variable {u v : P → E → SU2} {U : P → E → Links} {p : P}
 
 theorem WordLink.const {w : P → SU2} (h : ContinuousAt w p) : WordLink n (fun y (_ : E) => w y) p :=
-  Parametric.const (continuous_subtype_val.continuousAt.comp h)
+  Parametric.const (continuous_subtypeVal.continuousAt.comp h)
 
 theorem WordLink.mul (hu : WordLink n u p) (hv : WordLink n v p) :
     WordLink n (fun y t => u y t * v y t) p :=

@@ -46,9 +46,9 @@ theorem quadratic_child (S : Schedule) (k m i : ℕ) (x : LogField) (z : Site) :
 theorem quadratic_block (S : Schedule) (k m i : ℕ) {x : LogField} (hx : Independent x) :
     tangentBlock S.c k m i S.positive principal (S.quadratic m) x =
       form S.positive 0 Cover.radius 2 (S.quadratic (m+k)) (fun _ => periodicProbe i x) := by
-  rw [tangent_children,show principal.ell = 0 from rfl,Nat.cast_zero,sub_zero,
+  erw [tangent_children,show principal.ell = 0 from rfl,Nat.cast_zero,sub_zero,
     Real.rpow_one,quadratic_probe S (m+k) i hx]
-  simp only [quadratic_child]
+  simp only [Trial.principal,quadratic_child]
   rw [sum_comm,mul_sum]
   refine sum_congr rfl fun a _ => ?_
   rw [pow_add,← Nat.cast_ofNat (R := ℝ) (n := 2),← Nat.cast_pow]

@@ -25,7 +25,7 @@ theorem forward_lower (hu : Q.near U)
     (h : InteriorError (finePos N T k) (Flat.position z) R η D
       (Q.forward m U v - Q.forward m U u)) :
     InteriorError (finePos N T k) (Flat.position z) R η (2*(Q.d.inverse*D)) (v-u) := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have h₁ := (Q.center_control hu m).2
   have h₂ := h₁.level Q.d.window
   have hc : LevelChart (finePos N T k) (Q.root m U 0) (Q.root m U 0)⁻¹ (Q.forward m U)
@@ -50,7 +50,7 @@ theorem inner_buffer : Q.innerRadius < Q.bufferRadius := by
 
 theorem forward_shift (hu : Q.near U) (m : ℕ) (v : Source N T k → ℝ) :
     Q.forward m U (Q.shiftInput m U v) = trimBox Q.P.u v := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   exact ((Q.center_control hu m).2.solve Q.d.window
     ((trimBox_strict Q.P.cutoff v).trans Q.P.top.room)).2.1
 

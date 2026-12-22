@@ -26,11 +26,11 @@ theorem matDir_mul [Fintype J] {M : E → Matrix I J ℝ} {N : E → Matrix J K 
     (g : ∀ j k, DifferentiableAt ℝ (fun y => N y j k) x) (u : E) :
     matDir (fun y => M y * N y) u x = M x * matDir N u x + matDir M u x * N x := by
   ext i k
-  have he := (HasFDerivAt.sum (u := univ) fun j _ =>
-    (h i j).hasFDerivAt.mul (g j k).hasFDerivAt).fderiv
-  simp only [matDir,Matrix.of_apply,fixedDir,Matrix.mul_apply,Matrix.add_apply,he,
-    ContinuousLinearMap.sum_apply,ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.smul_apply,smul_eq_mul,← sum_add_distrib]
+  have he := (HasFDerivAt.fun_sum (u := univ) fun j _ =>
+    (h i j).hasFDerivAt.fun_mul (g j k).hasFDerivAt).fderiv
+  simp only [matDir,Matrix.of_apply,fixedDir,Matrix.mul_apply,Matrix.add_apply,
+    he,_root_.sum_apply,_root_.add_apply,_root_.smul_apply,smul_eq_mul,
+    ← sum_add_distrib]
   exact sum_congr rfl fun j _ => by ring
 
 variable [Fintype I] [DecidableEq I] {M : E → Matrix I I ℝ}
@@ -57,7 +57,7 @@ theorem matDir_inv (hs : ∀ i j, ContDiffAt ℝ (↑(1 : ℕ)) (fun y => M y i 
     (fun i j => (inv_smooth_entry hs hi i j).differentiableAt (by simp))] at h
   have h0 : matDir (fun _ : E => (1 : Matrix I I ℝ)) u x = 0 := by
     ext
-    simp [matDir,fixedDir,fderiv_const]
+    simp [matDir,fixedDir]
   rw [h0] at h
   have hh := congrArg (fun U => (M x)⁻¹ * U) h
   simp only [Matrix.mul_add,← Matrix.mul_assoc,Matrix.nonsing_inv_mul _

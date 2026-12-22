@@ -32,7 +32,7 @@ theorem magnetic_base (U : Config N) : magnetic (base U) = energy U := by
   rfl
 
 theorem quat_cyclic (a b : Quat) : (a*b).re = (b*a).re := by
-  rw [Quaternion.mul_re,Quaternion.mul_re]
+  rw [Quaternion.re_mul,Quaternion.re_mul]
   ring
 
 theorem right_pair (a b c : Quat) : ⟪a*b,c⟫ = ⟪c*star b,a⟫ := by
@@ -51,7 +51,7 @@ theorem pair_deriv {A B C D : ℝ → Quat} {a b c d : Quat} {t : ℝ}
     (hc : HasDerivAt C c t) (hd : HasDerivAt D d t) :
     HasDerivAt (fun u => ⟪A u * B u,D u * C u⟫)
       (variation (A t) (B t) (C t) (D t) a b c d) t := by
-  have he := (ha.mul hb).inner ℝ (hd.mul hc)
+  have he := (ha.fun_mul hb).inner ℝ (hd.fun_mul hc)
   rw [inner_add_right,inner_add_left,real_inner_comm (d*C t),
     real_inner_comm (D t*c),right_pair a,left_pair (A t) b,
     right_pair d,left_pair (D t) c,add_comm (⟪A t * B t * star (C t),d⟫),add_comm] at he
@@ -85,7 +85,7 @@ theorem magnetic_deriv {F : ℝ → Frame N} {t : ℝ}
     (hf : ∀ e, HasDerivAt (fun u => F u e) (Y e) t) :
     HasDerivAt (fun u => magnetic (F u)) (-innerSum (staple (F t)) Y) t := by
   rw [← regroup,← sum_neg_distrib]
-  exact HasDerivAt.sum fun x _ => (pair_deriv (hf (x,0)) (hf (x+axis 0,1))
+  exact HasDerivAt.fun_sum fun x _ => (pair_deriv (hf (x,0)) (hf (x+axis 0,1))
     (hf (x+axis 1,0)) (hf (x,1))).const_sub 1
 
 end KS.Microscopic.Path

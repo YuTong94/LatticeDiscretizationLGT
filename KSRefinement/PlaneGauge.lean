@@ -29,7 +29,7 @@ theorem char_step (θ : Momentum) (x : Site) (j : Dir) :
     character (center θ) (step x j) = character (center θ) x * Tent.phase (θ j) := by
   rw [step,character_add]
   congr 1
-  simp [character,Pi.single_apply,apply_ite (fun a : ℤ => _ ^ a),center,Tent.phase]
+  simp [character,Pi.single_apply,center,Tent.phase]
 
 theorem testGrad_eq (θ : Momentum) (b : Edge) :
     testGrad θ b = character (center θ) (step b.1 b.2) - character (center θ) b.1 := by
@@ -53,8 +53,8 @@ theorem spike_coeff (x y : Site) :
 theorem grad_coeff (x : Site) (b : Edge) :
     avg (fun θ => character (center θ) (-x) * testGrad θ b) = (grad (spike x) b:ℂ) := by
   simp only [testGrad_eq,mul_sub]
-  rw [avg_sub ((char_continuous _).mul (char_continuous _))
-    ((char_continuous _).mul (char_continuous _)),spike_coeff,spike_coeff,
+  rw [avg_sub ((char_continuous _).fun_mul (char_continuous _))
+    ((char_continuous _).fun_mul (char_continuous _)),spike_coeff,spike_coeff,
     grad,Complex.ofReal_sub]
 
 theorem gradient_test {w : Field} {A : Momentum → ℂ} (hw : Summable w)
@@ -100,7 +100,7 @@ theorem WaveGauge.gauge (hw : WaveGauge T) (hs : ∀ a, Summable (T a)) : GaugeR
   let A : Field := fun a => ∑' b, T a b * grad (spike y) b
   have hh (a) : HasSum (fun b => T a b * grad (spike y) b) (A a) := by
     apply Summable.hasSum
-    refine Summable.of_norm_bounded _ ((hs a).norm.mul_right 2) ?_
+    refine Summable.of_norm_bounded ((hs a).norm.mul_right 2) ?_
     intro b
     rw [norm_mul]
     apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)

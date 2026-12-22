@@ -85,7 +85,6 @@ theorem fine_injective (N T k : ℕ) [NeZero N] [NeZero T] :
   have hr (a : Source N T k) : toSite (fineTag a).1 = offset (2^k) (site a.1.val.1) :=
     (as_residue hs _).choose_spec
   have ho := congrArg (fun p => toSite p.1) hb
-  dsimp only at ho
   rw [hr,hr] at ho
   have hc (x : Site) : project (N*2^k) (T*2^k) x =
       project _ _ ((2^k:ℕ) • cell (2^k) x) + project _ _ (offset (2^k) x) := by

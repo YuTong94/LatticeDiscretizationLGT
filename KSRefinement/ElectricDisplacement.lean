@@ -43,7 +43,7 @@ theorem disp_derivative (n : ℕ) (ht : 0 ≤ t) :
     exact distance_le hG _ _
   have h := Q.monotone ht (f := -unitWave (hf.generator G))
     (g := (c:ℂ) • unitWave (distancePower n)) hh (both 1 1)
-  simp only [map_neg,map_smul,ContinuousMap.neg_apply,ContinuousMap.smul_apply,smul_eq_mul,
+  simp only [map_neg,map_smul,_root_.neg_apply,_root_.smul_apply,smul_eq_mul,
     Complex.mul_re,Complex.neg_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero] at h
   exact h
 
@@ -55,7 +55,7 @@ theorem disp_le (m : ℕ) (ht : 0 ≤ t) :
     let u := fun s => ((n+1).factorial:ℝ) * (G*s)^(n+1)
     let u' := fun s => ((n+1).factorial:ℝ) * ((n+1:ℝ)*(G*s)^n*G)
     have hd (s : ℝ) : HasDerivAt u (u' s) s := by
-      simpa only [u,u',Nat.cast_succ,Nat.add_sub_cancel,mul_one] using
+      simpa only [u,u',Nat.cast_succ,Nat.add_sub_cancel,mul_one] using!
         ((((hasDerivAt_id' s).const_mul G).pow (n+1)).const_mul ((n+1).factorial:ℝ))
     choose! d hd' hb using fun s hs => Q.disp_derivative n (t := s) hs
     have hc (s : ℝ) (hs : 0 ≤ s) : 0 ≤ u' s - d s := by
@@ -65,7 +65,7 @@ theorem disp_le (m : ℕ) (ht : 0 ≤ t) :
       rw [Nat.factorial_succ,Nat.cast_mul,Nat.cast_succ]
       ring
     have h := along_mono (fun s hs => (hd s).hasDerivWithinAt.sub (hd' s hs)) hc
-    have he := h left_mem_Ici ht ht
+    have he := h self_mem_Ici ht ht
     simpa [u,Q.disp_initial] using he
 
 theorem single_moment (n : ℕ) (ht : 0 < t) :

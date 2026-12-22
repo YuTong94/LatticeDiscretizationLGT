@@ -78,11 +78,11 @@ theorem LinkBox.transfer (h : LinkBox d) {μ : Measure (I → SU2)}
   have hw := h.array_integral B (hr.indicator hm)
   rw [setLIntegral_indicator hm,inter_eq_self_of_subset_left (hin.trans hs)] at hw
   rw [he e hm hin,hw]
-  refine setLIntegral_congr_fun measurableSet_ball (Filter.Eventually.of_forall fun a ha => ?_)
+  refine setLIntegral_congr_fun measurableSet_ball (fun {a} ha => ?_)
   have hx := mem_ball_zero_iff.mp ha
   by_cases hu : linksAt B a ∈ e
   · rw [indicator_of_mem hu,indicator_of_mem hu,mul_one,ratioDensity,h.log_linksAt B hx,
       ← ENNReal.ofReal_mul (h.array_pos hx).le,mul_div_cancel₀ _ (h.array_pos hx).ne']
-  rw [indicator_of_not_mem hu,indicator_of_not_mem hu,mul_zero,mul_zero]
+  rw [indicator_of_notMem hu,indicator_of_notMem hu,mul_zero,mul_zero]
 
 end KS.Cube

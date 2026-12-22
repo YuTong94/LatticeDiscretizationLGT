@@ -32,7 +32,7 @@ theorem matrix_change (hd : 0 < D.det) (F : (Y → ℝ) → ℝ≥0∞) :
     (Function.Injective.injOn hi) F
   have ha : |(Matrix.toLin' D).toContinuousLinearMap.det| = D.det := by
     change |LinearMap.det (Matrix.toLin' D)| = _
-    rw [LinearMap.det_toLin',abs_of_pos hd]
+    rw [Matrix.toLin'_apply',Matrix.det_mulVecLin,abs_of_pos hd]
   rwa [image_univ_of_surjective hs,Measure.restrict_univ,ha] at he
 
 namespace NormalCoords
@@ -53,7 +53,7 @@ theorem window_integral (ht : t ≠ 0) (hb : MeasurableSet b) :
   by_cases hv : D *ᵥ v ∈ b
   · rw [indicator_of_mem (show v ∈ D.mulVec ⁻¹' b from hv),indicator_of_mem hv,
       h.density,ENNReal.ofReal_mul h.positive.le]
-  rw [indicator_of_not_mem (show v ∉ D.mulVec ⁻¹' b from hv),indicator_of_not_mem hv,mul_zero]
+  rw [indicator_of_notMem (show v ∉ D.mulVec ⁻¹' b from hv),indicator_of_notMem hv,mul_zero]
 
 theorem integrate [DecidableEq X] (right : L * normal L = 1)
     (ht : t ≠ 0) (hb : MeasurableSet b) {U : (X → ℝ) → ℝ≥0∞} (hu : Measurable U) :

@@ -48,7 +48,7 @@ theorem mul (h : Pair P R b c d) (k : Pair Q H b' c' d) :
     Pair (P*Q) (R*H) (b*b') (c*b'+b*c') d := by
   refine ⟨(norm_mul_le ..).trans (mul_le_mul h.left k.left (norm_nonneg _) h.pos),
     (norm_mul_le ..).trans (mul_le_mul h.right k.right (norm_nonneg _) h.pos),?_⟩
-  rw [show P*Q-R*H = (P-R)*Q+R*(Q-H) by noncomm_ring,add_mul,
+  rw [show P*Q-R*H = (P-R)*Q+R*(Q-H) by rw [sub_mul,mul_sub,sub_add_sub_cancel],add_mul,
     mul_right_comm c b' d,mul_assoc b]
   exact (norm_add_le ..).trans (add_le_add
     ((norm_mul_le ..).trans (mul_le_mul h.sub k.left (norm_nonneg _) h.times))
@@ -56,7 +56,7 @@ theorem mul (h : Pair P R b c d) (k : Pair Q H b' c' d) :
 
 theorem adj (h : Pair P R b c d) : Pair (star P) (star R) b c d := by
   exact ⟨(norm_star _).trans_le h.left,(norm_star _).trans_le h.right,
-    by rw [← star_sub,norm_star]; exact h.sub⟩
+    (congrArg norm (star_sub P R).symm).trans_le ((norm_star _).trans_le h.sub)⟩
 
 theorem scale (h : Pair P R b c d) {a : ℝ} (ha : |a| ≤ r) :
     Pair (a • P) (a • R) (r*b) (r*c) d := by
@@ -67,7 +67,8 @@ theorem scale (h : Pair P R b c d) {a : ℝ} (ha : |a| ≤ r) :
   · refine (norm_smul a R).trans_le ?_
     rw [Real.norm_eq_abs]
     exact mul_le_mul ha h.right (norm_nonneg _) ((abs_nonneg a).trans ha)
-  rw [← smul_sub,norm_smul,Real.norm_eq_abs,mul_assoc]
+  refine (congrArg norm (smul_sub a P R).symm).trans_le ((norm_smul a (P-R)).trans_le ?_)
+  rw [Real.norm_eq_abs,mul_assoc]
   exact mul_le_mul ha h.sub (norm_nonneg _) ((abs_nonneg a).trans ha)
 
 theorem reindex (h : Pair P R b c d) (l : Link N → Link N) :

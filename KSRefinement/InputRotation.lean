@@ -32,7 +32,7 @@ theorem shift_limit : Tendsto (Q.shiftInput m U) (𝓝 0) (𝓝 0) := by
   simpa only [sub_self] using h.input_limit.sub_const (Q.center m U)
 
 theorem inverse : Q.shiftInput m W ∘ (Φ).op =ᶠ[𝓝 0] (Φ).op ∘ Q.shiftInput m U := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hb := (Q.center_control h.right m).2.coordinates
   have ht {r : ℝ} (hr : 0 < r) := small_pair (N := N) (T := T) (k := k) (g := g) hr
   filter_upwards [h.shift_limit.eventually h.forward,

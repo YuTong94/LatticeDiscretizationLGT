@@ -12,6 +12,7 @@ variable {I J Z : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
   [PseudoMetricSpace Z] {p : I → Z} {q : J → Z} {η θ C A : ℝ} {z : Z}
   {F : (J → ℝ) → ℝ} {G : (I → ℝ) → J → ℝ} {x : I → ℝ}
 
+omit [Fintype I] in
 theorem first_chain (hF : DifferentiableAt ℝ F (G x)) (hG : DifferentiableAt ℝ G x)
     (hh : ExpRows p q η C (jacobian G x)ᵀ)
     (ha : 0 ≤ A) (hη : 0 ≤ η) (hθ : 0 ≤ θ)
@@ -56,6 +57,6 @@ theorem clippedRoot_first (S : Schedule) (A : Interaction S) (hA : A.Regular) :
   refine ⟨he.1,fun i x => ?_⟩
   have hu := he.2 x (fun _ => unit i) 0 i rfl
   simpa only [Shell.partialD,iteratedFDeriv_one_apply,Real.norm_eq_abs,unit_norm,
-    Finset.prod_const_one,mul_one] using hu
+    Finset.prod_const_one,mul_one] using! hu
 
 end KS.Flat

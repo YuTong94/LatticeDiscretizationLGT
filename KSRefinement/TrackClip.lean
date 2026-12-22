@@ -74,7 +74,7 @@ theorem terminal_smooth (U : Config N) (n : ℕ) :
   apply contDiff_pi.mpr
   intro e
   have hc : ContDiff ℝ n (fun x : Angular N => colors x e) :=
-    contDiff_pi.mpr fun i => contDiff_apply ℝ ℝ (e,i)
+    contDiff_pi.mpr fun i => contDiff_apply ℝ (fun _ => ℝ) (e,i)
   have hr : ContDiff ℝ n (fun y => (Cube.rotate y : Quat)) :=
     contDiff_iff_contDiffAt.mpr (Flat.rotate_smooth n)
   exact (hr.comp hc).mul contDiff_const

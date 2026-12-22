@@ -33,14 +33,14 @@ theorem loop_continuous (z : Site) (e : Edge) : Continuous (fun U => loop z U e)
 
 theorem color_continuous (z : Site) (e : Component) : Continuous (color z e) :=
   (component_smooth e.2 0).continuous.comp
-    (continuous_subtype_val.comp (loop_continuous z e.1))
+    (continuous_subtypeVal.comp (loop_continuous z e.1))
 
 theorem density_continuous {μ : ℝ} (hm : 0 < μ) {k : ℕ} (v : Coeff Component k) (z : Site) :
     Continuous (density μ v z) := by
   obtain ⟨b,hb,h⟩ := majorant hm v []
   refine continuous_tsum (f := fun x U => summand μ v z [] U x) ?_ hb fun x U => h z U x
   intro x
-  exact continuous_const.mul (continuous_finset_prod Finset.univ (fun i _ => color_continuous z (x i)))
+  exact continuous_const.mul (continuous_finsetProd Finset.univ (fun i _ => color_continuous z (x i)))
 
 end KS.Axial
 namespace KS.Trial
@@ -52,11 +52,11 @@ local instance : Fintype (Degree 5) := Fintype.ofFinite _
 
 theorem root_continuous (hm : 0 < μ) (t : ℝ) (v : Jets) (z : Site) :
     Continuous (fun U => root μ t U v z) :=
-  continuous_finset_sum _ (fun d _ => continuous_const.mul (density_continuous hm (v d) z))
+  continuous_finsetSum _ (fun d _ => continuous_const.mul (density_continuous hm (v d) z))
 
 theorem action_continuous (hm : 0 < μ) (t : ℝ) (v : Jets) :
     Continuous (fun U : SpaceTime N T => action μ t U v) :=
-  continuous_finset_sum _ (fun z _ =>
+  continuous_finsetSum _ (fun z _ =>
     (root_continuous hm t v (Grid.site z)).comp Grid.continuous_lift)
 
 theorem logDensity_continuous (hm : 0 < μ) (ρ : ℝ) (i : ℕ) (v : Jets) :

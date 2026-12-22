@@ -48,13 +48,13 @@ theorem far_face :
   change star (U x j : Quat) * half (embed U) x i j * star (U (x+axis j) i : Quat) =
     star (U x j : Quat) * (half (embed U) x i j *
       (star (U (x+axis j) i : Quat) * star (U x j : Quat))) * (U x j : Quat)
-  simp only [mul_assoc,unitary.star_mul_self_of_mem (U x j).property,mul_one]
+  simp only [mul_assoc,Unitary.star_mul_self_of_mem (U x j).property,mul_one]
 
 theorem staple_face : (staple (embed U) x i j * star (U x i : Quat)).im =
     carry (U (x-axis j) j)⁻¹ (face U (x-axis j) i j).im - (face U x i j).im := by
   have he := far_face U (x-axis j) i j
   rw [sub_add_cancel] at he
-  rw [staple,add_mul,near_face,he,Quaternion.add_im,Quaternion.star_im,carry_im,add_comm,← sub_eq_add_neg]
+  rw [staple,add_mul,near_face,he,Quaternion.im_add,Quaternion.im_star,carry_im,add_comm,← sub_eq_add_neg]
 
 abbrev Section (N : ℕ) := Vertex N → Quat
 
@@ -75,8 +75,8 @@ theorem force_X : force U (x,0) = speedX U x * (U x 0 : Quat) := by
 
 theorem force_Y : force U (x,1) = speedY U x * (U x 1 : Quat) := by
   change staple (embed U) x 1 0 - ⟪(U x 1:Quat),staple (embed U) x 1 0⟫ • (U x 1:Quat) = _
-  rw [project_left,staple_face,face_flip U _ 0 1,face_flip U _ 0 1,Quaternion.star_im,
-    Quaternion.star_im,carry_neg,neg_sub_neg]
+  rw [project_left,staple_face,face_flip U _ 0 1,face_flip U _ 0 1,Quaternion.im_star,
+    Quaternion.im_star,carry_neg,neg_sub_neg]
   rfl
 
 end KS.WilsonHeat

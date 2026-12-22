@@ -36,7 +36,7 @@ theorem channel_mass (hc : Short c) (hN : 0 < N) (u : Alias N) (i : Dir) (t : Ti
 theorem root_sum (hc : Short c) (hN : 0 < N) (ha : Tempered A)
     (u : Alias N) (i : Dir) : HasSum (fun b => A b • channel N c b (site 0 u) i)
       (signal N c A (site 0 u) i) := by
-  refine Summable.hasSum (Summable.of_norm_bounded _
+  refine Summable.hasSum (Summable.of_norm_bounded
     ((ha.summable (exponent_pos hc.1)).mul_left (curveCost c)) fun b => ?_)
   refine (norm_smul (A b) (channel N c b (site 0 u) i)).le.trans ?_
   rw [Real.norm_eq_abs,Cover.damped,mul_left_comm (curveCost c)]

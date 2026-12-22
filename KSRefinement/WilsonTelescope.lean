@@ -60,7 +60,7 @@ theorem telescope (s : Slot) :
       (N:ℝ) * (patch x f s - f (channel s) x) := by
   rcases s with ⟨⟨a,b,i⟩,c⟩
   rw [Fintype.sum_bool,diff_apply,diff_apply,move_apply,move_apply,move_apply,move_apply,patch_apply]
-  cases a <;> cases b <;> simp [used,next,leg,offset,base,dir,sub_eq_add_neg,add_comm,add_assoc,
+  cases a <;> cases b <;> simp [used,next,leg,offset,base,dir,sub_eq_add_neg,add_comm,
     add_left_comm]
   ring
 

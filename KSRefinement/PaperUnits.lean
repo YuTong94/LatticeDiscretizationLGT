@@ -41,7 +41,7 @@ private theorem evolve_smul (K : Heat N G a) (c : ℝ) (f : Wave N) (t : ℝ) (U
     evolve K.kernel (c • f) t U = c • evolve K.kernel f t U := by
   by_cases ht : t = 0
   · simp [evolve,ht]
-  simp only [evolve,if_neg ht,Pi.smul_apply,mul_smul_comm,integral_smul]
+  simp only [evolve,ite_eq_right ht,Pi.smul_apply,mul_smul_comm,integral_smul]
 
 /-- Change the clock on the continuous heat kernel, including the
 right derivative at the identity semigroup element. -/

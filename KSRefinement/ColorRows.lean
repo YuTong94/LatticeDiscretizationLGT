@@ -37,7 +37,7 @@ private theorem color_mass {P : Edge → Edge → ℝ} {b : Edge → ℝ} {A : �
     apply collapse (c := i.2)
     · intro j hj
       simp [f,color,hj]
-    simpa only [f,color,if_true] using h.summable.hasSum
+    simpa only [f,color,ite_true] using h.summable.hasSum
   exact ⟨fun _ => mul_nonneg (hb _) (abs_nonneg _),hh.summable,hh.tsum_eq.trans_le h.bound⟩
 
 theorem color_bound {P : Edge → Edge → ℝ} {μ n C : ℝ}
@@ -56,8 +56,7 @@ theorem color_compose {P Q R : Edge → Edge → ℝ}
     HasSum (fun e => color P i e * color Q e j) (color R i j) := by
   refine collapse (c := i.2) (fun e he => by simp [color,he]) ?_
   by_cases he : i.2 = j.2
-  · simpa only [color,he,if_true] using h i.1 j.1
+  · simpa only [color,he,ite_true] using h i.1 j.1
   simp [color,he]
-  exact hasSum_zero
 
 end KS.Cover

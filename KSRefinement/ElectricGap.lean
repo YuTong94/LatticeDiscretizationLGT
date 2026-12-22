@@ -32,7 +32,7 @@ theorem exists_word {p q : core N} {d : ℕ} (hq : q.val ∈ F N d) (hn : ⟪p,q
   apply hn
   exact span_cut (P := fun q => ⟪p,q⟫_ℂ = 0) h (inner_zero_right _)
     (fun a b ha hb => by simp only [inner_add_right,ha,hb,add_zero])
-    (fun c q hq => by simp only [inner_smul_right,hq,mul_zero]) q hq
+    (fun c q hq => by rw [inner_smul_right p q c,hq,mul_zero]) q hq
 
 theorem K_nil (G : ℝ) : K (N := N) G (basisWord []) = 0 := by
   apply rep_inj
@@ -58,7 +58,7 @@ theorem eigen_cost {G r : ℝ} {p : core N} {n : ℕ}
       by_contra h
       exact Nat.find_min hex (lt_of_lt_of_le (Nat.sub_lt (by simp) one_pos) hw)
         ⟨_,lower_degree G _,h⟩
-  rw [inner_sub_right, ← K_symmetric G, he, inner_smul_left, inner_smul_right,
+  rw [inner_sub_right, ← K_symmetric G, he, inner_smul_left p _ (r : ℂ), inner_smul_right p _ (cost G w : ℂ),
     Complex.conj_ofReal] at hlow
   exact Complex.ofReal_injective (mul_right_cancel₀ hw' (sub_eq_zero.mp hlow))
 
@@ -78,7 +78,7 @@ private theorem bounds {P : Submodule ℂ (core N)} [FiniteDimensional ℂ P] {G
   obtain ⟨h₁,h₂⟩ := cost_bounds hG w
   exact ⟨le_trans (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr hm') (by positivity)) h₁,
     h₂.trans (mul_le_mul (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr hw) (by positivity))
-      (add_le_add_right (Nat.cast_le.mpr hw) _) (by positivity) (by positivity))⟩
+      (add_le_add_left (Nat.cast_le.mpr hw) _) (by positivity) (by positivity))⟩
 
 theorem high {G : ℝ} (hG : 0 < G) (m : ℕ) (p : core N) (hp : p.val ∈ (F N m)ᗮ) :
     G/8 * m * ‖p.val‖^2 ≤ (⟪p.val,(K G p).val⟫_ℂ).re := by

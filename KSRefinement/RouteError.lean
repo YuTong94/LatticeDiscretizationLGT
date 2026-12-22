@@ -70,7 +70,7 @@ theorem JointSize.drift_step (hj : j < R.J) (h : StepControl hA k s C μ)
   have H := scales hj.le
   have hp := a.small hj.le (lt_min h.radius zero_lt_one) hu
   have hb := step_bound hj h (hp.trans_le (min_le_left ..)) ρ z 0
-  simp only [map_zero,ContinuousLinearMap.zero_apply,sub_zero,norm_zero,add_zero] at hb
+  simp only [map_zero,sub_zero,norm_zero,add_zero] at hb
   have h₂ := H.quadratic_bound (C := K) (norm_nonneg p) (by rw [R.limit_power]; exact a.actual)
   rw [R.limit_power] at h₂
   have h₃ := (mul_le_mul_of_nonneg_left

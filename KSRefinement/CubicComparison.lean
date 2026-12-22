@@ -52,7 +52,7 @@ theorem cubic_comparison (S : Schedule) (k : ℕ) (hq : 0 < q) (hl : q < p)
       exact (hv i j l n y (hy.trans_le (min_le_left ..))).trans
         (mul_le_mul_of_nonneg_right (le_max_left ..) (by positivity))) x hx
   have hx' := hx.trans (half_lt_self hpos)
-  have he := iteratedFDeriv_add_apply' h.smooth ((h₂ x hx').lower hm).smooth
+  have he := fun_iteratedFDeriv_add_apply h.smooth ((h₂ x hx').lower hm).smooth
   simp only [sub_add_cancel] at he
   change ‖iteratedFDeriv ℝ k f₁ x - iteratedFDeriv ℝ k f₂ x‖ ≤ C * w i * _
   rw [he,add_sub_cancel_right,S.rate_eq]

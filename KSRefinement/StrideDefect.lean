@@ -32,10 +32,10 @@ theorem defect_eq (hn : N = M*m) (a : Vertex N) (f : SpatialHeat.Field N) :
 
 theorem two_diff (a : Vertex N) (f : SpatialHeat.Field N) :
     diff a (diff (-a) f) = -((N:ℝ)^2 • line a f) := by
-  rw [line_eq,ContinuousLinearMap.neg_apply,smul_neg,neg_neg]
+  rw [line_eq,_root_.neg_apply,smul_neg,neg_neg]
   change (diff a * diff (-a) : Op N) f = _
   simp only [diff,smul_mul_assoc,mul_smul_comm,smul_smul,sq,
-    ContinuousLinearMap.smul_apply]
+    _root_.smul_apply]
 
 theorem two_norm (a : Vertex N) (f : SpatialHeat.Field N) :
     ‖diff a (diff (-a) f)‖ = (N:ℝ)^2*‖line a f‖ := by
@@ -65,6 +65,5 @@ theorem defect_high (hn : N = M*m) (a : Vertex N) (f : SpatialHeat.Field N) :
   rw [he,mesh]
   apply le_of_eq
   field_simp
-  ring
 
 end KS.SpatialHeat

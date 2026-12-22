@@ -41,7 +41,7 @@ theorem forcing (d : Degree 5) (hd : ¬ d.Gaussian)
   obtain ⟨R, hR, bound⟩ := J.uniform
   obtain ⟨L, hL, lip⟩ := h.lipschitz d hd R hR
   let B := {e : Degree 5 // e.Earlier d}
-  letI := Fintype.ofFinite B
+  let := Fintype.ofFinite B
   let A : B → ℝ := fun e => Classical.choose (lower e.val e.property)
   have hA (e : B) : 0 ≤ A e := (Classical.choose_spec (lower e.val e.property)).1
   have hsum : 0 ≤ ∑ e, A e := sum_nonneg fun e _ => hA e

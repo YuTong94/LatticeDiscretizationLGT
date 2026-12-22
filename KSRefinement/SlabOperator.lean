@@ -25,8 +25,8 @@ omit [NeZero N] in
     complexify hc U = (f U : ℂ) := rfl
 
 theorem Regular.op_cont (h : Regular f) (G a : ℝ) : Continuous (operator G a f) :=
-  (continuous_const.mul (continuous_finset_sum _ fun e _ =>
-    continuous_finset_sum _ fun j _ => h.second e j)).add ((potential_cont _ _).mul h.cont)
+  (continuous_const.mul (continuous_finsetSum _ fun e _ =>
+    continuous_finsetSum _ fun j _ => h.second e j)).add ((potential_cont _ _).mul h.cont)
 
 omit [NeZero N] in
 theorem Regular.first_complex (h : Regular f) (e : Link N) (j : Fin 3) :
@@ -63,7 +63,7 @@ def cutoffTerm (G : ℝ) (χ L : Config N → ℝ) (e : Link N) (U : Config N) :
 omit [NeZero N] in
 theorem cutoffTerm_cont {χ L : Config N → ℝ} (h : Regular χ) (k : Regular L)
     (G : ℝ) (e : Link N) : Continuous (cutoffTerm G χ L e) :=
-  (continuous_const.mul k.cont.rexp).mul (continuous_finset_sum _ fun j _ =>
+  (continuous_const.mul k.cont.rexp).mul (continuous_finsetSum _ fun j _ =>
     (h.second e j).add (continuous_const.mul ((h.first e j).mul (k.first e j))))
 
 theorem cutoff_operator {χ L : Config N → ℝ} (h : Regular χ) (k : Regular L)

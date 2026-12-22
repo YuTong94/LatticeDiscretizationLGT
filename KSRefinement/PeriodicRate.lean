@@ -41,7 +41,7 @@ theorem CoverControl.cubic_error (H : CoverControl Y) (hs : 0 < s) (hu : Subexpo
   have hk : d.k ≤ 13 := by omega
   have hc := (h m d.ell hl 0 (by simpa using hr.le)).2 i
   have hg := (hb m d.ell hl i 0 (by simpa using hs)).lower (show d.k ≤ 14 by omega)
-  have he := iteratedFDeriv_add_apply' (hc.lower hk).smooth hg.smooth
+  have he := fun_iteratedFDeriv_add_apply (hc.lower hk).smooth hg.smooth
   simp only [sub_add_cancel] at he
   rw [Assignment.coverJet,Assignment.cubicJet,he,add_sub_cancel_right]
   exact hc.estimate d.k hk
@@ -73,7 +73,7 @@ theorem CoverControl.normalized_rate (H : CoverControl Y) (hs : 0 < s) (hu : Sub
   refine ⟨C,hc,fun i j n => ?_⟩
   have h₁ : 1 ≤ (d.k.factorial:ℝ) := Nat.one_le_cast.mpr (Nat.factorial_pos _)
   simp only [Assignment.taylorForm]
-  rw [← smul_sub,norm_smul,
+  erw [← smul_sub,norm_smul,
     Real.norm_of_nonneg (by positivity : 0 ≤ (d.k.factorial:ℝ)⁻¹)]
   exact (mul_le_of_le_one_left (norm_nonneg _) (inv_le_one_of_one_le₀ h₁)).trans (hC i j n)
 

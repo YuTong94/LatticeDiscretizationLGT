@@ -60,7 +60,7 @@ theorem diagonal_control (hA : A.Regular) (hR : Q.R.Adequate) (n : ℕ) :
     exact (ha N T m U hu i w).add (hb N T m U hu i w) hn
   have he : Q.term m U j (.inl i) = fun _ => 0 := by
     funext y
-    simp only [term,Radii.globalTerm,Function.comp_apply,Radii.localTerm,Sum.elim_inl,if_neg hj]
+    simp only [term,Radii.globalTerm,Function.comp_apply,Radii.localTerm,Sum.elim_inl,ite_eq_right hj]
   rw [he]
   exact PointControl.zero
 

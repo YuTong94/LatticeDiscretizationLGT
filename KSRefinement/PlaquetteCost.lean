@@ -29,8 +29,8 @@ theorem gap_sq (p : SU2) : gap p ^ 2 = 2 * cost p := by
   have h := normSq_eq_one p
   rw [Quaternion.normSq_def'] at h
   rw [gap,sq,← Quaternion.normSq_eq_norm_mul_self,Quaternion.normSq_def',cost,normalizedTrace]
-  simp only [Quaternion.sub_re,Quaternion.one_re,Quaternion.sub_imI,Quaternion.one_imI,
-    Quaternion.sub_imJ,Quaternion.one_imJ,Quaternion.sub_imK,Quaternion.one_imK]
+  simp only [Quaternion.re_sub,Quaternion.re_one,Quaternion.imI_sub,Quaternion.imI_one,
+    Quaternion.imJ_sub,Quaternion.imJ_one,Quaternion.imK_sub,Quaternion.imK_one]
   linarith only [h]
 
 theorem gap_nonneg (p : SU2) : 0 ≤ gap p := norm_nonneg _

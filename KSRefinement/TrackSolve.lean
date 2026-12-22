@@ -53,7 +53,7 @@ def speed (X Y : Frame N) (s : ℝ) := if h : Window X Y s then h.exists.choose 
 def path (X Y : Frame N) (s : ℝ) := position X (speed X Y s)
 
 theorem Window.solves (h : Window X Y s) : Solves X Y s (speed X Y s) := by
-  rw [speed,dif_pos h]
+  rw [speed,dite_eq_left h]
   exact h.exists.choose_spec
 
 theorem Solves.bound (hp : Solves X Y s P) (h : Window X Y s) : ‖P‖ ≤ 5/256 := by

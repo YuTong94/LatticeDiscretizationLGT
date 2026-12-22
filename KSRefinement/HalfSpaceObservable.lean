@@ -29,7 +29,7 @@ theorem Positive.simple (h : Positive μ) (P : Plane)
     hf (g.measurableSet_fiber _)
   have ha (i : g.range) : P.Supported (A i) := by
     intro U V huv
-    simp only [A,Set.mem_setOf_eq,hs _ _ huv]
+    simp only [A,Set.mem_ofPred_eq,hs _ _ huv]
   obtain ⟨H⟩ := h P A hm ha
   let E (i j : g.range) := A i ∩ P.onGrid ⁻¹' A j
   have he (i j : g.range) : MeasurableSet (E i j) :=
@@ -38,22 +38,22 @@ theorem Positive.simple (h : Positive μ) (P : Plane)
   have hv (i j : g.range) : Integrable (v i j) μ :=
     (integrable_const _).indicator (he i j)
   have hi (i : g.range) : Integrable (fun U => ∑ j, v i j U) μ :=
-    integrable_finset_sum _ fun j _ => hv i j
+    integrable_finsetSum _ fun j _ => hv i j
   have hsum (U) : conj (g (f U)) * g (f (P.onGrid U)) = ∑ i, ∑ j, v i j U := by
     let b (V) : g.range := ⟨g (f V),g.mem_range_self _⟩
     rw [Finset.sum_eq_single_of_mem (b U) (Finset.mem_univ _)]
     · rw [Finset.sum_eq_single_of_mem (b (P.onGrid U)) (Finset.mem_univ _)]
       · unfold v
         rw [Set.indicator_of_mem (show U ∈ E (b U) (b (P.onGrid U)) from ⟨rfl,rfl⟩)]
-      · exact fun j _ hj => Set.indicator_of_not_mem (fun hu : U ∈ E (b U) j =>
+      · exact fun j _ hj => Set.indicator_of_notMem (fun hu : U ∈ E (b U) j =>
           hj (Subtype.ext (Eq.symm hu.2))) _
     exact fun i _ hi' => Finset.sum_eq_zero fun j _ =>
-      Set.indicator_of_not_mem (fun hu : U ∈ E i j => hi' (Subtype.ext (Eq.symm hu.1))) _
+      Set.indicator_of_notMem (fun hu : U ∈ E i j => hi' (Subtype.ext (Eq.symm hu.1))) _
   simp_rw [hsum]
-  rw [integral_finset_sum _ (fun i _ => hi i)]
+  rw [integral_finsetSum _ (fun i _ => hi i)]
   refine (H.quadratic (fun i => i.val)).trans_eq ?_
   refine Fintype.sum_congr _ _ fun i => ?_
-  rw [integral_finset_sum _ (fun j _ => hv i j)]
+  rw [integral_finsetSum _ (fun j _ => hv i j)]
   refine Fintype.sum_congr _ _ fun j => ?_
   unfold v
   rw [integral_indicator_const _ (he i j),Complex.real_smul,mul_comm]
@@ -95,7 +95,7 @@ theorem reflection_observable {N T n : ℕ} [NeZero N] [NeZero T] (M : Model N)
     (hn : 2 ≤ n) (P : Plane) (f : States N T n → ℂ)
     (hf : Measurable f) (hs : P.LocalTo f) {B : ℝ} (hb : ∀ U, ‖f U‖ ≤ B) :
     0 ≤ ∫ U, conj (f U) * f (P.onGrid U) ∂((M.lattice T).laws n).μ := by
-  letI := ((M.lattice T).laws n).prob
+  let := ((M.lattice T).laws n).prob
   exact (M.reflection_positive T hn).observable P f hf hs hb
 
 end KS.Model

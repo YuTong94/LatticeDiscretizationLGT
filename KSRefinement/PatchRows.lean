@@ -29,7 +29,7 @@ theorem penalty_patch (A : Interaction S) (hA : A.Regular) (k : ℕ)
   refine sum_le_sum fun j _ => ?_
   split
   · rename_i hi
-    have hr := hz.recenter (add_le_add_left hi.1.le R) le_rfl
+    have hr := hz.recenter (add_le_add_right hi.1.le R) le_rfl
     apply (h N T B B' hb hb' i hr m j).trans
     rw [dist_comm z]
     exact mul_le_mul_of_nonneg_left (exp_le_exp.mpr (by linarith only [hi.2])) (by positivity)

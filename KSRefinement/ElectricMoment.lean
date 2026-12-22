@@ -23,7 +23,7 @@ theorem electric_graph {d : ℕ} {f : Wave N} (hf : f ∈ space N d) (G : ℝ) :
   refine ⟨domain hf,?_⟩
   funext U
   change H G 0 f U = electric G f U
-  simp [electric_apply,H,potential]
+  simp [electric_apply,H]
 
 def ElectricMoments (G : ℝ) (M : ℝ → CF N →L[ℂ] ℂ) :=
   ∀ (w : Word N) (t : ℝ), 0 ≤ t →
@@ -35,7 +35,7 @@ variable {M L : ℝ → CF N →L[ℂ] ℂ}
 theorem sub (h : ElectricMoments G M) (k : ElectricMoments G L) :
     ElectricMoments G (M-L) := by
   intro w t ht
-  simpa only [Pi.sub_apply,ContinuousLinearMap.sub_apply,neg_sub_neg,neg_sub] using
+  simpa only [Pi.sub_apply,_root_.sub_apply,neg_sub_neg,neg_sub] using!
     (h w t ht).sub (k w t ht)
 
 private theorem scalar {u : ℝ → ℂ} {r : ℝ} (h₀ : u 0 = 0)
@@ -49,7 +49,7 @@ private theorem scalar {u : ℝ → ℂ} {r : ℝ} (h₀ : u 0 = 0)
     ring
   have he : f t = f 0 := by
     refine (convex_Ici (0:ℝ)).is_const_of_fderivWithin_eq_zero
-      (fun s hs => (hd s hs).differentiableWithinAt) ?_ ht left_mem_Ici
+      (fun s hs => (hd s hs).differentiableWithinAt) ?_ ht self_mem_Ici
     intro s hs
     rw [(hd s hs).hasFDerivWithinAt.fderivWithin (uniqueDiffOn_Ici _ _ hs)]
     ext

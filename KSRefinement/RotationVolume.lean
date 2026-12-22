@@ -25,7 +25,7 @@ theorem lintegral_op {I : Type} [Fintype I] (R : Rotation I) (F : (I → ℝ) �
     (Function.Injective.injOn hi) F
   have ha : |(Matrix.toLin' R.mat).toContinuousLinearMap.det| = 1 := by
     change |LinearMap.det (Matrix.toLin' R.mat)| = _
-    rw [LinearMap.det_toLin',hd]
+    rw [Matrix.toLin'_apply',Matrix.det_mulVecLin,hd]
   rw [image_univ_of_surjective hs] at he
   simpa only [Measure.restrict_univ,ha,ENNReal.ofReal_one,
     one_mul,R.mulVec] using he

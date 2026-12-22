@@ -38,7 +38,7 @@ theorem time_color (hd : P.dir = 0) (t : ZMod T) (x y : Vertex N) :
 
 theorem time_endpoint (hd : P.dir = 0) (t : ZMod T) :
     move P 0 0 t = move P 0 1 t + 1 ∧ move P 0 0 (t+1) = move P 0 1 t := by
-  simp only [move,hd,if_true]
+  simp only [move,hd,ite_true]
   push_cast
   constructor <;> ring
 
@@ -53,10 +53,10 @@ theorem time_slices (hd : P.dir = 0) (U : SpaceTime N T) (t : ZMod T) :
     (P.onGrid U).2 t = (U.2 (move P 0 1 t))⁻¹ := by
   constructor
   · funext x i
-    rw [← oriented_space,onGrid_apply,if_neg (by rw [hd]; exact Fin.succ_ne_zero _),
+    rw [← oriented_space,onGrid_apply,ite_eq_right (by rw [hd]; exact Fin.succ_ne_zero _),
       send_pair,time_loc P hd,oriented_space]
   funext x
-  rw [← oriented_time,onGrid_apply,if_pos hd.symm,send_pair,time_loc P hd,oriented_time]
+  rw [← oriented_time,onGrid_apply,ite_eq_left hd.symm,send_pair,time_loc P hd,oriented_time]
   rfl
 
 theorem time_local (hd : P.dir = 0) (h : EvenSizes N T) {j : ZMod T}
@@ -70,19 +70,19 @@ theorem time_local (hd : P.dir = 0) (h : EvenSizes N T) {j : ZMod T}
     funext x i
     rw [← oriented_space,← oriented_space V]
     apply hr'
-    simp only [inside,if_neg (show i.succ ≠ P.dir by rw [hd]; exact Fin.succ_ne_zero _)]
+    simp only [inside,ite_eq_right (show i.succ ≠ P.dir by rw [hd]; exact Fin.succ_ne_zero _)]
     exact Or.inl (hs x)
   have h₂ : U.1 (j+1) = V.1 (j+1) := by
     funext x i
     rw [← oriented_space,← oriented_space V]
     apply hr'
-    simp only [inside,if_neg (show i.succ ≠ P.dir by rw [hd]; exact Fin.succ_ne_zero _)]
+    simp only [inside,ite_eq_right (show i.succ ≠ P.dir by rw [hd]; exact Fin.succ_ne_zero _)]
     exact ht x
   have h₃ : U.2 j = V.2 j := by
     funext x
     rw [← oriented_time,← oriented_time V]
     apply hr'
-    simp only [inside,if_pos hd.symm]
+    simp only [inside,ite_eq_left hd.symm]
     exact hs x
   rw [slabPair,slabPair,h₁,h₂,h₃]
 
@@ -96,11 +96,9 @@ theorem time_factors (hd : P.dir = 0) (h : EvenSizes N T) {K : SlabKernel N}
   · intro j
     have hf := side_flip P h (j,(0:Vertex N))
     rw [send_pair,time_loc P hd] at hf
-    dsimp only
     rw [hf]
     cases side P (j,(0:Vertex N)) <;> simp
   · intro j hj U V hr
-    dsimp only
     rw [time_local P hd h hj U V hr]
   intro j U
   rw [grid_action]

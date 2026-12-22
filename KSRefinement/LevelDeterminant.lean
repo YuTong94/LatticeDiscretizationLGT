@@ -25,7 +25,7 @@ theorem ExpRows.det_pos (hh : ExpRows p p η (1/2) M) (hη : 0 ≤ η) :
   by_contra! h
   obtain ⟨t,ht,he⟩ := intermediate_value_Icc' (zero_le_one : (0:ℝ) ≤ 1) hc.continuousOn
     (show (0:ℝ) ∈ Icc (A 1).det (A 0).det by simp [A,h])
-  letI : PseudoMetricSpace X := PseudoMetricSpace.induced p inferInstance
+  let : PseudoMetricSpace X := PseudoMetricSpace.induced p inferInstance
   have hr : Rows η (1/2) (1-A t) := by
     intro i
     rw [show 1 - A t = -(t • M) by unfold A; abel]

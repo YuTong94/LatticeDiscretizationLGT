@@ -48,7 +48,7 @@ instance instCompactSpaceSU2 : CompactSpace SU2 := by
       have hn : Quaternion.normSq q = 1 := by
         rw [Quaternion.normSq_eq_norm_mul_self, h, one_mul]
       have hu : q ∈ unitary (Quaternion ℝ) := by
-        simp [unitary.mem_iff, Quaternion.star_mul_self, Quaternion.self_mul_star, hn]
+        simp [Unitary.mem_iff, Quaternion.star_mul_self, Quaternion.self_mul_star, hn]
       exact ⟨⟨q, hu⟩, rfl⟩
   rw [← isCompact_univ_iff, emb.isCompact_iff, Set.image_univ, hr]
   exact isCompact_sphere _ _
@@ -56,8 +56,8 @@ instance instCompactSpaceSU2 : CompactSpace SU2 := by
 instance instTopologicalGroupSU2 : IsTopologicalGroup SU2 where
   continuous_inv := by
     have hc : Continuous (fun q : SU2 => star (q : Quaternion ℝ)) :=
-      continuous_subtype_val.star
-    exact hc.subtype_mk fun q => unitary.star_mem q.property
+      continuous_subtypeVal.star
+    exact hc.subtype_mk fun q => Unitary.star_mem q.property
 
 private def wholeGroup : PositiveCompacts SU2 :=
   ⟨⟨Set.univ, isCompact_univ⟩, by simp⟩
@@ -132,7 +132,7 @@ private theorem continuous_factor (K : SlabKernel N) (hK : Continuous (Function.
 omit [NeZero N] in
 theorem continuous_slabWeight (K : SlabKernel N) (hK : Continuous (Function.uncurry K)) :
     Continuous (slabWeight (T := T) K) :=
-  continuous_finset_prod (f := fun j (x : SpaceTime N T) =>
+  continuous_finsetProd (f := fun j (x : SpaceTime N T) =>
     K (x.1 j) (gauge (x.2 j) (x.1 (j + 1)))) Finset.univ fun j _ =>
       continuous_factor K hK j
 
@@ -154,7 +154,7 @@ theorem slabWeight_gauge (K : SlabKernel N)
     slabWeight K (spacetimeGauge g x) = slabWeight K x := by
   unfold slabWeight
   refine Finset.prod_congr rfl fun j _ => ?_
-  simp only [spacetimeGauge, gauge_comp, inv_mul_cancel_right, mul_inv_cancel_right]
+  simp only [spacetimeGauge, gauge_comp, inv_mul_cancel_right]
   rw [← gauge_comp, hK]
 
 def slabPartition (T : ℕ) [NeZero T] (K : SlabKernel N) : ℝ≥0∞ :=

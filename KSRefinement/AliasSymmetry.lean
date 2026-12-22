@@ -13,6 +13,7 @@ noncomputable section
 namespace KS.Strip
 open Fiber Finset Real Metric
 open scoped ComplexConjugate
+open Fin.CommRing
 
 structure Relabel (N : ℕ) (u z : Point) where
   σ : Equiv.Perm (Alias N)
@@ -34,7 +35,6 @@ private theorem periodic_exp (hN : 0 < N) (rev : Bool) {a b : ℂ} {l : ℤ}
   · refine ⟨l,?_⟩
     rw [h,direction]; simp only [Bool.false_eq_true,↓reduceIte]
     field_simp
-    ring
   · refine ⟨-l,?_⟩
     simp only [h,direction,↓reduceIte,Int.cast_neg]
     field_simp

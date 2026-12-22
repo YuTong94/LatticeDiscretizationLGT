@@ -19,8 +19,8 @@ variable {E : ℝ} {a : Vertex N}
 
 theorem rate_continuous (N : ℕ) [NeZero N] : Continuous (rate (N := N)) :=
   continuous_pi fun o => continuous_pi fun x =>
-    continuous_const.mul ((law_smooth 1 o).continuous.comp
-      (continuous_const.smul (patch x).continuous))
+    continuous_const.fun_mul ((law_smooth 1 o).continuous.comp
+      (continuous_const.fun_smul (patch x).continuous))
 
 theorem nonlinear_continuous (N : ℕ) [NeZero N] : Continuous (nonlinear (N := N)) := by
   have he : nonlinear (N := N) = fun f => rate f - Δ N f := by
@@ -38,6 +38,7 @@ theorem rate_shift (a : Vertex N) (f : Data N) : rate (shift a f) = shift a (rat
   ext o x
   rw [shift_apply,rate,rate,patch_shift]
 
+set_option maxRecDepth 4096 in
 theorem nonlinear_shift (a : Vertex N) (f : Data N) :
     nonlinear (shift a f) = shift a (nonlinear f) := by
   ext o x

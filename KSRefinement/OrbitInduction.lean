@@ -72,7 +72,7 @@ theorem InitialJets.reach (h : InitialJets S v) (ha : S.Allows p) (hb : 1/8 < p)
   induction n, hn using Nat.le_induction with
   | base =>
     obtain ⟨A,hA,he,H⟩ := h.start ha hb
-    exact ⟨S.μ,S.positive,le_rfl,A,hA,p,H,fun e => by rw [he]; exact SameTensor.refl _ _ _⟩
+    exact ⟨S.μ,S.positive,le_rfl,A,hA,p,H,fun e => by rw [← he]; exact SameTensor.refl _ _ _⟩
   | succ n hn ih =>
     obtain ⟨μ,hp,hl,F,hF,q,H,he⟩ := ih
     obtain ⟨ν,hv,ht,G,hG,r,H',hg⟩ := H.advance hn hL

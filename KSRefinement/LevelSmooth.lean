@@ -23,15 +23,15 @@ theorem smooth_selected_inverse {g u : (X → ℝ) → X → ℝ} {z : X → ℝ
     HasFDerivAt u (Matrix.toLin' B).toContinuousLinearMap (g z) ∧
     ∀ n : ℕ, ContDiffAt ℝ n u (g z) := by
   let E : (X → ℝ) ≃L[ℝ] (X → ℝ) :=
-    ContinuousLinearEquiv.equivOfInverse (Matrix.toLin' A).toContinuousLinearMap
+    ContinuousLinearEquiv.ofContinuousLinearMap (Matrix.toLin' A).toContinuousLinearMap
       (Matrix.toLin' B).toContinuousLinearMap
-      (by intro v; change B *ᵥ A *ᵥ v = v; rw [Matrix.mulVec_mulVec,hb,Matrix.one_mulVec])
-      (by intro v; change A *ᵥ B *ᵥ v = v; rw [Matrix.mulVec_mulVec,ha,Matrix.one_mulVec])
+      (by ext1 v; change A *ᵥ B *ᵥ v = v; rw [Matrix.mulVec_mulVec,ha,Matrix.one_mulVec])
+      (by ext1 v; change B *ᵥ A *ᵥ v = v; rw [Matrix.mulVec_mulVec,hb,Matrix.one_mulVec])
   have hd' : HasFDerivAt g (E : (X → ℝ) →L[ℝ] (X → ℝ)) z := hd
   have hf (n : ℕ) : HasFDerivAt u (Matrix.toLin' B).toContinuousLinearMap (g z) ∧
       ContDiffAt ℝ n u (g z) := by
-    have hn : 1 ≤ (↑(n+1) : WithTop ℕ∞) := by simp
-    have he := (hc (n+1)).hasStrictFDerivAt' hd' hn
+    have hn : (↑(n+1) : WithTop ℕ∞) ≠ 0 := by simp
+    have he := (hc (n+1)).hasStrictFDerivAt hd' hn
     let v := he.localInverse g E z
     have ht : Tendsto v (𝓝 (g z)) (𝓝 z) := by
       have hh := he.to_localInverse.continuousAt.tendsto
@@ -81,7 +81,7 @@ theorem level_smooth (hs : ‖(1-R*L) *ᵥ y‖ + ‖R *ᵥ f 0‖ < r/2) :
   let K := (Matrix.toLin' (1-R*L)).toContinuousLinearMap
   refine ⟨?_,fun n => (hi.2 n).comp y K.contDiff.contDiffAt⟩
   have he := hi.1.comp y K.hasFDerivAt
-  rw [levelMatrix,Matrix.toLin'_mul]
+  rw [levelMatrix,Matrix.toLin'_apply',Matrix.mulVecLin_mul]
   exact he
 
 end LevelChart

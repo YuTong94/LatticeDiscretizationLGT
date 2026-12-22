@@ -45,7 +45,7 @@ theorem probe_limit (hμ : 0 < μ) (v : Coeff Component n) (x : LogField) :
     (hs.mul_right (‖x‖^n)) (fun z => ?_) (Eventually.of_forall fun i z => ?_)
   · refine tendsto_const_nhds.congr' ?_
     filter_upwards [eventually_all.mpr (fun j => probe_exact x (z j))] with i hi
-    simp only [F,L,ContinuousMultilinearMap.smul_apply,basisForm,monomial_apply,hi]
+    simp only [F,L,_root_.smul_apply,basisForm,monomial_apply,hi]
   have hh := (L z).le_opNorm_mul_prod_of_le
     (m := fun _ => periodicProbe i x) (fun _ => probe_bound i x)
   simpa only [prod_const,card_univ,Fintype.card_fin] using hh

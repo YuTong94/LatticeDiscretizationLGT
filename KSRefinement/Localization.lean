@@ -102,7 +102,7 @@ theorem window_gap {g ε : ℝ} {H F : Matrix X X ℝ}
     · simp [hi]
     by_cases hj : φ j = 0
     · simp [hj]
-    simp only [D, Matrix.of_apply, if_pos (And.intro hi hj), mul_sub, sub_mul]
+    simp only [D, Matrix.of_apply, ite_eq_left (And.intro hi hj), mul_sub, sub_mul]
   have hu := ims_upper D hd hr (φ * v)
   rw [he] at hu
   linarith only [hu, hf (φ * v)]
@@ -120,7 +120,6 @@ private theorem ims_factor {L μ M t r : ℝ} (hμ : 0 < μ) (hL : 0 ≤ L) (hM 
     _ ≤ L * r^2 / M^2 / 2 := by linarith
     _ = L / (M^2 * μ^2) * (μ^2 * r^2 / 2) := by
       field_simp
-      ring
     _ ≤ _ := mul_le_mul_of_nonneg_left hp (by positivity)
 
 theorem ims_bound {μ C L M : ℝ} {H : Matrix X X ℝ} (hμ : 0 < μ) (hL : 0 ≤ L)

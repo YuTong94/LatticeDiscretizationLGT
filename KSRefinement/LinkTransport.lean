@@ -41,7 +41,7 @@ theorem Transport.chord_le (p : Transport r A u) (q : Transport r B v)
   let D := fun t => (p.path t : Quaternion ℝ) * (A t - B t) * star (q.path t : Quaternion ℝ)
   have hd : ∀ t ∈ Icc 0 r, HasDerivWithinAt f (D t) (Icc 0 r) t := by
     intro t ht
-    letI : StarModule ℝ (Quaternion ℝ) :=
+    let : StarModule ℝ (Quaternion ℝ) :=
       ⟨fun s x => by rw [star_trivial s, Quaternion.star_smul]⟩
     have hstar : HasDerivWithinAt (fun s => star (q.path s : Quaternion ℝ))
         (star ((q.path t : Quaternion ℝ) * B t)) (Icc 0 r) t :=

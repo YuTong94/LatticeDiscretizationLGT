@@ -25,20 +25,19 @@ theorem weight_nonneg (hu : 0 ≤ u) (n : ℕ) : 0 ≤ weight u n := by
 theorem weight_sum (u : ℝ) : HasSum (weight u) 1 := by
   have h := (expSeries_hasSum_exp (𝕂 := ℝ) u).mul_left (Real.exp (-u))
   simpa only [weight,expSeries_apply_eq,smul_eq_mul,← Real.exp_eq_exp_ℝ,
-    ← Real.exp_add,neg_add_cancel,Real.exp_zero] using h
+    ← Real.exp_add,neg_add_cancel,Real.exp_zero] using! h
 
 theorem weight_step (u : ℝ) (n : ℕ) : ((n:ℝ)+1)*weight u (n+1) = u * weight u n := by
   unfold weight
   rw [Nat.factorial_succ,Nat.cast_mul,Nat.cast_succ,pow_succ]
   have h : (n.factorial:ℝ) ≠ 0 := by positivity
   field_simp
-  ring
 
 theorem shifted {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {a : E}
     (f : ℕ → E) (h : HasSum (fun n : ℕ => weight u n • f (n+1)) a) :
     HasSum (fun n : ℕ => ((n:ℝ) * weight u n) • f n) (u • a) := by
   rw [← hasSum_nat_add_iff' 1]
-  simp only [Finset.sum_range_one,Nat.cast_zero,zero_mul,zero_smul,sub_zero,Nat.cast_succ,
+  simp only [Finset.sum_range_one,Nat.cast_zero,zero_smul,sub_zero,Nat.cast_succ,
     weight_step,mul_smul]
   exact h.const_smul u
 

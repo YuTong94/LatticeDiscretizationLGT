@@ -20,7 +20,7 @@ variable {Z : ℝ → Data M} {g : Data M} {s : ℝ}
 variable {v : Data M}
 
 theorem para_zero (b : Vertex M) (v : Data M) : para b 0 v = ‖v‖ := by
-  simp [para,Flow.parabolicNorm,Real.zero_rpow (by norm_num : (1/2:ℝ) ≠ 0)]
+  simp [para,Flow.parabolicNorm]
 
 theorem warm (hb : step b) (hδ : 0 ≤ δ) (ht : t ∈ Icc δ τ) (ht' : τ ≤ 1) (v : Data M) :
     weightedGap b δ t (P M (t-δ) v) ≤ 4*‖v‖ := by

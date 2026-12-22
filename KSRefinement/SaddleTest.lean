@@ -41,7 +41,7 @@ theorem saddle_scalar {S Z A B F Y D : ℝ} (hs : 0 ≤ S) (hz : 0 ≤ Z) (ha : 
     linarith only [ht,hu,mul_nonneg hs hf,mul_nonneg hz hf,mul_nonneg hs hy,mul_nonneg hz hy]
   have hs' : S^2 ≤ D * (A + B⁻¹ * Z^2 + Y^2) :=
     hS.trans (mul_le_mul_of_nonneg_left
-      (add_le_add_right (le_add_of_nonneg_right (by positivity)) _) hd.le)
+      (add_le_add_left (le_add_of_nonneg_right (by positivity)) _) hd.le)
   have hz' : Z^2 ≤ B * (A + B⁻¹ * Z^2 + Y^2) := by
     rw [mul_add,mul_add,mul_inv_cancel_left₀ hp.ne']
     exact (le_add_of_nonneg_left (mul_nonneg hp.le ha)).trans (le_add_of_nonneg_right (by positivity))

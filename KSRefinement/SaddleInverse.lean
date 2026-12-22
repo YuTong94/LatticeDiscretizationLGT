@@ -32,7 +32,7 @@ theorem kernel {x : Links N} {z : Vector} (h : fixed θ K x + Lstar N θ z = 0)
     (hl : L N θ x = 0) : x = 0 ∧ z = 0 := by
   have hs := q.saddle_bound hN hθ x z
   rw [h,hl,norm_zero,norm_zero,add_zero,mul_zero] at hs
-  have ht := (add_le_add_right (le_H1 θ x) ‖z‖).trans hs
+  have ht := (add_le_add_left (le_H1 θ x) ‖z‖).trans hs
   constructor
   · exact norm_eq_zero.mp (by linarith only [ht,norm_nonneg x,norm_nonneg z])
   exact norm_eq_zero.mp (by linarith only [ht,norm_nonneg x,norm_nonneg z])

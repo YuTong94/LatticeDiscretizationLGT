@@ -64,7 +64,7 @@ def forcing (f : Data N) (Y : ℝ → Data N) (t : ℝ) :=
 theorem forcing_continuous (f : Data N) {s : Set ℝ} (h : ContinuousOn Y s) :
     ContinuousOn (forcing f Y) s := by
   unfold forcing
-  apply ContinuousOn.sub
+  apply ContinuousOn.fun_sub
   · exact (nonlinear_continuous N).comp_continuousOn h
   have hc := (stencil N).continuous.comp (P_cont f)
   rw [Function.comp_def] at hc

@@ -59,10 +59,10 @@ def ResponsePair.atScales {n m i j : ℕ} {t : ℝ} (r : ResponsePair D γ P n m
   refine ⟨r.p, r.q, r.hp, r.hq, ?_, r.first.observable, r.second.observable⟩
   let L := r.left.regular ((D.family γ).prob n)
   let R := r.right.regular ((D.family γ).prob m)
-  letI := (D.family γ).prob n
-  letI := (D.family γ).prob m
-  letI := L.prob
-  letI := R.prob
+  let := (D.family γ).prob n
+  let := (D.family γ).prob m
+  let := L.prob
+  let := R.prob
   obtain ⟨hb,hb',ha⟩ := Response.grid_bounds hx hl hu
   obtain ⟨I⟩ := r.interpolation
   have htv := I.tv (zero_le_one.trans P.hA) (exp_pos _) ha

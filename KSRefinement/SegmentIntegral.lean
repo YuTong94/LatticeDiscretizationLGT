@@ -61,7 +61,7 @@ theorem segment_derivative (hp : Continuous p) (hx : ‖x‖ ≤ a) (hv : ‖v�
     segment_integrable hp hx h (fun z hz => (hg z hz).continuousAt)
   refine hasFDerivAt_integral_of_dominated_of_fderiv_le'' (μ := volume) (bound := fun _ => C)
     (F := fun w t => p t • g (x+t • w)) (F' := fun w t => q t • fderiv ℝ g (x+t • w))
-    (sub_pos.mpr hv) ?_ (hm v hv.le)
+    (ball_mem_nhds v (sub_pos.mpr hv)) ?_ (hm v hv.le)
     (segment_integrable hq hx hv.le hd).def'.aestronglyMeasurable ?_
     intervalIntegrable_const ?_
   · filter_upwards [ball_mem_nhds v (sub_pos.mpr hv)] with w h
@@ -75,8 +75,8 @@ theorem segment_derivative (hp : Continuous p) (hx : ‖x‖ ≤ a) (hv : ‖v�
     intro w h
     have ha := ((hg _ (hb t (Ioc_subset_Icc_self ht) w (hw w h))).differentiableAt
       (by simp)).hasFDerivAt
-    have hf := (ha.comp w (((hasFDerivAt_id (𝕜 := ℝ) w).const_smul t).const_add x)).const_smul (p t)
-    convert hf using 1
+    have hf := (ha.comp w (((hasFDerivAt_id (𝕜 := ℝ) w).fun_const_smul t).const_add x)).fun_const_smul (p t)
+    convert! hf using 1
     ext u
     simp [q,smul_smul]
 

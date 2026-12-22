@@ -67,7 +67,7 @@ theorem Spread.unit [DecidableEq I] (pos : I → Center N T) (i : I) :
   let f (x : Vertex N) := if x = foot (pos i) then (1:ℝ) else 0
   refine ⟨f,⟨fun x => by unfold f; split <;> norm_num,?_⟩,?_⟩
   · have hn : (N:ℝ) ≠ 0 := by exact_mod_cast NeZero.ne N
-    simp [f,← mul_pow,mul_inv_cancel₀ hn]
+    simp [f]
   intro j
   by_cases h : j = i
   · subst j

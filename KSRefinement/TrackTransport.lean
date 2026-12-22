@@ -60,7 +60,7 @@ theorem rate_pull (h : Good H) (hp : Safe p) (u : Time) :
     alongRate H (pull p u) = u.val • compress u (alongRate H p) := by
   ext t
   rw [h.rate_at (hp.shorter u),hp.compose,hp.change,map_smul,
-    ContinuousMap.smul_apply,compress_at,h.rate_at hp]
+    _root_.smul_apply,compress_at,h.rate_at hp]
 
 theorem first_integral (h : Good H) (hp : Safe p) :
     alongPath (firstTerm H) p = J (averaging (alongRate H p)) := by
@@ -71,7 +71,7 @@ theorem first_integral (h : Good H) (hp : Safe p) :
 theorem next_integral (h : Good H) (hp : Safe p) (j : ℕ) :
     weight (j+1)*alongPath (nextTerm j H) p = J (weight j * alongPath H p) := by
   ext t
-  rw [ContinuousMap.mul_apply,(h.next j).path_at hp,nextTerm,h.path_pull hp,
+  rw [_root_.mul_apply,(h.next j).path_at hp,nextTerm,h.path_pull hp,
     weight_at,weighted_mean]
 
 theorem first_zero (h : Good H) (hp : Safe p) : firstTerm H (diagonal p) = 0 := by
@@ -92,7 +92,7 @@ theorem next_transport (h : Good H) (hp : Safe p) (j : ℕ) :
   rw [h.next_integral hp] at hs
   have hv := slope_end hs (slope_J _)
   rw [(h.next j).rayDerivative_eq hp]
-  simpa only [ContinuousMap.add_apply,ContinuousMap.mul_apply,ContinuousMap.smul_apply,
+  simpa only [_root_.add_apply,_root_.mul_apply,_root_.smul_apply,
     weight_at,show (1:Time).val = 1 from rfl,one_pow,smul_eq_mul,mul_one,one_mul,
     (h.next j).path_at hp,h.path_at hp,hp.pull_one] using hv
 

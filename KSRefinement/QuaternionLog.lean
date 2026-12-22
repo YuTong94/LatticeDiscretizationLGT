@@ -68,12 +68,12 @@ theorem logQ_smooth (n : ℕ) : ContDiff ℝ n logQ := by
     with x hx
   exact logQ_outside (le_of_lt hx)
 
-theorem exp_logQ {q : Q} (h : ‖q-1‖ < width/4) : exp ℝ (logQ q) = q := by
+theorem exp_logQ {q : Q} (h : ‖q-1‖ < width/4) : exp (logQ q) = q := by
   rw [logQ_inside h]
   exact (valid (h.trans (by linarith only [width_pos]))).2.1
 
-theorem logQ_exp : ∀ᶠ x : Q in 𝓝 0, logQ (exp ℝ x) = x := by
-  have ht : Tendsto (exp ℝ : Q → Q) (𝓝 0) (𝓝 1) := by
+theorem logQ_exp : ∀ᶠ x : Q in 𝓝 0, logQ (exp x) = x := by
+  have ht : Tendsto (exp : Q → Q) (𝓝 0) (𝓝 1) := by
     simpa only [exp_zero] using (diff.continuousAt.tendsto)
   filter_upwards [ht.eventually logQ_near,left] with x h h'
   exact h.trans h'

@@ -81,7 +81,7 @@ def magneticRay (p : Data N) := weight 1 * lift magneticMean (dilate p)
 theorem Within.magnetic_at (h : Within p) (t : Time) :
     magneticRay p t = t.val * magneticMean (dilate p t) := by
   have ha : Along 0 magneticMean (dilate p) := fun t => (h.dilated t).magnetic_smooth 0
-  rw [magneticRay,ContinuousMap.mul_apply,ha.eval,weight_at,pow_one]
+  rw [magneticRay,_root_.mul_apply,ha.eval,weight_at,pow_one]
 
 def phaseCorrection (p : Data N) := 8 * mean (magneticRay p)
 

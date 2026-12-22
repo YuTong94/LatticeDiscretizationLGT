@@ -28,8 +28,8 @@ theorem rect_open (hd : d ≤ r) : IsOpen (rectify L R f '' ball 0 d) := by
   apply isOpen_iff_mem_nhds.mpr
   rintro _ ⟨x,hx,rfl⟩
   have he := (mem_ball_zero_iff.mp hx).le.trans hd
-  have hh := (h.smooth_forward he 1).hasStrictFDerivAt'
-    (rectify_derivative L R (h.diff he)) le_rfl
+  have hh := (h.smooth_forward he 1).hasStrictFDerivAt
+    (rectify_derivative L R (h.diff he)) (by simp)
   have hr := hh.map_nhds_eq_of_surj
   have hu : Function.Surjective (rectLinear L R f x) := by
     intro v
@@ -52,7 +52,7 @@ theorem extend_zero (hd : d ≤ r) (hv : ∀ x, d/2 ≤ ‖x‖ → V x = 0)
     obtain ⟨x,hx,rfl⟩ := he
     rw [Function.comp_apply,h.undo ((mem_ball_zero_iff.mp hx).le.trans hd)]
     exact hv x (le_of_not_gt fun hx' => hz ⟨x,mem_closedBall_zero_iff.mpr hx'.le,rfl⟩)
-  rw [indicator_of_not_mem he]
+  rw [indicator_of_notMem he]
 
 theorem extend_continuous (hp : 0 < d) (hd : d ≤ r)
     (hc : ContinuousOn V (ball 0 d)) (hv : ∀ x, d/2 ≤ ‖x‖ → V x = 0) :

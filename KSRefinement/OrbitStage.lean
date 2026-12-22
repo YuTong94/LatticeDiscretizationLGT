@@ -52,7 +52,7 @@ def initialOrbit (S : Schedule) (v : Jets) (m : ℕ) : Jets :=
 
 theorem initial_higher (hm : 0 < m) (hd : ¬d.Gaussian) :
     initialOrbit S v m d = 0 := by
-  rw [initialOrbit,if_neg hm.ne',Schedule.quadratic_at S.quadraticOnly,if_neg hd]
+  rw [initialOrbit,ite_eq_right hm.ne',Schedule.quadratic_at S.quadraticOnly,ite_eq_right hd]
 
 theorem InitialJets.orbit (h : InitialJets S v) (hp : S.Allows p) (hb : 1/8 ≤ p) :
     AxialOrbit S (initialOrbit S v) ∧ ∀ d, MeshRate S p (fun m => initialOrbit S v m d) := by
@@ -63,7 +63,7 @@ theorem InitialJets.orbit (h : InitialJets S v) (hp : S.Allows p) (hb : 1/8 ≤ 
   have hc (d) : MeshRate S p (fun m => initialOrbit S v m d) := by
     by_cases hd : d.Gaussian
     · rw [principal_of_gaussian d hd]
-      simpa only [hg] using hp.quadratic_rate
+      simpa only [hg] using! hp.quadratic_rate
     exact MeshRate.seed (fun _ hm => initial_higher hm hd) S p
   refine ⟨⟨⟨hg,fun d => (hc d).bound hb⟩,?_,?_⟩,hc⟩
   · intro m d

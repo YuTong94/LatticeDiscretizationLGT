@@ -26,7 +26,7 @@ structure SlopeAt (f : (I → ℝ) → I → ℝ) (A : (I → ℝ) → Matrix I 
 
 theorem SlopeAt.of_bound (hf : AtBound 2 f x D) : SlopeAt f (jacobian f) x D := by
   refine ⟨jacobian_rate (hf.smooth.differentiableAt (by simp)),fun u hu => ?_⟩
-  simpa only [jacobian_apply,fixedDir] using (hf.fixedDir_le (n := 1) hu)
+  simpa only [jacobian_apply,fixedDir] using! (hf.fixedDir_le (n := 1) hu)
 
 theorem SlopeAt.line (h : SlopeAt f A (x+t • u) D) :
     HasDerivAt (fun r : ℝ => f (x+r • u)) (A (x+t • u) *ᵥ u) t := by

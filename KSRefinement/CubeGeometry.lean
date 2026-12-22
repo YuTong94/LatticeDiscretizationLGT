@@ -48,9 +48,9 @@ theorem across (hs : 0 < s) {x : Site} {i : Fin 3} (h : crosses s x i) :
     have he : x i+1 = (s:ℤ)*(x i/s + 1) := by
       rw [mul_add,mul_one]
       unfold crosses offset at h
-      linarith only [h,Int.ediv_add_emod (x i) s]
+      linarith only [h,Int.mul_ediv_add_emod (x i) s]
     rw [he,Int.mul_ediv_cancel_left _ hp.ne']
-  simp [cell,step,Pi.single_apply,hj]
+  simp [cell,step,hj]
 
 theorem inside (hs : 0 < s) {x : Site} {i : Fin 3} (h : ¬ crosses s x i) :
     cell s (step x i) = cell s x := by
@@ -63,9 +63,9 @@ theorem inside (hs : 0 < s) {x : Site} {i : Fin 3} (h : ¬ crosses s x i) :
     unfold crosses offset at h
     have := Int.emod_lt_of_pos (x i) hp
     have := Int.emod_nonneg (x i) hp.ne'
-    have := Int.ediv_add_emod (x i) s
+    have := Int.mul_ediv_add_emod (x i) s
     omega
-  simp [cell,step,Pi.single_apply,hj]
+  simp [cell,step,hj]
 
 theorem across_offset (hs : 0 < s) {x : Site} {i : Fin 3} (h : crosses s x i) :
     offset s (step x i) = step (offset s x) i - s • Pi.single i (1:ℤ) := by
@@ -79,6 +79,6 @@ theorem inside_offset (hs : 0 < s) {x : Site} {i : Fin 3} (h : ¬ crosses s x i)
 
 theorem transverse (s : ℕ) (x : Site) {i j : Fin 3} (h : i ≠ j) :
     crosses s (step x j) i ↔ crosses s x i := by
-  simp [crosses,offset,step,Pi.single_apply,h]
+  simp [crosses,offset,step,h]
 
 end KS.Cube

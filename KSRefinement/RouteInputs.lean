@@ -54,14 +54,14 @@ theorem Steps.exact_endpoint (h : R.Steps ξ μ ρ v d B) (hm : 0 < μ) (hb : 0 
     (hj : j+1 ≤ R.J) :
     ∀ᵐ U ∂R.replay ξ d hm ρ v (j+1), ∀ᵐ V ∂R.reverse d hm ρ v j U,
       R.stepMap j V = U := by
-  letI := R.trial_finite d hm ρ v j
+  let := R.trial_finite d hm ρ v j
   have hr := h.forward_ac hm hb hj
   have hs : R.replay ξ d hm ρ v (j+1) ≪ (R.trial d μ ρ v j).map (R.stepMap j) :=
     hr.trans (Measure.absolutelyContinuous_of_le Measure.restrict_le_self)
   apply hs.ae_le
   have he : ∀ᵐ p ∂(R.trial d μ ρ v j).map (R.stepMap j) ⊗ₘ R.reverse d hm ρ v j,
       R.stepMap j p.2 = p.1 := by
-    rw [reverse,compProd_map_condDistrib aemeasurable_id]
+    rw [reverse,compProd_map_condDistrib (R.step_measurable j).aemeasurable aemeasurable_id]
     have he' : MeasurableSet {p : States N T (R.L (j+1)).i ×
         States N T (R.L j).i | R.stepMap j p.2 = p.1} :=
       isClosed_diagonal.measurableSet.preimage

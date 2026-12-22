@@ -63,7 +63,7 @@ theorem const {c : F} (hc : ‖c‖ ≤ A) : AtBound n (fun _ : E => c) x A := b
 theorem add (hf : AtBound n f x A) (hg : AtBound n g x B) :
     AtBound n (fun y => f y + g y) x (A+B) := by
   refine ⟨add_nonneg hf.nonneg hg.nonneg,hf.smooth.add hg.smooth,fun k hk => ?_⟩
-  rw [iteratedFDeriv_add_apply' (hf.lower hk).smooth (hg.lower hk).smooth]
+  rw [fun_iteratedFDeriv_add_apply (hf.lower hk).smooth (hg.lower hk).smooth]
   exact (norm_add_le _ _).trans (add_le_add (hf.estimate k hk) (hg.estimate k hk))
 
 theorem neg (hf : AtBound n f x A) : AtBound n (fun y => -f y) x A := by
@@ -176,7 +176,6 @@ theorem comp {v : F → G} (hv : AtBound n v (f x) B) (hf : AtBound n f x A) :
     simpa using pow_le_pow_right₀ h1 h1i
   · unfold compCost
     gcongr
-    exact h1
 
 
 end AtBound

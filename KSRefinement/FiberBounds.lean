@@ -58,7 +58,7 @@ theorem high_bound (x : Links N) : ‖x - low hN x‖ ≤ gradNorm θ x := by
       (∑ i, ‖(x - low hN x) (m,i)‖^2) = ∑ i, ‖x (m,i)‖^2 := by
     simp [show m ≠ origin hN from (mem_erase.mp hm).1]
   rw [sum_congr rfl hh]
-  simp only [PiLp.sub_apply,low_apply,if_true,sub_self,norm_zero,zero_pow (by decide : 2 ≠ 0),
+  simp only [PiLp.sub_apply,low_apply,ite_true,sub_self,norm_zero,zero_pow (by decide : 2 ≠ 0),
     sum_const_zero,add_zero]
   exact (le_mul_of_one_le_left (by positivity) (by norm_num : (1:ℝ) ≤ 4)).trans
     (Tent.high_bound hN hθ (fun m i => x (m,i)))

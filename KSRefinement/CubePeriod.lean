@@ -57,6 +57,7 @@ theorem ref_period (hs : 0 < s) {B : Links} (hb : Repeats N T B) :
   intro x y he i
   obtain ⟨ha,ho⟩ := split hs he
   simp only [reference,crosses,ho,hb _ _ ha]
+  congr 1
 
 def PeriodicCoords (N T : ℕ) (Z : Coordinates) : Prop :=
   ∀ x y, project N T x = project N T y → ∀ i, Z (x,i) = Z (y,i)

@@ -27,6 +27,6 @@ theorem scalar_integral {a : ℝ} (ha : 0 < a) :
   · rw [integral_const_mul, Measure.integral_comp_div (fun x : ℝ => (1 + x^2)⁻¹),
       integral_univ_inv_one_add_sq, abs_of_pos hs, smul_eq_mul]
     field_simp
-    rw [mul_comm (sqrt a), mul_assoc, ← sq, sq_sqrt ha.le]
+    exact sq_sqrt ha.le
 
 end KS.Decay

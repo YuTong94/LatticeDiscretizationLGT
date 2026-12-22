@@ -32,7 +32,7 @@ theorem quadratic_error (m : ℕ) (p q : ChartData N T k) :
       C * ‖p-q‖ * (‖p‖+‖q‖) := by
   let B := Q.adjustedSecond N T m
   have he : B p p - B q q = B (p-q) p + B q (p-q) := by
-    rw [map_sub,map_sub,ContinuousLinearMap.sub_apply]
+    rw [map_sub,map_sub,_root_.sub_apply]
     abel
   unfold adjustedQuadratic
   rw [← smul_sub,norm_smul,Real.norm_eq_abs,abs_of_pos (by norm_num : 0 < (2:ℝ)⁻¹)]

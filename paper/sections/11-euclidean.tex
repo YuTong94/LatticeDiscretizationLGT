@@ -1,0 +1,94 @@
+\section{Euclidean correlations at several times}\label{sec:euclidean-times}
+
+For a single loop, the expectation of its square at time zero gives the total weight of its energy transitions. It says little about how much weight can move to high frequencies as the mesh is refined. We need two estimates on the time circle. One compares different lattices at common Euclidean times. The other controls the change of a loop over a short Euclidean interval on a single lattice. We derive both from the preceding sections.
+
+\subsection{The trace on the full time circle}\label{sec:euclidean-trace}
+
+Fix a sufficiently large positive initial slab count \(T_0\) as in \secref{sec:common-grid}. At mesh \(r=a_n\) the step is \(\Delta_r=\beta/(T_0 2^n)=c_0r\). Write \(U_\tau\) for the spatial configuration at Euclidean time \(\tau\) modulo \(\beta\) under \eqref{eq:slab-law}. Choose \(k\ge1\) loops from the family, allowing repetitions. Write \(E_r(\boldsymbol\tau)\) for the expectation of their product at any tuple of grid times. To express it as a trace, list the insertions in cyclic order starting at time zero. For nonnegative multiples \(d_j\) of \(\Delta_r\), put \(\tau_1=0\), \(\tau_{j+1}=\tau_j+d_j\) and \(\sigma=\tau_k\le\beta\). Then
+\begin{equation}\label{eq:euclidean-product}
+\begin{aligned}
+ E_r(\boldsymbol\tau)
+  &=\E_r\prod_{j=1}^k f_{j,r}(U_{\tau_j})\\
+  &=Z_r^{-1}\Tr\!\left(e^{-(\beta-\sigma)H_r}
+       A_{1,r} e^{-d_1H_r} A_{2,r}\cdots e^{-d_{k-1}H_r} A_{k,r}\right).
+\end{aligned}
+\end{equation}
+For \(k=1\) there are no intermediate heat factors. The formula includes coincident insertions and \(\sigma=\beta\), when the last and first insertions share a slice. A common shift preserves the law. For the empty product set \(E_r=1\).
+
+To verify the formula, integrate the temporal links as in \secref{sec:temporal-projection}. Each positive step has projected kernel \(J_{\Delta_r}\). An insertion multiplies at the indicated vertex of the cycle, and several insertions there give the product of their multipliers. Cut one positive step into two half steps. Each half has a continuous kernel on a compact space and is Hilbert--Schmidt. Put the other steps and the bounded multipliers between the two halves. The trace of the resulting product of two Hilbert--Schmidt operators is the integral of their kernels with the arguments interchanged, by Parseval. Integrating out the new vertex recomposes the original step by \secref{sec:half-heat} and the heat semigroup identity. Thus the trace is the original cyclic integral with the loop factors inserted. Composing the unmarked steps gives \eqref{eq:euclidean-product}. This argument always has a positive step to split, even if the closing gap vanishes. It also proves convergence and basis independence of the numerator diagonal.
+
+\subsection{Comparison at common Euclidean times}\label{sec:euclidean-grid}
+
+Take \(a=a_n\), \(h=a_{n'}\) and \(x=\log(L/a)\). Use the mesh \(b\) of \eqref{eq:L0}, chosen before \(n'\ge n\), and write \(\Delta=c_0b\). Every multiple of \(\Delta\) is a time on both fine grids. For \(r=a,h\) set
+\[
+  F_{j,r}(\tau)=f_{j,r}(U_\tau),\qquad
+  G_{j,r}(\tau)=f_{j,b}\big((B_{r,b}U)_\tau\big),
+\]
+where \(U\) now denotes the full spacetime configuration. A shift by one retained time step commutes with blocking. Indeed the same paths and averages are used at each translate by one parent cell, and the statement composes along the hierarchy. Shift invariance of the fine law therefore identifies \(\E_r|F_{j,r}(\tau)-G_{j,r}(\tau)|\) with the error at zero for every retained \(\tau\). We can use \eqref{eq:L2} for the individual loop \(j\).
+
+Telescope the product on each lattice and use \eqref{eq:L1} once for the common bounded function of all the retained links. For any \(k\le m\) and any common grid locations,
+\begin{equation}\label{eq:euclidean-comparison}
+\begin{aligned}
+ |E_a(\boldsymbol\tau)-E_h(\boldsymbol\tau)|
+ &\le 2d_{\TV}(\mu_{a,b},\mu_{h,b})
+      +\sum_{r=a,h}\sum_{j=1}^k
+        \E_r |F_{j,r}(\tau_j)-G_{j,r}(\tau_j)|\\
+ &\le C_m\exp(-c_m x^\kappa)=:\epsilon_a .
+\end{aligned}
+\end{equation}
+Here and below \(\kappa=10^{-11}\). The last step uses the balance of \secref{sec:balance} for the finite family. This argument works directly on the circle, including times read in opposite directions from one origin. Its cost depends on the number of factors, with no sum over possible time tuples. Also \(\Delta=c_0 L e^{-\log(L/b)}\le e^{-x/128}\) for all large \(x\) in fixed time units.
+
+\subsection{Two fine slices in one spacetime gauge}\label{sec:time-regularity}
+
+\begin{proposition}[Euclidean increments]\label{prop:increments}
+For every sufficiently large \(T_0\) there are \(c>0\) and \(0<u_0\le\beta\) such that at every level \(n\), for every loop in the fixed family and every starting slice \(\tau\),
+\begin{equation}\label{eq:increment}
+ \E_r |f_{j,r}(U_{\tau+u})-f_{j,r}(U_\tau)|
+ \le \omega(u):=2\exp\!\left[-c\{\log(\beta/u)\}^\kappa\right]
+\end{equation}
+whenever \(r=a_n\) and \(0<u\le u_0\) is a multiple of \(\Delta_r\).
+\end{proposition}
+
+\begin{proof}
+By translation take \(\tau=0\). We compare both fine slices to the \emph{same} coarse slice at time zero. The coarse cell for this purpose is chosen from \(u\), independently of the common grid in \eqref{eq:euclidean-comparison}.
+
+\paragraph{Choosing a cell that contains the displacement.}\label{sec:offset-cell}
+Use spatial lengths in units of \(L\) and let \(\ell_i=\log(N_0 2^i)\). Write \(u=p\Delta_r\) with \(p\ge1\), and \(X=\log(\beta/u)\). Since \(X\le\log(T_0 2^n)\), for large \(X\) we can choose an auxiliary level \(k\le n\) with
+\[
+ X/2\le x_*:=\ell_k<X/2+\log 2 .
+\]
+Apply the scale choices of \secref{the-quantitative-cauchy-bound} with \(x_*\) in place of \(x\). They give a comparison level \(i\le k\) and a terminal mesh \(S\) with
+\[
+ b_*=e^{-\ell_i},\quad x_*/64\le y:=\ell_i\le x_*/48,\qquad
+ 10^{-8}\log x_*\le z:=\log(1/S)\le 2\cdot10^{-8}\log x_* .
+\]
+There are only full groups from \(b_*\) to \(S\), and \(b_*\le S^3\) eventually. The initial segment from \(n\) down to \(i\) can include the short first step of \secref{sec:common-grid}. Since \(\log(T_0 2^i)=y+\log(T_0/N_0)\le X\) eventually, \(u\le\beta/(T_0 2^i)\), or equivalently \(p\le 2^{n-i}\). We need no alignment of the second slice with an intermediate grid.
+
+\paragraph{Fluctuations below the cut.}\label{sec:offset-fluctuations}
+In the notation of Section~\ref{transferring-fluctuation-estimates-to-a-spatial-slice}, let \(r\) now denote the fine mesh in units of \(L\). Use one reconstruction from \(S\) to \(r\). Let \(A_r[\nu]\) be its spatial connection on the fine slice with index \(\nu=0,p\), in the same spacetime representative. For \(\delta=b_*^{1/10}\) let \(U_*=\sqrt{\delta+r^2}\). Choose the first mesh \(P\ge b_*^{2/5}\) on the way up from \(b_*\), so \(P\asymp b_*^{2/5}\). Split at \(P\) as in the proof of \eqref{eq:T2}. For either \(\nu\),
+\begin{equation}\label{eq:offset-tail}
+ \big\|P_r(\delta)(A_r-T_{r,P}A_P)[\nu]\big\|_\infty
+ \le C S^{-12/5}\!
+ \left(\sqrt P\,U_*^{-1.01}+\sqrt P\,U_*^{-0.51}+P^{0.47}\right).
+\end{equation}
+
+Indeed the column sums of \secref{sec:spatial-columns} use an envelope uniform in the time coordinate. Restriction to a plane with any fixed offset gives the same spatial sum. The color cancellations are unchanged. Hence the spatial maximum estimates of \secref{sec:slice-maxima} give the first two terms by summing the linear and quadratic shells below \(P\), including quadratic terms with coarser inputs. The moment order \(300+\lceil S^{-1/200}\rceil\) is absorbed in \(C S^{-12/5}\). The last term sums the remainders of \eqref{eq:T3}. The same restriction gives both tests in \eqref{eq:T1} for the shifted slice. We take the union of the required exceptions for these two fine slices and the time-zero coarse slice under the original product of normal laws, before restricting to successful histories. Its probability is at most \(C\exp(-S^{-1/200})\). The set may depend on \(p\), but the bound is uniform in \(p\).
+
+\paragraph{The retained field.}\label{sec:offset-retained}
+A single fine step in the time direction changes \(T_{r,P}A_P\) by at most \(C(r/P)\|A_P\|_\infty\) by the spacetime first-difference bound of \secref{sec:slice-gauge}. Since \(pr\le b_*\), heat contraction and the bound on \(A_P\) in the proof of \eqref{eq:T2} give
+\[
+ \big\|P_r(\delta)\big((T_{r,P}A_P)[p]-(T_{r,P}A_P)[0]\big)\big\|_\infty
+ \le C S^{-12/5} b_* P^{-301/200}.
+\]
+With \(U_*\ge b_*^{1/20}\), the three powers in \eqref{eq:offset-tail} and this last one are \(0.1495,0.1745,0.188,0.398\). Thus
+\begin{equation}\label{eq:offset-match}
+ \|P_r(\delta)(A_r[p]-A_r[0])\|_\infty
+       \le C S^{-12/5} b_*^{149/1000}.
+\end{equation}
+This is where using a common gauge matters. Independent changes of frame on the two slices would invalidate the telescoping estimate.
+
+\paragraph{Nonlinear flow and the physical expectation.}\label{sec:offset-flow}
+Apply the contractive sampling map \(I_{b_*}\) to \eqref{eq:offset-match} and add the time-zero discrepancy \eqref{eq:T2}. This gives the required mismatch between the shifted fine field and \(A_{b_*}[0]\). With the bounds in \eqref{eq:T1}, both pairs of fields satisfy \eqref{eq:H1} after enlarging the fixed factor in \(M=C_* S^{-12/5}\). Consequently \eqref{eq:H2} compares each of the two flowed loops with the same flowed loop on the blocked field at time zero.
+
+For either offset, use \eqref{eq:conditional-transfer} on the event that this scalar comparison exceeds its deterministic threshold. Gauge invariance identifies the readouts on matching histories. The likelihood ratio and discarded histories in \secref{sec:physical-errors} give the bound \eqref{eq:L2} with \(y,z\) as above and enlarged fixed constants. The mesh condition follows as in \secref{sec:threshold}. Since \(e^{10^7 z}\le x_*^{1/5}\) and \(e^{z/200}\ge x_*^{5\cdot10^{-11}}\), each mean error is at most \(\exp(-x_*^\kappa)\) for large \(x_*\). The triangle inequality gives twice this error. Now \(x_*\ge X/2\). Restoring units and taking a common threshold for the finite family proves \eqref{eq:increment}.
+\end{proof}

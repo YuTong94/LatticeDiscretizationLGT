@@ -51,7 +51,7 @@ theorem log_change (hu : Q.near U) (hv : ‖v‖ < Q.innerRadius) (hc : 0 ≤ C)
       (jacobian (Q.forward j U) v) (jacobian (Q.forward l U) v)) (e : Source N T k) :
     ‖morseLogEntry (Q.energy j U) (Q.center j U) v e -
       morseLogEntry (Q.energy l U) (Q.center l U) v e‖ ≤ Q.logRatioCost * C := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hd := ((hv.trans Q.inner_lt).trans Q.domain_lt).le
   have hx := (Q.center_control hu j).2.roots v (hd.trans Q.d.window.inside.le)
   have hy := ((Q.center_control hu l).2.bracket Q.d.window hd).1

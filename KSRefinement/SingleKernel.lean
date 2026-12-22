@@ -58,15 +58,15 @@ theorem continuous_single (t : ℝ) : Continuous (uncurry (P.single t)) := by
   have h : Continuous (uncurry f) := (P.continuous_k t).comp
     ((both_cont.comp (continuous_fst.fst.prodMk continuous_const)).prodMk
       (both_cont.comp (continuous_fst.snd.prodMk continuous_snd)))
-  simpa only [Measure.restrict_univ] using
+  simpa only [uncurry,single,f,Measure.restrict_univ] using!
     continuous_parametric_integral_of_continuous (μ := linkHaar) h isCompact_univ
 
 theorem single_pos (ht : 0 < t) (u v : SU2) : 0 < P.single t u v := by
   have h : Continuous (fun g => P.k t (both u 1) (both v g)) :=
     (P.continuous_k t).comp (continuous_const.prodMk
       (both_cont.comp (continuous_const.prodMk continuous_id)))
-  letI := probability_haar linkHaar
-  exact h.integral_pos_of_hasCompactSupport_nonneg_nonzero
+  let := probability_haar linkHaar
+  exact h.integral_pos_of_hasCompactSupport_nonneg_ne_zero
     (HasCompactSupport.of_compactSpace _) (fun g => (P.strict ht _ _).le) (x := 1)
     (P.strict ht _ _).ne'
 

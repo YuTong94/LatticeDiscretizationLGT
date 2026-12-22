@@ -39,7 +39,6 @@ theorem duration (T : ℕ) [NeZero T] (i : ℕ) :
   have := p.spacing_pos
   rw [Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,PhysicalParameters.aspect]
   field_simp
-  ring
 
 def seedCost (T : ℕ) (C γ : ℝ) :=
   2 * (initialConstant p.L p.β p.G (p.aspect T) C γ * p.L^2)

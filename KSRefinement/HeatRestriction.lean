@@ -80,13 +80,13 @@ theorem restrict_increment (hn : N = M*m) (a : Vertex M) (f : SpatialHeat.Field 
 
 theorem restrict_line (hn : N = M*m) (i : Fin 2) (f : SpatialHeat.Field N) :
     line (axis i) (restrict M N m f) = restrict M N m (line (m • axis i) f) := by
-  rw [line,line,ContinuousLinearMap.add_apply,ContinuousLinearMap.add_apply,
+  rw [line,line,_root_.add_apply,_root_.add_apply,
     restrict_increment hn,restrict_increment hn,aligned_neg hn,aligned_axis hn,map_add]
 
 theorem restrict_laplace (hn : N = M*m) (f : SpatialHeat.Field N) :
     laplace M (restrict M N m f) - restrict M N m (laplace N f) =
       restrict M N m (discrepancy M m f) := by
-  simp only [laplace,generator,ContinuousLinearMap.smul_apply,ContinuousLinearMap.add_apply,
+  simp only [laplace,generator,_root_.smul_apply,_root_.add_apply,
     restrict_line hn,discrepancy,defect,smul_add,map_add,map_sub,map_smul]
   abel
 

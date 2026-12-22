@@ -20,7 +20,7 @@ theorem iterated_change (hs : Convex ℝ s)
   · intro v hv
     rw [← differentiableWithinAt_univ,← iteratedFDerivWithin_univ]
     exact ((hf v hv).1.contDiffWithinAt (s := Set.univ)).differentiableWithinAt_iteratedFDerivWithin
-      (by exact_mod_cast Nat.lt_succ_self n) (by simpa using uniqueDiffOn_univ (𝕜 := ℝ) (E := E))
+      (by exact_mod_cast Nat.lt_succ_self n) (by simp)
   intro v hv
   rw [norm_fderiv_iteratedFDeriv]
   exact (hf v hv).2
@@ -60,8 +60,8 @@ theorem jacobian_change_rows (k : ℕ) :
   have hv (i j) : |H i j| ≤ M*‖y-x‖ := by
     have hs := ContinuousMultilinearMap.le_of_opNorm_le hl (fun _ => unit j)
     have hh := (norm_le_pi_norm _ i).trans hs
-    simpa only [ContinuousMultilinearMap.sub_apply,iteratedFDeriv_one_apply,Pi.sub_apply,
-      unit_norm,prod_const_one,mul_one,Real.norm_eq_abs] using hh
+    simpa only [_root_.sub_apply,iteratedFDeriv_one_apply,Pi.sub_apply,
+      unit_norm,prod_const_one,mul_one,Real.norm_eq_abs] using! hh
   have hband : Band (coarsePos N T) (finePos N T k) 4 H :=
     (hard_band ((hf y hy).1.differentiableAt (by norm_num))).sub
       (hard_band ((hf x hx).1.differentiableAt (by norm_num)))

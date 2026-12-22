@@ -16,7 +16,7 @@ variable {N T n i j l k : ℕ} [NeZero N] [NeZero T] {R : Route N T n k}
   {S : Block.Schedule} {A : Block.Interaction S} {hA : A.Regular} {ρ : ℝ}
 open Box MeasureTheory
 variable {x y : R.Inputs}
-open Spatial Finset Averaging SpatialHeat Maximal
+open Spatial Finset Averaging SpatialHeat KS.Maximal
 variable {h : Kernels hA k ρ} {m : ℕ} {η α u b : ℝ} {e : R.Readout j}
 variable {f : R.Readout j} {a₁ a₂ : List (R.Plane j)}
 
@@ -53,7 +53,7 @@ theorem product_cost_eq (h : Kernels hA k ρ) (m : ℕ) (i : Bool)
     rw [div_mul_div_comm,← pow_add,sq]
   rw [productCost,mul_assoc (fiveCost/V^o) (fiveCost/U^a),hpow,he]
   unfold Maximal.price Kernels.mixedCost attenuation jump
-  cases i <;> simp only [if_true,Bool.false_eq_true,if_false,div_eq_mul_inv,inv_pow] <;> ring
+  cases i <;> simp only [ite_true,Bool.false_eq_true,ite_false,div_eq_mul_inv] <;> ring
 
 theorem gaussian_products (h : Kernels hA k ρ)
     (hc : ∀ m, ColorInvariant S.μ (A.atRatio m))

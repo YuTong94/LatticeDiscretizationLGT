@@ -67,9 +67,11 @@ theorem twisted_continuous (k : ℕ) :
   have hc : Continuous (fun p : Links × Coordinates => (Axial.path z p.1 (a.1-z),p.2 a)) :=
     ((path_continuous z (a.1-z)).comp continuous_fst).prodMk ((continuous_apply a).comp continuous_snd)
   have hd := Cube.transport_continuous.comp hc
-  have hg := (continuous_apply (π := fun _ : Fin 3 => ℝ) i).comp hd
+  have hg := (continuous_apply (A := fun _ : Fin 3 => ℝ) i).comp hd
   simp only [Function.comp_def] at hg
   exact hg
+
+attribute [local irreducible] sectionMap
 
 theorem twisted_move (k : ℕ) (v : Site) (B : Links) (Y : Coordinates) :
     twisted k (Binary.translate v B) (moveBy v Y) =
@@ -80,8 +82,8 @@ theorem twisted_move (k : ℕ) (v : Site) (B : Links) (Y : Coordinates) :
     simp only [gather,moveBy,Binary.translate_path,shift_apply,add_sub_add_left_eq_sub]
   funext ⟨x,j⟩ i
   simp only [twisted,vectorize,moveBy,shift_apply,cell_add (by positivity : 0 < (2:ℕ)^k)]
-  exact (congrArg (fun A => sectionMap k (fun a => A a i) (x,j)) (he (cell (2^k) x))).trans
-    (congrFun (section_shift k v (fun a => gather (v+cell (2^k) x) B Y a i)) (x,j))
+  rw [he]
+  exact congrFun (section_shift k v (fun a => gather (v+cell (2^k) x) B Y a i)) (x,j)
 
 theorem twisted_pure {g : Frame} {B : Links} (h : Axial.gauge g B = 1)
     (k : ℕ) (Y : Coordinates) :

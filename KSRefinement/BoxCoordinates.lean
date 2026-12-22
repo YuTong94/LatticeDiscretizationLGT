@@ -80,9 +80,9 @@ theorem paired_support {x : Source N T k → ℝ} {w : Source M P k → ℝ}
     constructor
     · intro a ha
       have he : a ≠ i := fun e => (not_lt.mpr hi) (e ▸ ha)
-      simp [ih.1 a ha,unit,Pi.single_apply,he]
+      simp [ih.1 a ha,unit,he]
     intro a ha
     have he : a ≠ j := fun e => (not_lt.mpr hj) (e ▸ ha)
-    simp [ih.2 a ha,unit,Pi.single_apply,he]
+    simp [ih.2 a ha,unit,he]
 
 end KS.Tile.Box

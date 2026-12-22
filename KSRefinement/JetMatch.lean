@@ -100,7 +100,7 @@ omit [Fintype J] [DecidableEq J] in
 theorem add_part (h : RegularTest (k+1) F) (g : RegularTest (k+1) F') (i : I) :
     partialD i (fun x => F x + F' x) = fun x => partialD i F x + partialD i F' x := by
   funext x
-  rw [partialD,((h.diff x).hasFDerivAt.add (g.diff x).hasFDerivAt).fderiv]
+  rw [partialD,((h.diff x).hasFDerivAt.fun_add (g.diff x).hasFDerivAt).fderiv]
   rfl
 
 omit [Fintype J] [DecidableEq J] in
@@ -108,8 +108,8 @@ theorem mul_part (h : RegularTest (k+1) F) (g : RegularTest (k+1) F') (i : I) :
     partialD i (fun x => F x * F' x) =
       fun x => F x * partialD i F' x + F' x * partialD i F x := by
   funext x
-  rw [partialD,((h.diff x).hasFDerivAt.mul (g.diff x).hasFDerivAt).fderiv]
-  simp only [partialD,ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,smul_eq_mul]
+  rw [partialD,((h.diff x).hasFDerivAt.fun_mul (g.diff x).hasFDerivAt).fderiv]
+  simp only [partialD,_root_.add_apply,_root_.smul_apply,smul_eq_mul]
 
 theorem add (h : JetMatch q ε k F G A) (g : JetMatch q ε k F' G' B) :
     JetMatch q ε k (fun x => F x + F' x) (fun y => G y + G' y) (A+B) := by

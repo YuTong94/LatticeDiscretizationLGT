@@ -11,12 +11,12 @@ open scoped RealInnerProductSpace
 
 theorem logQ_re (q : SU2) : (logQ q).re = 0 := by
   have h := congrArg (fun z : Q => z.re) (logQ_skew q)
-  simp only [Quaternion.star_re,Quaternion.neg_re] at h
+  simp only [Quaternion.re_star,Quaternion.re_neg] at h
   linarith
 
 theorem component_pair (p q : SU2) :
     (∑ i, component i p * component i q) = 4 * ⟪logQ p,logQ q⟫ := by
-  simp [Fin.sum_univ_three,component,axisQ,Quaternion.inner_def,Quaternion.mul_re,logQ_re]
+  simp [Fin.sum_univ_three,component,axisQ,Quaternion.inner_def,logQ_re]
   ring
 
 theorem component_sq (p : SU2) :

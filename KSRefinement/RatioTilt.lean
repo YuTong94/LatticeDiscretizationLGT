@@ -69,11 +69,11 @@ theorem term_bound (hA : A.Regular) (ha : Q.R.Adequate) (m : ℕ) :
   · by_cases hj : j = 0
     · refine (((h₁ N T l U hU e w).bound.add (h₂ N T l U hU e w).bound).lower
         (Nat.le_succ m)).mono (le_max_left ..) |>.congr ?_
-      exact Eventually.of_forall fun y => by rw [axis_term,if_pos hj]; rfl
+      exact Eventually.of_forall fun y => by rw [axis_term,ite_eq_left hj]; rfl
     have hz : ‖(0:ℝ)‖ ≤ max (a.size+b.size) (max C D) := by
       rw [norm_zero]; exact h₀.trans (le_max_left ..)
     refine (AtBound.const hz).congr (Eventually.of_forall fun y => ?_)
-    rw [axis_term,if_neg hj]
+    rw [axis_term,ite_eq_right hj]
   · exact (h₃ N T l j U hU e w).mono ((le_max_left ..).trans (le_max_right ..))
   exact (h₄ N T l j U hU e w).mono ((le_max_right ..).trans (le_max_right ..))
 

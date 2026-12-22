@@ -10,8 +10,8 @@ open Axial Wilson Cube Grid Decay Hamiltonian
 open scoped Matrix Classical RealInnerProductSpace
 
 theorem Cube.color_square (a : Color) : ∑ i, (a i)^2 = 4*‖embed a‖^2 := by
-  rw [← real_inner_self_eq_norm_sq]
-  simp [embed_apply,Fin.sum_univ_three,gen,axisQ,Quaternion.inner_def,Quaternion.mul_re]
+  rw [← real_inner_self_eq_norm_sq,Quaternion.inner_def]
+  simp [embed_apply,Fin.sum_univ_three,gen,axisQ]
   ring
 
 theorem Cube.transport_square (g : SU2) (a : Color) :
@@ -42,6 +42,7 @@ theorem spin_apply (g : I → SU2) (x : Colored I → ℝ) (e : Colored I) :
 theorem spin_right (g : I → SU2) (x : Colored I → ℝ) :
     spin g (spin g⁻¹ x) = x := by
   funext e
+  simp only [spin_apply,Pi.inv_apply]
   exact congrFun (transport_right (g e.1) (fun i => x (e.1,i))) e.2
 
 theorem spin_mass (g : I → SU2) (x : Colored I → ℝ) :

@@ -30,11 +30,11 @@ theorem box_compact (r : ℝ) : IsCompact {X : Coordinates | InBox r X} := by
 
 theorem face_gap_continuous (x : Site) (i j : Fin 3) :
     Continuous (fun B => gap (face B x i j)) :=
-  ((continuous_subtype_val.comp (Tile.face_continuous x i j)).sub continuous_const).norm
+  ((continuous_subtypeVal.comp (Tile.face_continuous x i j)).sub continuous_const).norm
 
 theorem flat_compact : IsCompact {B : Links | Axial.Regular 0 B} := by
   suffices IsClosed {B : Links | Axial.Regular 0 B} from this.isCompact
-  simp only [Axial.Regular,Set.setOf_forall]
+  simp only [Axial.Regular,Set.ofPred_forall]
   exact isClosed_iInter fun x => isClosed_iInter fun i => isClosed_iInter fun j =>
     isClosed_le (face_gap_continuous x i j) continuous_const
 

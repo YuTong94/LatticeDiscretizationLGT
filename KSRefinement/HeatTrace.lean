@@ -41,7 +41,7 @@ theorem HeatDiagonal.spectral_measure (D : HeatDiagonal S β W) :
     measurable_const.mul ((S.measurable i).norm.pow_const 2).ennreal_ofReal
   have he : (fun U => ENNReal.ofReal (D.density U)) =ᵐ[spatialHaar N] ∑' i, f i := by
     filter_upwards [D.expansion] with U h
-    simp only [← h.tsum_eq, tsum_apply (Pi.summable.2 fun _ => ENNReal.summable)]
+    simp only [← h.tsum_eq, ENNReal.tsum_apply]
     have hn (i : ℕ) : 0 ≤ S.weight β i := (exp_pos _).le
     rw [ENNReal.ofReal_tsum_of_nonneg (fun i => mul_nonneg (hn i) (sq_nonneg _)) h.summable]
     exact tsum_congr fun i => ENNReal.ofReal_mul (hn i)
@@ -51,7 +51,7 @@ theorem HeatDiagonal.spectral_measure (D : HeatDiagonal S β W) :
   exact withDensity_smul _ ((S.measurable i).norm.pow_const 2).ennreal_ofReal
 
 theorem HeatDiagonal.diagonal (D : HeatDiagonal S β W) : S.Diagonal β W := by
-  letI : IsFiniteMeasure (unnormalized T W.kernel) :=
+  let : IsFiniteMeasure (unnormalized T W.kernel) :=
     ⟨by rw [unnormalized_mass]; exact slabPartition_lt_top _ _ W.continuous⟩
   rw [SpectralData.Diagonal, ← D.spectral_measure]
   ext1 s hs

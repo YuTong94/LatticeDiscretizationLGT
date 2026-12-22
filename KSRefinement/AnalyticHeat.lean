@@ -44,6 +44,7 @@ theorem analytic (U V : Config N) (ht : 0 < t) :
 private theorem accumulation {F : ℂ → ℂ} (ht : 0 < t)
     (h : ∀ s : ℝ, 0 < s → s < t → F s = 0) :
     ∃ᶠ z in 𝓝[≠] (t:ℂ), F z = 0 := by
+  change ∃ᶠ z in 𝓝[≠] (t:ℂ), z ∈ {z | F z = 0}
   apply mem_closure_ne_iff_frequently_within.mp
   apply Metric.mem_closure_iff.mpr
   intro ε hε

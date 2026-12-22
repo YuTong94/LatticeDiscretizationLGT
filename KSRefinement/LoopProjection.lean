@@ -28,8 +28,8 @@ theorem loopJet_bound (v : Jets) (j : ℕ) (d : Degree 5) :
 theorem loopJet_density (v : Jets) (j : ℕ) (d : Degree 5) (μ : ℝ) (z : Site) (U : Links) :
     density μ (loopJet v j d) z U = if d.ell = j then density μ (v d) z U else 0 := by
   by_cases h : d.ell = j
-  · rw [loopJet,if_pos h,if_pos h]
-  rw [loopJet,if_neg h,if_neg h,density,series]
+  · rw [loopJet,ite_eq_left h,ite_eq_left h]
+  rw [loopJet,ite_eq_right h,ite_eq_right h,density,series]
   have h0 : summand μ (0 : Rooted.Coeff Component d.k) z [] U = fun _ => 0 := by
     funext x
     change (0:ℝ) * _ * _ = 0
@@ -43,7 +43,7 @@ theorem scaledRoot_by_power (μ t : ℝ) (v : Jets) (z : Site) (U : Links) :
   rw [sum_comm (s := range 6)]
   apply sum_congr rfl
   intro d _
-  simp only [mul_ite,mul_zero,sum_ite_eq,mem_range,if_pos (Nat.lt_succ_of_le d.loop_le)]
+  simp only [mul_ite,mul_zero,sum_ite_eq,mem_range,ite_eq_left (Nat.lt_succ_of_le d.loop_le)]
 
 end Trial
 
@@ -72,7 +72,6 @@ theorem rooted_remainder (N T k : ℕ) [NeZero N] [NeZero T] (μ : ℝ) {t : ℝ
   intro j _
   rw [pow_succ]
   field_simp
-  ring
 
 end Flat
 end KS

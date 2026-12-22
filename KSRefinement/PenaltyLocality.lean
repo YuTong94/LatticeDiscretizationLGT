@@ -54,7 +54,7 @@ theorem normal_penalty_locality (k : ℕ) (he : 0 < ε) :
     (ht'.plain zero_le_one) i j ?_).trans_eq (div_mul_cancel₀ _ (by positivity))
   intro a ha
   exact hl N T B B' (hb.weaken (min_le_left ..)) (hb'.weaken (min_le_left ..))
-    a (hi.recenter (add_le_add_left ha R) (min_le_left ..))
+    a (hi.recenter (add_le_add_right ha R) (min_le_left ..))
 
 theorem penalty_locality (A : Interaction S) (hA : A.Regular) (k : ℕ)
     (hw : 0 < w) (he : 0 < ε) :

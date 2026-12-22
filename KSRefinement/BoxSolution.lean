@@ -21,7 +21,7 @@ variable {N T M P k : ℕ} [NeZero N] [NeZero T] [NeZero M] [NeZero P]
 theorem matches_copy (hz : Fits N T R) (hy : Fits M P R) (w : Source M P k → ℝ) :
     Matches z y R ((fineMap k z y hz hy).mat *ᵥ w) w := by
   intro i hi
-  rw [Decay.BoxMap.mulVec_apply,if_pos hi]
+  rw [Decay.BoxMap.mulVec_apply,ite_eq_left hi]
   rfl
 
 def boundaryCost (η : ℝ) := exp (η*4) * (coordCost * 2)

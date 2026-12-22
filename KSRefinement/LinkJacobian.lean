@@ -18,10 +18,10 @@ theorem continuous_rotate : Continuous rotate := by
   exact h.continuous.subtype_mk _
 
 theorem continuous_angle : Continuous angle :=
-  continuous_pi fun i => (component_smooth i 0).continuous.comp continuous_subtype_val
+  continuous_pi fun i => (component_smooth i 0).continuous.comp continuous_subtypeVal
 
 theorem continuous_gap : Continuous gap :=
-  (continuous_subtype_val.sub continuous_const).norm
+  (continuous_subtypeVal.sub continuous_const).norm
 
 def move (g : SU2) (x : Color) := angle (rotate x * g)
 
@@ -32,7 +32,7 @@ theorem move_smooth (g : SU2) (n : ℕ) : ContDiff ℝ n (move g) := by
     ((Flat.rotate_smooth n x).mul (SmoothLink.const g)).log i
 
 theorem move_deriv (g : SU2) (x : Color) : DifferentiableAt ℝ (move g) x :=
-  (move_smooth g 1).contDiffAt.differentiableAt le_rfl
+  (move_smooth g 1).contDiffAt.differentiableAt (by simp)
 
 def linkJac (x : Color) := (fderiv ℝ (move (rotate x)⁻¹) x).det
 
@@ -52,7 +52,7 @@ theorem linkJac_smooth (n : ℕ) : ContDiff ℝ n linkJac := by
     (h (n+1)).fderiv (g := id) contDiff_id (by simp)
   have he : linkJac = fun x => (Flat.jacobian (F x) x).det := by
     funext x
-    rw [← LinearMap.det_toLin']
+    rw [← Matrix.det_mulVecLin,← Matrix.toLin'_apply']
     have heq : Matrix.toLin' (Flat.jacobian (F x) x) = (fderiv ℝ (F x) x).toLinearMap :=
       LinearMap.ext (Flat.jacobian_apply (F x) x)
     rw [heq]

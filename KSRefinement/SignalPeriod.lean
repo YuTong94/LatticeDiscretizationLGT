@@ -62,7 +62,7 @@ theorem extend_periodic (hM : 0 < M) (c : ℝ) (ha : Flat.Periodic N T A) :
   have he := Slab.covariant hM c z e b
   rw [Slab.angles,Slab.angles] at he
   have hh : A (shift z b) = A b := congrFun (ha.move_eq hz) b
-  rw [hh,(div_left_inj' (by positivity : (M:ℝ) ≠ 0)).mp he]
+  rw [hh,(div_left_inj₀ (by positivity : (M:ℝ) ≠ 0)).mp he]
 
 def total (N T : ℕ) [NeZero N] [NeZero T] (g : Site → ℝ) :=
   ∑ z : Point N T, g (Grid.site z)

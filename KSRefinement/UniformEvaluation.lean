@@ -51,7 +51,7 @@ private theorem evaluate {ι : Type} [Fintype ι] (b : OrthonormalBasis ι ℂ (
   refine (pow_le_pow_left₀ (norm_nonneg _) h 2).trans ?_
   have hh := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ
     (fun i => ‖⟪b i,q⟫_ℂ‖) (fun i => ‖rep (b i).val V‖)
-  rw [b.sum_sq_norm_inner] at hh
+  rw [b.sum_sq_norm_inner_right] at hh
   exact hh
 
 private theorem average {X : Type} [MeasurableSpace X] {μ : Measure X}
@@ -60,9 +60,9 @@ private theorem average {X : Type} [MeasurableSpace X] {μ : Measure X}
     (h : (fun _ : X => a) ≤ fun V => b * ∑ i, g i V) :
     a ≤ b * (m:ℝ) := by
   have h' := integral_mono (integrable_const _)
-    ((integrable_finset_sum Finset.univ (fun i _ => hi i)).const_mul _) h
+    ((integrable_finsetSum Finset.univ (fun i _ => hi i)).const_mul _) h
   rw [integral_const,Measure.real,measure_univ,ENNReal.toReal_one,one_smul,integral_const_mul,
-    integral_finset_sum _ (fun i _ => hi i)] at h'
+    integral_finsetSum _ (fun i _ => hi i)] at h'
   simpa only [hn,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,
     mul_one] using h'
 

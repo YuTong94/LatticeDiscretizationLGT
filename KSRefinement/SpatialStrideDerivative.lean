@@ -35,7 +35,7 @@ theorem D_sample (hn : N = M*m) (he : aligned N m b = m • a) (f : Data N) :
   funext i
   change ((M:ℝ) • increment b) (SpatialHeat.restrict M N m (f i)) =
     SpatialHeat.restrict M N m (((M:ℝ) • increment (m • a)) (f i))
-  rw [ContinuousLinearMap.smul_apply,ContinuousLinearMap.smul_apply,
+  rw [_root_.smul_apply,_root_.smul_apply,
     restrict_increment hn,he,map_smul]
 
 omit [NeZero M] in
@@ -60,12 +60,12 @@ omit [NeZero M] in
 theorem longD_eq (hn : N = M*m) (a : Vertex N) (f : Data N) :
     (m:ℝ) • longD M m a f = ∑ i ∈ range m, shift (i • a) (D a f) := by
   funext o
-  rw [Pi.smul_apply,sum_apply]
+  rw [Pi.smul_apply,Finset.sum_apply]
   change (m:ℝ) • (((M:ℝ) • increment (m • a)) (f o)) =
     ∑ i ∈ range m, move (i • a) (diff a (f o))
-  rw [ContinuousLinearMap.smul_apply,smul_smul,mul_comm,← Nat.cast_mul,← hn,
-    ← ContinuousLinearMap.smul_apply,← diff,← stride_diff,ContinuousLinearMap.mul_apply,
-    stride,ContinuousLinearMap.sum_apply]
+  rw [_root_.smul_apply,smul_smul,mul_comm,← Nat.cast_mul,← hn,
+    ← _root_.smul_apply,← diff,← stride_diff,mul_apply_eq_comp,
+    stride,_root_.sum_apply]
 
 omit [NeZero M] in
 theorem longD_norm (hn : N = M*m) (a : Vertex N) (f : Data N) :

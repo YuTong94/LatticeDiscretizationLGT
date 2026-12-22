@@ -34,8 +34,8 @@ theorem selected_event (h : LevelChart p L (normal L) f r η) (hr : d ≤ r)
     rw [indicator_of_mem hy]
     by_cases hx : y ∈ fiberSelection A L f r d E
     · rw [selectedDensity,selectedDensity,indicator_of_mem hx,indicator_of_mem (he.mpr hx)]
-    rw [selectedDensity,selectedDensity,indicator_of_not_mem hx,indicator_of_not_mem (mt he.mp hx)]
-  rw [indicator_of_not_mem hy,selectedDensity,indicator_of_not_mem]
+    rw [selectedDensity,selectedDensity,indicator_of_notMem hx,indicator_of_notMem (mt he.mp hx)]
+  rw [indicator_of_notMem hy,selectedDensity,indicator_of_notMem]
   exact fun h => hy h.2.1
 
 end KS.Cube

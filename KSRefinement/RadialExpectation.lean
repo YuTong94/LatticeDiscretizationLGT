@@ -38,8 +38,8 @@ theorem insert_radial (h : Bounded (V t)) (hf : Rows (k+1) F C)
     rw [entry_cons]
     ring
   simp only [insertTest,expect,he]
-  rw [integral_const_mul,integral_add (hi.const_mul _) (integrable_finset_sum univ hj),
-    integral_const_mul,integral_finset_sum _ hj]
+  rw [integral_const_mul,integral_add (hi.const_mul _) (integrable_finsetSum univ hj),
+    integral_const_mul,integral_finsetSum _ hj]
 
 def price (D : ℝ) (n : ℕ) := 1 + (n:ℝ) * constant D n
 

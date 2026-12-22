@@ -49,6 +49,7 @@ def Varies (u : ℝ → Frame N) (X : Frame N) :=
 
 variable {u w : ℝ → Frame N}
 
+omit [NeZero N] in
 theorem Varies.derivative (hu : Varies u X) : HasDerivAt u X 0 :=
   hasDerivAt_pi.mpr fun e => (hu e).rate
 
@@ -67,6 +68,7 @@ structure Maxwell (s : ℝ) (X Y : Frame N) (P : Motion N) : Prop where
   skew : ∀ e, star (position X P e) = -position X P e
   equation : ∀ e, flat (Y e-X e) + pin (s^2 • linearForce (position X P) e) = P e
 
+omit [NeZero N] in
 theorem Maxwell.update_rate (h : Maxwell s X Y P) (hu : Varies u X) (hw : Varies w Y) :
     HasDerivAt (fun t : ℝ => update ((u t,w t,s),t • P)) P 0 := by
   rw [hasDerivAt_pi]

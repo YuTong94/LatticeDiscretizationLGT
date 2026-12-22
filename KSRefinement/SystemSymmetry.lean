@@ -86,8 +86,8 @@ theorem inverse_eq (c : ℝ) (p : Pair N) :
   by_cases h : IsUnit (system N c u)
   · have hz := (S.unit_iff c).mpr h
     apply (ContinuousLinearMap.isUnit_iff_bijective.mp hz).1
-    rw [S.system_eq,inverse,← ContinuousLinearMap.mul_apply,Ring.mul_inverse_cancel _ hz,
-      inverse,← ContinuousLinearMap.mul_apply,Ring.mul_inverse_cancel _ h]
+    rw [S.system_eq,inverse,← mul_apply_eq_comp,Ring.mul_inverse_cancel _ hz,
+      inverse,← mul_apply_eq_comp,Ring.mul_inverse_cancel _ h]
     rfl
   have hz := (S.unit_iff c).not.mpr h
   rw [inverse,inverse,Ring.inverse_non_unit _ h,Ring.inverse_non_unit _ hz]

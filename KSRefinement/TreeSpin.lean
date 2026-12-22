@@ -20,14 +20,13 @@ theorem no_fixed_color (a : Color) :
     a + transport (halfSpin 0) a + transport (halfSpin 1) a +
       transport (halfSpin 2) a = 0 := by
   apply embed_injective
-  simp only [map_add,map_zero,embed_transport,adj,← unitary.coe_inv]
+  simp only [map_add,map_zero,embed_transport,adj,← Unitary.coe_inv]
   have hh := congrArg (fun q : Quaternion ℝ => q.re) (embed_skew a)
-  simp only [Quaternion.star_re,Quaternion.neg_re] at hh
+  simp only [Quaternion.re_star,Quaternion.re_neg] at hh
   have hr : (embed a).re = 0 := by linarith only [hh]
   change embed a + axisQ 0 * embed a * star (axisQ 0) +
       axisQ 1 * embed a * star (axisQ 1) + axisQ 2 * embed a * star (axisQ 2) = (0 : Quaternion ℝ)
-  ext <;> simp [axisQ,hr,Quaternion.mul_re,Quaternion.mul_imI,Quaternion.mul_imJ,
-    Quaternion.mul_imK] <;> ring_nf <;> rfl
+  ext <;> simp [axisQ,hr]
 
 def spinField (a : SU2) (x : LogField) : LogField :=
   ⟨fun e => transport a (angles x e.1) e.2,memℓp_infty ⟨6*‖x‖,by

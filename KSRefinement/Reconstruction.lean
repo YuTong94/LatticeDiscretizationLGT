@@ -1,4 +1,4 @@
-import Mathlib.Probability.Distributions.Gaussian
+import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -40,11 +40,24 @@ theorem coordinate_count {N M : ℕ} (h : M ≤ N) :
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X : Ω → ℝ}
 
+private theorem standardLaw (hX : μ.map X = gaussianReal 0 1) :
+    HasLaw X (gaussianReal 0 1) μ := by
+  refine ⟨?_, hX⟩
+  by_contra h
+  have hμ : μ ≠ 0 := by
+    intro hz
+    simp [hz] at hX
+    exact (NeZero.ne (gaussianReal 0 1)) hX.symm
+  have hd := (Measure.map_of_not_aemeasurable_of_ne_zero h hμ).symm.trans hX
+  have : NullSingletonClass (gaussianReal 0 1) := nullSingletonClass_gaussianReal one_ne_zero
+  have he := congrArg (fun ν : Measure ℝ => ν {Classical.ofNonempty}) hd
+  simp at he
+
 private theorem integrable_exp_mul (hX : μ.map X = gaussianReal 0 1) (t : ℝ) :
     Integrable (fun ω => Real.exp (t * X ω)) μ := by
   apply Integrable.of_integral_ne_zero
   change mgf X μ t ≠ 0
-  rw [mgf_gaussianReal hX]
+  rw [mgf_gaussianReal (standardLaw hX)]
   exact (Real.exp_pos _).ne'
 
 /-- Two Chernoff bounds at parameters t and −t for a standard normal. -/
@@ -53,10 +66,10 @@ theorem gaussian_tail [IsFiniteMeasure μ] (hX : μ.map X = gaussianReal 0 1)
     μ.real {ω | t ≤ |X ω|} ≤ 2 * Real.exp (-(t ^ 2) / 2) := by
   have hu := measure_ge_le_exp_mul_mgf t ht (integrable_exp_mul hX t)
   have hl := measure_le_le_exp_mul_mgf (-t) (neg_nonpos.mpr ht) (integrable_exp_mul hX (-t))
-  rw [mgf_gaussianReal hX, ← Real.exp_add] at hu hl
+  rw [mgf_gaussianReal (standardLaw hX), ← Real.exp_add] at hu hl
   have hset : {ω | t ≤ |X ω|} = {ω | t ≤ X ω} ∪ {ω | X ω ≤ -t} := by
     ext ω
-    simp only [Set.mem_union, Set.mem_setOf_eq, le_abs]
+    simp only [Set.mem_union, Set.mem_ofPred_eq, le_abs]
     exact or_congr_right ⟨fun h => by linarith, fun h => by linarith⟩
   rw [hset, two_mul]
   apply (measureReal_union_le _ _).trans
@@ -86,7 +99,7 @@ theorem level_failure_le [IsProbabilityMeasure μ] {N M : ℕ} (h : M ≤ N)
     unfold t
     rw [← Real.rpow_mul_natCast hr.le]
     norm_num
-  rw [Set.setOf_exists]
+  rw [Set.ofPred_exists]
   refine (measureReal_iUnion_fintype_le _).trans ?_
   calc
     _ ≤ ∑ _i : ι, 2 * Real.exp (-(t ^ 2) / 2) :=
@@ -176,7 +189,7 @@ theorem equivariant_centered (J : (ι × Fin 3 → ℝ) → Fin 3 → ℝ)
     have hi := integral_map hr.measurable.aemeasurable hmeas
     rw [hm] at hi
     exact hi
-  simp only [heq, halfTurn, Ne.symm ha, if_false, integral_neg] at h
+  simp only [heq, halfTurn, Ne.symm ha, ite_false, integral_neg] at h
   linarith
 
 /-- Every homogeneous real quadratic polynomial in the unrestricted coordinates is integrable.
@@ -186,9 +199,9 @@ theorem integrable_quadratic (c : ι → ι → ℝ) :
   have hi (i : ι) : Integrable (fun x => (x i) ^ 2) (normals ι) :=
     integrable_pow_of_integrable_exp_mul one_ne_zero
       (integrable_exp_mul (coordinate_law i) 1) (integrable_exp_mul (coordinate_law i) (-1)) 2
-  apply integrable_finset_sum
+  apply integrable_finsetSum
   intro i _
-  apply integrable_finset_sum
+  apply integrable_finsetSum
   intro j _
   have hij : Integrable (fun x => x i * x j) (normals ι) := by
     apply ((hi i).add (hi j)).mono'
@@ -252,10 +265,10 @@ private theorem moment_of_sums (f g : ι → Ω → ℝ) (a b : ι → ℝ)
       intro j _
       ring
     _ = _ := by
-      rw [integral_finset_sum _ (fun i _ => integrable_finset_sum _ (fun j _ => haux i j))]
+      rw [integral_finsetSum _ (fun i _ => integrable_finsetSum _ (fun j _ => haux i j))]
       apply Finset.sum_congr rfl
       intro i _
-      rw [integral_finset_sum _ (fun j _ => haux i j)]
+      rw [integral_finsetSum _ (fun j _ => haux i j)]
       simp_rw [integral_const_mul]
 
 variable [PseudoMetricSpace ι]

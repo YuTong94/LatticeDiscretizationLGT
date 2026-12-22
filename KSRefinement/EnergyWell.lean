@@ -35,7 +35,7 @@ theorem free_size (hc : 0 ≤ C) :
     ‖hardSolve N T k B r x‖ ≤ 2*C*(L+originCost k)*δ := by
   have hx := h.minimum.interior
   have hs := h.solve x (by linarith [norm_nonneg x])
-  exact hs.size.trans ((mul_le_mul_of_nonneg_left (add_le_add_right
+  exact hs.size.trans ((mul_le_mul_of_nonneg_left (add_le_add_left
     h.minimum.size (originCost k*δ)) (mul_nonneg zero_le_two hc)).trans_eq (by ring))
 
 theorem morse (v : Source N T k → ℝ) (hv : ‖v‖ ≤ a) :
@@ -44,7 +44,7 @@ theorem morse (v : Source N T k → ℝ) (hv : ‖v‖ ≤ a) :
       ExpRows (finePos N T k) (finePos N T k) η (W/Real.sqrt (b/2)) T' ∧
       ExpRows (finePos N T k) (finePos N T k) η (U*(W/Real.sqrt (b/2))) S ∧
       f (x+v) - f x = mass (S *ᵥ v) / 2 := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have ha : Functions η W b U (morseMatrix f x v) := h.average v hv
   obtain ⟨S,T',_,_,hs,hss,hst,hts,ht,hr,_⟩ := ha.2.2.2
   exact ⟨S,T',hs,hss,hst,hts,ht,hr,by rw [h.energy v hv,← hss,mass_square hs]⟩
@@ -66,7 +66,7 @@ theorem MinimumScale.well (h : MinimumScale k d θ U V D M b a c η W)
   · intro y hy
     exact hc.solution hB hd (hr.inside hc hB hd (hδ.trans h.level) (hy.trans h.inside.le)).1
   intro v hv
-  letI := fineMetric N T k
+  let := fineMetric N T k
   let f := (constrainedEnergy A m t B r : (Source N T k → ℝ) → ℝ)
   exact morse_on_segment f (gradVec f) (hessian f)
     (fun y hy => gradient_pairing (hs y (mem_closedBall_zero_iff.mp hy) 2))

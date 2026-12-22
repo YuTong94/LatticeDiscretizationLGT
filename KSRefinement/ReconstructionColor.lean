@@ -34,15 +34,15 @@ open Hamiltonian
 set_option maxHeartbeats 500000 in
 theorem halfSpin_action (d j : Fin 3) (v : Color) :
     transport (halfSpin d) v j = Reconstruction.halfTurn d j (v j) := by
-  simp only [Cube.transport,tangentCoord,adj,← unitary.coe_inv]
+  simp only [Cube.transport,tangentCoord,adj,← Unitary.coe_inv]
   change 2 * @inner ℝ (Quaternion ℝ) _ (axisQ j) (axisQ d * embed v * star (axisQ d)) = _
   simp only [embed_apply,Fin.sum_univ_three,gen,
     show axisQ 0 = ⟨0,1,0,0⟩ from rfl,show axisQ 1 = ⟨0,0,1,0⟩ from rfl,
     show axisQ 2 = ⟨0,0,0,1⟩ from rfl]
   fin_cases d <;> fin_cases j <;>
     norm_num [axisQ,Reconstruction.halfTurn,
-      Quaternion.inner_def,Quaternion.mul_re,Quaternion.mul_imI,Quaternion.mul_imJ,
-      Quaternion.mul_imK] <;> ring_nf <;> rfl
+      Quaternion.inner_def,Quaternion.re_mul,Quaternion.imI_mul,Quaternion.imJ_mul,
+      Quaternion.imK_mul] <;> ring_nf
 
 theorem halfSpin_source (d : Fin 3) (x : Source N T k → ℝ) :
     constantSpin N T k (halfSpin d) x = Reconstruction.rotate d x :=

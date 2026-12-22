@@ -26,7 +26,7 @@ theorem corner :
   change carry p z * ((p : Quat)*star (q : Quat)) = (p : Quat)*star (q : Quat)*carry q z
   rw [← mul_assoc,carry_apply,carry]
   simp only [mul_assoc,← mul_assoc (star (q:Quat)) (q:Quat),
-    unitary.star_mul_self_of_mem q.property,one_mul]
+    Unitary.star_mul_self_of_mem q.property,one_mul]
 
 def curvatureAction (X : Section N) :=
   curv U * up U 1 (up U 0 X) - up U 0 (up U 1 X) * curv U

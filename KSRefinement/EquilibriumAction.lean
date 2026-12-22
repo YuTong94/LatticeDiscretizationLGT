@@ -45,7 +45,7 @@ theorem stationary_iff (hA : A.Regular) (hz : ‖z‖ < 1/3)
   have he (v : Source N T k → ℝ) :
       (fderiv ℝ (freeEnergy A m 0 B) z - (pairing p).comp (fderiv ℝ (hard N T k B) z)) v =
       v ⬝ᵥ gradVec (freeEnergy A m 0 B) z - v ⬝ᵥ ((hardMatrix N T k B z)ᵀ *ᵥ p) := by
-    rw [ContinuousLinearMap.sub_apply,fderiv_grad,ContinuousLinearMap.comp_apply,
+    rw [_root_.sub_apply,fderiv_grad,ContinuousLinearMap.comp_apply,
       Matrix.dotProduct_mulVec,Matrix.vecMul_transpose,hardMatrix,jacobian_apply,pairing_apply]
   constructor
   · intro h
@@ -56,7 +56,7 @@ theorem stationary_iff (hA : A.Regular) (hz : ‖z‖ < 1/3)
   intro h
   funext i
   have hv := he (unit i)
-  rw [hh.unique h,ContinuousLinearMap.zero_apply,eq_comm,sub_eq_zero] at hv
+  rw [hh.unique h,_root_.zero_apply,eq_comm,sub_eq_zero] at hv
   simpa [unit,dotProduct,Pi.single_apply] using hv
 
 end KS.Flat

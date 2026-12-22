@@ -22,7 +22,7 @@ theorem gramRadius_pos : 0 < gramRadius :=
   Disk.positive zero_lt_one gramCost_pos (by norm_num)
 
 theorem gram_holo (N : ℕ) : Differentiable ℂ (gram N) :=
-  Differentiable.sum fun m _ => (vertex_holo m).pow 2
+  Differentiable.fun_sum fun m _ => (vertex_holo m).pow 2
 
 @[simp] theorem gram_real (N : ℕ) (θ : Momentum) :
     gram N (center θ) = (Fiber.gram N θ:ℂ) := by

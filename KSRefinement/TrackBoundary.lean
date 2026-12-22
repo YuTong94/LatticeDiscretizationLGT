@@ -89,7 +89,7 @@ theorem action_time (h : Within (inputs U W s)) (hs : s ≠ 0) :
   have he := hi.div (hasDerivAt_id s) hs
   have hz : innerSum (momentum (inputs U W s)) 0 = 0 := by simp [innerSum]
   simp only [id_eq,hz,mul_zero,zero_add,mul_one] at he
-  convert he using 1
+  convert! he using 1
   unfold partialTime
   field_simp
   linarith only [h.identity]

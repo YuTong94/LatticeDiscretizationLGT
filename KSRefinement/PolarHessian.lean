@@ -32,7 +32,7 @@ theorem line_derivatives {f : E → ℝ} (hf : ContDiffAt ℝ 2 f 0) (x : E) :
     exact (along (ht.differentiableAt (by norm_num))).deriv
   refine ⟨hc.comp 0 hl, he.eq_of_nhds.trans (by rw [zero_smul]), ?_⟩
   have hd : ContDiffAt ℝ 1 (fderiv ℝ f) ((0:ℝ) • x) := hc.fderiv_right (by norm_num)
-  have hj := (along (hd.differentiableAt le_rfl)).clm_apply (hasDerivAt_const (0:ℝ) x)
+  have hj := (along (hd.differentiableAt (by simp))).clm_apply (hasDerivAt_const (0:ℝ) x)
   rw [map_zero,add_zero,zero_smul] at hj
   exact (hj.congr_of_eventuallyEq he).deriv
 
@@ -77,7 +77,7 @@ theorem hessian_of_cubic (hf : ContDiffAt ℝ 2 f 0) (hq : Quadratic Q)
   have hs := hf.isSymmSndFDerivAt (by norm_num)
   ext i j
   have hp := (hd (unit i + unit j)).2.2
-  simp only [map_add,ContinuousLinearMap.add_apply,hs (unit j) (unit i)] at hp
+  simp only [map_add,_root_.add_apply,hs (unit j) (unit i)] at hp
   rw [hessian,polar]
   linarith only [hp,(hd (unit i)).2.2,(hd (unit j)).2.2]
 

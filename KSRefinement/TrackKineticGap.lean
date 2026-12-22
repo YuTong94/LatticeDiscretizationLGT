@@ -60,13 +60,13 @@ theorem Moves.by_kinetic (h : Moves H R) (h₀ : atTime 0 H = 0) (t : Time) :
     simp [innerSum]
   have hb := primitive_mono (f := (2:ℝ) • pairing F R)
     (g := flat (kinetic H t) + kinetic R) (fun u => by
-      rw [ContinuousMap.smul_apply,smul_eq_mul,ContinuousMap.add_apply,flat_at]
+      rw [_root_.smul_apply,smul_eq_mul,_root_.add_apply,flat_at]
       have he : kinetic F u = kinetic H t := by
         simp only [kinetic,pairing_at]
         unfold F
         rw [at_fix]
       exact (pairing_bound F R u).trans_eq (by rw [he])) t
-  rw [map_smul,map_add,ContinuousMap.smul_apply,smul_eq_mul,ha,ContinuousMap.add_apply,J_flat,
+  rw [map_smul,map_add,_root_.smul_apply,smul_eq_mul,ha,_root_.add_apply,J_flat,
     smul_eq_mul] at hb
   linarith only [hb,primitive_le_mean (kinetic_nonneg R) t,
     mul_le_of_le_one_left (kinetic_nonneg H t) t.property.2]

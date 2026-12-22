@@ -30,7 +30,7 @@ theorem trial_electric (hg : 0 < G) (hm : 2 ≤ m) (U : Config N) :
       (3*G*m/16 * edges N - G*(m:ℝ)^2/16 * shiftCost 1 U) * (trial N m U).re := by
   have he : ∀ _ : Link N, Single.Good (peak m) := fun _ => radial_good _ _ _
   have hh := sum_le_sum (s := (univ : Finset (Link N))) fun e _ => trial_link hg hm e U
-  rw [trial,tensor_energy _ _ he,ContinuousMap.sum_apply,Complex.re_sum]
+  rw [trial,tensor_energy _ _ he,sum_apply,Complex.re_sum]
   simp only [tensor_update,Single.Good.generator,ContinuousMap.coe_mk]
   refine hh.trans_eq ?_
   rw [← sum_mul,sum_sub_distrib,← mul_sum,sum_const,card_univ,nsmul_eq_mul,

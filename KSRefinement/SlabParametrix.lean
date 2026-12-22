@@ -59,7 +59,7 @@ def total (x : SpaceTime N T) (ℓ : ℕ) :=
 
 theorem log_total (ht : 0 < t) (hs : 0 < s) (x : SpaceTime N T) :
     log (slabWeight (P.kernel t s) x) = T * log (prefactor N t s) - seriesValue t (P.total x) := by
-  rw [slabWeight,Real.log_prod _ _ (fun j _ => (P.kernel_pos ht hs _ _).ne')]
+  rw [slabWeight,Real.log_prod (fun j _ => (P.kernel_pos ht hs _ _).ne')]
   simp_rw [P.log_kernel ht hs,seriesValue,total,mul_sum]
   rw [sum_sub_distrib,sum_const,card_univ,ZMod.card,nsmul_eq_mul,sum_comm]
 

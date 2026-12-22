@@ -1,5 +1,5 @@
 import KSRefinement.HeatSupremum
-import Mathlib.Data.Complex.ExponentialBounds
+import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
 # Logarithmic payments per spatial bond
@@ -32,7 +32,7 @@ theorem edges_le (N : ℕ) [NeZero N] : (edges N:ℝ) ≤ fee 1 N := by
 theorem power_two (N : ℕ) [NeZero N] : (2:ℝ)^edges N ≤ exp (fee 1 N) := by
   apply le_trans (b := (exp 1)^edges N)
   · exact pow_le_pow_left₀ (by norm_num) (by linarith [Real.add_one_le_exp 1]) _
-  rw [← Real.exp_nat_mul,mul_one]
+  rw [← Real.exp_natCast_mul,mul_one]
   exact Real.exp_le_exp.mpr (edges_le N)
 
 theorem poly_fee (N : ℕ) [NeZero N] {A : ℝ} (hA : 0 ≤ A) (d : ℕ) :
@@ -41,12 +41,12 @@ theorem poly_fee (N : ℕ) [NeZero N] {A : ℝ} (hA : 0 ≤ A) (d : ℕ) :
     (le_mul_of_one_le_right hA (log_floor N)).trans
       ((le_add_of_nonneg_right zero_le_one).trans (add_one_le_exp _))
   have hn : (N:ℝ)^d ≤ exp ((d:ℝ) * log (2+(N:ℝ))) := by
-    rw [Real.exp_nat_mul,Real.exp_log (by positivity)]
+    rw [Real.exp_natCast_mul,Real.exp_log (by positivity)]
     gcongr
     exact le_add_of_nonneg_left (by norm_num)
   have h := pow_le_pow_left₀ (by positivity) (mul_le_mul ha hn (by positivity) (exp_pos _).le)
     (edges N)
-  rw [← Real.exp_add,← Real.exp_nat_mul] at h
+  rw [← Real.exp_add,← Real.exp_natCast_mul] at h
   exact h.trans_eq (by unfold fee; congr 1; ring)
 
 theorem free_ceiling (hG : 0 < G) (hτ : 0 < τ) :
@@ -59,7 +59,7 @@ theorem free_ceiling (hG : 0 < G) (hτ : 0 < τ) :
   have ht : 0 < τ/(N:ℝ) := div_pos hτ (Nat.cast_pos.mpr (NeZero.pos N))
   rw [B.free_product P ht]
   refine le_trans (b := ∏ _e : Link N, A*(N:ℝ)^d) ?_ ?_
-  · exact Finset.prod_le_prod (fun _ _ => (B.single_pos ht _ _).le)
+  · exact Finset.prod_le_prod₀ (fun _ _ => (B.single_pos ht _ _).le)
       (fun _ _ => (B.single_le_kernel _ _ _).trans (hB N (by exact_mod_cast
         (NeZero.pos N : 1 ≤ N))))
   simpa only [Finset.prod_const,Finset.card_univ] using poly_fee N (zero_le_one.trans hA) d

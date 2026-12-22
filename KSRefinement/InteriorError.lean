@@ -122,7 +122,7 @@ theorem add (h : InteriorRows p z R η C A) (g : InteriorRows p z R η D A') :
 
 theorem neg (h : InteriorRows p z R η C A) : InteriorRows p z R η C (-A) := by
   intro i
-  simpa only [neg_apply,abs_neg] using h i
+  simpa only [Matrix.neg_apply,abs_neg] using! h i
 
 theorem smul (h : InteriorRows p z R η C A) (s : ℝ) :
     InteriorRows p z R η (|s| * C) (s • A) := by

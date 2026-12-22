@@ -47,7 +47,7 @@ theorem Fits.replace_eq (h : Fits N M R) (x : Vertex N) (y : Vertex M)
     (P : Frame N) (Q : Frame M) :
     Same x y R (replaceNear x y R P Q) Q := by
   intro a ha i
-  simp only [replaceNear,if_pos ((span_advance x a).trans ha),h.advance x y ha]
+  simp only [replaceNear,ite_eq_left ((span_advance x a).trans ha),h.advance x y ha]
 
 omit [NeZero M] in
 theorem NearField.replace_bound {P : Frame N} {Q : Frame M} (h : NearField x y R D P Q)

@@ -43,7 +43,7 @@ theorem transfer (hp : ξ (R.past (R.heights H)) ≠ 0)
     (R.reverseLaw ξ (R.heights H) S.positive ρ A.atRatio).real D ≤
       R.joint.real E + R.paid ρ H.z R.J := by
   let ν := R.replay ξ (R.heights H) S.positive ρ A.atRatio R.J
-  letI : IsProbabilityMeasure ν := replay_probability S.positive hp le_rfl
+  let : IsProbabilityMeasure ν := replay_probability S.positive hp le_rfl
   have hm := P.dominated h hb hf hi hD hE le_rfl
   have hs' := R.error_score H hD R.J
   have he : ∀ᵐ U ∂ν, R.errorScore H D R.J U ≤ R.joint.real E + R.paid ρ H.z R.J := by
@@ -56,12 +56,12 @@ theorem transfer (hp : ξ (R.past (R.heights H)) ≠ 0)
       exact (hs'.bound _).trans (le_add_of_nonneg_right (R.paid_nonneg _ _ _))
     have hu := (remaining_score R.normalAt hE R.J).integrable (Measure.pi R.normalAt)
     have hv := integral_mono (integrable_const _) (hu.add (integrable_const _)) hx
-    simp only [Pi.add_apply,integral_const,measureReal_univ_eq_one,one_smul] at hv
+    simp only [Pi.add_apply,integral_const,probReal_univ,one_smul] at hv
     rw [integral_add hu (integrable_const _),remaining_integral _ hE,integral_const,
-      measureReal_univ_eq_one,one_smul] at hv
+      probReal_univ,one_smul] at hv
     exact hv
   have hv := integral_mono_ae (hs'.integrable ν) (integrable_const _) he
-  rw [integral_const,measureReal_univ_eq_one,one_smul] at hv
+  rw [integral_const,probReal_univ,one_smul] at hv
   exact (chance_integral S.positive ρ A.atRatio hp hD le_rfl).symm.trans_le hv
 
 end Tracking

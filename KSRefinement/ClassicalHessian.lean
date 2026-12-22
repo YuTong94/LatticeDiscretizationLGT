@@ -27,7 +27,7 @@ theorem jacobian_apply (f : (I → ℝ) → J → ℝ) (x v : I → ℝ) :
   rw [map_sum] at hm
   rw [← hm]
   ext j
-  simp only [jacobian,Matrix.mulVec,dotProduct,map_smul,sum_apply,Pi.smul_apply,smul_eq_mul,mul_comm]
+  simp only [jacobian,Matrix.mulVec,dotProduct,map_smul,Finset.sum_apply,Pi.smul_apply,smul_eq_mul,mul_comm]
 
 variable {N T k : ℕ} [NeZero N] [NeZero T] {S : Schedule}
 

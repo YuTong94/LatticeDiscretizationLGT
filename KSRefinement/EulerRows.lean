@@ -11,6 +11,7 @@ set_option synthInstance.maxSize 1024
 
 variable {S : Schedule}
 
+
 theorem gaussian_inverse (A : Interaction S) (hA : A.Regular) (k : ℕ) :
     ∃ η M : ℝ, 0 < η ∧ 0 < M ∧ ∀ N T, ∀ [NeZero N] [NeZero T], ∀ m : ℕ,
       let H := flatHessian (constraintMatrix N T k) (gaussianMatrix N T k (2^m) S.c)
@@ -20,7 +21,7 @@ theorem gaussian_inverse (A : Interaction S) (hA : A.Regular) (k : ℕ) :
   obtain ⟨η,W,hη,_,hw,hf⟩ := fine_spectrum k hθ hU hb
   refine ⟨η,W/(b/2),hη,by positivity,?_⟩
   intro N T _ _ m
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have ht : |(0:ℝ)| ≤ 1 := by simp
   have hr := ((h N T 1 (fun _ _ _ _ => rfl) le_rfl hd.le identity_flat).2 m ht).reference_rows hd.le
   have hs := reference_symm N T k 1 A hA m ht
@@ -30,8 +31,11 @@ theorem gaussian_inverse (A : Interaction S) (hA : A.Regular) (k : ℕ) :
       (classical_hessian A hA N T k m).2.2]
   rw [he,mul_zero,add_zero] at hr
   rw [he] at hs
-  have ht' := hf N T _ (fun i j => congrFun (congrFun hs j) i) (hb' N T m) hr
-  simpa only [shift,zero_smul,add_zero] using (ht'.2.1 0 le_rfl).2
+  have ht' := hf N T (flatHessian (constraintMatrix N T k) (gaussianMatrix N T k (2^m) S.c))
+    (fun i j => congrFun (congrFun hs j) i) (hb' N T m) hr
+  have h0 := (ht'.2.1 0 le_rfl).2
+  rw [shift,zero_smul,add_zero,add_zero] at h0
+  exact h0
 
 structure EulerRows {I J Z : Type} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J]
     [PseudoMetricSpace Z] (f : I → Z) (c : J → Z) (η C : ℝ)

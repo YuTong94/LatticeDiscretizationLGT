@@ -24,9 +24,9 @@ def error (k : ℕ) (A : Cochain) : Cochain :=
 theorem copy_rows (s : ℕ) : Rows (copy s) := by
   intro e
   by_cases h : crosses s e.1 e.2
-  · simp only [copy,if_pos h]
+  · simp only [copy,ite_eq_left h]
     exact Form.read _
-  simp only [copy,if_neg h]
+  simp only [copy,ite_eq_right h]
   exact Form.zero
 
 theorem error_rows (k : ℕ) : Rows (error k) :=
@@ -37,8 +37,8 @@ theorem copy_grad {s : ℕ} (hs : 0 < s) (g : Site → ℝ) :
   funext e
   rcases e with ⟨x,i⟩
   by_cases h : crosses s x i
-  · simp only [copy,if_pos h,grad,across hs h]
-  simp only [copy,if_neg h,grad,inside hs h,sub_self]
+  · simp only [copy,ite_eq_left h,grad,across hs h]
+  simp only [copy,ite_eq_right h,grad,inside hs h,sub_self]
 
 theorem error_grad (k : ℕ) (g : Site → ℝ) : error k (grad g) = 0 := by
   rw [error,fix_grad,raw_group_grad,copy_grad (by positivity)]

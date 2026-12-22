@@ -27,11 +27,11 @@ theorem unit_chord (hu : Unit Q) (z : Vertex N) :
   apply ContinuousMap.ext
   intro t
   have h₁ : ‖(face Q z).1 t‖ = 1 := by
-    rw [face,ContinuousMap.mul_apply,norm_mul,hu,hu,one_mul]
+    rw [face,_root_.mul_apply,norm_mul,hu,hu,one_mul]
   have h₂ : ‖(face Q z).2 t‖ = 1 := by
-    rw [face,ContinuousMap.mul_apply,norm_mul,hu,hu,one_mul]
-  rw [dot_eq,chord,ContinuousMap.sub_apply,real_inner_self_eq_norm_sq,norm_sub_sq_real,
-    h₁,h₂,ContinuousMap.smul_apply,square,ContinuousMap.sub_apply,flat_at,dot_eq,smul_eq_mul]
+    rw [face,_root_.mul_apply,norm_mul,hu,hu,one_mul]
+  rw [dot_eq,chord,_root_.sub_apply,real_inner_self_eq_norm_sq,norm_sub_sq_real,
+    h₁,h₂,_root_.smul_apply,square,_root_.sub_apply,flat_at,dot_eq,smul_eq_mul]
   ring
 
 theorem LinearAt.link {q : ℝ → Motion N} (h : LinearAt q Q P) (e : Link N) :
@@ -72,7 +72,7 @@ theorem linear_limit {f : ℝ → Data N}
     (hv : LinearAt (fun t => run (f t)) 0 P) (hq : LinearAt (fun t => move (f t)) 1 Q)
     (hu : ∀ᶠ t in 𝓝 (0:ℝ), Unit (move (f t))) (c : ℝ) (z : Vertex N) :
     Tendsto (fun t => siteAction c N z (f t) / t^2) (𝓝[≠] 0) (𝓝 (linearAction c Q P z)) := by
-  have he := (tendsto_finset_sum univ (fun j _ => (hv.link (z,j)).energy)).const_mul (2/c)
+  have he := (tendsto_finsetSum univ (fun j _ => (hv.link (z,j)).energy)).const_mul (2/c)
   have hm := (hq.chord z).energy.const_mul (2*c)
   refine (he.add hm).congr' ?_
   filter_upwards [hu.filter_mono nhdsWithin_le_nhds] with t ht

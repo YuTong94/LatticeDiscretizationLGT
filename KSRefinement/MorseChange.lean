@@ -47,7 +47,7 @@ theorem density (t : ℝ≥0) (hy : ‖y-x‖ ≤ d.domain) :
     |(morseLinear f x y).det| * Shell.density t (centeredMorse f x y) = morseDensity f x t y := by
   have hd : |(morseLinear f x y).det| = morseDet f x (y-x) := by
     change |LinearMap.det (Matrix.toLin' (jacobian (morseMap f x) (y-x)))| = _
-    rw [LinearMap.det_toLin']
+    rw [Matrix.toLin'_apply',Matrix.det_mulVecLin]
     exact abs_of_pos (h.determinant _ hy)
   have he := h.energy _ hy
   rw [add_sub_cancel] at he
@@ -76,7 +76,7 @@ theorem gaussian (hm : MeasurableSet s) (ht : t ≠ 0) {W : (I → ℝ) → ℝ�
   rw [Shell.law_density ht,setLIntegral_withDensity_eq_setLIntegral_mul _
     hc.measurable.ennreal_ofReal hW (h.measurable_image hs hm),
     lintegral_image_eq_lintegral_abs_det_fderiv_mul volume hm (h.within hs).1 (h.within hs).2]
-  refine setLIntegral_congr_fun hm (Filter.Eventually.of_forall fun y hy => ?_)
+  refine setLIntegral_congr_fun hm (fun {y} hy => ?_)
   rw [Pi.mul_apply,← mul_assoc,← ENNReal.ofReal_mul (abs_nonneg _),h.density t (hs y hy)]
 
 end MorseCoordinates

@@ -16,14 +16,14 @@ variable {s : Signs} {i : Fin 3}
 
 theorem words_forward (hs : s i = false) (U : Links) (z : Site) (b : Offset) :
     words (reverse s U) (z,i) b = words U (mirror s z,i) (perm s b) := by
-  simp only [words,first,second,reverse_connector,reverse,hs,Bool.false_eq_true,if_false,
+  simp only [words,first,second,reverse_connector,reverse,hs,Bool.false_eq_true,ite_false,
     mirror_step _ hs,mirror_base]
 
 theorem words_backward (hs : s i = true) (U : Links) (z : Site) (b : Offset) :
     words (reverse s U) (z,i) b = (words U (mirror s (step z i),i) (perm s b))⁻¹ := by
   have h := mirror_back (step (base z b) i) hs
   rw [base_step,mirror_base] at h
-  simp only [words,first,second,reverse_connector,reverse,hs,if_true,mirror_back z hs,
+  simp only [words,first,second,reverse_connector,reverse,hs,ite_true,mirror_back z hs,
     base_step,mirror_base,h]
   group
 
@@ -31,11 +31,11 @@ theorem reverse_raw (s : Signs) (U : Links) : raw (reverse s U) = reverse s (raw
   funext e
   rcases e with ⟨z,i⟩
   cases hs : s i
-  · simp only [reverse,hs,Bool.false_eq_true,if_false,raw]
+  · simp only [reverse,hs,Bool.false_eq_true,ite_false,raw]
     rw [← perm_raw s (words U (mirror s z,i))]
     exact congrArg Block.raw (funext (words_forward hs U z))
   change Block.raw _ = if s i then (Block.raw (words U (mirror s (step z i),i)))⁻¹ else _
-  rw [if_pos hs,← perm_raw s (words U (mirror s (step z i),i)),← Block.raw_inverse]
+  rw [ite_eq_left hs,← perm_raw s (words U (mirror s (step z i),i)),← Block.raw_inverse]
   exact congrArg Block.raw (funext (words_backward hs U z))
 
 theorem reverse_frame (s : Signs) (U : Links) (z : Site) :

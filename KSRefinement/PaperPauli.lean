@@ -1,6 +1,6 @@
 import KSRefinement.Hamiltonian
 import Mathlib.Analysis.Normed.Algebra.QuaternionExponential
-import Mathlib.Analysis.Matrix
+import Mathlib.Analysis.Matrix.Normed
 
 /-!
 # The Pauli basis in the fundamental representation
@@ -38,7 +38,7 @@ private def rep : Quaternion ℝ →ₐ[ℝ] Mat where
   map_one' := by
     apply Matrix.ext
     intro i j
-    fin_cases i <;> fin_cases j <;> apply Complex.ext <;> simp [mat,qone,Matrix.one_apply]
+    fin_cases i <;> fin_cases j <;> apply Complex.ext <;> simp [mat]
   map_mul' := by
     intro p q
     apply Matrix.ext
@@ -48,7 +48,7 @@ private def rep : Quaternion ℝ →ₐ[ℝ] Mat where
   map_zero' := by
     apply Matrix.ext
     intro i j
-    fin_cases i <;> fin_cases j <;> apply Complex.ext <;> simp [mat,qzero]
+    fin_cases i <;> fin_cases j <;> apply Complex.ext <;> simp [mat]
   map_add' := by
     intro p q
     apply Matrix.ext
@@ -60,7 +60,7 @@ private def rep : Quaternion ℝ →ₐ[ℝ] Mat where
     apply Matrix.ext
     intro i j
     fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
-      simp [mat,qone,Matrix.one_apply,Complex.real_smul]
+      simp [mat,Complex.real_smul]
 
 private theorem rep_axis (j : Fin 3) :
     rep ((-(1/2):ℝ) • axisQ j.rev) = T j := by
@@ -71,7 +71,7 @@ private theorem rep_axis (j : Fin 3) :
     norm_num [axisQ,Fin.rev,mat,T,pauli,Complex.div_re,Complex.div_im,Complex.normSq_apply]
 
 theorem circle_exp (j : Fin 3) (t : ℝ) :
-    circle j t = NormedSpace.exp ℝ ((t/2) • axisQ j) := by
+    circle j t = NormedSpace.exp ((t/2) • axisQ j) := by
   have hr : (axisQ j).re = 0 := by fin_cases j <;> rfl
   have h := congrArg norm (axisQ_sq j)
   rw [norm_mul,norm_neg,norm_one] at h
@@ -92,13 +92,15 @@ def rotation (j : Fin 3) (t : ℝ) : SU2 :=
   ⟨circle j.rev (-t), circle_unit _ _⟩
 
 theorem rotation_matrix (j : Fin 3) (t : ℝ) :
-    fundamental (rotation j t) = NormedSpace.exp ℝ (t • T j) := by
-  letI : SeminormedRing Mat := Matrix.linftyOpSemiNormedRing
-  letI : NormedRing Mat := Matrix.linftyOpNormedRing
-  letI : NormedAlgebra ℝ Mat := Matrix.linftyOpNormedAlgebra
+    fundamental (rotation j t) = NormedSpace.exp (t • T j) := by
+  let : SeminormedRing Mat := Matrix.linftyOpSemiNormedRing
+  let : NormedRing Mat := Matrix.linftyOpNormedRing
+  let : NormedAlgebra ℝ Mat := Matrix.linftyOpNormedAlgebra
+  let _ : NormedAlgebra ℚ (Quaternion ℝ) := .restrictScalars ℚ ℝ _
   have hc : Continuous rep := rep.toLinearMap.continuous_of_finiteDimensional
   change rep (circle j.rev (-t)) = _
-  rw [circle_exp,NormedSpace.map_exp ℝ rep hc,← rep_axis,← map_smul,smul_smul]
+  rw [circle_exp,NormedSpace.map_exp rep hc,← rep_axis,← map_smul,smul_smul]
   ring_nf
+  rfl
 
 end KS.Paper

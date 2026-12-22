@@ -43,7 +43,7 @@ theorem Stencil.quadratic (hQ : Q.Bounded C) (hf : Slope f B) :
   rw [← P_zero (Q.eval f)]
   apply Q.spatial_bound hQ _ (mul_nonneg (norm_nonneg _) hf.nonneg)
   intro i
-  rw [heat_zero,ContinuousLinearMap.one_apply,← Term.diagonal]
+  rw [heat_zero,one_apply_eq_self,← Term.diagonal]
   exact Term.cross_bound _ _ hf
 
 theorem Stencil.difference (hQ : Q.Bounded C) (hg : Slope g B) (hd : Slope (f-g) E) :

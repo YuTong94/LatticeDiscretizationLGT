@@ -70,6 +70,5 @@ theorem InteriorError.slope [Fintype I] {F G : ℝ → I → ℝ}
   refine h₂.trans_eq ?_
   rw [heq,slopeCost]
   field_simp
-  ring
 
 end KS.Decay

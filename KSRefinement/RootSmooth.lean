@@ -29,7 +29,7 @@ theorem continuous (hc : ContinuousAt (entries ∘ H) x) :
     ContinuousAt (entries ∘ S) x := by
   apply tendsto_iff_norm_sub_tendsto_zero.mpr
   have ht : Tendsto (fun y => W*‖entries (H y) - entries (H x)‖) (𝓝 x) (𝓝 0) := by
-    simpa only [mul_zero] using (tendsto_const_nhds (x := W)).mul
+    simpa only [mul_zero] using! (tendsto_const_nhds (x := W)).mul
       (tendsto_iff_norm_sub_tendsto_zero.mp hc)
   refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ ht
   filter_upwards [hs,he] with y hy hy'

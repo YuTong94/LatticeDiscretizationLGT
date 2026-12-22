@@ -100,14 +100,14 @@ theorem encode_mass {F : Matrix₂} {α μ C : ℝ} (hμ : 0 ≤ μ) (hg : μ < 
     exact Nat.le_add_left _ _
   rw [encode,abs_mul,Rooted.weight,abs_of_pos (exp_pos _),tensor,Fin.prod_univ_two,← exp_add]
   by_cases h : live (x 0) (x 1)
-  · rw [scalar,if_pos h]
+  · rw [scalar,ite_eq_left h]
     refine (mul_le_mul_of_nonneg_left (hF _ _) (exp_pos _).le).trans ?_
     rw [mul_left_comm,← exp_add]
     apply mul_le_mul_of_nonneg_left _ hc
     rw [exp_le_exp]
     change _ + -α * ((Cover.radius (x 0):ℝ) + Cover.radius (x 1)) ≤ _
     linarith only [mul_le_mul_of_nonneg_left hr hμ]
-  rw [scalar,if_neg h,abs_zero,mul_zero]
+  rw [scalar,ite_eq_right h,abs_zero,mul_zero]
   exact mul_nonneg hc (exp_pos _).le
 
 end KS.SlabTime

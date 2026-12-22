@@ -18,7 +18,7 @@ variable {N T : ℕ} [NeZero N] [NeZero T] {d δ μ ρ : ℝ} {v : ℕ → Jets}
 
 theorem support_measurable (N T : ℕ) [NeZero N] [NeZero T] (d : ℝ) :
     MeasurableSet (support N T d) := by
-  letI : BorelSpace (SpaceTime N T) := borel _ _
+  let : BorelSpace (SpaceTime N T) := borel _ _
   exact continuous_lift.measurable (measurable_good _)
 
 theorem support_region (hn : 0 < δ) (hs : 32 / (N:ℝ)^2 < d) (hd : 2*d ≤ δ^2) :
@@ -84,7 +84,7 @@ theorem regular_moment [IsProbabilityMeasure ξ] (D : ℕ) (hm : 0 < μ) (hr : 0
     (hs : 32/L.side^2 < d) (hd : 2*d ≤ C.cutoff^2)
     (hξ : Matched ξ G L μ ρ (v (n-L.i)) d ε) :
     L.Moment ξ (C.budget D hr hc ha) G := by
-  letI : BorelSpace (States N T L.i) := borel _ _
+  let : BorelSpace (States N T L.i) := borel _ _
   have hreg : Region C.cutoff (support (N*2^L.i) (T*2^L.i) d) :=
     support_region C.positive hs hd
   have hp : 0 < base N T L.i (support _ _ d) :=

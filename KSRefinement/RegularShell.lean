@@ -27,6 +27,7 @@ def FifthBound (c D A τ : ℝ) :=
       |(-log (M.real univ)) - ∑ j ∈ Finset.range 5, (t:ℝ)^j * loopCoeffs v j| ≤
         A * max (Fintype.card J : ℝ) (Fintype.card K : ℝ) * (t:ℝ)^5
 
+attribute [local irreducible] tailCost
 theorem canonical_fifth_order {c D : ℝ} (hc : 0 < c) (hd : 0 ≤ D) :
     ∃ A τ : ℝ, 0 < A ∧ 0 < τ ∧ τ ≤ 1 ∧ FifthBound c D A τ := by
   obtain ⟨B,hB,h⟩ := fifth_order D

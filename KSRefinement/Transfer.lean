@@ -32,7 +32,7 @@ theorem comp_action (hk : Continuous (uncurry K)) (hh : Continuous (uncurry H))
   have hi : Integrable (fun p : X × X => ψ p.1) (μ.prod μ) := by
     simpa only [mul_one] using hψ.mul_prod (integrable_const (μ := μ) (1 : ℂ))
   have hf : Integrable (uncurry f) (μ.prod μ) :=
-    hi.bdd_mul hc.aestronglyMeasurable ⟨C, fun p => hC p (Set.mem_univ _)⟩
+    hi.bdd_mul (c := C) hc.aestronglyMeasurable (ae_of_all _ fun p => hC p (Set.mem_univ _))
   have e := integral_integral_swap hf
   simp only [f, integral_mul_const, integral_complex_ofReal] at e
   simpa only [Complex.ofReal_mul, mul_assoc, integral_const_mul, comp] using e
@@ -74,7 +74,7 @@ theorem half_eigen (d : Transfer S β W) {m : ℕ} (ht : T = m + m) (i : ℕ) :
     ∀ᵐ U ∂spatialHaar N,
       (∫ V, (Kernel.power (spatialHaar N) (projectedKernel W.kernel) m U V : ℂ) *
         S.ψ i V ∂spatialHaar N) = (exp (-β * S.energy i / 2) : ℂ) * S.ψ i U := by
-  letI : IsProbabilityMeasure (spatialHaar N) := Projection.config_probability N
+  let : IsProbabilityMeasure (spatialHaar N) := Projection.config_probability N
   have hm : 0 < m := by have := NeZero.pos T; omega
   have hψ : MemLp (S.ψ i) 2 (spatialHaar N) :=
     (memLp_congr_ae (d.representative i)).mp (Lp.memLp _)
@@ -87,8 +87,7 @@ theorem half_eigen (d : Transfer S β W) {m : ℕ} (ht : T = m + m) (i : ℕ) :
     rw [ht, Nat.cast_add, ← two_mul]
     have : (m : ℝ) ≠ 0 := by positivity
     field_simp
-    ring
-  simpa only [← Complex.ofReal_pow, ← Real.exp_nat_mul, e] using
+  simpa only [← Complex.ofReal_pow, ← Real.exp_natCast_mul, e] using
     Kernel.power_action (Parseval.projected_continuous _ W.continuous)
       (hψ.integrable (by norm_num)) he hm
 

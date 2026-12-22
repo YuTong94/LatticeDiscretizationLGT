@@ -15,7 +15,7 @@ omit [NeZero N] [NeZero T] [NeZero P] in
 theorem project_aligned (N T P m : ℕ) (z : Vertex M) :
     project N T (m • site ((0,z) : Point M P)) =
       (0,SpatialHeat.aligned N m z) := by
-  simp [project,site,point,Pi.smul_apply,nsmul_eq_mul,SpatialHeat.aligned]
+  simp [project,site,point,Pi.smul_apply,SpatialHeat.aligned]
 
 omit [NeZero T] in
 theorem aligned_error {m : ℕ} (hm : 0 < m) {v : Target N T → ℝ} {w : Target M P → ℝ}

@@ -40,11 +40,11 @@ theorem joint_tail {g : R.Inputs → ℝ} {f : Row R.Index → ℝ} {b a : ℝ}
     (hg : Measurable g) (he : ∀ x, g x = f (R.flatten x))
     (hh : (Shell.law R.Index 1).real {x | a ≤ |f x|} ≤ b) :
     R.joint.real {x | a ≤ |g x|} ≤ b := by
-  have hm : MeasurableSet {x | a ≤ |g x|} := measurableSet_le measurable_const hg.abs
+  have hm : MeasurableSet {x | a ≤ |g x|} := measurableSet_le measurable_const (continuous_abs.measurable.comp hg)
   rw [← R.assemble_preserves.measureReal_preimage hm.nullMeasurableSet]
   have heq : R.assemble ⁻¹' {x | a ≤ |g x|} = {x | a ≤ |f x|} := by
     ext x
-    simp only [Set.mem_preimage,Set.mem_setOf_eq,he,flatten_assemble]
+    simp only [Set.mem_preimage,Set.mem_ofPred_eq,he,flatten_assemble]
   rw [heq]
   exact hh
 

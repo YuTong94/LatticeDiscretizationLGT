@@ -30,9 +30,9 @@ def realCurve : Track Quat →L[ℝ] Track ℝ :=
   LinearMap.mkContinuous ({
     toFun := fun y => dot y (flat 1)
     map_add' := fun _ _ => ContinuousMap.ext fun _ => by
-      simp only [dot_eq,ContinuousMap.add_apply,inner_add_left]
+      simp only [dot_eq,_root_.add_apply,inner_add_left]
     map_smul' := fun _ _ => ContinuousMap.ext fun _ => by
-      simp only [dot_eq,ContinuousMap.smul_apply,real_inner_smul_left,smul_eq_mul,RingHom.id_apply] } :
+      simp only [dot_eq,_root_.smul_apply,real_inner_smul_left,smul_eq_mul,RingHom.id_apply] } :
       Track Quat →ₗ[ℝ] Track ℝ)
     1 fun f => by
       rw [one_mul]
@@ -73,7 +73,7 @@ def spatial (Q : Motion N) := ∑ z : Vertex N, square Q z
 theorem pairing_at (P R : Motion N) (t : Time) :
     pairing P R t = innerSum (atTime t P) (atTime t R) := by
   unfold pairing innerSum
-  rw [ContinuousMap.sum_apply]
+  rw [sum_apply]
   rfl
 
 theorem kinetic_at (P : Motion N) (t : Time) :
@@ -82,7 +82,7 @@ theorem kinetic_at (P : Motion N) (t : Time) :
 
 theorem spatial_at (Q : Motion N) (t : Time) :
     spatial Q t = magnetic (atTime t Q) := by
-  rw [spatial,ContinuousMap.sum_apply]
+  rw [spatial,sum_apply]
   rfl
 
 theorem pairing_smooth (hf : ContDiffAt ℝ n f x) (hg : ContDiffAt ℝ n g x) :

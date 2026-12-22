@@ -47,7 +47,7 @@ theorem survival_product {μ : Measure Ω} [IsProbabilityMeasure μ]
   | zero => simp [survived]
   | succ m ih =>
     have hprev := ih (fun i hi => hmeas i (by omega)) (fun i hi => h i (by omega))
-    have hkeep := measureReal_inter_add_diff (μ := μ) (s := survived E m) (hmeas m (by omega))
+    have hkeep := measureReal_inter_add_sdiff (μ := μ) (s := survived E m) (hmeas m (by omega))
     rw [survived, pow_succ]
     refine (mul_le_mul_of_nonneg_right hprev (sub_nonneg.mpr hp)).trans ?_
     linarith [h m (Nat.lt_succ_self m)]
@@ -146,7 +146,6 @@ theorem exit_tail {z : ℝ} (hz : 0 < z) (hγ : 0 < γ) :
   refine le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_left ht
     (show 0 ≤ 120 / γ^5 * z^5 by positivity))
   field_simp
-  ring
 
 /-- The coefficient of a² depends only on the physical data and the
 constants of the local parametrix, with h = G a. -/
@@ -199,8 +198,8 @@ theorem OnChart.log_bound {E : Set (SpaceTime N T)} (H : OnChart E a G s C γ K 
     obtain ⟨_, _, _, _, h, _⟩ := H x hx j
     exact ⟨h.kernel_pos, h.trial_pos⟩
   refine ⟨prod_pos (fun j _ => (hp j).1), prod_pos (fun j _ => (hp j).2), ?_⟩
-  rw [slabWeight, slabWeight, Real.log_prod _ f (fun j _ => (hp j).1.ne'),
-    Real.log_prod _ g (fun j _ => (hp j).2.ne'), ← sum_sub_distrib]
+  rw [slabWeight, slabWeight, Real.log_prod (f := f) (fun j _ => (hp j).1.ne'),
+    Real.log_prod (f := g) (fun j _ => (hp j).2.ne'), ← sum_sub_distrib]
   refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
   have hsum := Finset.sum_le_sum (s := Finset.univ) (fun j _ =>
     Profile.log_bound (H x hx j) hC (by positivity))
@@ -248,11 +247,9 @@ theorem dyadic (N₀ T₀ : ℕ) [NeZero T₀] {a₀ : ℝ}
   · rw [← hL]
     push_cast
     field_simp
-    ring
   · rw [← hβ]
     push_cast
     field_simp
-    ring
 
 /-! ## Conditional bridge tilt -/
 
@@ -264,7 +261,7 @@ times the normalizing integral. This avoids choosing a minimizing path. -/
 theorem dominated_by_average {w : Ω → ℝ} {D : ℝ} (hw : Integrable w μ)
     (osc : ∀ x y, w x ≤ D * w y) (x : Ω) : w x ≤ D * ∫ y, w y ∂μ := by
   have h := integral_mono (integrable_const (μ := μ) (w x)) (hw.const_mul D) (osc x)
-  simpa only [integral_const, measureReal_univ_eq_one, one_smul, integral_const_mul] using h
+  simpa only [integral_const, probReal_univ, one_smul, integral_const_mul] using h
 
 /-- For a regular conditional bridge, absorb the log oscillation of the
 interaction into half of the free-bridge exponent. This estimate holds
@@ -285,7 +282,7 @@ theorem bridge_exit {w : Ω → ℝ} {S : Set Ω}
     (fun x _ => dominated_by_average hw hdom x)
   rw [setIntegral_const, smul_eq_mul] at hint
   have hexp : -γ/(h*s) + 16*s/h ≤ -(γ/2)/(h*s) := by
-    have hr : 16*s/h = 16*s^2/(h*s) := by field_simp; ring
+    have hr : 16*s/h = 16*s^2/(h*s) := by field_simp
     rw [hr, ← add_div]
     exact div_le_div_of_nonneg_right (by linarith) (mul_pos hh hs).le
   apply (div_le_iff₀ hmass).mpr

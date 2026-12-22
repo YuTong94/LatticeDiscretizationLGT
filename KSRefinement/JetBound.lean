@@ -54,7 +54,7 @@ private theorem finite_radius {α : Type} [Finite α] {E : α → Type}
     [∀ d, NormedAddCommGroup (E d)] {x : ∀ d, ι → ℕ → E d}
     (h : ∀ d, UniformRate 1 (x d)) :
     ∃ R : ℝ, 0 < R ∧ ∀ d i n, ‖x d i n‖ ≤ R := by
-  letI := Fintype.ofFinite α
+  let := Fintype.ofFinite α
   let A : α → ℝ := fun d => Classical.choose (h d)
   have hA (d) : 0 ≤ A d := (Classical.choose_spec (h d)).1
   refine ⟨1 + ∑ d, A d, add_pos_of_pos_of_nonneg one_pos
@@ -92,19 +92,19 @@ theorem uniform :
 
 /-- Sum of the norms of all Taylor coefficients at a level. -/
 def size (i : ι) (n : ℕ) : ℝ :=
-  letI := Fintype.ofFinite (Degree 5)
+  let := Fintype.ofFinite (Degree 5)
   ∑ d, ‖J.x d i n‖
 
 theorem size_nonneg (i : ι) (n : ℕ) : 0 ≤ J.size i n :=
   sum_nonneg fun _ _ => norm_nonneg _
 
 theorem le_size (d : Degree 5) (i : ι) (n : ℕ) : ‖J.x d i n‖ ≤ J.size i n := by
-  letI := Fintype.ofFinite (Degree 5)
+  let := Fintype.ofFinite (Degree 5)
   exact single_le_sum (f := fun e => ‖J.x e i n‖) (fun e _ => norm_nonneg _) (mem_univ d)
 
 /-- The sum, and hence every individual coefficient, has a common bound. -/
 theorem uniform_sum : ∃ C : ℝ, 0 < C ∧ ∀ i n, J.size i n ≤ C := by
-  letI := Fintype.ofFinite (Degree 5)
+  let := Fintype.ofFinite (Degree 5)
   obtain ⟨A, hA, h⟩ := J.uniform
   refine ⟨1 + ∑ _d : Degree 5, A, add_pos_of_pos_of_nonneg one_pos
     (sum_nonneg fun _ _ => hA.le), fun i n => ?_⟩
@@ -118,7 +118,7 @@ theorem uniform_polynomial {A : ℝ} (hA : 0 ≤ A) (k : ℕ) :
   refine ⟨1 + A * (1 + R) ^ k, add_pos_of_pos_of_nonneg one_pos
     (mul_nonneg hA (pow_nonneg (add_nonneg zero_le_one hR.le) _)), fun i n => ?_⟩
   exact le_trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀
-    (add_nonneg zero_le_one (J.size_nonneg i n)) (add_le_add_left (h i n) 1) k) hA)
+    (add_nonneg zero_le_one (J.size_nonneg i n)) (add_le_add_right (h i n) 1) k) hA)
       (le_add_of_nonneg_left zero_le_one)
 
 end JetData

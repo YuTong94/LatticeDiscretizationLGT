@@ -36,14 +36,14 @@ theorem add (hu : Solution G a u v) (hw : Solution G a w z) :
   refine ⟨hu.continuous.add hw.continuous,fun t ht => (hu.spatial t ht).add
     (hw.spatial t ht),fun t ht U => ?_⟩
   exact ((hu.time t ht U).add (hw.time t ht U)).congr_deriv (by
-    rw [Pi.add_apply,ContinuousMap.add_apply,neg_add])
+    rw [Pi.add_apply,_root_.add_apply,neg_add])
 
 theorem smul (hu : Solution G a u v) (c : ℂ) : Solution G a (c • u) (c • v) := by
-  have hc : ContinuousOn (fun t => c • u t) (Ici 0) := continuousOn_const.smul hu.continuous
+  have hc : ContinuousOn (fun t => c • u t) (Ici 0) := hu.continuous.const_smul c
   refine ⟨hc,fun t ht =>
     (hu.spatial t ht).smul c,fun t ht U => ?_⟩
   exact ((hu.time t ht U).const_mul c).congr_deriv (by
-    rw [Pi.smul_apply,ContinuousMap.smul_apply,smul_eq_mul,mul_neg])
+    rw [Pi.smul_apply,smul_apply,smul_eq_mul,mul_neg])
 
 private theorem contradiction_at_min {w : ℝ → ℝ} (hw : ∀ r, 0 < w r)
     (dw : ∀ r, HasDerivAt w (-w r) r) {t : ℝ} {f : ℝ → ℝ}

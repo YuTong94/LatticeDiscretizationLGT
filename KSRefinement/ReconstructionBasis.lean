@@ -36,13 +36,13 @@ theorem retain_kills (j : InputAxis N T k)
   · constructor
     · intro l hl
       have hn : l ≠ j := fun e => by subst l; exact (not_le_of_gt hj) hl
-      simp [inputUnit,Flat.unit,Pi.single_apply,hn]
+      simp [inputUnit,Flat.unit,hn]
     exact fun _ _ => rfl
   constructor
   · exact fun _ _ => rfl
   intro l hl
   have hn : l ≠ j := fun e => by subst l; exact (not_le_of_gt hj) hl
-  simp [inputUnit,Flat.unit,Pi.single_apply,hn]
+  simp [inputUnit,Flat.unit,hn]
 
 theorem input_growth (k : ℕ) {η : ℝ} (he : 0 < η) :
     ∃ D : ℝ, 0 < D ∧ ∀ N T, ∀ [NeZero N] [NeZero T],

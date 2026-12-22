@@ -51,7 +51,6 @@ theorem angular_action (hc : Short c) (ha : Flat.Periodic N T A) :
   rw [eq_div_iff hm'] at hh
   rw [← hh]
   field_simp
-  ring
 
 theorem angular_minimum (hc : Short c) (ha : Flat.Periodic N T A)
     (hf : Flat.Periodic (N*s) (T*s) F) (he : (s:ℝ) • block s F = A) :

@@ -80,7 +80,7 @@ theorem Diagonal.series (h : S.Diagonal β W)
     {f : Config N → ℝ} (hf : Measurable f) (hb : ∀ U, |f U| ≤ 1) :
     HasSum (fun i => S.weight β i * S.expect i f)
       (∫ u, f (slice u) ∂unnormalized T W.kernel) := by
-  letI : IsFiniteMeasure (unnormalized T W.kernel) :=
+  let : IsFiniteMeasure (unnormalized T W.kernel) :=
     ⟨by rw [unnormalized_mass]; exact slabPartition_lt_top _ _ W.continuous⟩
   have hi := Comparison.integrable_unit ((unnormalized T W.kernel).map slice) hf hb
   rw [← integral_map (measurable_slice N T).aemeasurable hf.aestronglyMeasurable]
@@ -92,7 +92,7 @@ theorem Diagonal.partition (h : S.Diagonal β W) :
     HasSum (S.weight β) (slabPartition T W.kernel).toReal := by
   have hl := h.series (f := fun _ => 1) measurable_const (fun _ => by simp)
   have he (i : ℕ) : S.expect i (fun _ => 1) = 1 := by
-    letI := S.normalized i
+    let := S.normalized i
     have ha := S.component_integral β i (fun _ => 1)
     rw [component, integral_smul_measure, ENNReal.toReal_ofReal (show 0 ≤ S.weight β i from (exp_pos _).le),
       smul_eq_mul, integral_const, Measure.real, measure_univ, ENNReal.toReal_one, one_smul] at ha

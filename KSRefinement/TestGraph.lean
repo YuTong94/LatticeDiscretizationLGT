@@ -95,7 +95,7 @@ theorem zero : Graph G a (0 : CF N) 0 := by
   have h : (0 : Wave N) ∈ space N 0 := (space N 0).zero_mem
   refine ⟨Poly.domain h,?_⟩
   have hz := (Poly.domain h).H_smul 0 G a
-  simpa only [zero_smul] using hz
+  simpa only [zero_smul] using! hz
 
 theorem eigen {E : ℝ} {u : SpatialL2 N} (hf : Represents G a E u f) :
     Graph G a f ((E:ℂ) • f) := ⟨hf.domain,funext hf.eigen⟩

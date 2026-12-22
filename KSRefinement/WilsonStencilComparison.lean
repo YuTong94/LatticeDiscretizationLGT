@@ -68,7 +68,7 @@ theorem stencil_compare (hn : N = M*m) (hg : Slope f B) (he : Second f E) :
   apply data_le (mul_nonneg mass_nonneg h₀)
   intro o x
   rw [Pi.sub_apply,Pi.sub_apply,sample_apply_raw,Stencil.eval,Stencil.eval,
-    sum_apply,sum_apply,← sum_sub_distrib]
+    Finset.sum_apply,Finset.sum_apply,← sum_sub_distrib]
   refine (norm_sum_le ..).trans (le_trans ?_
     (mul_le_mul_of_nonneg_right (stencil_bounded M o) h₀))
   rw [sum_mul]

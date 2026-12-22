@@ -45,7 +45,7 @@ theorem inv (h : Tangent u a) : Tangent (fun t => (u t)⁻¹) (-a) := by
   have hp : (u 0 : Quaternion ℝ) ≠ 0 := he ▸ one_ne_zero
   have hh := (hasFDerivAt_inv' (𝕜 := ℝ) hp).comp_hasDerivAt 0 h.rate
   refine ⟨by simp [h.flat],?_⟩
-  simp only [unitary.coe_inv]
+  simp only [Unitary.coe_inv]
   simpa [he,Function.comp_def] using hh
 
 end Tangent
@@ -61,7 +61,7 @@ theorem raw_tangent {v : ℝ → Words} {a : Offset → Quaternion ℝ}
   have hv : v 0 = fun _ => 1 := funext fun i => (h i).flat
   have ht : total (v 0) = 1 := by rw [hv]; exact average_constant _
   have hd : HasDerivAt (fun t => total (v t)) (average a) 0 :=
-    HasDerivAt.sum (A := fun i t => weight i • (v t i : Quaternion ℝ)) (fun i _ => (h i).rate.const_smul (weight i))
+    HasDerivAt.fun_sum (A := fun i t => weight i • (v t i : Quaternion ℝ)) (fun i _ => (h i).rate.const_smul (weight i))
   have he : ⟪total (v 0),average a⟫_ℝ = 0 := by
     rw [ht,average,inner_sum]
     exact sum_eq_zero fun i _ => by rw [real_inner_smul_right,(h i).orthogonal,mul_zero]
@@ -69,7 +69,7 @@ theorem raw_tangent {v : ℝ → Words} {a : Offset → Quaternion ℝ}
     have hs := hd.norm_sq.sqrt (by rw [ht,norm_one,one_pow]; exact one_ne_zero)
     simpa only [he,mul_zero,zero_div,sqrt_sq (norm_nonneg _)] using hs
   have hs : HasDerivAt (fun t => ‖total (v t)‖⁻¹ • total (v t)) (average a) 0 := by
-    simpa [ht] using (hn.inv (by simp [ht])).smul hd
+    simpa [ht] using! (hn.inv (by simp [ht])).smul hd
   refine ⟨by rw [hv,raw_constant],hs.congr_of_eventuallyEq ?_⟩
   filter_upwards [hd.continuousAt.eventually_ne (show total (v 0) ≠ 0 by simp [ht])] with t hne
   exact normalize_val _ hne

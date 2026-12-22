@@ -31,7 +31,6 @@ theorem interpolate_bounded (hc : 0 < c) (hM : 0 < M) (hN : 0 < N) (hb : bounded
   have hf := (induced_mass hc hM hN a).scale hD
   have hs := hf.smaller (g := fun b => ‖induced M N c a b * B b‖)
     (fun _ => norm_nonneg _) (fun b => by
-      dsimp only
       rw [Real.norm_eq_abs,abs_mul,mul_comm]
       exact mul_le_mul_of_nonneg_right (hb b) (abs_nonneg _))
   rw [← Real.norm_eq_abs]
@@ -47,7 +46,7 @@ theorem compose_rows {P Q R : Edge → Edge → ℝ} {C : ℝ} (hb : boundedFiel
   let F (e b : Edge) := P a e * (Q e b * B b)
   have hprod := ((hp a).branch (hp a).pos (F := fun e b => |Q e b|) hq).scale hD
   have hs : Summable (Function.uncurry F) := by
-    refine Summable.of_norm_bounded _ hprod.summable ?_
+    refine Summable.of_norm_bounded hprod.summable ?_
     rintro ⟨e,b⟩
     change ‖P a e * (Q e b * B b)‖ ≤ D * (|P a e| * |Q e b|)
     rw [Real.norm_eq_abs,abs_mul,abs_mul,← mul_assoc,mul_comm _ |B b|]

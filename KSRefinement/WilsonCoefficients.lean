@@ -49,7 +49,7 @@ theorem coeff_zero {u v : Slot} (h : u.2 = v.2) : coeff o u v = 0 := by
   unfold coeff
   split at hh
   · linarith only [hh]
-  simp only [map_neg,ContinuousLinearMap.neg_apply,neg_neg] at hh
+  simp only [map_neg,_root_.neg_apply,neg_neg] at hh
   linarith only [hh]
 
 theorem expand (p : Patch) : p = ∑ s : Slot, p s • Flat.unit s := by
@@ -63,7 +63,7 @@ private theorem sum_aux {ι : Type} [Fintype ι] [DecidableEq ι]
     funext s
     simp [Flat.unit,Pi.single_apply]
   conv_lhs => rw [hh x,hh y]
-  simp only [map_sum,map_smul,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,
+  simp only [map_sum,map_smul,_root_.sum_apply,_root_.smul_apply,
     smul_eq_mul,Finset.mul_sum]
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring

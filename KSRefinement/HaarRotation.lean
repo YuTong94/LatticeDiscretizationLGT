@@ -19,7 +19,7 @@ theorem move_transport (g : SU2) (x y : Color) :
   group
 
 theorem linkJac_eq (x : Color) : linkJac x = (jacobian (move (rotate x)⁻¹) x).det := by
-  rw [← LinearMap.det_toLin']
+  rw [← Matrix.det_mulVecLin,← Matrix.toLin'_apply']
   have he : Matrix.toLin' (jacobian (move (rotate x)⁻¹) x) =
       (fderiv ℝ (move (rotate x)⁻¹) x).toLinearMap :=
     LinearMap.ext (jacobian_apply _ _)

@@ -24,7 +24,7 @@ theorem Band.interior (hb : Band q p D M) (hg : GrowthAt p 1 G)
     intro i j h
     exact hb _ _ (right_ne_zero_of_mul h)
   have hf (i j) : |B i j| = innerWeight z R η (q i) * |M i j| := by
-    rw [show B i j = _ * M i j from rfl,abs_mul,abs_of_pos (innerWeight_pos ..)]
+    rw [show B i j = innerWeight z R η (q i) * M i j from rfl,abs_mul,abs_of_pos (innerWeight_pos ..)]
   have hr := hh.rows hg hc (fun i j => (hf i j).trans_le (he i j)) (le_refl 0)
   intro i
   rw [mul_sum]

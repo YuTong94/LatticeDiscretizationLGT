@@ -44,7 +44,7 @@ theorem comparison_level (N T : ℕ) (hi : i ≤ n) (hj : Grouped k i j)
     omega
   refine ⟨m-a,Nat.sub_le ..,?_⟩
   change atStep n j hk (m-a) = i
-  rw [atStep,if_neg (by omega)]
+  rw [atStep,ite_eq_right (by omega)]
   change j+k*(m-(m-a)) = i
   rw [Nat.sub_sub_self hm.le,← ha]
 

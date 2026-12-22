@@ -77,7 +77,7 @@ theorem weight_nonneg (μ ρ : ℝ) (i : ℕ) (d : ℝ) (w : Jets) (U : States N
 
 theorem weight_integrable (N T : ℕ) [NeZero N] [NeZero T] (hm : 0 < μ) (ρ : ℝ) (i : ℕ)
     (d : ℝ) (w : Jets) : Integrable (weight μ ρ i (support _ _ d) w) (base N T i) := by
-  letI : BorelSpace (States N T i) := borel _ _
+  let : BorelSpace (States N T i) := borel _ _
   exact ((logDensity_continuous hm ρ i w).rexp.integrable_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _)).indicator (support_measurable _ _ _)
 

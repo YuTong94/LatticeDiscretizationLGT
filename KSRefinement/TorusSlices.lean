@@ -36,11 +36,11 @@ variable [NeZero N] [NeZero T]
 theorem product_left (N T : ℕ) [NeZero N] [NeZero T] :
     (productHaar N T).IsMulLeftInvariant := by
   rw [Projection.productHaar_eq]
-  haveI : (Projection.spatialHaar N T).IsMulLeftInvariant := by
-    haveI : (Projection.configHaar N).IsMulLeftInvariant := Parseval.spatial_left N
+  have : (Projection.spatialHaar N T).IsMulLeftInvariant := by
+    have : (Projection.configHaar N).IsMulLeftInvariant := Parseval.spatial_left N
     unfold Projection.spatialHaar
     infer_instance
-  haveI : (Projection.temporalHaar N T).IsMulLeftInvariant := by
+  have : (Projection.temporalHaar N T).IsMulLeftInvariant := by
     unfold Projection.temporalHaar
     infer_instance
   infer_instance

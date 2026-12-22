@@ -11,6 +11,7 @@ open scoped Matrix Classical
 variable {I J K Z : Type} [Fintype I] [Fintype J] [Fintype K] [DecidableEq I] [DecidableEq J]
   [PseudoMetricSpace Z] {u : ℝ} {x : I → ℝ}
 
+omit [Fintype K] in
 theorem jacobian_comp {F : (I → ℝ) → J → ℝ} {G : (J → ℝ) → K → ℝ}
     (hg : DifferentiableAt ℝ G (F x)) (hf : DifferentiableAt ℝ F x) :
     jacobian (G ∘ F) x = jacobian G (F x) * jacobian F x := by
@@ -20,7 +21,7 @@ theorem jacobian_comp {F : (I → ℝ) → J → ℝ} {G : (J → ℝ) → K →
     fderiv_comp x hg hf]
   rfl
 
-omit [DecidableEq J] in
+omit [DecidableEq J] [Fintype J] in
 theorem jacobian_derivative {F : (I → ℝ) → J → ℝ} {L : Matrix J I ℝ}
     (h : HasFDerivAt F (Matrix.toLin' L).toContinuousLinearMap x) :
     jacobian F x = L := by
@@ -54,13 +55,13 @@ theorem trimBox_rows {C : ℝ} (h : ∀ t, ‖fderiv ℝ (trim u) t 1‖ ≤ C)
     by_cases hij : i = j
     · subst i
       rfl
-    simp [Matrix.transpose_apply,trimBox_entry,unit,Pi.single_apply,hij,Ne.symm hij]
+    simp [Matrix.transpose_apply,trimBox_entry,unit,hij,Ne.symm hij]
   rw [he,and_self]
   intro i
   rw [sum_eq_single i]
   · simpa [trimBox_entry,unit,Real.norm_eq_abs] using h (x i)
   · intro j _ hj
-    simp [trimBox_entry,unit,Pi.single_apply,hj,Ne.symm hj]
+    simp [trimBox_entry,unit,Ne.symm hj]
   · simp
 
 end KS.Flat

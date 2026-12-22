@@ -40,7 +40,7 @@ theorem weighted_bound (hc : 0 < c) (hb : boundedField B) (z : Site) {k : Edge �
   have hl (b : Edge) : ‖k b * B b‖ ≤ D * localWeight c z B b := by
     rw [Real.norm_eq_abs,abs_mul,localWeight,← mul_assoc]
     exact mul_le_mul_of_nonneg_right (hk b) (abs_nonneg _)
-  have hs := Summable.of_norm_bounded _ hw hl
+  have hs := Summable.of_norm_bounded hw hl
   refine ⟨hs,?_⟩
   rw [← Real.norm_eq_abs,localMass,← tsum_mul_left]
   exact (norm_tsum_le_tsum_norm hs.norm).trans (hs.norm.tsum_le_tsum hl hw)

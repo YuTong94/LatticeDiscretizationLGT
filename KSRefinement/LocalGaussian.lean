@@ -44,7 +44,7 @@ theorem quadratic_change (i n : ℕ) :
       (by have := S.G.scale; change 0 < S.s at this; positivity : 0 < 2^i * S.s^n)
       S.positive S.G.decay := by
   ext x
-  simp only [quadratic,SlabTime.coefficient_apply,s,pow_add,pow_mul]
+  simp only [quadratic,s,pow_add,pow_mul]
 
 theorem quadratic_rule (d : Degree 5) :
     Local S (d := d) (fun r _ => S.quadratic r) := by
@@ -84,7 +84,7 @@ theorem transport_rule (d e : Degree 5) :
     fun v => ?_⟩
   have h₀ : S.stage ((0,j),false) n = S.k*n := by simp [stage,logRatio]
   have h₁ : S.stage ((0,j),true) n = j+S.k*n := by simp [stage,logRatio]
-  rw [ContinuousLinearMap.sub_apply,← h₁,← h₀,S.transport_at,S.transport_at]
+  rw [_root_.sub_apply,← h₁,← h₀,S.transport_at,S.transport_at]
   exact h (0,j) n v
 
 end Schedule

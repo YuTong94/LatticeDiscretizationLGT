@@ -26,7 +26,7 @@ theorem plane_recurrent (hM : 0 < M) (hq : Recurrent N T (character (center θ))
   intro z hz x
   have h : character (center θ) z = 1 := by
     rw [hq (show Grid.project N T z = Grid.project N T 0 from hz.trans
-      (by simp [Grid.project,Cover.point])),Strip.character_zero]
+      (by simp [Grid.project]; rfl)),Strip.character_zero]
   rw [Strip.plane_add,Strip.plane_coarse hM,h,one_mul]
 
 def realWave (θ : Momentum) (m : Alias M) (a : ℂ) (x : Site) :=

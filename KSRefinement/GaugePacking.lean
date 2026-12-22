@@ -33,7 +33,7 @@ theorem invariant : BiInvariant SU2 := by
 
 def unitElement {v : Q} (h : ‖v‖ = 1) : SU2 :=
   ⟨v,by
-    rw [unitary.mem_iff,Quaternion.star_mul_self,Quaternion.self_mul_star,
+    rw [Unitary.mem_iff,Quaternion.star_mul_self,Quaternion.self_mul_star,
       Quaternion.normSq_eq_norm_mul_self,h,one_mul,Quaternion.coe_one]
     exact ⟨rfl,rfl⟩⟩
 
@@ -81,7 +81,7 @@ theorem sample_separated (i j : Sample m) (h : i ≠ j) :
   rw [dist_eq_norm]
   apply (sq_le_sq₀ (abs_nonneg _) (norm_nonneg _)).mp
   rw [sq_abs,pow_two ‖_‖,← Quaternion.normSq_eq_norm_mul_self,Quaternion.normSq_def',
-    Quaternion.sub_imI,Quaternion.sub_imJ,Quaternion.sub_imK]
+    Quaternion.imI_sub,Quaternion.imJ_sub,Quaternion.imK_sub]
   fin_cases k <;> simp only [Fin.zero_eta,Fin.isValue,sample] <;>
     linarith! [sq_nonneg (tick (i 0)-tick (j 0)), sq_nonneg (tick (i 1)-tick (j 1)),
       sq_nonneg (tick (i 2)-tick (j 2)),sq_nonneg (sample i-sample j).re]

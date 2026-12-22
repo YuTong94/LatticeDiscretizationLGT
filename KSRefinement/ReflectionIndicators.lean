@@ -29,7 +29,7 @@ theorem restricted_eq {s : Set X} (hs : ∀ x y, C.rel x y → (x ∈ s ↔ y �
     (x y : X) (h : C.rel x y) (z : B.A.X) : B.restricted s x z = B.restricted s y z := by
   by_cases hx : x ∈ s
   · rw [restricted,indicator_of_mem hx,indicator_of_mem ((hs x y h).mp hx),B.local_eq _ _ h]
-  rw [restricted,indicator_of_not_mem hx,indicator_of_not_mem (mt (hs x y h).mpr hx)]
+  rw [restricted,indicator_of_notMem hx,indicator_of_notMem (mt (hs x y h).mpr hx)]
 
 omit [MeasurableSpace X] [BorelSpace X] [CompactSpace X] [SecondCountableTopology X] [T2Space X] in
 theorem restriction (s t : Set X) (x : X) (z : B.A.X) :
@@ -59,8 +59,8 @@ theorem pairing {s t : Set X} (hs : MeasurableSet s) (ht : MeasurableSet t)
     by_cases hx : p.2 ∈ S
     · exact (indicator_of_mem (show p ∈ Prod.snd ⁻¹' S from hx) H).trans
         (indicator_of_mem hx (fun y => B.f y p.1 * B.f (C.θ y) p.1)).symm
-    exact (indicator_of_not_mem (show p ∉ Prod.snd ⁻¹' S from hx) H).trans
-      (indicator_of_not_mem hx (fun y => B.f y p.1 * B.f (C.θ y) p.1)).symm
+    exact (indicator_of_notMem (show p ∉ Prod.snd ⁻¹' S from hx) H).trans
+      (indicator_of_notMem hx (fun y => B.f y p.1 * B.f (C.θ y) p.1)).symm
   obtain ⟨h,e⟩ := D.pairing B.A _ _ (B.restricted_eq hl) (B.restricted_eq hr) hi
   refine ⟨h,e.trans ?_⟩
   rw [← integral_indicator hS]
@@ -69,7 +69,7 @@ theorem pairing {s t : Set X} (hs : MeasurableSet s) (ht : MeasurableSet t)
   unfold S
   by_cases hx : x ∈ s ∩ C.θ ⁻¹' t
   · simp only [indicator_of_mem hx,B.eq]
-  simp only [indicator_of_not_mem hx,integral_zero]
+  simp only [indicator_of_notMem hx,integral_zero]
 
 end Factor
 end KS.RP

@@ -28,7 +28,7 @@ theorem pair_of_slot (h : ∀ n : ℕ, n ≤ l → ∀ x, SlotDecay p θ C n f x
 theorem PairBound.coordinates (h : PairBound p θ C l f) (hc : 0 ≤ C)
     (hη : 0 ≤ η) (ht : l*η ≤ θ) : CoordinateBound p η C l f := by
   intro n hn w a x
-  haveI : Nonempty (Fin n) := ⟨a⟩
+  have : Nonempty (Fin n) := ⟨a⟩
   obtain ⟨b,_,hb⟩ := exists_max_image univ (fun j => dist (p (w a)) (p (w j))) univ_nonempty
   refine (h n hn w a b x).trans (mul_le_mul_of_nonneg_left ?_ hc)
   rw [wordWeight,← Real.exp_sum,exp_le_exp]

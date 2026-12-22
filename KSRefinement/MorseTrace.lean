@@ -32,7 +32,7 @@ theorem logarithms (hv : ‖v‖ ≤ d.domain) :
     letI := fineMetric N T k
     LogBounds d.η (d.U+1) (pencilCost d.W d.b) (morseMatrix f x v) ∧
     LogBounds d.ρ (1/2) 2 (1 + morseRemainder f x v) := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hf : Functions d.η d.W d.b d.U (morseMatrix f x v) :=
     h.1.average v (hv.trans d.window.inside.le)
   have hc := h.2.bracket d.window hv
@@ -41,14 +41,14 @@ theorem logarithms (hv : ‖v‖ ≤ d.domain) :
 
 theorem trace_log (hv : ‖v‖ ≤ d.domain) :
     log (morseDet f x v) = ∑ i, morseLogEntry f x v i := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   obtain ⟨ha,hb⟩ := h.logarithms hv
   rw [h.2.log_factor d.window hv,← ha.log.1,← hb.log.1]
   simp only [Matrix.trace,Matrix.diag_apply,morseLogEntry,Finset.sum_add_distrib,Finset.sum_div]
 
 theorem entry_bound (hv : ‖v‖ ≤ d.domain) (i : Source N T k) :
     |morseLogEntry f x v i| ≤ d.logCost := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   obtain ⟨ha,hb⟩ := h.logarithms hv
   have hu := ha.log.2.1.entry i i
   have ht := hb.log.2.1.entry i i

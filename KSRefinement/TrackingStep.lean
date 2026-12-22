@@ -28,7 +28,7 @@ theorem zero (hE : MeasurableSet E) (U : States N T (R.L 0).i) : Dominated P 0 U
   · rw [remaining,indicator_of_mem he]
     apply le_trans _ (le_add_of_nonneg_right (R.paid_nonneg _ _ _))
     by_cases hu : R.home U ∈ D <;> simp [indicator,hu]
-  rw [indicator_of_not_mem (show U ∉ R.home ⁻¹' D from P.finish _ _ hx he)]
+  rw [indicator_of_notMem (show U ∉ R.home ⁻¹' D from P.finish _ _ hx he)]
   exact add_nonneg ((remaining_score R.normalAt hE 0).nonneg _) (R.paid_nonneg _ _ _)
 
 theorem step (hD : MeasurableSet D) (hE : MeasurableSet E) (hj : j < R.J)
@@ -52,7 +52,7 @@ theorem step (hD : MeasurableSet D) (hE : MeasurableSet E) (hj : j < R.J)
   have hp := ShellChart.carried_measurable (g := g) |>.comp
     (readFine_continuous N T (R.stride _ hj).1.le).measurable
   have hq := (ShellChart.restoration_measurable hn (n-(R.L j).i)).comp hF
-  rw [R.paid_succ,← add_assoc,remaining,dif_pos hj]
+  rw [R.paid_succ,← add_assoc,remaining,dite_eq_left hj]
   refine Score.fiber_compare (μ := R.reverse (R.heights H) S.positive ρ A.atRatio j U)
     (Z := R.Axes j → ℝ) (ν := normals (R.Axes j)) hp hq htv (R.error_score H hD j) hs' (R.paid_nonneg _ _ _) ?_
   filter_upwards [hv] with V hV

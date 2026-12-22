@@ -27,7 +27,8 @@ theorem separate_preserves (I : Type) [Fintype I] : MeasurePreserving (separate 
   have he : separate I ⁻¹' univ.pi s =
       univ.pi (fun i : I => univ.pi (fun j => s (i,j))) := by
     ext x
-    simp [Set.mem_pi,separate,Function.uncurry]
+    simp [Set.mem_pi,separate]
+    rfl
   rw [Measure.map_apply (separate I).measurable (MeasurableSet.univ_pi hs),
     he,volume_pi,Measure.pi_pi,Fintype.prod_prod_type]
   exact Finset.prod_congr rfl fun i _ => by rw [volume_pi,Measure.pi_pi]
@@ -38,7 +39,7 @@ theorem colors_continuous (I : Type) : Continuous (colors (I := I)) :=
   continuous_pi fun i => continuous_pi fun j => continuous_apply (i,j)
 
 theorem colors_smooth (n : ℕ) (i : I) : ContDiff ℝ n (fun x => colors x i) :=
-  contDiff_pi.mpr fun j => contDiff_apply ℝ ℝ (i,j)
+  contDiff_pi.mpr fun j => contDiff_apply ℝ (fun _ => ℝ) (i,j)
 
 theorem colors_norm_lt {x : I × Fin 3 → ℝ} {d : ℝ} (hd : 0 < d) :
     ‖x‖ < d ↔ ∀ i, ‖colors x i‖ < d := by

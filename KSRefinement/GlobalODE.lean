@@ -1,4 +1,4 @@
-import Mathlib.Analysis.ODE.PicardLindelof
+import Mathlib.Analysis.ODE.ExistUnique
 import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 
@@ -44,18 +44,20 @@ variable [CompleteSpace E]
 theorem exists_flow (hc : ContDiff ℝ 1 v) (hs : HasCompactSupport v) :
     ∃ Φ : ℝ → E → E, (∀ x, Φ 0 x = x) ∧
       (∀ x, SolvesOn v (fun t => Φ t x) (Ici 0)) ∧ (∀ t, Continuous (Φ t)) := by
-  obtain ⟨K,hK⟩ := ContDiff.lipschitzWith_of_hasCompactSupport hs hc le_rfl
+  obtain ⟨K,hK⟩ := ContDiff.lipschitzWith_of_hasCompactSupport hs hc one_ne_zero
   obtain ⟨C,hC⟩ := hs.exists_bound_of_continuous hc.continuous
   have hC₀ := (norm_nonneg _).trans (hC 0)
   have window (x : E) (b : ℝ) : ∃ u : ℝ → E, u 0 = x ∧ SolvesOn v u (Icc 0 (max b 0)) := by
-    have h : IsPicardLindelof (fun _ => v) 0 0 (max b 0) x K (C * max b 0) C :=
-      { ht₀ := ⟨le_rfl, le_max_right ..⟩
-        hR := mul_nonneg hC₀ (le_max_right ..)
-        lipschitz := fun _ _ => hK.lipschitzOnWith
-        cont := fun _ _ => continuousOn_const
+    have h : IsPicardLindelof (fun _ => v)
+        (⟨0, le_rfl, le_max_right ..⟩ : Icc (0 : ℝ) (max b 0)) x
+        ⟨C * max b 0, mul_nonneg hC₀ (le_max_right ..)⟩ 0 ⟨C, hC₀⟩ K :=
+      { lipschitzOnWith := fun _ _ => hK.lipschitzOnWith
+        continuousOn := fun _ _ => continuousOn_const
         norm_le := fun _ _ x _ => hC x
-        C_mul_le_R := by simp }
-    exact h.exists_forall_hasDerivWithinAt_Icc_eq x
+        mul_max_le := by
+          change C * max (max b 0 - 0) (0 - 0) ≤ C * max b 0 - ↑(0 : NNReal)
+          simp }
+    exact h.exists_eq_forall_mem_Icc_hasDerivWithinAt₀
   choose u init sol using window
   let Φ := fun t x => u x t (max t 0)
   have agree (x : E) (b t : ℝ) (ht : t ∈ Icc 0 b) : Φ t x = u x b t := by
@@ -81,6 +83,6 @@ theorem exists_flow (hc : ContDiff ℝ 1 v) (hs : HasCompactSupport v) :
     rw [Real.coe_toNNReal _ (Real.exp_pos _).le, mul_comm]
     simpa [Φ, init] using estimate hK ((hΦ x).mono Icc_subset_Ici_self)
       ((hΦ y).mono Icc_subset_Ici_self) ht
-  · simpa [Φ, max_eq_right (le_of_not_ge ht), init] using (continuous_id : Continuous (id : E → E))
+  · simpa [Φ, max_eq_right (le_of_not_ge ht), init] using! (continuous_id : Continuous (id : E → E))
 
 end KS.GlobalODE

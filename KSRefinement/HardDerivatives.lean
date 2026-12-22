@@ -16,7 +16,7 @@ def linearFamily (m : Fin n → E) : (Fin n → ℝ) →L[ℝ] E :=
 
 theorem linearFamily_apply (m : Fin n → E) (t : Fin n → ℝ) :
     linearFamily m t = ∑ i, t i • m i := by
-  simp [linearFamily,ContinuousLinearMap.sum_apply]
+  simp [linearFamily,_root_.sum_apply]
 
 theorem linearFamily_unit (m : Fin n → E) (i : Fin n) : linearFamily m (unit i) = m i := by
   simp [linearFamily_apply,unit,Pi.single_apply,ite_smul]
@@ -42,7 +42,7 @@ theorem array_displace (x : Source N T k → ℝ) (m : Fin n → Source N T k �
     array (x + linearFamily m t) = displace (array x) (fun i => array (m i)) t := by
   funext e
   change localColor N T k e (x + linearFamily m t) = _
-  simp only [map_add,linearFamily_apply,map_sum,map_smul,displace,Pi.add_apply,sum_apply,Pi.smul_apply]
+  simp only [map_add,linearFamily_apply,map_sum,map_smul,displace,Pi.add_apply,Finset.sum_apply,Pi.smul_apply]
   rfl
 
 theorem hard_mixed (h : ContDiffAt ℝ n (hard N T k B) x)

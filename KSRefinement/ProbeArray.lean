@@ -20,8 +20,8 @@ def symmetrize (F : Form LogField n) : Form LogField n :=
 theorem symmetrize_eval (F : Form LogField n) (x : Fin n → LogField) :
     symmetrize F x = (Fintype.card (Equiv.Perm (Fin n)) : ℝ)⁻¹ *
       ∑ σ : Equiv.Perm (Fin n), F (x ∘ σ) := by
-  simp only [symmetrize,ContinuousMultilinearMap.smul_apply,
-    ContinuousMultilinearMap.sum_apply,ContinuousMultilinearMap.domDomCongr_apply,smul_eq_mul]
+  simp only [symmetrize,_root_.smul_apply,
+    _root_.sum_apply,ContinuousMultilinearMap.domDomCongr_apply,smul_eq_mul]
   rfl
 
 theorem symmetrize_symm (F : Form LogField n) : (symmetrize F).Symm := by
@@ -110,7 +110,7 @@ theorem ProbeDecay.read (h : ProbeDecay a F) (hm : μ < a.rate) (hμ : 0 < μ)
 theorem ProbeDecay.no_tree (h : ProbeDecay a F) (hm : μ < a.rate) (z : Fin n → Component)
     (j : Fin n) (hj : onTree (z j).1) : h.array hm z = 0 := by
   change entries μ F z = 0
-  have he : (freeBasis ∘ z) j = 0 := if_pos hj
+  have he : (freeBasis ∘ z) j = 0 := ite_eq_left hj
   rw [entries,ContinuousMultilinearMap.map_coord_zero F j he,mul_zero]
 
 end KS.Axial

@@ -39,7 +39,7 @@ def plane (q : Row J) : Row J →L[ℝ] ℝ :=
 def pair (q x : Row J) : ℝ := ∑ i, q i * x i
 
 lemma plane_read (q x : Row J) : plane q x = pair q x := by
-  simp [plane, pair, ContinuousLinearMap.sum_apply]
+  simp [plane, pair, _root_.sum_apply]
 
 theorem pair_deriv (q x : Row J) : HasFDerivAt (pair q) (plane q) x := by
   rw [← funext (plane_read q)]
@@ -65,7 +65,7 @@ lemma squares_deriv (x : Row J) : HasFDerivAt squares ((2:ℝ) • plane x) x :=
     · simp [two_smul]
   unfold squares plane
   rw [Finset.smul_sum]
-  exact HasFDerivAt.sum (fun i _ => h i)
+  exact HasFDerivAt.fun_sum (fun i _ => h i)
 
 def density (t : ℝ≥0) (x : Row J) : ℝ := ∏ i, gaussianPDFReal 0 t (x i)
 
@@ -83,7 +83,7 @@ theorem density_eq (t : ℝ≥0) (x : Row J) :
 
 theorem law_density (ht : t ≠ 0) :
     law J t = volume.withDensity (fun x => ENNReal.ofReal (density t x)) := by
-  haveI : SigmaFinite (volume.withDensity (gaussianPDF 0 t)) := by
+  have : SigmaFinite (volume.withDensity (gaussianPDF 0 t)) := by
     rw [← gaussianReal_of_var_ne_zero _ ht]
     infer_instance
   rw [law, volume_pi]

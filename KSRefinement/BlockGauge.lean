@@ -73,7 +73,7 @@ theorem covariant (hM : 0 < M) (hN : 0 < N) (c : ℝ) : Cover.Covariant N (angle
     intro z i j
     have hh := Slab.covariant (mul_pos hM hN) c z i j
     unfold Slab.angles at hh
-    exact (div_left_inj' (Nat.cast_ne_zero.mpr (mul_pos hM hN).ne')).mp hh
+    exact (div_left_inj₀ (Nat.cast_ne_zero.mpr (mul_pos hM hN).ne')).mp hh
   simp only [angles,induced,block,sample_translate,← mul_smul,he y]
 
 end KS.Block

@@ -33,7 +33,7 @@ theorem moment_tail {X : Type} [MeasurableSpace X] {μ : Measure X} [IsFiniteMea
   have hf : 0 ≤ᵐ[μ] fun x => f x^(2*m) :=
     ae_of_all _ fun x => by change 0 ≤ f x^(2*m); rw [pow_mul]; positivity
   apply ((mul_meas_ge_le_integral_of_nonneg hf hi (a^(2*m))).trans h).trans
-  rw [exp_neg,← mul_one (m:ℝ),exp_nat_mul,← div_eq_mul_inv,div_pow,← pow_mul]
+  rw [exp_neg,← mul_one (m:ℝ),exp_natCast_mul,← div_eq_mul_inv,div_pow,← pow_mul]
   exact div_le_div_of_nonneg_left (by positivity) (by positivity)
     (pow_le_pow_left₀ (exp_pos _).le exp_one_le_four _)
 

@@ -19,8 +19,8 @@ theorem quadratic_remainder {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ
     (h₁ : HasFDerivAt f (0 : E →L[ℝ] F) x) (R : ℝ) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ y, ‖y-x‖ ≤ R → ‖f y‖ ≤ C * ‖y-x‖^2 := by
   have hd : ContDiff ℝ 1 (fderiv ℝ f) := hf.fderiv_right (by norm_num)
-  have hc := hd.continuous_fderiv le_rfl
-  obtain ⟨B,hb⟩ := (isCompact_closedBall x R).exists_bound_of_continuousOn hc.continuousOn
+  have hc := hd.continuous_fderiv (by simp)
+  obtain ⟨B,hb⟩ := (isCompact_closedBall x R).exists_bound_of_continuousOn (f := fderiv ℝ (fderiv ℝ f)) hc.continuousOn
   let C := max 1 B
   have hp : 1 ≤ C := le_max_left _ _
   refine ⟨C,hp,fun y hy => ?_⟩
@@ -29,7 +29,7 @@ theorem quadratic_remainder {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ
       ‖fderiv ℝ f z‖ ≤ C * ‖y-x‖ := by
     rw [Metric.mem_closedBall,dist_eq_norm] at hz
     have hs := (convex_closedBall x R).norm_image_sub_le_of_norm_fderiv_le
-      (fun a _ => hd.differentiable le_rfl a) hb (Metric.mem_closedBall_self hn)
+      (fun a _ => hd.differentiable (by simp) a) hb (Metric.mem_closedBall_self hn)
       (show z ∈ Metric.closedBall x R by rw [Metric.mem_closedBall,dist_eq_norm]; exact hz.trans hy)
     rw [h₁.fderiv,sub_zero] at hs
     exact hs.trans (mul_le_mul (le_max_right _ _) hz (norm_nonneg _) (zero_le_one.trans hp))

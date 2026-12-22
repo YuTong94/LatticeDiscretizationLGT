@@ -5,6 +5,7 @@ import KSRefinement.WilsonPhysicalLoops
 -/
 noncomputable section
 namespace KS.SpatialFlow.Local
+attribute [local irreducible] cutTime
 open Wilson WilsonHeat SpatialHeat Cube Set FlowTransfer
 open scoped Classical
 set_option synthInstance.maxSize 4096

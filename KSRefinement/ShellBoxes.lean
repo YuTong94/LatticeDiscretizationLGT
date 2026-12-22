@@ -48,12 +48,12 @@ theorem normal_survival (J : Type) [Fintype J] (ha : 0 ≤ a) (he : exit a ≤ 1
     (le_log_iff_exp_le hp).mp (Slab.log_survival (exit_pos a).le he)
   have ht := gaussian_tail (X := id) (Measure.map_id (μ := gaussianReal 0 1)) ha
   have hm : MeasurableSet {x : ℝ | a ≤ |id x|} :=
-    measurableSet_le measurable_const measurable_id.abs
+    measurableSet_le measurable_const continuous_id.abs.measurable
   have h₁ : 1 - exit a ≤ (gaussianReal 0 1).real {x : ℝ | |x| < a} := by
     rw [show {x : ℝ | |x| < a} = {x : ℝ | a ≤ |id x|}ᶜ by ext; simp,
-      measureReal_compl hm,measureReal_univ_eq_one]
+      measureReal_compl hm,probReal_univ]
     exact sub_le_sub_left ht _
-  rw [normal_box,mul_comm _ (Fintype.card J:ℝ),← mul_neg,exp_nat_mul]
+  rw [normal_box,mul_comm _ (Fintype.card J:ℝ),← mul_neg,exp_natCast_mul]
   exact pow_le_pow_left₀ (exp_pos _).le (hr.trans h₁) _
 
 variable {t : ℝ≥0}

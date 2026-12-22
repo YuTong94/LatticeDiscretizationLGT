@@ -23,7 +23,7 @@ def reflected (e : Link N) : Link N := (loc P (depth P e.2.succ) e.1,e.2)
 def spatialSide (T : ℕ) (e : Link N) := inside P (((0 : ZMod T),e.1),e.2.succ)
 
 theorem space_time (hd : P.dir ≠ 0) (b : ℤ) (j : ZMod T) : move P 0 b j = j :=
-  if_neg (Ne.symm hd)
+  ite_eq_right (Ne.symm hd)
 
 theorem space_color (hd : P.dir ≠ 0) (j k : ZMod T) (x : Vertex N) :
     side P (j,x) = side P (k,x) := by
@@ -36,13 +36,13 @@ theorem space_send (hd : P.dir ≠ 0) (b : ℤ) (j : ZMod T) (x : Vertex N) :
 
 theorem space_closed (hd : P.dir ≠ 0) (j k : ZMod T) (x : Vertex N) :
     closedSide P (j,x) ↔ closedSide P (k,x) := by
-  simp only [closedSide,space_color P hd j k,space_send P hd,Prod.mk.injEq,and_true,true_and]
+  simp only [closedSide,space_color P hd j k,space_send P hd,Prod.mk.injEq,true_and]
 
 theorem spatial_side (hd : P.dir ≠ 0) (j : ZMod T) (x : Vertex N) (i : Fin 2) :
     spatialSide P T (x,i) ↔ inside P ((j,x),i.succ) := by
   by_cases hi : i.succ = P.dir
-  · simp only [spatialSide,inside,if_pos hi,space_color P hd 0 j]
-  simp only [spatialSide,inside,if_neg hi,space_closed P hd 0 j]
+  · simp only [spatialSide,inside,ite_eq_left hi,space_color P hd 0 j]
+  simp only [spatialSide,inside,ite_eq_right hi,space_closed P hd 0 j]
 
 theorem spatial_cover (hd : P.dir ≠ 0) (h : EvenSizes N T) (e : Link N) :
     spatialSide P T e ∨ spatialSide P T (reflected P e) := by
@@ -82,6 +82,6 @@ theorem spatial_apply (hd : P.dir ≠ 0) (h : EvenSizes N T) (U : Config N)
       else U (loc P 0 x) i := by
   by_cases hi : i.succ = P.dir <;>
     simp only [spatialMirror,Chart.mirror,spatialChart,curry,RP.Cut.reflect,RP.Cut.flip,
-      spatialCut,reflected,depth,hi,if_true,if_false]
+      spatialCut,reflected,depth,hi,ite_true,ite_false]
 
 end KS.Torus

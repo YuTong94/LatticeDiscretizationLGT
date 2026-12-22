@@ -26,8 +26,8 @@ theorem Good.measurable (B q y z : ℝ) : MeasurableSet {a | Good B q y z a} := 
     intro a b hab
     unfold f
     by_cases h : Good B q y z b
-    · rw [if_pos h,if_pos (h.lower hab)]
-    rw [if_neg h]
+    · rw [ite_eq_left h,ite_eq_left (h.lower hab)]
+    rw [ite_eq_right h]
     split <;> norm_num
   have he : {a | Good B q y z a} = f ⁻¹' {1} := by
     ext a
@@ -45,7 +45,7 @@ theorem unsuccessful_measurable (M : Model N) (T : ℕ) [NeZero T] (γ : List Wi
     (B q : ℝ) (n i j : ℕ) : MeasurableSet (M.unsuccessful T γ B q n i j) := by
   let L := (M.lattice T).family γ
   have hm : Measurable (M.discrepancy T γ n i) :=
-    ((L.measurable n).sub ((L.measurable i).comp (Binary.measurable_endpoint N T n i))).abs
+    continuous_abs.measurable.comp ((L.measurable n).sub ((L.measurable i).comp (Binary.measurable_endpoint N T n i)))
   exact (hm (Good.measurable _ _ _ _)).compl
 
 end Model

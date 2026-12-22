@@ -50,7 +50,7 @@ theorem secondTerm_derivative (h : IsSymmSndFDerivAt ℝ f 0) (x : E) :
     HasFDerivAt (secondTerm f) (fderiv ℝ (fderiv ℝ f) 0 x) x := by
   let B := fderiv ℝ (fderiv ℝ f) 0
   have he := (B.hasFDerivAt.clm_apply (hasFDerivAt_id x)).const_smul (2:ℝ)⁻¹
-  convert he using 1
+  convert! he using 1
   ext v
   change B x v = (2:ℝ)⁻¹ • (B x v + B v x)
   rw [show B v x = B x v from h.eq v x,← two_smul ℝ,inv_smul_smul₀ (by norm_num : (2:ℝ) ≠ 0)]

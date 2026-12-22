@@ -30,7 +30,6 @@ theorem magnetic_factor (r : ℝ) :
   · intro x
     have hf := side_flip P h ((0:ZMod T),x)
     rw [space_send P hd] at hf
-    dsimp only
     rw [hf]
     cases side P ((0:ZMod T),x) <;> simp
   · intro x
@@ -53,6 +52,8 @@ theorem damp_factor (G a t : ℝ) : Factors (spatialMirror P hd h)
 
 def pairMirror := (spatialMirror P hd h).prod (spatialMirror P hd h)
 
+attribute [local irreducible] Hamiltonian.Poly.Family.single
+
 theorem electric_factor (Q : Hamiltonian.Poly.Family N hG 0) (ht : 0 < t) :
     Factors (pairMirror P hd h) (uncurry (Q.k t)) := by
   obtain ⟨B⟩ := family 1 hG 0
@@ -72,7 +73,7 @@ theorem electric_factor (Q : Hamiltonian.Poly.Family N hG 0) (ht : 0 < t) :
       ((spatial_rel P hd h _ _).mp hr.2 _ _ hi)
   intro e p
   by_cases hi : e.2.succ = P.dir <;>
-    simp only [f,pairMirror,Mirror.prod,spatial_apply,reflected,depth,hi,if_false,if_true,
+    simp only [f,pairMirror,Mirror.prod,spatial_apply,reflected,depth,hi,ite_false,ite_true,
       B.single_inv ht]
 
 theorem step_factor (Q : Hamiltonian.Poly.Family N hG 0) (a : ℝ) (ht : 0 < t) :
@@ -83,7 +84,7 @@ theorem step_factor (Q : Hamiltonian.Poly.Family N hG 0) (a : ℝ) (ht : 0 < t) 
 
 theorem trotter_factor (Q : Hamiltonian.Poly.Family N hG 0) (a : ℝ) (ht : 0 < t) (j : ℕ) :
     Factors (pairMirror P hd h) (uncurry (Q.trotter a t j)) := by
-  haveI : MeasureTheory.IsProbabilityMeasure (spatialHaar N) := Projection.config_probability N
+  have : MeasureTheory.IsProbabilityMeasure (spatialHaar N) := Projection.config_probability N
   have he := step_factor P hd h Q a (Hamiltonian.Poly.Family.stepTime_pos (half_pos ht) j)
   have hp := Factors.powers (spatialGlue P hd h) he (Nat.succ_pos j)
   exact Factors.compose (spatialGlue P hd h) hp hp.transpose

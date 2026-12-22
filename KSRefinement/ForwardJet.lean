@@ -54,7 +54,7 @@ theorem jacobian_entry (hu : Q.near U) (hv : ‖v‖ < Q.domainRadius) (m : ℕ)
     (i j : Source N T k) :
     ‖jacobian (Q.forward m U) v i j‖ ≤
       (Q.rootCost.add Q.correctionCost).weight (finePos N T k i) (finePos N T k j) := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hf := (Q.center_control hu m).2
   have hv' := hv.trans_le Q.P.top.inner_range
   have hr : ExpRows (finePos N T k) (finePos N T k) Q.d.η Q.d.root

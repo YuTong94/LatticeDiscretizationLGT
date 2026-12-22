@@ -52,7 +52,7 @@ theorem small_mode {m : Alias N} (hm : lambda θ m ≤ 1) :
   have hs := sqrt_le_one.mpr hm
   have hb (i : Dir) : 1 + ‖q θ m i‖ ≤ 2 := by linarith only [axis_le θ m i,hs]
   have he : envelope θ m ≤ 8 := by
-    exact (prod_le_prod (fun _ _ => by positivity) (fun i _ => hb i)).trans_eq (by norm_num [Dir])
+    exact (prod_le_prod₀ (fun _ _ => by positivity) (fun i _ => hb i)).trans_eq (by norm_num [Dir])
   have hp := zero_lt_one.trans_le (envelope_one θ m)
   have hw : bump θ m ≤ 2 := by unfold bump; linarith only [hs]
   rw [decay,← div_eq_mul_inv,le_div_iff₀ (by positivity)]
@@ -82,7 +82,7 @@ theorem response_bound (hc : 0 < c) (hN : 0 < N) (hθ : ∀ i, |θ i| ≤ π)
     (h : z ∈ ball (center θ) (width c)) (v : Vector) :
     size θ (response N c z v) ≤ 2 * realCost c * ‖v‖ := by
   have hh := inverse_bound_H2 hc hN hθ (widen h) (0,v)
-  simpa only [Prod.norm_def,norm_zero,max_eq_right (norm_nonneg _)] using hh
+  simpa only [Prod.norm_def,norm_zero,max_eq_right (norm_nonneg _)] using! hh
 
 theorem equation (hc : 0 < c) (hN : 0 < N) (hθ : ∀ i, |θ i| ≤ π)
     (h : z ∈ ball (center θ) (width c)) (v : Vector) :

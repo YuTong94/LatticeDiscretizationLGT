@@ -39,7 +39,7 @@ theorem HardChart.identity_hessian (h : HardChart N T k 1 r g η C)
   · rw [constrainedEnergy,Function.comp_apply,hz,freeEnergy_one,h0]
     simp [normalEnergy,mass]
   · unfold constrainedEnergy
-    rw [fderiv_add ((hf.differentiableAt (by norm_num)).comp 0 hg)
+    rw [fderiv_fun_add ((hf.differentiableAt (by norm_num)).comp 0 hg)
       ((normalEnergy_smooth _ 2).differentiable (by norm_num) _),
       fderiv_comp 0 (hf.differentiableAt (by norm_num)) hg,
       normalEnergy_gradient,hz,freeEnergy_one,h1]

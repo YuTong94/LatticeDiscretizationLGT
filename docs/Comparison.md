@@ -1,6 +1,6 @@
 # From thermal traces to the spatial refinement bound
 
-The [physical theorem](../KSRefinement/PhysicalTraceBounds.lean) gives the pair and limit bounds in §1.3. The [status guide](Status.md) identifies the hypotheses of the intermediate reductions. The names below are relative to the Lean namespace `KS`.
+The [physical theorem](../KSRefinement/PhysicalTraceBounds.lean) gives the equal-time pair and limit bounds in §1.3. For the ordered real-time bounds, see [§§11–12](RealTime.md). The [status guide](Status.md) identifies the hypotheses of the intermediate reductions. The names below are relative to the Lean namespace `KS`.
 
 ## From the Hamiltonian to the Euclidean law
 
@@ -109,9 +109,15 @@ $$
 
 The coefficient of this power of $x$ is positive and independent of both cutoffs. [PhysicalSharperRate](../KSRefinement/PhysicalSharperRate.lean) proves both estimates with $\kappa=5\cdot10^{-10}$ and the same limit. This improves the exponent by a factor of 50. The constants and threshold can change. There is no claim of optimality or of a power law in the mesh.
 
-### The response argument in §11
+### Real times on a common grid
 
-This earlier conditional alternative is outside the scope of the main proof. [Audit.lean](../Audit.lean) checks the transitive dependencies of the physical theorems to confirm that they do not use it.
+The level in (L0) also gives a common Euclidean time step $\Delta=c_0 b$. The law comparison (L1) covers all the spacetime links. For (L2) apply the estimate to each loop separately. [Translation by one common cell](../KSRefinement/RealTime/Translation.lean) commutes with blocking, so each factor can be evaluated at any retained slice. [Telescoping](../KSRefinement/RealTime/CommonGrid.lean#L58) then costs the sum of the individual errors and one total variation comparison for the product. The bound holds uniformly over the selected times.
+
+The additional [increment estimate](RealTime.md#time-regularity) is on a single lattice. Its comparison scale depends on the Euclidean displacement. Together these inputs allow [continuation to ordered real times](../paper/sections/12-real-time.tex). The comparison to every finer mesh passes [directly to the limit](../KSRefinement/RealTime/Limit.lean). The general real-time rate uses one extra logarithm for each pair of insertions. The summability argument above concerns (P).
+
+### The response argument in archived §11
+
+This earlier conditional alternative is outside the scope of the main proof. [Audit.lean](../Audit.lean) and [RealTimeAudit.lean](../RealTimeAudit.lean) check that both physical theorems are independent of it.
 
 [`Tilt.lean`](../KSRefinement/Tilt.lean) proves the convexity and derivative bounds for bounded exponential tilts. [`RoundedResponse.lean`](../KSRefinement/RoundedResponse.lean) handles rounding to a grouped dyadic mesh. [`ResponseTV.lean`](../KSRefinement/ResponseTV.lean) passes from a bound on the absolute logarithmic response to the distance between endpoint laws, using a countable dense set of interpolation parameters and continuity to obtain one common full-measure set.
 

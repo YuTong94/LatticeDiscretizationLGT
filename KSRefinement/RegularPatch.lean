@@ -85,13 +85,13 @@ theorem source_integral (hc : Continuous V) (hs : ∀ u, u ∉ H → V u = 0)
     intro u
     by_cases hu' : u ∈ arrayPatch d A
     · rw [indicator_of_mem hu']
-    rw [indicator_of_not_mem hu']
+    rw [indicator_of_notMem hu']
     by_cases huQ : u ∈ Q ⁻¹' E
     · have hn : u ∉ H := fun hh => hu' (h.reach u hh (he huQ)).1
       rw [indicator_of_mem huQ,hs _ hn,ENNReal.ofReal_zero]
-    rw [indicator_of_not_mem huQ]
+    rw [indicator_of_notMem huQ]
   rw [h0,h.source.array_integral A hu]
-  refine setLIntegral_congr_fun measurableSet_ball (Filter.Eventually.of_forall fun z hz => ?_)
+  refine setLIntegral_congr_fun measurableSet_ball (fun {z} hz => ?_)
   have hx := mem_ball_zero_iff.mp hz
   unfold U outputTest
   by_cases hq : Q (linksAt A z) ∈ E
@@ -105,10 +105,10 @@ theorem source_integral (hc : Continuous V) (hs : ∀ u, u ∉ H → V u = 0)
       rw [h.source.log_linksAt A hx] at ht
       rw [innerCut_one h.source.pos ht,one_mul,ENNReal.ofReal_mul (h.source.array_pos hx).le]
     rw [hs _ hg,mul_zero,mul_zero,ENNReal.ofReal_zero,mul_zero]
-  rw [indicator_of_not_mem (show linksAt A z ∉ Q ⁻¹' E from hq),mul_zero]
+  rw [indicator_of_notMem (show linksAt A z ∉ Q ⁻¹' E from hq),mul_zero]
   by_cases hm' : f z ∈ ball 0 e
-  · rw [indicator_of_mem hm',h.write z hx,indicator_of_not_mem hq,mul_zero]
-  rw [indicator_of_not_mem hm',mul_zero]
+  · rw [indicator_of_mem hm',h.write z hx,indicator_of_notMem hq,mul_zero]
+  rw [indicator_of_notMem hm',mul_zero]
 
 end RegularPatch
 end KS.Cube

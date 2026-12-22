@@ -21,14 +21,14 @@ theorem jacobian_sum (hv : d.Valid N T k (coarseField B) δ f x)
     R.jacobianCost B d f x y =
       gramCost k B + (∑ i, (morseLogEntry f x (y-x) i + correctionEntry k B z i)) +
         ∑ i, -log (haarJac R.d (colors z i)) := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   let z := hardSolve N T k (coarseField B) d.r y
   have hr := hz.le.trans R.valid.size.outer
   have he : log (rectDet (baseMatrix N T k (coarseField B)) (hardSection N T k (coarseField B))
       (hard N T k (coarseField B)) z) = ∑ i, correctionEntry k B z i :=
     (hh.rect_log hr).log.1.symm
   have ha : log (arrayJac R.d z) = ∑ i, log (haarJac R.d (colors z i)) :=
-    Real.log_prod _ _ fun i _ => (R.valid.size.box.jac_pos
+    Real.log_prod fun i _ => (R.valid.size.box.jac_pos
       ((colors_norm_lt R.valid.size.box.pos).mp hz i)).ne'
   dsimp only [Radii.jacobianCost,gramCost]
   rw [hv.trace_log hy,hh.log_weight hr,he,ha,sum_add_distrib,sum_neg_distrib]
@@ -43,10 +43,10 @@ theorem localTerm_sum (hv : d.Valid N T k (coarseField B) δ f x)
       (if j = 0 then gramCost k B else 0) + ∑ a, R.localTerm B d f x μ v j a y := by
   rw [Fintype.sum_sum_type,Fintype.sum_sum_type,Radii.localTilt]
   by_cases h : j = 0
-  · simp only [Radii.localTerm,Sum.elim_inl,Sum.elim_inr,h,if_true,inherited,rootedTotal]
+  · simp only [Radii.localTerm,Sum.elim_inl,Sum.elim_inr,h,ite_true,inherited,rootedTotal]
     rw [jacobian_sum hv hh hy hz]
     abel
-  simp only [Radii.localTerm,Sum.elim_inl,Sum.elim_inr,if_neg h,sum_const_zero,zero_add,
+  simp only [Radii.localTerm,Sum.elim_inl,Sum.elim_inr,ite_eq_right h,sum_const_zero,zero_add,
     inherited,rootedTotal]
 
 theorem TrimBounds.global_sum (h : TrimBounds R d δ ε ω ℓ u)

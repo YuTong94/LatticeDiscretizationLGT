@@ -54,7 +54,6 @@ private theorem invert_norm {v : E} (hv : v ≠ 0) : ‖invert v‖ = 1 / ‖v�
   have hv' : ‖v‖ ≠ 0 := (norm_pos_iff.mpr hv).ne'
   rw [invert, norm_smul, Real.norm_of_nonneg (sq_nonneg _)]
   field_simp
-  ring
 
 private theorem invert_twice {v : E} (hv : v ≠ 0) : invert (invert v) = v := by
   have hv' : ‖v‖ ≠ 0 := (norm_pos_iff.mpr hv).ne'
@@ -152,7 +151,7 @@ theorem extend_sphere {s : Set X} {f : X → E} {p : E} {δ : ℝ} {K : ℝ≥0}
     intro x hx y hy
     refine (invert_lipschitz hδ (hnd x hx) (hnd y hy)).trans ?_
     rw [dist_sub_left, NNReal.coe_mul, mul_assoc]
-    exact mul_le_mul_of_nonneg_left (hlip.dist_le_mul x hx y hy) L.property
+    exact mul_le_mul_of_nonneg_left (hlip.dist_le_mul x hx y hy) L.val_nonneg
   obtain ⟨F, hF, hFs⟩ := hchart.extend_finite_dimension
   refine ⟨fun x => fromPlane p (F x), ?_, fun x => fromPlane_unit hp _, ?_⟩
   · intro x hx
@@ -161,7 +160,8 @@ theorem extend_sphere {s : Set X} {f : X → E} {p : E} {δ : ℝ} {K : ℝ≥0}
   · intro x y
     refine (fromPlane_lipschitz hp (F x) (F y)).trans ?_
     refine (mul_le_mul_of_nonneg_left (hF.dist_le_mul x y) (by norm_num : (0 : ℝ) ≤ 8)).trans_eq ?_
-    simp only [NNReal.coe_mul, L, NNReal.coe_mk]
+    rw [NNReal.coe_mul, NNReal.coe_mul]
+    rw [show (L : ℝ) = 1 / δ ^ 2 from rfl]
     ring
 
 end Sphere

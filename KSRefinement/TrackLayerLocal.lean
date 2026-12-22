@@ -69,7 +69,7 @@ theorem layer_next_local (h : ∀ k ≤ n, Local (siteTotal k)) (i : Fin 2) :
 
 theorem siteTotal_local (n : ℕ) : Local (siteTotal n) := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     apply Local.sum (s := univ) (f := siteLayer n)
     intro i _
     cases n with

@@ -45,7 +45,7 @@ variable {N T n k m : ℕ} [NeZero N] [NeZero T] {R : Route N T n k}
 theorem Moment.outside (h : R.Moment f m b) (hc : Continuous f)
     (ha : 0 < a) (hb : 2*b ≤ a) :
     WithFailure R.joint (exp (-(m:ℝ))) (fun x => f x ≤ a) :=
-  ⟨{x | a ≤ |f x|},measurableSet_le measurable_const hc.measurable.abs,h.tail ha hb,
+  ⟨{x | a ≤ |f x|},measurableSet_le measurable_const hc.abs.measurable,h.tail ha hb,
     fun _ hx => (le_abs_self _).trans (le_of_not_ge hx)⟩
 
 end Tile.Route

@@ -35,7 +35,7 @@ theorem chord_inv (p q : SU2) : chord p⁻¹ q⁻¹ = chord p q := by
 
 theorem trace_chord (p q : SU2) : |normalizedTrace p - normalizedTrace q| ≤ chord p q := by
   simpa only [Quaternion.inner_def, star_one, mul_one, norm_one, normalizedTrace, chord,
-    Quaternion.sub_re] using
+    Quaternion.re_sub] using
     abs_real_inner_le_norm ((p : Quaternion ℝ) - (q : Quaternion ℝ)) (1 : Quaternion ℝ)
 
 variable {n : ℕ}
@@ -140,7 +140,6 @@ theorem loop_error {Φ : Flow (N * 2^j)} {U V : Config (N * 2^j)}
   push_cast
   unfold perimeter
   field_simp
-  ring
 
 /-- Each grid has its own terminal gauge and exact reference links. Their
 four side products must coincide for the same physical rectangle. -/
@@ -354,10 +353,10 @@ theorem polynomial_amplification {P Q z L R B : ℝ} {J k d : ℕ}
   have hz₀ := zero_le_one.trans hz
   have hz' : z ≤ z^k := by simpa using pow_le_pow_right₀ hz hk
   have hstep : (P+1)^J ≤ exp ((J:ℝ)*P) := by
-    rw [exp_nat_mul]
+    rw [exp_natCast_mul]
     exact pow_le_pow_left₀ (by positivity) (add_one_le_exp P) J
   have hinit : Q+1 ≤ exp (R+(d:ℝ)*z) := by
-    rw [exp_add, exp_nat_mul]
+    rw [exp_add, exp_natCast_mul]
     have he : z ≤ exp z := (le_add_of_nonneg_right zero_le_one).trans (add_one_le_exp z)
     refine (add_le_add hpref (one_le_pow₀ hz (n := d))).trans ?_
     rw [← one_mul (z^d), ← mul_assoc, mul_one, ← add_mul]

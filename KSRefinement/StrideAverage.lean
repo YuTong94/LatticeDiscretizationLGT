@@ -55,7 +55,7 @@ theorem triangle_center (m : ℕ) (a : Vertex N) (f : SpatialHeat.Field N) :
     exact hh
   have hh : (∑ i ∈ range m, ∑ j ∈ range m, move (i • a - j • a) f) = triangle m a f := by
     rw [← triangle_sum]
-    simp only [ContinuousLinearMap.sum_apply]
+    simp only [_root_.sum_apply]
   simp_rw [he,sum_sub_distrib,sum_add_distrib]
   rw [hh,sum_comm (f := fun i j => move (j • a - i • a) f),hh,
     sum_const,sum_const,card_range,← Nat.cast_smul_eq_nsmul ℝ,

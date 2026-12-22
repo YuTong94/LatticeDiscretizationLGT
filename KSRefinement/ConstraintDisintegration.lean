@@ -56,7 +56,7 @@ theorem test_measurable (hm : MeasurableSet s) (hs : ∀ z ∈ s, ‖z‖ ≤ r)
     by_cases hx : u ∈ a
     · simp only [indicator_of_mem hx]
       rfl
-    simp only [indicator_of_not_mem hx]
+    simp only [indicator_of_notMem hx]
   rw [he]
   exact (((measurable_indicator_of_continuousOn hj ha).inv.ennreal_ofReal).mul
     (hu.comp (hL.prodMk (measurable_indicator_of_continuousOn hv ha)))).indicator ha

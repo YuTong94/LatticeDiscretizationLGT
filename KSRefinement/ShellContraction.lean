@@ -22,13 +22,13 @@ theorem RegularTest.integrable (hf : RegularTest k F) (μ : Measure (Row J)) [Is
 
 theorem RegularTest.xmul (hf : RegularTest k F) (t : ℝ≥0) (i : J) :
     Integrable (fun x => x i * F x) (law J t) := by
-  simpa only [mul_comm (F _)] using (moments_coord t i).integrable.bdd_mul
-    hf.continuous.aestronglyMeasurable ⟨hf.choose,fun x =>
-      (Real.norm_eq_abs _).le.trans (hf.choose_spec.bound x)⟩
+  simpa only [mul_comm (F _)] using (moments_coord t i).integrable.bdd_mul (c := hf.choose)
+    hf.continuous.aestronglyMeasurable (ae_of_all _ fun x =>
+      (Real.norm_eq_abs _).le.trans (hf.choose_spec.bound x))
 
 theorem RegularTest.expect_le (hf : RegularTest k F) {V : Family J} (h : Bounded (V t)) (u : ℝ) :
     |expect V F u t| ≤ hf.choose := by
-  haveI := h.prob (law J t) u
+  have := h.prob (law J t) u
   simpa [expect] using norm_integral_le_of_norm_le_const (f := F)
     (μ := tilt (law J t) (V t) u) (C := hf.choose)
     (ae_of_all _ fun x => (Real.norm_eq_abs _).le.trans (hf.choose_spec.bound x))
@@ -73,8 +73,8 @@ private theorem product_sum (h : Perturbation v L r C D) (hf : RegularTest k F)
     rw [h.partial_eq,potential,mul_sum]
     exact sum_congr rfl fun _ _ => mul_left_comm ..
   simp_rw [he]
-  refine ⟨integrable_finset_sum _ hi,?_⟩
-  rw [integral_finset_sum _ hi]
+  refine ⟨integrable_finsetSum _ hi,?_⟩
+  rw [integral_finsetSum _ hi]
   simp_rw [integral_const_mul]
 
 private theorem pair_step (h : Perturbation v L r C D) (hf : RegularTest (k+2) F)
@@ -83,7 +83,7 @@ private theorem pair_step (h : Perturbation v L r C D) (hf : RegularTest (k+2) F
       ∑ b : Option (Fin L), (t:ℝ) ^ degree (i,b) * (-u) ^ attached (i,b) *
         expect (potential v L) (act v (i,b) F) u t := by
   have hg : RegularTest (k+1) (expose i F) := (hf.part i).average 0
-  haveI := (h.bounded t).prob (law J t) u
+  have := (h.bounded t).prob (law J t) u
   have hd : Differentiable ℝ (potential v L t) := fun x => (h.has_deriv t x).differentiableAt
   have he := ibp ht (h.bounded t) hd u i hg.diff (hg.integrable _) (hg.xmul t i)
     ((hg.part i).integrable _) (product_sum h hg i t _).1
@@ -103,15 +103,15 @@ theorem step (h : Perturbation v L r C D) (hf : RegularTest (k+2) F)
     expect (potential v L) F u t =
       F 0 + ∑ a : Contraction J L, (t:ℝ) ^ degree a * (-u) ^ attached a *
         expect (potential v L) (act v a F) u t := by
-  haveI := (h.bounded t).prob (law J t) u
+  have := (h.bounded t).prob (law J t) u
   let μ := tilt (law J t) (potential v L t) u
   have hi (i : J) (_ : i ∈ univ) : Integrable (fun x => x i * expose i F x) μ :=
     (h.bounded t).integrable_tilt _ (((hf.part i).average 0).xmul t i)
   refine (show expect (potential v L) F u t =
     ∫ x, F 0 + ∑ i, x i * expose i F x ∂μ from
       integral_congr_ae (ae_of_all _ hf.split)).trans ?_
-  rw [integral_add (integrable_const _) (integrable_finset_sum _ hi),
-    integral_finset_sum _ hi,integral_const,show μ.real Set.univ = 1 by simp [μ],one_smul,Fintype.sum_prod_type]
+  rw [integral_add (integrable_const _) (integrable_finsetSum _ hi),
+    integral_finsetSum _ hi,integral_const,show μ.real Set.univ = 1 by simp [μ],one_smul,Fintype.sum_prod_type]
   exact congrArg (_ + ·) (sum_congr rfl fun i _ => pair_step h hf ht u i)
 
 end Contraction

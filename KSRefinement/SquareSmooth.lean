@@ -33,14 +33,14 @@ theorem matrixSquare_derivative {S : Matrix X X ℝ} (hs : Sᵀ = S) :
   apply hasFDerivAt_pi'.mpr
   rintro ⟨i,j⟩
   let e := entries S
-  have hd := HasFDerivAt.sum (u := univ) (fun k (_ : k ∈ univ) =>
-    (hasFDerivAt_apply (𝕜 := ℝ) (i,k) e).mul (hasFDerivAt_apply (k,j) e))
-  convert hd using 1
+  have hd := HasFDerivAt.fun_sum (u := univ) (fun k (_ : k ∈ univ) =>
+    (hasFDerivAt_apply (𝕜 := ℝ) (i,k) e).fun_mul (hasFDerivAt_apply (k,j) e))
+  convert! hd using 1
   ext w
   change (sylvester S S *ᵥ w) (i,j) = _
   rw [sylvester_apply]
-  simp only [ContinuousLinearMap.sum_apply,ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.smul_apply,ContinuousLinearMap.proj_apply,smul_eq_mul,
+  simp only [_root_.sum_apply,_root_.add_apply,
+    _root_.smul_apply,ContinuousLinearMap.proj_apply,smul_eq_mul,
     sum_add_distrib,e,entries,Matrix.mulVec,dotProduct]
   exact congrArg (_ + ·) (sum_congr rfl fun k _ => by
     rw [show S j k = S k j from congrArg (fun M => M k j) hs])
@@ -52,14 +52,14 @@ theorem smooth_lift {g : (X → ℝ) → X → ℝ} {f : E → X → ℝ} {x : E
     (hf : ContinuousAt f x) (hk : ∀ n : ℕ, ContDiffAt ℝ n (g ∘ f) x) :
     ∀ n : ℕ, ContDiffAt ℝ n f x := by
   let L : (X → ℝ) ≃L[ℝ] (X → ℝ) :=
-    ContinuousLinearEquiv.equivOfInverse (Matrix.toLin' A).toContinuousLinearMap
+    ContinuousLinearEquiv.ofContinuousLinearMap (Matrix.toLin' A).toContinuousLinearMap
       (Matrix.toLin' B).toContinuousLinearMap
-      (by intro v; change B *ᵥ A *ᵥ v = v; rw [Matrix.mulVec_mulVec,hb,Matrix.one_mulVec])
-      (by intro v; change A *ᵥ B *ᵥ v = v; rw [Matrix.mulVec_mulVec,ha,Matrix.one_mulVec])
+      (by ext1 v; change A *ᵥ B *ᵥ v = v; rw [Matrix.mulVec_mulVec,ha,Matrix.one_mulVec])
+      (by ext1 v; change B *ᵥ A *ᵥ v = v; rw [Matrix.mulVec_mulVec,hb,Matrix.one_mulVec])
   have hd' : HasFDerivAt g (L : (X → ℝ) →L[ℝ] (X → ℝ)) (f x) := hd
   intro n
-  have hn : 1 ≤ (↑(n+1) : WithTop ℕ∞) := by simp
-  have hh := (hc (n+1)).hasStrictFDerivAt' hd' hn
+  have hn : (↑(n+1) : WithTop ℕ∞) ≠ 0 := by simp
+  have hh := (hc (n+1)).hasStrictFDerivAt hd' hn
   let u := hh.localInverse g L (f x)
   have hu : ContDiffAt ℝ n u ((g ∘ f) x) :=
     ((hc (n+1)).to_localInverse hd' hn).of_le (by simp)

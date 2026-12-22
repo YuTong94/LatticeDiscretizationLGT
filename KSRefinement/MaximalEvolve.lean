@@ -26,7 +26,7 @@ theorem HeatBounds.atTime (h : HeatBounds μ k F α b)
   intro j hj hn z
   have hh := h u hu (j++l) (hj.append hl) (by rw [List.length_append]; omega) z
   rw [List.length_append,pow_add,mul_comm (length N u^j.length),← div_div] at hh
-  simp only [← word_evolve,ContinuousLinearMap.mul_apply] at hh
+  simp only [← word_evolve,mul_apply_eq_comp] at hh
   exact hh
 
 theorem HeatBounds.rate (h : HeatBounds μ k F α b) (hk : 0 < k)
@@ -39,7 +39,7 @@ theorem HeatBounds.rate (h : HeatBounds μ k F α b) (hk : 0 < k)
   have hh := ((he 0).add (he 1) hk).neg
   rw [show (second 0 l).length = l.length + 2 from rfl,pow_add,← div_div,
     ← mul_div_assoc] at hh
-  simp only [rate_eq,ContinuousLinearMap.neg_apply,ContinuousLinearMap.add_apply,
+  simp only [rate_eq,_root_.neg_apply,_root_.add_apply,
     Pi.neg_apply,Pi.add_apply]
   exact hh
 
@@ -51,7 +51,7 @@ theorem HeatBounds.atRate (h : HeatBounds μ k F α b) (hk : 0 < k)
   have hh := h.rate hk hu (hj.append hl) (by rw [List.length_append]; omega) z
   rw [List.length_append,pow_add,mul_comm (length N u^j.length),← div_div,← mul_div_assoc,
     div_right_comm _ (length N u^j.length)] at hh
-  simp only [← word_rate,ContinuousLinearMap.mul_apply] at hh
+  simp only [← word_rate,mul_apply_eq_comp] at hh
   exact hh
 
 end KS.Maximal

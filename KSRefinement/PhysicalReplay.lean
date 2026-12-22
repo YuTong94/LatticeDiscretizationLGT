@@ -23,7 +23,7 @@ def replay (M : Model N) (T : ℕ) [NeZero T] (F : Interaction S) (ρ c b : ℝ)
 theorem replay_prob (hi : i ≤ n) (hi' : 5 ≤ i)
     (hp : ((M.lattice T).laws n).μ (kept N T hi hi' S.steps c b) ≠ 0) :
     IsProbabilityMeasure (M.replay T F ρ c b hi hi') := by
-  letI := ((M.lattice T).laws n).prob
+  let := ((M.lattice T).laws n).prob
   let R := Route.canonical N T hi hi' S.steps
   exact Route.reverse_probability (R := R) (ξ := ((M.lattice T).laws n).μ)
     (d := R.cuts c b) S.positive hp
@@ -32,7 +32,7 @@ theorem replay_terminal (h : Rules M T S.k i₀ S.μ ρ F.atRatio c b A)
     (ha : 0 ≤ A) (hi : i ≤ n) (hi' : 5 ≤ i) (h₀ : i₀ ≤ i) :
     (M.replay T F ρ c b hi hi').map (Binary.endpoint N T n i) =
       M.conditioned T hi hi' S.steps c b := by
-  letI := ((M.lattice T).laws n).prob
+  let := ((M.lattice T).laws n).prob
   let R := Route.canonical N T hi hi' S.steps
   have ht : (R.L R.J).i = i := Route.last_level hi S.steps
   have he := (h.steps R (Route.canonical_full N T hi hi' S.steps)
@@ -45,7 +45,7 @@ theorem replay_comparison (h : Rules M T S.k i₀ S.μ ρ F.atRatio c b A)
     TwoWay (A * exp (-2*level N i))
       (cond ((M.lattice T).laws n).μ (kept N T hi hi' S.steps c b))
       (M.replay T F ρ c b hi hi') := by
-  letI := ((M.lattice T).laws n).prob
+  let := ((M.lattice T).laws n).prob
   let R := Route.canonical N T hi hi' S.steps
   have ht : (R.L R.J).i = i := Route.last_level hi S.steps
   have he := (h.steps R (Route.canonical_full N T hi hi' S.steps)
@@ -68,7 +68,7 @@ theorem replay_event (h : Rules M T S.k i₀ S.μ ρ F.atRatio c b A)
     (s : Set (States N T n)) :
     (cond ((M.lattice T).laws n).μ (kept N T hi hi' S.steps c b)).real s ≤
       B * (M.replay T F ρ c b hi hi').real s := by
-  letI := replay_prob (F := F) (ρ := ρ) hi hi' hp
+  let := replay_prob (F := F) (ρ := ρ) hi hi' hp
   exact ((replay_comparison h ha hi hi' h₀).left.real s).trans
     (mul_le_mul_of_nonneg_right (replay_charge hb hx) measureReal_nonneg)
 

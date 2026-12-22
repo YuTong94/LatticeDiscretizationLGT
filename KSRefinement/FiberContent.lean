@@ -77,7 +77,7 @@ theorem fiberWeight_continuous (h : LevelChart p L (normal L) f r η) (hr : d �
     exact hh.mul ((arrayJac_smooth d 0).continuous.mul (hv.comp (linksAt_continuous A)))
   have hp : Continuous (normalFactor L t) := by
     have he : Continuous (mass (X := I × Fin 3)) :=
-      continuous_finset_sum _ fun i _ => (continuous_apply i).pow 2
+      continuous_finsetSum _ fun i _ => (continuous_apply i).pow 2
     exact continuous_const.mul (Real.continuous_exp.comp
       (((he.comp (mulVec_continuous (flatProjection L))).div_const 2).neg.div_const _))
   intro y hy

@@ -38,8 +38,8 @@ variable [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
 theorem weighted_push {T : X → Y} (h : MeasurePreserving T μ ν)
     {p : Y → ℝ} (hp : Positive p) :
     MeasurePreserving T (weighted μ (p ∘ T)) (weighted ν p) := by
-  haveI := hp.prob ν
-  haveI := (hp.comp h.measurable).prob μ
+  have := hp.prob ν
+  have := (hp.comp h.measurable).prob μ
   apply preserves_of_test h.measurable
   intro g hg
   rw [(hp.comp h.measurable).integral,hp.integral]
@@ -59,7 +59,7 @@ theorem combine_preserves {p : X × Y → ℝ} (hp : Positive p)
     (hu : Measurable (Function.uncurry U))
     (hw : ∀ x, MeasurePreserving (U x) ν (weighted ν (fun y => p (x,y)))) :
     MeasurePreserving (combine T U) (μ.prod ν) (weighted (μ.prod ν) p) := by
-  haveI := hp.prob (μ.prod ν)
+  have := hp.prob (μ.prod ν)
   have hm := combine_measurable ht.measurable hu
   apply preserves_of_test hm
   intro g hg

@@ -40,7 +40,7 @@ theorem Forced.restart (h : Forced Y q (Icc d t)) :
   have hs := restart_maps d t
   refine ⟨h.forcing.comp (continuousOn_id.add continuousOn_const) hs,fun u hu => ?_⟩
   have hd := ((hasDerivAt_id' u).add_const d).hasDerivWithinAt (s := Icc 0 (t-d))
-  simpa only [one_smul] using (h.ode _ (hs hu)).scomp u hd hs
+  simpa only [one_smul] using! (h.ode _ (hs hu)).scomp u hd hs
 
 theorem P_reverse (hc : ContinuousOn Y s) (t : ℝ) :
     ContinuousOn (fun u => P N (t-u) (Y u)) s := by
@@ -68,7 +68,7 @@ theorem Forced.reverse (h : Forced Y q s) (t : ℝ) (hu : u ∈ s) :
   refine hasDerivWithinAt_pi.mpr fun i => ?_
   have he := hasDerivWithinAt_pi.mp (h.ode u hu) i
   have hd := (heat_reverse N t u).hasDerivWithinAt.clm_apply he
-  rw [Pi.add_apply,ContinuousLinearMap.neg_apply,ContinuousLinearMap.mul_apply,map_add] at hd
+  rw [Pi.add_apply,_root_.neg_apply,mul_apply_eq_comp,map_add] at hd
   change HasDerivWithinAt _ (-(heat N (t-u) (laplace N (Y u i))) +
     (heat N (t-u) (laplace N (Y u i)) + heat N (t-u) (q u i))) _ _ at hd
   rw [neg_add_cancel_left] at hd

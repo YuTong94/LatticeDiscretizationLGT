@@ -65,7 +65,7 @@ theorem refinement_of_spatial (h : Comparison p.model γ Q A c) (hc : 0 < c)
     (basis : ∀ n, HilbertBasis ℕ ℂ (p.model.Space n)) :
     RefinementBound (fun n => (p.model.traceRatio γ n (basis n)).re) p.L p.a₀ := by
   obtain ⟨T,hT,ht⟩ := p.short_eventually.exists
-  letI : NeZero T := ⟨hT.ne'⟩
+  let : NeZero T := ⟨hT.ne'⟩
   obtain ⟨R,_⟩ := p.trajectory_exists ht 0
   exact R.refinement_of_spatial h hc hB hQ basis
 

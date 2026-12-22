@@ -72,7 +72,6 @@ theorem physical (hg : 0 < G) (ha : 0 < a) (L Y : Config N → ℝ) (W : Config 
       (Y W + (4 * energy W)/(G*a) - (G*a)/2 * (lap L W + pairing L L W))/a := by
   unfold logarithmic Hamiltonian.Poly.potential
   field_simp
-  ring
 
 theorem interior (hE : Regular E) (hu : ∀ i ≤ J, Regular (u i))
     (hg : 0 < G) (ha : 0 < a) (hC : 0 ≤ C) (hs : 0 < s) (hst : s ≤ t/a) (ht : G*t ≤ 1)
@@ -91,7 +90,6 @@ theorem interior (hE : Regular E) (hu : ∀ i ≤ J, Regular (u i))
   calc _ = (Micro.edges N:ℝ) * (Slab.residualConstant J C * G * (G*a*s)^J) := by
             rw [pow_succ,mul_pow (G*a)]
             field_simp
-            ring
        _ ≤ _ := by gcongr
 
 end WKB

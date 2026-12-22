@@ -24,7 +24,7 @@ variable {i : Link N × Fin 3}
 variable {x₀ : Angular N} {δ : ℝ}
 
 theorem base_cont (N : ℕ) : Continuous (base (N := N)) :=
-  continuous_pi fun e => continuous_subtype_val.comp
+  continuous_pi fun e => continuous_subtypeVal.comp
     ((continuous_apply e.2).comp (continuous_apply e.1))
 
 variable {g₀ : Frame N → ℝ}
@@ -37,16 +37,16 @@ theorem frameD_smooth (h : ∀ n : ℕ, ContDiff ℝ n g₀) (e : Link N) (j : F
   refine ((h (n+1)).fderiv_right (m := n) (by simp)).clm_apply ?_
   refine contDiff_pi.mpr fun l => ?_
   by_cases he : l = e
-  · simp only [basis,if_pos he]
-    exact contDiff_const.mul (contDiff_apply ℝ Quat _)
-  simp only [basis,if_neg he]
+  · simp only [basis,ite_eq_left he]
+    exact contDiff_const.mul (contDiff_apply ℝ (fun _ => Quat) _)
+  simp only [basis,ite_eq_right he]
   exact contDiff_const
 
 theorem frameD_deriv (h : ∀ n : ℕ, ContDiff ℝ n g₀) (e : Link N) (j : Fin 3) (W : Config N) :
     HasDerivAt (fun t => g₀ (base (turn e j t W))) (frameD e j g₀ (base W)) 0 := by
   have ht := ((h 1).differentiable (by norm_num) (base (turn e j 0 W))).hasFDerivAt
     |>.comp_hasDerivAt 0 (turn_base W e j)
-  simpa only [turn_zero] using ht
+  simpa only [turn_zero] using! ht
 
 theorem frameD_eq (h : ∀ n : ℕ, ContDiff ℝ n g₀) (e : Link N) (j : Fin 3) :
     diff e j (fun W => g₀ (base W)) = fun W => frameD e j g₀ (base W) :=
@@ -79,11 +79,11 @@ theorem slope (h : TimeSmooth F) (hz : 0 < z.1) : ContinuousAt (clockSlope F) z 
   have hc : ContinuousAt (fun y => fderiv ℝ F y (1,0)) z := (hf.clm_apply contDiffAt_const).continuousAt
   refine hc.congr ?_
   filter_upwards [continuous_fst.continuousAt.eventually (lt_mem_nhds hz)] with y hy
-  exact (if_pos hy).symm
+  exact (ite_eq_left hy).symm
 
 theorem at_time (h : TimeSmooth F) (hs : 0 < s) (X : Frame N) :
     HasDerivAt (fun t => F (t,X)) (clockSlope F (s,X)) s := by
-  rw [clockSlope,if_pos hs]
+  rw [clockSlope,ite_eq_left hs]
   have hd := (h.joint (z := (s,X)) hs 1).differentiableAt (by norm_num)
   exact hd.hasFDerivAt.comp_hasDerivAt s ((hasDerivAt_id' _).prodMk (hasDerivAt_const _ _))
 
@@ -96,7 +96,7 @@ theorem restriction (h : TimeSmooth F) :
   · by_cases hs : 0 < s
     · exact continuous_iff_continuousAt.mpr fun W => (h.slope (z := (s,base W)) hs).comp
         (f := fun y => (s,base y)) (continuous_const.prodMk (base_cont N)).continuousAt
-    simp only [clockSlope,if_neg hs]
+    simp only [clockSlope,ite_eq_right hs]
     exact continuous_const
   exact ⟨(h.joint (z := (s,base W)) hs 0).continuousAt.comp
     (f := fun t : ℝ × Config N => (t.1,base t.2)) hc.continuousAt,

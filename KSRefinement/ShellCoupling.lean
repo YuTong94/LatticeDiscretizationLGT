@@ -22,7 +22,7 @@ theorem scale (J : Type) [Fintype J] (t : ℝ≥0) :
     (f := fun _ x => √(t:ℝ) * x) (fun _ => ⟨by fun_prop, ?_⟩)
   rw [gaussianReal_map_const_mul,mul_zero,mul_one]
   congr 1
-  exact NNReal.eq (Real.sq_sqrt t.property)
+  exact NNReal.eq (Real.sq_sqrt t.val_nonneg)
 
 variable [DecidableEq J] {V : Row J → ℝ}
 

@@ -51,8 +51,8 @@ theorem MeanBound.sum {F : I → Ω → ℝ} {B : I → ℝ} (s : Finset I)
     (h : ∀ i ∈ s, MeanBound μ (F i) (B i)) :
     MeanBound μ (fun x => ∑ i ∈ s, F i x) (∑ i ∈ s, B i) := by
   have hi := fun i hi => (h i hi).int
-  refine ⟨fun x => sum_nonneg (fun i hi => (h i hi).nn x),integrable_finset_sum _ hi,?_⟩
-  rw [integral_finset_sum _ hi]
+  refine ⟨fun x => sum_nonneg (fun i hi => (h i hi).nn x),integrable_finsetSum _ hi,?_⟩
+  rw [integral_finsetSum _ hi]
   exact sum_le_sum fun i hi => (h i hi).bound
 
 theorem MeanBound.mean [Fintype I] [Nonempty I] {F : I → Ω → ℝ}
@@ -81,7 +81,7 @@ theorem MeanBound.of_scale (h : MeanBound μ (fun x => a * f x) b) (ha : 0 < a) 
 end KS.Maximal
 
 namespace KS.Tile.Route
-open Maximal
+open KS.Maximal
 variable {N T n k m : ℕ} [NeZero N] [NeZero T] {R : Route N T n k}
   {f : R.Inputs → ℝ} {C : ℝ}
 

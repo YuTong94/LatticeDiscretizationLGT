@@ -58,10 +58,10 @@ theorem second (h : SeparateGerm f g)
       fderiv ℝ (fderiv ℝ g) 0 (L u) := by
     have df : DifferentiableAt ℝ (fderiv ℝ f) (L 0) := by
       rw [map_zero]
-      exact (hf.fderiv_right (m := 1) (by norm_num)).differentiableAt le_rfl
+      exact (hf.fderiv_right (m := 1) (by norm_num)).differentiableAt (by simp)
     have dg : DifferentiableAt ℝ (fderiv ℝ g) (L 0) := by
       rw [map_zero]
-      exact (hg.fderiv_right (m := 1) (by norm_num)).differentiableAt le_rfl
+      exact (hg.fderiv_right (m := 1) (by norm_num)).differentiableAt (by simp)
     have he := h₁.fderiv_eq (𝕜 := ℝ)
     rw [fderiv_comp _ df L.differentiableAt,fderiv_comp _ dg L.differentiableAt,
       ContinuousLinearMap.fderiv,map_zero] at he

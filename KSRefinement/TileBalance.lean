@@ -76,7 +76,7 @@ theorem gain_le {x y d q : ℝ} (hx : 0 < x) (hy : x ≤ y) (hd : B.cutoff * sca
     (mul_le_mul_of_nonneg_left hy ((by positivity : 0 ≤ B.cutoff * scale x / x).trans hd))
   calc
     _ ≤ 8*B.gain*scale x * R := by gcongr
-    _ = B.rate*(B.cutoff*scale x)*R/B.K := by unfold gain; field_simp; ring
+    _ = B.rate*(B.cutoff*scale x)*R/B.K := by unfold gain; field_simp
     _ ≤ B.rate*(d*y)*R/B.K := by gcongr
     _ = _ := by ring
 

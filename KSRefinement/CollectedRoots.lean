@@ -51,10 +51,10 @@ theorem atOrigin_eq (hu : Q.near U) (m j : ℕ) (z : Point N T) :
   rw [atOrigin,collectAt,Fintype.sum_sum_type,Fintype.sum_sum_type]
   simp_rw [Q.term_origin hu]
   by_cases hj : j = 0
-  · simp only [tiltRoot,Radii.localTerm,Sum.elim_inl,Sum.elim_inr,hj,if_true,sub_self,
+  · simp only [tiltRoot,Radii.localTerm,Sum.elim_inl,Sum.elim_inr,hj,ite_true,sub_self,
       inheritedRoot,oldRoot,jacobianRoot,fieldAtMin,solution,collectAt]
     abel
-  simp only [tiltRoot,Radii.localTerm,Sum.elim_inl,Sum.elim_inr,if_neg hj,ite_self,
+  simp only [tiltRoot,Radii.localTerm,Sum.elim_inl,Sum.elim_inr,ite_eq_right hj,ite_self,
     sum_const_zero,zero_add,add_zero,inheritedRoot,oldRoot,fieldAtMin,collectAt]
 
 theorem output_succ (hu : Q.near U) (m j : ℕ) (z : Point N T) :
@@ -97,10 +97,10 @@ theorem collect_compare (b : Alignment k z y R) (hb : b.centered)
   rw [mul_sum]
   refine sum_le_sum fun r _ => ?_
   by_cases h : tiltRoot N T k r.val = z
-  · simp only [h,(hb r).mp h,if_true,← tiltRoot_pos,dist_self,mul_zero,exp_zero,mul_one]
+  · simp only [h,(hb r).mp h,ite_true,← tiltRoot_pos,dist_self,mul_zero,exp_zero,mul_one]
     exact he r h
   have h' := mt (hb r).mpr h
-  simp only [if_neg h,if_neg h',sub_self,abs_zero]
+  simp only [ite_eq_right h,ite_eq_right h',sub_self,abs_zero]
   positivity
 
 end KS.Tile.ShellChart

@@ -44,7 +44,7 @@ theorem evolve_deriv (l : List (Vertex N)) (u : ℝ) :
     HasDerivAt (evolve l) (rate l u) u := by
   have h : invariant (laplace N) := move_laplace
   have hh : Commute (laplace N) (heat N u) :=
-    ((Commute.refl (laplace N)).smul_right u).exp_right ℝ
+    ((Commute.refl (laplace N)).smul_right u).exp_right
   have hd := (heat_deriv N u).const_mul (word l)
   rw [← mul_assoc,((h.word_comm l).mul_left hh.symm).eq] at hd
   exact hd

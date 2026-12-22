@@ -17,7 +17,7 @@ private theorem signed_decay {δ : ℝ} (hδ : 0 < δ) :
   have hg := summable_geometric_of_lt_one (exp_pos (-δ)).le
     (exp_lt_one_iff.mpr (neg_neg_of_pos hδ))
   rw [summable_int_iff_summable_nat_and_neg]
-  constructor <;> simpa only [Int.natAbs_neg,Int.natAbs_natCast,← Real.exp_nat_mul,
+  constructor <;> simpa only [Int.natAbs_neg,Int.natAbs_natCast,← Real.exp_natCast_mul,
     mul_neg,neg_mul] using hg
 
 def volume (δ : ℝ) : ℝ := ∑' e : Edge, exp (-δ * edgeRadius e)

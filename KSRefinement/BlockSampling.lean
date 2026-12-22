@@ -37,7 +37,7 @@ theorem StepBound.anchor (h : StepBound F D) (x : Site) (j : Dir) (p : Alias s) 
   let z := walk y 1 (p 1).val
   have he : x + Cover.anchor p = walk z 2 (p 2).val := by
     funext i
-    fin_cases i <;> simp [walk,y,z,Cover.anchor,Pi.single_apply]
+    fin_cases i <;> simp [walk,y,z,Cover.anchor]
   rw [he]
   have h₁ := h.along x 0 j (p 0).isLt.le
   have h₂ := h.along y 1 j (p 1).isLt.le

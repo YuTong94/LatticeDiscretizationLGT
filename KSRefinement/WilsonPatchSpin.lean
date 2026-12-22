@@ -26,10 +26,10 @@ def spin (g : SU2) : Patch →L[ℝ] Patch :=
 theorem at_spin : atLink a b i (spin g p) = transportCL g (atLink a b i p) := rfl
 
 theorem div_spin : div a (spin g p) = transportCL g (div a p) := by
-  simp only [div,ContinuousLinearMap.add_apply,ContinuousLinearMap.sub_apply,at_spin,map_add,map_sub]
+  simp only [div,_root_.add_apply,_root_.sub_apply,at_spin,map_add,map_sub]
 
 theorem adj_eq (q : Quat) : adj g q = carry g q := by
-  rw [adj,← unitary.coe_inv]
+  rw [adj,← Unitary.coe_inv]
   rfl
 
 theorem link_spin : link a b i (spin g p) = carry g (link a b i p) := by
@@ -59,9 +59,9 @@ theorem total_spin : total i (spin g p) = carry g (total i p) := by
 theorem half_component (c : Fin 3) (hd : c ≠ d) (q : Quat) :
     Flat.componentL c (carry (halfSpin d) q) = -Flat.componentL c q := by
   simp only [Flat.componentL_eq,tangentCoord,carry,halfSpin]
-  fin_cases d <;> fin_cases c <;>
-    norm_num [Hamiltonian.axisQ,Quaternion.inner_def,Quaternion.mul_re,
-      Quaternion.mul_imI,Quaternion.mul_imJ,Quaternion.mul_imK] at hd ⊢
+  fin_cases d <;> fin_cases c <;> norm_num at hd <;>
+    norm_num [Hamiltonian.axisQ,Quaternion.inner_def,Quaternion.re_mul,
+      Quaternion.imI_mul,Quaternion.imJ_mul,Quaternion.imK_mul]
 
 theorem component_half (c : Fin 3) (hd : c ≠ d) (q : Quat) :
     Axial.component c (carry (halfSpin d) q) = -Axial.component c q := by

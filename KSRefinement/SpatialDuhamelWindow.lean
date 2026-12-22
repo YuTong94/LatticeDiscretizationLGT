@@ -25,7 +25,7 @@ theorem reverse_rate {v : Data N} (t : ℝ) (h : HasDerivAt Y (Δ N (Y u) + v) u
     HasDerivAt (fun r => P N (t-r) (Y r)) (P N (t-u) v) u := by
   refine hasDerivAt_pi.mpr fun i => ?_
   have hd := (heat_reverse N t u).clm_apply (hasDerivAt_pi.mp h i)
-  rw [Pi.add_apply,ContinuousLinearMap.neg_apply,ContinuousLinearMap.mul_apply,map_add] at hd
+  rw [Pi.add_apply,_root_.neg_apply,mul_apply_eq_comp,map_add] at hd
   change HasDerivAt _ (-(heat N (t-u) (laplace N (Y u i))) +
     (heat N (t-u) (laplace N (Y u i)) + heat N (t-u) (v i))) _ at hd
   rw [neg_add_cancel_left] at hd
@@ -77,7 +77,7 @@ theorem duhamel_restart (ht : d < t) (ht' : t-d ≤ 1) (ha : step a)
   obtain ⟨v,hd',hb⟩ := hd _ hv
   rw [add_sub_cancel_right] at hb
   refine ⟨v,?_,hb⟩
-  simpa only [one_smul] using
+  simpa only [one_smul] using!
     (hd'.hasDerivAt (Icc_mem_nhds hv.1 hv.2)).scomp u ((hasDerivAt_id' u).add_const d)
 
 end KS.SpatialFlow

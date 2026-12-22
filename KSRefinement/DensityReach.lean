@@ -48,7 +48,7 @@ theorem Axial.density_tail {k : ℕ} {μ : ℝ} (hm : 0 < μ) (R : ℝ) (v : Coe
       f i * (weight (μ/2) rangeOf i)⁻¹ * monomial z i V
   by_cases hi : R ≤ (rangeOf i:ℝ) + 1
   · have hw : f i * (weight (μ/2) rangeOf i)⁻¹ = v i * (weight μ rangeOf i)⁻¹ := by
-      rw [show f i = _ from if_pos hi,weight,weight,mul_assoc,← exp_neg,← exp_neg,← exp_add]
+      rw [show f i = _ from ite_eq_left hi,weight,weight,mul_assoc,← exp_neg,← exp_neg,← exp_add]
       congr 2
       ring
     rw [hw,sub_self,sub_self]

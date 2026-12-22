@@ -51,7 +51,7 @@ theorem ShellChart.curvature_gain (Q : ShellChart A k) (hA : A.Regular)
   have he : plaquetteFactor S.c k ≤ 1/(4*chordLoss k) := by
     apply (le_div_iff₀ (by positivity)).mpr
     exact (le_of_eq (by ring)).trans (show 4*plaquetteFactor S.c k * chordLoss k ≤ 1 from hk)
-  refine (mul_le_mul_of_nonneg_right (add_le_add_right he (1/(4*chordLoss k))) hd.le).trans_eq ?_
+  refine (mul_le_mul_of_nonneg_right (add_le_add_left he (1/(4*chordLoss k))) hd.le).trans_eq ?_
   field_simp
   ring
 

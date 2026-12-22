@@ -86,6 +86,16 @@ def exercise_index(folder, manifest):
     reject("paper/omissions.tsv", lambda s: omit(s, "eq:Q1\t"), "Review changed archival coverage")
     reject(model, lambda s: s.replace(r"Consider the \(2+1", r"Assume the \(2+1"), "must appear verbatim")
     reject(model, lambda s: s.replace("10^{-11}", "10^{-10}"), "Review the physical definitions")
+    for old, new in (
+        (r"e^{i t_jH_a}A_{j,a}", r"e^{-i t_jH_a}A_{j,a}"),
+        (r"[-H,H]^m", r"[0,H]^m"),
+        (r"\lfloor m/2\rfloor", r"\lceil m/2\rceil"),
+        (r"\mathcal C_\infty(\mathbf t)", r"\mathcal C_\infty(0)"),
+    ):
+        reject(model, lambda s: s.replace(old, new), "Review the real-time trace")
+    reject(table, lambda s: omit(s, "eq:word-displacement\t"), "Missing correspondence")
+    reject(table, lambda s: s.replace("KS.RealTime.theorem_real_time", "KS.RealTime.refinement"),
+           "Missing KS.RealTime.theorem_real_time at thm:real-time")
     name = "\tKS.Paper.theorem_P\t"
 
     def alter_metadata(index, value):

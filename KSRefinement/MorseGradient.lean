@@ -73,7 +73,7 @@ theorem displacement_from_gradient (hu : Q.near U) (hx : Q.Inside m U x)
     (h : InteriorError (finePos N T k) z R η L (gradVec (Q.energy m U) x)) :
     InteriorError (finePos N T k) z R η (Q.d.inverse*(2*Q.d.inverse*L))
       (x - Q.center m U) := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   let v := x - Q.center m U
   let S := morseRoot (Q.energy m U) (Q.center m U) v
   let J := jacobian (morseMap (Q.energy m U) (Q.center m U)) v

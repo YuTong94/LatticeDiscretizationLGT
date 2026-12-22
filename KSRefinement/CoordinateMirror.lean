@@ -49,7 +49,7 @@ theorem mirror_step {s : Signs} (x : Site) {i : Fin 3} (hs : s i = false) :
   funext j
   by_cases hj : j = i
   · simp [mirror,hj,hs,sign]
-  simp [mirror,Pi.single_apply,hj,sign]
+  simp [mirror,hj,sign]
 
 theorem mirror_back {s : Signs} (x : Site) {i : Fin 3} (hs : s i = true) :
     step (mirror s (step x i)) i = mirror s x := by
@@ -58,7 +58,7 @@ theorem mirror_back {s : Signs} (x : Site) {i : Fin 3} (hs : s i = true) :
   funext j
   by_cases hj : j = i
   · simp [mirror,hj,hs,sign]
-  simp [mirror,Pi.single_apply,hj,sign]
+  simp [mirror,hj,sign]
 
 @[simp] theorem reverse_involution (s : Signs) (U : Links) : reverse s (reverse s U) = U := by
   funext e
@@ -77,7 +77,7 @@ theorem reverse_walk (s : Bool) (f : ℤ → SU2) (z : ℤ) :
     walk z (fun i => if s then (f (-(i+1)))⁻¹ else f i) = walk (sign s z) f := by
   cases s
   · rfl
-  simp only [sign,if_true]
+  simp only [sign,ite_true]
   refine Int.inductionOn' z 0 (by simp) ?_ ?_
   · intro i _ ih
     rw [walk_succ,ih,show -(i+1) = -i-1 by omega,walk_pred]

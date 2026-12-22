@@ -26,8 +26,8 @@ theorem color_sum {T : Edge → Edge → ℝ} {x : LogField} {b : ℝ} {e : Comp
   refine (hi.hasSum_iff ?_).mp ?_
   · intro j hj
     have he : e.2 ≠ j.2 := fun h' => hj ⟨j.1,Prod.ext rfl h'⟩
-    simp only [Cover.color,if_neg he,zero_mul]
-  simpa only [Cover.color,Function.comp_def,if_true,channel] using h
+    simp only [Cover.color,ite_eq_right he,zero_mul]
+  simpa only [Cover.color,Function.comp_def,ite_true,channel] using h
 
 def unrestricted (S : Schedule) :=
   (Block.comparing S.short.1 S.grouping Block.logRatio).hierarchy S.positive S.G.strip

@@ -82,7 +82,7 @@ theorem TaylorControl.adjusted_cubic {Q : ShellChart A k} (ht : Q.TaylorControl 
     simp [z]
   rw [adjust_zero,sub_zero,hz₀] at hy'
   have ha := (norm_le_pi_norm _ e.2).trans hy'
-  simp only [Pi.sub_apply,Pi.add_apply,Pi.smul_apply,adjustedFirst_apply,
+  simp only [Pi.sub_apply,Pi.smul_apply,adjustedFirst_apply,
     adjustedSecond_apply,smul_add]
   exact ha
 

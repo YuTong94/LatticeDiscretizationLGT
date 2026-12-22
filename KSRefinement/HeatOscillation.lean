@@ -22,10 +22,10 @@ theorem dominated (ht : 0 ≤ t) {f g : CF N} (h : ∀ U, ‖f U‖ ≤ (g U).re
   have hh : 0 ≤ (B.S t (((‖c‖:ℝ):ℂ) • g + c • f) U).re := by
     apply B.positive ht
     intro V
-    simp only [ContinuousMap.add_apply,ContinuousMap.smul_apply,smul_eq_mul,
+    simp only [add_apply,smul_apply,smul_eq_mul,
       Complex.add_re,hr]
     linarith only [phase_bound c (f V) (h V)]
-  simp only [map_add,map_smul,ContinuousMap.add_apply,ContinuousMap.smul_apply,smul_eq_mul,
+  simp only [map_add,map_smul,add_apply,smul_apply,smul_eq_mul,
     Complex.add_re,hr] at hh
   linarith only [hh]
 
@@ -36,12 +36,12 @@ theorem strong_compact {X : Type} [TopologicalSpace X] [CompactSpace X]
   let W := fun x : X => f ⁻¹' Metric.ball (f x) (ε/3)
   obtain ⟨r,hr⟩ := isCompact_univ.elim_finite_subcover W
     (fun _ => Metric.isOpen_ball.preimage f.continuous) (fun x _ => mem_iUnion.mpr
-      ⟨x,Metric.mem_ball_self hd⟩)
+      ⟨x,show f x ∈ Metric.ball (f x) (ε/3) from Metric.mem_ball_self hd⟩)
   have hh : ∀ᶠ s in 𝓝[≥] (0:ℝ), ∀ x ∈ r, dist (B.S s (f x)) (f x) < ε/3 := by
     apply (eventually_all_finset _).mpr
     intro x _
     simpa only [B.initial] using Metric.tendsto_nhds.mp
-      (B.strong (f x) 0 left_mem_Ici) _ hd
+      (B.strong (f x) 0 self_mem_Ici) _ hd
   obtain ⟨d,hpos,h⟩ := Metric.mem_nhdsWithin_iff.mp hh
   refine ⟨d/2,by positivity,fun s hs x => ?_⟩
   have hin : s ∈ Metric.ball (0:ℝ) d ∩ Ici 0 := by
@@ -73,7 +73,7 @@ theorem small_increment {ε : ℝ} (hε : 0 < ε) :
   have hb := h s hs U
   rw [dist_eq_norm] at hb
   have he := ((B.S s (increment N G a U)-increment N G a U).norm_coe_le_norm U).trans hb
-  rw [ContinuousMap.sub_apply,increment_zero,sub_zero] at he
+  rw [sub_apply,increment_zero,sub_zero] at he
   exact (le_abs_self _).trans ((Complex.abs_re_le_norm _).trans he)
 
 end KS.Hamiltonian.Poly.Family

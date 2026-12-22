@@ -120,7 +120,7 @@ theorem copyFine_parts (k : ℕ) (z : Point N T) (y : Point M P) (i : SmallPoint
     coarseRoot M P k (copyFine k z y i) = copy z y (coarseRoot N T k i) ∧
       residueAt k (copyFine k z y i) = residueAt k i := by
   have he := place_split k (copy z y (coarseRoot N T k i)) (residueAt k i)
-  simpa only [residue_cell,residue_offset,show project M P 0 = 0 by simp [project],add_zero] using he
+  simpa only [residue_cell,residue_offset,show project M P 0 = 0 by simp [project],add_zero] using! he
 
 theorem copyFine_back (h : Fits M P R) (i : SmallPoint N T k)
     (hi : dist (Flat.position z) (rootPos N T k i) ≤ R) (y : Point M P) :

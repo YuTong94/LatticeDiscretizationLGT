@@ -27,13 +27,13 @@ theorem Distance.one_le (D : Distance X) (hm : 0 ≤ μ) (x : I → X) :
 
 theorem Bound.select_sum (hf : Bound D μ f A) (hm : 0 ≤ μ)
     (u : J → I) (j : J) (y : J → X) : Summable (select u f y) := by
-  apply Summable.of_norm_bounded _ (hf.mass (u j) (y j)).summable
+  apply Summable.of_norm_bounded (hf.mass (u j) (y j)).summable
   intro x
   by_cases hx : x ∘ u = y
   · have he : x (u j) = y j := congrFun hx j
-    rw [select,if_pos hx,Distance.pin,if_pos he,Real.norm_eq_abs]
+    rw [select,ite_eq_left hx,Distance.pin,ite_eq_left he,Real.norm_eq_abs]
     exact le_mul_of_one_le_left (abs_nonneg _) (D.one_le hm x)
-  rw [select,if_neg hx,norm_zero]
+  rw [select,ite_eq_right hx,norm_zero]
   exact D.pin_nonneg _ _ _ _ _
 
 theorem Bound.contract (hf : Bound D μ f A) (hm : 0 ≤ μ) [Nonempty J]
@@ -63,10 +63,10 @@ theorem Bound.contract (hf : Bound D μ f A) (hm : 0 ≤ μ) [Nonempty J]
     change D.w μ y * ‖select u f y x‖ ≤ _
     by_cases hx : p x = y
     · have eq : x (u j) = a := (congrFun hx j).trans he
-      rw [if_pos hx,Distance.pin,if_pos eq,select,if_pos (show x ∘ u = y from hx),
+      rw [ite_eq_left hx,Distance.pin,ite_eq_left eq,select,ite_eq_left (show x ∘ u = y from hx),
         Real.norm_eq_abs,← hx]
       exact mul_le_mul_of_nonneg_right (D.w_comp hm x u) (abs_nonneg _)
-    rw [if_neg hx,select,if_neg (show x ∘ u ≠ y from hx),norm_zero,mul_zero]
+    rw [ite_eq_right hx,select,ite_eq_right (show x ∘ u ≠ y from hx),norm_zero,mul_zero]
   exact (h.push p).nonneg y
 
 theorem contract_add (hf : Bound D μ f A) {g : Array X I} (hg : Bound D μ g B)

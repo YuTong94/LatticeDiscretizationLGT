@@ -44,7 +44,7 @@ theorem normals_of_fields (h : R.FieldComparison γ) (H : R.Bounds c) :
   apply Route.segment_tracking (H := H) (b := b) h₂
   intro x hx u hu V hv
   have hh := ha x hx u hu
-  rw [hi',ht,← hv.discrepancy p.model γ hl hi'] at hh
+  erw [hi',ht,← hv.discrepancy p.model γ hl hi'] at hh
   exact fun hbad => hbad hh
 
 theorem refinement_of_fields (h : R.FieldComparison γ)

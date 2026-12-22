@@ -99,8 +99,8 @@ omit [Fintype J'] in
 theorem defect_entry (A : Matrix I J ℝ) (B : Matrix I' J' ℝ) {i : I} {j : J}
     (hi : dist z (p i) ≤ R) (hj : dist z (q j) ≤ R) :
     defect e.mat f.mat A B i (f.send j) = A i j - B (e.send i) (f.send j) := by
-  rw [defect,Matrix.sub_apply,f.apply_mul,e.mul_apply,if_pos (f.inside _ hj),
-    f.left _ hj,if_pos hi]
+  rw [defect,Matrix.sub_apply,f.apply_mul,e.mul_apply,ite_eq_left (f.inside _ hj),
+    f.left _ hj,ite_eq_left hi]
 
 theorem defect_sum (A : Matrix I J ℝ) (B : Matrix I' J' ℝ)
     (ha : ∀ i, ∑ j, |A i j| ≤ C) (hb : ∀ i, ∑ j, |B i j| ≤ D) (i : I) :
@@ -127,7 +127,7 @@ theorem finite_range {A : Matrix I J ℝ} {B : Matrix I' J' ℝ} {L : ℝ}
   by_cases hi : dist z (p i) + L < R
   · have hx : dist z (p i) ≤ R := by linarith
     have hz (j : J') : defect e.mat f.mat A B i j = 0 := by
-      rw [defect,Matrix.sub_apply,f.apply_mul,e.mul_apply,if_pos hx]
+      rw [defect,Matrix.sub_apply,f.apply_mul,e.mul_apply,ite_eq_left hx]
       split
       next hj =>
         rw [he i hi _ ((f.reverse j hj).trans_le hj),f.right j hj,sub_self]

@@ -48,7 +48,7 @@ theorem collar (ht : 0 < t) (U : Config N) (e : Link N) (hr : 2*(G*t) ≤ r)
     exact (mul_le_mul_of_nonneg_left h₁
       (mul_nonneg (B.nonnegative ht _ _) (P.nonnegative ht _ _))).trans
       ((mul_le_mul_of_nonneg_right h₀ (mul_nonneg hc (hf' _))).trans_eq (by unfold D; ring))
-  have hn := Bond.integral e (hk.mul hg) (hq.mul (witness_cont U e r)) (hk.mul hf) hq h
+  have hn := Bond.integral e (hk.fun_mul hg) (hq.fun_mul (witness_cont U e r)) (hk.fun_mul hf) hq h
   rw [P.free_unit ht,mul_one] at hn
   have he := (mul_le_mul_of_nonneg_left (P.witness_lower ht U e hr)
     (integral_nonneg fun V => mul_nonneg (B.nonnegative ht U V) (hg' V))).trans hn

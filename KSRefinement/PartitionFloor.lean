@@ -52,7 +52,6 @@ theorem exponent_fee (hg : 0 < G) (ht : 0 < τ) (k N T : ℕ) [NeZero N] [NeZero
   have he : τ/N*T*(3*G*(↑(k*N):ℝ)/16 * edges N) = T*(τ*3*G*k/16 * edges N) := by
     rw [Nat.cast_mul]
     field_simp
-    ring
   have h₁ : τ*3*G*k/16 * edges N ≤ fee (τ*3*G*k/16) N :=
     le_mul_of_one_le_right (by positivity) (log_floor N)
   have h₂ := le_mul_of_one_le_left (fee_nonneg (D := sizeFee k)

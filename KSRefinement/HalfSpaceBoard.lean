@@ -66,7 +66,7 @@ theorem assemble (he : ∀ i, C.side i = true → ∀ a U, f i a (P.onGrid U) = 
   cases hi : C.side i with
   | false =>
     have hp : C.side (C.mirror i) = true := by rw [C.flip,hi]; rfl
-    simp only [hi,hp,if_true,if_false,Bool.false_eq_true,Pi.one_apply,one_mul]
+    simp only [hp,ite_true,ite_false,Bool.false_eq_true,Pi.one_apply,one_mul]
     rw [he _ hp,C.invol]
   | true => simp [hi,C.flip]
 
@@ -77,7 +77,7 @@ theorem square [IsFiniteMeasure μ] (h : Plane.Positive μ)
     (he : ∀ i, C.side i = true → ∀ a U, f i a (P.onGrid U) = f (C.mirror i) a U) (v : I → A) :
     expectation f μ v ^ 2 ≤ expectation f μ (C.front v) * expectation f μ (C.back v) := by
   have heq := h.schwarz (C.half f hs v) (C.half f hs (v ∘ C.mirror))
-  simpa only [C.assemble f he,Function.comp_apply,C.invol,ite_self,front,back] using heq
+  simpa only [C.assemble f he,Function.comp_apply,C.invol,ite_self,front,back] using! heq
 
 end Faces.Cut
 

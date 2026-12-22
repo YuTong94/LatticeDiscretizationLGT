@@ -28,7 +28,7 @@ theorem row_limit (ht : 0 < t) (U : Config N) :
   have hh : 0 < t/2 := half_pos ht
   have he : Tendsto (fun s => t/2-s) (𝓝[>] 0) (𝓝[Ici 0] (t/2)) := by
     rw [nhdsWithin_eq_nhds.mpr (Ici_mem_nhds hh)]
-    simpa only [sub_zero] using
+    simpa only [sub_zero,id_eq] using!
       (show Tendsto id (𝓝[>] (0:ℝ)) (𝓝 0) from nhdsWithin_le_nhds).const_sub (t/2)
   have h := ((B.strong ((B.K (t/2)).curry U)) _ hh.le).tendsto.comp he
   rw [B.row_evolution hh hh,add_halves] at h

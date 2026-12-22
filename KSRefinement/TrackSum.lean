@@ -53,7 +53,7 @@ theorem RegularSites.sum (h : RegularSites F) (N : ℕ) [NeZero N] : Good (sumSi
 theorem RegularSites.response (h : RegularSites F) (hp : Safe p) (e : Link N) (v : Quat) :
     fixedDir (sumSites F N) (atLink e v) p = ∑ x, Response F N x e v p := by
   unfold sumSites fixedDir
-  rw [fderiv_sum (fun x _ => (h N x).diff hp),ContinuousLinearMap.sum_apply]
+  rw [fderiv_fun_sum (fun x _ => (h N x).diff hp),_root_.sum_apply]
   rfl
 
 theorem Local.columns (h : Local F) (hg : RegularSites F) (hr : Room r) (n : ℕ) :

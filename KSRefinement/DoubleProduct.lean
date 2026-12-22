@@ -42,14 +42,14 @@ theorem Products.jet (h : Products μ k F G b) (hk : 0 < k)
     have hb := h.cost
     have hp := length_pos N hv.1
     unfold price jump
-    simp only [Bool.false_eq_true,if_false,div_one]
+    simp only [Bool.false_eq_true,ite_false,div_one]
     gcongr
     linarith
   | true =>
     have he (a : Fin 2) := h.bounds _ _ (h₁.second a) h₂ true
-      (by simp only [second,List.length_cons,if_true]; omega) _ hu _ hv l hl hd z
+      (by simp only [second,List.length_cons,ite_true]; omega) _ hu _ hv l hl hd z
     have hf (a : Fin 2) := h.bounds _ _ h₁ (h₂.second a) true
-      (by simp only [second,List.length_cons,if_true]; omega) _ hu _ hv l hl hd z
+      (by simp only [second,List.length_cons,ite_true]; omega) _ hu _ hv l hl hd z
     have hh := (((he 0).add (he 1) hk).add ((hf 0).add (hf 1) hk) hk).neg
     simp only [mixedJet_true,map_neg,map_add,Pi.neg_apply,Pi.add_apply]
     refine hh.mono ?_

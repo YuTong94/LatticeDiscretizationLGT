@@ -23,7 +23,7 @@ variable {b δ K : ℝ}
 def single (p : SU2) := Shell.squares (angle p) / 2
 
 theorem single_cont : Continuous single :=
-  (continuous_finset_sum _ fun j _ => ((continuous_apply j).comp
+  (continuous_finsetSum _ fun j _ => ((continuous_apply j).comp
     continuous_angle).pow 2).div_const _
 
 @[simp] theorem single_one : single 1 = 0 := by simp [single,Shell.squares]
@@ -68,7 +68,7 @@ theorem choose (hd : 0 < d) : ∃ b r δ, Width d b r δ := by
       by rwa [angle_one,norm_zero]⟩)
   obtain ⟨u,hu,hu'⟩ := of_small_cost ((isOpen_lt single_cont
     (continuous_const (y := b/18))).mem_nhds (x := 1) (by
-      change single 1 < _
+      change single 1 < b/18
       rw [single_one]
       positivity))
   let r := min (b/4) (u/2)
@@ -98,7 +98,7 @@ theorem Width.repair (h : Width d b r δ) {V W Z : Config N} (hn : Near b V W)
     rw [show relative V (Bond.take e W Z) e = relative V Z e by simp [relative,Bond.take]]
     linarith [h.small,h.pos]
   rw [show relative V (Bond.take e W Z) l = relative V W l by
-    simp only [relative,Bond.take,if_neg hl]]
+    simp only [relative,Bond.take,ite_eq_right hl]]
   exact hn l
 
 theorem action (V W : Config N) : Shell.squares (velocity V W) / 2 =
@@ -112,7 +112,7 @@ theorem change_action (V W Z : Config N) (e : Link N) :
   rw [action,action,← sum_sub_distrib,sum_eq_single e]
   · simp [relative,Bond.take]
   · intro l _ hl
-    simp only [relative,Bond.take,if_neg hl,sub_self]
+    simp only [relative,Bond.take,ite_eq_right hl,sub_self]
   simp
 
 end Collar

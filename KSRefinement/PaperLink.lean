@@ -25,25 +25,25 @@ theorem spin_norm (q : SU2) (v : Spinor) : ‖spin q v‖ = ‖v‖ := by
   rw [Matrix.star_eq_conjTranspose] at h
   have e : ⟪spin q v,spin q v⟫_ℂ = ⟪v,v⟫_ℂ := by
     rw [EuclideanSpace.inner_eq_star_dotProduct, EuclideanSpace.inner_eq_star_dotProduct,
-      spin, Matrix.piLp_equiv_toEuclideanLin_apply, dotProduct_comm, Matrix.star_mulVec,
+      spin, Matrix.ofLp_toLpLin, dotProduct_comm, Matrix.star_mulVec,
       ← Matrix.dotProduct_mulVec, Matrix.mulVec_mulVec, h, Matrix.one_mulVec, dotProduct_comm]
   apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
   rw [← inner_self_eq_norm_sq (𝕜 := ℂ), ← inner_self_eq_norm_sq (𝕜 := ℂ), e]
 
 theorem spin_mul (p q : SU2) (v : Spinor) :
     spin (p*q) v = spin p (spin q v) := by
-  apply (WithLp.equiv 2 (Fin 2 → ℂ)).injective
-  simp only [spin, Matrix.piLp_equiv_toEuclideanLin_apply, fundamental_mul, Matrix.mulVec_mulVec]
+  apply WithLp.ofLp_injective
+  simp only [spin, Matrix.ofLp_toLpLin, fundamental_mul, Matrix.mulVec_mulVec]
 
 theorem spin_one (v : Spinor) : spin 1 v = v := by
   have h : fundamental 1 = 1 := congrArg Subtype.val (map_one fundamentalEquiv)
-  apply (WithLp.equiv 2 (Fin 2 → ℂ)).injective
-  rw [spin, Matrix.piLp_equiv_toEuclideanLin_apply, h, Matrix.one_mulVec]
+  apply WithLp.ofLp_injective
+  rw [spin, Matrix.ofLp_toLpLin, h, Matrix.one_mulVec]
 
 theorem continuous_spin : Continuous (fun p : SU2 × Spinor => spin p.1 p.2) :=
-  (PiLp.continuous_equiv_symm 2 (fun _ : Fin 2 => ℂ)).comp
+  (PiLp.continuous_toLp 2 (fun _ : Fin 2 => ℂ)).comp
     ((continuous_fundamental.comp continuous_fst).matrix_mulVec
-      ((PiLp.continuous_equiv 2 (fun _ : Fin 2 => ℂ)).comp continuous_snd))
+      ((PiLp.continuous_ofLp 2 (fun _ : Fin 2 => ℂ)).comp continuous_snd))
 
 variable {N : ℕ} [NeZero N]
 
@@ -54,7 +54,7 @@ variable (g : Config N → SU2) (hg : Continuous g)
 private theorem measure_pair (hg : Continuous g) (x : SpinorL2 N) :
     AEStronglyMeasurable (fun U => (g U, x U)) (spatialHaar N) := by
   have ht : AEStronglyMeasurable g (spatialHaar N) := hg.aestronglyMeasurable
-  exact ht.prodMk (Lp.memLp x).1
+  exact ht.prodMk (Lp.memLp x).aestronglyMeasurable
 
 private theorem measurable_action (A : SU2 → Spinor →ₗ[ℂ] Spinor)
     (hA : Continuous fun p : SU2 × Spinor => A p.1 p.2)
@@ -168,9 +168,10 @@ private theorem injection_apply (i : Fin 2) (z : ℂ) :
 private theorem spin_basis (q : SU2) (i : Fin 2) :
     spin q (EuclideanSpace.single i 1) = (WithLp.equiv 2 (Fin 2 → ℂ)).symm
       ((fundamental q).transpose i) := by
-  apply (WithLp.equiv 2 (Fin 2 → ℂ)).injective
-  rw [spin, Matrix.piLp_equiv_toEuclideanLin_apply, WithLp.equiv_single,
-    Matrix.mulVec_single_one, Equiv.apply_symm_apply]
+  apply WithLp.ofLp_injective
+  rw [spin, Matrix.ofLp_toLpLin, PiLp.ofLp_single,
+    Matrix.mulVec_single_one]
+  rfl
 
 private theorem spin_diagonal (q : SU2) (i : Fin 2) (z : ℂ) :
     (spin q (injection i z)) i = fundamental q i i * z := by
@@ -242,7 +243,7 @@ theorem tracedLoop_product (γ : List Rectangle) (f : M.Space n) :
   induction γ with
   | nil => rfl
   | cons r γ ih =>
-    simp only [List.map_cons,List.prod_cons,ContinuousLinearMap.mul_apply]
+    simp only [List.map_cons,List.prod_cons,mul_apply_eq_comp]
     rw [tracedLoop_restrict,ih]
 
 end KS.Paper

@@ -46,7 +46,7 @@ theorem Critical.balance (h : Critical s Q P) :
     2*kinetic P 1 - 4*s^2*spatial Q 1 := by
   have he : mean (invariant s Q P) = invariant s Q P 1 := by
     exact (congrArg mean h.conservation.constant).trans (mean_flat _)
-  rw [invariant,map_sub,map_smul,ContinuousMap.sub_apply,ContinuousMap.smul_apply,
+  rw [invariant,map_sub,map_smul,_root_.sub_apply,_root_.smul_apply,
     smul_eq_mul,smul_eq_mul] at he
   linarith only [he]
 

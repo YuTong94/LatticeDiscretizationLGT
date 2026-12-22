@@ -33,18 +33,18 @@ def drive (z : Argument N) : Section N := omega (rotated z - z.1.2)
 
 theorem rotated_smooth (N : ℕ) [NeZero N] : ContDiff ℝ 1 (rotated (N := N)) := by
   have hg (x : Vertex N) : ContDiff ℝ 1 (fun z : Argument N => z.2 x) :=
-    (contDiff_apply ℝ Quat x).comp contDiff_snd
+    (contDiff_apply ℝ (fun _ => Quat) x).comp contDiff_snd
   have hu (x : Vertex N) (i : Fin 2) :
       ContDiff ℝ 1 (fun z : Argument N => z.1.1 x i) :=
-    (contDiff_apply ℝ Quat i).comp
-      ((contDiff_apply ℝ (Fin 2 → Quat) x).comp (contDiff_fst.comp contDiff_fst))
+    (contDiff_apply ℝ (fun _ => Quat) i).comp
+      ((contDiff_apply ℝ (fun _ => (Fin 2 → Quat)) x).comp (contDiff_fst.comp contDiff_fst))
   exact contDiff_pi.mpr fun o => contDiff_pi.mpr fun x =>
     contDiff_const.mul ((Axial.component_smooth o.2 1).comp
       (((hg x).mul (hu x o.1)).mul (conjugate.contDiff.comp (hg (x+axis o.1)))))
 
 theorem drive_smooth (N : ℕ) [NeZero N] : ContDiff ℝ 1 (drive (N := N)) :=
   contDiff_pi.mpr fun x => embed.contDiff.comp ((div none).contDiff.comp
-    (contDiff_const.smul ((patch x).contDiff.comp
+    (contDiff_const.fun_smul ((patch x).contDiff.comp
       ((rotated_smooth N).sub (contDiff_snd.comp contDiff_fst)))))
 
 structure Framed (V : ℝ → Config N) (X : ℝ → Data N) (a b : ℝ) where

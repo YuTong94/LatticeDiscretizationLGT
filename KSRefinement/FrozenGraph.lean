@@ -41,7 +41,7 @@ theorem frozen_derivative (hP : ContDiffAt ℝ (↑(n+1:ℕ)) P (x,f x))
   filter_upwards [alongGraph_zero hP hf he] with y hy
   let v := fixedDir f u y
   have h : (u,v) = (u,0) + (0,v) := by simp
-  rw [ContinuousLinearMap.sub_apply,hy,zero_sub]
+  rw [_root_.sub_apply,hy,zero_sub]
   change v = -T (alongGraph P f x (u,0) + -alongGraph P f x (u,v))
   rw [h,map_add,map_add,map_neg,map_add,ht]
   abel

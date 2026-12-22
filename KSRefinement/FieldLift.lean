@@ -75,18 +75,17 @@ theorem row_eval (hp : 2 ≤ p) (hk : 0 < k) (x : Fin k → L) (z : Fin k → Am
   have hw := (weight_pos μ (radius r) y).ne'
   have hx := (weight_pos μ (radius r) x).ne'
   field_simp
-  ring
 
 /-- The matrix on coefficients and evaluation at the lifted field agree
 on arbitrary lists of arguments, including repeated arguments. -/
 theorem substitute (hp : 2 ≤ p) (hk : 0 < k) (v : Coeff L k) (z : Fin k → Ambient L) :
     form h.decay 0 r k ((h.rows hk).op v) z =
       form h.decay p r k v (fun i => h.field hp (z i)) := by
-  have hs := ContinuousMultilinearMap.hasSum_eval
+  have hs := hasSum_apply
     (((h.rows hk).sum v).mapL (form h.decay 0 r k)) z
   refine hs.unique ((form_sum h.decay p r v _).congr_fun ?_)
   intro x
-  simp only [map_smul,ContinuousMultilinearMap.smul_apply,smul_eq_mul,h.row_eval hp]
+  simp only [map_smul,smul_apply,smul_eq_mul,h.row_eval hp]
 
 end LiftBound
 end KS.Rooted

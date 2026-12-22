@@ -1,6 +1,6 @@
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Analysis.Normed.Operator.Compact
+import Mathlib.Analysis.Normed.Operator.Compact.Basic
 
 /-!
 # Compact self-adjoint operators on complex Hilbert spaces
@@ -106,8 +106,7 @@ private theorem family_total (hc : IsCompactOperator T) (hs : T.toLinearMap.IsSy
   let P := (Submodule.span ℂ w)ᗮ
   by_contra hn
   have hi : ∀ x ∈ P, T x ∈ P := by
-    intro x hx
-    intro y hy
+    intro x hx y hy
     rw [← hs.apply_clm]
     apply hx
     induction hy using Submodule.span_induction with
@@ -118,7 +117,7 @@ private theorem family_total (hc : IsCompactOperator T) (hs : T.toLinearMap.IsSy
     | zero => simp
     | add a b _ _ ha hb => rw [map_add]; exact Submodule.add_mem _ ha hb
     | smul a b _ hb => rw [map_smul]; exact Submodule.smul_mem _ _ hb
-  letI : Nontrivial P := Submodule.nontrivial_iff_ne_bot.mpr hn
+  let : Nontrivial P := Submodule.nontrivial_iff_ne_bot.mpr hn
   obtain ⟨v,hv,r,hr⟩ := eigenvector
     (compact_restrict hc (Submodule.isClosed_orthogonal _) hi) (hs.restrict_invariant hi)
   let e := (‖v.val‖⁻¹ : ℂ) • v.val
@@ -140,9 +139,9 @@ private theorem family_total (hc : IsCompactOperator T) (hs : T.toLinearMap.IsSy
     rcases eq_or_mem_of_mem_insert hx with rfl | hx <;>
       rcases eq_or_mem_of_mem_insert hy with rfl | hy
     · simp [inner_self_eq_norm_sq_to_K, he]
-    · rw [if_neg (show e ≠ y from fun h => hew (h ▸ hy))]
+    · rw [ite_eq_right (show e ≠ y from fun h => hew (h ▸ hy))]
       exact inner_eq_zero_symm.mpr (heP y (Submodule.subset_span hy))
-    · rw [if_neg (show x ≠ e from fun h => hew (h ▸ hx))]
+    · rw [ite_eq_right (show x ≠ e from fun h => hew (h ▸ hx))]
       exact heP x (Submodule.subset_span hx)
     · exact (orthonormal_subtype_iff_ite.mp h.1) x hx y hy
   · intro x hx
@@ -159,12 +158,12 @@ theorem basis [CompleteSpace E] [TopologicalSpace.SeparableSpace E]
     ∃ (b : HilbertBasis ℕ ℂ E) (r : ℕ → ℝ), ∀ i, T (b i) = (r i : ℂ) • b i := by
   obtain ⟨w,hw,hmax⟩ := maximal T
   have ht := family_total hc hs hw hmax
-  letI : Infinite w := by
+  let : Infinite w := by
     refine ⟨fun hfin => ?_⟩
-    letI : Finite w := hfin
-    letI : Fintype w := Fintype.ofFinite _
+    let : Finite w := hfin
+    let : Fintype w := Fintype.ofFinite _
     have hd : (Submodule.span ℂ (range (Subtype.val : w → E)))ᗮ = ⊥ := by simpa using ht
-    exact hinf (FiniteDimensional.of_fintype_basis
+    exact hinf (Module.Finite.of_basis
       (HilbertBasis.mkOfOrthogonalEqBot hw.1 hd).toOrthonormalBasis.toBasis)
   have hd : Pairwise (Function.onFun Disjoint (fun i : w => ball i.val (1/2))) := by
     intro i j hij
@@ -179,8 +178,8 @@ theorem basis [CompleteSpace E] [TopologicalSpace.SeparableSpace E]
     nlinarith [norm_nonneg (i.val-j.val)]
   have hc' : w.Countable := hd.countable_of_isOpen_disjoint (fun _ => isOpen_ball)
     (fun i => ⟨_, mem_ball_self (by norm_num : (0 : ℝ) < 1/2)⟩)
-  letI : Encodable w := hc'.toEncodable
-  letI := Denumerable.ofEncodableOfInfinite w
+  let : Encodable w := hc'.toEncodable
+  let := Denumerable.ofEncodableOfInfinite w
   let u := (Denumerable.eqv w).symm
   let f : ℕ → E := fun i => (u i).val
   have hon : Orthonormal ℂ f := hw.1.comp u u.injective

@@ -48,7 +48,7 @@ theorem part_size (h : Kernels hA k ρ) (hx : x ∉ R.overflow) (j : ℕ) (p : F
   intro e
   have he : R.linearPart hA ρ j p x = R.linearPart hA ρ j p (R.projectShell p x) := by
     rw [linearPart,ContinuousLinearMap.comp_apply,ContinuousLinearMap.comp_apply,project_twice]
-  rw [he,input_expansion (R.projectShell p x),map_sum,sum_apply,Real.norm_eq_abs]
+  rw [he,input_expansion (R.projectShell p x),map_sum,Finset.sum_apply,Real.norm_eq_abs]
   refine (abs_sum_le_sum_abs ..).trans ?_
   refine le_trans ?_ (mul_le_mul_of_nonneg_right (hf.row e) (R.limit_pos _).le)
   rw [sum_mul]

@@ -18,8 +18,8 @@ theorem spectral_integral (d w : X → ℝ) (hd : ∀ k, 0 < d k) :
   let f := fun k (t : ℝ) => w k * (d k + t^2)⁻¹
   have hi : ∀ k ∈ univ, Integrable (f k) :=
     fun k _ => (scalar_integral (hd k)).1.const_mul _
-  refine ⟨integrable_finset_sum univ hi, ?_⟩
-  rw [integral_finset_sum univ hi, mul_sum]
+  refine ⟨integrable_finsetSum univ hi, ?_⟩
+  rw [integral_finsetSum univ hi, mul_sum]
   refine sum_congr rfl fun k _ => ?_
   unfold f
   rw [integral_const_mul, (scalar_integral (hd k)).2]
@@ -54,9 +54,9 @@ theorem Controlled.integrate (h : Controlled η V g H) (hg : 0 < g)
       change π * (w j * |T i j|) ≤ _
       rw [mul_left_comm, ← abs_of_pos pi_pos, ← abs_mul, ← (he j).2]
       exact mul_le_mul_of_nonneg_left abs_integral_le_integral_abs (exp_pos _).le
-    _ = ∫ t, ∑ j, w j * |f j t| := (integral_finset_sum univ hi).symm
+    _ = ∫ t, ∑ j, w j * |f j t| := (integral_finsetSum univ hi).symm
     _ ≤ ∫ t : ℝ, V * (g/2 + t^2)⁻¹ := by
-      apply integral_mono (integrable_finset_sum univ hi) (hI.const_mul _)
+      apply integral_mono (integrable_finsetSum univ hi) (hI.const_mul _)
       intro t
       exact ((h (t^2) (sq_nonneg t)).2.2 i).trans_eq (div_eq_mul_inv _ _)
     _ = _ := by rw [integral_const_mul, hπ, div_eq_mul_inv]; ring

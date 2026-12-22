@@ -18,7 +18,7 @@ theorem normal_response (hh : HardChart N T k B R.r R.g R.η R.C)
     (ha : MatrixJet 1 (finePos N T k) (finePos N T k) a (normalMap N T k B) z) :
     letI := fineMetric N T k
     RowResponse a (normalMap N T k B) z := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hx := hz.trans R.valid.size.outer
   let F := rectify (baseMatrix N T k B) (hardSection N T k B) (hard N T k B)
   have he : jacobian F =ᶠ[𝓝 z] normalMap N T k B := by
@@ -38,7 +38,7 @@ theorem Adequate.correction (hR : R.Adequate) (n : ℕ) :
   obtain ⟨a,ha⟩ := hR.normal (n+1)
   refine ⟨a.logCost R.inverseCost a V n,?_⟩
   intro N T _ _ B hB z hz i
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have hh := R.valid.chart N T B hB
   have hx := hz.trans R.valid.size.outer
   have hm := ha N T _ hB hh z hz

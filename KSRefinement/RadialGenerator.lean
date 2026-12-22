@@ -27,7 +27,7 @@ theorem radial_energy (G a b : ℝ) (n : ℕ) (u : SU2) :
   have hf : ⇑(radial a b (n+2)) ∘ pick =
       (fun U : Config 1 => affine a b (U distinguished.1 distinguished.2))^(n+2) := by
     funext U
-    rw [radial,comp_apply,ContinuousMap.pow_apply,Pi.pow_apply]
+    rw [radial,comp_apply,pow_apply,Pi.pow_apply]
     rfl
   have hp : both u 1 distinguished.1 distinguished.2 = u := rfl
   rw [component_casimir,hf,casimir_pow distinguished (affine_mem a b _) n,affine_C,affine_pair,

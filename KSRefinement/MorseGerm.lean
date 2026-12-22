@@ -13,6 +13,7 @@ open Decay Metric Filter Topology
 open scoped Classical Matrix
 variable {I : Type} [Fintype I] [DecidableEq I] {x : I → ℝ} {f g : (I → ℝ) → ℝ}
 
+omit [Fintype I] in
 theorem hessian_germ (h : f =ᶠ[𝓝 x] g) : hessian f =ᶠ[𝓝 x] hessian g := by
   filter_upwards [(h.fderiv (𝕜 := ℝ)).fderiv (𝕜 := ℝ)] with y hy
   unfold hessian

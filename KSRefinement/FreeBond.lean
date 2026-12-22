@@ -23,7 +23,7 @@ theorem single_unit (Q : Family 1 hG 0) (ht : 0 < t) (u : SU2) :
     (∫ v, Q.single t u v ∂linkHaar) = 1 := by
   have h := Q.single_action ht u 1
   rw [show unitWave 1 = 1 from rfl,Q.free_one ht.le] at h
-  simp only [ContinuousMap.one_apply,mul_one,integral_complex_ofReal] at h
+  simp only [_root_.one_apply,mul_one,integral_complex_ofReal] at h
   exact Complex.ofReal_injective (by simpa only [Complex.ofReal_one] using h.symm)
 
 theorem free_unit (ht : 0 < t) (U : Config N) :
@@ -38,12 +38,12 @@ theorem free_test (Q : Family 1 hG 0) (ht : 0 < t) (U : Config N)
       ∫ v, Q.single t (U e.1 e.2) v * f v ∂linkHaar := by
   let L (b : Link N) (v : SU2) := Q.single t (U b.1 b.2) v * if b = e then f v else 1
   have hp (V : Config N) : P.k t U V * f (V e.1 e.2) = ∏ b, L b (V b.1 b.2) := by
-    simp only [L,prod_mul_distrib,prod_ite_eq',mem_univ,if_true,Q.free_product P ht]
+    simp only [L,prod_mul_distrib,prod_ite_eq',mem_univ,ite_true,Q.free_product P ht]
   simp_rw [hp]
   rw [link_product_integral L,prod_eq_single_of_mem e (mem_univ _)]
   · simp [L]
   intro b _ hb
-  simp only [L,if_neg hb,mul_one,Q.single_unit ht]
+  simp only [L,ite_eq_right hb,mul_one,Q.single_unit ht]
 
 theorem free_displacement (ht : 0 < t) (U : Config N) (e : Link N) :
     (∫ V, P.k t U V * Axial.cost ((U e.1 e.2)⁻¹ * V e.1 e.2) ∂spatialHaar N) ≤ G*t := by
@@ -74,7 +74,7 @@ theorem witness_lower (ht : 0 < t) (U : Config N) (e : Link N) (hr : 2*(G*t) ≤
       (U e.1 e.2)⁻¹ * V e.1 e.2) by fun_prop)
   simp only [witness,mul_sub,mul_one,← mul_div_assoc]
   rw [integral_sub (hk.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))
-    (((hk.mul hq).div_const r).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)),
+    (((hk.fun_mul hq).div_const r).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)),
     P.free_unit ht,integral_div]
   have h := (div_le_iff₀ hp).mpr ((P.free_displacement ht U e).trans
     (show G*t ≤ 1/2*r by linarith only [hr]))

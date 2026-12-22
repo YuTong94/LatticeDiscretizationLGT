@@ -78,7 +78,7 @@ theorem displaced_roots (hA : A.Regular) (n : ℕ) :
     lt_min ha (lt_min Q.small_cube (lt_min Q.d.radius zero_lt_one)),_,
     (source_majorant k).rootSolveCost hu Q.d.root_pos.le Q.d.paired.le (n+1),?_⟩
   intro m i p hx
-  letI := fineMetric (i+1) (i+1) k
+  let := fineMetric (i+1) (i+1) k
   obtain ⟨h₁,h₂⟩ := lt_min_iff.mp hx
   obtain ⟨h₃,h₄⟩ := lt_min_iff.mp h₂
   obtain ⟨h₅,h₀⟩ := lt_min_iff.mp h₄

@@ -65,9 +65,8 @@ theorem transverse {c ω : ℝ} (hc : 0 < c) (hw : 0 ≤ ω) {p : ℂ} (hp : ‖
   have hn : ‖p*x-x‖^2 = 2*timeFactor p * ‖x‖^2 := by
     rw [show p*x-x = (p-1)*x by ring,norm_mul,mul_pow,time_norm hp]
   have hh := congrArg (fun z => z * ‖x‖^2) (ratio_identity hc h (timeFactor p))
-  rw [endpoint,if_neg h.ne',he,hn,norm_mul,hp,one_mul]
+  rw [endpoint,ite_eq_right h.ne',he,hn,norm_mul,hp,one_mul]
   unfold timeFactor at *
-  dsimp only at hh
   linear_combination hh
 
 end KS.Slab

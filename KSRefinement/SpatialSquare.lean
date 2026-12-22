@@ -33,7 +33,7 @@ theorem square_mirror (x : Vertex N) (U : Config N) :
     let g := (U (loc P 1 x) 0)⁻¹
     have hh : square x ((spatialMirror P hd h).θ U) =
         g * (square (loc P 1 x) U)⁻¹ * g⁻¹ := by
-      simp only [square_eq,spatial_apply,if_pos h₀,if_neg h₁,hₓ,hᵧ,loc_transverse P _ _ _ h₁,g]
+      simp only [square_eq,spatial_apply,ite_eq_left h₀,ite_eq_right h₁,hₓ,hᵧ,loc_transverse P _ _ _ h₁,g]
       group
     rw [hh,cost_conj,cost_inv]
   have h₀ : (0:Fin 2).succ ≠ P.dir := by rw [he]; decide
@@ -42,7 +42,7 @@ theorem square_mirror (x : Vertex N) (U : Config N) :
   let g := (U (loc P 1 x) 1)⁻¹
   have hh : square x ((spatialMirror P hd h).θ U) =
       g * (square (loc P 1 x) U)⁻¹ * g⁻¹ := by
-    simp only [square_eq,spatial_apply,if_neg h₀,if_pos h₁,hₓ,hᵧ,loc_transverse P _ _ _ h₀,g]
+    simp only [square_eq,spatial_apply,ite_eq_right h₀,ite_eq_left h₁,hₓ,hᵧ,loc_transverse P _ _ _ h₀,g]
     group
   rw [hh,cost_conj,cost_inv]
 

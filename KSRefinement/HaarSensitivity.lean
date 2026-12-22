@@ -43,7 +43,7 @@ theorem haar_zero (m : ℕ) (a : Fine N T k) {j : ℕ} (hj : j ≠ 0) :
     Q.term m U j (.inr (.inl a)) = fun _ => 0 := by
   funext w
   simp only [term,Radii.globalTerm,Function.comp_apply,Radii.localTerm,Sum.elim_inr,
-    Sum.elim_inl,if_neg hj]
+    Sum.elim_inl,ite_eq_right hj]
 
 theorem haar_first :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ N T, ∀ [NeZero N] [NeZero T], ∀ m j : ℕ, ∀ U : SpaceTime N T,
@@ -72,7 +72,7 @@ theorem haar_first :
       mul_assoc C]
     exact (ContinuousLinearMap.le_opNorm _ _).trans
       (mul_le_mul (h _ hv) hb (norm_nonneg _) hc)
-  rw [Q.haar_zero m a hj,Shell.partialD,fderiv_const_apply,ContinuousLinearMap.zero_apply,abs_zero]
+  rw [Q.haar_zero m a hj,Shell.partialD,fderiv_const_apply,_root_.zero_apply,abs_zero]
   positivity
 
 end Tile.ShellChart

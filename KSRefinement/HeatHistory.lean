@@ -15,7 +15,7 @@ variable {N T n i j l k : ℕ} [NeZero N] [NeZero T] {R : Route N T n k}
   {S : Block.Schedule} {A : Block.Interaction S} {hA : A.Regular} {ρ : ℝ}
 open Box MeasureTheory
 variable {x y : R.Inputs}
-open Spatial Finset Averaging SpatialHeat Maximal
+open Spatial Finset Averaging SpatialHeat KS.Maximal
 variable {h : Kernels hA k ρ} {m : ℕ} {η α u b : ℝ} {e : R.Readout j}
 
 def Kernels.gaussianCost (h : Kernels hA k ρ) := 6 * h.linearNorm * gainCost (1/2)
@@ -52,7 +52,7 @@ theorem pair_tests (h : Kernels hA k ρ) (hc : ∀ m, ColorInvariant S.μ (A.atR
 theorem linearBand_continuous (R : Route N T n k) (hA : A.Regular) (ρ : ℝ) (j l : ℕ) :
     Continuous (R.linearBand hA ρ j l) := by
   unfold linearBand
-  exact continuous_finset_sum _ fun i _ => (R.linearPart hA ρ j i).continuous
+  exact continuous_finsetSum _ fun i _ => (R.linearPart hA ρ j i).continuous
 
 theorem pairBand_continuous (R : Route N T n k) (hA : A.Regular) (ρ : ℝ) (j l : ℕ) :
     Continuous (fun x => R.pairBand hA ρ j l x x) := by

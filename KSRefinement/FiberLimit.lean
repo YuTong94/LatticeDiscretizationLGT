@@ -22,14 +22,14 @@ theorem fiberWeight_mono (h : LevelChart p L (normal L) f r η)
     (hd : LinkBox d) (hr : d ≤ r) (A : I → SU2) (t : ℝ≥0) (hv : V ≤ W)
     {y : I × Fin 3 → ℝ} (hy : y ∈ fiberBox L f d) :
     fiberWeight A L f r d t V y ≤ fiberWeight A L f r d t W y :=
-  mul_le_mul_left' (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left
+  mul_le_mul_right (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left
     (mul_le_mul_of_nonneg_left (hv _) (hd.array_pos (fiberBox_inside h hr hy)).le)
     (innerCut_nonneg ..))) _
 
 theorem fiberContent_mono (h : LevelChart p L (normal L) f r η)
     (hd : LinkBox d) (hr : d ≤ r) (A : I → SU2) (t : ℝ≥0) (hv : V ≤ W) :
     fiberContent A L f r d t V ≤ fiberContent A L f r d t W :=
-  mul_le_mul_left' (setLIntegral_mono' (fiberBox_measurable h hr)
+  mul_le_mul_right (setLIntegral_mono' (fiberBox_measurable h hr)
     fun _ hy => fiberWeight_mono h hd hr A t hv hy) _
 
 theorem fiberContent_limit (h : LevelChart p L (normal L) f r η)

@@ -57,7 +57,7 @@ theorem dense_algebra (N : ℕ) : Dense (algebra N : Set (CF N)) := by
   simp
 
 def cut (N d : ℕ) : Submodule ℂ (CF N) :=
-  (space N d).comap (ContinuousMap.coeFnLinearMap ℂ)
+  (space N d).comap (FunLike.coeLinearMap ℂ _)
 
 variable [NeZero N]
 

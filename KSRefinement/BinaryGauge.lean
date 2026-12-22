@@ -41,6 +41,7 @@ theorem lift_gauge (g : Frames N T) (U : SpaceTime N T) :
   generalize project N T x = p
   rcases p with ⟨t,y⟩
   fin_cases i <;> simp [spacetimeGauge,oriented,direction,Wilson.gauge,Wilson.axis]
+  exact congrArg (g (t + 1)) (add_zero y).symm
 
 theorem same_scale {x y : Site} (h : project N T x = project N T y) (s : ℕ) :
     project (N*s) (T*s) (s • x) = project (N*s) (T*s) (s • y) := by

@@ -26,7 +26,7 @@ theorem marginal [FirstCountableTopology Y] [LocallyCompactSpace Y] (S : Glue C 
       (S.fill_cont.comp (continuous_fst.snd.snd.prodMk continuous_snd))).prodMk
         continuous_fst.snd.fst)
   have hc : Continuous (uncurry f) := by
-    simpa only [Measure.restrict_univ] using
+    simpa only [Measure.restrict_univ] using!
       continuous_parametric_integral_of_continuous (μ := μ) hJ isCompact_univ
   refine ⟨⟨L,f,hc,?_,?_⟩⟩
   · intro y y' hy p

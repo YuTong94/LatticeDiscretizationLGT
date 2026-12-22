@@ -64,7 +64,7 @@ theorem forward : Q.forward m U =ᶠ[𝓝 0] P.forward m U := by
   exact map_germ h.energy
 
 theorem inputs : Q.input m U =ᶠ[𝓝 0] P.input m U := by
-  letI := fineMetric N T k
+  let := fineMetric N T k
   have ht := (Q.input_limit h.left m).sub (tendsto_const_nhds (x := Q.center m U))
   rw [sub_self] at ht
   have he : Tendsto (Q.shiftInput m U) (𝓝 0) (𝓝 0) := by

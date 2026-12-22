@@ -85,7 +85,7 @@ theorem integral_derivative (h : OnFiber 1 g x) :
   obtain ⟨δ,hδ,hx⟩ := Metric.mem_nhds_iff.mp (h.eventually.and hC)
   refine hasFDerivAt_integral_of_dominated_of_fderiv_le'' (μ := volume) (bound := fun _ => C)
     (F := fun y t => g (y,t)) (F' := fun y t => fstDiff g (y,t))
-    hδ ?_ h.integrable h.diff.integrable.def'.aestronglyMeasurable ?_
+    (Metric.ball_mem_nhds x hδ) ?_ h.integrable h.diff.integrable.def'.aestronglyMeasurable ?_
     intervalIntegrable_const ?_
   · filter_upwards [h.eventually] with y hy
     exact hy.integrable.def'.aestronglyMeasurable

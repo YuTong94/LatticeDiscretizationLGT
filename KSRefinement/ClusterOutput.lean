@@ -36,7 +36,7 @@ theorem read_mass (hm : 0 ≤ μ) (f : Kernel D μ (Slots k)) :
     Mass (fun x => |read D z μ f.val x|) ‖f‖ := by
   apply (f.bounded.mass none z).inject _ (rooted_injective k z) (fun x => abs_nonneg _)
   intro x
-  rw [read,abs_mul,abs_of_pos (weight_pos _ _ _),Distance.pin,if_pos (show rooted z x none = z
+  rw [read,abs_mul,abs_of_pos (weight_pos _ _ _),Distance.pin,ite_eq_left (show rooted z x none = z
     from rfl)]
   exact mul_le_mul_of_nonneg_right
     (exp_le_exp.mpr (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (radius_le D z x)) hm))

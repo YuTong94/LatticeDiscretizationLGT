@@ -25,7 +25,7 @@ theorem kinetic_pos {f : Curve} (hf : f ≠ 0) : 0 < kinetic f := by
   rw [kinetic,pairing,mean_eq]
   refine intervalIntegral.integral_pos zero_lt_one (continuous_extend _).continuousOn
     (fun _ _ => mul_self_nonneg _) ⟨x.val,x.property,?_⟩
-  rw [extend_mem,ContinuousMap.mul_apply]
+  rw [extend_mem,mul_apply]
   exact mul_self_pos.mpr hx
 
 theorem pairing_comm (f g : Curve) : pairing f g = pairing g f := by rw [pairing,pairing,mul_comm]
@@ -110,8 +110,8 @@ theorem point_square (f : Curve) (t : Time) : (J f t)^2 ≤ kinetic f := by
     ext u
     simp
     ring
-  rw [he,map_add,map_sub,map_smul,ContinuousMap.add_apply,ContinuousMap.sub_apply,
-    ContinuousMap.smul_apply,smul_eq_mul,J_constant] at ha
+  rw [he,map_add,map_sub,map_smul,add_apply,sub_apply,
+    smul_apply,smul_eq_mul,J_constant] at ha
   have hh : J (f*f) t ≤ kinetic f := by
     rw [J_apply,kinetic,pairing,mean_eq]
     exact intervalIntegral.integral_mono_interval le_rfl t.property.1 t.property.2

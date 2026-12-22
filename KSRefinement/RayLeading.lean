@@ -80,9 +80,9 @@ theorem leading_difference (hf : ContDiffAt ℝ n F 0) (hg : ContDiffAt ℝ n G 
     (n.factorial:ℝ)⁻¹ * iteratedFDeriv ℝ n F 0 (fun _ => x) -
       (n.factorial:ℝ)⁻¹ * iteratedFDeriv ℝ n G 0 (fun _ => x) = a := by
   have he := leading_ray (hf.sub hg) x h
-  have hh := iteratedFDeriv_add_apply' (hf.sub hg) hg
+  have hh := fun_iteratedFDeriv_add_apply (hf.sub hg) hg
   simp only [sub_add_cancel] at hh
-  rw [hh,ContinuousMultilinearMap.add_apply,mul_add,add_sub_cancel_right]
+  rw [hh,_root_.add_apply,mul_add,add_sub_cancel_right]
   exact he
 
 end KS.Smooth

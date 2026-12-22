@@ -62,8 +62,8 @@ theorem shift_density (ht : t ≠ 0) (D x : ℝ) :
 theorem Positive.gaussian_integrable {p : ℝ → ℝ} (hp : Positive p) (m : ℝ) (t : ℝ≥0) :
     Integrable (fun x => p x * gaussianPDFReal m t x) := by
   obtain ⟨C,hC⟩ := hp.bound
-  exact (integrable_gaussianPDFReal m t).bdd_mul hp.meas.aestronglyMeasurable
-    ⟨C,fun x => by simpa using hC x⟩
+  exact (integrable_gaussianPDFReal m t).bdd_mul (c := C) hp.meas.aestronglyMeasurable
+    (ae_of_all _ fun x => by simpa using hC x)
 
 theorem integral_gaussian (ht : t ≠ 0) (m : ℝ) (p : ℝ → ℝ) :
     (∫ x, p x ∂gaussianReal m t) = ∫ x, p x * gaussianPDFReal m t x := by

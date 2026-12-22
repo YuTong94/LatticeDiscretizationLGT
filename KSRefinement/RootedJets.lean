@@ -47,7 +47,6 @@ theorem comparison (h : H.Compared) {J : ℕ} (d : Degree J) :
     refine (LiftBound.difference (H.estimate (a,false) m 0 (fun _ => c))
       (H.estimate (a,true) m 0 (fun _ => c)) (hD a m c) hk v).trans_eq ?_
     unfold A
-    simp only [pow_one]
     ring_nf
   rw [sum_const,card_univ,nsmul_eq_mul]
   exact le_of_eq (by ring)

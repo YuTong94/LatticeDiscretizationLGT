@@ -39,7 +39,7 @@ theorem quad_const_smul {I : Type} [Fintype I] [DecidableEq I] (c : ℝ) {f : (I
   have hd : ContDiffAt ℝ (↑(2:ℕ)) f 0 := by norm_num; exact hf
   have he := congrArg (fun D => D ![x,x])
     (iteratedFDeriv_const_smul_apply (a := c) hd)
-  simpa only [ContinuousMultilinearMap.smul_apply,smul_eq_mul,iteratedFDeriv_two_apply,
+  simpa only [_root_.smul_apply,smul_eq_mul,iteratedFDeriv_two_apply,
     Matrix.cons_val_zero,Matrix.cons_val_one] using he
 
 theorem quad_repeat (hb : Repeats N T B) (A : Interaction S) (hA : A.Regular) (m : ℕ)

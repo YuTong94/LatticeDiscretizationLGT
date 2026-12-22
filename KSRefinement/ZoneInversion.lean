@@ -22,7 +22,7 @@ variable {w : Site → ℂ} {f g : Momentum → ℂ} {F : Point → ℂ} {R : �
 theorem synth_sum (hw : Summable w) : Transforms w (synth w) := by
   intro θ
   apply Summable.hasSum
-  exact Summable.of_norm_bounded _ hw.norm (fun x => by rw [norm_mul,character_norm,mul_one])
+  exact Summable.of_norm_bounded hw.norm (fun x => by rw [norm_mul,character_norm,mul_one])
 
 theorem synth_periodic (w : Site → ℂ) : Periodic (synth w) := by
   intro a b d
@@ -48,13 +48,13 @@ theorem extract (hw : Summable w) (hg : Transforms w g) (n : Site) :
     simp [term,avg_const_mul,avg_char,hh]
   rw [← ha.tsum_eq]
   simp only [he]
-  rw [tsum_eq_single (-n) (by intro x hx; simp [hx]),if_pos rfl]
+  rw [tsum_eq_single (-n) (by intro x hx; simp [hx]),ite_eq_left rfl]
 
 theorem invert (hw : Summable w) (hc : Continuous f) (hp : Periodic f)
     (he : ∀ n, avg (fun θ => character (center θ) n * f θ) = w (-n)) : Transforms w f := by
   have hh (n : Site) : avg (fun θ => character (center θ) n * (synth w θ - f θ)) = 0 := by
     simp only [mul_sub]
-    rw [avg_sub ((char_continuous n).mul (synth_continuous hw)) ((char_continuous n).mul hc),
+    rw [avg_sub ((char_continuous n).fun_mul (synth_continuous hw)) ((char_continuous n).fun_mul hc),
       extract hw (synth_sum hw),he,sub_self]
   intro θ
   have ht := sub_eq_zero.mp (unique ((synth_continuous hw).sub hc)

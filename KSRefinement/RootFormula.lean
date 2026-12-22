@@ -37,10 +37,10 @@ theorem coeffs_sum (hu : Q.near U) (hr : PencilRegular (gramMatrix k U))
     Q.tilt_origin hu,sum_add_distrib]
   by_cases h : d = 0
   · subst d
-    simp only [fluctuation,if_true,Shell.loopSource_zero,sum_const_zero,add_zero,
+    simp only [fluctuation,ite_true,Shell.loopSource_zero,sum_const_zero,add_zero,
       Q.jacobian_sum hu hr]
     exact add_comm ..
-  simp only [fluctuation,if_neg h,zero_add]
+  simp only [fluctuation,ite_eq_right h,zero_add]
 
 theorem root_formula (hu : Q.near U) (hr : PencilRegular (gramMatrix k U))
     (hf : Q.bounded m U C) (hs : u/t = (2:ℝ)^k) (d : ℕ) (hd : d ∈ range 6) :
@@ -64,7 +64,7 @@ theorem uniform_formula (hA : A.Regular) (hR : Q.R.Adequate) :
   have hr : Axial.Regular b (coarseField (readB U)) := by
     rw [readB,coarseField,(Torus.chart _ _).pack_read]
     exact hu.weaken ((min_le_right ..).trans (min_le_left ..))
-  letI := targetMetric N T
+  let := targetMetric N T
   have hh := Q.R.valid.chart N T _ (Q.field_regular hn)
   exact Q.root_formula hn (hg N T _ hr hh).regular
     (hf N T m U (hu.weaken (min_le_left ..))) hs d hd
@@ -79,7 +79,6 @@ theorem localCoupling_ratio (N : ℕ) [NeZero N] (hr : 0 < ρ) (hij : j ≤ i) :
     rw [mul_assoc,← pow_add,Nat.add_sub_of_le hij]
   rw [localCoupling,localCoupling,he]
   field_simp
-  ring
 
 theorem physical_formula (N : ℕ) [NeZero N] (A : Interaction S) (hA : A.Regular)
     {c : ℝ} (hc : 0 < c) (hr : 0 < ρ) :

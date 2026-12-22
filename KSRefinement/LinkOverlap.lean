@@ -110,7 +110,7 @@ theorem invariant (ha : MeasurableSet A) (hb : MeasurableSet B)
   rw [← h.change ha' hb' g,
     lintegral_image_eq_lintegral_abs_det_fderiv_mul (f' := fun x => fderiv ℝ (move g) x)
       volume hm (fun x _ => (move_deriv g x).hasFDerivAt.hasFDerivWithinAt) hi]
-  refine setLIntegral_congr_fun hm (Filter.Eventually.of_forall fun x hx => ?_)
+  refine setLIntegral_congr_fun hm (fun {x} hx => ?_)
   have hp := h.positive (mem_ball_zero_iff.mp hx.1.1)
   have he := hb' hx.2
   have hq := h.positive (x := move g x) he.2

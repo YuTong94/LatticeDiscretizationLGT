@@ -32,7 +32,7 @@ theorem hessian_apply (c : ℝ) (θ : Momentum) (x : Links N) (m : Alias N) (i :
     simp only [Slab.faceWeight,or_comm]
   rw [hw]
   field_simp
-  rw [← sq,hr]
+  rw [hr]
   ring
 
 theorem face_bound (hc : 0 < c) (θ : Momentum) (m : Alias N) (i j : Dir) :

@@ -77,7 +77,7 @@ theorem CutLevel.cut_bound (hc : R.CutLevel j l) (h : Kernels hA k ρ)
       (by norm_num) (by norm_num) (by norm_num)
   · exact hc.decay_mul hU (mul_nonneg (heatPrice_pos _).le (Nat.cast_nonneg _))
       (by norm_num) (by norm_num) (by norm_num)
-  simpa only [Real.rpow_zero,div_one] using hc.decay_mul hU
+  simpa only [Real.rpow_zero,div_one] using! hc.decay_mul hU
     (R.residueFactor_nn S hC) (α := 47/100) (β := 0) (by norm_num) le_rfl (by norm_num)
 
 end KS.Tile.Route

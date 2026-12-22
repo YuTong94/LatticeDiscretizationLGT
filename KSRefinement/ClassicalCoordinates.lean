@@ -77,7 +77,7 @@ theorem classical_coordinates {S : Schedule} (A : Interaction S) (hA : A.Regular
   obtain ⟨d,hd⟩ := classical_morse A hA k
   refine ⟨d,?_⟩
   intro N T _ _ B hp δ hδ hz hb m
-  letI := fineMetric N T k
+  let := fineMetric N T k
   obtain ⟨x,hx⟩ := hd N T B hp hδ hz hb m
   exact ⟨x,hx,hx.2.coordinates⟩
 

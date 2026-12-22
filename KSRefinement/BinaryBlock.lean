@@ -71,10 +71,10 @@ theorem raw_gauge (g : Frame) (U : Links) :
 theorem centered_raw (U : Links) : centered U = Axial.gauge (frame U)⁻¹ (raw U) := by
   funext e
   simp only [centered,Block.step,adjusted,Axial.gauge,raw,Pi.inv_apply,← Block.raw_gauge]
-  congr 1
+  apply congrArg Block.raw
   funext b
   unfold words
-  group
+  simp only [mul_inv_rev,inv_inv,mul_assoc]
 
 theorem gauge_mul (g h : Frame) (U : Links) : Axial.gauge g (Axial.gauge h U) = Axial.gauge (g*h) U := by
   funext e

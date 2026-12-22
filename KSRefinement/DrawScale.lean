@@ -47,7 +47,6 @@ theorem drawLoss_le (hr : 0 < ρ) (he : 0 < η) (hi : i ≤ j+k) :
   rw [pow_add]
   apply le_of_eq
   field_simp
-  ring
 
 def drawCost (N k : ℕ) (ρ η L z : ℝ) := L*(1 + drawLoss N k ρ η + z)
 

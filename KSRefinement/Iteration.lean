@@ -190,7 +190,7 @@ instance : Finite (Degree J) := by
   have hk : d.k = e.k := congrArg (fun z => z.2.val) h
   cases d
   cases e
-  simp_all only [mk.injEq]
+  simp_all only
 
 theorem rank_bound (d : Degree J) : d.rank ≤ (2 * J + 3) * J + (2 * J + 2) := by
   have := d.budget
@@ -344,7 +344,7 @@ theorem triangularRate (hs : 1 < s) (hp : p < 1)
     from fun d => h d.rank d rfl
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro d heq
     by_cases hd : d.Gaussian
     · exact gauss d hd
@@ -452,7 +452,7 @@ theorem uniform :
     H.hs H.hp H.gauss H.prod H.zero H.step H.step' H.bounded H.difference H.forcing
   let A : Degree J → ℝ := fun d => Classical.choose (rates d)
   have hA : ∀ d, 0 ≤ A d := fun d => (Classical.choose_spec (rates d)).1
-  letI := Fintype.ofFinite (Degree J)
+  let := Fintype.ofFinite (Degree J)
   refine ⟨1 + ∑ d, A d, add_pos_of_pos_of_nonneg one_pos
     (sum_nonneg fun d _ => hA d), ?_⟩
   intro d i n

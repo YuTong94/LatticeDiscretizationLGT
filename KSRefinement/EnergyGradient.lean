@@ -74,7 +74,7 @@ theorem gradient_origin (A : Interaction S) (hA : A.Regular) (k : ℕ)
   rw [h.gradient A hA m ht hb hd hs hx,Matrix.mulVec_zero,add_zero]
   refine ((h.derivative_rows hu).2.norm h.chart.decay.le (by positivity) _).trans ?_
   refine (mul_le_mul_of_nonneg_left ((he N T B m ht hd hδ hb _ hx).trans
-    (mul_le_mul_of_nonneg_left (add_le_add_left hw δ) hf)) (by positivity :
+    (mul_le_mul_of_nonneg_left (add_le_add_right hw δ) hf)) (by positivity :
       0 ≤ 2*C)).trans_eq ?_
   ring
 

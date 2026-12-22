@@ -65,7 +65,7 @@ theorem differentiable_transport {x y : Vertex n} (p : Path x y) :
   | edge x i =>
     exact (PiLp.proj 2 (𝕜 := ℝ) (fun _ : Link n => Quaternion ℝ) (x, i)).differentiable
   | rev p ih =>
-    haveI : StarModule ℝ (Quaternion ℝ) :=
+    have : StarModule ℝ (Quaternion ℝ) :=
       ⟨fun r q => by rw [star_trivial r]; exact Quaternion.star_smul r q⟩
     exact ih.star
   | join p q ihp ihq => exact ihp.mul ihq
@@ -80,7 +80,7 @@ theorem differentiable_ambientEnergy :
     Differentiable ℝ (ambientEnergy (n := n)) := by
   let re : Quaternion ℝ →L[ℝ] ℝ :=
     ⟨QuaternionAlgebra.reₗ (-1 : ℝ) 0 (-1), Quaternion.continuous_re⟩
-  exact Differentiable.sum (A := fun x (A : Ambient n) =>
+  exact Differentiable.fun_sum (A := fun x (A : Ambient n) =>
     1 - (transport A (rectangle x 1 1)).re) fun x _ =>
       (differentiable_const _).sub (re.differentiable.comp (differentiable_transport (rectangle x 1 1)))
 
@@ -176,6 +176,6 @@ theorem energy_antitone (h : Solves a Φ) (U : Config n) :
 
 theorem energy_le_initial (h : Solves a Φ) (U : Config n) {s : ℝ} (hs : 0 ≤ s) :
     energy (Φ s U) ≤ energy U := by
-  simpa only [h.initial] using energy_antitone h U (Set.left_mem_Ici) hs hs
+  simpa only [h.initial] using energy_antitone h U (Set.self_mem_Ici) hs hs
 
 end KS.Energy

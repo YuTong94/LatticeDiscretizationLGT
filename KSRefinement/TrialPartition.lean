@@ -63,7 +63,7 @@ theorem trial_moment (hm : 0 < μ) (hr : 0 < ρ)
     (h : C.threshold ρ ≤ ((N*2^i:ℕ):ℝ)) (hs : Region C.cutoff s) (r : ℕ) :
     (∫ U, exp (C.slope ρ * ((N*2^i:ℕ):ℝ) * W U) ∂law μ ρ i s (v r)) ≤
       exp (C.entropy ρ * cells (N*2^i) (T*2^i) * log (2+((N*2^i:ℕ):ℝ))) := by
-  letI : BorelSpace (States N T i) := borel _ _
+  let : BorelSpace (States N T i) := borel _ _
   refine normalize_le ?_ (fun U => Set.indicator_nonneg (fun _ _ => (exp_pos _).le) U)
     (C.numerator hr h hs r) (C.partition hm hr h hs r)
   exact (logDensity_continuous hm ρ i (v r)).rexp.measurable.indicator hs.measurable

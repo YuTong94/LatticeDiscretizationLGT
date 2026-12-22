@@ -60,7 +60,7 @@ theorem projected (hq : Unit Q) (ht : Tangent Q H) (P : Motion N) (s : ℝ) :
     pairing (acceleration s Q P) H = (-s^2:ℝ) • pairing (staple Q) H := by
   apply ContinuousMap.ext
   intro t
-  simp only [pairing_at,ContinuousMap.smul_apply,innerSum,at_time,smul_eq_mul,mul_sum]
+  simp only [pairing_at,_root_.smul_apply,innerSum,at_time,smul_eq_mul,mul_sum]
   exact sum_congr rfl fun e _ => orthogonal_jet hq ht P s e t
 
 theorem pairing_symm (P Q : Motion N) : pairing P Q = pairing Q P := by
@@ -76,11 +76,11 @@ theorem Moves.pair (h : Moves Q P) (k : Moves H R) :
       extend (dot (a e) (b e)) y := by
     intro a b
     funext y
-    rw [extend,pairing,ContinuousMap.sum_apply]
+    rw [extend,pairing,sum_apply]
     rfl
   change HasDerivAt _ (extend (pairing P H) t + extend (pairing Q R) t) t
   rw [he,he,he,← sum_add_distrib]
-  exact HasDerivAt.sum fun e _ => ((h e).dot_rule (k e)) t ht
+  exact HasDerivAt.fun_sum fun e _ => ((h e).dot_rule (k e)) t ht
 
 theorem Moves.square (h : Moves Q P) : Slope (kinetic Q) ((2:ℝ) • pairing Q P) := by
   rw [kinetic,two_smul,← pairing_symm P Q]

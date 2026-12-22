@@ -102,7 +102,7 @@ theorem cyclic_sum [NeZero n] {t : ℝ} (ht : 0 < t) (x : ZMod n) :
   calc
     _ = ∑ y, g (signedOffset x y) := by
       refine sum_congr rfl (fun y _ => ?_)
-      simp only [g, signedOffset, cyclic, ← exp_nat_mul, mul_comm]
+      simp only [g, signedOffset, cyclic, ← exp_natCast_mul, mul_comm]
     _ ≤ ∑ j, g j := sum_injection_le _ (signedOffset_inj x) g (fun j => pow_nonneg (exp_pos _).le _)
     _ = 2 * ∑ i ∈ range n, exp (-t) ^ i := by
       rw [Fintype.sum_prod_type, ← Fin.sum_univ_eq_sum_range (fun i => exp (-t) ^ i)]

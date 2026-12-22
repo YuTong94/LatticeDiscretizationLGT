@@ -35,7 +35,7 @@ theorem series (hc : Short c) (hw : Weight w) (ha : 0 ≤ A) (hx : Bound w A X) 
     Summable (term c X) := by
   apply Pi.summable.mpr
   intro x
-  apply Summable.of_norm_bounded _ (series_sum (A*w x)).summable
+  apply Summable.of_norm_bounded (series_sum (A*w x)).summable
   intro n
   rw [← mul_assoc]
   exact term_le hc hw ha hx n x
@@ -49,7 +49,7 @@ theorem resolve_le (hc : Short c) (hw : Weight w) (ha : 0 ≤ A) (hx : Bound w A
     intro n
     rw [← mul_assoc]
     exact term_le hc hw ha hx n x
-  rw [resolve,tsum_apply hs,mul_assoc,← (series_sum (A*w x)).tsum_eq]
+  rw [resolve,Pi.tsum_apply hs,mul_assoc,← (series_sum (A*w x)).tsum_eq]
   refine (norm_tsum_le_tsum_norm hn).trans (hn.tsum_le_tsum ?_ (series_sum (A*w x)).summable)
   intro n
   rw [← mul_assoc]

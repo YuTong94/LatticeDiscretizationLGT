@@ -21,7 +21,7 @@ theorem rows_one : Rows η 1 (1 : Matrix X X ℝ) := by
   rw [sum_eq_single i]
   · simp
   · intro j _ hji
-    simp [Matrix.one_apply, hji.symm]
+    simp [hji.symm]
   · simp
 
 omit [DecidableEq X] in
@@ -55,6 +55,7 @@ theorem Controlled.pencil (h : Controlled η V g H) (hg : 0 < g) (hV : 0 < V)
   have heq : 1+u = t⁻¹ := by
     unfold u
     field_simp
+    ring
   rw [heq, mul_div_cancel₀ _ (inv_ne_zero ht'.ne')]
   exact le_max_right ..
 end

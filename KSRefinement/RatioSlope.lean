@@ -46,7 +46,7 @@ theorem slope_comparison (hA : A.Regular) (h : A.ComparedAt p) :
   have hd : ‖fderiv ℝ f y - fderiv ℝ g y'‖ ≤ (u i + v i * w i) * e := by
     have h₀ := (h₁ i j l n z y hy.1).derivative.value
     change ‖fderiv ℝ (fun y => f y - g y) y‖ ≤ u i * e at h₀
-    rw [fderiv_sub df dg] at h₀
+    rw [fderiv_fun_sub df dg] at h₀
     have he : ‖y-y'‖ = ‖Q.cubeCenter I i x - Q.cubeCenter J i x‖ :=
       norm_vertical x _ _
     have h₄ : ‖fderiv ℝ g y - fderiv ℝ g y'‖ ≤ v i * ‖y-y'‖ :=
@@ -60,7 +60,7 @@ theorem slope_comparison (hA : A.Regular) (h : A.ComparedAt p) :
   change ‖fderiv ℝ (fun a => f (x,a)) y.2 r - fderiv ℝ (fun a => g (x,a)) y'.2 t‖ ≤ _
   rw [slice_direction df,slice_direction dg']
   refine (norm_sub_le_norm_sub_add_norm_sub _ (fderiv ℝ g y' (0,r)) _).trans (add_le_add ?_ ?_)
-  · rw [← ContinuousLinearMap.sub_apply]
+  · rw [← _root_.sub_apply]
     exact ((ContinuousLinearMap.le_opNorm _ _).trans
       (mul_le_of_le_one_right (norm_nonneg _) he)).trans hd
   rw [← map_sub,← norm_vertical (0:LogField) r t]

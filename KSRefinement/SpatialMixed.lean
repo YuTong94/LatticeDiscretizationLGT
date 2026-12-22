@@ -42,7 +42,7 @@ theorem mixedJet_true (l d : List (Vertex N)) (F G : Ω → SpatialHeat.Field N)
     -((mixed (second 0 l) d F G u x + mixed (second 1 l) d F G u x) +
       (mixed l (second 0 d) F G u x + mixed l (second 1 d) F G u x)) := by
   ext z
-  simp only [mixedJet,if_true,rate_eq,ContinuousLinearMap.neg_apply,ContinuousLinearMap.add_apply,
+  simp only [mixedJet,ite_true,rate_eq,_root_.neg_apply,_root_.add_apply,
     Pi.neg_apply,Pi.add_apply,Pi.mul_apply,mixed]
   ring
 

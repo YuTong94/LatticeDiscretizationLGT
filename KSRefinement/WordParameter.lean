@@ -21,7 +21,7 @@ def Family (U : P → ℝ → Links) (p : P) :=
 variable {u v : P → ℝ → SU2} {U : P → ℝ → Links} {p : P}
 
 theorem PathLink.const {w : P → SU2} (h : ContinuousAt w p) : PathLink (fun y _ => w y) p :=
-  Param.const (continuous_subtype_val.continuousAt.comp h)
+  Param.const (continuous_subtypeVal.continuousAt.comp h)
 
 theorem PathLink.mul (hu : PathLink u p) (hv : PathLink v p) :
     PathLink (fun y t => u y t * v y t) p :=

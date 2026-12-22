@@ -43,6 +43,6 @@ theorem Perturbation.energy (h : Perturbation v L r C D) (hk : 2*k ≤ r+1) :
   have a := (h.pure (k := k) (by omega)).polynomial (v := v)
     h.admissible (Fin.elim0 : Fin 0 → J) (fun j hj => (h.terms j hj).lower hk)
   rw [energyCost,mul_left_comm]
-  simpa only [insertTest,entry,Fintype.prod_empty,one_mul] using a
+  simpa only [insertTest,entry,Fintype.prod_empty,one_mul] using! a
 
 end KS.Shell

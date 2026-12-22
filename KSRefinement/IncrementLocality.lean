@@ -20,7 +20,7 @@ def MatchAt {N T : ℕ} [NeZero N] [NeZero T] (z : Center N T) (R : ℝ) (B V : 
 theorem MatchAt.shrink {z z' : Center N T} {r : ℝ}
     (h : MatchAt z R B V) (hr : r + dist z' z ≤ R) : MatchAt z' r B V := by
   intro e he
-  exact h e ((dist_triangle _ z' _).trans_lt ((add_lt_add_right he _).trans_le hr))
+  exact h e ((dist_triangle _ z' _).trans_lt ((add_lt_add_left he _).trans_le hr))
 
 theorem increment_tail (x : Source N T k → ℝ) (i : Source N T k) (s : ℝ)
     (h : MatchAt (finePos N T k i) (R+R) B V)
@@ -38,7 +38,7 @@ theorem increment_tail (x : Source N T k → ℝ) (i : Source N T k) (s : ℝ)
       (he.trans_le hz))
     linarith only [hh B,hh V]
   have hm : MatchAt (rootPos N T k z) R B V :=
-    h.shrink (by rw [dist_comm]; exact add_le_add_left hz R)
+    h.shrink (by rw [dist_comm]; exact add_le_add_right hz R)
   have he (y : Source N T k → ℝ) (e : Edge) (hr : (size (e.1-site z):ℝ) < R) :
       background N T k B y e = background N T k V y e := by
     have hc : dist (position (project N T (cell (2^k) e.1))) (rootPos N T k z) < R :=

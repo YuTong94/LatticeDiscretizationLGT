@@ -1,11 +1,10 @@
-import Lean
+import ProofDependencies
 
 /-!
 # Verify the sources cited in the manuscript
 
-Traverse both the proof of (P) and the union of the cited declarations.
-The manifest distinguishes actual dependencies of (P) from separately
-proved statements about the model and the intermediate estimates.
+Traverse the proofs of (P) and (RT) separately, then the union of the
+cited declarations. Record which main results use each citation.
 -/
 open Lean
 
@@ -22,23 +21,22 @@ private def citations (table : System.FilePath) : IO (Std.HashSet String) := do
       if printed.isEmpty then failIO s!"Empty declaration name at {label}"
       names := names.insert printed
   unless names.contains "KS.Paper.theorem_P" do failIO "Missing paper theorem"
+  unless names.contains "KS.RealTime.theorem_real_time" do failIO "Missing real-time theorem"
   return names
 
 private def dependencies (env : Environment) (roots : Array Name) : IO NameSet := do
-  let collect : CollectAxioms.M Unit := roots.forM CollectAxioms.collect
-  let (_, state) := (collect.run env).run {}
-  for ax in state.axioms do
+  let (visited, axioms) ← IO.ofExcept (proofDependencies env roots)
+  for ax in axioms do
     unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
       failIO s!"Unexpected axiom {ax}"
   let optional := #[`KSRefinement.Response, `KSRefinement.Tilt, `KSRefinement.RoundedResponse,
     `KSRefinement.ResponseTV, `KSRefinement.Interpolation, `KSRefinement.ResponseConvergence]
-  for n in state.visited do
-    unless (env.checked.get.find? n).isSome do failIO s!"Missing dependency {n}"
+  for n in visited do
     if (env.getModuleIdxFor? n).any (fun i => optional.contains env.header.moduleNames[i]!) ||
         n == `KS.Model.response_trace_refinement ||
         n == `KS.PhysicalParameters.response_trace_refinement then
-      failIO s!"Unexpected dependency on Section 11 at {n}"
-  return state.visited
+      failIO s!"Unexpected dependency on Section 11 at {n} (archived response argument)"
+  return visited
 
 /-- Syntactic result heads, ignoring assumptions. Follow the positive
 wrappers that occur in the existence and iteration estimates in the paper.
@@ -64,35 +62,48 @@ def main (args : List String) : IO Unit := do
   let mut entries : Array (Name × String × Name) := #[]
   let mut roots := #[]
   let mut missing := requested
+  let mut seen : NameSet := {}
+  let mut repeated : NameSet := {}
   for moduleName in env.header.moduleNames, md in env.header.moduleData do
     unless (`KSRefinement).isPrefixOf moduleName do continue
     for c in md.constants do
       if c.isUnsafe || c.isPartial || c.name.isInternal || c.name.isAnonymous then continue
       if c.isAxiom then failIO s!"Unexpected project axiom {c.name}"
-      unless (env.getModuleIdxFor? c.name).any (fun i => env.header.moduleNames[i]! == moduleName) do
+      let some t := env.toKernelEnv.find? c.name | failIO s!"Missing {c.name}"
+      unless t.type == c.type && t.levelParams == c.levelParams && t.isTheorem == c.isTheorem do
+        failIO s!"Changed declaration {c.name}"
+      -- A generated equation lemma can occur in several modules. Select
+      -- the copy whose proof the imported kernel environment retained.
+      if seen.contains c.name || t.value? true != c.value? true then
+        unless c.isTheorem do failIO s!"Changed or repeated definition {c.name}"
+        repeated := repeated.insert c.name
         continue
-      unless (env.checked.get.find? c.name).any (fun t =>
-          t.type == c.type && t.levelParams == c.levelParams && t.isTheorem == c.isTheorem &&
-          t.value? true == c.value? true) do
-        failIO s!"Missing or changed {c.name}"
+      seen := seen.insert c.name
       let kind := if c.isTheorem then "theorem" else "other"
       entries := entries.push (moduleName, kind, c.name)
       if requested.contains c.name.toString then
         unless missing.contains c.name.toString do failIO s!"Ambiguous citation {c.name}"
         missing := missing.erase c.name.toString
         roots := roots.push c.name
+  for n in repeated do
+    unless seen.contains n do failIO s!"Missing imported proof {n}"
   unless missing.isEmpty do failIO s!"Missing Lean declarations {missing.toList}"
-  let used ← dependencies env #[`KS.Paper.theorem_P]
+  let equal ← dependencies env #[`KS.Paper.theorem_P]
+  let real ← dependencies env #[`KS.RealTime.theorem_real_time]
   let _ ← dependencies env roots
-  let count := (roots.filter used.contains).size
-  IO.println s!"Checked {roots.size} citations independently of Section 11. {count} occur in the dependency closure of (P)."
+  IO.println s!"Checked {roots.size} citations independently of the archived response argument."
+  IO.println s!"Cited dependencies of (P): {(roots.filter equal.contains).size}, of (RT): {(roots.filter real.contains).size}."
   IO.FS.withFile path .write fun out => do
     for (m, kind, n) in entries do
-      let role := if used.contains n then "P" else if requested.contains n.toString then "separate" else "-"
+      let role := match equal.contains n, real.contains n with
+        | true, true => "both"
+        | true, false => "P"
+        | false, true => "RT"
+        | false, false => if requested.contains n.toString then "separate" else "-"
       let field := (env.getProjectionStructureName? n).map toString |>.getD "-"
       let mut results := "-"
       if field == "-" && kind == "theorem" && requested.contains n.toString then
-        let some entry := env.checked.get.find? n | failIO s!"Unknown declaration {n}"
+        let some entry := env.toKernelEnv.find? n | failIO s!"Unknown declaration {n}"
         let heads := (resultHeads entry.type).filter (fun key => (`KS).isPrefixOf key)
         unless heads.isEmpty do results := String.intercalate " " (heads.eraseDups.map toString)
       let loc := (declRangeExt.find? env n).map (·.selectionRange)

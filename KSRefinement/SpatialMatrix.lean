@@ -25,8 +25,8 @@ theorem matrix_apply (F : Op N) (f : Field N) (x : Vertex N) :
     ∑ y, matrix F x y * f y = F f x := by
   have he : (∑ y, f y • (Pi.single y 1 : Field N)) = f := by
     ext z
-    simp [sum_apply,Pi.single_apply]
-  conv_rhs => rw [← he,map_sum,sum_apply]
+    simp [Finset.sum_apply,Pi.single_apply]
+  conv_rhs => rw [← he,map_sum,Finset.sum_apply]
   refine sum_congr rfl fun y _ => ?_
   rw [map_smul,Pi.smul_apply,smul_eq_mul,mul_comm]
   rfl

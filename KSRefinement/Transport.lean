@@ -258,7 +258,7 @@ private theorem product_upper {p q : ℕ → Y → ℝ} (hs : 1 < s) (hC : 0 ≤
     hs hC (fun _ => le_rfl) N
   calc
     _ ≤ ∏ j ∈ range N, Real.exp (C * (a * s ^ j) ^ 2) * q j y :=
-      prod_le_prod (fun j hj => hp j (mem_range.mp hj) y) (fun j hj => h j (mem_range.mp hj) y)
+      prod_le_prod₀ (fun j hj => hp j (mem_range.mp hj) y) (fun j hj => h j (mem_range.mp hj) y)
     _ = Real.exp (∑ j ∈ range N, C * (a * s ^ j) ^ 2) * ∏ j ∈ range N, q j y := by
       rw [prod_mul_distrib, Real.exp_sum]
     _ ≤ _ := mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr cost)

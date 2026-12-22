@@ -46,8 +46,8 @@ theorem weighted_slab {D r : ℝ} {K : SlabKernel N} (hp : ∀ U V, 0 < K U V)
     (U : SpaceTime N T) :
     exp (r * W U) * slabWeight K U ≤ exp (T * fee D N) := by
   rw [W_eq,Finset.mul_sum,Real.exp_sum,slabWeight,← prod_mul_distrib]
-  refine (prod_le_prod (fun _ _ => mul_nonneg (exp_pos _).le (hp _ _).le)
+  refine (prod_le_prod₀ (fun _ _ => mul_nonneg (exp_pos _).le (hp _ _).le)
     (fun _ _ => hs _ _)).trans_eq ?_
-  rw [prod_const,card_univ,ZMod.card,Real.exp_nat_mul]
+  rw [prod_const,card_univ,ZMod.card,Real.exp_natCast_mul]
 
 end KS.Micro

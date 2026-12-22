@@ -70,7 +70,7 @@ theorem matched (he : 0 ≤ ε) (hc : 0 ≤ C)
   | zero =>
     have hh := Contraction.matched (a := w 0) (b := w' 0) he hc (hq 0).2 (show k ≤ 7 by omega)
       (hf.lower (by omega)) (v := v) (u := u) (fun j hj => (hg 0 j hj).lower (by omega)) (hq 0).1
-    simpa only [cost,Nat.zero_add,pow_one,act,Fin.last] using hh
+    simpa only [cost,Nat.zero_add,pow_one,act,Fin.last] using! hh
   | succ n ih =>
     have hp := ih (k := k+2) (w := Fin.init w) (w' := Fin.init w')
       (fun a => hq a.castSucc) (by omega) (hf.lower (by omega))

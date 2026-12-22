@@ -19,7 +19,7 @@ def mixedBox (n : ℕ) (r : ℝ) : Set (MixedData n) :=
 
 theorem regular_compact (r : ℝ) : IsCompact {B : Links | Axial.Regular r B} := by
   suffices IsClosed {B : Links | Axial.Regular r B} from this.isCompact
-  simp only [Axial.Regular,Set.setOf_forall]
+  simp only [Axial.Regular,Set.ofPred_forall]
   exact isClosed_iInter fun x => isClosed_iInter fun i => isClosed_iInter fun j =>
     isClosed_le (face_gap_continuous x i j) continuous_const
 

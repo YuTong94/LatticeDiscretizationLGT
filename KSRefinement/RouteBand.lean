@@ -35,9 +35,9 @@ theorem accumulate_split (S : Block.Schedule) (hj : j ≤ l) (_hl : l ≤ R.J) (
   rw [accumulate_apply,accumulate_apply,map_sum,band,sum_filter,← sum_add_distrib]
   refine sum_congr rfl fun i _ => ?_
   by_cases h : l ≤ i.val
-  · rw [if_pos (hj.trans h),if_pos h,if_neg (by omega : ¬ (j ≤ i.val ∧ i.val < l)),
+  · rw [ite_eq_left (hj.trans h),ite_eq_left h,ite_eq_right (by omega : ¬ (j ≤ i.val ∧ i.val < l)),
       add_zero,propagate_comp S hj h i.isLt.le]
-  rw [if_neg h,map_zero,zero_add]
+  rw [ite_eq_right h,map_zero,zero_add]
   simp only [and_iff_left (lt_of_not_ge h)]
 
 theorem input_sum (hA : A.Regular) (ρ : ℝ) (r : Fin R.J) (x : R.Inputs) :
@@ -56,7 +56,7 @@ theorem pair_part_sum (hA : A.Regular) (ρ : ℝ) (j : ℕ) (r : Fin R.J) (x y :
       ∑ p ∈ R.band r R.J, ∑ q ∈ R.band r R.J, R.pairPart hA ρ j r p q x y := by
   change R.propagate S j r (R.response hA r (R.gaussianInput hA ρ r x)
     (R.gaussianInput hA ρ r y)) = _
-  rw [input_sum hA ρ r x,map_sum,ContinuousLinearMap.sum_apply,map_sum,input_sum hA ρ r y]
+  rw [input_sum hA ρ r x,map_sum,_root_.sum_apply,map_sum,input_sum hA ρ r y]
   apply sum_congr rfl
   intro p _
   rw [map_sum,map_sum]
@@ -75,7 +75,7 @@ theorem gaussian_split (hA : A.Regular) (ρ : ℝ) (hj : j ≤ l) (hl : l ≤ R.
   congr 1
   exact sum_congr rfl fun p hp =>
     (show R.linearPart hA ρ j p x = _ from
-      (gaussian_single hA ρ j p x).trans (if_pos (mem_band.mp hp).1)).symm
+      (gaussian_single hA ρ j p x).trans (ite_eq_left (mem_band.mp hp).1)).symm
 
 theorem quadratic_split (hA : A.Regular) (ρ : ℝ) (hj : j ≤ l) (hl : l ≤ R.J)
     (x y : R.Inputs) :

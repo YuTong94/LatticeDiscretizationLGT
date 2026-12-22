@@ -55,7 +55,7 @@ theorem const {z : ℝ} (hz : |z| ≤ C) : Approx k C (fun _ _ => z) := by
   · cases k with
     | zero => simpa [partialSum] using hz
     | succ k =>
-      simp [partialSum, sum_range_succ']
+      simp [partialSum]
       positivity
 
 theorem add (hf : Approx k C f) (hg : Approx k D g) :
@@ -93,7 +93,7 @@ theorem sub (hf : Approx k C f) (hg : Approx k D g) :
   simpa only [abs_neg,abs_one,one_mul,neg_mul,sub_eq_add_neg] using hf.add (hg.scale (-1))
 
 theorem param (hf : Approx k C f) : Approx k C (fun u t => u * f u t) := by
-  simpa only [one_mul] using hf.mul (p := id) continuous_id zero_le_one
+  simpa only [one_mul] using! hf.mul (p := id) continuous_id zero_le_one
     (fun _ hu => (abs_of_nonneg hu.1).le.trans hu.2)
 
 end Approx

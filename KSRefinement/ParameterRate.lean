@@ -48,7 +48,7 @@ theorem comp (hf : Param f p) {g : E → F} (hg : ContDiffAt ℝ 1 g (f p 0)) :
     (hg'.prodMk hf.rate)
   refine via (hg.continuousAt.comp (f := fun y => f y 0) hf.base) hd ?_
   filter_upwards [hf.diff, hf.base.eventually (hg.eventually (by simp))] with y hy h'
-  exact (h'.differentiableAt le_rfl).hasFDerivAt.comp_hasDerivAt 0 hy.hasDerivAt
+  exact (h'.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt 0 hy.hasDerivAt
 
 theorem pair {g : P → ℝ → F} (hf : Param f p) (hg : Param g p) :
     Param (fun y t => (f y t,g y t)) p := by

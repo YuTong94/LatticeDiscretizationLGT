@@ -61,7 +61,7 @@ def entries (R : Route N T n k) (L : R.ScalarPair) (a b : R.Index) :=
 theorem entries_eval (L : R.ScalarPair) (x : R.Inputs) :
     L x x = form (R.entries L) (R.flatten x) := by
   conv_lhs => rw [input_expansion x]
-  simp only [map_sum,map_smul,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,
+  simp only [map_sum,map_smul,_root_.sum_apply,_root_.smul_apply,
     smul_eq_mul,form,Shell.pair,entries,mul_sum]
   rw [sum_comm]
   refine sum_congr rfl fun a _ => sum_congr rfl fun b _ => ?_

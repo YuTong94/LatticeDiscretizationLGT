@@ -42,11 +42,11 @@ theorem moving_derivative {f : ℝ → CF N} {d v : CF N} (ht : s < t)
     simpa only [comp_def,neg_one_smul,neg_neg] using hh
   rw [hasDerivAt_iff_tendsto_slope] at hd hg ⊢
   have hh := (B.joint_limit ht' hp.le hd U).add hg
-  rw [map_add,ContinuousMap.add_apply]
+  rw [map_add,_root_.add_apply]
   refine hh.congr' (Eventually.of_forall fun r => ?_)
   have hm (x : ℝ) (y : CF N) : B.S (t-r) (x • y) = x • B.S (t-r) y :=
     map_smul ((B.S (t-r)).restrictScalars ℝ) x y
-  simp only [slope_def_module,hm,map_sub,ContinuousMap.sub_apply,ContinuousMap.smul_apply,
+  simp only [slope_def_module,hm,map_sub,_root_.sub_apply,_root_.smul_apply,
     smul_sub,sub_add_sub_cancel]
 
 theorem moving_real {f : ℝ → CF N} {d v : CF N} (ht : s < t)

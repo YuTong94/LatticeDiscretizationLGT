@@ -70,7 +70,7 @@ theorem Family.linear [Fintype X] (h : Family p F C β)
     intro e
     rw [Real.norm_eq_abs]
     unfold v
-    rw [sum_apply]
+    rw [Finset.sum_apply]
     apply (abs_sum_le_sum_abs ..).trans
     apply le_trans _ (h.row e)
     refine sum_le_sum fun i _ => ?_

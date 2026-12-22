@@ -17,7 +17,7 @@ variable {n : ℕ} {μ : ℝ} {a : KernelCost} {F G : Form LogField n}
 theorem symmetrize_sub (F G : Form LogField n) : symmetrize (F-G) =
     symmetrize F - symmetrize G := by
   ext x
-  simp only [symmetrize_eval,ContinuousMultilinearMap.sub_apply,sum_sub_distrib,mul_sub]
+  simp only [symmetrize_eval,_root_.sub_apply,sum_sub_distrib,mul_sub]
 
 theorem ProbeDecay.sub_norm {b : KernelCost} (hF : ProbeDecay a F) (hG : ProbeDecay a G)
     (hm : μ < a.rate) (hb : μ < b.rate) {t : ℝ} (ht : 0 ≤ t)
@@ -31,7 +31,7 @@ theorem ProbeDecay.sub_norm {b : KernelCost} (hF : ProbeDecay a F) (hG : ProbeDe
     funext z
     change entries μ (symmetrize F) z - entries μ (symmetrize G) z =
       entries μ (symmetrize (F-G)) z
-    rw [symmetrize_sub,entries,entries,entries,ContinuousMultilinearMap.sub_apply,mul_sub]
+    rw [symmetrize_sub,entries,entries,entries,_root_.sub_apply,mul_sub]
   rw [he]
   exact (h.symm.norm_le hb).trans_eq (by unfold tupleCost; simp only [c]; ring)
 
@@ -64,7 +64,7 @@ theorem Assignment.TaylorDecay.extract_rate (h : Y.TaylorDecay a)
   intro z
   rw [← S.logRate_exp]
   refine hb _ _ (Nat.cast_nonneg _) (Nat.cast_nonneg _) _ ?_ ?_
-  · rw [ContinuousMultilinearMap.sub_apply]
+  · rw [_root_.sub_apply]
     refine (abs_sub _ _).trans ((add_le_add (h I d z) (h J d z)).trans_eq ?_)
     simp only [v,add_mul]
   rw [← Real.norm_eq_abs]

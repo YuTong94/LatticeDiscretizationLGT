@@ -45,7 +45,7 @@ def within (r : ℝ) (U : SpaceTime N T) : Prop :=
 
 theorem open_within (r : ℝ) :
     IsOpen {U : SpaceTime N T | within r U} := by
-  simp only [within,Set.setOf_forall]
+  simp only [within,Set.ofPred_forall]
   refine isOpen_iInter_of_finite fun x => isOpen_iInter_of_finite fun i => ?_
   exact isOpen_lt (Cube.continuous_gap.comp
     ((continuous_apply i).comp ((continuous_apply x).comp continuous_oriented))) continuous_const

@@ -35,8 +35,8 @@ theorem Estimates.L1 {M : Family} {N : ℕ} (E : Estimates M N) :
     { h with large := hT.1 }
   refine ⟨i, j, hi, hj, h', ?_⟩
   intro m hnm
-  letI := M.prob n
-  letI := M.prob m
+  let := M.prob n
+  let := M.prob m
   obtain ⟨D⟩ := he m hnm i j hi hj h'
   exact ⟨D, (D.law.tv D.hp D.hq hc ht (hT.2.trans h.order)).trans (hr _ _ h)⟩
 
@@ -47,8 +47,8 @@ theorem Conclusion.absolute_errors {N : ℕ} {F : ℕ → ℝ} {C c : ℝ}
       Summable (fun n => |F n - F (n+1)|) := by
   obtain ⟨v, hv, hlim⟩ := h.limit
   have hs := (summable_modulus N hN h.c_pos).mul_left C
-  refine ⟨v, hv, Summable.of_norm_bounded_eventually _ hs ?_,
-    Summable.of_norm_bounded_eventually _ hs ?_⟩
+  refine ⟨v, hv, Summable.of_norm_bounded_eventually hs ?_,
+    Summable.of_norm_bounded_eventually hs ?_⟩
   · rw [Nat.cofinite_eq_atTop]
     simpa only [Real.norm_eq_abs, abs_abs] using hlim
   · rw [Nat.cofinite_eq_atTop]

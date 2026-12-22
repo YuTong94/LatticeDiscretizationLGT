@@ -21,17 +21,17 @@ theorem fixed_origin (U : Links) (x : Site) (i : Fin 3) : fixed x U (x,i) = 1 :=
     · exact Or.inr (Or.inl ⟨rfl,rfl⟩)
     exact Or.inl rfl
   have h := (tree_gauge x U (0,i)).trans (tree_identity ht x U)
-  simpa only [shift_apply,add_zero] using h
+  simpa only [shift_apply,add_zero] using! h
 
 theorem fixed_corner (U : Links) (x : Site) (i : Fin 3) :
     fixed x U (step x (first i),second i) = 1 := by
   have ht : onTree (step 0 (first i),second i) := by
     fin_cases i
     · exact Or.inl rfl
-    · exact Or.inr (Or.inl ⟨rfl,by simp [step,first,Pi.single_apply]⟩)
+    · exact Or.inr (Or.inl ⟨rfl,by simp [step,first]⟩)
     exact Or.inl rfl
   have h := (tree_gauge x U _).trans (tree_identity ht x U)
-  simpa only [shift_apply,shift_step,add_zero] using h
+  simpa only [shift_apply,shift_step,add_zero] using! h
 
 theorem root_gap (U : Links) (x : Site) (i : Fin 3) :
     gap (face U x (first i) (second i)) = gap (fixed x U (step x (second i),first i)) := by

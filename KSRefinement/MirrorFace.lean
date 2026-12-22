@@ -23,12 +23,12 @@ def lower (s : Signs) (x : Site) (i j : Fin 3) : Site :=
 theorem cost_mirror (s : Signs) (U : Links) (x : Site) (i j : Fin 3) :
     cost (face (reverse s U) x i j) = cost (face U (lower s x i j) i j) := by
   cases hi : s i <;> cases hj : s j
-  · simp only [lower,hi,hj,Bool.false_eq_true,if_false,face,reverse,mirror_step _ hi,mirror_step _ hj]
+  · simp only [lower,hi,hj,Bool.false_eq_true,ite_false,face,reverse,mirror_step _ hi,mirror_step _ hj]
   · let y := mirror s (step x j)
     have he : face (reverse s U) x i j =
         (U (y,j))⁻¹ * (face U y i j)⁻¹ * ((U (y,j))⁻¹)⁻¹ := by
       unfold y
-      simp only [face,reverse,hi,hj,Bool.false_eq_true,if_false,if_true,commute x i j,
+      simp only [face,reverse,hi,hj,Bool.false_eq_true,ite_false,ite_true,commute x i j,
         mirror_step _ hi,mirror_back x hj]
       group
     rw [he,cost_conj,cost_inv]
@@ -37,7 +37,7 @@ theorem cost_mirror (s : Signs) (U : Links) (x : Site) (i j : Fin 3) :
     have he : face (reverse s U) x i j =
         (U (y,i))⁻¹ * (face U y i j)⁻¹ * ((U (y,i))⁻¹)⁻¹ := by
       unfold y
-      simp only [face,reverse,hi,hj,Bool.false_eq_true,if_false,if_true,commute x j i,
+      simp only [face,reverse,hi,hj,Bool.false_eq_true,ite_false,ite_true,commute x j i,
         mirror_step _ hj,mirror_back x hi]
       group
     rw [he,cost_conj,cost_inv]
@@ -49,7 +49,7 @@ theorem cost_mirror (s : Signs) (U : Links) (x : Site) (i j : Fin 3) :
   have h₂ : step y j = mirror s (step x i) := mirror_back _ hj
   have he : face (reverse s U) x i j = g * face U y i j * g⁻¹ := by
     unfold g
-    simp only [face,reverse,hi,hj,if_true,h₁,h₂]
+    simp only [face,reverse,hi,hj,ite_true,h₁,h₂]
     unfold y
     rw [commute x j i]
     group
@@ -75,22 +75,22 @@ theorem square_image (s : Signs) {x c : Site} {i j : Fin 3}
     (h : Square (innerCube c) x i j) :
     Square (innerCube (image s 0 c 8)) (lower s x i j) i j := by
   have hm {z} (hz : z ∈ innerCube c) : mirror s z ∈ innerCube (image s 0 c 8) :=
-    by simpa only [zero_add,show (2:ℤ)+6 = 8 by decide] using image_cube s 0 hz
+    by simpa only [zero_add,show (2:ℤ)+6 = 8 by decide] using! image_cube s 0 hz
   obtain ⟨h₀,hi,hj,hij⟩ := h
   have hji : step (step x j) i ∈ innerCube c := by rw [commute]; exact hij
   cases hsi : s i <;> cases hsj : s j
-  · simp only [lower,hsi,hsj,Bool.false_eq_true,if_false,Square,← mirror_step _ hsi,
+  · simp only [lower,hsi,hsj,Bool.false_eq_true,ite_false,Square,← mirror_step _ hsi,
       ← mirror_step _ hsj]
     exact ⟨hm h₀,hm hi,hm hj,hm hij⟩
-  · simp only [lower,hsi,hsj,Bool.false_eq_true,if_false,if_true,Square,mirror_back _ hsj]
+  · simp only [lower,hsi,hsj,Bool.false_eq_true,ite_false,ite_true,Square,mirror_back _ hsj]
     rw [← mirror_step _ hsi,commute x j i,mirror_back _ hsj]
     exact ⟨hm hj,hm hij,hm h₀,hm hi⟩
-  · simp only [lower,hsi,hsj,Bool.false_eq_true,if_false,if_true,Square,mirror_back _ hsi,
+  · simp only [lower,hsi,hsj,Bool.false_eq_true,ite_false,ite_true,Square,mirror_back _ hsi,
       ← mirror_step _ hsj]
     exact ⟨hm hi,hm h₀,hm hij,hm hj⟩
   have he : step (mirror s (step (step x i) j)) i = mirror s (step x j) := by
     rw [commute x i j,mirror_back _ hsi]
-  simp only [lower,hsi,hsj,if_true,Square,he,mirror_back _ hsj]
+  simp only [lower,hsi,hsj,ite_true,Square,he,mirror_back _ hsj]
   exact ⟨hm hij,hm hj,hm hi,hm h₀⟩
 
 theorem bad_act {s : Signs} {v c : Site} {d : ℝ} {U : Links} (h : act s v U ∈ bad d c) :

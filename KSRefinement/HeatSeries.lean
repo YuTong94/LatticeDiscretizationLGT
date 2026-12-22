@@ -48,7 +48,7 @@ theorem majorant (ht : 0 < t) :
 theorem series (ht : 0 < t) :
     HasSum (fun i => (exp (-t * B.energy i) : ℂ) • B.term i) (B.K t) := by
   apply Summable.hasSum
-  apply Summable.of_norm_bounded _ (B.majorant ht)
+  apply Summable.of_norm_bounded (B.majorant ht)
   intro i
   rw [norm_smul,Complex.norm_real,Real.norm_of_nonneg (exp_pos _).le]
 
@@ -70,7 +70,7 @@ def S (t : ℝ) : CF N →L[ℂ] CF N :=
 
 @[simp] theorem initial (f : CF N) : B.S 0 f = f := by simp [S]
 
-theorem at_pos (ht : 0 < t) : B.S t = Kernel.op (B.K t) := if_pos ht
+theorem at_pos (ht : 0 < t) : B.S t = Kernel.op (B.K t) := ite_eq_left ht
 
 theorem action (ht : 0 < t) (f : CF N) (U : Config N) :
     B.S t f U = ∫ V, B.K t (U,V) * f V ∂spatialHaar N := by
@@ -101,8 +101,8 @@ theorem diagonal_action (ht : 0 ≤ t) (j : ℕ) :
   refine (hasSum_ite_eq j _).congr_fun fun i => ?_
   by_cases hi : i = j
   · subst i
-    rw [if_pos rfl,inner_self_eq_norm_sq_to_K,B.b.orthonormal.norm_eq_one]
+    rw [ite_eq_left rfl,inner_self_eq_norm_sq_to_K,B.b.orthonormal.norm_eq_one]
     simp
-  rw [if_neg hi,B.b.orthonormal.inner_eq_zero hi,mul_zero,mul_zero]
+  rw [ite_eq_right hi,B.b.orthonormal.inner_eq_zero hi,mul_zero,mul_zero]
 
 end KS.Hamiltonian.Poly.Family

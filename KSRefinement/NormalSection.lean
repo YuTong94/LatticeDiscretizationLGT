@@ -58,7 +58,7 @@ theorem gram_inv_rows (h : Gap g (L*Lᵀ)) (hg : 0 < g)
     (ht : 0 ≤ θ) (ht' : θ ≤ 1) (hs : θ * (M*M) ≤ g/2)
     (hv : GrowthAt q (θ/2) V) :
     ExpRows q q (θ/2) (V / (g/2)) (L*Lᵀ)⁻¹ := by
-  letI : PseudoMetricSpace Y := PseudoMetricSpace.induced q inferInstance
+  let : PseudoMetricSpace Y := PseudoMetricSpace.induced q inferInstance
   have he : Rows 1 (M*M) (L*Lᵀ) := hr.mul hc zero_le_one hm
   have hy (i j) : (L*Lᵀ) i j = (L*Lᵀ) j i := by
     rw [← Matrix.transpose_apply (L*Lᵀ) j i, Matrix.transpose_mul,Matrix.transpose_transpose]

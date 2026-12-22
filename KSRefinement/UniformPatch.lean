@@ -97,7 +97,11 @@ theorem reach_inner {u : Fine N T k → SU2} (hu : Axial.Regular σ (freeField k
       ((mul_le_mul_of_nonneg_left (h.bound hu hb i).le coordCost_nonneg).trans_lt h.angle)
   refine ⟨fun i _ => ⟨(h.bound hu hb i).trans h.edge,
     (he i).trans (by linarith only [h.box.pos])⟩,?_⟩
-  exact ((colors_norm_lt (by linarith only [h.box.pos] : 0 < d/4)).mpr he).le
+  apply le_of_lt
+  rw [colors_norm_lt (by linarith only [h.box.pos] : 0 < d/4)]
+  intro i
+  unfold colors linkLog
+  exact he i
 
 theorem patch (hb : Axial.Regular σ (coarseField B))
     (hu : ∀ u ∈ H, Axial.Regular σ (freeField k u)) :

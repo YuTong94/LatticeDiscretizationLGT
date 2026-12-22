@@ -14,17 +14,17 @@ variable {N : ℕ} [NeZero N] {s r b c d : ℝ} {U V W : Config N}
 open NormedSpace
 
 def geodesic (g : SU2) (x : Color) (t : ℝ) : Quat :=
-  NormedSpace.exp ℝ (t • Cube.embed x) * g
+  NormedSpace.exp (t • Cube.embed x) * g
 
 def tangent (g : SU2) (x : Color) (t : ℝ) : Quat :=
-  NormedSpace.exp ℝ (t • Cube.embed x) * Cube.embed x * g
+  NormedSpace.exp (t • Cube.embed x) * Cube.embed x * g
 
 theorem geodesic_eq (g : SU2) (x : Color) (t : ℝ) :
     geodesic g x t = ((Cube.rotate (t • x) * g : SU2) : Quat) := by
   rw [geodesic,Submonoid.coe_mul,rotate_val,map_smul]
 
 theorem tangent_norm (g : SU2) (x : Color) (t : ℝ) : ‖tangent g x t‖ = ‖Cube.embed x‖ := by
-  have ht : ‖NormedSpace.exp ℝ (t • Cube.embed x)‖ = 1 :=
+  have ht : ‖NormedSpace.exp (t • Cube.embed x)‖ = 1 :=
     Axial.unit_norm (Binary.linkExp t (Cube.embed x) (embed_skew x))
   rw [tangent,norm_mul,norm_mul,ht,Axial.unit_norm,mul_one,one_mul]
 
@@ -49,12 +49,12 @@ theorem tangent_d (g : SU2) (x : Color) (t : ℝ) :
 def line (g : SU2) (x : Color) : Track Quat :=
   ⟨fun t => geodesic g x t,
     (continuous_iff_continuousAt.mpr fun t => (geodesic_d g x t).continuousAt).comp
-      continuous_subtype_val⟩
+      continuous_subtypeVal⟩
 
 def arrow (g : SU2) (x : Color) : Track Quat :=
   ⟨fun t => tangent g x t,
     (continuous_iff_continuousAt.mpr fun t => (tangent_d g x t).continuousAt).comp
-      continuous_subtype_val⟩
+      continuous_subtypeVal⟩
 
 theorem line_slope (g : SU2) (x : Color) : Slope (line g x) (arrow g x) := by
   intro t ht

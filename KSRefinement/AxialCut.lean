@@ -17,7 +17,7 @@ def near (μ R : ℝ) (v : Coeff Component k) (z : Site) (U : Links) :=
 theorem monomial_le (z : Site) (x : Tuple k) (U : Links) :
     |monomial z x U| ≤ amplitude^k := by
   rw [monomial,Finset.abs_prod]
-  refine (prod_le_prod (fun _ _ => abs_nonneg _)
+  refine (prod_le_prod₀ (fun _ _ => abs_nonneg _)
     (fun i _ => show |color z (x i) U| ≤ amplitude by
       simpa only [Real.norm_eq_abs] using color_le U z (x i))).trans_eq ?_
   rw [prod_const,card_univ,Fintype.card_fin]
@@ -37,7 +37,7 @@ theorem restore (hm : 0 < μ) (R : ℝ) (v : Coeff Component k) (z : Site) (U : 
   let g := fun x : Tuple k => if (rangeOf x:ℝ) ≤ R then f x else 0
   have hf : Summable f := summable hm v z [] U
   have hg : Summable g := by
-    apply Summable.of_norm_bounded _ hf.norm
+    apply Summable.of_norm_bounded hf.norm
     intro x
     unfold g
     split

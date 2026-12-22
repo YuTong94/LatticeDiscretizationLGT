@@ -1,0 +1,236 @@
+\section{Real-time comparison for ordered products}\label{sec:real-products}
+
+We first explain how \eqref{eq:euclidean-comparison} and \eqref{eq:increment} work together for two insertions. We then give the proof for general \(m\). The essential step is to approximate the two ends of an ordered product by the same linear combinations of Euclidean samples on both lattices. All times in this section are in physical units.
+
+At fixed mesh \(r\) the product \(Q=A_{1,r}(t_1)\cdots A_{m,r}(t_m)\) is a contraction. By Proposition~\ref{prop:fixed}, \(e^{-\beta H_r}\) is trace class on the physical space. Thus \(e^{-\beta H_r}Q\) is trace class as well. Both diagonal sums in \eqref{eq:CT} converge absolutely in any orthonormal bases, with the same positive denominator \(Z_r\) as at equal time.
+
+\subsection{Two insertions and the boundary of the thermal strip}\label{sec:two-point}
+
+At one mesh \(r\) write \(A,B\) for two loop multipliers. In a physical energy basis let \(p_j=e^{-\beta E_j}/Z_r\), \(A_{jk}=\langle\phi_j,A\phi_k\rangle\) and \(\lambda_{kj}=E_k-E_j\). For \(0\le\Re z\le\beta\) set
+\begin{equation}\label{eq:thermal-strip}
+ \begin{aligned}
+ F_{AB,r}(z)
+ &= Z_r^{-1}\Tr\!\left(e^{-(\beta-z)H_r}A e^{-zH_r}B\right)\\
+ &=\sum_{j,k}p_j e^{-z\lambda_{kj}} A_{jk}B_{kj}.
+ \end{aligned}
+\end{equation}
+At least one of the two heat times has positive real part, so splitting that factor and expanding in the energy basis gives the trace even on the boundary. At \(\Re z=0\) Cauchy--Schwarz and contractivity bound the sum of the absolute values by one. At \(\Re z=\beta\) interchange \(j,k\). Convexity of the real exponential gives the same bound between them, and the sum of the two endpoint majorants gives uniform absolute convergence. Thus \(F_{AB,r}\) is continuous on the closed strip, analytic in its interior and bounded by one. Its grid values are \eqref{eq:euclidean-product}, and \(F_{AB,r}(i(t_1-t_2))=\mathcal C_r(t_1,t_2)\).
+
+\paragraph{Controlling energy transfers.}\label{sec:energy-transfers}
+Suppress the mesh in \(F\). Pair the two signs of each energy transfer in \(D_A(u)=F_{AA}(0)-F_{AA}(u)\). Equal energies cancel. Since \(p_k=p_j e^{-\beta\lambda_{kj}}\),
+\begin{equation}\label{eq:spectral-deficit}
+ D_A(u)=\sum_{E_k>E_j} p_j |A_{jk}|^2
+ (1-e^{-u\lambda_{kj}})(1-e^{-(\beta-u)\lambda_{kj}}).
+\end{equation}
+Each summand is nonnegative on \([0,\beta]\) and increasing up to \(\beta/2\). For a short positive grid time \(u\), stationarity and \eqref{eq:euclidean-product} give
+\[
+ D_A(u)=\tfrac12\E_r |f(U_u)-f(U_0)|^2
+       \le \E_r |f(U_u)-f(U_0)|\le\omega(u),\qquad A=M_f .
+\]
+For \(0\le u\le\beta/2\) and \(0\le\Re z\le\beta-u\) we claim
+\begin{equation}\label{eq:strip-displacement}
+ |F_{AB}(z+u)-F_{AB}(z)|\le 2\sqrt{D_A(u)} .
+\end{equation}
+Indeed, for \(\lambda_{kj}>0\) the two terms in the paired difference each cost at most
+\(p_j|A_{jk}B_{kj}|(1-e^{-u\lambda_{kj}})\).
+For the reverse transition this follows by writing its exponential with \(\beta-z-u\) in place of \(z\) and using self-adjointness. Apply Cauchy--Schwarz, using \(\sum_{j,k}p_j|B_{kj}|^2\le1\) and \(1-e^{-u\lambda}\le1-e^{-(\beta-u)\lambda}\) for \(\lambda>0\).
+
+\paragraph{From a grid to an interior line.}\label{sec:strip-rectangle}
+Here is the scalar estimate we will also use for longer products. Suppose \(f\) is analytic and bounded by \(M>0\) on \(0<\Re z<2D\), and \(0<u\le D\). If \(|f|\le M e^{-\xi}\) on the real interval \([u/2,u/2+D]\), \(\xi\ge0\), then for \(|t|\le T\),
+\begin{equation}\label{eq:rectangle}
+ |f(u+it)|\le M e^{-g u \xi},\qquad
+ g=\frac{\sinh(\pi/D)}{D\sinh(\pi(T+1)/D)}>0 .
+\end{equation}
+Take a rectangle with this interval as base and height \(T+1\). On it the harmonic function
+\[
+ p(v,w)=\sin\!\left(\frac{\pi(v-u/2)}D\right)
+    \frac{\sinh(\pi(T+1-w)/D)}{\sinh(\pi(T+1)/D)}
+\]
+vanishes on the sides and top and lies in \([0,1]\) on the base. The maximum principle gives \(\log(|f(v+iw)|/M)\le-\xi p(v,w)\). At \(v=u\), \(\sin(\pi u/(2D))\ge u/D\). Reflect the rectangle for negative \(t\). This proves \eqref{eq:rectangle}.
+
+It suffices to know \(|f|\le M e^{-2\xi}\) at the interior real grid points when \(\xi\ge1\) and \(16\Delta\le u e^{-\xi}\). For each base point \(v\), its disk of radius \(u/4\) is inside the strip. Schwarz's lemma applied to \(f-f(v)\) bounds the difference to the grid point immediately below \(v\) by \(8M\Delta/u\). Adding \(M e^{-2\xi}\) gives at most \(M e^{-\xi}\).
+
+\paragraph{A two-point comparison.}\label{sec:two-point-bound}
+For the difference on the two lattices take \(D=\beta/2\), \(T=2H\), \(M=2\) and \(\xi=c_m x^\kappa/4\), where \(x=\log(L/a)\). Round \(x^{-\kappa/4}\) up to a multiple \(u\) of \(\Delta\). Since \(\Delta\le e^{-x/128}\), the grid condition holds eventually and \(u\asymp x^{-\kappa/4}\). The bound \eqref{eq:euclidean-comparison} is eventually at most \(M e^{-2\xi}\). Apply \eqref{eq:rectangle}, then remove \(u\) by \eqref{eq:strip-displacement} on each lattice. This yields
+\begin{equation}\label{eq:two-point-rate}
+ \sup_{|t|\le 2H}|F_{AB,a}(it)-F_{AB,h}(it)|
+ \le 4\sqrt{\omega(u)}+2e^{-g u \xi}
+ \le C_H e^{-c_H(\log x)^\kappa}.
+\end{equation}
+The loss of one logarithm comes from the short-time modulus at \(u\). The estimate controls the imaginary as well as the real part of the correlation.
+
+\subsection{The two ends of an ordered product}\label{sec:ordered-ends}
+
+For a longer product an estimate on \(A\) acting on the thermal state need not control \(A\) acting after other operators. We will control a whole sequence of insertions at each end. The part in the middle will enter only by its operator norm.
+
+\paragraph{Signed gaps.}\label{sec:signed-gaps}
+Work on the Hilbert space of Hilbert--Schmidt operators on the physical space, with \(\langle X,Y\rangle=\Tr(X^*Y)\). Equivalently these are square-summable columns in the energy basis. Write \(\Omega=Z_r^{-1/2}e^{-\beta H_r/2}\), a unit vector, and let \(A_j=A_{j,r}\) act by left multiplication. On matrix units \(|\phi_j\rangle\langle\phi_k|\) let \(\mathcal L\) have eigenvalue \(E_j-E_k\). Thus
+\[
+ \mathsf U(t)X=e^{-it\mathcal L}X=e^{-itH_r}X e^{itH_r},
+ \qquad \mathsf U(t)\Omega=\Omega .
+\]
+Moving the outer unitaries onto \(\Omega\) in \eqref{eq:CT} and combining successive ones gives, for \(m\ge1\),
+\begin{equation}\label{eq:ordered-gaps}
+ \mathcal C_r(\mathbf t)
+ =\langle\Omega,A_1\mathsf U(d_1)A_2\cdots
+             \mathsf U(d_{m-1}) A_m\Omega\rangle,\qquad d_j=t_j-t_{j+1}.
+\end{equation}
+In particular, for three loops the expression is
+\(\langle\mathsf U(-d_1)A_1\Omega,A_2\mathsf U(d_2)A_3\Omega\rangle\).
+The two vectors can be approximated together, leaving \(A_2\) in place. Both signs of every gap are allowed.
+
+\paragraph{Domains and reflected products.}\label{sec:reflected-products}
+Fix \(m\ge2\). Choose \(D>0\) so that \(4mD<\beta\) and \(2D\) is a grid time on every sufficiently fine common grid. For instance, use one step at a sufficiently large fixed level for \(2D\). Every finer time subdivision contains that step. For \(1\le k\le m\) consider
+\[
+ v=B_1e^{-s'_1\mathcal L}B_2\cdots e^{-s'_{k-1}\mathcal L} B_k\Omega,
+ \qquad \sigma=\sum_{j<k}s'_j ,
+\]
+where each \(B_j\) is a loop multiplier and each \(s'_j\) is a common grid time in \([0,2D]\). These Euclidean evolutions can be unbounded, since energy differences have both signs. To check their domains put \(X=B_1 e^{-s'_1 H_r} B_2\cdots e^{-s'_{k-1} H_r} B_k\). For \(0\le y\le 2D\),
+\begin{equation}\label{eq:word-domain}
+ e^{-y\mathcal L}v
+ =Z_r^{-1/2} e^{-y H_r} X e^{-(\beta/2-\sigma-y)H_r}.
+\end{equation}
+Indeed the rightmost heat time is strictly positive, so its columns have summable squared norms. All preceding factors are contractions. Multiplying a matrix entry by \(e^{-y(E_j-E_k)}\) gives exactly the indicated action on its row and column. The same argument starting at the right applies at every intermediate step.
+
+The scalar \(g_v(y)=\langle v,e^{-y\mathcal L}v\rangle\) is therefore
+\begin{equation}\label{eq:word-reflection}
+ g_v(y)=Z_r^{-1}\Tr\!\left(e^{-(\beta-2\sigma-y)H_r}
+                   X^*e^{-yH_r}X\right).
+\end{equation}
+At a grid time the two lists of multipliers in \eqref{eq:euclidean-product} are \(B_k,\ldots,B_1\) followed by \(B_1,\ldots,B_k\), with the first gaps reversed and central gap \(y\). More generally the inner product of any two such Euclidean vectors, each possibly preceded by one more heat evolution of duration at most \(2D\), reads one list backwards from the origin and the other forwards. The sum of the two durations is at most \(4mD<\beta\). This follows by multiplying the two expressions in \eqref{eq:word-domain} and combining the two outer heat factors in the trace. In particular, taking both vectors equal gives
+\[
+ \|e^{-y\mathcal L}v\|\le1\qquad (0\le y\le 2D,\ y\text{ on the grid})
+\]
+since every factor has modulus at most one under the Euclidean probability law.
+
+\paragraph{Moving one half of the product.}\label{sec:word-increment}
+Increasing the central gap in \eqref{eq:word-reflection} from zero to \(u\) shifts just the second list by \(u\) under the same law. Telescope those \(k\) bounded factors and apply Proposition~\ref{prop:increments} at their respective starting slices. Thus \(|g_v(u)-g_v(0)|\le k\omega(u)\). For \(0<u\le D\) on the grid with \(2u\le u_0\), self-adjointness gives
+\begin{equation}\label{eq:word-displacement}
+ \|v-e^{-u\mathcal L}v\|^2
+ =g_v(0)-2g_v(u)+g_v(2u)
+ \le 2k\omega(u)+k\omega(2u).
+\end{equation}
+Unitarity gives the same error on replacing \(\mathsf U(t)v\) by \(e^{-(u+it)\mathcal L}v\) for any real \(t\). This argument uses up to \(2m\) factors on one lattice. We will compare at most \(m\) factors between lattices.
+
+Finally, \(v\) and \(e^{-2D\mathcal L}v\) both have norm at most one. On \(0<\Re z<2D\), each entry of \(e^{-z\mathcal L}v\) is bounded in absolute value by the sum of the absolute values of the corresponding entries at \(0\) and \(2D\). Hence \(\|e^{-z\mathcal L}v\|\le2\). Pairing with any fixed vector gives a holomorphic function by the summable majorant obtained from Cauchy--Schwarz.
+
+\subsection{A common approximation by Euclidean samples}\label{sec:common-samples}
+
+We need coefficients chosen before either Hilbert space or end vector. Otherwise a comparison of the scalar grid values would not suffice. The next lemma constructs such coefficients by first considering all bounded analytic functions in a strip.
+
+\begin{lemma}[Common Euclidean samples]\label{lem:common-samples}
+For all sufficiently large integers \(N\) with \(N\Delta\le\min(D/6,1)\), there are \(N\) common grid times \(y_j\in[D/3,2D/3]\) separated by at least \(D/(6N)\). For each \(|t|\le 2H\) there are complex coefficients \(c_j(t)\) such that
+\begin{equation}\label{eq:endpoint-samples}
+ \begin{aligned}
+ \sum_{j=1}^N |c_j(t)|&\le e^{41N},\\
+ \left\|\mathsf U(t)v-\sum_{j=1}^N c_j(t)e^{-y_j\mathcal L}v\right\|
+    &\le C e^{-c(\log N)^\kappa}=:\eta_N .
+ \end{aligned}
+\end{equation}
+The same nodes and coefficients work for every end vector of \secref{sec:ordered-ends} on both lattices, uniformly in its previous Euclidean gaps.
+\end{lemma}
+
+\begin{proof}
+Put \(\rho=D/32\) and round \(D/3+jD/(3N)\), \(1\le j\le N\), down to the grid. The rounding error is less than \(\Delta\). The nodes are in the stated interval and satisfy \(|y_i-y_j|\ge |i-j|D/(6N)\).
+
+\paragraph{Small values at the nodes.}\label{sec:sample-disk}
+Let \(f\) be analytic and bounded by \(M\) on \(0<\Re z<2D\). First assume \(|f(y_j)|\le M e^{-38N}\) for every \(j\). We claim that
+\[
+ |f(z)|\le 3M(7/8)^N \qquad (|z-16\rho|\le\rho).
+\]
+All nodes are within \(6\rho\) of the center. On the disk of radius \(15\rho\) the \(i\)-th Lagrange cardinal polynomial satisfies
+\[
+ \left|\prod_{j\ne i}\frac{z-y_j}{y_i-y_j}\right|
+ \le\prod_{j\ne i}\frac{18N}{|i-j|}
+ \le\left(\frac{(18N)^N}{N!}\right)^2\le e^{36N}.
+\]
+For the second inequality complete the two products on opposite sides of \(i\) up to \(N\), then use the exponential series. Thus the interpolating polynomial has modulus at most \(N M e^{-2N}\le M e^{-N}\). Subtract it from \(f\) and divide out all \(N\) zeros. On the outer circle each divisor has modulus at least \(8\rho\), while on the inner disk each has modulus at most \(7\rho\). The maximum principle bounds the remainder there by \(2M(7/8)^N\). Adding back the interpolant proves the claim.
+
+\paragraph{Reaching a point near the boundary.}\label{sec:sample-propagation}
+For \(|t|\le2H\) set \(z_0=16\rho+it\). On the disk \(|z-z_0|\le\rho/2\) we have
+\[
+ |f(z)|\le 3M e^{-\alpha N}
+\]
+with \(\alpha>0\) fixed by \(D,H\). Indeed, for each such \(z\) take the real interval of length \(\rho\) centered at \(\Re z\). It lies in the small disk just treated. Translate \eqref{eq:rectangle} horizontally and use width parameter \(\rho\), evaluation abscissa \(\rho\) in the translated coordinates, height parameter \(2H+\rho\) and \(\xi=N\log(8/7)\). The translated strip lies inside the original strip.
+
+For \(0<u\le\rho\), put \(R=16\rho-u/2\) and \(l=\lfloor\alpha N/32\rfloor\). The closed disk of radius \(R\) about \(z_0\) is interior to the strip. On the annulus of radii \(\rho/2,R\) apply the maximum principle to \(f(z)(R/(z-z_0))^l\). On the inner circle the extra factor costs at most \(32^l\le e^{\alpha N}\). Since \(l\ge\alpha N/64\) for large \(N\), at distance \(16\rho-u\) we obtain
+\begin{equation}\label{eq:sample-smallness}
+ |f(u+it)|\le 3M\left(\frac{16\rho-u}{16\rho-u/2}\right)^l
+       \le 3M e^{-c_*Nu}
+\end{equation}
+with \(c_*>0\) independent of \(N,\Delta,u,t\).
+
+\paragraph{Choosing the coefficients.}\label{sec:sample-extension}
+Write \(A=e^{38N}\), \(\varepsilon=3e^{-c_*Nu}\), and let \(S_D\) denote the open strip. On the graph
+\[
+ \big\{\big(f,(A f(y_j))_{j=1}^N\big): f\text{ bounded and analytic on }S_D\big\}
+ \ \subset\ C_b(S_D)\times\mathbb C^N
+\]
+use the maximum of the two supremum norms. Evaluation at \(u+it\) has norm at most \(\varepsilon\) on this graph. Indeed for a graph element of norm \(M\), the sample bounds assumed above are automatic. Extend the functional to the product space by complex Hahn--Banach with the same norm bound. If the extension is \(\Lambda\), put \(c_j(t)=\Lambda(0,A e_j)\), with \(e_j\) the coordinate vectors. By linearity, for every bounded analytic \(f\),
+\[
+ \left|f(u+it)-\sum_j c_j(t) f(y_j)\right|
+   =|\Lambda(f,0)|\le\varepsilon\|f\|_\infty,\qquad
+ \sum_j |c_j(t)|\le N\varepsilon A\le e^{41N}.
+\]
+The smallness assumption at the nodes has disappeared.
+
+\paragraph{Returning to vectors.}\label{sec:sample-vectors}
+Take \(f(z)=\langle w,e^{-z\mathcal L}v\rangle\), bounded by \(2\|w\|\). Testing with the vector error itself gives
+\[
+ \left\|e^{-(u+it)\mathcal L}v-\sum_j c_j(t)e^{-y_j\mathcal L}v\right\|
+ \le 6e^{-c_*Nu}.
+\]
+Round \(N^{-1/2}\) up to a grid time \(u\) before choosing the coefficients. Since \(N\Delta\le1\), we have \(N^{-1/2}\le u\le2N^{-1/2}\), so \(u\le\rho\) and \(2u\le u_0\) eventually. The last bound decays at least as fast as \(6e^{-c_*\sqrt N}\). Also \(\log(\beta/(2u))\ge(\log N)/4\) eventually. Removing \(u\) by \eqref{eq:word-displacement} proves \eqref{eq:endpoint-samples}.
+\end{proof}
+
+\subsection{Replacing two outer insertions at a time}\label{sec:paired-comparison}
+
+At each stage consider an inner product with a Euclidean list at each end and an ordered product of real-time factors in the middle. The total number of loop insertions is still \(m\). Initially both lists are empty and their vectors are \(\Omega\). When the middle contains at least two insertions, move its first loop and the adjacent unitary to the left and let its last loop and adjacent unitary act on the right. The scalar takes the form
+\[
+ \left\langle \mathsf U(-d_L)v_L,\,Y\mathsf U(d_R)v_R\right\rangle,
+ \qquad \|Y\|\le1,\qquad |d_L|,|d_R|\le2H ,
+\]
+where \(v_L,v_R\) have the form used in Lemma~\ref{lem:common-samples}. The left list is read in reverse order because the inner product is conjugate linear in its first variable. When two insertions remain, split their single gap \(t_j-t_{j+1}\) at time zero, taking \(d_L=t_j\), \(d_R=-t_{j+1}\) and \(Y=1\).
+
+Apply \eqref{eq:endpoint-samples} at both ends with \(N\) nodes. Before expanding either sum, the error at one mesh is at most
+\(\eta_N+(1+\eta_N)\eta_N\), since the original vectors have norm at most one. Now expand. The coefficient of the pair \(i,j\) is \(\overline{c_i(-d_L)}c_j(d_R)\). Its absolute sum over both indices is at most \(e^{82N}\). In every term, the two outer loops have joined the Euclidean lists with gaps in \([D/3,2D/3]\). The order of the remaining factors is unchanged.
+
+After \(q=\lfloor m/2\rfloor\) rounds the middle is empty or contains one loop. In the latter case put that loop at the origin, keeping the sampled gaps on both sides. For example, with three loops each resulting term before weighting is
+\[
+ \langle e^{-y_i\mathcal L}A_1\Omega,\, A_2 e^{-y_j\mathcal L}A_3\Omega\rangle
+ = \E_r\!\left[f_{1,r}(U_{-y_i}) f_{2,r}(U_0) f_{3,r}(U_{y_j})\right].
+\]
+In either case \secref{sec:reflected-products} gives a Euclidean expectation with exactly \(m\) insertions. Thus \eqref{eq:euclidean-comparison} bounds the difference between lattices for each final term. With degrees \(N_1,\ldots,N_q\) from the outside in, and all \(\eta_{N_j}\le1\), we obtain
+\begin{equation}\label{eq:sample-total}
+ |\mathcal C_a(\mathbf t)-\mathcal C_h(\mathbf t)|
+ \le 6\sum_{j=1}^q \exp\!\left(82\sum_{i<j} N_i\right)\eta_{N_j}
+       +\exp\!\left(82\sum_{i=1}^q N_i\right)\epsilon_a .
+\end{equation}
+The factor six covers both lattices. Each new approximation error is multiplied only by the coefficient sums of earlier rounds. Expanding the two ends separately before estimating the error would lose this property.
+
+\paragraph{Choosing the degrees from the inside out.}\label{sec:sample-degrees}
+For \(q\ge1\), choose
+\[
+ N_q=\lfloor x^{\kappa/2}\rfloor,\qquad
+ N_{j-1}=\lfloor(\log N_j)^{\kappa/2}\rfloor\quad (j=q,\ldots,2).
+\]
+For fixed \(q\), every degree tends to infinity. Eventually the largest is \(N_q\), so \(N_j\Delta\le\min(D/6,1)\) by exponential decay of the grid spacing. The amplification of \(\epsilon_a\) is harmless since \(\sum_i N_i\le q x^{\kappa/2}=o(x^\kappa)\). For \(j\ge2\) we have
+\[
+  \sum_{i<j}N_i\le q(\log N_j)^{\kappa/2}=o((\log N_j)^\kappa).
+\]
+Thus the right side of \eqref{eq:sample-total} is bounded by \(C\exp[-c(\log N_1)^\kappa]\). Since \(\log\lfloor y^{\kappa/2}\rfloor=(\kappa/2)\log y+o(1)\) as \(y\to\infty\), iteration gives \(\log N_1\asymp\log^{\circ q}x\). Recalling \(x=\log(L/a)\) proves the comparison with every finer mesh in \eqref{eq:RT}. For \(q=0\) the equal-time bound suffices.
+
+\paragraph{A direct scalar alternative.}\label{sec:scalar-alternative}
+One can also perform the induction without coefficients. Suppose the comparison for a shorter middle product, uniformly in its two Euclidean lists, is \(C e^{-c X^\kappa}\). On each lattice consider
+\[
+  (z,w)\longmapsto
+  \langle e^{-\bar z\mathcal L}v_L,\,Y e^{-w\mathcal L}v_R\rangle .
+\]
+The difference is separately analytic and bounded by eight on the product of strips. At two interior real grid arguments the shorter comparison applies. Take \(\xi=c X^\kappa/4\) and round \(X^{-\kappa/4}\) up to a grid time \(u\). As in \secref{sec:two-point-bound}, apply the grid version of \eqref{eq:rectangle} to the first variable for each grid value of the second. Keep the first variable at \(u+id_L\), inside the strip. Apply the same estimate to the second variable with \(\xi'=gu\xi/2\), which eventually satisfies \(1\le \xi'\le \xi\). The difference at \(u+id_L,u+id_R\) is at most \(8e^{-g^2u^2 \xi/2}\). Remove both regulators by \eqref{eq:word-displacement}. Since \(u^2 \xi\asymp X^{\kappa/2}\), the new comparison is \(C'e^{-c'(\log X)^\kappa}\). Starting from \eqref{eq:euclidean-comparison} with \(X=x\), each of the \(q\) steps replaces \(X\) by \(\log X\). The original grid remains sufficiently fine since \(X\le x\) at every step for large \(x\).
+
+\subsection{One limit for all real times}\label{sec:real-limit}
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:real-time}]
+The empty product gives the constant one. For \(m\ge1\), at fixed mesh the unitaries are strongly continuous by dominated convergence in the energy basis. Since they have norm one, successive application in \eqref{eq:ordered-gaps} gives joint continuity in the times and \(|\mathcal C_r|\le1\). The comparison just proved makes the sequence Cauchy at each tuple. Define \(\mathcal C_\infty\) by this pointwise limit, independently of any horizon. It is bounded by one.
+
+Fix \(H\) and \(n\ge n_0\). For each tuple in the box let \(n'\to\infty\) in the comparison, whose right side is independent of \(n'\) and the tuple. Taking the supremum gives the second bound in \eqref{eq:RT} with exactly the same constants. No summation of the iterated-logarithmic errors is required. The convergence is uniform on each box, so the limit is continuous everywhere. Stationarity and the diagonal identification now follow by passage to the limit in the finite-lattice identities of \secref{spatial-convergence}.
+\end{proof}

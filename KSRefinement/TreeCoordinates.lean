@@ -36,7 +36,7 @@ def step (x : Site) (i : Fin 3) : Site := x + Pi.single i 1
 
 @[simp] theorem step2 (a b c : ℤ) : step (point a b c) 2 = point a b (c+1) := by
   funext i
-  fin_cases i <;> norm_num [step,point,Pi.single_apply] <;> decide
+  fin_cases i <;> norm_num [step,point,Pi.single_apply]
 
 def grad (g : Site → ℝ) : Field := fun e => g (step e.1 e.2) - g e.1
 

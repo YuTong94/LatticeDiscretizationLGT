@@ -48,7 +48,7 @@ theorem factorized_sliceMass (hj : j ≤ i) (R : Flat.Radii (i-j)) (b c : ℝ) (
   by_cases hu : U ∈ support _ _ (width N j c)
   · rw [factorized,Set.indicator_of_mem hu,sliceMass,← mul_assoc,← Real.exp_add,
       sub_add_sub_cancel,sub_self,Real.exp_zero,one_mul]
-  rw [factorized,Set.indicator_of_not_mem hu,fiberReal,fiber_off ρ hj w hu,ENNReal.toReal_zero]
+  rw [factorized,Set.indicator_of_notMem hu,fiberReal,fiber_off ρ hj w hu,ENNReal.toReal_zero]
 
 structure FiberExpansion (N T : ℕ) [NeZero N] [NeZero T] {i j : ℕ} (hj : j ≤ i)
     (R : Flat.Radii (i-j)) (m : ℕ) (μ ρ : ℝ) (v : ℕ → Jets) (b c z D V H : ℝ) where

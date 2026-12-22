@@ -54,7 +54,6 @@ theorem propagate_step (S : Block.Schedule) (hj : j < R.J) (v : R.Conn (j+1)) :
   have hl := (R.stride j hj).1.le
   have h₀ := interpolate_angular S n hl (R.spacing (j+1) • v)
   have h₁ := congrArg ((R.side (j+1)) • ·) h₀
-  dsimp only at h₁
   rw [map_smul,smul_smul,spacing,mul_inv_cancel₀ (R.side_pos _).ne',
     one_smul,smul_smul,mul_comm (R.side (j+1))] at h₁
   rw [show R.side j = (2:ℝ)^(R.Delta j) * R.side (j+1) from (R.L (j+1)).side_mul hl]

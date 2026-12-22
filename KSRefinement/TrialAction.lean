@@ -97,9 +97,8 @@ theorem sensitivity (hm : 0 < μ) (hr : 0 < ρ) (i : ℕ)
   rw [logDensity,logDensity,neg_sub_neg,abs_sub_comm]
   refine (action_change hm hr (nonneg N i) U v w h).trans_eq ?_
   have hn : 0 < (N:ℝ) := Nat.cast_pos.mpr (NeZero.pos N)
-  rw [show (4:ℝ)*level N i = ((4:ℕ):ℝ)*level N i by norm_num,exp_nat_mul,mesh,volumeCost]
+  rw [show (4:ℝ)*level N i = ((4:ℕ):ℝ)*level N i by norm_num,exp_natCast_mul,mesh,volumeCost]
   push_cast
   field_simp
-  ring
 
 end KS.Trial

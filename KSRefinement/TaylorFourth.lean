@@ -41,13 +41,13 @@ def thirdTerm (f : E → F) (x : E) :=
 
 theorem secondTerm_scale (f : E → F) (x : E) (t : ℝ) :
     secondTerm f (t • x) = t^2 • secondTerm f x := by
-  simp only [secondTerm,map_smul,ContinuousLinearMap.smul_apply,smul_smul,sq]
+  simp only [secondTerm,map_smul,_root_.smul_apply,smul_smul,sq]
   congr 1
   ring
 
 theorem thirdTerm_scale (f : E → F) (x : E) (t : ℝ) :
     thirdTerm f (t • x) = t^3 • thirdTerm f x := by
-  simp only [thirdTerm,secondTerm_scale,ContinuousLinearMap.smul_apply,map_smul,smul_smul]
+  simp only [thirdTerm,secondTerm_scale,_root_.smul_apply,map_smul,smul_smul]
   congr 1
   ring
 
@@ -58,8 +58,8 @@ theorem fourth_ray {t : ℝ} (hf : DifferentiableAt ℝ f (t • x)) (hs : IsSym
   rw [one_smul] at hv
   have hd := ((residual_deriv hf hs).comp_hasDerivAt t hv).sub
     (((hasDerivAt_id' t).pow 3).smul_const (thirdTerm f x))
-  convert hd using 1
-  simp only [residual,secondTerm_scale,ContinuousLinearMap.sub_apply,ContinuousLinearMap.smul_apply,
+  convert! hd using 1
+  simp only [residual,secondTerm_scale,_root_.sub_apply,_root_.smul_apply,
     thirdTerm,smul_smul]
   norm_num
   ring_nf

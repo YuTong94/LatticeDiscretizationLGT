@@ -30,7 +30,7 @@ theorem tilt_majorant (k : ℕ) : Subexponential (tiltSize k) := by
 def coarseSize (i : ℕ) : ℝ := Fintype.card (Point (i+1) (i+1))
 
 theorem coarse_majorant : Subexponential coarseSize := by
-  simpa only [coarseSize,sites,pow_zero,mul_one] using sites_majorant 0
+  simpa only [coarseSize,sites,pow_zero,mul_one] using! sites_majorant 0
 
 def cubeTilt (m j i : ℕ) (p : CubeData i k) := Q.tilt m (cubeInput i p.1) j p.2
 

@@ -19,7 +19,7 @@ theorem place {r : ℕ} (hr : 0 < r) (a : Phase) (w : Site) :
   intro i
   let p := w i - (r:ℤ)*(4*(a i).val)
   have hp : (0:ℤ) < 8*r := by positivity
-  have hh : p % (8*r) + 8*r*u i = p := Int.emod_add_ediv _ _
+  have hh : p % (8*r) + 8*r*u i = p := Int.emod_add_mul_ediv _ _
   have hl := Int.emod_nonneg p hp.ne'
   have hu := Int.emod_lt_of_pos p hp
   simp only [Pi.smul_apply,origin_apply]

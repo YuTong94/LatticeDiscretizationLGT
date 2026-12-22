@@ -37,20 +37,20 @@ variable [NeZero N] [NeZero T]
 theorem inside_cover (h : EvenSizes N T) (e : Bond N T) :
     inside P e ∨ inside P (sendLink P e) := by
   by_cases hi : e.2 = P.dir
-  · simp only [inside,sendLink,depth,if_pos hi,side_flip _ h]
+  · simp only [inside,sendLink,depth,ite_eq_left hi,side_flip _ h]
     cases side P e.1 <;> simp
-  simp only [inside,sendLink,depth,if_neg hi]
+  simp only [inside,sendLink,depth,ite_eq_right hi]
   exact closed_cover P h _
 
 theorem bond_boundary (h : EvenSizes N T) {e : Bond N T}
     (hl : inside P e) (hr : inside P (sendLink P e)) :
     sendLink P e = e ∧ e.2 ≠ P.dir := by
   by_cases hi : e.2 = P.dir
-  · simp only [inside,sendLink,depth,if_pos hi,side_flip _ h] at hl hr
+  · simp only [inside,sendLink,depth,ite_eq_left hi,side_flip _ h] at hl hr
     simp [hl] at hr
-  simp only [inside,sendLink,depth,if_neg hi] at hl hr
+  simp only [inside,sendLink,depth,ite_eq_right hi] at hl hr
   refine ⟨?_,hi⟩
-  rw [sendLink,depth,if_neg hi,closed_fixed _ h hl hr]
+  rw [sendLink,depth,ite_eq_right hi,closed_fixed _ h hl hr]
 
 def bondCut (h : EvenSizes N T) : RP.Cut (Bond N T) where
   σ := sendLink P
@@ -73,8 +73,8 @@ theorem point_step (x : Site) : P.point (step x P.dir) = P.box 1 x := by
   funext i
   rw [Plane.point_apply,Plane.box_apply]
   by_cases hi : i = P.dir
-  · subst i; rw [if_pos rfl,if_pos rfl,step_dir]; ring
-  rw [if_neg hi,if_neg hi,step_other _ hi]
+  · subst i; rw [ite_eq_left rfl,ite_eq_left rfl,step_dir]; ring
+  rw [ite_eq_right hi,ite_eq_right hi,step_other _ hi]
 
 omit [NeZero N] [NeZero T] in
 theorem onGrid_apply (U : SpaceTime N T) (x : Point N T) (i : Fin 3) :
@@ -83,9 +83,9 @@ theorem onGrid_apply (U : SpaceTime N T) (x : Point N T) (i : Fin 3) :
   rw [Plane.onGrid,sample,oriented_pack,Plane.reflect_apply]
   by_cases hi : i = P.dir
   · subst i
-    rw [if_pos rfl,if_pos rfl,point_step]
+    rw [ite_eq_left rfl,ite_eq_left rfl,point_step]
     rfl
-  rw [if_neg hi,if_neg hi,point_box]
+  rw [ite_eq_right hi,ite_eq_right hi,point_box]
   rfl
 
 theorem grid_action (h : EvenSizes N T) : (gridMirror P h).θ = P.onGrid := by
@@ -96,7 +96,7 @@ theorem grid_action (h : EvenSizes N T) : (gridMirror P h).θ = P.onGrid := by
   rcases e with ⟨x,i⟩
   by_cases hi : i = P.dir <;>
     simp only [RP.Cut.reflect,RP.Cut.flip,bondCut,chart,sendLink,depth,onGrid_apply,hi,
-      if_true,if_false]
+      ite_true,ite_false]
 
 theorem grid_rel (h : EvenSizes N T) (hs : 4 ≤ Grid.length N T P.dir)
     (U V : SpaceTime N T) (hr : (gridMirror P h).rel U V) :
@@ -106,9 +106,9 @@ theorem grid_rel (h : EvenSizes N T) (hs : 4 ≤ Grid.length N T P.dir)
   change inside P (project N T x,i)
   by_cases hi : i = P.dir
   · subst i
-    simp only [inside,if_true]
+    simp only [inside,ite_true]
     exact zone_normal P h hs hx hy
-  simp only [inside,if_neg hi]
+  simp only [inside,ite_eq_right hi]
   exact zone_closed P h hx
 
 end KS.Torus

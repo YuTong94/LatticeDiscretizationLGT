@@ -22,8 +22,8 @@ private theorem cell_bound (hM : 0 < M) (hN : 0 < N) (x u : ℤ) (hu : u.natAbs 
   let X := (M:ℤ)*x+u
   have he : ((M:ℤ)*N) * (X / ((M:ℤ)*N) - x / N) =
       (M:ℤ)*(x % N) + u - X % ((M:ℤ)*N) := by
-    have hs := Int.ediv_add_emod X ((M:ℤ)*N)
-    have hr := Int.ediv_add_emod x (N:ℤ)
+    have hs := Int.mul_ediv_add_emod X ((M:ℤ)*N)
+    have hr := Int.mul_ediv_add_emod x (N:ℤ)
     unfold X at *
     linear_combination hs - (M:ℤ)*hr
   have hr := mul_lt_mul_of_pos_left (Int.emod_lt_of_pos x hn) hm

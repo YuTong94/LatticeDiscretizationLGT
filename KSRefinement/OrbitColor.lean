@@ -43,7 +43,7 @@ theorem fill_color (H : PartialOrbit hA p n) (h : Correction hA hp hl q d y)
     (he : F.atRatio = fillOrbit A hl d y) (hm : Interaction.Matched hF d)
     (r : ℕ) : ColorInvariant μ (F.atRatio r) := by
   induction r using Nat.strong_induction_on with
-  | h r ih =>
+  | ind r ih =>
     intro e z a U
     by_cases hx : r = 0 ∨ e ≠ d
     · have ht : SameTensor Cover.radius S.μ μ (A.atRatio r e) (F.atRatio r e) := by

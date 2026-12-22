@@ -38,7 +38,7 @@ theorem shift_small (hr : 0 < s) :
   obtain ⟨h₁,h₂⟩ := lt_min_iff.mp hy
   have hu := Q.cube_near i ((norm_fst_le y).trans h₁.le)
   have hv := (norm_snd_le y).trans_lt h₂
-  letI := fineMetric (i+1) (i+1) k
+  let := fineMetric (i+1) (i+1) k
   have he := (Q.center_control hu m).2.inverse_size Q.d.window
     ((trimBox_strict Q.P.cutoff y.2).trans Q.P.top.room)
   apply he.trans_lt
@@ -58,7 +58,7 @@ theorem inverse_equation (hx : ‖z.1‖ < Q.P.σ/2/12) (hw : ‖z.2‖ < Q.P.u/
 
 theorem shift_selected (hx : ‖z.1‖ < Q.P.σ/2/12) (hw : ‖z.2‖ < Q.P.u/2) (m : ℕ) :
     Selected (Q.inverseEquation m i) (Q.cubeShift m i) z := by
-  letI := fineMetric (i+1) (i+1) k
+  let := fineMetric (i+1) (i+1) k
   right
   have h₀ : ‖Q.cubeShift m i z‖ < Q.d.domain :=
     (Q.shift_inside (Q.cube_near i hx.le) m z.2).trans (Q.inner_lt.trans Q.domain_lt)
@@ -78,7 +78,7 @@ theorem shift_derivative (hx : ‖z.1‖ < Q.P.σ/2/12) (hw : ‖z.2‖ < Q.P.u/
     (h₁ : ‖z‖ ≤ 1) (h₂ : ‖Q.cubeShift m i z‖ ≤ 1)
     (hf : AtBound (n+1) (Q.cubeForward m i) (z.1,Q.cubeShift m i z) C) :
     AtBound (n+1) (Q.cubeShift m i) z (shiftCost (n+1) C Q.d.inverse) := by
-  letI := fineMetric (i+1) (i+1) k
+  let := fineMetric (i+1) (i+1) k
   let v := Q.cubeShift m i z
   let M := Q.cubeJacobian m i (z.1,v)
   let T := (Matrix.toLin' M⁻¹).toContinuousLinearMap

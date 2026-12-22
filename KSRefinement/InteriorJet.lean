@@ -81,7 +81,6 @@ theorem local_dir (hd : 0 < δ) (hb : 0 ≤ B) (hx : ‖x‖+δ < R) (hu : ‖u�
   rw [KernelCost.weight,he2]
   change 2 * (a.size * e^2) / (δ*e) + B*(δ*e) = (2*a.size/δ+B*δ)*e
   field_simp
-  ring
 
 theorem interior_jet (n : ℕ) (hr : r < R) (a : KernelCost) (hb : 0 ≤ B) :
     ∃ b : KernelCost, ∀ (E Z : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]

@@ -13,7 +13,7 @@ variable {N T n i j l k : ℕ} [NeZero N] [NeZero T] {R : Route N T n k}
   {S : Block.Schedule} {A : Block.Interaction S} {hA : A.Regular} {ρ : ℝ}
 open Box MeasureTheory
 variable {x y : R.Inputs}
-open Spatial Finset Averaging SpatialHeat Maximal
+open Spatial Finset Averaging SpatialHeat KS.Maximal
 variable {h : Kernels hA k ρ} {m : ℕ} {η α u b : ℝ} {e : R.Readout j}
 variable {f : R.Readout j} {a₁ a₂ : List (R.Plane j)}
 variable {w : R.Fields} {C D : ℝ}

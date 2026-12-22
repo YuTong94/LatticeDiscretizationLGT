@@ -59,7 +59,6 @@ theorem fine_sum (s : Finset (Fin R.J)) (ha' : α < 1)
   apply (div_le_div_of_nonneg_right hi hu.le).trans_eq
   rw [rpow_sub hu,rpow_one,rpow_neg hu.le]
   field_simp
-  ring
 
 omit [NeZero T] in
 theorem coarse_sum (s : Finset (Fin R.J)) (ha : 0 < α)

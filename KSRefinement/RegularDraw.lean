@@ -49,7 +49,7 @@ theorem regular_draw (hm : Bounded (Function.uncurry V))
     exact ⟨hp',(ho y).sample hb hp' (hF' y)⟩
   · intro y z h
     have hy := hi y (image_box (hw y) ht hr h)
-    exact ⟨hy,fun x => if_pos (show (z,x).1 ∈ F y ⁻¹' s y from hy)⟩
+    exact ⟨hy,fun x => ite_eq_left (show (z,x).1 ∈ F y ⁻¹' s y from hy)⟩
 
 theorem history_inside {G r : ℝ} (hG : 0 < G) (hr : 0 < r)
     (hs : r^(1/200:ℝ) ≤ c/2 * G^(-1/100:ℝ)) :

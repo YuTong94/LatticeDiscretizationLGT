@@ -21,7 +21,7 @@ theorem half_ceiling (ht : 0 < t)
     B.k t U V ≤ exp (fee D N) * (B.S (t/2) 1 U).re := by
   have hp := half_pos ht
   rw [B.half_kernel ht,B.action_real hp]
-  simp only [ContinuousMap.one_apply,Complex.one_re,mul_one]
+  simp only [_root_.one_apply,Complex.one_re,mul_one]
   rw [← integral_const_mul]
   have hi := (B.continuous_row (t/2) U).integrable_of_hasCompactSupport (μ := spatialHaar N)
     (HasCompactSupport.of_compactSpace _)
@@ -73,7 +73,7 @@ theorem rate_bounds (hg : 0 < G) (hl : 0 < L) (ht : 0 < τ) {z : ℝ} (hz : 0 < 
   constructor
   · calc
       _ ≤ 4 * (τ/(2*G*L^2) * z) := by unfold rate; gcongr; exact min_le_left _ _
-      _ = _ := by field_simp; ring
+      _ = _ := by field_simp
   calc
     _ ≤ 16*(1/(32*G*τ)*z)*(G*(τ/z)) := by unfold rate; gcongr; exact min_le_right _ _
     _ = _ := by field_simp; ring

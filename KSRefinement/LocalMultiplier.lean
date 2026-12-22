@@ -38,7 +38,7 @@ theorem local_base_force (k : ℕ) (he : 0 < ε) :
       positivity
     have ht := (hB.sub hV) a i h
     have hh := hl N T B V (hb.weaken (min_le_left ..)) (hv.weaken (min_le_left ..))
-      a (hi.recenter (add_le_add_left ht R) (min_le_left ..)) i
+      a (hi.recenter (add_le_add_right ht R) (min_le_left ..)) i
     rw [dist_comm (finePos N T k i)]
     exact hh.trans (mul_le_mul_of_nonneg_left (exp_le_exp.mpr (by linarith only [ht]))
       (by positivity))

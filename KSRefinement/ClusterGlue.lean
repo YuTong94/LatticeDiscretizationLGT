@@ -73,7 +73,7 @@ private theorem Bound.left (hf : Bound D μ f A) (hg : Bound D μ g B)
     (fun y => hg.mass j (y i))
   refine hh.inject _ h.injective (D.pin_nonneg _ _ _ _) fun x => ?_
   simp only [Distance.pin,Function.comp_apply,glue,abs_mul]
-  rw [if_pos (congrArg x he.symm)]
+  rw [ite_eq_left (congrArg x he.symm)]
   split
   · exact (mul_le_mul_of_nonneg_right (h.weight D hm x)
       (mul_nonneg (abs_nonneg (f (x ∘ u))) (abs_nonneg (g (x ∘ v))))).trans_eq (by ring)

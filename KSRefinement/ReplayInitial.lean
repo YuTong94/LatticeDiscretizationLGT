@@ -56,7 +56,7 @@ theorem replay_support (hc : 0 < c) :
   refine ⟨max y (max (level N j) (level N i₀)),fun i hd n hi hi' => ?_⟩
   obtain ⟨hy,hj,h₀⟩ := (max_le_iff.mp hd).imp id max_le_iff.mp
   have hb := hf i n hi hi' (level_reflect hj) hy
-  letI := ((p.model.lattice T).laws n).prob
+  let := ((p.model.lattice T).laws n).prob
   have hp := mass_of_rare hq (kept_measurable _ _ _ _ _ _ _) hb
   unfold replayLaw
   exact ⟨Model.replay_prob (M := p.model) (F := R.evolution.F) (ρ := p.G*p.L) hi hi' hp,

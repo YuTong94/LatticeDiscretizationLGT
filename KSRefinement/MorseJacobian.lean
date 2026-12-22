@@ -49,11 +49,11 @@ theorem forward_derivative (hv : ‖v‖ < a) (u : I → ℝ) :
   have hd := ((h.forward_smooth hv 1).differentiableAt (by simp)).hasFDerivAt
   have hs := ((h.root_smooth hv 1).differentiableAt (by simp)).hasFDerivAt
   ext i
-  have ha := HasFDerivAt.sum (u := univ) (fun j (_ : j ∈ univ) =>
+  have ha := HasFDerivAt.fun_sum (u := univ) (fun j (_ : j ∈ univ) =>
     (hasFDerivAt_pi'.mp hs (i,j)).mul (hasFDerivAt_apply j v))
   have he := DFunLike.congr_fun ((hasFDerivAt_pi'.mp hd i).unique ha) u
-  simp only [ContinuousLinearMap.sum_apply,ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.smul_apply,ContinuousLinearMap.comp_apply,ContinuousLinearMap.proj_apply,
+  simp only [_root_.sum_apply,_root_.add_apply,
+    _root_.smul_apply,ContinuousLinearMap.comp_apply,ContinuousLinearMap.proj_apply,
     smul_eq_mul,sum_add_distrib] at he
   rw [he,Pi.add_apply,Matrix.mulVec,Matrix.mulVec,dotProduct,dotProduct]
   exact congrArg (_ + ·) (sum_congr rfl fun j _ => mul_comm _ _)

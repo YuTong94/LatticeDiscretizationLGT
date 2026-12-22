@@ -37,9 +37,9 @@ theorem turn_time (e : Link N) (j : Fin 3) (W : Config N) :
   apply continuous_pi
   intro i
   by_cases he : (x,i) = e
-  · simp only [turn,if_pos he]
+  · simp only [turn,ite_eq_left he]
     exact (hc.subtype_mk _).mul continuous_const
-  simp only [turn,if_neg he]
+  simp only [turn,ite_eq_right he]
   exact continuous_const
 
 theorem diff_germ (h : f₁ =ᶠ[𝓝 W] f₂) (e : Link N) (j : Fin 3) :

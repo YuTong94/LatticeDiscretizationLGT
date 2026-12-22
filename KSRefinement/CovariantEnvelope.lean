@@ -41,7 +41,6 @@ theorem weighted_source {p z : ℝ} (hr : 0 ≤ r) (h₁ : r ≤ 1) (hp : r*p^2 
   have hs := mul_le_mul_of_nonneg_left h₁ (by positivity : 0 ≤ 2*S^2)
   have hm := mul_le_mul_of_nonneg_left he hr
   have hc := congrArg (fun t => 2*C^2*t) hl
-  dsimp only at hc
   linarith only [hs,hm,hc,hp]
 
 theorem profile_differential (ha : ‖X‖ ≤ A) (hb : ‖Y‖ ≤ B)

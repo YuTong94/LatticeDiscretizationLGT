@@ -54,8 +54,8 @@ theorem remaining_one (hj : j ≤ J) (h : ¬viable E j x) : remaining μ E j x =
     have hj' : j < J := hj
     have he (z : X ⟨j,hj'⟩) : remaining μ E j (update x ⟨j,hj'⟩ z) = 1 :=
       ih (by omega) (mt (viable_extend hj' z) h)
-    rw [remaining,dif_pos hj',refresh]
-    simp only [he,integral_const,measureReal_univ_eq_one,one_smul]
+    rw [remaining,dite_eq_left hj',refresh]
+    simp only [he,integral_const,probReal_univ,one_smul]
 
 theorem remaining_integral (hE : MeasurableSet E) (j : ℕ) :
     (∫ x, remaining μ E j x ∂Measure.pi μ) = (Measure.pi μ).real E := by

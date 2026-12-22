@@ -31,7 +31,7 @@ theorem block_dist (hs : 0 < s) (x y : Site) :
       Int.toNat_of_nonneg (Int.emod_nonneg _ hp.ne')
     rw [Cover.ancestor,h,Pi.sub_apply,Pi.sub_apply,
       show x i - y i + y i % (s:ℤ) = x i + s * -(y i / (s:ℤ)) by
-        have := Int.ediv_add_emod (y i) s
+        have := Int.mul_ediv_add_emod (y i) s
         linear_combination this]
     rw [Int.add_mul_ediv_left _ _ hp.ne']
     rfl
@@ -46,9 +46,9 @@ theorem block_diam (hs : 0 < s) (x : I → Component) :
     obtain ⟨j,_,hj⟩ := Finset.univ.exists_mem_eq_sup Finset.univ_nonempty
       (fun j => (blocks s).d (x i) (x j))
     rw [Distance.diam,h,hj]
-    exact (block_dist hs (x i).1.1 (x j).1.1).trans (add_le_add_right
+    exact (block_dist hs (x i).1.1 (x j).1.1).trans (add_le_add_left
       (div_le_div_of_nonneg_right (Nat.cast_le.mpr (cover.le_diam x i j)) (Nat.cast_nonneg s)) _)
-  haveI := not_nonempty_iff.mp hi
+  have := not_nonempty_iff.mp hi
   simp [Distance.diam]
 
 def boxCost (B l : ℕ) := (((5:ℝ)+2*B)^3 * 9)^l
@@ -90,7 +90,7 @@ def compress (hs : 0 < s) : Compressed (blocks s) I r (s:ℝ) where
     exact mul_le_mul_of_nonneg_right (box_cost _ _ _) h
   inside := by
     intro y x hx
-    refine (block_diam hs x).trans ((add_le_add_right
+    refine (block_diam hs x).trans ((add_le_add_left
       (div_le_div_of_nonneg_right (Nat.cast_le.mpr (P.reach y x hx)) (Nat.cast_nonneg s)) _).trans_eq ?_)
     push_cast
     ring

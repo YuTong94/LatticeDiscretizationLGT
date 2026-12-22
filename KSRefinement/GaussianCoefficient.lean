@@ -53,13 +53,13 @@ theorem coefficient_comparison (hc : Short c) (hs : 0 < s) (hp : 0 < p) (hu : p 
       |(rooted (2^k*s^m) c 0 - rooted (2^l*s^m) c 0) a b| ≤
         compareCost c p * ((s:ℝ)^(-p))^m *
         exp (-(exponent c * (1-4*p)) * (Cover.edgeRadius a + (Cover.edgeRadius b:ℝ))) := by
-    simpa only [sub_zero,Cover.edgeRadius] using rooted_comparison hc hs hp hu m k l 0 a b
+    simpa only [Pi.sub_apply,sub_zero,Cover.edgeRadius] using! rooted_comparison hc hs hp hu m k l 0 a b
   have hh := encode_mass hm.le hd
     (mul_nonneg (compareCost_nonneg hc.1 p) (pow_nonneg (Real.rpow_nonneg (Nat.cast_nonneg _) _) m))
     hF
   rw [cost_mul] at hh
   rw [norm_array]
-  simp only [lp.coeFn_sub,Pi.sub_apply,coefficient_apply,encode_sub]
+  simp only [FunLike.coe_sub,Pi.sub_apply,coefficient_apply,encode_sub]
   exact hh.bound
 
 def sequence (hc : Short c) (hs : 0 < s) (hm : 0 < μ) (hg : μ < exponent c)

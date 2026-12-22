@@ -68,9 +68,9 @@ theorem encode_square (a : Triple) :
     (4:ℝ) • dot (encode a) (encode a) = ∑ i, a i * a i := by
   apply ContinuousMap.ext
   intro t
-  rw [ContinuousMap.smul_apply,smul_eq_mul,dot_eq,real_inner_self_eq_norm_sq,encode_at,
-    ← Cube.color_square,ContinuousMap.sum_apply]
-  simp only [sq,ContinuousMap.mul_apply]
+  rw [_root_.smul_apply,smul_eq_mul,dot_eq,real_inner_self_eq_norm_sq,encode_at,
+    ← Cube.color_square,sum_apply]
+  simp only [sq,_root_.mul_apply]
 
 theorem encode_kinetic (a : Triple) :
     4 * mean (dot (encode a) (encode a)) = ∑ i, SlabTime.kinetic (a i) := by

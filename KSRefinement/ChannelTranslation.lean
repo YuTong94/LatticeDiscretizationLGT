@@ -50,7 +50,7 @@ theorem electric_move (hc : Short c) (hN : 0 < N) (z : Site) (b : Edge) (x : Sit
     simp only [field,base,Pi.add_apply,face_move hc.1 hN,integrate_move he]
   change endpoint N c (shift z b) (N • z+x) + resolve c (P (shift z b)) (N • z+x) =
     endpoint N c b x + resolve c (P b) x
-  rw [he,resolve,resolve,tsum_apply (ht _),tsum_apply (ht _)]
+  rw [he,resolve,resolve,Pi.tsum_apply (ht _),Pi.tsum_apply (ht _)]
   exact congrArg (_ + ·) (tsum_congr (fun n => term_move c hp n x))
 
 theorem channel_move (hc : Short c) (hN : 0 < N) (z : Site) (b : Edge)

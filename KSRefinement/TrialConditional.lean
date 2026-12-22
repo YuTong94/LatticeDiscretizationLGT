@@ -30,7 +30,7 @@ def backward (N T : ℕ) [NeZero N] [NeZero T] (hm : 0 < μ) (ρ : ℝ)
 
 instance backward_markov (hm : 0 < μ) :
     IsMarkovKernel (backward N T hm ρ i j b v) := by
-  letI := raw_finite N T hm ρ i b v
+  let := raw_finite N T hm ρ i b v
   unfold backward
   infer_instance
 
@@ -54,7 +54,7 @@ theorem backward_law (N T : ℕ) [NeZero N] [NeZero T] (hm : 0 < μ) (hr : 0 < �
       0 < (R.freeLaw (readB U) V b t E).real univ →
       (backward N T hm ρ i j b v U).map (readFine N T hj) =
         cond (R.freeLaw (readB U) V b t E) univ := by
-  letI := raw_finite N T hm ρ i b v
+  let := raw_finite N T hm ρ i b v
   have hs := support_measurable (N*2^j) (T*2^j) c
   have hh := (event_density (R := R) N T hm hr hj hb hc v).conditional_map
     (Binary.measurable_endpoint _ _ _ _) (readFine_continuous N T hj).measurable hs

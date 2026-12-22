@@ -76,7 +76,7 @@ theorem MatrixJet.implicit_bound {H : (J → ℝ) → Matrix J I ℝ}
     have hpos := (a.comp n (a.implicitCost V C n)).mass_nonneg V
     rw [KernelCost.implicitCost]
     refine AtBound.succ hs h0 (by positivity) fun u hu => ?_
-    simpa only [Flat.jacobian_apply,fixedDir] using
+    simpa only [Flat.jacobian_apply,fixedDir] using!
       hj.mulVec (AtBound.const (x := y) hu) hp
 
 end Decay

@@ -56,7 +56,7 @@ theorem gap_compare {Φ : (X → ℝ) → ℝ} {χ : (X → ℝ) → E} {x y : X
     rw [mul_pow]
     exact mul_le_mul_of_nonneg_left (mass_bound _) (sq_nonneg _)
   refine (mul_le_mul_of_nonneg_left he (by positivity : 0 ≤ g / (2 * L^2))).trans ?_
-  rw [show g/(2*L^2)*(L^2*mass (y-x)) = g*mass (y-x)/2 by field_simp; ring]
+  rw [show g/(2*L^2)*(L^2*mass (y-x)) = g*mass (y-x)/2 by field_simp]
   linarith only [h₀,h₁]
 
 theorem critical_displacement [DecidableEq X] (Φ : (X → ℝ) → ℝ) (F : (X → ℝ) → X → ℝ)

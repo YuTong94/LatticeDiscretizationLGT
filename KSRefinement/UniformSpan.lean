@@ -62,7 +62,7 @@ theorem expand (p : core N) :
   obtain ⟨C,hC,h⟩ := (model N hG a).coeff_growth p (order N + (degrees N + 2))
   let f := fun i => ⟪B.b i,p.val⟫_ℂ • B.φ i
   have hs : Summable f := by
-    apply Summable.of_norm_bounded _
+    apply Summable.of_norm_bounded
       ((B.toBasis.summable_inverse (growth N hG a)).mul_left (B.C*C))
     intro i
     have he := B.nonneg i

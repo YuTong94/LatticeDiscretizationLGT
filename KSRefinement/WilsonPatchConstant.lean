@@ -25,7 +25,7 @@ def flat (z : Vector) : Patch := fun s => z (channel s)
 theorem flat_at : atLink a b i (flat z) = (fun c => z (i,c)) := rfl
 
 theorem flat_div : div a (flat z) = 0 := by
-  simp only [div,ContinuousLinearMap.add_apply,ContinuousLinearMap.sub_apply,flat_at,sub_self,
+  simp only [div,_root_.add_apply,_root_.sub_apply,flat_at,sub_self,
     add_zero]
 
 theorem flat_curl : dCurl b (flat z) = 0 := by
@@ -72,9 +72,9 @@ theorem flat_prev :
 theorem flat_speed :
     Tendsto (fun t : ℝ => (t^2)⁻¹ • speed i (t • flat z)) (𝓝[≠] 0) (𝓝 0) := by
   by_cases h : i = 0
-  · simp only [speed,if_pos h]
+  · simp only [speed,ite_eq_left h]
     exact flat_prev 1 z
-  simpa only [speed,if_neg h,← smul_neg,neg_sub,neg_zero] using (flat_prev 0 z).neg
+  simpa only [speed,ite_eq_right h,← smul_neg,neg_sub,neg_zero] using (flat_prev 0 z).neg
 
 theorem flat_law :
     Tendsto (fun t : ℝ => law o (t • flat z) / t^2) (𝓝[≠] 0) (𝓝 0) := by

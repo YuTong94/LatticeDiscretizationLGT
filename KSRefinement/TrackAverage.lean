@@ -23,8 +23,8 @@ variable [CompleteSpace E]
 omit [CompleteSpace E] in
 theorem continuous_compress (v : Track E) : Continuous (fun t => compress t v) := by
   apply ContinuousMap.continuous_of_continuous_uncurry
-  exact v.continuous.comp ((continuous_fst.subtype_val.mul
-    continuous_snd.subtype_val).subtype_mk _)
+  exact v.continuous.comp ((continuous_fst.subtypeVal.mul
+    continuous_snd.subtypeVal).subtype_mk _)
 
 def averaging : Track E →L[ℝ] Track E :=
   LinearMap.mkContinuous ({
@@ -55,7 +55,7 @@ theorem averaging_compress (v : Track E) (t : Time) :
 theorem averaging_identity (v : Track E) (t : Time) :
     t.val • averaging v t = J v t := by
   have hh := ((slope_J v).restrict t).integral 1
-  rw [map_smul,ContinuousMap.smul_apply,compress_at,compress_at,
+  rw [map_smul,_root_.smul_apply,compress_at,compress_at,
     mul_one,mul_zero,J_zero,sub_zero] at hh
   exact hh
 
@@ -73,7 +73,7 @@ theorem Slope.terminal {v w : Track E} (h : Slope v w) :
 
 end
 
-def weight (n : ℕ) : Track ℝ := ⟨fun t => t.val^n, continuous_subtype_val.pow _⟩
+def weight (n : ℕ) : Track ℝ := ⟨fun t => t.val^n, continuous_subtypeVal.pow _⟩
 
 theorem weight_at (n : ℕ) (t : Time) : weight n t = t.val^n := rfl
 
@@ -86,7 +86,7 @@ theorem weighted_mean (v : Track ℝ) (n : ℕ) (t : Time) :
     t.val^(n+1) * mean (weight n * compress t v) = J (weight n * v) t := by
   have hh : compress t (weight n * v) = t.val^n • (weight n * compress t v) := by
     ext u
-    simp only [compress_at,ContinuousMap.mul_apply,weight_at,ContinuousMap.smul_apply,smul_eq_mul]
+    simp only [compress_at,_root_.mul_apply,weight_at,_root_.smul_apply,smul_eq_mul]
     change (t.val * u.val)^n * _ = _
     rw [mul_pow,mul_assoc]
   rw [← averaging_identity,averaging_at,hh,map_smul,smul_eq_mul,smul_eq_mul,pow_succ']

@@ -21,12 +21,12 @@ theorem NearAt.recenter {z z' : Center N T} {R' u' : ℝ} (h : NearAt z R u B B'
     (hr : R' + dist z' z ≤ R) (hu : u ≤ u') : NearAt z' R' u' B B' := by
   intro e he
   exact (h e ((dist_triangle _ z' z).trans_lt
-    ((add_lt_add_right he _).trans_le hr))).trans hu
+    ((add_lt_add_left he _).trans_le hr))).trans hu
 
 theorem small_exp (hm : 0 < μ) (D : ℝ) (he : 0 < ε) :
     ∃ R : ℝ, 0 < R ∧ D * exp (-μ*R) ≤ ε := by
   have ht : Tendsto (fun R : ℝ => D * exp (-μ*R)) atTop (𝓝 0) := by
-    simpa only [mul_zero] using (tendsto_exp_atBot.comp
+    simpa only [mul_zero] using! (tendsto_exp_atBot.comp
       (tendsto_id.const_mul_atTop_of_neg (neg_lt_zero.mpr hm))).const_mul D
   obtain ⟨R,hR,h⟩ := ((eventually_gt_atTop (0:ℝ)).and (ht.eventually (gt_mem_nhds he))).exists
   exact ⟨R,hR,h.le⟩
@@ -41,8 +41,8 @@ theorem derivative_difference {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ
     funext x
     linarith only [hh x]
   have he := congrArg (fun F => iteratedFDeriv ℝ n F 0 m) h'
-  simp only [iteratedFDeriv_add_apply' hf.contDiffAt hb.contDiffAt,
-    iteratedFDeriv_add_apply' hg.contDiffAt ha.contDiffAt,ContinuousMultilinearMap.add_apply] at he
+  simp only [fun_iteratedFDeriv_add_apply hf.contDiffAt hb.contDiffAt,
+    fun_iteratedFDeriv_add_apply hg.contDiffAt ha.contDiffAt,_root_.add_apply] at he
   linarith only [he]
 
 theorem root_agreement (hm : 0 < μ) (n : ℕ) (D : ℝ) (he : 0 < ε) :
@@ -95,7 +95,7 @@ theorem root_locality (hm : 0 < μ) (n : ℕ) (hd : 0 ≤ D) (he : 0 < ε) :
     · exact hh _ ‹_›
     simpa using hu.le
   have h₂ (e : Edge) (h : dist (position (project N T e.1)) (rootPos N T k z) < R) :
-      U e = B' e := if_pos h
+      U e = B' e := ite_eq_left h
   have hb := hg N T k B U h₁ hv ht z m
   rw [norm_sub_rev] at hb
   exact (norm_sub_le_norm_sub_add_norm_sub _ _ _).trans

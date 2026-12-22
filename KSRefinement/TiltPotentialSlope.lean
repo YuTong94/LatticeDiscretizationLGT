@@ -39,7 +39,7 @@ theorem potential_slope (hA : A.Regular) (ha : Q.R.Adequate) :
   · simp [mul_assoc]
   intro j _
   rw [abs_mul,abs_of_nonneg (by positivity : 0 ≤ (t:ℝ)^j)]
-  exact (mul_le_of_le_one_left (abs_nonneg _) (pow_le_one₀ t.property ht)).trans
+  exact (mul_le_of_le_one_left (abs_nonneg _) (pow_le_one₀ t.val_nonneg ht)).trans
     (hv N T m hcolor U d hd hd₁ hu j e R hR hr)
 
 theorem chart_draw (hA : A.Regular) (ha : Q.R.Adequate) {c : ℝ} (hc : 0 < c) :

@@ -39,7 +39,7 @@ theorem tracking_bound (hc : 0 < c) (H : R.Bounds c) :
   obtain ⟨hl,hz⟩ := max_le_iff.mp h₂
   obtain ⟨hj,hl'⟩ := max_le_iff.mp (level_reflect hl)
   obtain ⟨h₀,hi₁⟩ := max_le_iff.mp hl'
-  letI := ((p.model.lattice T).laws n).prob
+  let := ((p.model.lattice T).laws n).prob
   have ht : (P.L P.J).i = i := Route.last_level hi R.S.steps
   have he : P.final = level N i := congrArg (level N) ht
   have hm := Route.canonical_full N T hi hi' R.S.steps

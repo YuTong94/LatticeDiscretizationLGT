@@ -47,7 +47,6 @@ theorem normalized [NeZero M] (hc : Short c) (ha : Flat.Periodic N T A) :
   simp only [micro,total,Pi.smul_apply,power_smul,← mul_sum]
   have hm : 0 < (M:ℝ) := by exact_mod_cast NeZero.pos M
   field_simp
-  ring
 
 theorem pow_one (hc : Short c) (ha : Flat.Periodic N T A) :
     Flat.power N T 1 c A = micro N T c A := by

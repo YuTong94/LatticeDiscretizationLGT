@@ -48,6 +48,7 @@ theorem series_estimate (hη : 0 < η) : series η ≤ 1 + 1 / (log 2 * η) := b
       rw [sub_div,div_self (exp_pos _).ne',one_div]
     rw [h₁,inv_div]
     field_simp
+    rw [sub_add_cancel]
   rw [h]
   exact add_le_add le_rfl (one_div_le_one_div_of_le hx
     (show x ≤ exp x - 1 by linarith only [add_one_le_exp x]))

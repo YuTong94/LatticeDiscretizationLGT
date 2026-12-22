@@ -27,8 +27,8 @@ theorem bilinear_integrable (B : E →L[ℝ] F →L[ℝ] (J → ℝ))
       fun x => ∑ i, ∑ j, c i j * (x i * x j) := by
     funext x
     conv_lhs => rw [← normal_expansion x]
-    simp only [map_sum,map_smul,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,
-      sum_apply,Pi.smul_apply,smul_eq_mul,mul_sum,c]
+    simp only [map_sum,map_smul,_root_.sum_apply,_root_.smul_apply,
+      Finset.sum_apply,Pi.smul_apply,smul_eq_mul,mul_sum,c]
     refine sum_congr rfl fun i _ => sum_congr rfl fun j _ => ?_
     ring
   rw [he]

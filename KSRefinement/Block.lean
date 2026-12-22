@@ -43,8 +43,8 @@ def total (v : Words) : Quaternion ℝ :=
   ∑ e, weight e • (v e : Quaternion ℝ)
 
 theorem continuous_total : Continuous total :=
-  continuous_finset_sum (f := fun e (v : Words) => weight e • (v e : Quaternion ℝ))
-    univ fun e _ => continuous_const.smul (continuous_subtype_val.comp (continuous_apply e))
+  continuous_finsetSum (f := fun e (v : Words) => weight e • (v e : Quaternion ℝ))
+    univ fun e _ => by fun_prop
 
 theorem norm_unit (g : SU2) : ‖(g : Quaternion ℝ)‖ = 1 := by
   rw [norm_eq_sqrt_real_inner, Quaternion.inner_self, normSq_eq_one, Real.sqrt_one]
@@ -56,7 +56,7 @@ private theorem normalized_mem (q : Quaternion ℝ) (h : q ≠ 0) :
       inv_mul_cancel₀ (norm_ne_zero_iff.mpr h)]
   have hq : Quaternion.normSq (‖q‖⁻¹ • q) = 1 := by
     rw [Quaternion.normSq_eq_norm_mul_self, hn, one_mul]
-  rw [unitary.mem_iff, Quaternion.star_mul_self, Quaternion.self_mul_star, hq]; simp
+  rw [Unitary.mem_iff, Quaternion.star_mul_self, Quaternion.self_mul_star, hq]; simp
 
 /-- The fallback is used only at the singular sum. -/
 def normalize (q : Quaternion ℝ) (fallback : SU2) : SU2 := by
@@ -105,7 +105,6 @@ theorem raw_constant (p : SU2) : raw (fun _ => p) = p := by
   have hp : (p : Quaternion ℝ) ≠ 0 :=
     norm_ne_zero_iff.mp (by rw [norm_unit]; exact one_ne_zero)
   apply Subtype.ext
-  change (raw _ : Quaternion ℝ) = (p : Quaternion ℝ)
   rw [raw, he, normalize_val _ hp, norm_unit, inv_one, one_smul]
 
 /-- Gauge transformations at the two anchors act by left and right multiplication. -/
@@ -138,19 +137,19 @@ theorem measurable_raw : Measurable raw := by
   let S := {v : Words | total v = 0}
   have hs : MeasurableSet S := (isClosed_eq continuous_total continuous_const).measurableSet
   apply measurable_of_restrict_of_restrict_compl hs
-  · have he : S.restrict raw = fun v : S => v.val center := by
+  · have he : S.domRestrict raw = fun v : S => v.val center := by
       funext v
       exact raw_singular v.property
     rw [he]
-    exact ((continuous_apply center).comp continuous_subtype_val).measurable
+    exact ((continuous_apply center).comp continuous_subtypeVal).measurable
   · have hq : Continuous (fun v : ↥(Sᶜ) => total v.val) :=
-      continuous_total.comp continuous_subtype_val
+      continuous_total.comp continuous_subtypeVal
     have hn (v : ↥(Sᶜ)) : total v.val ≠ 0 := v.property
     apply Continuous.measurable
     have emb : Topology.IsEmbedding (fun p : SU2 => (p : Quaternion ℝ)) :=
       Topology.IsEmbedding.subtypeVal
     apply emb.continuous_iff.mpr
-    have he : (fun p : SU2 => (p : Quaternion ℝ)) ∘ (Sᶜ.restrict raw) =
+    have he : (fun p : SU2 => (p : Quaternion ℝ)) ∘ (Sᶜ.domRestrict raw) =
         fun v : ↥(Sᶜ) => ‖total v.val‖⁻¹ • total v.val := by
       funext v
       exact normalize_val _ (hn v)

@@ -50,6 +50,5 @@ theorem power_step (hk : 0 < k) (hr : 0 < r) (hc : 0 ≤ c) (a b : ℝ) :
   rw [abs_mul,abs_mul,abs_of_pos hr,abs_of_nonneg hc]
   apply le_of_eq
   field_simp
-  ring
 
 end KS.Maximal

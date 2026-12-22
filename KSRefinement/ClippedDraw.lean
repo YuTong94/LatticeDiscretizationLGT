@@ -41,9 +41,9 @@ theorem Overlap.clipped_draw (h : Overlap M t V s b g)
   have hh : LocalSlope V (radius c t) (min D L) := fun x h' i => le_min (hs x i) (hl x h' i)
   obtain ⟨F,hF,hf⟩ := clipped_coupling hm hv hh (le_min hd hL) ha ht
   have hf' (z i) : |F z i - √(t:ℝ)*z i| ≤ D*t :=
-    (hf z i).trans (mul_le_mul_of_nonneg_right (min_le_left ..) t.property)
+    (hf z i).trans (mul_le_mul_of_nonneg_right (min_le_left ..) t.val_nonneg)
   refine ⟨hM,F,hF.measurable,?_,fun z i =>
-    (hf z i).trans (mul_le_mul_of_nonneg_right (min_le_right ..) t.property),fun z h' => ?_⟩
+    (hf z i).trans (mul_le_mul_of_nonneg_right (min_le_right ..) t.val_nonneg),fun z h' => ?_⟩
   · rw [← Measure.map_map h.read hF.measurable,hF.map_eq]
     have hb : 1 - clipFee J c t ≤ exp (-(2 * exit (cutoff c t) * Fintype.card J)) := by
       rw [clipFee,sub_eq_neg_add]

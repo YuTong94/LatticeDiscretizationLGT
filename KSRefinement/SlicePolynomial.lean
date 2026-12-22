@@ -38,12 +38,12 @@ theorem residual_polynomial {μ : ℝ} (ht : 0 < t) (hv : ColorInvariant μ v)
     (x y : Source N T k → ℝ) :
     R.residual B d f x (trialFree N T k μ t v) t y =
       Shell.potential (R.localTilt B d f x μ v) 5 t.toNNReal y := by
-  rw [residual]
+  simp only [residual]
   rw [hv.log_tree ht,he y,add_sub_cancel_right]
   have hs : Shell.potential (R.localTilt B d f x μ v) 5 t.toNNReal y =
       R.jacobianCost B d f x y + ∑ j ∈ range 5, t^j * inherited k B d μ v j y := by
     simp only [Shell.potential,localTilt,Real.coe_toNNReal _ ht.le,mul_add,sum_add_distrib,
-      mul_ite,mul_zero,sum_ite_eq',mem_range,show 0 < (5:ℕ) from by decide,if_true,pow_zero,one_mul]
+      mul_ite,mul_zero,sum_ite_eq',mem_range,show 0 < (5:ℕ) from by decide,ite_true,pow_zero,one_mul]
   rw [hs]
   unfold inherited
   rw [← rooted_remainder N T k μ ht]

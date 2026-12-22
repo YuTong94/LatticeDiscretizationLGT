@@ -36,7 +36,7 @@ theorem reconstruct_holo (hc : 0 < c) (hN : 0 < N) (hθ : ∀ i, |θ i| ≤ π)
     (h : z ∈ ball (center θ) (width c)) (x : Site) (i : Dir) (v : Vector) :
     DifferentiableAt ℂ (reconstruct N c x i v) z := by
   unfold reconstruct
-  apply DifferentiableAt.sum
+  apply DifferentiableAt.fun_sum
   intro m _
   exact (plane_holo m x z).mul ((differentiableAt_piLp 2).mp (lift_holo hc hN hθ h v) (m,i))
 

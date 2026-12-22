@@ -25,7 +25,7 @@ theorem wordCost_pos (m : ℕ) : 0 < wordCost m := by
 
 theorem length_at_half (N : ℕ) [NeZero N] (hu : 0 ≤ u) :
     length N (u/2) ≤ length N u :=
-  Real.sqrt_le_sqrt (add_le_add_right (half_le_self hu) _)
+  Real.sqrt_le_sqrt (add_le_add_left (half_le_self hu) _)
 
 theorem evolve_split (a : Vertex N) (l : List (Vertex N)) (u : ℝ) :
     evolve (a::l) u = evolve [a] (u/2) * evolve l (u/2) := by
@@ -61,6 +61,5 @@ theorem weighted_word {l : List (Vertex N)} (hl : Steps l) (hu : 0 ≤ u) :
       (by positivity)).trans_eq ?_
     rw [mul_pow]
     field_simp
-    ring
 
 end KS.SpatialHeat

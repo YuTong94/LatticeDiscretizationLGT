@@ -27,7 +27,7 @@ theorem transport_sum (hc : 0 < c) (hM : 0 < M) (hN : 0 < N)
   obtain ⟨C,_,h⟩ := ha
   have hs : Summable (angles M N c a) := (induced_row hc hM hN a).div_const _
   apply Summable.hasSum
-  refine Summable.of_norm_bounded _ (hs.norm.mul_right C) ?_
+  refine Summable.of_norm_bounded (hs.norm.mul_right C) ?_
   intro b
   rw [norm_mul,Real.norm_eq_abs (A b)]
   exact mul_le_mul_of_nonneg_left (h b) (norm_nonneg _)

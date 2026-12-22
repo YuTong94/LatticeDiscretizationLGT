@@ -30,7 +30,7 @@ theorem event_limit (hc : 2*c ≤ σ^2) (t : ℝ≥0)
   · simp only [outputValue,indicator_of_mem he]
     exact fiberContent_limit (h.localChart hc he).chart h.size.box h.size.outer
       (freeReference k B) t hw
-  simp only [outputValue,indicator_of_not_mem he]
+  simp only [outputValue,indicator_of_notMem he]
   exact tendsto_const_nhds
 
 theorem open_density (hb : 2*b ≤ σ^2) (hc : 2*c ≤ σ^2)

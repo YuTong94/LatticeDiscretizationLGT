@@ -1,5 +1,5 @@
 import KSRefinement.DecayBasic
-import Mathlib.Analysis.SpecialFunctions.Integrals
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.Calculus.MeanValue
 
 /-!
@@ -180,7 +180,7 @@ theorem diff_rows (hr : 0 ≤ r) {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) :
   let df := fun u => ∑ j, w j * s.velocity u i j
   have hd : ∀ u ∈ Icc (0:ℝ) 1, HasDerivWithinAt f (df u) (Icc (0:ℝ) 1) u := by
     intro u hu
-    exact HasDerivWithinAt.sum (A := fun j z => w j * H z i j)
+    exact HasDerivWithinAt.fun_sum (A := fun j z => w j * H z i j)
       (fun j _ => (s.deriv u hu i j).const_mul _)
   have hb : ∀ u ∈ Ico (0:ℝ) 1, ‖df u‖ ≤ D*r := by
     intro u hu
@@ -227,7 +227,7 @@ theorem average_diff_rows (hr : 0 ≤ r) : Rows μ (D*r) (morseAverage H - H 0) 
       (show ContinuousOn (fun t => H t i j) (Icc (0:ℝ) 1) from
         fun t ht => (s.deriv t ht i j).continuousWithinAt))
   have hg : ContinuousOn (fun t => ∑ j, f j t) (uIcc (0:ℝ) 1) :=
-    continuousOn_finset_sum _ (fun j _ => hf j)
+    continuousOn_finsetSum _ (fun j _ => hf j)
   have hu : IntervalIntegrable (fun t => 2*(1-t)*(D*r+k)) volume (0:ℝ) 1 :=
     ((continuous_const.mul (continuous_const.sub continuous_id)).mul
       continuous_const).intervalIntegrable _ _
@@ -240,7 +240,7 @@ theorem average_diff_rows (hr : 0 ≤ r) : Rows μ (D*r) (morseAverage H - H 0) 
     rw [Finset.mul_sum]
     exact sum_congr rfl (fun j _ => mul_left_comm _ _ _)
   have he := intervalIntegral.integral_mono_on zero_le_one hg.intervalIntegrable hu hp
-  rw [intervalIntegral.integral_finset_sum (fun j _ => (hf j).intervalIntegrable),
+  rw [intervalIntegral.integral_finsetSum (fun j _ => (hf j).intervalIntegrable),
     intervalIntegral.integral_mul_const, weight_mass, one_mul] at he
   simp only [Matrix.sub_apply, mul_sub, sum_sub_distrib]
   rw [sub_le_iff_le_add]

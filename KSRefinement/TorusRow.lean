@@ -53,14 +53,14 @@ theorem side_project (h : EvenSizes N T) (x : Site) :
 
 theorem side_flip (h : EvenSizes N T) (x : Point N T) :
     side P (P.send 1 x) = !side P x := by
-  rw [Plane.send,side_project _ h,Plane.box_apply,if_pos rfl,side,
+  rw [Plane.send,side_project _ h,Plane.box_apply,ite_eq_left rfl,side,
     show 2*P.atCoord-site x P.dir-1-P.atCoord = -1-(site x P.dir-P.atCoord) by ring]
   exact EvenCut.reflect (h.positive _) _
 
 theorem step_dir (x : Site) (d : Fin 3) : step x d d = x d + 1 := by simp [step]
 
 theorem step_other (x : Site) {i j : Fin 3} (h : j ≠ i) : step x i j = x j := by
-  simp [step,Pi.single_apply,h]
+  simp [step,h]
 
 theorem across (h : EvenSizes N T) (x : Point N T) (d : Fin 3)
     (ha : side P x ≠ side P (next x d)) :
@@ -82,10 +82,10 @@ theorem across (h : EvenSizes N T) (x : Point N T) (d : Fin 3)
     rw [Plane.box_apply]
     by_cases hi : i = P.dir
     · subst i
-      rw [if_pos rfl,step_dir,show 2*P.atCoord-site x P.dir-1-(site x P.dir+1) =
+      rw [ite_eq_left rfl,step_dir,show 2*P.atCoord-site x P.dir-1-(site x P.dir+1) =
         -(2*(site x P.dir-P.atCoord+1)) by ring]
       exact dvd_neg.mpr hc
-    rw [if_neg hi,step_other _ hi,sub_self]
+    rw [ite_eq_right hi,step_other _ hi,sub_self]
     exact dvd_zero _
   exact ⟨hm,by rw [← hm,P.send_twice]⟩
 

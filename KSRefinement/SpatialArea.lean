@@ -36,7 +36,6 @@ private theorem geometric_cost (ht : 0 < t) : 2 / (1-exp (-t)) ≤ 2+2/t := by
   have he := add_one_le_exp t
   have hh := exp_pos t
   field_simp
-  rw [le_div_iff₀ (mul_pos ht hh)]
   linarith only [he]
 
 theorem cyclic_area (hr : 0 < r) (ht : 0 < t) (hp : t ≤ p) (x : ZMod N) :
@@ -58,7 +57,7 @@ theorem profile_sum (hr : 0 < r) (hp : mesh N ≤ p) (x : Vertex N) :
     rw [profile,← exp_add,separation]
     apply exp_le_exp.mpr
     rw [show -r * (mesh N * cells x y) / p = -(2*d) * cells x y by
-      unfold d; field_simp; ring]
+      unfold d; field_simp]
     have h₁ : cyclic x.1 y.1 ≤ cells x y := le_max_left ..
     have h₂ : cyclic x.2 y.2 ≤ cells x y := le_max_right ..
     linarith only [mul_le_mul_of_nonneg_left h₁ hd,mul_le_mul_of_nonneg_left h₂ hd]

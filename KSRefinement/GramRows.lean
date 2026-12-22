@@ -94,14 +94,14 @@ theorem gram_near (φ : X → ℝ) (hA : 0 ≤ A) (hB : 0 ≤ B) (hδ : 0 ≤ δ
         apply sum_le_sum
         intro j _
         by_cases hj : φ j ≠ 0
-        · simp only [if_pos (And.intro hi hj), if_pos hj, Matrix.mul_apply,
+        · simp only [ite_eq_left (And.intro hi hj), ite_eq_left hj, Matrix.mul_apply,
             Matrix.transpose_apply, ← sum_sub_distrib]
           refine le_trans (abs_sum_le_sum_abs _ _) (sum_le_sum fun k _ => ?_)
           rw [show L i k * L j k - F i k * F j k =
             (L i k - F i k) * L j k + F i k * (L j k - F j k) by ring]
           simpa only [abs_mul] using abs_add_le ((L i k - F i k) * L j k)
             (F i k * (L j k - F j k))
-        · simp only [hj, and_false, if_false, mul_zero, add_zero]
+        · simp only [hj, and_false, ite_false, mul_zero, add_zero]
           exact sum_nonneg fun _ _ => mul_nonneg (abs_nonneg _) (abs_nonneg _)
       _ ≤ δ * B + A * δ := by
         rw [sum_comm]
@@ -112,7 +112,7 @@ theorem gram_near (φ : X → ℝ) (hA : 0 ≤ A) (hB : 0 ≤ B) (hδ : 0 ≤ δ
         rw [sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
         exact add_le_add (mul_le_mul_of_nonneg_left (lc k) (abs_nonneg _))
           (mul_le_mul_of_nonneg_left (dc k) (abs_nonneg _))
-  · simp only [hi, false_and, if_false, sum_const_zero]
+  · simp only [hi, false_and, ite_false, sum_const_zero]
     exact add_nonneg (mul_nonneg hδ hB) (mul_nonneg hA hδ)
 
 /-- A local stencil with at most N terms bounded by δ incurs a row error Nδ. -/
@@ -152,7 +152,7 @@ theorem gram_near_entrywise (φ : X → ℝ) (hA : 0 ≤ A) (hB : 0 ≤ B) (hδ 
       · simp [hi] at h
     · intro i
       by_cases hi : φ i ≠ 0
-      · simpa only [if_pos hi] using size i k hi
-      · simpa only [if_neg hi] using hδ
+      · simpa only [ite_eq_left hi] using size i k hi
+      · simpa only [ite_eq_right hi] using hδ
 
 end KS.Decay

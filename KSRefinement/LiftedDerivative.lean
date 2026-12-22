@@ -86,7 +86,7 @@ theorem lifted_control (hη : 0 ≤ η)
     ∀ z, ‖z‖ ≤ r →
       let D := 1 + liftMatrix L R f z
       D * D⁻¹ = 1 ∧ D⁻¹ * D = 1 ∧ ExpRows p p η 2 D⁻¹ := by
-  letI : PseudoMetricSpace X := PseudoMetricSpace.induced p inferInstance
+  let : PseudoMetricSpace X := PseudoMetricSpace.induced p inferInstance
   have hb (z : X → ℝ) : z ∈ closedBall (0 : X → ℝ) r ↔ ‖z‖ ≤ r := by
     rw [mem_closedBall,dist_zero_right]
   obtain ⟨hl,hi⟩ := constraint_derivative (L := L) (R := R) (C := f)

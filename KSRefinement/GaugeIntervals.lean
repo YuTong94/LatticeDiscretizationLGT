@@ -33,21 +33,21 @@ theorem pos : 0 < r.ℓ := by have := r.lo; omega
 
 theorem period : 0 < r.P := r.pos.trans_le r.fits
 
-theorem last_dvd : r.ℓ ∣ r.last := dvd_sub (Int.dvd_sub_of_emod_eq rfl) (dvd_refl _)
+theorem last_dvd : r.ℓ ∣ r.last := dvd_sub (Int.dvd_self_sub_of_emod_eq rfl) (dvd_refl _)
 
 theorem last_bounds : r.ℓ ≤ r.P - r.last ∧ r.P - r.last ≤ 2*r.ℓ ∧ 0 ≤ r.last := by
   have h₁ := Int.emod_nonneg r.P r.pos.ne'
   have h₂ := Int.emod_lt_of_pos r.P r.pos
   have h₃ := r.fits
   have h₄ : r.ℓ ≤ r.P - r.P%r.ℓ :=
-    Int.le_of_dvd (by omega) (Int.dvd_sub_of_emod_eq rfl)
+    Int.le_of_dvd (by omega) (Int.dvd_self_sub_of_emod_eq rfl)
   unfold last
   omega
 
 theorem start_dvd : r.ℓ ∣ r.start x := by
   rw [start,min_def]
   split
-  · exact Int.dvd_sub_of_emod_eq rfl
+  · exact Int.dvd_self_sub_of_emod_eq rfl
   exact r.last_dvd
 
 theorem start_bounds : 0 ≤ r.start x ∧ r.start x ≤ r.last ∧ r.start x ≤ x % r.P := by
@@ -92,7 +92,7 @@ theorem offset_bounds : 0 ≤ r.offset x ∧ r.offset x < r.width x := by
 theorem mod_eq {y : ℤ} (h : r.P ∣ x-y) :
     r.offset x = r.offset y ∧ r.span x = r.span y := by
   have he := Int.emod_eq_emod_iff_emod_sub_eq_zero.mpr (Int.emod_eq_zero_of_dvd h)
-  simp only [span,offset,width,start,he,and_self]
+  simp [span,offset,width,start,he]
 
 private theorem starts {y a : ℤ} (h : y%r.P = a) (hl : r.ℓ ∣ a) (hu : a ≤ r.last) :
     r.offset y = 0 := by
@@ -113,7 +113,7 @@ theorem move {i : ℤ} (hi : 0 ≤ i) (hu : i < r.width x) :
         · rw [Int.emod_eq_of_lt hi hi']
         exact le_trans (Int.emod_lt_of_pos _ r.pos).le (not_lt.mp hi')
       omega
-    rw [width,if_neg hp] at hu
+    rw [width,ite_eq_right hp] at hu
     rw [Int.emod_eq_of_lt hi hu]
     omega
   constructor
@@ -158,18 +158,18 @@ theorem on_side {i : ℤ} (hl : 0 ≤ i) (hu : i ≤ r.span x) :
       r.span y = r.span x ∧ r.offset y = i ∧ 0 < i ∧ i < r.span x := by
   dsimp only
   by_cases h : r.offset x = 0
-  · rw [span,if_pos h] at hu
+  · rw [span,ite_eq_left h] at hu
     rw [h,le_antisymm hu hl,sub_zero,add_zero]
-    exact Or.inl ⟨by rw [span,if_pos h],h,Or.inl rfl⟩
-  rw [span,if_neg h] at hu
-  rw [show r.span x = r.width x by rw [span,if_neg h]]
+    exact Or.inl ⟨by rw [span,ite_eq_left h],h,Or.inl rfl⟩
+  rw [span,ite_eq_right h] at hu
+  rw [show r.span x = r.width x by rw [span,ite_eq_right h]]
   rcases hu.eq_or_lt with he|he
   · subst i
-    exact Or.inl ⟨by rw [span,if_pos (r.move_end x)],r.move_end x,Or.inr rfl⟩
+    exact Or.inl ⟨by rw [span,ite_eq_left (r.move_end x)],r.move_end x,Or.inr rfl⟩
   obtain ⟨ho,hw⟩ := r.move x hl he
   by_cases hi : i = 0
-  · exact Or.inl ⟨by rw [span,if_pos (ho.trans hi)],ho.trans hi,Or.inl hi⟩
-  exact Or.inr ⟨by rw [span,ho,if_neg hi,hw],ho,lt_of_le_of_ne hl (Ne.symm hi),he⟩
+  · exact Or.inl ⟨by rw [span,ite_eq_left (ho.trans hi)],ho.trans hi,Or.inl hi⟩
+  exact Or.inr ⟨by rw [span,ho,ite_eq_right hi,hw],ho,lt_of_le_of_ne hl (Ne.symm hi),he⟩
 
 end Row
 end KS.Gauge

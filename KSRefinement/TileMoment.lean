@@ -31,7 +31,7 @@ variable {N T : ℕ} [NeZero N] [NeZero T] (L : Layout N T)
 
 theorem continuous_W : Continuous (fun U : SpaceTime N T => W U) := by
   unfold W
-  refine continuous_finset_sum _ (fun z _ => ?_)
+  refine continuous_finsetSum _ (fun z _ => ?_)
   have h (i j) : Continuous (fun U : SpaceTime N T => Axial.cost (Axial.face (lift U) (site z) i j)) :=
     cost_continuous.comp ((face_continuous (site z) i j).comp continuous_lift)
   exact ((h 0 1).add (h 0 2)).add (h 1 2)
@@ -40,7 +40,7 @@ def E (n : ℕ) (U : States N T n) := W (endpoint N T n L.i U)
 
 theorem exponential {n : ℕ} (μ : Measure (States N T n)) [IsFiniteMeasure μ] (r : ℝ) :
     Integrable (fun U => exp (r*L.E n U)) μ := by
-  letI : BorelSpace (States N T L.i) := Trial.borel _ _
+  let : BorelSpace (States N T L.i) := Trial.borel _ _
   have h : Continuous (fun U : States N T L.i => exp (r*W U)) :=
     (continuous_const.mul continuous_W).rexp
   exact (h.integrable_of_hasCompactSupport (μ := μ.map (endpoint N T n L.i))

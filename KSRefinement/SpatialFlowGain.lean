@@ -10,7 +10,7 @@ open SpatialHeat
 open scoped Classical
 set_option synthInstance.maxSize 4096
 variable {N M m : ℕ} [NeZero N] [NeZero M] {u v t A B E : ℝ}
-open Real Maximal
+open Real KS.Maximal
 variable {U V s w : ℝ}
 
 theorem gain_nn (hu : 0 < u) (hv : 0 < v) : 0 ≤ Flow.gain u v := by

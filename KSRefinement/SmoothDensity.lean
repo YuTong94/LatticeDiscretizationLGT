@@ -23,7 +23,7 @@ theorem Bound.prod {I : Type} (s : Finset I) (f : I → E → ℝ)
     simpa only [Finset.prod_empty,card_empty,pow_zero,Nat.cast_zero,zero_mul,norm_one] using
       Bound.const (E := E) n (1:ℝ)
   | @insert i s hi ih =>
-    simp only [prod_insert hi,card_insert_of_not_mem hi,pow_succ',Nat.cast_add,Nat.cast_one,
+    simp only [prod_insert hi,card_insert_of_notMem hi,pow_succ',Nat.cast_add,Nat.cast_one,
       add_mul,one_mul,add_comm ((s.card:ℝ)*a)]
     exact (h i (mem_insert_self _ _)).mul (ih (fun j hj => h j (mem_insert_of_mem hj)))
 

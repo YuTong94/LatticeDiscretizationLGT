@@ -115,6 +115,6 @@ theorem position_sub (X : Frame N) (P R : Motion N) :
 omit [NeZero N] in
 theorem position_slope (X : Frame N) (P : Motion N) (e : Link N) :
     Slope (position X P e) (P e) := by
-  simpa only [zero_add] using (slope_flat (X e)).add (slope_J (P e))
+  simpa only [zero_add] using! (slope_flat (X e)).add (slope_J (P e))
 
 end KS.Microscopic.Path

@@ -1,5 +1,5 @@
 import Lean
-import Parse19
+import LeanExport.Parse
 
 /-!
 # Compare an entire proof export with the pinned kernel environment
@@ -60,6 +60,7 @@ private def compareEntry (source parsed : ConstantInfo) : IO Unit := do
 
 private def project (env : Environment) (cs : Std.HashMap Name ConstantInfo) : IO NameSet := do
   let mut seen : NameSet := {}
+  let mut renamed : NameSet := {}
   let mut duplicates := 0
   for h : i in [:env.header.moduleNames.size] do
     let m := env.header.moduleNames[i]
@@ -71,7 +72,9 @@ private def project (env : Environment) (cs : Std.HashMap Name ConstantInfo) : I
         continue
       if c.isAxiom then failIO s!"Unexpected project axiom {c.name}"
       let mut src := c
-      if env.getModuleIdxFor? c.name != some i then
+      let some original := env.find? c.name | failIO s!"Missing imported {c.name}"
+      if seen.contains c.name || original.value? true != c.value? true then
+        renamed := renamed.insert c.name
         let .thmInfo thm := c | failIO s!"Unexpected duplicate {c.name}"
         duplicates := duplicates + 1
         src := .thmInfo { thm with name := .num `KSReplay.duplicate duplicates }
@@ -79,6 +82,8 @@ private def project (env : Environment) (cs : Std.HashMap Name ConstantInfo) : I
       let some out := cs[src.name]? | failIO s!"Missing project declaration {src.name}"
       compareEntry src out
       seen := seen.insert src.name
+  for n in renamed do
+    unless seen.contains n do failIO s!"Changed declaration {n}"
   unless seen.contains `KS.Paper.theorem_P do failIO "Missing paper theorem"
   IO.println s!"Matched {seen.size} project declarations, including {duplicates} repeated proofs."
   return seen

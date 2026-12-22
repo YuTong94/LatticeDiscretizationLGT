@@ -32,7 +32,7 @@ theorem uniform_near {D : ℝ → C(X,E)}
     subst t
     have hc := ((h x).sub ((D s).continuous.comp continuous_snd).continuousAt).norm
     exact mem_interior_iff_mem_nhds.mpr (hc (gt_mem_nhds (by
-      simp only [comp_apply,sub_self,norm_zero]; exact he)))
+      change ‖D s x - D s x‖ < ε; simpa using he)))
   obtain ⟨u,v,hu,_,hs,hv,hh⟩ :=
     generalized_tube_lemma isCompact_singleton isCompact_univ isOpen_interior hw
   filter_upwards [hu.mem_nhds (hs (mem_singleton s))] with t ht
@@ -60,7 +60,7 @@ theorem uniform_time_derivative {F D : ℝ → C(X,E)}
   have hl := (convex_ball s δ).norm_image_sub_le_of_norm_hasDerivWithin_le
     hg (fun t ht => (hh t ht).2 x) (mem_ball_self hδ) h'
   simp only [g,sub_self,zero_smul,sub_zero,add_sub_cancel_left] at hl
-  simp only [ContinuousMap.sub_apply,ContinuousMap.smul_apply]
+  simp only [_root_.sub_apply,_root_.smul_apply]
   rwa [sub_right_comm]
 
 end Time

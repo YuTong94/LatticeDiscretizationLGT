@@ -36,9 +36,10 @@ theorem historyCut_eq (hi : i ≤ n) (hi' : 5 ≤ i) (hk : 0 < k) (c b : ℝ) (j
     rw [width,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,cutoff_eq _ (by positivity)]
   rcases Nat.eq_zero_or_pos j with rfl|hj
   · rw [Route.cuts_zero,hw]
-    simp only [historyCut,true_and,Route.firstFactor,Route.canonical,Route.atStep,if_true]
+    simp only [historyCut,true_and,Route.firstFactor,Route.canonical,Route.atStep,ite_true]
+    rfl
   rw [Route.cuts_pos _ _ _ hj,hw]
-  simp only [historyCut,hj.ne',false_and,if_false]
+  simp only [historyCut,hj.ne',false_and,ite_false]
   rfl
 
 theorem historyFailure_eq (hi : i ≤ n) (hi' : 5 ≤ i) (hk : 0 < k) (c b : ℝ) :
@@ -47,7 +48,7 @@ theorem historyFailure_eq (hi : i ≤ n) (hi' : 5 ≤ i) (hk : 0 < k) (c b : ℝ
   ext U
   change (∃ j ≤ R.J, ∃ x a d, _) ↔ U ∉ R.passes (R.cuts c b) (R.J+1)
   simp only [Route.passes,Set.mem_iInter,Finset.mem_range,Nat.lt_succ_iff,
-    Layout.regular,Set.mem_preimage,good,Set.mem_setOf_eq,not_forall,not_lt,exists_prop]
+    Layout.regular,Set.mem_preimage,good,Set.mem_ofPred_eq,not_forall,not_lt,exists_prop]
   refine exists_congr fun j => and_congr_right fun hj => ?_
   rw [Layout.V_eq _ (R.upper hj),historyCut_eq hi hi' hk c b j (T := T)]
   rfl
@@ -73,7 +74,7 @@ private theorem volume_bound {L a b A C : ℝ} (hL : 0 < L) (ha : 0 < a) (hb : 0
     4 * logCost A C (log (L/a)) (log (L/b)) ≤
       4*A*(1/L^2 + C*L^4) * (b^2 + 1/b^4 * (a/b)^(1/8:ℝ)) := by
   have h₁ : exp (-2*log (L/b)) = 1/L^2 * b^2 := by
-    rw [neg_mul,exp_neg,show (2:ℝ) = ↑(2:ℕ) by norm_num,exp_nat_mul,exp_log (by positivity)]
+    rw [neg_mul,exp_neg,show (2:ℝ) = ↑(2:ℕ) by norm_num,exp_natCast_mul,exp_log (by positivity)]
     field_simp
   have h₂ : exp (4*log (L/b) - (log (L/a)-log (L/b))/8) =
       L^4 * (1/b^4 * (a/b)^(1/8:ℝ)) := by
@@ -81,7 +82,7 @@ private theorem volume_bound {L a b A C : ℝ} (hL : 0 < L) (ha : 0 < a) (hb : 0
       rw [log_div hL.ne' ha.ne',log_div hL.ne' hb.ne',log_div ha.ne' hb.ne']
       ring
     rw [hlog,neg_div,sub_neg_eq_add,exp_add,show (4:ℝ) = ↑(4:ℕ) by norm_num,
-      exp_nat_mul,exp_log (by positivity),rpow_def_of_pos (by positivity : 0 < a/b),
+      exp_natCast_mul,exp_log (by positivity),rpow_def_of_pos (by positivity : 0 < a/b),
       show log (a/b)/8 = log (a/b)*(1/8) by ring,div_pow]
     ring
   rw [logCost,h₁,h₂,← mul_assoc,mul_assoc (4*A)]
@@ -109,7 +110,7 @@ theorem regular_comparison :
             Comparison.tv (regularLaw p T hk α α₀ n i) (regularLaw p T hk α α₀ m i) ≤
               C * (b^2 + 1/b^4 * (a/b)^(1/8:ℝ)) := by
   filter_upwards [p.short_eventually] with T hT
-  letI : NeZero T := ⟨hT.1.ne'⟩
+  let : NeZero T := ⟨hT.1.ne'⟩
   refine ⟨inferInstance,fun k₀ => ?_⟩
   obtain ⟨R,hk⟩ := p.trajectory_exists hT.2 k₀
   refine ⟨R.S.k,R.S.steps,hk,fun α hα => ?_⟩
@@ -130,10 +131,10 @@ theorem regular_comparison :
     have hm : μ.real E ≤ exp (-q * ((N:ℝ)*2^i) ^ (1/50:ℝ)) := by
       rw [show E = _ from historyFailure_eq hn hi' R.S.steps α (R.width α)]
       exact hfail n hn hi'
-    letI : IsProbabilityMeasure μ := ((p.model.lattice T).laws n).prob
+    let : IsProbabilityMeasure μ := ((p.model.lattice T).laws n).prob
     have hpos : 0 < μ.real Eᶜ := by
       have hsum := measureReal_add_measureReal_compl (μ := μ) hme
-      rw [measureReal_univ_eq_one] at hsum
+      rw [probReal_univ] at hsum
       have hN : (0:ℝ) < N := Nat.cast_pos.mpr (NeZero.pos _)
       have hlt : μ.real E < 1 := hm.trans_lt (exp_lt_one_iff.mpr
         (mul_neg_of_neg_of_pos (neg_neg_of_pos hq) (by positivity)))
@@ -141,10 +142,10 @@ theorem regular_comparison :
     have hnz : μ Eᶜ ≠ 0 := by
       intro h
       simp [measureReal_def,h] at hpos
-    letI := cond_isProbabilityMeasure hnz
+    let := cond_isProbabilityMeasure hnz
     refine ⟨hme,hpos,?_,hm⟩
     change IsProbabilityMeasure ((cond μ Eᶜ).map (Binary.endpoint N T n i))
-    exact isProbabilityMeasure_map (Binary.measurable_endpoint ..).aemeasurable
+    exact (Measure.isProbabilityMeasure_map_iff (Binary.measurable_endpoint ..).aemeasurable).2 inferInstance
   · intro n m hn hm a b
     rw [regularLaw_eq p T _ _ _ hn.le hi',regularLaw_eq p T _ _ _ (hn.le.trans hm) hi']
     refine (ht i hi' h₀ hy n m hn hm).1.trans ?_

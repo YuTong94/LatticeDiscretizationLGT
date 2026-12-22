@@ -15,7 +15,7 @@ open scoped RealInnerProductSpace
 def affine (a b : ℝ) : C(SU2,ℂ) :=
   ⟨fun u => ((a + b*normalizedTrace u : ℝ) : ℂ),
     Complex.continuous_ofReal.comp (continuous_const.add (continuous_const.mul
-      (Quaternion.continuous_re.comp continuous_subtype_val)))⟩
+      (Quaternion.continuous_re.comp continuous_subtypeVal)))⟩
 
 def radial (a b : ℝ) (n : ℕ) := (affine a b)^n
 
@@ -25,7 +25,7 @@ theorem affine_eval (u : SU2) : affine a b u = ((a + b*normalizedTrace u : ℝ) 
 
 theorem radial_eval (n : ℕ) (u : SU2) :
     radial a b n u = (((a+b*normalizedTrace u)^n:ℝ):ℂ) := by
-  rw [radial,ContinuousMap.pow_apply,affine_eval,Complex.ofReal_pow]
+  rw [radial,pow_apply,affine_eval,Complex.ofReal_pow]
 
 theorem affine_link (e : Link N) :
     (fun U : Config N => affine a b (U e.1 e.2)) =
@@ -43,7 +43,7 @@ theorem radial_link (e : Link N) (n : ℕ) :
     (fun U : Config N => radial a b n (U e.1 e.2)) ∈ space N n := by
   have h := pow_mem (affine_mem a b e) n
   simp only [mul_one] at h
-  simpa only [radial,ContinuousMap.pow_apply,Pi.pow_def] using h
+  simpa only [radial,pow_apply,Pi.pow_def] using h
 
 theorem radial_good (n : ℕ) : Good (radial a b n) := ⟨_,radial_link a b distinguished n⟩
 
@@ -51,7 +51,7 @@ theorem affine_C (e : Link N) (U : Config N) :
     casimir e (fun V => affine a b (V e.1 e.2)) U =
       ((3/4*b*normalizedTrace (U e.1 e.2):ℝ):ℂ) := by
   rw [affine_link,casimir_add (const_mem 0 _) ((space N 1).smul_mem _ (X_mem _)),
-    casimir_const,zero_add,casimir_smul (X_mem _),casimir_X,if_pos rfl]
+    casimir_const,zero_add,casimir_smul (X_mem _),casimir_X,ite_eq_left rfl]
   have hx : X (e,unitVec 0) U = (normalizedTrace (U e.1 e.2) : ℂ) := (coordinates e U).1
   simp only [Pi.smul_apply,smul_eq_mul,hx]
   push_cast
@@ -71,8 +71,8 @@ theorem affine_pair (e : Link N) (U : Config N) :
     intro j _
     ring
   have hu : ⟪l.2,l.2⟫ = 1 := by
-    norm_num [l,unitVec,Quaternion.inner_def,Quaternion.mul_re]
-  rw [he,pair_X,if_pos ⟨rfl,rfl⟩,hu]
+    norm_num [l,unitVec,Quaternion.inner_def,Quaternion.re_mul]
+  rw [he,pair_X,ite_eq_left ⟨rfl,rfl⟩,hu]
   have hx : X l U = (normalizedTrace (U e.1 e.2) : ℂ) := (coordinates e U).1
   simp only [Pi.smul_apply,Pi.sub_apply,Pi.mul_apply,smul_eq_mul,hx]
   push_cast

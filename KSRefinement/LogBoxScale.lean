@@ -72,7 +72,6 @@ theorem logBox_fits (N : ℕ) [NeZero N] (hr : 0 < ρ) (ha : 0 < A) :
     rw [localCoupling,mesh]
     push_cast
     field_simp
-    ring
   have hl : 2*(logBox A t+1) < (2:ℝ)^i := by
     apply lt_of_mul_lt_mul_right _ ht.le
     rw [mul_assoc,add_mul,one_mul,← he]

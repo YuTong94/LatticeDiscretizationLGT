@@ -74,7 +74,7 @@ theorem cut_small (h : FlatBox z r δ U) (hn : 0 ≤ δ) :
 
 theorem cut_eq {E : Type} {f : Links → E} (h : Within z r f) (U : Links) :
     f U = f (cut z r U) :=
-  h _ _ (fun _ he => (if_pos he).symm)
+  h _ _ (fun _ he => (ite_eq_left he).symm)
 
 theorem raw_face_reach (x : Site) (i j : Fin 3) :
     Within (2 • x) 5 (fun U => face (raw U) x i j) := by

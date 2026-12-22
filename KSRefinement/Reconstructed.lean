@@ -108,7 +108,7 @@ variable {D : Lattice N T} {γ : List Wilson.Rectangle} {P : Parameters}
 /-- Charge each kind of loss once on the coupling space. -/
 theorem exceptional (R : Reconstructed D γ P m i j p) :
     R.trial.real R.successᶜ ≤ P.A * rare P.c (level N j) := by
-  letI := R.prob
+  let := R.prob
   have h := Reconstruction.success_rare_map R.proj R.hproj R.law R.coords R.stop
     R.hd R.large R.clip R.other R.success R.measurable R.hother R.works
   exact h.trans (mul_le_mul_of_nonneg_right R.absorb (exp_pos _).le)

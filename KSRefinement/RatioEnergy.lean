@@ -41,7 +41,7 @@ theorem scaled_difference {v w u : Jets} {a t μ : ℝ} (hμ : 0 < μ)
   rw [scaledRoot,scaledRoot,scaledRoot,← sum_sub_distrib,Finset.smul_sum]
   refine sum_congr rfl fun d _ => ?_
   rw [← mul_sub,← density_sub hμ,he,Axial.value hμ,Axial.value hμ,map_smul,
-    ContinuousMultilinearMap.smul_apply,smul_eq_mul,smul_eq_mul,mul_left_comm]
+    _root_.smul_apply,smul_eq_mul,smul_eq_mul,mul_left_comm]
 
 end KS.Block
 

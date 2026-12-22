@@ -28,13 +28,13 @@ theorem word_one {l : List (Vertex N)} (hl : Steps l) (hu : 0 ≤ u) (i : Fin 2)
     length N u ^ (l.length+1) *
       ‖diff (axis i) * (word l * heat N u)‖ ≤ cost (l.length+1) := by
   rw [← mul_assoc]
-  exact word_heat (hl.cons (step_axis i)) hu
+  simpa only [List.length_cons,word] using word_heat (hl.cons (step_axis i)) hu
 
 theorem word_two {l : List (Vertex N)} (hl : Steps l) (hu : 0 ≤ u) :
     length N u ^ (l.length+2) *
       ‖diff (axis 1) * (diff (axis 0) * (word l * heat N u))‖ ≤ cost (l.length+2) := by
   rw [← mul_assoc (diff (axis 0))]
-  exact word_one (hl.cons (step_axis 0)) hu 1
+  simpa only [List.length_cons,word] using word_one (hl.cons (step_axis 0)) hu 1
 
 private theorem scale_est {m : ℕ} {a b c d e U : ℝ} (hU : 0 < U) (hU' : U ≤ 2)
     (h : e ≤ a+b+(c+d)) (ha : U^m * a ≤ cost m) (hb : U^(m+1) * b ≤ cost (m+1))
@@ -58,7 +58,6 @@ private theorem entry_est {m : ℕ} {U a : ℝ} (hU : 0 < U)
   have hn : 0 < (N:ℝ) := Nat.cast_pos.mpr (NeZero.pos _)
   unfold mesh
   field_simp
-  rw [le_div_iff₀ (by positivity)]
   exact le_trans (by apply le_of_eq; ring) h
 
 theorem heat_kernel {l : List (Vertex N)} (hl : Steps l) (hu : 0 ≤ u) (hu' : u ≤ 1) :

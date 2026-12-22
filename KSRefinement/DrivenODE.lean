@@ -31,20 +31,22 @@ theorem driven [CompleteSpace E] {v : F × E → E} (hv : ContDiff ℝ 1 v)
     (hab : a ≤ b) (x : E) :
     ∃ u : ℝ → E, u a = x ∧
       ∀ t ∈ Icc a b, HasDerivWithinAt u (v (p t,u t)) (Icc a b) t := by
-  obtain ⟨K,hK⟩ := ContDiff.lipschitzWith_of_hasCompactSupport hs hv le_rfl
+  obtain ⟨K,hK⟩ := ContDiff.lipschitzWith_of_hasCompactSupport hs hv one_ne_zero
   obtain ⟨C,hC⟩ := hs.exists_bound_of_continuous hv.continuous
   have hC₀ := (norm_nonneg _).trans (hC 0)
-  have h : IsPicardLindelof (fun t y => v (p t,y)) a a b x K (C * (b-a)) C := by
-    refine ⟨left_mem_Icc.mpr hab,mul_nonneg hC₀ (sub_nonneg.mpr hab),?_,?_,
-      fun _ _ _ _ => hC _,by simp [sub_nonneg.mpr hab]⟩
+  have h : IsPicardLindelof (fun t y => v (p t,y)) (⟨a,le_rfl,hab⟩ : Icc a b) x
+      ⟨C * (b-a), mul_nonneg hC₀ (sub_nonneg.mpr hab)⟩ 0 ⟨C,hC₀⟩ K := by
+    refine ⟨?_,?_, fun _ _ _ _ => hC _, ?_⟩
     · intro t _
       apply LipschitzWith.lipschitzOnWith
       apply LipschitzWith.of_dist_le_mul
       intro y z
       simpa only [Prod.dist_eq,dist_self,max_eq_right (dist_nonneg (x := y) (y := z))] using
         hK.dist_le_mul (p t,y) (p t,z)
-    intro y _
-    exact hv.continuous.comp_continuousOn (hp.prodMk continuousOn_const)
-  exact h.exists_forall_hasDerivWithinAt_Icc_eq x
+    · intro y _
+      exact hv.continuous.comp_continuousOn (hp.prodMk continuousOn_const)
+    change C * max (b-a) (a-a) ≤ C * (b-a) - ↑(0 : NNReal)
+    simp [sub_nonneg.mpr hab]
+  exact h.exists_eq_forall_mem_Icc_hasDerivWithinAt₀
 
 end KS.GlobalODE

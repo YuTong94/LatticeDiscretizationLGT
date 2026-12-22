@@ -85,7 +85,7 @@ theorem increment_translate (hc : 0 < c) (hN : 0 < N) (x y : Site) (i j : Dir) (
 theorem covariant (hN : 0 < N) (c : ℝ) : Covariant N (angles N c) := by
   rintro y ⟨x,i⟩ ⟨w,j⟩
   rw [shift_apply,shift_apply,add_comm (N • y),angles,angles]
-  congr 1
+  apply congrArg (· / (N:ℝ))
   apply Complex.ofReal_injective
   rw [physical_translate hN,physical_eq hN]
   simp only [neg_add_rev,add_assoc,neg_add_cancel,add_zero]

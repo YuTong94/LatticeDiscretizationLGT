@@ -18,8 +18,8 @@ theorem hasSum_line {I : Type} (z : ℤ) {F : ℤ → I → ℝ} {a : ℤ → �
   have hs := hasSum_sum (s := segment z) (f := fun i e => F i e * v e)
     (a := a) fun i _ => h i
   by_cases hz : 0 ≤ z
-  · simpa only [line,if_pos hz,sum_mul] using hs
-  simpa only [line,if_neg hz,neg_mul,sum_mul] using hs.neg
+  · simpa only [line,ite_eq_left hz,sum_mul] using hs
+  simpa only [line,ite_eq_right hz,neg_mul,sum_mul] using hs.neg
 
 variable {T : Edge → Edge → ℝ} {v A : Field}
 
@@ -61,7 +61,7 @@ private theorem collect {w : Field} {g : Site → ℝ} {p : Edge → Site} {a : 
   · rintro ⟨x,e⟩ hx
     have he : p e ≠ x := fun he => hx ⟨e,Prod.ext he rfl⟩
     simp [spike,he]
-  simpa only [Function.comp_def,f,spike,if_true,mul_one] using h
+  simpa only [Function.comp_def,f,spike,ite_true,mul_one] using h
 
 theorem ClosedRow.kill {w : Field} (h : ClosedRow w) {g : Site → ℝ}
     (ht : Summable (fun e : Edge => w e * g (step e.1 e.2)))
@@ -81,7 +81,7 @@ theorem size_step (x : Site) (i : Fin 3) : size (step x i) ≤ size x + 1 := by
   apply Nat.add_le_add_left
   apply Finset.sup_le_iff.mpr
   intro j _
-  by_cases hj : j = i <;> simp [Pi.single_apply,hj]
+  by_cases hj : j = i <;> simp [hj]
 
 theorem ClosedRow.weighted {w : Field} {μ : ℝ} (h : ClosedRow w)
     (hm : 0 < μ) (hw : Summable (fun e => weight μ edgeRadius e * |w e|))
@@ -89,7 +89,7 @@ theorem ClosedRow.weighted {w : Field} {μ : ℝ} (h : ClosedRow w)
     HasSum (fun e => w e * grad g e) 0 := by
   have aux (p : Edge → Site) (hp : ∀ e, size (p e) ≤ edgeRadius e + 1) :
       Summable (fun e => w e * g (p e)) := by
-    refine Summable.of_norm_bounded _ (hw.mul_left (C * exp μ)) ?_
+    refine Summable.of_norm_bounded (hw.mul_left (C * exp μ)) ?_
     intro e
     have hle : weight μ size (p e) ≤ weight μ edgeRadius e * exp μ := by
       rw [weight,weight,← exp_add,exp_le_exp]

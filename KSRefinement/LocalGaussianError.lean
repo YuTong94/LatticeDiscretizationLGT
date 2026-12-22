@@ -42,7 +42,7 @@ theorem nonlinear_near (x : Source N T k → ℝ) (z : Site) (r : ℕ) :
 theorem nonlinear_regular (x : Source N T k → ℝ) :
     Axial.Regular (12*‖x‖) (nonlinear x) := by
   have h : Axial.Regular 0 (1:Links) := by intro v i j; simp [face]
-  simpa only [add_zero] using background_regular h le_rfl (le_refl ‖x‖)
+  simpa only [add_zero] using! background_regular h le_rfl (le_refl ‖x‖)
 
 def logRadius := Cube.angle_rotate.choose
 theorem logRadius_pos : 0 < logRadius := Cube.angle_rotate.choose_spec.1

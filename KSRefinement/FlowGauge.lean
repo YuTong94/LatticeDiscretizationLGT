@@ -29,7 +29,7 @@ def rotate (g : Gauge n) : Ambient n →L[ℝ] Ambient n :=
         intro r A
         apply PiLp.ext
         intro e
-        simp [mul_smul_comm, smul_mul_assoc] }
+        simp }
 
 theorem rotate_apply (g : Gauge n) (A : Ambient n) (e : Link n) :
     rotate g A e = (g e.1 : Quaternion ℝ) * A e * star (g (e.1 + axis e.2) : Quaternion ℝ) :=
@@ -40,13 +40,13 @@ theorem rotate_embed (g : Gauge n) (U : Config n) :
 
 private theorem cancel (g : SU2) (a b : Quaternion ℝ) :
     a * star (g : Quaternion ℝ) * ((g : Quaternion ℝ) * b) = a * b := by
-  rw [← mul_assoc, mul_assoc a, unitary.star_mul_self_of_mem g.property, mul_one]
+  rw [← mul_assoc, mul_assoc a, Unitary.star_mul_self_of_mem g.property, mul_one]
 
 private theorem real_conj (g : SU2) (q : Quaternion ℝ) :
     ((g : Quaternion ℝ) * q * star (g : Quaternion ℝ)).re = q.re := by
   have h (a b : Quaternion ℝ) : (a * b).re = (b * a).re := by
-    simp only [Quaternion.mul_re, mul_comm]
-  rw [h, ← mul_assoc, unitary.star_mul_self_of_mem g.property, one_mul]
+    simp only [Quaternion.re_mul, mul_comm]
+  rw [h, ← mul_assoc, Unitary.star_mul_self_of_mem g.property, one_mul]
 
 theorem rotate_inner_link (g : Gauge n) (A B : Ambient n) (e : Link n) :
     ⟪rotate g A e, rotate g B e⟫ = ⟪A e, B e⟫ := by
@@ -63,7 +63,7 @@ theorem rotate_transport (g : Gauge n) (A : Ambient n) {x y : Vertex n} (p : Pat
       (g x : Quaternion ℝ) * transport A p * star (g y : Quaternion ℝ) := by
   induction p with
   | nil x =>
-    rw [transport, transport, mul_one, unitary.mul_star_self_of_mem (g x).property]
+    rw [transport, transport, mul_one, Unitary.mul_star_self_of_mem (g x).property]
   | edge x i => rfl
   | rev p ih =>
     rw [transport, transport, ih, star_mul, star_mul, star_star, mul_assoc]
@@ -104,8 +104,8 @@ theorem gradient_gauge (g : Gauge n) (U : Config n) :
     change (g e.1 : Quaternion ℝ) * (star (g e.1 : Quaternion ℝ) * A e *
       star (star (g (e.1 + axis e.2) : Quaternion ℝ))) *
         star (g (e.1 + axis e.2) : Quaternion ℝ) = _
-    rw [star_star, ← mul_assoc, ← mul_assoc, unitary.mul_star_self_of_mem (g e.1).property,
-      one_mul, mul_assoc, unitary.mul_star_self_of_mem (g _).property, mul_one]
+    rw [star_star, ← mul_assoc, ← mul_assoc, Unitary.mul_star_self_of_mem (g e.1).property,
+      one_mul, mul_assoc, Unitary.mul_star_self_of_mem (g _).property, mul_one]
   let v := gradient (gauge g U) - rotate g (gradient U)
   have hv : Tangent (gauge g U) v := by
     intro e

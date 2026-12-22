@@ -47,7 +47,7 @@ def Covariant (n : ℕ) (P : Edge → Edge → ℝ) : Prop :=
 theorem offset_cons (w : Fin d → Child s) (c : Child s) :
     anchor (box (d+1) (Fin.cons c w)) = s^d • anchor c + anchor (box d w) := by
   funext i
-  simp only [anchor,box_cons,Nat.cast_add,Nat.cast_mul,Pi.add_apply,Pi.smul_apply,
+  simp only [anchor,box_cons,Nat.cast_add,Nat.cast_mul,Pi.add_apply,
     nsmul_eq_mul,Pi.mul_apply,Pi.natCast_apply,add_comm]
 
 theorem offset_single (c : Child s) : anchor (box 1 (fun _ => c)) = anchor c := by

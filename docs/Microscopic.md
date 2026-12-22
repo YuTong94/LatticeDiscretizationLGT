@@ -74,7 +74,7 @@ Given the chart radius, [CollarWidth](../KSRefinement/CollarWidth.lean) chooses 
 [SlabLinear](../KSRefinement/SlabLinear.lean) and [SlabQuadratic](../KSRefinement/SlabQuadratic.lean) compute the link derivatives of the finite series in §2 at arbitrary order $J$. Write $s$ for physical time here, $\tau=s/a$ and $h=Ga$. [SlabExpansion](../KSRefinement/SlabExpansion.lean) proves the identity
 $$
 \partial_s L_s + V_{\rm phys} - \frac G2(\Delta L_s+|\nabla L_s|^2)
-= a^{-1}\operatorname{residual}(\text{jet},J,M,h,\tau)
+= a^{-1}\,\mathrm{residual}(\text{jet},J,M,h,\tau)
 $$
 using the data of the actual gradients, Laplacians and time derivatives. The [transport calculation](../KSRefinement/Slab.lean) therefore gives the interior estimate. [SlabPointwise](../KSRefinement/SlabPointwise.lean) derives all the extensive bounds from a constant $D$ for the individual derivatives, including $D/\tau$ for the phase and $D\tau^j$ for the amplitudes.
 
@@ -123,16 +123,16 @@ The speed square and the inner product here are taken separately on each link. T
 
 Let $S$ denote the scaled action of the solution,
 $$
-S=2\int_0^1\sum_e |w_e(v)|^2\,dv+4s^2\int_0^1\operatorname{energy}(q(v))\,dv,
+S=2\int_0^1\sum_e |w_e(v)|^2\,dv+4s^2\int_0^1\mathrm{energy}(q(v))\,dv,
 \qquad E_s=S/s.
 $$
 [TrackEnergy](../KSRefinement/TrackEnergy.lean) uses continuous scalar paths for both terms. [TrackTangent](../KSRefinement/TrackTangent.lean) identifies tangent variations up to both endpoints. [TrackStationary](../KSRefinement/TrackStationary.lean) proves conservation of the difference of the two integrands and integrates the first variation by parts.
 
-[TrackDifferentiate](../KSRefinement/TrackDifferentiate.lean) differentiates the action in a family of paths. [TrackBoundary](../KSRefinement/TrackBoundary.lean) specializes this to a fixed initial endpoint and variable duration and terminal endpoint. At fixed duration the derivative of $S$ is four times the inner product of terminal quaternion velocity with the endpoint variation. At fixed endpoints the derivative of $E_s$ is $4\operatorname{energy}(W)-2\sum_e|w_e(1)|^2/s^2$.
+[TrackDifferentiate](../KSRefinement/TrackDifferentiate.lean) differentiates the action in a family of paths. [TrackBoundary](../KSRefinement/TrackBoundary.lean) specializes this to a fixed initial endpoint and variable duration and terminal endpoint. At fixed duration the derivative of $S$ is four times the inner product of terminal quaternion velocity with the endpoint variation. At fixed endpoints the derivative of $E_s$ is $4\,\mathrm{energy}(W)-2\sum_e|w_e(1)|^2/s^2$.
 
 [Within.hamilton](../KSRefinement/TrackHamilton.lean) converts these formulas to the physical left generators. On the short endpoint window and for positive duration it proves
 $$
-\partial_s E_s + \frac12\sum_{e,j}(D_{ej}E_s)^2=4\operatorname{energy}(W).
+\partial_s E_s + \frac12\sum_{e,j}(D_{ej}E_s)^2=4\,\mathrm{energy}(W).
 $$
 Each component $sD_{ej}E_s$ has absolute value at most one. The action is evaluated on the unique small solution of the verified boundary problem. The identity does not use global minimality or a heat-kernel asymptotic assumption. The next two sections construct the higher transport coefficients.
 
@@ -200,7 +200,7 @@ This result concerns derivatives inside the chart. The cutoff test also needs a 
 [TrackFreeAction](../KSRefinement/TrackFreeAction.lean) identifies $S(0)$ with half the sum of squares of the angular variables $x$. [TrackCorrection](../KSRefinement/TrackCorrection.lean) integrates the first variation in duration at fixed endpoints. With $q_s$ the path of duration $s$, the result is
 $$
 S(s)-S(0)=s^2 p(s,x),\qquad
-p(s,x)=8\int_0^1 u\int_0^1\operatorname{energy}(q_{us}(t))\,dt\,du.
+p(s,x)=8\int_0^1 u\int_0^1\mathrm{energy}(q_{us}(t))\,dt\,du.
 $$
 The correction is smooth through zero and splits as a sum of single-plaquette contributions. Each contribution has derivative bounds of every finite order independent of the period.
 

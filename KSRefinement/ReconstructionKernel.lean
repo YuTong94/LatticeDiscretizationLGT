@@ -39,14 +39,14 @@ theorem first_sum (m i : ℕ) (p : ChartData N T k) (e : Source N T k) :
       ∑ j, readInput p j * Q.firstEntry N T m i e j := by
   unfold linearAngle
   conv_lhs => rw [← input_expansion p]
-  simp only [map_sum,map_smul,sum_apply,Pi.smul_apply,smul_eq_mul,firstEntry]
+  simp only [map_sum,map_smul,Finset.sum_apply,Pi.smul_apply,smul_eq_mul,firstEntry]
 
 theorem second_sum (m i : ℕ) (p q : ChartData N T k) (e : Source N T k) :
     Q.secondAngle N T m i p q e =
       ∑ j, ∑ l, readInput p j * (readInput q l * Q.secondEntry N T m i e j l) := by
   conv_lhs => rw [← input_expansion p,← input_expansion q]
-  simp only [map_sum,map_smul,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,
-    sum_apply,Pi.smul_apply,smul_eq_mul,mul_sum,secondEntry]
+  simp only [map_sum,map_smul,_root_.sum_apply,_root_.smul_apply,
+    Finset.sum_apply,Pi.smul_apply,smul_eq_mul,mul_sum,secondEntry]
   rw [sum_comm]
   exact sum_congr rfl fun j _ => sum_congr rfl fun l _ => mul_left_comm _ _ _
 

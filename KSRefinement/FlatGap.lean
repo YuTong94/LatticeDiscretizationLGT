@@ -71,7 +71,6 @@ private theorem gram_is_unit [DecidableEq Y] (L : Matrix Y X ℝ) (R : Matrix X 
     rw [flat_mass, Matrix.mulVec_transpose, ← Matrix.dotProduct_mulVec,
       ← Matrix.mulVec_transpose, Matrix.mulVec_mulVec, he', dotProduct_zero]
   have h := congrArg (fun w => Rᵀ *ᵥ w) ht
-  dsimp only at h
   rw [Matrix.mulVec_mulVec, ← Matrix.transpose_mul, hLR, Matrix.transpose_one,
     Matrix.one_mulVec, Matrix.mulVec_zero] at h
   exact sub_eq_zero.mp h
@@ -85,7 +84,7 @@ theorem filling_mass (F : Matrix X Z ℝ) {A B : ℝ} (ha : 0 ≤ A)
     have hs : 0 ≤ ∑ p, |F i p| * (z p)^2 :=
       Finset.sum_nonneg fun _ _ => mul_nonneg (abs_nonneg _) (sq_nonneg _)
     refine le_trans ?_ (mul_le_mul_of_nonneg_right (hr i) hs)
-    apply Finset.sum_sq_le_sum_mul_sum_of_sq_eq_mul
+    apply Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul
     · exact fun _ _ => abs_nonneg _
     · exact fun _ _ => mul_nonneg (abs_nonneg _) (sq_nonneg _)
     · intro p _
@@ -105,7 +104,6 @@ theorem filling_control [DecidableEq X] (F : Matrix X Z ℝ) (C : Matrix Z X ℝ
     (v : X → ℝ) (hv : L *ᵥ v = 0) : mass v ≤ A * B * mass (C *ᵥ v) := by
   have h : F *ᵥ (C *ᵥ v) = v := by
     have h' := congrArg (fun M : Matrix X X ℝ => M *ᵥ v) fill
-    dsimp only at h'
     rw [Matrix.add_mulVec, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, hv,
       Matrix.mulVec_zero, add_zero, Matrix.one_mulVec] at h'
     exact h'

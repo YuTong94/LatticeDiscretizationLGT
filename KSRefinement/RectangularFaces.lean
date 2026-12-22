@@ -93,9 +93,9 @@ theorem side_project (x : Site) :
     s.mod_site.mp (s.project_site (s.project x)) P.dir
 
 theorem flip (x : s.Cells) : s.side P (s.send P x) = !s.side P x := by
-  rw [send,s.side_project,Plane.box_apply,if_pos rfl,side,
+  rw [send,s.side_project,Plane.box_apply,ite_eq_left rfl,side,
     show 2*P.atCoord-s.site x P.dir-1-P.atCoord = -1-(s.site x P.dir-P.atCoord) by ring]
-  exact EvenCut.reflect (Int.ofNat_pos.mpr (s.pos _)) _
+  exact EvenCut.reflect (Int.natCast_pos.mpr (s.pos _)) _
 
 theorem crosses (x : s.Cells) (d : Fin 3) (ha : s.side P x ≠ s.side P (s.move x d)) :
     s.send P x = s.move x d ∧ s.send P (s.move x d) = x := by
@@ -106,17 +106,17 @@ theorem crosses (x : s.Cells) (d : Fin 3) (ha : s.side P x ≠ s.side P (s.move 
     exact ha rfl
   subst d
   rw [step_dir,show s.site x P.dir+1-P.atCoord = s.site x P.dir-P.atCoord+1 by ring] at ha
-  have hc := EvenCut.crosses (Int.ofNat_pos.mpr (s.pos _)) _ ha
+  have hc := EvenCut.crosses (Int.natCast_pos.mpr (s.pos _)) _ ha
   have hm : s.send P x = s.move x P.dir := by
     apply s.mod_site.mpr
     intro i
     rw [Plane.box_apply]
     by_cases hi : i = P.dir
     · subst i
-      rw [if_pos rfl,step_dir,show 2*P.atCoord-s.site x P.dir-1-(s.site x P.dir+1) =
+      rw [ite_eq_left rfl,step_dir,show 2*P.atCoord-s.site x P.dir-1-(s.site x P.dir+1) =
         -(2*(s.site x P.dir-P.atCoord+1)) by ring]
       simpa only [width,Nat.cast_mul,Nat.cast_ofNat] using dvd_neg.mpr hc
-    rw [if_neg hi,step_other _ hi,sub_self]
+    rw [ite_eq_right hi,step_other _ hi,sub_self]
     exact dvd_zero _
   exact ⟨hm,by rw [← hm,s.twice]⟩
 
@@ -126,7 +126,7 @@ theorem split_at (x : s.Cells) (d : Fin 3) :
     s.side (s.plane x d) x ≠ s.side (s.plane x d) (s.move x d) := by
   rw [move,s.side_project,side]
   simp only [plane,step_dir,sub_self,show s.site x d-(s.site x d+1) = -1 by ring]
-  exact EvenCut.adjacent (Int.ofNat_pos.mpr (s.pos _))
+  exact EvenCut.adjacent (Int.natCast_pos.mpr (s.pos _))
 
 end Shape
 end KS.Reflection

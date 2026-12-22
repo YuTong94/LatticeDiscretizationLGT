@@ -27,7 +27,7 @@ theorem Trial.raw_same (h : ∀ e, SameTensor Cover.radius μ ν (v e) (w e))
   simp_rw [ha]
 
 theorem Trial.jet_bound (v : Jets) : ∃ B, 0 ≤ B ∧ JetBound v B := by
-  letI : Fintype (Iteration.Degree 5) := Fintype.ofFinite _
+  let : Fintype (Iteration.Degree 5) := Fintype.ofFinite _
   have h (e) : 0 ≤ ‖v e‖ * Axial.amplitude^e.k :=
     mul_nonneg (norm_nonneg _) (pow_nonneg Axial.amplitude_pos.le _)
   exact ⟨∑ e, ‖v e‖ * Axial.amplitude^e.k,Finset.sum_nonneg (fun e _ => h e),

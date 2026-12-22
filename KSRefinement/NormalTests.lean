@@ -52,7 +52,7 @@ theorem simultaneous {J : Type} [Fintype J] {f : J → R.Inputs → ℝ} {a u : 
       ∀ x ∉ E, ∀ i, |f i x| < a i := by
   let bad := fun i => {x | a i ≤ |f i x|}
   refine ⟨⋃ i, bad i,MeasurableSet.iUnion fun i =>
-    measurableSet_le measurable_const (h i).1.abs,
+    measurableSet_le measurable_const (continuous_abs.measurable.comp (h i).1),
     (measureReal_iUnion_fintype_le _).trans
       (Finset.sum_le_sum fun i _ => (h i).2),?_⟩
   intro x hx i

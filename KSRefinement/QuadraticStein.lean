@@ -32,7 +32,7 @@ theorem form_moments (A : J → Row J) : Moments (law J 1) (form A) :=
 theorem form_deriv (A : J → Row J) (x : Row J) :
     HasFDerivAt (form A) (∑ i, (x i • plane (A i) +
       pair (A i) x • (ContinuousLinearMap.proj i : Row J →L[ℝ] ℝ))) x := by
-  exact HasFDerivAt.sum (u := univ) (A := fun i z => z i * pair (A i) z) fun i _ =>
+  exact HasFDerivAt.fun_sum (u := univ) (A := fun i z => z i * pair (A i) z) fun i _ =>
     (ContinuousLinearMap.proj i : Row J →L[ℝ] ℝ).hasFDerivAt.mul (pair_deriv (A i) x)
 
 theorem plane_coord (w : Row J) (i : J) : plane w (Pi.single i 1) = w i := by
@@ -41,8 +41,8 @@ theorem plane_coord (w : Row J) (i : J) : plane w (Pi.single i 1) = w i := by
 theorem form_coord (A : J → Row J) (x : Row J) (i : J) :
     fderiv ℝ (form A) x (Pi.single i 1) = pair (col A i) x + pair (A i) x := by
   rw [(form_deriv A x).fderiv]
-  simp only [ContinuousLinearMap.sum_apply,ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.smul_apply,smul_eq_mul,plane_coord,ContinuousLinearMap.proj_apply,
+  simp only [_root_.sum_apply,_root_.add_apply,
+    _root_.smul_apply,smul_eq_mul,plane_coord,ContinuousLinearMap.proj_apply,
     sum_add_distrib]
   congr 1
   · exact sum_congr rfl fun _ _ => mul_comm ..
@@ -66,8 +66,8 @@ theorem multiplier_deriv (A : J → Row J) (i : J) (p : ℕ) (x : Row J) :
 theorem multiplier_coord (A : J → Row J) (i : J) (hi : A i i = 0) (p : ℕ) (x : Row J) :
     fderiv ℝ (multiplier A i p) x (Pi.single i 1) =
       ((p:ℝ)+1) * (cross A i x * form A x ^ p) := by
-  rw [(multiplier_deriv A i p x).fderiv,ContinuousLinearMap.add_apply]
-  simp only [ContinuousLinearMap.smul_apply,smul_eq_mul,plane_coord,hi,form_coord,cross]
+  rw [(multiplier_deriv A i p x).fderiv,_root_.add_apply]
+  simp only [_root_.smul_apply,smul_eq_mul,plane_coord,hi,form_coord,cross]
   ring
 
 theorem multiplier_moments (A : J → Row J) (i : J) (p : ℕ) :
@@ -94,7 +94,7 @@ theorem form_stein (A : J → Row J) (ha : ∀ i, A i i = 0) (p : ℕ) :
     conv_lhs => lhs; unfold form
     simp only [sum_mul,multiplier,mul_assoc]
   simp_rw [he]
-  rw [integral_finset_sum _ (fun i _ => ((moments_coord _ i).mul
+  rw [integral_finsetSum _ (fun i _ => ((moments_coord _ i).mul
     (multiplier_moments A i p)).integrable),mul_sum]
   exact sum_congr rfl fun i _ => multiplier_stein A i (ha i) p
 

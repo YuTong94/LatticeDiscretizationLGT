@@ -63,7 +63,7 @@ theorem haar_transfer :
   intro j
   have hj : dist (Flat.position z) (finePos N T k (i,j)) ≤ R := hi
   have h₁ := he.error (i,j)
-  rw [Pi.sub_apply,BoxMap.mulVec_apply,if_pos hj,clearance,max_eq_right (sub_nonneg.mpr hj)] at h₁
+  rw [Pi.sub_apply,BoxMap.mulVec_apply,ite_eq_left hj,clearance,max_eq_right (sub_nonneg.mpr hj)] at h₁
   rw [Real.norm_eq_abs]
   exact h₁
 

@@ -57,7 +57,7 @@ variable {D : Type} [NormedRing D] [NormedAlgebra ℝ D]
 
 theorem mul (hu : LinearAt u a x) (hv : LinearAt v b y) :
     LinearAt (fun t => u t * v t) (a*b) (x*b + a*y) :=
-  ⟨congrArg₂ (· * ·) hu.value hv.value,by simpa only [hu.value,hv.value] using hu.rate.mul hv.rate⟩
+  ⟨congrArg₂ (· * ·) hu.value hv.value,by simpa only [hu.value,hv.value] using! hu.rate.mul hv.rate⟩
 
 theorem mul_one (hu : LinearAt u 1 x) (hv : LinearAt v 1 y) :
     LinearAt (fun t => u t * v t) 1 (x+y) := by
@@ -66,9 +66,11 @@ theorem mul_one (hu : LinearAt u 1 x) (hv : LinearAt v 1 y) :
 theorem adj {u : ℝ → Track Quat} {a x : Track Quat} (hu : LinearAt u a x) :
     LinearAt (fun t => star (u t)) (star a) (star x) := hu.map starCurve
 
+private theorem star_one_track : star (1 : Track Quat) = 1 := by ext t : 1; simp
+
 theorem adj_one {u : ℝ → Track Quat} {x : Track Quat} (hu : LinearAt u 1 x)
     (hx : star x = -x) : LinearAt (fun t => star (u t)) 1 (-x) := by
-  simpa only [star_one,hx] using hu.adj
+  simpa only [star_one_track,hx] using hu.adj
 
 end LinearAt
 
@@ -105,8 +107,9 @@ theorem force_rate (hq : ∀ e, LinearAt (fun t => q t e) 1 (Q e))
   have ha := (hz.mul ((hq e).adj_one (h _))).mul (hq e)
   have hb := ((hq e).mul hz.adj).mul (hq e)
   have ht := (ha.sub hb).scale (1/2)
-  simp only [star_add,star_one,skew_staple h,mul_one,one_mul,add_mul,mul_add,sub_self,
-    smul_zero] at ht
+  have h0 (t : ℝ) : t • (0 : Track Quat) = 0 := by ext u : 1; simp
+  simp only [star_add,LinearAt.star_one_track,skew_staple h,mul_one,one_mul,add_mul,mul_add,
+    sub_self,h0] at ht
   refine ht.rate.congr_deriv (by unfold linearForce; module) |> fun hr => ⟨ht.value,hr⟩
 
 end KS.Microscopic.Path

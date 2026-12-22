@@ -16,7 +16,7 @@ variable {s : ℕ} {A : Cochain}
 
 theorem line_vanish {z : ℤ} (hz : 0 ≤ z) (f : ℤ → ℝ)
     (h : ∀ i ∈ segment z, f i = 0) : line z f = 0 := by
-  rw [line,if_pos hz]
+  rw [line,ite_eq_left hz]
   exact Finset.sum_eq_zero h
 
 theorem potential_zero (hs : 0 < s) (h : OnSlice s A) (x : Site) : potential s A x = 0 := by
@@ -58,6 +58,7 @@ theorem copy_shift (hs : 0 < s) (z : Site) (A : Cochain) :
   rcases e with ⟨x,i⟩
   rw [move_apply]
   simp only [copy,crosses,offset_add,cell_add hs,move_apply]
+  congr 1
 
 theorem error_shift (k : ℕ) (z : Site) (A : Cochain) :
     error k (move ((2^k:ℕ) • z) A) = move ((2^k:ℕ) • z) (error k A) := by

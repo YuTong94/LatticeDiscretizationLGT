@@ -39,15 +39,15 @@ def x (d : Degree 5) (a : ι × Bool) (m : ℕ) := P.run a m d
 
 theorem gaussian (d : Degree 5) (hd : d.Gaussian) : P.x d = G.gaussian d hd := by
   funext a m
-  cases m <;> simp only [x,run,advance,dif_pos hd]
+  cases m <;> simp only [x,run,advance,dite_eq_left hd]
 
 theorem start_eq (d : Degree 5) (hd : ¬ d.Gaussian) (a : ι × Bool) :
-    P.x d a 0 = P.start d a := by simp only [x,run,dif_neg hd]
+    P.x d a 0 = P.start d a := by simp only [x,run,dite_eq_right hd]
 
 theorem step (d : Degree 5) (hd : ¬ d.Gaussian) (a : ι × Bool) (m : ℕ) :
     P.x d a (m+1) = G.H.D d a m (P.x d a m) +
       P.source d a m (fun e => P.x e.val a m) := by
-  simp only [x,run,advance,dif_neg hd]
+  simp only [x,run,advance,dite_eq_right hd]
 
 /-- An assigned expansion satisfying the rootwise variational tests
 coincides with the recursively generated Taylor system. -/

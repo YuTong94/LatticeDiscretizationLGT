@@ -73,7 +73,7 @@ theorem interior_plaquette (A : Interaction S) (hA : A.Regular) (k : ℕ)
   unfold plaquetteFactor
   change 3*(_+4*Axial.logCost*(4*(4*(P*K*δ)))^2) ≤ _
   have hv' := add_le_add he' hs.error
-  refine le_trans (le_of_eq ?_) ((add_le_add_right hv' (plaquetteFactor S.c k * δ)).trans_eq ?_)
+  refine le_trans (le_of_eq ?_) ((add_le_add_left hv' (plaquetteFactor S.c k * δ)).trans_eq ?_)
   · unfold plaquetteFactor
     ring
   · unfold plaquetteFactor

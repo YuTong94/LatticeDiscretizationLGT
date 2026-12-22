@@ -38,7 +38,7 @@ theorem kinetic_price (hc : 0 < c) (v : Modes) (i : Dir) :
   have h : 1 ≤ price c * factor c i := by
     unfold price factor
     split
-    · exact le_trans (show 1 ≤ 2/c*(c/2) by field_simp)
+    · exact le_trans (show 1 ≤ 2/c*(c/2) by field_simp; exact le_rfl)
         (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right (by positivity)) (by positivity))
     exact le_trans (show 1 ≤ 2*c*(1/(2*c)) by rw [mul_one_div,div_self (by positivity)])
       (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left (by positivity)) (by positivity))

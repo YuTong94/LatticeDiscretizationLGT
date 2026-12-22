@@ -33,13 +33,13 @@ theorem Approx.integrate {f : Test} (h : Approx k C f)
     fun j => interval_bound (hb j),fun t ht ht' => ?_⟩
   have h₁ (j : ℕ) : Continuous fun u => (t:ℝ)^j * a j u := continuous_const.mul (ha j)
   have h₂ : Continuous fun u => partialSum a k u t :=
-    continuous_finset_sum _ fun j _ => h₁ j
+    continuous_finsetSum _ fun j _ => h₁ j
   have h₃ := interval_bound (f := fun u => f u t - partialSum a k u t)
     (fun u hu => hr u hu t ht ht')
   rw [intervalIntegral.integral_sub ((hc t ht ht').intervalIntegrable _ _)
     (h₂.intervalIntegrable _ _)] at h₃
   unfold partialSum at h₃
-  rw [intervalIntegral.integral_finset_sum (fun j _ => (h₁ j).intervalIntegrable _ _)] at h₃
+  rw [intervalIntegral.integral_finsetSum (fun j _ => (h₁ j).intervalIntegrable _ _)] at h₃
   simp_rw [intervalIntegral.integral_const_mul] at h₃
   exact h₃
 

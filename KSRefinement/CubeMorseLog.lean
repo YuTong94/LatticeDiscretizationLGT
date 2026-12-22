@@ -27,7 +27,7 @@ def cubeMorseLog (m i : ℕ) (j : CubeSource i k) (p : CubeData i k) :=
 
 theorem bracket_eq (hx : ‖x‖ < Q.P.σ/2/12) (m i : ℕ) :
     Q.cubeBracket m i =ᶠ[𝓝 (x,0)] fun y => (Q.cubeRoot m i y)⁻¹ * Q.cubeJacobian m i y := by
-  letI := fineMetric (i+1) (i+1) k
+  let := fineMetric (i+1) (i+1) k
   filter_upwards [Q.root_neighborhood i hx] with y hy
   have hm := (Q.center_control hy.1 m).2
   have he : Q.cubeJacobian m i y = Q.cubeRoot m i y * Q.cubeBracket m i y := hm.factor hy.2
@@ -43,7 +43,7 @@ theorem bracket_derivatives (hA : A.Regular) (n : ℕ) :
   have hr := (source_majorant k).inverseCost hu (Subexponential.const Q.d.inverse_pos.le) n
   refine ⟨min a (min b (Q.P.σ/2/12)),lt_min ha (lt_min hb Q.small_cube),_,
     (source_majorant k).productCost hr hv n,fun m i x hx => ?_⟩
-  letI := fineMetric (i+1) (i+1) k
+  let := fineMetric (i+1) (i+1) k
   obtain ⟨h₁,h₂⟩ := lt_min_iff.mp hx
   obtain ⟨h₃,h₄⟩ := lt_min_iff.mp h₂
   have hm := (Q.center_control (Q.cube_near i h₄.le) m).2
@@ -62,7 +62,7 @@ theorem morse_log_derivatives (hA : A.Regular) (n : ℕ) :
   have h₂ := (source_majorant k).logCost hv (Subexponential.const zero_le_two) n
   refine ⟨min a (min b (Q.P.σ/2/12)),lt_min ha (lt_min hb Q.small_cube),_,
     ((Subexponential.const (abs_nonneg (1/2:ℝ))).mul h₁).add h₂,fun m i j x hx => ?_⟩
-  letI := fineMetric (i+1) (i+1) k
+  let := fineMetric (i+1) (i+1) k
   obtain ⟨h₃,h₄⟩ := lt_min_iff.mp hx
   obtain ⟨h₅,h₆⟩ := lt_min_iff.mp h₄
   obtain ⟨hl,hr⟩ := (Q.center_control (Q.cube_near i h₆.le) m).logarithms

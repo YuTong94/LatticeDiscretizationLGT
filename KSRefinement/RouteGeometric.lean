@@ -25,7 +25,8 @@ theorem separated_sum {ι : Type} {s : Finset ι} {f : ι → ℝ} {q : ℝ}
     (hf : ∀ i ∈ s, 0 ≤ f i) (ht : ∀ i ∈ s, f i ≤ C)
     (hd : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → f i ≤ q*f j ∨ f j ≤ q*f i) :
     (1-q) * ∑ i ∈ s, f i ≤ C := by
-  induction' s using Finset.strongInductionOn with s ih generalizing C
+  induction s using Finset.strongInductionOn generalizing C
+  rename_i s ih
   rcases s.eq_empty_or_nonempty with he|he
   · simpa only [he,sum_empty,mul_zero] using hc
   obtain ⟨i,hi,hh⟩ := exists_max_image s f he

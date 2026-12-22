@@ -21,7 +21,7 @@ def pairing (w : J → ℝ) : (J → ℝ) →L[ℝ] ℝ :=
 
 theorem pairing_apply (w : J → ℝ) (v : J → ℝ) : pairing w v = v ⬝ᵥ w := by
   rw [dotProduct_comm]
-  simp only [pairing,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,smul_eq_mul]
+  simp only [pairing,_root_.sum_apply,_root_.smul_apply,smul_eq_mul]
   rfl
 
 def constraintForm (f : (I → ℝ) → J → ℝ) (x : I → ℝ) (w : J → ℝ) :=
@@ -31,8 +31,8 @@ omit [DecidableEq I] in
 theorem paired_d2 (hf : ContDiffAt ℝ 2 f x) (w : J → ℝ) (u v : I → ℝ) :
     fderiv ℝ (fderiv ℝ (pairing w ∘ f)) x u v =
       fderiv ℝ (fderiv ℝ f) x u v ⬝ᵥ w := by
-  rw [d2_comp (pairing w).contDiff.contDiffAt hf,d2_linear,ContinuousLinearMap.zero_apply,
-    ContinuousLinearMap.zero_apply,zero_add,(pairing w).hasFDerivAt.fderiv,pairing_apply]
+  rw [d2_comp (pairing w).contDiff.contDiffAt hf,d2_linear,_root_.zero_apply,
+    _root_.zero_apply,zero_add,(pairing w).hasFDerivAt.fderiv,pairing_apply]
 
 theorem constraintForm_apply (hf : ContDiffAt ℝ 2 f x) (w : J → ℝ) (i j : I) :
     constraintForm f x w i j =

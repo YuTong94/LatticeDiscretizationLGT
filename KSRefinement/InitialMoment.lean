@@ -23,7 +23,6 @@ theorem spatial_scale (n : ℕ) : M.a₀/2^n = M.L / ((N*2^n:ℕ):ℝ) := by
   have hn : 0 < (N:ℝ) := Nat.cast_pos.mpr (NeZero.pos _)
   rw [(div_eq_iff M.spacing_pos.ne').mp M.grid,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat]
   field_simp
-  ring
 
 theorem temporal_scale (n : ℕ) : M.β / ((T*2^n:ℕ):ℝ) = M.timeScale T / ((N*2^n:ℕ):ℝ) := by
   have hn : 0 < (N:ℝ) := Nat.cast_pos.mpr (NeZero.pos _)
@@ -31,7 +30,6 @@ theorem temporal_scale (n : ℕ) : M.β / ((T*2^n:ℕ):ℝ) = M.timeScale T / ((
   unfold timeScale
   push_cast
   field_simp
-  ring
 
 structure Initial (r C : ℝ) : Prop where
   hr : 0 < r

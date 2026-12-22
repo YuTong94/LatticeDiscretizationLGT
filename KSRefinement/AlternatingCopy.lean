@@ -32,9 +32,9 @@ theorem copy_box (s : ℕ) (v w x : Site) (P : Plane) :
   simp only [copy,Plane.placed,Plane.box_apply]
   by_cases hi : i = P.dir
   · subst i
-    simp only [if_pos rfl]
+    simp only
     split_ifs <;> first | omega | ring
-  simp only [if_neg hi]
+  simp [hi]
 
 theorem Fits.locate (h : Fits s v w) (x : Site) : Fits s (v+s • x) (copy s v w x) := by
   intro i

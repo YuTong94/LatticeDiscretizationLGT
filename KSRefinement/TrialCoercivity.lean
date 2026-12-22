@@ -61,7 +61,7 @@ theorem action_lower (A : Interaction S) (r : ℕ) (hb : 0 ≤ B)
     (ht.le.trans hd) (min_le_left _ _) h
   have hs := mul_le_mul_of_nonneg_right (absorb S.short S.positive hb) (Grid.W_nonneg U)
   unfold sector at hr
-  linarith only [hr,hg,hs]
+  linarith! only [hr,hg,hs]
 
 structure Control (μ : ℝ) (v : ℕ → Jets) where
   cutoff : ℝ

@@ -43,7 +43,7 @@ def Readout.eval (e : R.Readout j) (K : X → R.Plane j → ℝ) (x : X) :
 omit [NeZero T] [Fintype X] in
 theorem Readout.eval_apply (e : R.Readout j) (K : X → R.Plane j → ℝ) (x : X) (v : R.Conn j) :
     e.eval K x v = ∑ y, K x y * v (e.get y) := by
-  simp only [eval,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,
+  simp only [eval,_root_.sum_apply,_root_.smul_apply,
     ContinuousLinearMap.proj_apply,smul_eq_mul]
 
 omit [NeZero T] in

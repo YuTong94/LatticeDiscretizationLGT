@@ -43,33 +43,33 @@ attribute [instance] Graded.finite
 theorem mem {n : ℕ} {x : E} (h : x ∈ H.F n) : x ∈ H.D := (H.core x).mpr ⟨n,h⟩
 
 def lo (n : ℕ) : E →L[ℂ] E :=
-  (H.F n).subtypeL.comp (H.F n).orthogonalProjection
+  (H.F n).subtypeL.comp (H.F n).orthogonalProjectionOnto
 
 def hi (n : ℕ) : E →L[ℂ] E := ContinuousLinearMap.id ℂ E - H.lo n
 
 theorem lo_mem (n : ℕ) (x : E) : H.lo n x ∈ H.F n :=
-  ((H.F n).orthogonalProjection x).property
+  ((H.F n).orthogonalProjectionOnto x).property
 
 theorem lo_of_mem {n : ℕ} {x : E} (hx : x ∈ H.F n) : H.lo n x = x :=
-  Submodule.orthogonalProjection_eq_self_iff.mpr hx
+  Submodule.starProjection_eq_self_iff.mpr hx
 
 theorem hi_eq (n : ℕ) (x : E) : H.hi n x = x - H.lo n x := rfl
 
 theorem hi_mem (n : ℕ) (x : E) : H.hi n x ∈ (H.F n)ᗮ :=
-  Submodule.sub_orthogonalProjection_mem_orthogonal _
+  Submodule.sub_starProjection_mem_orthogonal _
 
 theorem hi_of_mem {n : ℕ} {x : E} (hx : x ∈ H.F n) : H.hi n x = 0 := by
   rw [hi_eq, H.lo_of_mem hx, sub_self]
 
 theorem lo_le (n : ℕ) (x : E) : ‖H.lo n x‖ ≤ ‖x‖ := by
-  change ‖(H.F n).orthogonalProjection x‖ ≤ ‖x‖
-  exact ((H.F n).orthogonalProjection.le_opNorm x).trans
-    (mul_le_of_le_one_left (norm_nonneg _) (Submodule.orthogonalProjection_norm_le _))
+  change ‖(H.F n).orthogonalProjectionOnto x‖ ≤ ‖x‖
+  exact ((H.F n).orthogonalProjectionOnto.le_opNorm x).trans
+    (mul_le_of_le_one_left (norm_nonneg _) (Submodule.orthogonalProjectionOnto_norm_le _))
 
 theorem best (n : ℕ) (x : E) {y : E} (hy : y ∈ H.F n) :
     ‖H.hi n x‖ ≤ ‖x-y‖ := by
-  change ‖x - ((H.F n).orthogonalProjection x).val‖ ≤ _
-  rw [Submodule.orthogonalProjection_minimal]
+  change ‖x - (H.F n).starProjection x‖ ≤ _
+  rw [Submodule.starProjection_minimal]
   exact ciInf_le (show BddBelow (Set.range (fun z : H.F n => ‖x - z.val‖)) from
     ⟨0, by rintro _ ⟨z,rfl⟩; exact norm_nonneg _⟩) (⟨y,hy⟩ : H.F n)
 

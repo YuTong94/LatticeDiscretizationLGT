@@ -52,7 +52,7 @@ theorem center_comparison (h : A.ComparedAt p) :
     change ‖fderiv ℝ (fun z => Q.energy a U z - Q.energy b U z) y (unit e)‖ ≤ L at h₁
     have h₂ : fderiv ℝ (Q.energy b U) y (unit e) = 0 :=
       congrFun (Q.center_control hU b).1.minimum.stationary e
-    rw [fderiv_sub (hd a hi) (hd b (Q.center_inside b U)),ContinuousLinearMap.sub_apply,
+    rw [fderiv_fun_sub (hd a hi) (hd b (Q.center_inside b U)),_root_.sub_apply,
       h₂,sub_zero,Real.norm_eq_abs] at h₁
     simpa only [innerWeight,zero_mul,exp_zero,one_mul,gradVec] using h₁
   have hw := Q.displacement_from_gradient hU hi le_rfl Q.d.decay.le hL hz

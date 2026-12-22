@@ -37,7 +37,6 @@ theorem project_step (N T : ℕ) (x : Site) (i : Fin 3) :
   have h' : (1:Fin 3) ≠ 2 := by decide
   rcases (show i = 0 ∨ i = 1 ∨ i = 2 by omega) with rfl|rfl|rfl
   all_goals norm_num [project,Pi.single_apply,direction,h,h',Ne.symm h,Ne.symm h']
-  rfl
 
 theorem project_site [NeZero N] [NeZero T] (x : Point N T) : project N T (site x) = x := by
   change (((x.1.val : ℤ) : ZMod T),((x.2.1.val : ℤ) : ZMod N),((x.2.2.val : ℤ) : ZMod N)) = _

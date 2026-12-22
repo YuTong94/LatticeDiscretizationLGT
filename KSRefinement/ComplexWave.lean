@@ -116,7 +116,7 @@ theorem wave_pow (hN : 0 < N) (h : z ∈ ball (center θ) 1)
     rw [norm_mul,Complex.norm_natCast]
     exact (mul_le_mul (by exact_mod_cast hj : (j:ℝ) ≤ N) (shift_bound h _ _ _)
       (norm_nonneg _) hn.le).trans_eq (mul_div_cancel₀ _ hn.ne')
-  rw [translation rev θ z,mul_pow,← Complex.exp_nat_mul,norm_mul,norm_pow,real_unit,one_pow,one_mul]
+  rw [translation rev θ z,mul_pow,← Complex.exp_natCast_mul,norm_mul,norm_pow,real_unit,one_pow,one_mul]
   have hu := (norm_sub_norm_le _ _).trans (Complex.norm_exp_sub_one_le he)
   rw [norm_one] at hu
   linarith only [hu,he]

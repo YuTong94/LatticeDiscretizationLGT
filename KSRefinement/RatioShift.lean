@@ -40,9 +40,9 @@ theorem Schedule.Allows.quadratic_compared (h : S.Allows p) : S.quadraticOnly.Co
   intro d
   by_cases hd : d.Gaussian
   · rw [principal_of_gaussian d hd]
-    simpa only [principal_value,Schedule.quadratic] using h.quadratic_rate
+    simpa only [principal_value,Schedule.quadratic] using! h.quadratic_rate
   have he : (fun i => S.quadraticOnly.atRatio i d) = fun _ => 0 :=
-    funext fun i => by rw [Schedule.quadratic_at S.quadraticOnly i d,if_neg hd]
+    funext fun i => by rw [Schedule.quadratic_at S.quadraticOnly i d,ite_eq_right hd]
   rw [he]
   exact MeshRate.zero _ _
 

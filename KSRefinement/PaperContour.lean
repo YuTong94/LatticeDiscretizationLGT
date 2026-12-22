@@ -20,7 +20,6 @@ theorem mesh_length (a₀ : ℝ) (k n : ℕ) :
     (a₀ / 2 ^ n) * ((k * 2 ^ n : ℕ) : ℝ) = a₀ * k := by
   push_cast
   field_simp
-  ring
 
 theorem rectangle_mesh (r : Rectangle) (N n : ℕ) (a₀ : ℝ) :
     let ℓ := r.onMesh N n
@@ -54,8 +53,8 @@ theorem signed_origin (N : ℕ) [NeZero N] (x y : ℤ) (w h : ℕ) (s : ℝ) (hs
 
 theorem reverse_trace (V : Config N) {x : Vertex N} (p : Path x x) :
     normalizedTrace (holonomy V (.rev p)) = normalizedTrace (holonomy V p) := by
-  simp only [holonomy, normalizedTrace, ← unitary.star_eq_inv, unitary.coe_star,
-    Quaternion.star_re]
+  simp only [holonomy, normalizedTrace, ← Unitary.star_eq_inv, Unitary.coe_star,
+    Quaternion.re_star]
 
 /-- The loop value at the same flowed field for the four readings of
 a contour split into two paths. The cut may be anywhere on the loop. -/
